@@ -135,6 +135,17 @@ const aspectsEnAttente = new Set();
     }
   }
 }
+const defautsEnAttente = new Set();
+for (const d of Object.values(donnees.defauts)) {
+  const o = 'Défaut « ' + d.id + ' »', p = d.poids;
+  if (!p) { avert('pas de champ poids', o); continue; }
+  for (const k of [...Object.keys(p.bas || {}), ...Object.keys(p.haut || {})]) if (!AFFINITES.includes(k)) err('poids : affinité inconnue « ' + k + ' »', o);
+  for (const t of Object.keys(p.traits || {})) if (!TRAITS.includes(t)) err('poids : trait inconnu « ' + t + ' »', o);
+  for (const t of Object.keys(p.atags || {})) if (!tags.has(t)) err('poids : étiquette d’Aspect inconnue « ' + t + ' »', o);
+  for (const f of Object.keys(p.flags || {})) if (!flagsPoses.has(f)) avert('poids : flag « ' + f + ' » jamais posé', o);
+  if (p.exige) compilerCond(p.exige).erreurs.forEach(m => err('poids.exige : ' + m, o));
+  if (p.cauchemar && p.seulCauchemar && !flagsPoses.has('cauchemar_' + p.cauchemar)) defautsEnAttente.add(d.id);
+}
 for (const [f, sc] of flagsLus) if (!flagsPoses.has(f)) avert('flag « ' + f + ' » lu mais jamais posé', ou(scenes[sc]));
 
 /* Règle de cohérence : quand plusieurs choix mènent à la même scène et que
@@ -300,7 +311,7 @@ for (const [k, v] of tri(S.introuvables)) err('scène introuvable pendant la sim
 /* =====================================================================
    4. RECHERCHE CIBLÉE : chaque fin et chaque Aspect peut-il être obtenu ?
    ===================================================================== */
-titre('Recherche ciblée des fins et des Aspects');
+titre('Recherche ciblée des fins, des Aspects et des Défauts');
 function versCible(cible) {
   const ok = new Set(); const pile = [cible];
   while (pile.length) { const id = pile.pop(); if (ok.has(id)) continue; ok.add(id); pile.push(...PRED[id]); }
@@ -368,6 +379,23 @@ for (const a of Object.values(donnees.aspects)) {
 }
 if (!aspectsManquants.length) console.log('  ' + VERT('✓') + ' Tous les Aspects (' + (Object.keys(donnees.aspects).length - aspectsEnAttente.size) + ') peuvent être obtenus' + (aspectsEnAttente.size ? ', ' + aspectsEnAttente.size + ' en attente de leur Cauchemar.' : '.'));
 if (aspectsEnAttente.size) avert(aspectsEnAttente.size + ' Aspect(s) en attente de leur Cauchemar : ' + [...aspectsEnAttente].join(', '));
+
+const defautsManquants = [];
+for (const d of Object.values(donnees.defauts)) {
+  if (S.defauts[d.id]) continue;
+  if (defautsEnAttente.has(d.id)) { console.log('  ' + JAUNE('…') + ' Défaut « ' + d.nom + ' » en attente de son Cauchemar'); continue; }
+  const p = d.poids || {};
+  // Un Défaut se gagne en montant ses affinités « haut » et en évitant ses affinités « bas ».
+  const faux = { paires: [], poids: { aff: Object.fromEntries([...Object.entries(p.haut || {}), ...Object.entries(p.bas || {}).map(([k, v]) => [k, -v])]), flags: p.flags, traits: p.traits, compteurs: p.compteurs, exige: p.exige } };
+  const gain = gainPour(faux);
+  const politique = (s, sc, vis) => { if (rng() < 0.3) return vis[Math.floor(rng() * vis.length)]; let m = vis[0]; for (const c of vis) if (gain(c) > gain(m)) m = c; return m; };
+  let trouve = false;
+  for (let k = 0; k < 2000 && !trouve; k++) { const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.defaut === d.id) trouve = true; }
+  console.log('  ' + (trouve ? VERT('✓') : ROUGE('✗')) + ' Défaut « ' + d.nom + ' »');
+  if (!trouve) { defautsManquants.push(d.id); err('Défaut impossible à obtenir « ' + d.id + ' »'); }
+}
+if (!defautsManquants.length) console.log('  ' + VERT('✓') + ' Tous les Défauts (' + (Object.keys(donnees.defauts).length - defautsEnAttente.size) + ') peuvent être obtenus' + (defautsEnAttente.size ? ', ' + defautsEnAttente.size + ' en attente de leur Cauchemar.' : '.'));
+{ const max = tri(S.defauts)[0]; if (max && max[1] / avecAspect > 0.2) avert('le Défaut « ' + max[0] + ' » tombe dans ' + pct(max[1], avecAspect) + ' des parties au hasard (objectif : moins de 20 %)'); }
 
 /* =====================================================================
    5. STYLES DE JEU : deux styles différents donnent-ils des Aspects différents ?

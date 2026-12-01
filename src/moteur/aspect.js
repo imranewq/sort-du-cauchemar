@@ -1,5 +1,6 @@
 /* =====================================================================
    ATTRIBUTION DE L'ASPECT ET DU DÉFAUT (fin du Premier Cauchemar)
+   Le Défaut suit le même principe : voir plus bas (scoreDefaut).
 
    Chaque Aspect reçoit un score. On garde le meilleur, avec un léger
    hasard entre les Aspects à 5 % du meilleur score.
@@ -18,7 +19,7 @@
    { aff: { loyaute: 0.5 }, flags: { secret_col: 8 }, traits: { allies: 1, sacrifice: -2 },
      compteurs: { mensonge: 1 }, cauchemar: 'col', exige: 'flag:exploit' }
    ===================================================================== */
-import { topAffinites, evalCond } from './conditions.js';
+import { evalCond } from './conditions.js';
 
 const PLAFOND = 3;
 const plaf = v => Math.max(-PLAFOND, Math.min(PLAFOND, v));
@@ -49,18 +50,26 @@ function poidsAff(a) {
   return Object.assign(w, (a.poids && a.poids.aff) || {});
 }
 
-export function scoreAspect(a, s, donnees, traits = traitsDe(s)) {
-  const p = a.poids || {};
+/* Partie commune aux Aspects et aux Défauts : exige, flags, compteurs,
+   traits et Cauchemar traversé. Renvoie null si l'entrée est écartée. */
+function scoreCommun(p, s, donnees, traits) {
   if (p.exige && !evalCond(s, p.exige, donnees)) return null;
   const traverse = p.cauchemar && s.flags['cauchemar_' + p.cauchemar];
   if (p.seulCauchemar && !traverse) return null;
   let sc = 0;
-  for (const [k, w] of Object.entries(poidsAff(a))) sc += w * (s.affinites[k] || 0);
   for (const [f, w] of Object.entries(p.flags || {})) if (s.flags[f]) sc += w;
   for (const [c, w] of Object.entries(p.compteurs || {})) sc += w * plaf(s.compteurs[c] || 0);
   for (const [t, w] of Object.entries(p.traits || {})) sc += w * plaf(traits[t] || 0);
   if (traverse) sc += p.bonusCauchemar ?? 3;
   return sc;
+}
+
+export function scoreAspect(a, s, donnees, traits = traitsDe(s)) {
+  const sc = scoreCommun(a.poids || {}, s, donnees, traits);
+  if (sc === null) return null;
+  let aff = 0;
+  for (const [k, w] of Object.entries(poidsAff(a))) aff += w * (s.affinites[k] || 0);
+  return sc + aff;
 }
 
 /* Tous les Aspects possibles, du meilleur score au moins bon. */
@@ -87,18 +96,45 @@ export function natureAspect(s) {
   return t.exploit || t.secret ? 'rare' : 'ordinaire';
 }
 
-export function choisirDefaut(s, donnees, idAspect) {
-  const tri = topAffinites(s);
-  const t = traitsDe(s);
-  if (t.sacrifice) return 'dette';
-  if (t.mensonge >= 3) return 'langue';
-  if ((donnees.aspects[idAspect].tags || '').includes('faim')) return 'appetit';
-  if (t.seul) return 'vide';
-  return donnees.defautParAffinite[tri[tri.length - 1]];
+/* =====================================================================
+   DÉFAUT : même principe. Champ « poids » d'un Défaut :
+     bas:  { courage: 1 }   points × (moyenne des affinités − affinité)
+     haut: { ambition: 1 }  points × (affinité − moyenne des affinités)
+     atags: { faim: 6 }     si l'Aspect reçu porte l'étiquette
+     + flags, compteurs, traits, cauchemar, seulCauchemar, exige (comme les Aspects)
+   ===================================================================== */
+export function scoreDefaut(d, s, donnees, idAspect, traits = traitsDe(s)) {
+  const p = d.poids || {};
+  const sc = scoreCommun(p, s, donnees, traits);
+  if (sc === null) return null;
+  const vals = Object.values(s.affinites);
+  const moy = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
+  let r = sc;
+  for (const [k, w] of Object.entries(p.bas || {})) r += w * (moy - (s.affinites[k] || 0));
+  for (const [k, w] of Object.entries(p.haut || {})) r += w * ((s.affinites[k] || 0) - moy);
+  const tags = ((idAspect && donnees.aspects[idAspect] && donnees.aspects[idAspect].tags) || '').split(' ');
+  for (const [t, w] of Object.entries(p.atags || {})) if (tags.includes(t)) r += w;
+  return r;
+}
+
+export function scoresDefauts(s, donnees, idAspect) {
+  const traits = traitsDe(s);
+  return Object.values(donnees.defauts)
+    .map(d => ({ id: d.id, score: scoreDefaut(d, s, donnees, idAspect, traits) }))
+    .filter(x => x.score !== null)
+    .sort((x, y) => y.score - x.score);
+}
+
+export function choisirDefaut(s, donnees, idAspect, rng = Math.random) {
+  const l = scoresDefauts(s, donnees, idAspect);
+  if (!l.length) return Object.keys(donnees.defauts)[0];
+  const seuil = l[0].score - Math.max(0.05 * Math.abs(l[0].score), 1e-6);
+  const proches = l.filter(x => x.score >= seuil);
+  return proches[Math.floor(rng() * proches.length)].id;
 }
 
 export function attribuerAspect(s, donnees, rng = Math.random) {
   const id = choisirAspect(s, donnees, rng);
   s.aspect = { id, nature: natureAspect(s) };
-  if (!s.defaut) s.defaut = choisirDefaut(s, donnees, id);   // un Défaut ne change jamais
+  if (!s.defaut) s.defaut = choisirDefaut(s, donnees, id, rng);   // un Défaut ne change jamais
 }

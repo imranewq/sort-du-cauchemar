@@ -11,7 +11,7 @@ Chiffres tirés de `npm run valider`.
 | Fins (définitives) | 10 | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (93 obtenables, 9 en attente de leur Cauchemar) | environ 100 |
-| Défauts | 12 | environ 30 |
+| Défauts | 31 (29 obtenables, 2 liés au Col et au Lamentation) | environ 30 |
 | Événements tirés au hasard | 49 (12 réserves) | au moins 150 |
 | Longueur d'une partie terminée | médiane 120 scènes | 150 à 250 |
 
@@ -45,8 +45,8 @@ Chiffres tirés de `npm run valider`.
 
 ## Ce que montre la simulation (à corriger aux étapes suivantes)
 
-- **Défauts** : « Dette de Sang » tombe dans environ 63 % des parties au hasard, parce qu'un seul sacrifice suffit. Cela sera revu à l'étape 2 avec environ 30 Défauts et des règles plus fines.
-- **Aspects** : le tirage au sort entre 2 Aspects par paire laisse certains Aspects très rares (Serment de Fer : 0,1 %). L'étape 2 passe à un système de score.
+- **Défauts** : corrigé à l'étape 2 (voir plus bas).
+- **Aspects** : corrigé à l'étape 2 (attribution par score).
 - **Fins** : « Le Seigneur du Château Lumineux » représente 31 % des fins atteintes au hasard, car c'est une fin très précoce. « Celui qui a Brisé le Sort » n'est atteinte que par une recherche ciblée, ce qui est voulu pour une fin secrète.
 - **Morts** : 59 % des parties jouées au hasard finissent par une mort (avec reprise, le joueur continue). Le ton voulu est plus brutal, donc c'est cohérent.
 - 13 avertissements de cohérence (deux choix posent le même flag raconté) sont à reprendre lors des réécritures.
@@ -68,7 +68,11 @@ Ordre de travail conseillé. Pousser après chaque point.
    - Les 9 Aspects de Vaudrenne, des Cloches et de la Mine sont « en attente » : le validateur ne les cherche pas tant que leur Cauchemar n'est pas écrit. Au point 5, leur ajouter des `flags` propres au Cauchemar.
    - Le validateur contrôle aussi les poids : affinités, traits, conditions `exige`, flags jamais posés.
    - Styles : 0,4 % de même Aspect entre deux styles différents, 14,4 % entre deux parties du même style. Tous les Aspects obtenables sont trouvés par la recherche ciblée.
-3. [ ] **Environ 30 Défauts** : 18 nouveaux avec des règles d'attribution (compteurs mensonge, sacrifice, solitude, peur, cruauté, trahison…). Corriger « Dette de Sang », qui tombe aujourd'hui dans 63 % des parties.
+3. [x] **Environ 30 Défauts** : 19 nouveaux dans `donnees/defauts/nouveaux.js`, soit 31 au total.
+   - Le Défaut est attribué par score, comme l'Aspect (`scoreDefaut` dans `src/moteur/aspect.js`) : affinité trop basse (`bas`) ou trop haute (`haut`) par rapport à la moyenne, traits, flags, compteurs, étiquettes de l'Aspect reçu (`atags`), Cauchemar traversé, condition `exige`.
+   - Compteurs prévus pour les réécritures : `peur`, `solitude`, `cruaute`, `trahison`, `sacrifice` (en plus de `mensonge`).
+   - « Dette de Sang » passe de 66 % à 6 % des parties au hasard. Aucun Défaut ne dépasse 10 % (avertissement au-delà de 20 %). Les 31 sont trouvés par la recherche ciblée.
+   - Corrigé au passage : les accords `{|e}` dans les noms de capacités et dans les Défauts n'étaient pas appliqués dans le panneau et le bilan.
 4. [ ] **Prologue réécrit** en version longue.
    - Il comprend les 4 origines, la voix, le poste de police et Sunny, et le Centre de confinement.
    - Il ajoute une réserve `prologue` d'événements.

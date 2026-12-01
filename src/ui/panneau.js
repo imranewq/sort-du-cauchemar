@@ -54,7 +54,7 @@ function perso(z) {
   else b2.appendChild(el('div', 'vide', 'Aucun. Le Sort te l’accordera si tu survis à ton Premier Cauchemar.'));
   const d = G.defaut && ctx.donnees.defauts[G.defaut];
   const b3 = bloc(z, 'Défaut');
-  if (d) { const c = carteInfo(b3, d.nom, d.desc); const n = el('div', 'd', 'Un Défaut ne change jamais, quel que soit ton rang.'); n.style.marginTop = '6px'; c.appendChild(n); }
+  if (d) { const c = carteInfo(b3, tx(d.nom), tx(d.desc)); const n = el('div', 'd', 'Un Défaut ne change jamais, quel que soit ton rang.'); n.style.marginTop = '6px'; c.appendChild(n); }
   else b3.appendChild(el('div', 'vide', 'Inconnu… pour l’instant.'));
   const b4 = bloc(z, 'Capacités');
   if (a) {
@@ -62,8 +62,8 @@ function perso(z) {
     RANGS.forEach((r, i) => {
       if (r.id === 'divin' && G.rang !== 'divin') return;
       const [nom, desc] = capacite(a, r.id) || ['???', ''];
-      if (i <= iRang) carteInfo(b4, nom + ' (' + r.aspect + ')', tx(desc));
-      else carteInfo(b4, '🔒 ' + (i === iRang + 1 ? nom : '???') + ' (' + r.aspect + ')', 'Se débloque au rang ' + r.nom + '.', 'capa-verrou');
+      if (i <= iRang) carteInfo(b4, tx(nom) + ' (' + r.aspect + ')', tx(desc));
+      else carteInfo(b4, '🔒 ' + (i === iRang + 1 ? tx(nom) : '???') + ' (' + r.aspect + ')', 'Se débloque au rang ' + r.nom + '.', 'capa-verrou');
     });
   } else b4.appendChild(el('div', 'vide', 'Aucune.'));
   const lib = { souvenir: 'Souvenirs', echo: 'Échos', eclat: "Éclats d'âme" };

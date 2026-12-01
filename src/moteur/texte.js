@@ -28,10 +28,10 @@ export function jeton(s, k, donnees) {
     case 'aspect': return a ? a.nom : '???';
     case 'aspect_desc': return a ? remplacer(a.desc, s, donnees) : '';
     case 'nature': return s.aspect ? NATURES[s.aspect.nature].replace('Aspect ', '') : '';
-    case 'capa': return c ? c[0] : '???';
+    case 'capa': return c ? remplacer(c[0], s, donnees) : '???';
     case 'capa_desc': return c ? remplacer(c[1], s, donnees) : '';
     case 'defaut': return d ? d.nom : '???';
-    case 'defaut_desc': return d ? d.desc : '';
+    case 'defaut_desc': return d ? remplacer(d.desc, s, donnees) : '';
   }
   return null;
 }

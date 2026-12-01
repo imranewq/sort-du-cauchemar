@@ -156,9 +156,9 @@ export const Bilan = {
     const a = G.aspect && ctx.donnees.aspects[G.aspect.id], d = G.defaut && ctx.donnees.defauts[G.defaut];
     if (a) {
       h('Aspect'); p(a.nom + ' (rang ' + rangInfo(G.rang).aspect + ', ' + NATURES[G.aspect.nature].toLowerCase() + ') — ' + tx(a.desc));
-      const c = capacite(a, G.rang); if (c) { h('Capacité actuelle'); p(c[0] + ' — ' + tx(c[1])); }
+      const c = capacite(a, G.rang); if (c) { h('Capacité actuelle'); p(tx(c[0]) + ' — ' + tx(c[1])); }
     }
-    if (d) { h('Défaut'); p(d.nom + ' — ' + d.desc); }
+    if (d) { h('Défaut'); p(tx(d.nom) + ' — ' + tx(d.desc)); }
     if (G.souvenirs.length) { h('Souvenirs, Échos et éclats'); G.souvenirs.forEach(s => p(s.nom + ' — ' + s.description)); }
     const rel = Object.entries(G.relations);
     h('Alliés'); p(rel.filter(([, r]) => r.statut === 'allié').map(([n]) => n).join(', ') || 'Aucun');
