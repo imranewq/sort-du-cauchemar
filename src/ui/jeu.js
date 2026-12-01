@@ -6,7 +6,7 @@ import { $, el, clamp, toast, hasard } from '../dom.js';
 import { ctx } from '../contexte.js';
 import { nouvelEtat, copier } from '../moteur/etat.js';
 import { remplacer, capacite } from '../moteur/texte.js';
-import { topAffinites } from '../moteur/conditions.js';
+import { topAffinites, atomesCond } from '../moteur/conditions.js';
 import { RANGS, ACTES, TONS, NATURES, ROMAINS, TITRES_ACTES, TITRES, DEPARTS } from '../moteur/constantes.js';
 import { Sauvegarde, Fins, CLE_AUTO } from '../sauvegarde.js';
 import { Param } from '../parametres.js';
@@ -75,13 +75,35 @@ function montrerChoix() {
   });
 }
 
-function bouton(txt, ton, fn) {
-  const b = el('button', 'choix');
-  b.appendChild(el('span', 'ton ton-' + ton, ton === 'special' ? '✦' : ton));
-  b.appendChild(el('span', null, txt));
+function bouton(txt, ton, fn, opts = {}) {
+  const b = el('button', 'choix' + (opts.bloque ? ' choix-bloque' : ''));
+  const tete = el('span', 'tete');
+  tete.appendChild(el('span', 'ton ton-' + ton, ton === 'special' ? '✦' : ton));
+  for (const [ic, titre] of opts.icones || []) { const i = el('span', 'icone', ic); i.title = titre; i.setAttribute('aria-label', titre); tete.appendChild(i); }
+  b.appendChild(tete);
+  const corps = el('span', 'corps');
+  corps.appendChild(el('span', null, txt));
+  if (opts.bloque) corps.appendChild(el('span', 'raison', opts.bloque));
+  b.appendChild(corps);
+  if (opts.bloque) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
   b.onclick = () => { if (b.disabled) return; b.disabled = true; Son.clic(); fn(); };
   $('choix').appendChild(b);
   return b;
+}
+
+/* Icônes discrètes d'un choix : combat, Aspect, Défaut ou blessure qui bloque.
+   Elles ne disent jamais si le choix est le bon. */
+const ATOMES_ASPECT = ['famille', 'aspect', 'atag', 'nature'];
+function iconesChoix(sc, c, bloque) {
+  const l = [];
+  if (sc.combat) l.push(['⚔', 'Combat']);
+  if (atomesCond(c.si).some(a => ATOMES_ASPECT.includes(a.type))) l.push(['✦', 'Ton Aspect']);
+  if (bloque) {
+    const t = atomesCond(c.bloque.cond).map(a => a.type);
+    if (t.includes('defaut') || t.includes('dtag')) l.push(['⛓', 'Ton Défaut']);
+    else if (t.includes('blessure')) l.push(['🩸', 'Une blessure']);
+  }
+  return l;
 }
 
 /* ---------- Scène ---------- */
@@ -113,9 +135,9 @@ function afficherChoix(sc) {
   if (sc.special === 'fin_acte') { bouton("Fin de l'Acte " + ROMAINS[+sc.specialArg] + ' — voir le bilan', 'special', () => Bilan.acte(+sc.specialArg, sc.suite)); return montrerChoix(); }
   if (sc.special === 'jalon') { bouton('Voir le bilan', 'special', () => Bilan.jalon(tx(sc.specialArg), sc.suite)); return montrerChoix(); }
   if (sc.special === 'fin') { bouton('Voir la fin', 'special', () => Bilan.fin(tx(sc.specialArg))); return montrerChoix(); }
-  const vis = ctx.moteur.choixVisibles(G, sc);
-  vis.forEach(c => bouton(tx(c.texte), TONS.includes(c.ton) ? c.ton : 'prudent', () => jouerChoix(c)));
-  if (!vis.length) bouton('Continuer', 'special', () => aller(ctx.moteur.suiteParDefaut(sc)));
+  const aff = ctx.moteur.choixAffiches(G, sc);
+  aff.forEach(({ c, bloque }) => bouton(tx(c.texte), TONS.includes(c.ton) ? c.ton : 'prudent', () => jouerChoix(c), { bloque, icones: iconesChoix(sc, c, bloque) }));
+  if (!aff.some(x => !x.bloque)) bouton('Continuer', 'special', () => aller(ctx.moteur.suiteParDefaut(sc)));
   montrerChoix();
 }
 
@@ -159,6 +181,7 @@ export const Bilan = {
       const c = capacite(a, G.rang); if (c) { h('Capacité actuelle'); p(tx(c[0]) + ' — ' + tx(c[1])); }
     }
     if (d) { h('Défaut'); p(tx(d.nom) + ' — ' + tx(d.desc)); }
+    if ((G.blessures || []).length) { h('Blessures'); G.blessures.forEach(b => p(b.nom + ' — ' + b.description)); }
     if (G.souvenirs.length) { h('Souvenirs, Échos et éclats'); G.souvenirs.forEach(s => p(s.nom + ' — ' + s.description)); }
     const rel = Object.entries(G.relations);
     h('Alliés'); p(rel.filter(([, r]) => r.statut === 'allié').map(([n]) => n).join(', ') || 'Aucun');

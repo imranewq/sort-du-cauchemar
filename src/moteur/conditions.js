@@ -6,8 +6,10 @@
             statut:Cassie=mort  orig:peripherie  genre:femme
             cauchemar:col  top:courage  aspect:id  atag:equipe  rang:saint
             rangmin:maitre  nature:divin
+            famille:ombre  defaut:lievre  dtag:peur
+            blessure:bras_casse  blessure:nombre>=2
    ===================================================================== */
-import { AFFINITES, STATUTS, ID_RANGS, ORIGINES, GENRES } from './constantes.js';
+import { AFFINITES, STATUTS, ID_RANGS, ORIGINES, GENRES, FAMILLES, ENTRAVES } from './constantes.js';
 
 const cache = new Map();
 const COMP = /^([^<>=]+)(>=|<=|>|<|=)(-?\d+)$/;
@@ -41,8 +43,14 @@ function atome(t, erreurs) {
   const num = v.match(COMP);
   const a = { t: 'atome', type, v, src: t };
   switch (type) {
-    case 'flag': case 'cauchemar': case 'aspect': case 'atag':
+    case 'flag': case 'cauchemar': case 'aspect': case 'atag': case 'defaut':
       if (!/^\w+$/.test(v)) erreurs.push('nom invalide : « ' + t + ' »');
+      break;
+    case 'famille': if (!(v in FAMILLES)) erreurs.push('famille d’Aspect inconnue : « ' + v + ' »'); break;
+    case 'dtag': if (!(v in ENTRAVES)) erreurs.push('entrave de Défaut inconnue : « ' + v + ' »'); break;
+    case 'blessure':
+      if (num) { if (num[1] !== 'nombre') erreurs.push('comparaison de blessures invalide : « ' + t + ' » (attendu blessure:nombre>=N)'); a.cle = num[1]; a.op = num[2]; a.n = +num[3]; }
+      else if (!/^\w+$/.test(v)) erreurs.push('nom de blessure invalide : « ' + t + ' »');
       break;
     case 'aff': case 'compte': case 'rel':
       if (!num) { erreurs.push('comparaison invalide : « ' + t + ' »'); break; }
@@ -95,6 +103,19 @@ function evaluer(s, n, donnees) {
     case 'rang': return s.rang === n.v;
     case 'rangmin': return ID_RANGS.indexOf(s.rang) >= ID_RANGS.indexOf(n.v);
     case 'nature': return !!s.aspect && s.aspect.nature === n.v;
+    case 'famille': {
+      const a = s.aspect && donnees && donnees.aspects[s.aspect.id];
+      return !!a && (a.familles || []).includes(n.v);
+    }
+    case 'defaut': return s.defaut === n.v;
+    case 'dtag': {
+      const d = s.defaut && donnees && donnees.defauts[s.defaut];
+      return !!d && (d.entraves || []).includes(n.v);
+    }
+    case 'blessure': {
+      const l = s.blessures || [];
+      return n.op ? comparer(l.length, n.op, n.n) : l.some(b => b.id === n.v);
+    }
   }
   return false;
 }

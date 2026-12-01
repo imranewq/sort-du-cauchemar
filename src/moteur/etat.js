@@ -15,6 +15,7 @@ export function nouvelEtat() {
     aspect: null,            // { id, nature }
     defaut: null,            // id (ne change jamais)
     souvenirs: [],           // [{ type: souvenir|echo|eclat, nom, description }]
+    blessures: [],           // [{ id, nom, description }] blessures nommées
     affinites: aff,          // cachées au joueur
     compteurs: {},           // mensonge, solitude…
     relations: {},           // { Nom: { score, statut, note } }
@@ -32,7 +33,7 @@ export function normaliserEtat(e) {
   const r = Object.assign(base, e || {});
   r.identite = Object.assign(nouvelEtat().identite, r.identite || {});
   r.affinites = Object.assign(nouvelEtat().affinites, r.affinites || {});
-  for (const k of ['souvenirs', 'divergences', 'lieuxDecouverts', 'journal', 'vus']) if (!Array.isArray(r[k])) r[k] = [];
+  for (const k of ['souvenirs', 'blessures', 'divergences', 'lieuxDecouverts', 'journal', 'vus']) if (!Array.isArray(r[k])) r[k] = [];
   for (const k of ['relations', 'flags', 'historiqueLieux', 'compteurs']) if (!r[k] || typeof r[k] !== 'object') r[k] = {};
   // Prototype : les Cauchemars s'appelaient « cauchemar_col / cauchemar_nav »
   r.version = VERSION_ETAT;

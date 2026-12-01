@@ -7,7 +7,7 @@ import { compilerCond } from './conditions.js';
 import { compilerEffet } from './effets.js';
 import { TONS, SPECIAUX } from './constantes.js';
 
-const DIRECTIVES = ['lieu', 'acte', 'journal', 'effets', 'special', 'suite', 'pool', 'condpool', 'si'];
+const DIRECTIVES = ['lieu', 'acte', 'journal', 'effets', 'special', 'suite', 'pool', 'condpool', 'si', 'tirage', 'combat'];
 
 export function analyser(fichiers) {
   const scenes = {}, pools = {}, erreurs = [];
@@ -37,7 +37,7 @@ function analyserFichier(fichier, texte, scenes, pools, erreurs) {
       const id = l.slice(4).trim();
       if (!/^\w+$/.test(id)) err('identifiant de scène invalide « ' + id + ' »');
       if (scenes[id]) err('scène en double « ' + id + ' » (déjà dans ' + scenes[id].fichier + ')');
-      cur = { id, fichier, ligne, paras: [], choix: [], effets: [], si: [], pages: 1 };
+      cur = { id, fichier, ligne, paras: [], choix: [], effets: [], si: [], tirages: [], pages: 1 };
       scenes[id] = cur; page = 0;
       continue;
     }
@@ -50,7 +50,8 @@ function analyserFichier(fichier, texte, scenes, pools, erreurs) {
       const k = sp < 0 ? l.slice(1) : l.slice(1, sp);
       const v = sp < 0 ? '' : l.slice(sp + 1).trim();
       if (!DIRECTIVES.includes(k)) { err('directive inconnue « @' + k + ' »'); continue; }
-      if (k === 'lieu') cur.lieu = v;
+      if (k === 'combat') cur.combat = true;
+      else if (k === 'lieu') cur.lieu = v;
       else if (k === 'acte') cur.acte = v;
       else if (k === 'journal') {
         // Séparateur « | » entouré d'espaces (les accords {m|f} contiennent aussi « | »)
@@ -69,6 +70,14 @@ function analyserFichier(fichier, texte, scenes, pools, erreurs) {
       else if (k === 'suite') cur.suite = v;
       else if (k === 'pool') { cur.pool = v; (pools[v] = pools[v] || []).push(cur.id); }
       else if (k === 'condpool') { cur.condPool = v; verifCond(v, err); }
+      else if (k === 'tirage') {
+        // @tirage cible | condition   (condition facultative)
+        const j = v.indexOf(' | ');
+        const x = { cible: (j < 0 ? v : v.slice(0, j)).trim(), cond: j < 0 ? null : v.slice(j + 3).trim() };
+        if (!/^\w+$/.test(x.cible)) err('@tirage : cible invalide « ' + x.cible + ' »');
+        verifCond(x.cond, err);
+        cur.tirages.push(x);
+      }
       else if (k === 'si') {
         const j = v.indexOf(' :: ');
         if (j < 0) { err('@si sans « :: »'); continue; }
@@ -90,6 +99,13 @@ function analyserFichier(fichier, texte, scenes, pools, erreurs) {
         const t = sg.trim();
         if (!t) continue;
         if (t.startsWith('si ')) { ch.si = t.slice(3).trim(); verifCond(ch.si, err); }
+        else if (t.startsWith('bloque ')) {
+          // bloque condition :: raison   (choix affiché grisé, avec la raison)
+          const k2 = t.indexOf(' :: ');
+          if (k2 < 0) { err('« bloque » sans « :: raison »'); continue; }
+          ch.bloque = { cond: t.slice(7, k2).trim(), raison: t.slice(k2 + 4).trim() };
+          verifCond(ch.bloque.cond, err);
+        }
         else if (t.startsWith('test ')) {
           const k2 = t.indexOf(' sinon ');
           if (k2 < 0) { err('« test » sans « sinon »'); continue; }

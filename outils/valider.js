@@ -16,7 +16,7 @@ import { traitsDe } from '../src/moteur/aspect.js';
 const TRAITS = Object.keys(traitsDe({ relations: {}, compteurs: {}, flags: {}, souvenirs: [] }));
 import { compilerEffet } from '../src/moteur/effets.js';
 import { jetonsDe } from '../src/moteur/texte.js';
-import { ACTES, JETONS, DEPARTS, ORIGINES, GENRES, AFFINITES, TONS } from '../src/moteur/constantes.js';
+import { ACTES, JETONS, DEPARTS, ORIGINES, GENRES, AFFINITES, TONS, FAMILLES, ENTRAVES } from '../src/moteur/constantes.js';
 
 const args = process.argv.slice(2);
 const opt = (nom, def) => { const i = args.indexOf('--' + nom); return i >= 0 ? +args[i + 1] : def; };
@@ -47,11 +47,19 @@ for (const e of histoire.erreurs) err(e.msg, e.fichier + ':' + e.ligne + (e.scen
 
 const tags = new Set(Object.values(donnees.aspects).flatMap(a => (a.tags || '').split(' ').filter(Boolean)));
 const flagsLus = new Map(), flagsPoses = new Set();
+const blessuresLues = new Map(), blessuresPosees = new Set();
+const usageFamilles = {}, usageEntraves = {}, usageDefauts = {};
 const lire = (f, sc) => { if (!flagsLus.has(f)) flagsLus.set(f, sc.id); };
 
 function verifCible(c, sc, quoi) {
   if (!c) { err(quoi + ' vide', ou(sc)); return; }
   if (c === '@retour') return;
+  if (c === '@tirage') {
+    if (!sc.tirages.length) err('« -> @tirage » sans ligne @tirage', ou(sc));
+    if (!sc.suite) err('« -> @tirage » sans @suite de secours', ou(sc));
+    for (const x of sc.tirages) { if (!scenes[x.cible]) avert('@tirage : scène « ' + x.cible + ' » pas encore écrite (ignorée)', ou(sc)); verifCondRefs(x.cond, sc); }
+    return;
+  }
   const m = c.match(/^~(\w+)(?:\*(\d+))?>(.+)$/);
   if (m) {
     if (!pools[m[1]]) err('réserve inconnue « ' + m[1] + ' »', ou(sc));
@@ -71,12 +79,15 @@ function verifCondRefs(cond, sc) {
     if (a.type === 'cauchemar') lire('cauchemar_' + a.v, sc);
     if (a.type === 'aspect' && !donnees.aspects[a.v]) err('Aspect inconnu « ' + a.v + ' »', ou(sc));
     if (a.type === 'atag' && !tags.has(a.v)) err('étiquette d’Aspect inconnue « ' + a.v + ' »', ou(sc));
+    if (a.type === 'defaut' && !donnees.defauts[a.v]) err('Défaut inconnu « ' + a.v + ' »', ou(sc));
+    if (a.type === 'blessure' && !a.op && !blessuresLues.has(a.v)) blessuresLues.set(a.v, sc.id);
   }
 }
 function verifEffets(liste, sc) {
   for (const e of liste) {
     const f = compilerEffet(e);
     if (f.type === 'flag' && !f.retirer) flagsPoses.add(f.nom);
+    if (f.type === 'blessure') blessuresPosees.add(f.id);
     if ((f.type === 'decouvre' || f.type === 'lieu') && !donnees.lieux[f.lieu]) err('lieu inconnu « ' + f.lieu + ' »', ou(sc));
     if (f.type === 'rel' && f.note) verifTexte(f.note, sc);
     if (f.type === 'div') verifTexte(f.texte, sc);
@@ -100,6 +111,12 @@ for (const sc of Object.values(scenes)) {
     if (c.test) verifCible(c.sinon, sc, 'cible « sinon »');
     verifTexte(c.texte, sc);
     verifCondRefs(c.si, sc); verifCondRefs(c.test, sc);
+    if (c.bloque) { verifCondRefs(c.bloque.cond, sc); verifTexte(c.bloque.raison, sc); }
+    for (const a of [...atomesCond(c.si), ...atomesCond(c.test)]) if (a.type === 'famille') usageFamilles[a.v] = (usageFamilles[a.v] || 0) + 1;
+    for (const a of atomesCond(c.bloque && c.bloque.cond)) {
+      if (a.type === 'dtag') usageEntraves[a.v] = (usageEntraves[a.v] || 0) + 1;
+      if (a.type === 'defaut') usageDefauts[a.v] = (usageDefauts[a.v] || 0) + 1;
+    }
     verifEffets(c.effets, sc); verifEffets(c.effetsOk, sc);
     // Un flag de réussite posé AVANT le test s'applique aussi en cas d'échec.
     if (c.test) for (const e of c.effets) { const f = compilerEffet(e); if (f.type === 'flag' && /^(exploit|secret)/.test(f.nom)) avert('flag « ' + f.nom + ' » posé avant le test : il s’appliquera même en cas d’échec', ou(sc)); }
@@ -145,6 +162,26 @@ for (const d of Object.values(donnees.defauts)) {
   for (const f of Object.keys(p.flags || {})) if (!flagsPoses.has(f)) avert('poids : flag « ' + f + ' » jamais posé', o);
   if (p.exige) compilerCond(p.exige).erreurs.forEach(m => err('poids.exige : ' + m, o));
   if (p.cauchemar && p.seulCauchemar && !flagsPoses.has('cauchemar_' + p.cauchemar)) defautsEnAttente.add(d.id);
+}
+for (const [b, sc] of blessuresLues) if (!blessuresPosees.has(b)) avert('blessure « ' + b + ' » lue mais jamais infligée', ou(scenes[sc]));
+for (const a of Object.values(donnees.aspects)) {
+  if (!a.familles || !a.familles.length) err('aucune famille (donnees/aspects/familles.js)', 'Aspect « ' + a.id + ' »');
+  for (const f of a.familles || []) if (!(f in FAMILLES)) err('famille inconnue « ' + f + ' »', 'Aspect « ' + a.id + ' »');
+}
+for (const d of Object.values(donnees.defauts)) {
+  if (!d.entraves || !d.entraves.length) err('aucune entrave (donnees/defauts/entraves.js)', 'Défaut « ' + d.id + ' »');
+  for (const e of d.entraves || []) if (!(e in ENTRAVES)) err('entrave inconnue « ' + e + ' »', 'Défaut « ' + d.id + ' »');
+}
+/* Combats (@combat) : au moins un choix doit pouvoir blesser ou tuer.
+   Après le Premier Cauchemar, au moins un choix doit dépendre de l'Aspect. */
+const AVANT_ASPECT = /(^|\/)(prologue|cauchemars\/1_|evenements\/ev_(col|nav|prologue|vaudrenne|cloches|mine))/;
+const blesseOuTue = id => { const x = scenes[id]; return !!x && (x.special === 'mort' || x.effets.concat(x.si.flatMap(y => y.effets)).some(e => compilerEffet(e).type === 'blessure')); };
+for (const sc of Object.values(scenes)) {
+  if (!sc.combat) continue;
+  const risque = sc.choix.some(c => [c.cible, c.sinon].some(blesseOuTue) || c.effets.concat(c.effetsOk).some(e => compilerEffet(e).type === 'blessure'));
+  if (!risque) avert('combat sans aucun choix qui blesse ou tue', ou(sc));
+  if (!sc.choix.some(c => ![c.cible, c.sinon].some(t => scenes[t] && scenes[t].special === 'mort') || c.test)) avert('combat où tous les choix tuent', ou(sc));
+  if (!AVANT_ASPECT.test(sc.fichier) && !sc.choix.some(c => atomesCond(c.si).some(a => ['famille', 'aspect', 'atag'].includes(a.type)))) avert('combat sans choix d’Aspect (si famille:…)', ou(sc));
 }
 for (const [f, sc] of flagsLus) if (!flagsPoses.has(f)) avert('flag « ' + f + ' » lu mais jamais posé', ou(scenes[sc]));
 
@@ -192,6 +229,7 @@ function successeurs(id) {
   const sc = scenes[id], res = new Set();
   const ajouter = c => {
     if (!c) return;
+    if (c === '@tirage') { for (const x of sc.tirages) if (scenes[x.cible]) res.add(x.cible); if (sc.suite) res.add(sc.suite); return; }
     if (c === '@retour') {
       const p = contexte[id];
       for (const e of pools[p] || []) res.add(e);
@@ -215,7 +253,7 @@ inaccessibles.forEach(id => err('scène inaccessible', ou(scenes[id])));
 
 // Scènes qui ne peuvent mener à aucune issue (fin ou mort)
 const PRED = Object.fromEntries(ids.map(id => [id, []]));
-for (const id of ids) for (const s2 of SUCC[id]) PRED[s2].push(id);
+for (const id of ids) for (const s2 of SUCC[id]) if (PRED[s2]) PRED[s2].push(id);
 const versIssue = new Set();
 { const pile = ids.filter(id => scenes[id].special === 'fin' || scenes[id].special === 'mort'); while (pile.length) { const id = pile.pop(); if (versIssue.has(id)) continue; versIssue.add(id); pile.push(...PRED[id]); } }
 ids.filter(id => accessibles.has(id) && !versIssue.has(id)).forEach(id => err('impasse : aucune fin ni mort atteignable depuis cette scène', ou(scenes[id])));
@@ -256,6 +294,10 @@ function jouer(politique, { reprise = 0, arret = null } = {}) {
     const sc = scenes[s.scene];
     if (r.type === 'jalon' || r.type === 'fin_acte') { r = moteur.entrer(s, sc.suite, null, { sansTexte: true }); interdits = null; continue; }
     let vis = moteur.choixVisibles(s, sc);
+    if (s.defaut || s.aspect || (s.blessures || []).length) for (const { c, bloque } of moteur.choixAffiches(s, sc)) {
+      if (bloque) { const t = atomesCond(c.bloque.cond).map(a => a.type); if (t.includes('dtag') || t.includes('defaut')) stat.parDefaut = true; else if (t.includes('blessure')) stat.parBlessure = true; }
+      else if (atomesCond(c.si).some(a => a.type === 'famille' || a.type === 'aspect' || a.type === 'atag')) stat.choixAspect = (stat.choixAspect || 0) + 1;
+    }
     if (!vis.length) { stat.incidents.push(sc.id); r = moteur.entrer(s, moteur.suiteParDefaut(sc), null, { sansTexte: true }); continue; }
     if (interdits && interdits.size) { const v2 = vis.filter(c => !interdits.has(c)); if (v2.length) vis = v2; }
     const c = politique(s, sc, vis);
@@ -269,15 +311,17 @@ function jouer(politique, { reprise = 0, arret = null } = {}) {
 const auHasard = (s, sc, vis) => vis[Math.floor(rng() * vis.length)];
 
 titre('Simulation de ' + NB_PARTIES + ' parties au hasard');
-const S = { fins: {}, morts: {}, aspects: {}, defauts: {}, natures: {}, premiers: {}, longueurs: [], evenements: [], vus: new Set(), incidents: {}, introuvables: {}, jalons: {} };
+const S = { bloqueDefaut: 0, bloqueBlessure: 0, choixAspect: [], blesses: 0, fins: {}, morts: {}, aspects: {}, defauts: {}, natures: {}, premiers: {}, longueurs: [], evenements: [], vus: new Set(), incidents: {}, introuvables: {}, jalons: {} };
 let nbFins = 0, nbMorts = 0, nbAutres = 0, avecAspect = 0;
 for (let i = 0; i < NB_PARTIES; i++) {
   const { s, fin, mort, stat } = jouer(auHasard);
+  if (s.aspect) { if (stat.parDefaut) S.bloqueDefaut++; if (stat.parBlessure) S.bloqueBlessure++; S.choixAspect.push(stat.choixAspect || 0); }
+  if ((s.blessures || []).length) S.blesses++;
   if (fin === 'mort') { nbMorts++; S.morts[mort] = (S.morts[mort] || 0) + 1; }
   else if (fin) { nbFins++; S.fins[fin] = (S.fins[fin] || 0) + 1; S.longueurs.push(s.nbScenes); }
   else nbAutres++;
   if (s.aspect) { avecAspect++; S.aspects[s.aspect.id] = (S.aspects[s.aspect.id] || 0) + 1; S.defauts[s.defaut] = (S.defauts[s.defaut] || 0) + 1; S.natures[s.aspect.nature] = (S.natures[s.aspect.nature] || 0) + 1; }
-  for (const k of Object.keys(s.flags)) if (/^cauchemar_/.test(k)) S.premiers[k] = (S.premiers[k] || 0) + 1;
+  { const l = s.lieuxDecouverts.map(x => donnees.lieux[x]).find(x => x && x.monde === 'cauchemar1'); if (l) S.premiers[l.groupe] = (S.premiers[l.groupe] || 0) + 1; }
   for (const j of JALONS) if (s.vus.includes(j)) S.jalons[j] = (S.jalons[j] || 0) + 1;
   S.evenements.push(s.evenements || 0);
   s.vus.forEach(v => S.vus.add(v));
@@ -294,13 +338,18 @@ console.log('\nJalons franchis (ne comptent pas comme fins) :');
 for (const j of JALONS) console.log('  ' + scenes[j].specialArg.padEnd(36) + String(S.jalons[j] || 0).padStart(6) + '  ' + pct(S.jalons[j] || 0, NB_PARTIES));
 console.log('\nMorts les plus fréquentes :');
 tri(S.morts).slice(0, DETAIL ? 99 : 10).forEach(([k, v]) => console.log('  ' + k.padEnd(36) + String(v).padStart(6) + '  ' + pct(v, nbMorts)));
-console.log('\nPremier Cauchemar :');
-tri(S.premiers).filter(([k]) => /^cauchemar_(col|nav)/.test(k)).forEach(([k, v]) => console.log('  ' + k.replace('cauchemar_', '').padEnd(36) + String(v).padStart(6) + '  ' + pct(v, NB_PARTIES)));
+console.log('\nPremier Cauchemar (parties qui y entrent) :');
+tri(S.premiers).forEach(([k, v]) => console.log('  ' + (donnees.cauchemars[k] || k).padEnd(36) + String(v).padStart(6) + '  ' + pct(v, NB_PARTIES)));
 console.log('\nAspects obtenus (' + Object.keys(S.aspects).length + ' / ' + Object.keys(donnees.aspects).length + ', sur ' + avecAspect + ' parties) :');
 console.log('  ' + tri(S.aspects).map(([k, v]) => k + ' ' + pct(v, avecAspect)).join(' · '));
 console.log('\nDéfauts obtenus :');
 console.log('  ' + tri(S.defauts).map(([k, v]) => k + ' ' + pct(v, avecAspect)).join(' · '));
 console.log('Natures : ' + tri(S.natures).map(([k, v]) => k + ' ' + pct(v, avecAspect)).join(' · '));
+console.log('\nAspects et Défauts dans l’histoire (parties avec un Aspect) :');
+console.log('  Choix d’Aspect proposés par partie : ' + stats(S.choixAspect));
+console.log('  Parties où le Défaut a bloqué au moins un choix : ' + pct(S.bloqueDefaut, avecAspect) + ' · une blessure : ' + pct(S.bloqueBlessure, avecAspect) + ' · parties finies avec une blessure : ' + pct(S.blesses, NB_PARTIES));
+console.log('  Choix par famille d’Aspect écrits : ' + Object.keys(FAMILLES).map(f => f + ' ' + (usageFamilles[f] || 0)).join(' · '));
+console.log('  Choix bloqués par entrave de Défaut écrits : ' + Object.keys(ENTRAVES).map(e => e + ' ' + (usageEntraves[e] || 0)).join(' · '));
 console.log('\nLongueur des parties terminées (scènes) : ' + stats(S.longueurs));
 console.log('Événements tirés par partie : ' + stats(S.evenements));
 const jamais = ids.filter(id => !S.vus.has(id));
@@ -321,6 +370,7 @@ const ciblesChoix = (s, c) => {
   const t = []; for (const x of [c.cible, c.sinon]) {
     if (!x) continue;
     if (x === '@retour') { t.push(...(pools[s.pool] || []), s.retour); continue; }
+    if (x === '@tirage') { t.push(...scenes[s.scene].tirages.map(y => y.cible), scenes[s.scene].suite); continue; }
     const m = x.match(/^~(\w+)(?:\*\d+)?>(.+)$/);
     if (m) t.push(...(pools[m[1]] || []), m[2]); else t.push(x);
   }

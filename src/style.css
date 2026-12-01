@@ -74,6 +74,12 @@ body.theme-parchemin #texte p.sort { text-shadow: none; }
 .choix { text-align: left; background: var(--choix); border: 1px solid var(--bord); color: var(--texte); padding: 13px 16px; font-size: calc(var(--taille) * .92); line-height: 1.5; border-radius: 6px; transition: .15s; display: flex; gap: 12px; align-items: baseline; min-height: 52px; }
 .choix:hover:not(:disabled), .choix:focus-visible { border-color: var(--sort); background: var(--choix-survol); outline: none; }
 .choix .ton { font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; border: 1px solid currentColor; flex-shrink: 0; }
+.choix .tete { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.choix .icone { font-size: 13px; opacity: .75; line-height: 1; }
+.choix .corps { display: flex; flex-direction: column; gap: 4px; }
+.choix .raison { font-size: .85em; font-style: italic; color: var(--rouge); }
+.choix.choix-bloque { opacity: .55; cursor: not-allowed; border-style: dashed; }
+.choix.choix-bloque:hover { border-color: var(--bord); background: var(--choix); }
 .ton-prudent { color: #8fb6d9; } .ton-audacieux { color: #e88c5a; } .ton-rusé { color: #c3a0f0; } .ton-compatissant { color: #7fcf8f; } .ton-cruel { color: #e0584a; } .ton-special { color: var(--or); }
 body.theme-parchemin .ton-prudent { color: #2b5c86; } body.theme-parchemin .ton-audacieux { color: #a0461a; } body.theme-parchemin .ton-rusé { color: #6a3fa8; } body.theme-parchemin .ton-compatissant { color: #2f6b3a; }
 .champ-nom { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -157,7 +163,7 @@ body.theme-parchemin .ton-prudent { color: #2b5c86; } body.theme-parchemin .ton-
   #texte { line-height: 1.65; }
   #choix { gap: 9px; margin-top: 16px; }
   .choix { flex-direction: column; gap: 6px; padding: 13px 14px; }
-  .choix .ton { align-self: flex-start; }
+  .choix .tete { align-self: flex-start; }
   .btn { min-width: 0; width: 100%; max-width: 360px; }
   .ecran { padding-bottom: 24px; }
 }

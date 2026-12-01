@@ -6,13 +6,13 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 339 (texte du prototype) | environ 1 200 à 1 300, en version longue |
+| Scènes écrites | 367 (Prologue en version longue, le reste du prototype) | environ 1 200 à 1 300, en version longue |
 | Cauchemars | 7 (2 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
 | Fins (définitives) | 10 | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (93 obtenables, 9 en attente de leur Cauchemar) | environ 100 |
 | Défauts | 31 (29 obtenables, 2 liés au Col et au Lamentation) | environ 30 |
-| Événements tirés au hasard | 49 (12 réserves) | au moins 150 |
+| Événements tirés au hasard | 58 (13 réserves) | au moins 150 |
 | Longueur d'une partie terminée | médiane 120 scènes | 150 à 250 |
 
 ## Étape 1 : terminée
@@ -73,10 +73,16 @@ Ordre de travail conseillé. Pousser après chaque point.
    - Compteurs prévus pour les réécritures : `peur`, `solitude`, `cruaute`, `trahison`, `sacrifice` (en plus de `mensonge`).
    - « Dette de Sang » passe de 66 % à 6 % des parties au hasard. Aucun Défaut ne dépasse 10 % (avertissement au-delà de 20 %). Les 31 sont trouvés par la recherche ciblée.
    - Corrigé au passage : les accords `{|e}` dans les noms de capacités et dans les Défauts n'étaient pas appliqués dans le panneau et le bilan.
-4. [ ] **Prologue réécrit** en version longue.
-   - Il comprend les 4 origines, la voix, le poste de police et Sunny, et le Centre de confinement.
-   - Il ajoute une réserve `prologue` d'événements.
-   - L'image avant le sommeil oriente le Premier Cauchemar : une nouvelle scène de tirage écarte certains Cauchemars selon les choix, puis tire au sort.
+4. [x] **Prologue réécrit** en version longue (`histoire/prologue.txt`, réserve `histoire/evenements/ev_prologue.txt`).
+   - Par partie : début d'origine, suite d'origine, 2 événements, la voix, une branche (police, cachette, adieu, archives), le poste, Sunny, le transfert, le Centre, l'image, le tirage : 12 à 15 scènes.
+   - Réserve `prologue` : 9 événements, dont 3 combats (la brèche, la salle d'armes du Clan, la revanche de Dax). Combat aussi sur la branche « cachette » (la chose de l'immeuble).
+   - Blessures du Prologue (griffures, morsure, côtes, main foulée) : elles bloquent certains choix, puis sont soignées au Centre (flag `cicatrice`).
+   - L'image avant le sommeil (5 images) oriente le tirage : `p_sombrer` garde 2 ou 3 Cauchemars selon l'image, l'origine et les affinités. `vau_01`, `clo_01` et `mine_01` sont en attente.
+4 bis. [x] **Les Aspects et les Défauts comptent dans les choix** (demande de l'utilisateur).
+   - Décisions : blessures nommées (sans jauge) ; familles d'Aspects + textes propres aux boss ; Défauts qui bloquent des choix (affichés grisés avec la raison) ou coûtent ; icônes discrètes ⚔ ✦ ⛓ 🩸.
+   - Moteur : `@combat`, `bloque cond :: raison`, effets `blessure` et `guerit`, conditions `famille:`, `defaut:`, `dtag:`, `blessure:`. Familles dans `donnees/aspects/familles.js`, entraves dans `donnees/defauts/entraves.js`.
+   - Validateur : chaque combat doit pouvoir blesser ou tuer et, après le Premier Cauchemar, proposer un choix d'Aspect. Statistiques : choix d'Aspect par partie, parties où le Défaut a bloqué un choix, usage de chaque famille et entrave.
+   - [ ] Reste à faire : ajouter combats, choix d'Aspect et entraves aux actes II à VIII existants (en cours), puis dans chaque Cauchemar écrit.
 5. [ ] **5 Premiers Cauchemars** en version longue, de 28 à 35 scènes par partie chacun, avec leur réserve d'événements, leurs morts, au moins un secret (nature rare ou divine) et **une fin définitive** (le héros reste dans le Cauchemar) :
    - Col des Mille Lames : à réécrire (`histoire/cauchemars/1_col.txt`) ;
    - Lamentation : à réécrire (`1_lamentation.txt`) ;

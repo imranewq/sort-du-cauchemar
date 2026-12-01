@@ -1,137 +1,359 @@
 # =====================================================================
-# PROLOGUE — La vie d'avant
-# (repris du prototype ; sera réécrit et enrichi à l'étape 2)
+# PROLOGUE — La vie d'avant (version longue, étape 2)
+# Par partie : début d'origine, suite d'origine, 2 événements (réserve
+# « prologue »), la voix, une branche, le poste de police et Sunny, le
+# transfert, le Centre, l'image avant le sommeil, puis le tirage du
+# Premier Cauchemar (p_sombrer, « -> @tirage »).
 # =====================================================================
+
+# ---------------------------------------------------------------------
+# ORIGINE : LES PÉRIPHÉRIES
+# ---------------------------------------------------------------------
 
 === p_debut_peripherie
 @lieu peripherie
 @acte prologue
 @journal Les Périphéries | Une journée ordinaire, donc mauvaise.
-La pluie des Périphéries n'est pas de l'eau. C'est un mélange tiède de suie, de produits chimiques et de mauvaises nouvelles, et elle tombe sur toi depuis que tu es né{|e}.
-Ce matin, la file devant le centre de distribution s'étire sur trois rues. Devant toi, un gamin d'une dizaine d'années serre sa carte de rationnement comme une relique. Derrière toi, deux types trop larges pour leur blouson parlent un peu trop fort de « se servir directement ».
-Tu as faim. Tu as toujours faim. C'est le seul héritage que les Périphéries distribuent généreusement.
-* prudent | Garder la tête basse et attendre ton tour. -> p_voix ; aff survie+2
-* compatissant | Souffler au gamin de filer avant que ça tourne mal. -> p_voix ; aff compassion+2 courage+1 ; flag gamin_sauve
-* rusé | Profiter de la bagarre qui s'annonce pour remonter la file. -> p_voix ; aff ruse+2 ambition+1
-* cruel | Prendre la carte du gamin. Il apprendra plus vite que toi. -> p_voix ; aff cruaute+2 survie+1 ; flag carte_volee
+La pluie des Périphéries n'est pas de l'eau. C'est un mélange tiède de suie, de produits chimiques et de mauvaises nouvelles, et elle tombe sur toi depuis que tu es né{|e}. Elle laisse des traînées grises sur les murs, sur les visages, sur les vitres des rares fenêtres qui ont encore des vitres.
+Ce matin, la file devant le centre de distribution s'étire sur trois rues. Les gens attendent sans parler, épaule contre épaule, avec cette patience particulière de ceux qui savent qu'il n'y aura pas assez pour tout le monde. Au-dessus de la porte, un écran fêlé répète la même annonce en boucle : « Rations réduites de quinze pour cent jusqu'à nouvel ordre. Le gouvernement remercie les citoyens pour leur discipline. »
+Personne ne lève les yeux vers l'écran. Tout le monde a déjà fait le calcul.
+---
+Devant toi, un gamin d'une dizaine d'années serre sa carte de rationnement à deux mains, comme une relique. Il porte un blouson d'adulte dont les manches pendent jusqu'à ses genoux, et il se retourne toutes les dix secondes pour vérifier que la file ne l'a pas oublié. Sa carte est neuve. Une carte neuve, dans les Périphéries, ça veut dire que quelqu'un est mort récemment, et que le gamin a hérité de la part.
+Derrière toi, deux types trop larges pour leurs blousons parlent un peu trop fort. Ils parlent de « se servir directement », de la porte de derrière, du garde qui ne sera pas là avant midi. L'un d'eux regarde le gamin. Pas son visage : ses mains. Sa carte.
+Tu connais ce regard. Tu l'as vu cent fois. Tu l'as peut-être même eu.
+---
+Un peu plus loin, sous l'auvent rouillé du marché, la vieille Nan touille sa marmite de bouillon. Elle t'a vu{|e}. Elle te voit toujours. Elle te fait un petit signe du menton qui veut dire « pas maintenant », ou peut-être « fais attention », avec Nan on ne sait jamais.
+Tu as faim. Tu as toujours faim. C'est le seul héritage que les Périphéries distribuent généreusement. Ton estomac se tord, et la file n'avance pas, et les deux types derrière toi se rapprochent du gamin d'un pas, puis d'un autre.
+Dans dix secondes, quelque chose va se passer. Il te reste à décider de quel côté de ce quelque chose tu veux te trouver.
+* prudent | Garder la tête basse et attendre ton tour. Ce n'est pas ton combat. -> p_peri_soir ; aff survie+2 ; flag peri_attente
+* compatissant | Souffler au gamin de filer avant que ça tourne mal. -> p_peri_soir ; aff compassion+2 courage+1 ; flag gamin_sauve
+* rusé | Profiter de la bagarre qui s'annonce pour remonter la file. -> p_peri_soir ; aff ruse+2 ambition+1 ; flag peri_file
+* cruel | Prendre la carte du gamin avant eux. Il apprendra plus vite que toi. -> p_peri_soir ; aff cruaute+2 survie+1 ; flag carte_volee ; compte cruaute+1
+
+=== p_peri_soir
+@lieu peripherie
+@journal Le soir aux Périphéries | Un homme des Crocs t'a proposé du travail.
+?flag:peri_attente :: Tu n'as pas bougé. Les deux types ont arraché la carte au gamin, il a crié, puis il n'a plus crié parce que l'un d'eux l'a frappé à la tempe. La file s'est écartée autour de lui comme l'eau autour d'une pierre, puis elle s'est refermée. Tu as eu ta ration. Elle avait le goût de toutes les autres.
+?flag:gamin_sauve :: Tu t'es penché{|e} vers le gamin et tu lui as dit deux mots, pas plus : « Cours. Maintenant. » Il t'a regardé{|e} une demi-seconde, puis il a couru. L'un des deux types t'a fixé{|e} longtemps après, comme on retient un visage. Tu as eu ta ration quand même. Tu ne sais pas si le gamin a eu la sienne.
+?flag:peri_file :: La bagarre a éclaté, comme prévu. Pendant que tout le monde regardait le gamin rouler dans la boue, tu as glissé le long du mur et gagné vingt places. Tu as eu ta ration avant midi. Tu as évité de te retourner.
+?flag:carte_volee :: Ta main a été plus rapide que la leur. La carte a quitté les doigts du gamin, et le gamin a levé vers toi des yeux qui ne comprenaient pas encore. Les deux types ont ri, un peu impressionnés. Tu as eu deux rations. La deuxième n'avait le goût de rien.
+Le soir tombe sur les Périphéries comme un couvercle. Tu rentres par le Canal, là où les maisons sont faites de tôle et de promesses non tenues, et tu manges assis{|e} sur le toit de ta cabane en regardant les lumières de la ville centrale, loin, de l'autre côté des grands murs.
+---
+Un homme t'attend en bas. Tu le connais de vue : Corso, des Crocs, la bande qui tient le Canal. Il a une dent en métal et une voix douce, ce qui est toujours mauvais signe.
+« On cherche des jambes jeunes », dit-il. « Des paquets à porter jusqu'à la brèche, de l'autre côté du mur extérieur. Pas loin. Une heure aller-retour. Trois rations par voyage. »
+Trois rations. C'est plus que ce que tu gagnes en une semaine. Et tout le monde sait ce qu'il y a de l'autre côté du mur extérieur : rien, et beaucoup de choses qui mangent ce rien.
+« Réfléchis pas trop », ajoute Corso. « Ceux qui réfléchissent trop finissent par avoir faim. »
+* prudent | Refuser poliment. Personne ne revient vieux de la brèche. -> ~prologue*2>p_voix ; aff survie+2 ; flag peri_refus
+* audacieux | Accepter. Trois rations, c'est trois jours de vie. -> ~prologue*2>p_voix ; aff ambition+2 courage+1 ; flag peri_corso ; rel Corso+10 allié "Un homme des Crocs, qui t'a donné du travail."
+* rusé | Faire semblant d'hésiter, pour qu'il t'explique où se trouve la brèche. -> ~prologue*2>p_voix ; aff ruse+2 curiosite+1 ; flag breche_connue ; compte mensonge+1
+* compatissant | Lui demander ce qui est arrivé au dernier qui a fait ce travail. -> ~prologue*2>p_voix ; aff compassion+1 curiosite+1 ; flag peri_question
+
+# ---------------------------------------------------------------------
+# ORIGINE : LES QUARTIERS CENTRAUX
+# ---------------------------------------------------------------------
 
 === p_debut_ville
 @lieu ville
 @acte prologue
 @journal Les quartiers centraux | Un appartement trop petit, un avenir trop étroit.
-Ton appartement fait vingt-deux mètres carrés et ta mère les appelle « notre chance ». Elle part avant l'aube, ton père rentre après minuit. Entre les deux, il y a toi, une table pliante et l'écran du salon qui ne s'éteint jamais.
-Ce matin, l'écran montre un Éveillé en armure blanche qui sourit devant une Porte refermée. Le présentateur parle de héros. Le bandeau, en bas, compte les morts de la nuit en plus petit.
-Au lycée, l'examen d'orientation commence dans une heure. Ton voisin de table t'a proposé les réponses contre la moitié de tes rations du mois.
-* prudent | Refuser et réviser une dernière fois. -> p_voix ; aff survie+1 loyaute+1
-* rusé | Accepter, puis trouver un moyen de ne jamais payer. -> p_voix ; aff ruse+2 ; compte mensonge+1
-* audacieux | Le dénoncer au surveillant. Les règles sont les règles. -> p_voix ; aff ambition+2 cruaute+1
-* compatissant | Lui demander pourquoi il a besoin de rations à ce point. -> p_voix ; aff compassion+2 curiosite+1
+Ton appartement fait vingt-deux mètres carrés, et ta mère les appelle « notre chance ». Elle a raison, d'une certaine façon. Dans les quartiers centraux, on a l'eau tous les jours, l'électricité presque tous les jours, et des murs assez épais pour ne pas entendre les voisins mourir. Ce n'est pas rien.
+Elle part avant l'aube, pour l'usine de filtres. Ton père rentre après minuit, de l'entrepôt où il compte des caisses qu'il n'a pas le droit d'ouvrir. Entre les deux, il y a toi, une table pliante, un matelas qu'on roule contre le mur le matin, et l'écran du salon qui ne s'éteint jamais.
+---
+Ce matin, l'écran montre un Éveillé en armure blanche qui sourit devant une Porte refermée. Derrière lui, un quartier entier fume encore. Le présentateur parle de héros, de courage, de la grandeur de ceux que le Sort a choisis. Le bandeau, en bas, compte les morts de la nuit, en plus petit, en défilant vite.
+Tu connais les chiffres par cœur. Un adolescent sur quelques milliers est touché par le Sort. La plupart meurent pendant leur Premier Cauchemar. Ceux qui reviennent deviennent des Éveillés, et les Éveillés ont des appartements de deux cents mètres carrés et des noms qu'on prononce à la télévision.
+Ta mère, en enfilant son manteau, éteint le son. « Ne regarde pas ça. Ça te met des idées dans la tête. » Elle t'embrasse le front, du bout des lèvres, comme on vérifie la température d'un enfant. Puis elle part.
+---
+Au lycée, l'examen d'orientation commence dans une heure. C'est l'examen qui décide de tout : l'usine, l'entrepôt, ou l'un des rares postes d'administration qui permettent de garder l'appartement quand les parents ne peuvent plus travailler. Tu as révisé jusqu'à trois heures du matin. Tu n'es pas sûr{|e} que ça suffise.
+Devant les grilles, Milo, ton voisin de table, t'attrape par la manche. Il a des cernes violets et une liasse de papier pliée dans la paume.
+« Les réponses », souffle-t-il. « Les vraies. Mon cousin travaille au rectorat. La moitié de tes rations du mois, et elles sont à toi. »
+Il ne te regarde pas dans les yeux. Il regarde par-dessus ton épaule, vers le surveillant qui approche.
+* prudent | Refuser et réviser une dernière fois. -> p_ville_examen ; aff survie+1 loyaute+1 ; flag ville_refus
+* rusé | Accepter, puis trouver un moyen de ne jamais payer. -> p_ville_examen ; aff ruse+2 ; compte mensonge+1 ; flag ville_triche
+* cruel | Le dénoncer au surveillant. Les règles sont les règles, et ça fera une place de plus. -> p_ville_examen ; aff ambition+2 cruaute+1 ; flag ville_denonce ; compte trahison+1
+* compatissant | Lui demander pourquoi il a besoin de rations à ce point. -> p_ville_examen ; aff compassion+2 curiosite+1 ; flag ville_question
+
+=== p_ville_examen
+@lieu ville
+@journal L'examen | L'examen d'orientation a décidé de ton avenir. Pour l'instant.
+?flag:ville_refus :: Tu secoues la tête. Milo hausse les épaules et va proposer sa liasse à quelqu'un d'autre. Tu passes la dernière heure assis{|e} sur les marches, à relire des formules qui glissent hors de ta tête dès que tu les quittes des yeux.
+?flag:ville_triche :: Tu prends la liasse en souriant. Tu promets de payer à la fin du mois. Tu sais déjà que tu ne le feras pas, et Milo le sait peut-être aussi, mais il a trop besoin d'y croire.
+?flag:ville_denonce :: Tu lèves la main vers le surveillant. Ça va très vite. Milo est emmené par le col, sa liasse confisquée. En passant devant toi, il ne dit rien. Il te regarde seulement, et son regard est pire qu'une insulte.
+?flag:ville_question :: Milo te regarde comme si tu lui avais demandé de se déshabiller. Puis il lâche, très vite : « Ma sœur. Elle tousse depuis un mois. Les médicaments coûtent plus que ce que mon père gagne. » Il range sa liasse. Il ne te la propose plus. Il va la vendre à quelqu'un qui ne pose pas de questions.
+La salle d'examen sent la sueur froide et le désinfectant. Quatre heures. Des questions de calcul, de logique, d'éthique civique (« Un Éveillé vous demande de lui céder votre place dans une file d'évacuation. Que faites-vous ? »). Quand tu poses ton crayon, ta main tremble.
+---
+Les résultats tombent le soir même, sur ton terminal. Tu les lis trois fois.
+?flag:ville_triche :: Les réponses étaient fausses. Toutes. Le cousin de Milo n'existait pas, ou alors il s'est bien moqué de lui. Ton score est catastrophique. Orientation : usine de recyclage, secteur Est, dès le mois prochain.
+?!flag:ville_triche :: Ton score est correct. Pas brillant : correct. Orientation : entrepôt de stockage, secteur Est, comme ton père. Dans trente ans, tu compteras toi aussi des caisses que tu n'as pas le droit d'ouvrir.
+Ton père rentre à minuit et demi. Il lit le résultat par-dessus ton épaule. Il ne dit rien pendant longtemps. Puis il pose une main sur ta nuque, lourde et chaude, et dit : « C'est un travail honnête. »
+C'est la phrase la plus triste que tu aies jamais entendue.
+* prudent | Accepter. C'est une vie. Ce n'est pas rien, une vie. -> ~prologue*2>p_voix ; aff survie+1 loyaute+2 ; flag ville_accepte
+* audacieux | Jurer, en silence, que tu ne finiras pas comme lui. -> ~prologue*2>p_voix ; aff ambition+2 courage+1 ; flag ville_jure
+* rusé | Chercher dans le règlement un moyen de contester le résultat. -> ~prologue*2>p_voix ; aff ruse+1 curiosite+2 ; flag ville_conteste
+* compatissant | Lui demander ce qu'il voulait faire, lui, à ton âge. -> ~prologue*2>p_voix ; aff compassion+2 ; flag ville_pere
+
+# ---------------------------------------------------------------------
+# ORIGINE : L'ORPHELINAT
+# ---------------------------------------------------------------------
 
 === p_debut_orphelinat
 @lieu orphelinat
 @acte prologue
 @journal L'Orphelinat n° 9 | Des dortoirs gris et des règles plus grises encore.
-À l'Orphelinat d'État n° 9, la cloche sonne à cinq heures et la matrone Vera compte les lits comme on compte des pièces. Il en manque toujours un ou deux. Personne ne pose de questions.
-Ce matin, Dax et sa bande réclament « la taxe » au petit Tomas : son unique paire de chaussettes sèches. Tomas te regarde. Tout le monde te regarde, en fait, parce que tu es l'aîn{é|ée} du dortoir et que c'est à toi de décider si l'hiver sera supportable.
-* audacieux | T'interposer. Dax a besoin d'une leçon. -> p_voix ; aff courage+2 compassion+1 ; rel Dax-10 ennemi "Le petit tyran du dortoir."
-* rusé | Proposer à Dax un meilleur marché, qui t'arrange surtout toi. -> p_voix ; aff ruse+2 ambition+1
-* prudent | Ne pas t'en mêler. Survivre, c'est choisir ses combats. -> p_voix ; aff survie+2
-* cruel | Rejoindre Dax. Mieux vaut percevoir la taxe que la payer. -> p_voix ; aff cruaute+2 ambition+1 ; rel Dax+10 allié "Un associé, faute de mieux."
+À l'Orphelinat d'État n° 9, la cloche sonne à cinq heures, et la matrone Vera compte les lits comme on compte des pièces. Elle passe entre les rangées avec sa lampe et son registre, et elle coche. Un trait pour un enfant. Une croix pour un lit vide.
+Il y a toujours une croix ou deux. Un enfant qui s'est enfui. Un enfant qui est tombé malade. Un enfant qui, une nuit, s'est endormi et que des hommes en gris sont venus chercher avant le réveil. Personne ne pose de questions. Les questions, à l'Orphelinat n° 9, sont une façon de se faire remarquer, et se faire remarquer est une façon de disparaître.
+---
+Ce matin, il fait si froid que l'eau du broc a gelé. Les plus petits dorment à deux par lit pour se tenir chaud. Ils n'en ont pas le droit, mais Vera ne dit rien tant qu'ils sont séparés quand elle passe.
+Au fond du dortoir, Dax et sa bande réclament « la taxe » au petit Tomas. Dax a quatorze ans, des poings comme des pierres et une intelligence qui ne sert qu'à trouver ce qui fait mal. La taxe, aujourd'hui, c'est l'unique paire de chaussettes sèches de Tomas, celle qu'il cache sous son matelas depuis une semaine.
+Tomas a huit ans. Il serre ses chaussettes contre sa poitrine et il ne pleure pas, parce qu'il a appris que pleurer double la taxe.
+---
+Tomas te regarde. Tout le monde te regarde, en fait. Tu es l'aîn{é|ée} du dortoir. Dans quelques mois, tu auras l'âge de partir, avec une valise en carton et une adresse de foyer pour travailleurs. D'ici là, c'est à toi de décider si l'hiver sera supportable pour les autres, ou seulement pour toi.
+Dax suit le regard de Tomas jusqu'à toi. Il sourit. « Quoi ? Tu veux payer à sa place ? »
+Le froid te mord les doigts. Dans le couloir, tu entends les pas de Vera, encore loin.
+* audacieux | T'interposer. Dax a besoin d'une leçon. -> p_orph_nuit ; aff courage+2 compassion+1 ; rel Dax-10 ennemi "Le petit tyran du dortoir." ; flag orph_interpose
+* rusé | Proposer à Dax un meilleur marché, qui t'arrange surtout toi. -> p_orph_nuit ; aff ruse+2 ambition+1 ; flag orph_marche
+* prudent | Ne pas t'en mêler. Survivre, c'est choisir ses combats. -> p_orph_nuit ; aff survie+2 ; flag orph_retrait ; compte solitude+1
+* cruel | Rejoindre Dax. Mieux vaut percevoir la taxe que la payer. -> p_orph_nuit ; aff cruaute+2 ambition+1 ; rel Dax+10 allié "Un associé, faute de mieux." ; flag orph_dax ; compte cruaute+1
+
+=== p_orph_nuit
+@lieu orphelinat
+@journal Le registre de Vera | Tu as vu ce que la matrone note la nuit.
+?flag:orph_interpose :: Tu as attrapé le poignet de Dax avant qu'il touche Tomas. Il t'a frappé{|e} au ventre, tu l'as frappé au nez, et vous avez roulé sur le sol glacé jusqu'à ce que Vera arrive. Elle vous a privés de soupe tous les deux. Tomas a gardé ses chaussettes. Ce soir, il t'a glissé un morceau de pain qu'il avait caché, sans un mot.
+?flag:orph_marche :: Tu as proposé à Dax mieux que des chaussettes : l'heure à laquelle la cuisinière laisse la réserve ouverte. Il a accepté. Tomas a gardé ses chaussettes, la réserve a perdu un sac de biscuits, et toi, tu as gagné un associé qui te doit quelque chose. Ou qui croit que tu lui dois quelque chose. Avec Dax, c'est pareil.
+?flag:orph_retrait :: Tu as tourné le dos. Tu as entendu Tomas, derrière toi, qui ne pleurait pas. Ce soir, il dort avec les pieds nus contre le mur, et il ne te regarde plus.
+?flag:orph_dax :: Tu as pris les chaussettes toi-même, des mains de Tomas. C'était plus rapide. Dax t'a donné une tape dans le dos. Tomas t'a regardé{|e} comme on regarde un mur qui s'effondre. Ce soir, tu as les pieds au chaud. Tu as du mal à dormir quand même.
+---
+Vers minuit, tu entends quelque chose. Un gémissement, au bout de la rangée. C'est Lina, une fille de douze ans, qui s'agite dans son sommeil. Elle transpire. Elle parle avec une voix qui n'est pas tout à fait la sienne, des mots qui ressemblent à une langue étrangère.
+La porte s'ouvre. Vera entre, sans lampe. Elle regarde Lina longtemps. Puis elle sort son registre, et elle trace une croix, déjà, à côté d'un nom encore vivant. Elle repart vers son bureau d'un pas pressé. Tu entends le téléphone. Tu entends sa voix, basse : « Oui. Une de plus. Avant l'aube, s'il vous plaît. »
+Le registre est resté sur la table du couloir, ouvert. La porte du bureau est fermée.
+* audacieux | Lire le registre. Tu veux savoir combien de croix il y a eu. -> ~prologue*2>p_voix ; aff curiosite+2 courage+1 ; flag orph_registre
+* compatissant | Aller tenir la main de Lina jusqu'à ce qu'ils viennent la chercher. -> ~prologue*2>p_voix ; aff compassion+2 loyaute+1 ; flag orph_lina
+* prudent | Retourner te coucher. Ce qui arrive à Lina arrive à tout le monde, un jour. -> ~prologue*2>p_voix ; aff survie+2 ; flag orph_dort ; compte peur+1
+* rusé | Écouter à la porte du bureau. Les adultes disent la vérité quand ils pensent être seuls. -> ~prologue*2>p_voix ; aff ruse+2 curiosite+1 ; flag orph_ecoute
+
+# ---------------------------------------------------------------------
+# ORIGINE : FAMILLE VASSALE D'UN CLAN
+# ---------------------------------------------------------------------
 
 === p_debut_vassal
 @lieu quartier_haut
 @acte prologue
 @journal Les Hauts-Quartiers | Le confort, et le poids des attentes.
-Ta famille sert un Clan Héritier depuis trois générations. Cela vous donne une maison chauffée, des repas réguliers et le droit de baisser les yeux quand un membre du Clan passe dans le couloir.
-Aujourd'hui, c'est l'héritier cadet qui passe. Il a ton âge, des yeux de verre et une cruauté qui s'ennuie. Il renverse ton plateau, pour voir. Puis il attend, pour voir encore.
-Tes parents t'ont appris une règle : ne jamais donner au Clan une raison de se souvenir de ton nom.
-* prudent | Ramasser en silence et t'excuser. -> p_voix ; aff survie+1 loyaute+2
-* audacieux | Le regarder dans les yeux sans ramasser. -> p_voix ; aff courage+2 ambition+1 ; rel Héritier-15 ennemi "L'héritier cadet du Clan servi par ta famille."
-* rusé | Sourire, ramasser, et retenir chaque détail de lui. Un jour. -> p_voix ; aff ruse+2 ambition+1
-* compatissant | Lui demander, très bas, ce qui ne va pas chez lui. -> p_voix ; aff compassion+1 curiosite+2
+Ta famille sert un Clan Héritier depuis trois générations. Ton arrière-grand-père a porté le bouclier d'un Maître pendant la Première Guerre des Portes. Ton grand-père a géré les comptes du domaine. Ton père gère aujourd'hui la maison de la branche cadette, et ta mère enseigne les bonnes manières aux enfants des autres familles vassales.
+Cela vous donne une maison chauffée, des repas réguliers, des vêtements qui ont été cousus pour vous, et le droit de baisser les yeux quand un membre du Clan passe dans le couloir. Tu as appris à le faire avant d'apprendre à lire.
+---
+La règle de la maison est simple, et ta mère te l'a répétée chaque soir de ton enfance, en remontant ta couverture : ne jamais donner au Clan une raison de se souvenir de ton nom. Pas en bien, pas en mal. Les vassaux dont on se souvient finissent toujours par servir à quelque chose, et ce quelque chose n'est jamais ce qu'ils auraient choisi.
+Aujourd'hui, tu sers le thé dans le salon d'hiver de la branche cadette, parce que la servante habituelle est malade. Les murs sont couverts de tapisseries qui montrent des Éveillés en armure combattant des monstres. Sur l'une d'elles, un ancêtre du Clan tient la tête d'une créature à trois mâchoires. Le fil rouge du sang a été brodé avec un soin amoureux.
+---
+L'héritier cadet entre seul. Il a ton âge, des yeux de verre et une cruauté qui s'ennuie. Dans six mois, il partira pour son Premier Cauchemar, préparé depuis l'enfance par des maîtres d'armes et des Souvenirs de famille. Il le sait. Tout le monde le sait. C'est pour ça qu'il s'ennuie.
+Il te regarde servir. Puis, d'un geste paresseux du revers de la main, il renverse ton plateau. La théière se brise. Le thé bouillant éclabousse tes chaussures, le tapis, l'ourlet de ta veste. Il ne dit rien. Il attend, pour voir.
+Puis il attend encore, pour voir encore.
+Tu sens la brûlure sur ta cheville. Tu entends, très loin dans ta mémoire, la voix de ta mère : jamais de raison de se souvenir de ton nom.
+* prudent | Ramasser en silence et t'excuser. -> p_vassal_reception ; aff survie+1 loyaute+2 ; flag vassal_ramasse
+* audacieux | Le regarder dans les yeux sans ramasser. -> p_vassal_reception ; aff courage+2 ambition+1 ; rel Héritier-15 ennemi "L'héritier cadet du Clan servi par ta famille." ; flag vassal_regard
+* rusé | Sourire, ramasser, et retenir chaque détail de lui. Un jour. -> p_vassal_reception ; aff ruse+2 ambition+1 ; flag vassal_retient
+* compatissant | Lui demander, très bas, ce qui ne va pas chez lui. -> p_vassal_reception ; aff compassion+1 curiosite+2 ; flag vassal_question ; rel Héritier+5 "L'héritier cadet. Tu lui as posé une question qu'on ne lui pose jamais."
+
+=== p_vassal_reception
+@lieu quartier_haut
+@journal La réception | Un Éveillé du Clan est revenu de son Premier Cauchemar.
+?flag:vassal_ramasse :: Tu t'es agenouillé{|e} dans le thé brûlant. Tu as ramassé chaque éclat de porcelaine, tu as dit pardon trois fois, et il est parti en bâillant. Ta cheville a enflé pendant la journée. Ta mère l'a bandée sans rien demander. Elle a seulement dit : « Bien. »
+?flag:vassal_regard :: Tu ne t'es pas baissé{|e}. Vous vous êtes regardés pendant un temps qui a duré une éternité, puis il a souri, d'un sourire sans joie, et il est sorti. Le soir, ton père a reçu une lettre du majordome du Clan. Il l'a lue deux fois, puis il l'a brûlée, et il ne t'a pas parlé de toute la soirée.
+?flag:vassal_retient :: Tu as souri et ramassé. Tu as retenu la bague à son petit doigt, qu'il tourne quand il s'ennuie. Le tic de sa paupière gauche. Le fait qu'il ait regardé la porte avant de renverser le plateau, pour vérifier que personne ne le voyait. Un garçon qui vérifie qu'on ne le voit pas a des choses à cacher.
+?flag:vassal_question :: Il s'est figé. Personne ne lui avait jamais posé cette question, visiblement. Pendant une seconde, ses yeux de verre se sont fendus, et tu as vu quelque chose dedans, de la peur peut-être. Puis il a ri, très fort, et il est sorti. Tu ne sais pas si tu viens de te faire un ennemi ou autre chose.
+Le soir, le Clan donne une réception. Une cousine de la branche aînée est revenue de son Premier Cauchemar il y a trois jours, avec un Aspect que les invités se chuchotent derrière leurs verres. Toute la maison est réquisitionnée. Tu portes des plateaux entre des gens qui ne te voient pas.
+---
+À minuit, la cousine fait une démonstration, au milieu du grand salon. Elle a dix-sept ans et un visage encore marqué par quelque chose que personne ne lui demande de raconter. Elle lève la main. L'air au-dessus de sa paume se met à brûler d'une flamme sans fumée, blanche, qui ne chauffe pas les visages mais fait trembler tous les verres. Les invités applaudissent.
+Toi, tu regardes ses yeux. Ils ne sourient pas. Ils regardent quelque chose de très loin, derrière les murs, derrière la ville, et ce qu'ils voient leur fait peur.
+Plus tard, dans le couloir des cuisines, tu la croises seule. Elle est assise par terre, les genoux contre la poitrine, et elle tremble. Elle lève les yeux vers toi. Tu es un{|e} vassal{|e}. Tu n'existes pas. C'est peut-être pour ça qu'elle parle.
+« Ne laisse jamais le Sort te trouver », souffle-t-elle. « Jamais. »
+* compatissant | T'asseoir près d'elle sans rien dire, jusqu'à ce qu'elle arrête de trembler. -> ~prologue*2>p_voix ; aff compassion+2 ; flag vassal_cousine
+* audacieux | Lui demander ce qu'elle a vu là-bas. -> ~prologue*2>p_voix ; aff curiosite+2 courage+1 ; flag vassal_demande
+* prudent | T'éloigner. Une Éveillée du Clan qui pleure, c'est le genre de chose dont on se souvient. -> ~prologue*2>p_voix ; aff survie+1 loyaute+1 ; flag vassal_eloigne
+* rusé | Lui apporter un verre, et retenir tout ce qu'elle dira. -> ~prologue*2>p_voix ; aff ruse+2 ambition+1 ; flag vassal_secret
+
+# ---------------------------------------------------------------------
+# LA VOIX
+# ---------------------------------------------------------------------
 
 === p_voix
 @lieu ?
 @journal La première voix | Quelque chose t'a parlé au bord du sommeil.
-La journée se termine comme elles se terminent toutes : mal, mais pas encore assez mal pour être mémorable.
-?flag:gamin_sauve :: Tu repenses au gamin de la file. Il a couru. Tu ne sauras jamais s'il a couru assez vite.
-?flag:carte_volee :: La carte volée pèse dans ta poche. Les rations avaient un goût de rien. Tu t'attendais à pire. C'est peut-être ça, le pire.
-Cette nuit-là, au moment précis où tu glisses dans le sommeil, quelqu'un parle. Pas dans la pièce. Pas dans ta tête non plus. Quelque part entre les deux, dans un endroit dont tu ignorais l'existence.
+Les jours suivants se ressemblent, comme ils se ressemblent tous : mal, mais pas encore assez mal pour être mémorables.
+?flag:peri_refus :: Corso n'est pas revenu te voir. Tu as appris par la vieille Nan qu'un garçon du Canal avait pris le travail à ta place. On ne l'a plus revu après le deuxième voyage.
+?flag:peri_corso :: Tu as porté les paquets de Corso jusqu'à la brèche. Tu as eu tes rations. Tu as aussi rapporté, collée à tes semelles, une boue grise qui ne ressemble à aucune boue de la ville, et tu as frotté tes chaussures pendant une heure sans arriver à t'en débarrasser.
+?flag:breche_connue :: Tu sais maintenant où se trouve la brèche : un ancien collecteur d'eau, sous le marché aux ferrailles, que les Crocs gardent avec deux hommes et un chien. Tu ne sais pas encore pourquoi tu as voulu le savoir.
+?flag:peri_question :: Corso t'a regardé{|e} longtemps, puis il a répondu : « Il a trop réfléchi. » Il est parti sans insister. Tu as entendu dire, plus tard, qu'il avait trouvé quelqu'un de moins curieux.
+?flag:ville_accepte :: Tu as rangé ta lettre d'orientation dans le tiroir de la table pliante. Ta mère l'a lue, l'a pliée, et t'a dit qu'au moins, l'entrepôt était chauffé.
+?flag:ville_jure :: Tu as recopié, sur la dernière page d'un cahier, la liste des Éveillés dont on parle à l'écran. Tu ne sais pas pourquoi. Pour te souvenir qu'il existe d'autres vies, peut-être.
+?flag:ville_conteste :: Tu as trouvé l'article du règlement. Quarante pages, trois formulaires, un délai de six mois et des frais de dossier égaux à deux mois de rations. Tu as rempli le premier formulaire quand même.
+?flag:ville_pere :: Ton père a ri, un petit rire fatigué. « Pilote », a-t-il dit. « Je voulais piloter des transports entre les villes. Avant que les routes ferment. » C'est la plus longue conversation que vous ayez eue depuis des années.
+?flag:orph_registre :: Dans le registre de Vera, tu as compté quarante-trois croix en six ans. À côté de certaines, une même mention, écrite au crayon : « Sort. Emmené{|e} avant l'aube. » Aucune n'est revenue.
+?flag:orph_lina :: Tu as tenu la main de Lina jusqu'à quatre heures du matin. Les hommes en gris sont venus, polis, rapides. L'un d'eux t'a regardé{|e} un peu trop longtemps, comme on regarde quelqu'un qu'on reviendra peut-être chercher.
+?flag:orph_dort :: Tu as fait semblant de dormir pendant qu'on emportait Lina. Au matin, son lit était fait au carré, et Vera avait déjà donné sa couverture à un autre.
+?flag:orph_ecoute :: Derrière la porte, Vera parlait à quelqu'un de « primes de signalement ». Chaque enfant signalé avant la crise rapporte quelque chose à l'Orphelinat. Elle a dit « une de plus » sur le même ton que pour une livraison de charbon.
+?flag:vassal_cousine :: La cousine a fini par se lever, par lisser sa robe, et par retourner sourire au milieu du salon. Avant de partir, elle t'a touché l'épaule, une seconde, comme pour vérifier que tu étais réel{|le}.
+?flag:vassal_demande :: Elle t'a raconté une seule chose : « Il y avait une femme qui me donnait à manger. Le dernier jour, le Sort m'a demandé de choisir entre elle et moi. » Elle n'a pas dit ce qu'elle avait choisi. Elle n'avait pas besoin.
+?flag:vassal_eloigne :: Tu t'es éloigné{|e} sans bruit. Personne ne t'a vu{|e}. Ta mère aurait été fière de toi, et cette pensée t'a laissé un goût étrange dans la bouche.
+?flag:vassal_secret :: Tu as retenu qu'elle avait peur du noir, maintenant. Qu'elle dormait avec une lampe allumée. Qu'elle avait pleuré dans le couloir des cuisines. Dans une maison de Clan, ce genre de chose vaut plus que de l'or.
+---
+Puis vient une nuit comme les autres. Tu te couches. Tu fermes les yeux. Le sommeil arrive, doucement, et au moment précis où tu glisses dedans, quelqu'un parle.
+Pas dans la pièce. Pas dans ta tête non plus. Quelque part entre les deux, dans un endroit dont tu ignorais l'existence, un endroit froid et immense qui semble avoir toujours été là, juste derrière tes paupières.
 [[Un candidat a été trouvé.]]
-Tu te redresses, trempé{|e} de sueur. Il n'y a personne. Ton cœur cogne. Et quand tu essaies de te rallonger, le sommeil revient trop vite, trop lourd, comme une marée qui aurait faim.
-Le lendemain matin, la fièvre est là. Et tu connais, comme tout le monde, les premiers signes du Sort du Cauchemar.
-* prudent | Aller te déclarer au poste de police. C'est la loi, et c'est peut-être ta seule chance. -> p_police ; aff loyaute+1 survie+1
-* rusé | Te cacher. Il paraît que certains résistent au sommeil plusieurs jours. -> p_cache ; aff ruse+1 survie+1
+La voix n'a pas de timbre. Elle n'est ni grave, ni aiguë, ni humaine, ni inhumaine. Elle ressemble au bruit que ferait une règle de calcul si elle pouvait parler. Elle ne te menace pas. Elle constate.
+[[Préparation du Premier Cauchemar.]]
+---
+Tu te redresses d'un coup, trempé{|e} de sueur. Il n'y a personne. La pièce est noire et silencieuse. Ton cœur cogne si fort que tu l'entends dans tes oreilles. Tu te dis que c'était un rêve, et tu sais que c'est faux.
+Tu essaies de te rallonger. Le sommeil revient trop vite, trop lourd, comme une marée qui aurait faim. Tu te lèves, tu marches, tu te passes de l'eau sur le visage. Dans le petit miroir, tes pupilles sont trop larges.
+Le lendemain matin, la fièvre est là. Une chaleur sèche, qui monte des os. Tes mains tremblent. La lumière fait mal. Et tu connais, comme tout le monde, les premiers signes du Sort du Cauchemar : la fièvre, la voix, puis le sommeil qui vient et qui ne lâche plus.
+La loi est claire. Toute personne qui présente ces signes doit se déclarer immédiatement au poste de police le plus proche. Ceux qui s'endorment sans surveillance mettent tout leur quartier en danger, parce que s'ils meurent dans leur Cauchemar, ce qui se réveille à leur place n'est plus humain.
+Il te reste quelques jours, peut-être moins. Il faut décider quoi en faire.
+* prudent | Aller te déclarer au poste de police. C'est la loi, et c'est peut-être ta seule chance. -> p_police ; aff loyaute+1 survie+1 ; flag declare_tot
+* rusé | Te cacher. Il paraît que certains résistent au sommeil plusieurs jours. -> p_cache ; aff ruse+1 survie+1 ; compte peur+1
 * compatissant | Dire adieu à quelqu'un, d'abord. Une seule personne. -> p_adieu ; aff compassion+2
 * audacieux | Chercher à comprendre ce qu'est cette voix avant qu'elle ne t'emporte. -> p_archives ; aff curiosite+2 courage+1
 
 === p_archives
 @lieu ville
 @journal Les archives publiques | Tu as cherché à comprendre le Sort.
-Le terminal public de la bibliothèque municipale sent la poussière chaude et le désespoir étudiant. Tu tapes les bons mots, puis les mauvais, puis ceux qui déclenchent un avertissement officiel.
-Ce que tu apprends tient en peu de lignes. Le Sort choisit surtout des adolescents. Il les plonge dans un Premier Cauchemar, un fragment d'un monde mort où chacun doit jouer un rôle. Ceux qui en reviennent reçoivent un Aspect. Les autres ne reviennent pas, et parfois ce qui revient à leur place n'est plus vraiment eux.
-Une ligne attire ton œil, dans un vieux forum effacé à moitié : « Le Sort ne ment pas. Mais il ne dit jamais tout. Écoutez ce qu'il ne dit pas. »
-Ta vision se brouille. La fièvre monte. Il est temps.
+Le terminal public de la bibliothèque municipale sent la poussière chaude et le désespoir étudiant. Il faut faire la queue vingt minutes pour avoir le droit de l'utiliser dix. Tu tiens debout grâce au mur. Personne ne remarque ta fièvre ; tout le monde ici a l'air malade.
+Tu tapes les bons mots, puis les mauvais, puis ceux qui déclenchent un avertissement officiel en rouge en haut de l'écran : « Les informations sur le Sort du Cauchemar sont réservées aux personnels habilités. »
+Ce que tu apprends quand même tient en peu de lignes. Le Sort choisit surtout des adolescents. Il les plonge dans un Premier Cauchemar, un fragment d'un monde mort où chacun doit jouer un rôle, avec un corps qui n'est pas tout à fait le sien. Ceux qui en reviennent reçoivent un Aspect, une Capacité, et un Défaut. Les autres ne reviennent pas.
+---
+Une ligne attire ton œil, dans un vieux forum à moitié effacé, sous un pseudonyme qui ne veut rien dire : « Le Sort ne ment pas. Mais il ne dit jamais tout. Écoutez ce qu'il ne dit pas. Et souvenez-vous que le Défaut n'est pas une punition. C'est le prix. »
+Juste en dessous, quelqu'un a répondu : « Le prix de quoi ? » Personne n'a jamais répondu à la réponse.
+Ta vision se brouille. Les lettres glissent sur l'écran comme des insectes. La fièvre monte d'un coup, une vague, et tu dois te tenir au bureau pour ne pas tomber. Il est temps.
 * prudent | Aller au poste de police avant de t'effondrer dans la rue. -> p_police ; aff survie+1 ; flag savoir_sort
-* audacieux | Noter tout ce que tu peux, puis y aller. Chaque information compte. -> p_police ; aff curiosite+2 ambition+1 ; flag savoir_sort
-* audacieux | Chercher qui sont les Éveillés les plus puissants, et comment ils ont commencé. -> p_police ; aff ambition+2 curiosite+2 ; flag savoir_sort
-
-=== p_cache
-@lieu ?
-@journal Caché | Tu as tenté de fuir le sommeil.
-Tu tiens deux jours. Café de synthèse, eau glacée, ongles enfoncés dans les paumes. Le monde devient une suite d'images mal découpées. Parfois, tu clignes des yeux et il s'est écoulé une heure.
-La voix revient dès que tes paupières tombent. Elle ne menace pas. Elle constate.
-[[Le candidat retarde l'inévitable. C'est noté.]]
-Au troisième matin, tu entends des sirènes dans la rue. Un immeuble plus loin, quelqu'un s'est endormi sans être déclaré. Ce qui s'est réveillé à sa place a éventré deux voisins avant que les Éveillés du gouvernement n'arrivent.
-Voilà pourquoi la loi existe. Voilà aussi pourquoi tu as peur.
-* prudent | Te rendre. Tu ne veux pas devenir la chose dans l'immeuble d'à côté. -> p_police_tard ; aff loyaute+1 survie+1
-* audacieux | Fuir hors des murs de la ville. Là-bas, au moins, tu ne mettras personne en danger. -> p_mort_murs ; aff courage+1 survie-2
-* rusé | Te rendre, mais à tes conditions : en échange de quelque chose. -> p_police_tard ; aff ruse+1 ambition+1 ; flag marchande
-
-=== p_mort_murs
-@lieu peripherie
-@special mort
-Les murs de la ville sont plus hauts de près. Tu trouves une brèche que les contrebandiers utilisent, et tu passes de l'autre côté au crépuscule, fiévreux, fier, libre.
-Dehors, le monde ne ressemble à rien de ce que montrent les écrans. Il est silencieux. Il est grand. Il est rempli de choses qui ont faim.
-Tu t'endors contre un rocher, à trois kilomètres des murs. Tu ne vas jamais jusqu'au Premier Cauchemar. Ce qui rôde dans les terres mortes te trouve bien avant.
-[[Le candidat a été perdu.]]
+* audacieux | Noter tout ce que tu peux sur ton bras, puis y aller. Chaque information compte. -> p_police ; aff curiosite+2 ambition+1 ; flag savoir_sort ; flag notes_bras
+* rusé | Chercher qui sont les Éveillés les plus puissants, et comment ils ont commencé. -> p_police ; aff ambition+2 curiosite+2 ; flag savoir_sort ; flag notes_eveilles
 
 === p_adieu
 @lieu ?
 @journal Un adieu | Tu as dit au revoir à quelqu'un.
-?orig:peripherie :: Tu vas trouver la vieille Nan, qui vend des bouillons tièdes sous l'auvent du marché. Elle t'a nourri{|e} plus de fois qu'elle ne l'admettra jamais.
-?orig:ville :: Tu attends ta mère à la sortie de l'usine. Elle comprend avant que tu ouvres la bouche. Elle a vu tes yeux.
-?orig:orphelinat :: Tu réveilles Tomas, le plus petit du dortoir. Tu lui donnes ta couverture, ta cachette de biscuits et l'adresse du seul adulte fiable que tu connaisses.
-?orig:vassal :: Tu frappes à la porte de tes parents. Ils te serrent contre eux, puis ta mère te demande, très bas, de ne jamais dire au Clan à quel point tu as peur.
+?orig:peripherie :: Tu vas trouver la vieille Nan, sous l'auvent du marché. Elle t'a nourri{|e} plus de fois qu'elle ne l'admettra jamais, d'un bol de bouillon « en trop » ou d'un morceau de pain « rassis ». Elle voit tes yeux et elle pose sa louche.
+?orig:ville :: Tu attends ta mère à la sortie de l'usine de filtres, dans le flot gris des ouvriers. Elle te voit de loin. Elle comprend avant que tu ouvres la bouche. Elle a vu tes yeux.
+?orig:orphelinat :: Tu réveilles Tomas, le plus petit du dortoir, une heure avant la cloche. Tu lui donnes ta couverture, ta cachette de biscuits, et l'adresse du seul adulte fiable que tu connaisses, un vieux concierge du foyer d'à côté.
+?orig:vassal :: Tu frappes à la porte de la chambre de tes parents, au milieu de la nuit, ce que tu n'as jamais fait. Ton père ouvre. Il voit tes yeux. Il appelle ta mère sans se retourner.
+---
+?orig:peripherie :: « Assieds-toi », dit Nan. Elle te sert un bol, le dernier de la marmite, celui avec le plus de morceaux. Elle te regarde manger. « Mon fils aussi », dit-elle. « Il y a vingt ans. » Elle ne dit pas s'il est revenu.
+?orig:ville :: Elle te serre contre elle au milieu de la rue, ce qu'elle ne fait jamais, et pendant quelques secondes, le bruit de la ville disparaît. Elle sent la colle et le métal. Elle dit ton prénom, rien d'autre, plusieurs fois.
+?orig:orphelinat :: Tomas ne pleure pas. Il a appris. Il prend la couverture, les biscuits, l'adresse, et il te regarde avec des yeux trop vieux pour son âge. « Tu seras une Éveillée ? Un Éveillé ? » Tu ne sais pas quoi répondre.
+?orig:vassal :: Ils te serrent contre eux, tous les deux. Puis ta mère se recule, essuie ses yeux, et te dit, très bas, de ne jamais dire au Clan à quel point tu as peur. Ton père ne dit rien. Sa main tremble sur ton épaule.
 Il n'y a pas de bonne façon de dire adieu à quelqu'un quand on a seize ans et une fièvre de cheval. Tu fais de ton mieux. C'est maladroit et c'est vrai, et c'est peut-être la dernière chose vraie que tu feras dans ce monde.
 « Reviens », te dit-on. Ce n'est pas une prière. C'est un ordre.
-* compatissant | Promettre de revenir. -> p_police ; aff loyaute+2 ; flag promesse_maison
-* prudent | Ne rien promettre. Tu ne veux pas mentir. -> p_police ; aff survie+1 curiosite+1
-* rusé | Promettre, en sachant que tu n'as aucune idée de ce que tu dis. -> p_police ; aff ruse+1 ; compte mensonge+1 ; flag promesse_maison
-* audacieux | Promettre de revenir plus fort{|e}, Éveillé{|e}, et de tout changer pour vous. -> p_police ; aff ambition+2 loyaute+2 compassion+1 ; flag promesse_maison
+* compatissant | Promettre de revenir. -> p_police ; aff loyaute+2 ; flag promesse_maison ; flag promesse_sincere
+* prudent | Ne rien promettre. Tu ne veux pas mentir. -> p_police ; aff survie+1 curiosite+1 ; flag adieu_silence
+* rusé | Promettre, en sachant que tu n'as aucune idée de ce que tu dis. -> p_police ; aff ruse+1 ; compte mensonge+1 ; flag promesse_maison ; flag promesse_vide
+* audacieux | Promettre de revenir plus fort{|e}, Éveillé{|e}, et de tout changer pour vous. -> p_police ; aff ambition+2 loyaute+2 compassion+1 ; flag promesse_maison ; flag promesse_grande
+
+# ---------------------------------------------------------------------
+# LA CACHETTE ET LA CHOSE DE L'IMMEUBLE (premier combat)
+# ---------------------------------------------------------------------
+
+=== p_cache
+@lieu ?
+@journal Caché{|e} | Tu as tenté de fuir le sommeil.
+Tu tiens deux jours. Café de synthèse, eau glacée, ongles enfoncés dans les paumes jusqu'au sang. Tu marches en rond dans la pièce. Tu chantes à voix basse. Tu te mords l'intérieur des joues. Le monde devient une suite d'images mal découpées, et parfois tu clignes des yeux et il s'est écoulé une heure.
+La voix revient dès que tes paupières tombent. Elle ne menace pas. Elle constate, avec une patience terrible.
+[[Le candidat retarde l'inévitable. C'est noté.]]
+---
+La troisième nuit, tu entends des bruits dans l'escalier. Des pas lourds, irréguliers. Une porte qui cède, deux étages plus bas. Un cri qui commence et qui ne finit pas.
+Tu sais ce que c'est avant même d'y penser. Quelqu'un, dans l'immeuble, s'est endormi sans être déclaré. Quelqu'un comme toi. Il est mort dans son Cauchemar, et ce qui s'est réveillé à sa place est en train de monter.
+Les pas s'arrêtent devant ta porte. Quelque chose renifle sous le battant, un long souffle humide. Puis la poignée tourne, très lentement, comme si la chose apprenait à s'en servir.
+Ta porte n'est fermée que par un loquet. Il te reste quelques secondes.
+* audacieux | Fuir par la fenêtre et l'escalier de secours, maintenant. -> p_cache_chose ; aff courage+1 survie+1 ; flag cache_fenetre ; bloque blessure:morsure_mollet / blessure:cotes :: Ta blessure ne te laisserait pas descendre l'escalier de secours assez vite.
+* rusé | Éteindre, te plaquer contre le mur à côté de la porte et attendre qu'elle entre pour sortir derrière elle. -> p_cache_chose ; aff ruse+2 ; flag cache_porte
+* prudent | Barricader la porte avec tout ce que tu peux pousser. -> p_cache_chose ; aff survie+2 ; flag cache_barricade
+* cruel | Sauter par la fenêtre et fuir hors des murs de la ville. Que le quartier se débrouille avec ça. -> p_mort_murs ; aff survie-1 cruaute+1 ; compte peur+1
+
+=== p_cache_chose
+@lieu ?
+@combat
+@journal La chose de l'immeuble | Tu as affronté ce qui s'est réveillé à la place d'un voisin.
+?flag:cache_fenetre :: Tu ouvres la fenêtre au moment où la porte éclate. La chose entre à quatre pattes, avec le visage de ton voisin du troisième, mais quelque chose ne va pas dans la façon dont la mâchoire pend. Tu es déjà sur l'escalier de secours, rouillé, glissant de pluie. Elle te suit. Elle est plus rapide que toi.
+?flag:cache_porte :: La porte s'ouvre. La chose entre, lentement, et passe à un mètre de toi sans te voir dans le noir. Elle a le corps de ton voisin du troisième, mais elle marche comme si elle avait appris à marcher hier. Elle renifle ton lit. Elle se retourne. Elle sait.
+?flag:cache_barricade :: Tu pousses l'armoire, la table, le matelas. La porte tremble, cède d'un doigt, puis d'une main. Une main grise passe par l'ouverture, trop longue, avec des ongles noirs qui griffent le bois. La barricade ne tiendra pas une minute.
+Elle se jette sur toi. Tu n'as pas d'arme, pas d'Aspect, pas d'entraînement. Tu as un corps qui tremble de fièvre, et une décision à prendre plus vite qu'aucune décision de ta vie.
+* audacieux | Lui sauter dessus et lui enfoncer les pouces dans les yeux. -> p_cache_victoire ; aff courage+2 cruaute+1 ; test aff:courage>=4 / aff:cruaute>=3 sinon p_mort_chose ; flag tue_chose ; bloque blessure:main_foulee :: Ta main foulée ne pourrait pas serrer assez fort.
+* rusé | Lui jeter dessus ce qui te tombe sous la main, puis courir vers l'escalier principal. -> p_cache_fuite ; aff ruse+1 survie+1
+* prudent | Te rouler en boule et protéger ta tête en attendant les secours. -> p_mort_chose ; aff survie+1
+* compatissant | L'appeler par le nom de ton voisin. Peut-être qu'il reste quelque chose de lui. -> p_cache_fuite ; aff compassion+2 ; flag appel_voisin ; blessure griffes Griffures à l'épaule :: Trois entailles profondes, faites par une main qui ressemblait à celle d'un voisin.
+
+=== p_cache_victoire
+@lieu ?
+@journal Tu as tué la chose | Tes mains, tes pouces, et ce qui restait de ton voisin.
+Tu lui sautes dessus avant de savoir que tu vas le faire. Vous roulez ensemble sur le sol. Elle est lourde et froide, et elle sent la cave. Tes pouces trouvent ses yeux. Tu appuies. Tu appuies encore, pendant qu'elle hurle avec la voix de ton voisin, puis avec une voix qui n'est la voix de personne.
+Elle cesse de bouger. Tu restes à genoux sur elle, les mains noires jusqu'aux poignets, et tu entends quelqu'un haleter très fort. C'est toi.
+Les Éveillés du gouvernement arrivent trois minutes plus tard. Deux femmes en manteau gris, avec des armes qui brillent d'une lumière pâle. L'une d'elles regarde le corps, puis toi, puis tes mains. Elle siffle entre ses dents.
+« Sans Aspect », dit-elle. « Avec la fièvre. Tu as de la chance d'être en vie, et lui n'en a pas eu. » Elle te tend une main, que tu ne prends pas. « Tu viens avec nous. Maintenant. »
+* prudent | Les suivre sans un mot. -> p_police_tard ; aff survie+1 ; flag escorte_eveilles
+* audacieux | Leur demander comment elles font briller leurs armes. -> p_police_tard ; aff curiosite+1 ambition+1 ; flag escorte_eveilles ; flag question_souvenir
+* rusé | Leur proposer un marché : tu signes ce qu'elles veulent, contre une chambre seule au Centre. -> p_police_tard ; aff ruse+1 ambition+1 ; flag escorte_eveilles ; flag marchande
+
+=== p_cache_fuite
+@lieu ?
+@journal La fuite dans l'escalier | Tu as échappé à la chose, de justesse.
+?flag:appel_voisin :: Tu cries son nom. La chose s'arrête une demi-seconde, la tête penchée, comme si le mot touchait quelque chose de très loin au fond d'elle. Puis sa main part. Trois brûlures traversent ton épaule. Mais cette demi-seconde t'a suffi pour atteindre la porte.
+?!flag:appel_voisin :: Tu lui jettes la chaise, la lampe, la casserole. Elle les écarte comme des mouches, mais elle perd du temps, et tu dévales l'escalier principal sans toucher les marches.
+Tu descends quatre étages, tu sors dans la rue sous la pluie, pieds nus, et tu tombes à genoux devant un véhicule gris qui freine juste devant toi. Deux Éveillées en descendent. L'une monte l'escalier en courant. Tu entends, quelques secondes plus tard, un bruit sourd, puis plus rien.
+L'autre te regarde. « Fièvre ? » Tu hoches la tête. « Non déclarée ? » Tu hoches la tête. Elle soupire. « Voilà pourquoi la loi existe. Monte. »
+* prudent | Monter sans discuter. -> p_police_tard ; aff loyaute+1 ; flag escorte_eveilles
+* rusé | Monter, et retenir le numéro du véhicule et le nom sur son badge. -> p_police_tard ; aff ruse+1 curiosite+1 ; flag escorte_eveilles ; flag badge_retenu
+* audacieux | Refuser de monter tant qu'elle ne t'a pas promis de ne pas te traiter en criminel{|le}. -> p_police_tard ; aff ambition+1 courage+1 ; flag escorte_eveilles ; flag marchande
+
+=== p_mort_chose
+@lieu ?
+@special mort
+La chose ne fait pas de différence entre un corps qui se défend et un corps qui attend. Elle a faim, c'est tout, et la faim n'a pas de patience.
+Les Éveillés du gouvernement arrivent quatre minutes plus tard. C'est trois minutes de trop. Dans leur rapport, on écrira « deux victimes au quatrième étage », et ton nom sera mal orthographié.
+[[Le candidat a été perdu avant le Premier Cauchemar.]]
+
+=== p_mort_murs
+@lieu peripherie
+@special mort
+Les murs de la ville sont plus hauts de près. Tu trouves une brèche que les contrebandiers utilisent, et tu passes de l'autre côté au crépuscule, fiévreux{|se}, fier{|ère}, libre.
+Dehors, le monde ne ressemble à rien de ce que montrent les écrans. Il est silencieux. Il est grand. Il est rempli de choses qui ont faim.
+Tu t'endors contre un rocher, à trois kilomètres des murs. Tu ne vas jamais jusqu'au Premier Cauchemar. Ce qui rôde dans les terres mortes te trouve bien avant.
+[[Le candidat a été perdu.]]
+
+# ---------------------------------------------------------------------
+# LE POSTE DE POLICE ET SUNNY
+# ---------------------------------------------------------------------
 
 === p_police
 @lieu poste_police
 @journal Le poste de police | Tu t'es déclaré{|e} infecté{|e}. Un garçon des Périphéries était là aussi.
-Le poste de police du secteur Est sent le café brûlé et la peur des autres. Un agent fatigué prend ta déclaration sans te regarder, tape trois lignes, puis appuie sur un bouton rouge que tu préférerais ne pas avoir vu.
-Sur le banc d'attente, il y a déjà quelqu'un. Un garçon maigre, à peu près ton âge, les cheveux noirs collés par la pluie, des vêtements qui ont connu des jours meilleurs et d'autres propriétaires. Il a les mêmes cernes que toi. Il regarde la pièce comme on regarde un terrain miné.
-Quand tu t'assois, il te jauge en une seconde : tes chaussures, tes mains, tes yeux. Puis il détourne le regard, comme s'il avait déjà rangé ton dossier.
-« Toi aussi ? » demande-t-il sans conviction. « Félicitations. On a gagné à la loterie. »
+?flag:promesse_sincere / flag:promesse_vide / flag:promesse_grande / flag:adieu_silence :: Tu marches jusqu'au poste sans te retourner. Si tu te retournes, tu ne repartiras pas.
+?flag:notes_bras :: Sur ton avant-bras, à l'encre, il y a trois lignes que tu as recopiées dans la bibliothèque. La sueur commence déjà à les effacer.
+Le poste de police du secteur Est sent le café brûlé, le désinfectant et la peur des autres. Les murs sont couverts d'affiches officielles : « Fièvre ? Voix ? Déclarez-vous. Protégez vos voisins. » Sur l'une d'elles, un adolescent souriant serre la main d'un Éveillé en armure. Quelqu'un a dessiné des larmes noires sous les yeux de l'adolescent.
+Un agent fatigué prend ta déclaration sans te regarder. Nom, âge, adresse, date des premiers symptômes. Il tape trois lignes, puis il appuie sur un bouton rouge que tu préférerais ne pas avoir vu. Quelque part, une porte se verrouille.
+« Asseyez-vous là. On viendra vous chercher. »
+---
+Sur le banc d'attente, il y a déjà quelqu'un. Un garçon maigre, à peu près ton âge, les cheveux noirs collés par la pluie, des vêtements qui ont connu des jours meilleurs et d'autres propriétaires. Il a les mêmes cernes que toi, et ses mains, posées sur ses genoux, ne tremblent pas. Ce sont les seules mains du poste qui ne tremblent pas.
+Il regarde la pièce comme on regarde un terrain miné. La porte. La fenêtre grillagée. L'agent. Le bouton rouge. Toi.
+Quand tu t'assois, il te jauge en une seconde : tes chaussures, tes mains, tes yeux. Puis il détourne le regard, comme s'il avait déjà rangé ton dossier dans une case.
+« Toi aussi ? » demande-t-il, sans conviction. « Félicitations. On a gagné à la loterie. »
+Sa voix est sèche, un peu éraillée, comme s'il ne s'en servait pas souvent. Dehors, la pluie redouble. Personne d'autre n'entre.
 * compatissant | Lui demander son nom et s'il a quelqu'un à prévenir. -> p_sunny ; aff compassion+1 ; flag s_nom ; rel Sunny+10 inconnu "Un garçon des Périphéries, infecté le même jour que toi."
 * rusé | Répondre par une blague encore plus sinistre que la sienne. -> p_sunny ; aff ruse+1 ; flag s_blague ; rel Sunny+15 inconnu "Il a apprécié ta blague. Enfin, presque."
-* prudent | Hocher la tête et garder tes distances. Lui non plus ne veut pas d'amis. -> p_sunny ; aff survie+1 ; flag s_distance ; rel Sunny+5 inconnu "Un garçon méfiant, comme toi."
+* prudent | Hocher la tête et garder tes distances. Lui non plus ne veut pas d'amis. -> p_sunny ; aff survie+1 ; flag s_distance ; rel Sunny+5 inconnu "Un garçon méfiant, comme toi." ; compte solitude+1
 * cruel | Lui faire comprendre que tu n'es pas du même monde que lui. -> p_sunny ; aff cruaute+1 ambition+1 ; flag s_mepris ; rel Sunny-15 inconnu "Il t'a regardé{|e} comme un problème à surveiller."
 
 === p_police_tard
 @lieu poste_police
 @journal Arrêté{|e} | La police t'a trouvé{|e}. Un garçon des Périphéries attendait déjà.
-Ils ne sont pas tendres avec ceux qui se rendent tard. Une agente te plaque contre le comptoir, te scanne la pupille, puis soupire comme si tu lui avais personnellement gâché sa semaine.
-?flag:marchande :: Tu essaies de négocier. Elle t'écoute jusqu'au bout, puis note quelque chose dans ton dossier. « Ça, dit-elle, ça va te suivre. » Tu ne sais pas si c'est une menace ou un compliment.
+?flag:escorte_eveilles :: Les Éveillées te déposent au poste du secteur Est comme on dépose un colis. L'une d'elles dit quelques mots à l'agent de garde, à voix basse, en te désignant du menton. L'agent te regarde ensuite autrement : comme on regarde un chien qui a mordu.
+?!flag:escorte_eveilles :: Ils ne sont pas tendres avec ceux qui se rendent tard. Une agente te plaque contre le comptoir, te scanne la pupille avec une lampe qui brûle, puis soupire comme si tu lui avais personnellement gâché sa semaine.
+?flag:marchande :: Tu as voulu poser tes conditions. L'Éveillée les a répétées à l'agente, mot pour mot, avec un petit sourire. Elle t'écoute jusqu'au bout, puis note quelque chose dans ton dossier. « Ça », dit-elle, « ça va te suivre. » Tu ne sais pas si c'est une menace ou un compliment.
+?blessure:griffes :: Un infirmier passe un coton d'alcool sur ton épaule déchirée, sans douceur. « Ça se recoudra au Centre », dit-il. « Si tu vas jusque-là. »
 On te pousse sur un banc. À l'autre bout, un garçon maigre aux cheveux noirs mouillés lève les yeux. Il a les mêmes cernes que toi, et l'expression de quelqu'un qui a calculé toutes les issues de la pièce avant de s'asseoir.
-« Deux jours ? » demande-t-il en regardant tes mains qui tremblent. « Pas mal. Moi, je suis venu directement. Je suis lâche, mais ponctuel. »
+---
+Il regarde tes mains qui tremblent, puis le reste de toi, longuement, sans se cacher.
+?flag:tue_chose :: Il s'arrête sur tes ongles, noirs de quelque chose qui n'est pas de la boue. Il ne pose pas de question. Il s'écarte d'un centimètre sur le banc. Ce centimètre est une forme de respect, ou de prudence.
+« Deux jours ? » demande-t-il. « Pas mal. Moi, je suis venu directement. Je suis lâche, mais ponctuel. »
+L'agente revient avec un formulaire et un stylo attaché à une chaînette. Elle te fait signer en bas d'une page que tu n'as pas le temps de lire. Au-dessus de ta signature, une case a été cochée : « Déclaration tardive. Surveillance renforcée. »
 * compatissant | Lui demander son nom. -> p_sunny ; aff compassion+1 ; flag s_nom_tard ; rel Sunny+10 inconnu "Un garçon des Périphéries, infecté le même jour que toi."
 * rusé | Lui répondre que la ponctualité ne l'aidera pas beaucoup là où on va. -> p_sunny ; aff ruse+1 ; flag s_repartie ; rel Sunny+15 inconnu "Il a apprécié ta répartie. Enfin, presque."
-* prudent | Ne rien dire. Tu n'as plus la force de parler. -> p_sunny ; aff survie+1 ; flag s_silence ; rel Sunny+5 inconnu "Un garçon méfiant, comme toi."
+* prudent | Ne rien dire. Tu n'as plus la force de parler. -> p_sunny ; aff survie+1 ; flag s_silence ; rel Sunny+5 inconnu "Un garçon méfiant, comme toi." ; compte solitude+1
 
 === p_sunny
 @lieu poste_police
@@ -140,21 +362,98 @@ On te pousse sur un banc. À l'autre bout, un garçon maigre aux cheveux noirs m
 ?flag:s_nom_tard :: « Sunny », dit-il. Il hésite une demi-seconde, comme si le nom lui-même devait passer un contrôle de sécurité. « Ne t'habitue pas trop. »
 ?flag:s_blague :: Tu lui réponds qu'au moins, cette loterie-là, tout le monde finit par la gagner. Il te fixe une seconde, puis un coin de sa bouche se soulève malgré lui. « Pas mal », dit-il. « Glauque. Mais pas mal. » Plus tard, quand un agent l'appelle, tu apprends son nom : Sunny.
 ?flag:s_repartie :: Tu lui fais remarquer que là où on va, personne ne vérifiera les horaires. Il ricane, un vrai petit rire, bref et surpris. « Touché », dit-il. Plus tard, un agent l'appelle : Sunny. Il lève la main sans enthousiasme.
-?flag:s_distance / flag:s_silence :: Vous ne vous parlez pas. Tu entends son nom plus tard, quand un agent l'appelle : Sunny. Ça lui va mal, et il a l'air de le savoir.
+?flag:s_distance :: Tu hoches la tête et tu regardes ailleurs. Il fait pareil. C'est presque reposant. Tu entends son nom plus tard, quand un agent l'appelle : Sunny. Ça lui va mal, et il a l'air de le savoir.
+?flag:s_silence :: Tu fermes les yeux, la tête contre le mur. Il ne t'en veut pas : il fait la même chose. Tu entends son nom plus tard, quand un agent l'appelle : Sunny. Ça lui va mal, et il a l'air de le savoir.
 ?flag:s_mepris :: Tu lui fais sentir, d'un regard et de quelques mots, que vous ne venez pas du même monde. Il encaisse sans broncher, comme quelqu'un qui a l'habitude. « Bien sûr », dit-il. « Le Sort, lui, ne fait pas la différence. » Plus tard, tu entends un agent l'appeler : Sunny.
-Vous attendez ensemble, à un mètre l'un de l'autre, dans le silence le plus honnête que tu aies partagé depuis longtemps. À un moment, tu lui demandes s'il a peur. Il ouvre la bouche, la referme, puis répond d'une façon bizarrement tordue, comme s'il contournait la question au lieu de la sauter.
+---
+Vous attendez ensemble, à un mètre l'un de l'autre, dans le silence le plus honnête que tu aies partagé depuis longtemps. La pendule du mur avance par saccades. L'agent tape. La pluie coule sur la vitre grillagée en dessinant des rivières qui ne vont nulle part.
+?orig:peripherie :: Au bout d'un moment, tu remarques ses chaussures : des semelles découpées dans un vieux pneu, cousues au fil de fer. Les mêmes que celles qu'on fabrique sous l'auvent du marché, près de chez toi. Il remarque que tu les as remarquées. Il ne dit rien. Toi non plus. Vous venez du même endroit, ou presque.
+?orig:ville :: Au bout d'un moment, tu remarques ses mains : des petites cicatrices partout, des coupures mal refermées, des ongles cassés. Les mains de quelqu'un qui a fouillé des poubelles et grimpé des grilles. Tu te dis que tu n'as jamais vraiment regardé les gens des Périphéries. Lui t'a regardé{|e} tout de suite.
+?orig:orphelinat :: Au bout d'un moment, tu reconnais quelque chose dans sa façon de s'asseoir : le dos contre le mur, les pieds prêts, la tête qui ne tourne jamais complètement. On s'assoit comme ça quand on a grandi dans une pièce pleine d'autres enfants. Il a grandi seul, pourtant, tu en es sûr{|e}. Seul, mais entouré de dangers.
+?orig:vassal :: Au bout d'un moment, tu te rends compte que tu as baissé les yeux devant lui, par réflexe, comme devant quelqu'un du Clan. C'est absurde. Il n'a rien. Mais il te regarde comme les membres du Clan regardent les gens : comme une chose à évaluer. Sauf que lui, il évalue pour survivre.
+---
+À un moment, tu lui demandes s'il a peur. Il ouvre la bouche, la referme, puis répond d'une façon bizarrement tordue, comme s'il contournait la question au lieu de la sauter.
 « Disons que je serais très surpris de ne pas avoir peur. »
-Plus tard, des agents en gris viennent vous chercher. On vous emmène dans des camions séparés. Le Centre de confinement des Dormeurs vous attend, avec ses lits blancs et ses portes qui ne s'ouvrent que de l'extérieur.
-* prudent | Continuer. -> p_centre
-* rusé | Retenir la façon étrange dont il a répondu. Ce garçon ne dit pas les choses comme les autres. -> p_centre ; aff curiosite+1 ; flag soupcon_sunny
+Tu attends la suite. Il n'y en a pas. Il regarde ses mains, et tu as l'impression étrange qu'il aurait voulu dire autre chose, quelque chose de plus simple, et qu'il n'a pas pu.
+Plus tard, des agents en gris viennent vous chercher. Ils portent des gants épais et des masques, comme si la fièvre pouvait s'attraper. On vous emmène dans des camions séparés. En montant dans le sien, Sunny se retourne une seconde. Il ne fait pas de signe. Il regarde seulement, comme pour retenir ton visage, ou pour vérifier que tu es toujours là.
+* prudent | Continuer. -> p_transfert ; flag sunny_vu
+* rusé | Retenir la façon étrange dont il a répondu. Ce garçon ne dit pas les choses comme les autres. -> p_transfert ; aff curiosite+1 ; flag soupcon_sunny
+* compatissant | Lui faire un petit signe de la main avant que la porte se ferme. -> p_transfert ; aff compassion+1 ; rel Sunny+5 "Tu lui as fait un signe en montant dans le camion." ; flag sunny_signe
+* audacieux | Lui lancer : « À tout à l'heure, de l'autre côté. » -> p_transfert ; aff courage+1 ; rel Sunny+5 "Tu lui as donné rendez-vous de l'autre côté." ; flag sunny_rdv
+
+# ---------------------------------------------------------------------
+# LE TRANSFERT ET LE CENTRE
+# ---------------------------------------------------------------------
+
+=== p_transfert
+@lieu ville
+@journal Le transfert | Un camion gris, une fille qui pleurait, et la ville derrière les grilles.
+?flag:sunny_signe :: Juste avant que la porte claque, Sunny lève deux doigts, à peine, comme on salue quelqu'un de l'autre côté d'une rue dangereuse.
+?flag:sunny_rdv :: « De l'autre côté », répète-t-il, l'air de trouver l'expression ridicule. Mais il ne dit pas non.
+?flag:soupcon_sunny :: Dans le camion, tu repenses à sa réponse. « Très surpris de ne pas avoir peur. » Personne ne parle comme ça. Sauf quelqu'un qui ne peut pas dire « j'ai peur », pour une raison que tu ne comprends pas.
+Le camion n'a pas de fenêtres, seulement une fente grillagée en haut de la porte arrière. Par là, tu vois passer la ville par morceaux : un néon, un pont, un mur couvert d'affiches, une file devant un centre de distribution. Les gens dans la file ne lèvent pas les yeux vers le camion gris. Ils savent ce que transportent les camions gris.
+En face de toi, sur le banc métallique, une fille d'une quinzaine d'années pleure sans bruit. Elle porte encore son tablier de travail, avec le logo d'une cantine. Elle a les mains attachées comme toi, et elle n'arrive pas à essuyer ses larmes, alors elles coulent, et elle a honte, et la honte la fait pleurer plus fort.
+L'agent assis à côté de la porte regarde ses chaussures. Il a l'habitude.
+* compatissant | Lui parler doucement jusqu'à ce qu'elle se calme. -> p_centre ; aff compassion+2 ; flag transfert_fille ; rel Ilse+10 inconnu "Une fille du camion. Elle pleurait. Tu lui as parlé."
+* rusé | Demander à l'agent, sur un ton léger, combien reviennent d'habitude. -> p_centre ; aff ruse+1 curiosite+1 ; flag transfert_agent
+* prudent | Fermer les yeux et garder tes forces. -> p_centre ; aff survie+1 ; flag transfert_repos ; compte solitude+1
 
 === p_centre
 @lieu centre_sommeil
 @journal Le Centre de confinement | La dernière nuit avant le Premier Cauchemar.
-Le Centre est propre, blanc et silencieux, comme un hôpital qui aurait renoncé à guérir qui que ce soit. On t'attache au lit avec des sangles « pour ta sécurité ». On ne précise pas laquelle.
-Une médecin aux yeux fatigués t'explique ce que tu sais déjà. Tu vas dormir. Le Sort va t'emmener dans ton Premier Cauchemar. Si tu meurs là-bas, ton corps mourra ici. Si tu survis, tu te réveilleras avec un Aspect et tu seras envoyé{|e} à l'Académie de l'Éveil.
+@si blessure:nombre>=1 :: flag soigne_centre ; flag cicatrice ; guerit tout
+?flag:transfert_fille :: Elle s'appelle Ilse. Elle t'a dit ça entre deux hoquets, et puis qu'elle avait peur des chiens, et puis que sa mère allait la tuer parce qu'elle avait laissé le four allumé. Vous avez ri, tous les deux, d'un rire horrible. À l'arrivée, on vous a séparés. Elle t'a cherché{|e} des yeux.
+?flag:transfert_agent :: « Un sur trois », a dit l'agent, sans lever la tête. « Un sur quatre, les mauvaises années. » Puis il a ajouté, plus bas : « Les gars qui posent des questions comme toi, en général, ils reviennent. Les questions, ça tient éveillé. »
+?flag:transfert_repos :: Tu as dormi, peut-être, ou presque. La voix est venue te chercher au bord du sommeil, et tu l'as repoussée. Tu as gagné vingt minutes. Ce sont peut-être les vingt dernières minutes de ta vie.
+Le Centre de confinement des Dormeurs est propre, blanc et silencieux, comme un hôpital qui aurait renoncé à guérir qui que ce soit. Des couloirs sans fenêtres. Des portes qui ne s'ouvrent que de l'extérieur. Des lits alignés dans une grande salle, chacun avec ses sangles, son moniteur et son petit numéro peint au pochoir. Le tien est le 114.
+---
+On t'attache au lit avec des sangles « pour ta sécurité ». On ne précise pas laquelle. Sur ta gauche, dans le lit 113, un garçon dort déjà, la bouche ouverte, les paupières agitées de mouvements rapides. Son moniteur bipe régulièrement. Puis moins régulièrement. Une infirmière s'approche, regarde l'écran, note quelque chose, et s'en va sans rien faire.
+?flag:soigne_centre :: Une infirmière soigne tes blessures à gestes rapides, sans anesthésie. « Les tissus vont cicatriser pendant que tu dors », dit-elle. « Là-bas, tu auras un autre corps. Ici, tu garderas la marque. »
+Une médecin aux yeux fatigués s'assoit au bord de ton lit avec une tablette. Elle t'explique ce que tu sais déjà, d'une voix qu'elle a dû utiliser des milliers de fois. Tu vas dormir. Le Sort va t'emmener dans ton Premier Cauchemar. Tu y auras un rôle, un corps, une histoire qui n'est pas la tienne. Si tu meurs là-bas, ton corps mourra ici, et les gardes s'occuperont de ce qui se réveillera.
+Si tu survis, tu te réveilleras avec un Aspect, et tu seras envoyé{|e} à l'Académie de l'Éveil.
 « Un conseil ? » dit-elle en réglant la perfusion. « Pensez à quelque chose de solide en vous endormant. Ceux qui reviennent disent que ça aide. »
+---
+Elle se lève. Elle va partir. Il te reste peut-être une heure avant que la perfusion fasse son effet, et ensuite, plus rien ne dépendra de toi.
 ?flag:promesse_maison :: Tu penses à ta promesse. Revenir. C'est solide, une promesse. Enfin, tu l'espères.
-Tes paupières sont lourdes comme des portes de coffre. Une dernière image te traverse l'esprit avant le noir.
-* audacieux | Une montagne sous la neige. Quelque chose de dur, de froid, qui ne plie pas. -> col_01 ; aff courage+1
-* prudent | La mer, la nuit. Quelque chose d'immense qui t'emporte sans te demander ton avis. -> nav_01 ; aff curiosite+1
+* audacieux | La retenir et lui demander ce qu'est vraiment un Défaut. -> p_image ; aff curiosite+2 ; flag centre_defaut
+* compatissant | Demander qu'on surveille le garçon du lit 113, dont le moniteur ralentit. -> p_image ; aff compassion+2 ; flag centre_voisin
+* rusé | Lui demander si les déclarés tardifs ont droit au même traitement que les autres. -> p_image ; aff ruse+1 survie+1 ; flag centre_traitement
+* prudent | La remercier, et fermer les yeux. Économiser chaque miette de force. -> p_image ; aff survie+2 ; flag centre_calme
+
+=== p_image
+@lieu centre_sommeil
+@journal L'image avant le sommeil | La dernière chose que tu as pensée avant le noir.
+?flag:centre_defaut :: La médecin hésite. Puis elle se rassoit. « Le Sort donne un pouvoir, et il prend quelque chose en échange. Toujours. Une faiblesse qui ne change jamais, même quand vous devenez plus fort. Les Éveillés qui vivent longtemps sont ceux qui connaissent leur Défaut mieux que leur Aspect. » Elle se relève. « Les autres meurent en croyant qu'ils n'en ont pas. »
+?flag:centre_voisin :: La médecin regarde le moniteur du lit 113. Elle ne dit rien. Elle pose seulement une main sur le front du garçon, une seconde, puis elle fait signe à un garde, qui vient se placer au pied du lit, la main sur son arme. Ce n'est pas le genre de surveillance que tu demandais.
+?flag:centre_traitement :: « Le même lit, la même perfusion, le même Cauchemar », dit-elle. « Le Sort ne lit pas vos dossiers. » Puis, après un temps : « Les gardes, eux, les lisent. »
+?flag:centre_calme :: Elle hoche la tête, comme si c'était la bonne réponse, et elle s'en va. Tu respires. Tu comptes les bips de ton moniteur. Tu en comptes cent, puis tu perds le fil.
+Les lumières de la salle baissent. Les moniteurs bipent dans le noir comme des grillons électriques. Quelque part, quelqu'un pleure, puis s'arrête. Le sommeil monte en toi comme de l'eau dans une cale, et cette fois, tu ne te bats plus.
+Tes paupières sont lourdes comme des portes de coffre. Il te reste juste assez de conscience pour choisir une dernière image. « Quelque chose de solide », a dit la médecin. Ce qui te vient, c'est...
+* audacieux | Une montagne sous la neige. Quelque chose de dur, de froid, qui ne plie pas. -> p_sombrer ; aff courage+1 ; flag image_neige
+* prudent | La mer, la nuit. Quelque chose d'immense qui t'emporte sans te demander ton avis. -> p_sombrer ; aff curiosite+1 ; flag image_mer
+* compatissant | Une ville sous la pluie, et des fenêtres allumées derrière lesquelles quelqu'un attend. -> p_sombrer ; aff compassion+1 ; flag image_pluie
+* prudent | Une cloche immobile, et le silence juste avant qu'elle sonne. -> p_sombrer ; aff loyaute+1 ; flag image_cloche
+* rusé | Le noir complet, et quelque part dedans, des voix qui chantent pour ne pas mourir. -> p_sombrer ; aff survie+1 ; flag image_noir
+
+=== p_sombrer
+@lieu centre_sommeil
+@journal Le sommeil | Le Sort t'a emporté{|e}.
+@suite col_01
+# Tirage du Premier Cauchemar : l'image retient toujours son Cauchemar et un voisin,
+# plus parfois un troisième selon l'origine ou les affinités (2 ou 3 candidats).
+# Tant qu'un Cauchemar n'est pas écrit, sa ligne est ignorée.
+@tirage col_01 | flag:image_neige / flag:image_cloche / flag:image_mer & (orig:vassal / top:courage)
+@tirage nav_01 | flag:image_mer / flag:image_noir / flag:image_pluie & (orig:peripherie / top:curiosite)
+@tirage vau_01 | flag:image_pluie / flag:image_mer / flag:image_cloche & (orig:ville / top:compassion)
+@tirage clo_01 | flag:image_cloche / flag:image_neige / flag:image_noir & (top:loyaute / top:ruse)
+@tirage mine_01 | flag:image_noir / flag:image_pluie / flag:image_neige & (orig:orphelinat / top:survie)
+?flag:image_neige :: Tu penses à une montagne. Tu ne l'as jamais vue, sauf sur des écrans. Tu la fais quand même, dans ta tête : la pierre, la neige, le vent qui siffle dans les crêtes. Quelque chose qui ne plie pas.
+?flag:image_mer :: Tu penses à la mer. Tu ne l'as jamais vue, sauf sur des écrans. Tu la fais quand même, dans ta tête : noire, immense, qui respire lentement sous la lune. Quelque chose qui t'emporte.
+?flag:image_pluie :: Tu penses à une ville sous la pluie. Pas la tienne : une autre, plus vieille, avec des toits de tuiles et des fenêtres jaunes. Derrière l'une d'elles, quelqu'un tousse, et quelqu'un d'autre lui tient la main.
+?flag:image_cloche :: Tu penses à une cloche. Énorme, en bronze vert, suspendue dans le vide. Elle ne sonne pas. Elle attend. Le silence autour d'elle est si épais qu'on pourrait s'y appuyer.
+?flag:image_noir :: Tu penses au noir. Pas au noir de la salle : à un noir plus profond, sous la terre, où la lumière n'est jamais allée. Et dans ce noir, des voix, très loin, qui chantent la même phrase pour se prouver qu'elles sont encore vivantes.
+L'image tient une seconde. Deux. Puis elle se fend, comme du verre, et derrière, il n'y a plus rien. Plus de lit, plus de sangles, plus de bips. Plus de corps.
+[[Candidat. Ton Premier Cauchemar commence.]]
+[[Analyse en cours.]]
+Quelque chose te soupèse. Ton origine, tes choix, tes peurs, la forme de ton âme. Puis quelque chose choisit, et le noir s'ouvre sous toi comme une trappe.
+* audacieux | Tomber. -> @tirage

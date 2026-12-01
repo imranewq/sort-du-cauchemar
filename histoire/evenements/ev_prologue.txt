@@ -1,0 +1,201 @@
+# =====================================================================
+# RÉSERVE « prologue » : les derniers jours d'avant (2 tirés par partie)
+# Tirés entre la suite d'origine et la voix. Les blessures reçues ici
+# pèsent sur la suite du Prologue, puis sont soignées au Centre.
+# =====================================================================
+
+=== ev_p_ecran
+@pool prologue
+@lieu ?
+@journal Le reportage | Une Porte s'est ouverte dans une autre ville.
+L'écran d'un magasin, derrière une vitre sale, montre une ville que tu ne connais pas. Des immeubles éventrés. Une colonne de fumée noire. Au milieu d'une place, une déchirure dans l'air, verticale, haute comme trois étages, qui palpite comme une plaie : une Porte du Cauchemar.
+Des choses en sortent. La caméra ne s'attarde pas dessus, mais tu en vois assez : trop de pattes, trop de bouches, une démarche qui ne ressemble à rien de vivant.
+Puis un groupe d'Éveillés arrive. Ils se battent avec des armes qui brillent et des pouvoirs qui tordent l'air, et la journaliste parle de « maîtrise de la situation ». Le bandeau du bas annonce quatre mille morts. Il défile vite.
+Un vieil homme, à côté de toi, crache par terre. « Ils arrivent toujours après », dit-il. « Toujours. »
+* audacieux | Regarder jusqu'au bout. Tu veux voir comment ils se battent. -> @retour ; aff courage+1 curiosite+1 ; flag ev_porte_vue
+* compatissant | Demander au vieil homme s'il a perdu quelqu'un. -> @retour ; aff compassion+2 ; flag ev_vieil_homme
+* prudent | Détourner les yeux et rentrer. Ça ne sert à rien de regarder. -> @retour ; aff survie+1 ; compte peur+1
+
+=== ev_p_vendeur
+@pool prologue
+@condpool orig:peripherie / orig:ville
+@lieu ?
+@journal Le marchand de talismans | Un homme vendait de quoi échapper au Sort.
+Au coin de la rue, un homme en manteau trop chaud a déplié une table pliante couverte de petits objets : des pierres percées, des fils rouges noués, des fioles d'un liquide trouble. Une pancarte en carton annonce : « PROTECTION CONTRE LE SORT. GARANTIE. »
+Une femme lui achète une pierre percée pour son fils, avec l'argent de trois jours de travail. L'homme la remercie avec une émotion de comédien. Quand elle s'éloigne, il te fait un clin d'œil, comme à un complice.
+« Pour toi, petit prix », dit-il. « Tu as l'air d'en avoir besoin. »
+Tu regardes ses mains. Elles ne tremblent pas. Il sait très bien que rien de ce qu'il vend ne marche. Il sait aussi que ça n'a pas d'importance, parce que ceux qui reviennent le remercient, et que ceux qui ne reviennent pas ne se plaignent jamais.
+* compatissant | Rattraper la femme et lui dire que c'est une arnaque. -> @retour ; aff compassion+1 courage+1 ; flag ev_arnaque_denoncee
+* rusé | Le menacer d'appeler la police s'il ne te donne pas une partie de sa caisse. -> @retour ; aff ruse+1 cruaute+1 ; flag ev_racket ; compte cruaute+1
+* prudent | Passer ton chemin. Chacun ses illusions. -> @retour ; aff survie+1
+
+=== ev_p_eveille
+@pool prologue
+@lieu ?
+@journal L'Éveillé blessé | Un Éveillé saignait dans une ruelle.
+Dans une ruelle, derrière une benne, quelqu'un respire mal. Un homme d'une trentaine d'années, en manteau gris du gouvernement, assis contre le mur. Son ventre est ouvert. Il tient ses entrailles d'une main, et de l'autre, une épée courte qui brille faiblement, comme une braise qu'on a oublié d'éteindre.
+Il te voit. Ses yeux sont très calmes. « Ne crie pas », dit-il. « Il en reste un. Quelque part dans le quartier. Petit, rapide. Il chasse au bruit. »
+L'épée lumineuse est un Souvenir, tu le sais, une arme que le Sort donne aux Éveillés et qui disparaît avec eux. Elle vaut plus que tout ce que ta famille gagnera en dix ans. Elle commence déjà à pâlir.
+« Va chercher de l'aide », souffle-t-il. « Poste de garde, deux rues. Cours. »
+* audacieux | Courir au poste de garde le plus vite possible. -> @retour ; aff courage+2 loyaute+1 ; flag ev_eveille_aide ; rel Maro+10 "Un Éveillé du gouvernement, blessé dans une ruelle. Tu as couru chercher de l'aide."
+* compatissant | Rester avec lui, appuyer sur la plaie, et crier quand même. -> @retour ; aff compassion+2 courage+1 ; flag ev_eveille_reste
+* cruel | Attendre qu'il perde connaissance, et essayer de prendre l'épée. -> @retour ; aff cruaute+2 ambition+1 ; flag ev_eveille_vole ; compte cruaute+1
+
+=== ev_p_voisin
+@pool prologue
+@condpool orig:peripherie / orig:ville / orig:orphelinat
+@lieu ?
+@journal Les hommes en gris | Ils sont venus chercher quelqu'un avant l'aube.
+À quatre heures du matin, des portières claquent dans la rue. Des hommes en gris, gantés, masqués, entrent dans l'immeuble d'en face. Ils en ressortent dix minutes plus tard avec une civière. Sur la civière, une forme attachée, qui dort, ou qui fait semblant.
+Derrière eux, une femme en chemise de nuit court pieds nus dans la flaque. Elle crie un prénom. L'un des hommes la retient, sans brutalité, avec la fatigue de quelqu'un qui retient des mères tous les soirs.
+« Il s'est déclaré trop tard, madame. On ne peut plus le réveiller. On l'emmène au Centre. Il a encore une chance. »
+Tu sais, comme tout le monde, ce que veut dire « encore une chance ». Une chance sur trois. Une sur quatre, les mauvaises années.
+La femme s'effondre sur le trottoir. Les fenêtres autour s'éteignent une à une, comme si personne n'avait rien vu.
+* compatissant | Descendre t'asseoir à côté d'elle. -> @retour ; aff compassion+2 ; flag ev_mere_consolee
+* audacieux | Demander à l'homme en gris où se trouve ce Centre. -> @retour ; aff curiosite+2 ; flag ev_centre_adresse
+* prudent | Éteindre ta lumière, toi aussi. -> @retour ; aff survie+2 ; compte solitude+1
+
+=== ev_p_chien
+@pool prologue
+@condpool orig:peripherie / orig:orphelinat
+@lieu ?
+@journal Le chien du terrain vague | Un chien blessé, maigre comme toi.
+Sur le terrain vague, entre deux carcasses de voitures, un chien te regarde. Il est jaune, maigre à faire peur, et sa patte arrière pend, cassée ou mordue. Il ne grogne pas. Il n'a plus la force de grogner. Il te regarde seulement, avec la patience terrible des bêtes qui ont compris qu'elles allaient mourir.
+Tu as dans ta poche un morceau de pain. Ton repas du soir. Le seul.
+Un peu plus loin, deux gamins avec des bâtons approchent du chien en riant. Ils l'ont vu aussi.
+* compatissant | Lui donner ton pain et chasser les gamins. -> @retour ; aff compassion+2 courage+1 ; flag ev_chien_nourri
+* prudent | Garder ton pain. Il est déjà mort, de toute façon. -> @retour ; aff survie+2
+* cruel | Laisser les gamins faire. Tu regardes, et tu ne sais pas pourquoi tu regardes. -> @retour ; aff cruaute+2 ; compte cruaute+1 ; flag ev_chien_mort
+
+=== ev_p_lycee
+@pool prologue
+@condpool orig:ville / orig:vassal
+@lieu ?
+@journal La place vide | Quelqu'un de ton âge n'est pas revenu.
+?orig:ville :: Au lycée, la table de Sana, au deuxième rang, est vide depuis lundi. Mardi, quelqu'un y a posé une fleur en plastique. Mercredi, le proviseur a fait une annonce de trente secondes : « Notre camarade a été appelée par le Sort. Nous pensons à sa famille. » Jeudi, la table a été retirée.
+?orig:vassal :: Dans les cuisines du Clan, on chuchote le nom du fils du jardinier, Aldo, quinze ans. Il s'est déclaré il y a deux semaines. Ce matin, sa mère est venue travailler comme d'habitude, avec les yeux secs et rouges, et personne n'a osé lui demander. Le majordome a seulement dit : « Le Clan transmet ses condoléances. » Un Clan qui transmet ses condoléances à un jardinier, c'est que le fils est mort.
+Tu connaissais un peu cette personne. Pas beaucoup. Assez pour te souvenir de sa voix, de sa façon de rire, d'un détail sans importance. Assez pour comprendre que ça peut arriver à n'importe qui. À toi.
+Le soir, tu te regardes longtemps dans le miroir, en cherchant dans tes propres yeux les premiers signes de la fièvre.
+* compatissant | Aller voir sa famille, même si tu ne sais pas quoi dire. -> @retour ; aff compassion+2 loyaute+1 ; flag ev_famille_visitee
+* audacieux | Chercher à savoir dans quel Cauchemar elle ou il est mort{|e}. -> @retour ; aff curiosite+2 ; flag ev_question_cauchemar
+* prudent | Ne plus y penser. Penser, ça attire les choses. -> @retour ; aff survie+1 ; compte peur+1
+
+=== ev_p_breche
+@pool prologue
+@condpool flag:peri_corso
+@lieu peripherie
+@combat
+@journal La brèche | Quelque chose attendait de l'autre côté du mur.
+Troisième voyage pour Corso. Le collecteur d'eau sent la rouille et la vase. Tu portes un sac de toile qui cliquette, et tu ne veux pas savoir ce qu'il contient. Au bout du tunnel, la grille découpée, et derrière, la nuit des terres mortes : une plaine grise, silencieuse, sous un ciel sans étoiles.
+Le contact de Corso devrait être là. Il n'y a personne. Juste un sac identique au tien, abandonné dans la boue, déchiré.
+Quelque chose bouge dans le noir. Bas, long, rapide. Une forme qui ressemble à un chien sans poils, sauf qu'elle a trop de dents et pas d'yeux. Elle lève le museau. Elle te sent.
+Tu as un sac, une barre de fer ramassée dans le tunnel, et dix mètres entre toi et la grille.
+* audacieux | Frapper la première avec la barre de fer, à la tête, de toutes tes forces. -> ev_p_breche_tue ; aff courage+2 cruaute+1 ; test aff:courage>=3 sinon ev_p_breche_mordu ; flag ev_bete_tuee
+* rusé | Lui lancer le sac de Corso pour qu'elle le déchire, et courir vers la grille. -> ev_p_breche_fuite ; aff ruse+2 survie+1 ; flag ev_sac_perdu
+* prudent | Reculer lentement vers la grille, sans tourner le dos, sans faire un bruit. -> ev_p_breche_mordu ; aff survie+1
+* cruel | Rester immobile. Si le contact de Corso est mort, elle a peut-être déjà mangé. -> ev_p_mort_breche ; aff cruaute+1
+
+=== ev_p_breche_tue
+@lieu peripherie
+@journal La bête de la brèche | Tu l'as tuée avec une barre de fer.
+La barre de fer rencontre son crâne avec un bruit de pierre cassée. Elle tombe, se relève, tu frappes encore, et encore, jusqu'à ce que tes bras ne puissent plus se lever. Elle ne bouge plus. Elle saigne quelque chose de noir et d'épais qui fume dans le froid.
+Tu rapportes les deux sacs à Corso. Il regarde la boue noire sur tes vêtements, la barre tordue dans ta main. Il ne dit rien pendant un long moment.
+« Le contact, c'était mon cousin », dit-il enfin. Puis il te donne six rations au lieu de trois, et il ne te propose plus jamais de travail.
+* prudent | Prendre les rations et rentrer. -> @retour ; aff survie+1
+* audacieux | Garder la barre de fer. -> @retour ; aff courage+1 ; flag barre_fer
+
+=== ev_p_breche_fuite
+@lieu peripherie
+@journal Le sac abandonné | Tu as donné le sac à la bête et tu as couru.
+La bête se jette sur le sac. Elle le déchire avec une rage stupide, et des boîtes de conserve, des fils électriques, des sachets de poudre blanche roulent dans la boue. Tu es déjà dans le tunnel. Tu cours jusqu'à ne plus sentir tes jambes.
+Corso t'attend à la sortie. Quand il voit que tu reviens les mains vides, son visage se ferme comme une porte.
+« Ce sac valait plus que toi », dit-il doucement. « Tu me le dois. » Il ne crie pas. Les Crocs ne crient jamais. Ils notent.
+* prudent | Promettre de rembourser. -> @retour ; aff survie+1 ; rel Corso-10 rival "Tu lui dois un sac." ; flag dette_corso
+* audacieux | Lui dire que son contact est mort, et que la prochaine fois, ce sera lui. -> @retour ; aff courage+1 ; rel Corso-20 ennemi "Tu lui as dit ses quatre vérités."
+
+=== ev_p_breche_mordu
+@lieu peripherie
+@journal La morsure | La bête t'a mordu{|e} avant que tu passes la grille.
+@effets blessure morsure_mollet Morsure au mollet :: Une morsure profonde, qui brûle et ne saigne presque pas. Ta jambe te porte mal.
+Tu n'as pas été assez rapide{|e}, ou pas assez fort{|e}. Les dents se referment sur ton mollet. La douleur est blanche, totale. Tu frappes au hasard, tu hurles, tu sens la barre rencontrer quelque chose de mou, et la mâchoire te lâche.
+Tu te traînes dans le tunnel. Derrière toi, la bête ne suit pas. Elle a trouvé le sac déchiré du contact de Corso, et ce qu'il y avait à côté du sac.
+Corso te regarde sortir en boitant. Il te donne tes trois rations sans un mot, puis il crache par terre. « Fais soigner ça », dit-il. « Les morsures de là-bas, ça pourrit. »
+* prudent | Rentrer en serrant les dents. -> @retour ; aff survie+2
+* compatissant | Lui dire que son contact est mort, là-bas. -> @retour ; aff compassion+1 ; rel Corso+5 "Tu lui as appris la mort de son contact."
+
+=== ev_p_mort_breche
+@lieu peripherie
+@special mort
+Elle n'a pas mangé. Elle n'a jamais assez mangé. Elle traverse les dix mètres en une seconde, et la dernière chose que tu vois, c'est la grille découpée, de l'autre côté, avec la ville derrière, si proche.
+[[Le candidat a été perdu avant le Premier Cauchemar.]]
+
+=== ev_p_clan
+@pool prologue
+@condpool orig:vassal
+@lieu quartier_haut
+@combat
+@journal La salle d'armes | L'héritier cadet t'a choisi{|e} comme adversaire.
+Dans la salle d'armes de la branche cadette, l'héritier cadet s'entraîne avec son maître d'armes. Il s'ennuie, encore. Il te voit passer avec un seau. Il pointe son épée d'entraînement vers toi.
+« Toi. Viens. Je veux un adversaire qui ne sait pas se battre. Ça me changera. »
+Le maître d'armes ne dit rien. Il te tend une épée de bois, lourde, avec un regard qui veut dire « je ne peux rien pour toi ». Tes parents sont à l'autre bout de la maison. La règle de ta mère résonne dans ta tête : ne jamais donner au Clan une raison de se souvenir de ton nom.
+L'héritier se met en garde. Il est rapide, entraîné depuis l'enfance. Il sourit.
+* prudent | Parer, reculer, et perdre proprement, sans le toucher. -> ev_p_clan_fin ; aff survie+2 loyaute+1 ; flag ev_clan_perdu ; blessure bleus Bleus aux bras :: Les marques de son épée de bois. Elles virent au violet.
+* audacieux | Te battre pour de vrai, et viser son visage. -> ev_p_clan_fin ; aff courage+2 ambition+1 ; test aff:courage>=3 sinon ev_p_clan_cotes ; flag ev_clan_touche ; rel Héritier-10 ennemi "Tu l'as touché au visage avec une épée de bois."
+* rusé | Feindre une chute, et le frapper au genou quand il s'approche pour finir. -> ev_p_clan_fin ; aff ruse+2 ; test aff:ruse>=3 sinon ev_p_clan_cotes ; flag ev_clan_ruse ; rel Héritier+5 rival "Tu l'as eu par la ruse. Il s'en souviendra."
+* compatissant | Poser l'épée et lui dire que tu ne te battras pas contre lui. -> ev_p_clan_cotes ; aff compassion+1 courage+1 ; flag ev_clan_refus
+
+=== ev_p_clan_cotes
+@lieu quartier_haut
+@journal Côtes fêlées | L'héritier ne s'est pas arrêté.
+@effets blessure cotes Côtes fêlées :: Chaque respiration profonde est une lame. Tu ne peux plus courir longtemps.
+?flag:ev_clan_refus :: Il te regarde poser l'épée. Son sourire disparaît. Pour lui, c'est pire qu'un coup. Il frappe quand même, une fois, au flanc, de toutes ses forces.
+?!flag:ev_clan_refus :: Il voit venir ton coup de très loin. Il l'écarte d'un geste, et son épée de bois s'abat sur ton flanc avec un bruit sec.
+Tu entends quelque chose craquer à l'intérieur de toi. Tu tombes à genoux. L'air ne rentre plus. L'héritier rend son épée au maître d'armes et sort sans te regarder.
+Le maître d'armes t'aide à te relever. « Côtes fêlées », dit-il en palpant ton flanc. « Rien de cassé. Ne cours pas pendant deux semaines. » Il hésite, puis ajoute très bas : « Il n'aurait pas dû. »
+* prudent | Rentrer sans rien dire à tes parents. -> @retour ; aff survie+1 ; compte solitude+1
+* audacieux | Tout raconter à ton père. -> @retour ; aff courage+1 loyaute+1 ; flag ev_clan_raconte
+
+=== ev_p_clan_fin
+@lieu quartier_haut
+@journal Fin de l'entraînement | L'héritier cadet s'en souviendra.
+?flag:ev_clan_perdu :: Tu perds. Proprement, comme prévu. Tu as les bras couverts de marques, mais il ne t'a jamais touché{|e} au visage, et il repart en bâillant. Ta mère serait fière de toi.
+?flag:ev_clan_touche :: Ton épée de bois l'atteint à la pommette. Un coup net, sec. Il recule d'un pas, porte la main à sa joue, regarde le sang sur ses doigts. Le maître d'armes retient son souffle. L'héritier te regarde comme s'il te voyait pour la première fois.
+?flag:ev_clan_ruse :: Il s'approche pour finir. Ton épée part de nulle part et frappe son genou. Il tombe. Le maître d'armes éclate de rire, puis se tait très vite. L'héritier se relève, rouge, et pour la première fois depuis que tu le connais, il ne s'ennuie plus.
+Plus tard, dans le couloir, le maître d'armes te croise. Il ne s'arrête pas, mais il dit, sans tourner la tête : « Tu as des réflexes. Dommage que tu sois né{|e} du mauvais côté de la maison. »
+* prudent | Ne pas répondre. -> @retour ; aff survie+1
+* audacieux | Lui demander de t'apprendre, en cachette. -> @retour ; aff ambition+2 ; flag ev_maitre_armes
+
+=== ev_p_dax
+@pool prologue
+@condpool orig:orphelinat & !flag:orph_dax
+@lieu orphelinat
+@combat
+@journal La revanche de Dax | Il t'attendait dans les lavabos.
+Dans la salle des lavabos, l'eau gelée des tuyaux goutte sur le carrelage fendu. Tu te laves le visage quand la porte claque derrière toi. Dax, et deux de ses garçons. Ils bloquent la sortie. L'un d'eux tient une chaussette remplie de quelque chose de lourd.
+?flag:orph_interpose :: « Tu m'as fait perdre ma soupe », dit Dax en touchant son nez encore gonflé. « Et ma réputation. »
+?flag:orph_marche :: « Ton plan de la réserve », dit Dax. « La cuisinière nous a vus. J'ai pris une semaine de cachot. Toi, rien. Tu trouves ça juste ? »
+?flag:orph_retrait :: « Tu n'as rien fait l'autre jour », dit Dax. « J'ai bien aimé. Alors maintenant, tu vas payer la taxe à la place de Tomas. Tous les jours. »
+Le carrelage est mouillé. La fenêtre au-dessus des lavabos est entrouverte, étroite, haute. Il y a un balai contre le mur.
+* audacieux | Attraper le balai et frapper le garçon à la chaussette en premier. -> ev_p_dax_fin ; aff courage+2 ; test aff:courage>=3 / aff:cruaute>=3 sinon ev_p_dax_main ; flag ev_dax_battu ; rel Dax-10 ennemi "Tu l'as battu dans les lavabos."
+* rusé | Ouvrir les robinets en grand pour noyer le sol, et passer par la fenêtre pendant qu'ils glissent. -> ev_p_dax_fin ; aff ruse+2 ; flag ev_dax_fenetre ; bloque blessure:cotes / blessure:morsure_mollet :: Avec ta blessure, tu ne pourras jamais te hisser jusqu'à la fenêtre.
+* compatissant | Leur dire que tu as la fièvre, que le Sort t'a parlé, et qu'ils devraient s'éloigner. -> ev_p_dax_fin ; aff compassion+1 courage+1 ; flag ev_dax_fievre ; compte mensonge+1
+* prudent | Payer. Tout ce qu'ils veulent. -> ev_p_dax_main ; aff survie+1 ; compte peur+1
+
+=== ev_p_dax_main
+@lieu orphelinat
+@journal Main foulée | Ils t'ont fait payer quand même.
+@effets blessure main_foulee Main foulée :: Ta main droite a gonflé jusqu'au poignet. Tu ne peux plus serrer le poing.
+Ça ne suffit pas. Ça ne suffit jamais, avec Dax. La chaussette lestée s'abat sur ta main quand tu essaies de te protéger, et tu sens quelque chose se tordre dans ton poignet. Ils partent en riant. Tu restes assis{|e} sur le carrelage mouillé, la main contre ta poitrine, à attendre que la douleur devienne supportable.
+Elle ne le devient pas. Elle devient seulement familière.
+* prudent | Bander ta main avec un bout de drap. -> @retour ; aff survie+1
+* cruel | Te promettre que Dax paiera. Un jour. -> @retour ; aff cruaute+1 ; rel Dax-10 ennemi "Il t'a foulé la main."
+
+=== ev_p_dax_fin
+@lieu orphelinat
+@journal Les lavabos | Tu t'en es sorti{|e}.
+?flag:ev_dax_battu :: Le manche du balai frappe le garçon à la chaussette au poignet. Il lâche son arme. Tu frappes encore, Dax cette fois, au ventre, et il se plie en deux. Les deux autres reculent. Tu sors la tête haute, le cœur battant à t'en faire mal.
+?flag:ev_dax_fenetre :: L'eau gicle, le carrelage devient une patinoire. Dax glisse, entraîne un de ses garçons dans sa chute. Tu es déjà sur le rebord, puis dehors, dans la neige de la cour, en riant comme un{|e} idiot{|e}.
+?flag:ev_dax_fievre :: Tu leur dis que tu as la fièvre. Que le Sort t'a parlé. Ce n'est pas encore vrai. Dax recule d'un pas, puis d'un autre. La peur du Sort est la seule chose plus forte que lui dans cet orphelinat. Ils sortent sans te toucher.
+Le soir, Tomas s'assoit à côté de toi au réfectoire. Il ne dit rien. Il pousse seulement sa tranche de pain vers toi, à moitié.
+* compatissant | La lui rendre. -> @retour ; aff compassion+1 ; flag ev_tomas_pain
+* prudent | La manger. Tu as faim. -> @retour ; aff survie+1

@@ -56,6 +56,9 @@ function perso(z) {
   const b3 = bloc(z, 'Défaut');
   if (d) { const c = carteInfo(b3, tx(d.nom), tx(d.desc)); const n = el('div', 'd', 'Un Défaut ne change jamais, quel que soit ton rang.'); n.style.marginTop = '6px'; c.appendChild(n); }
   else b3.appendChild(el('div', 'vide', 'Inconnu… pour l’instant.'));
+  const bb = bloc(z, 'Blessures');
+  if ((G.blessures || []).length) G.blessures.forEach(b => carteInfo(bb, '🩸 ' + b.nom, b.description));
+  else bb.appendChild(el('div', 'vide', 'Aucune. Pour l’instant.'));
   const b4 = bloc(z, 'Capacités');
   if (a) {
     const iRang = RANGS.findIndex(r => r.id === G.rang);

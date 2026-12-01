@@ -35,6 +35,8 @@ Hask lève le bras. Le monde entier a décidé de ne pas voir.
 | `@suite id` | Scène suivante pour les jalons, les fins d'acte et les scènes sans choix. |
 | `@pool nom` | La scène est un événement de la réserve `nom`. |
 | `@condpool condition` | L'événement ne peut être tiré que si la condition est vraie. |
+| `@combat` | La scène est un combat : ses choix portent l'icône ⚔. Le validateur exige au moins un choix qui blesse ou tue et, après le Premier Cauchemar, au moins un choix d'Aspect. |
+| `@tirage cible \| condition` | Candidat d'un tirage au sort (voir plus bas). La condition est facultative. |
 | texte | Un paragraphe. |
 | `?condition :: texte` | Paragraphe affiché seulement si la condition est vraie. |
 | `[[texte]]` | Paragraphe de la voix du Sort (affiché en bleu, centré). |
@@ -60,10 +62,33 @@ Hask lève le bras. Le monde entier a décidé de ne pas voir.
 - **ton** : `prudent`, `audacieux`, `rusé`, `compatissant` ou `cruel`. Il est affiché sur le bouton.
 - **cible** : identifiant d'une scène, ou une forme spéciale (voir les événements).
 - **`si condition`** : le choix n'apparaît que si la condition est vraie.
+- **`bloque condition :: raison`** : si la condition est vraie, le choix reste affiché mais grisé, avec la raison en dessous. Sert aux Défauts (`bloque dtag:peur :: {defaut} : tes jambes refusent d'avancer.`) et aux blessures (`bloque blessure:main_foulee :: Ta main ne serre plus.`).
 - **`test condition sinon cible2`** : si la condition est fausse au moment du choix, on va vers `cible2`. Le test est évalué **après** les effets écrits avant lui.
 - **Effets** : ceux écrits **avant** `test` s'appliquent toujours. Ceux écrits **après** `test` ne s'appliquent **qu'en cas de réussite**. Les conséquences d'un échec s'écrivent dans la scène d'échec.
 
 > Ancien piège corrigé : dans le prototype, `test … sinon a2_duel_perdu ; flag duel_gagne` posait `duel_gagne` même en cas de défaite.
+
+## Combats, Aspects, Défauts et blessures
+
+Un combat se joue en un ou deux choix. Le **mauvais** choix mène à une blessure ou à la mort, le **bon** à la survie ou à la victoire.
+
+- **Aspect** : un choix `si famille:ombre` n'apparaît qu'aux Aspects de cette famille. Il utilise souvent `{capa}` (nom de la capacité au rang actuel). Familles : `force`, `garde`, `ombre`, `esprit`, `soin`, `mouvement`, `perception`, `parole`, `element`, `mort`. Pour un boss, un texte propre à un Aspect : `si aspect:bastion`.
+- **Défaut** : `bloque dtag:peur :: …` grise un choix pour tous les Défauts portant cette entrave (liste `ENTRAVES` dans `src/moteur/constantes.js`, attribution dans `donnees/defauts/entraves.js`). Un Défaut peut aussi coûter : `@si dtag:mensonge :: blessure gorge Gorge brûlée :: …` dans la scène suivante.
+- **Blessures nommées** : `blessure id Nom :: description` (effet). Elles restent jusqu'à `guerit id` ou `guerit tout`, s'affichent dans le panneau, et se testent avec `blessure:id` ou `blessure:nombre>=2`. Une blessure peut bloquer un choix plus tard.
+
+Icônes sur les boutons (elles ne disent jamais si le choix est bon) : ⚔ combat, ✦ choix d'Aspect, ⛓ bloqué par le Défaut, 🩸 bloqué par une blessure.
+
+## Tirage au sort d'une scène
+
+```
+=== p_sombrer
+@suite col_01
+@tirage col_01 | flag:image_neige / flag:image_cloche
+@tirage nav_01 | flag:image_mer / flag:image_noir
+* audacieux | Tomber. -> @tirage
+```
+
+`-> @tirage` choisit au hasard parmi les lignes `@tirage` dont la condition est vraie. Si toutes sont écartées, le tirage se fait parmi toutes. Une cible pas encore écrite est ignorée (avertissement). `@suite` sert de secours.
 
 ## Règle de cohérence
 
@@ -91,6 +116,11 @@ Les atomes se combinent avec `&` (et), `/` (ou) et `!` (non), et avec des parent
 | `rang:saint` | rang exact |
 | `rangmin:maitre` | rang au moins égal |
 | `nature:divin` | nature de l'Aspect : `ordinaire`, `rare`, `divin` |
+| `famille:ombre` | l'Aspect appartient à cette famille |
+| `defaut:lievre` | le Défaut du personnage |
+| `dtag:peur` | le Défaut porte cette entrave |
+| `blessure:bras_casse` | le personnage porte cette blessure |
+| `blessure:nombre>=2` | nombre de blessures |
 
 Affinités : `courage`, `ruse`, `compassion`, `cruaute`, `ambition`, `loyaute`, `curiosite`, `survie`. Elles ne sont jamais montrées au joueur.
 
@@ -111,6 +141,8 @@ Affinités : `courage`, `ruse`, `compassion`, `cruaute`, `ambition`, `loyaute`, 
 | `rang id` | nouveau rang : `dormeur`, `eveille`, `maitre`, `saint`, `supreme`, `sacre`, `divin` |
 | `cauchemar+1` | un Cauchemar de plus réussi |
 | `vrainom auto` | le Sort accorde le Vrai Nom (selon l'affinité dominante) |
+| `blessure id Nom :: description` | blessure nommée |
+| `guerit id` / `guerit tout` | soigne une blessure, ou toutes |
 
 ## Événements tirés au hasard
 

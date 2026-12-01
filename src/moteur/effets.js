@@ -11,6 +11,8 @@
    rang id                       change de rang
    cauchemar+1                   Cauchemar réussi
    vrainom auto                  le Sort accorde le Vrai Nom
+   blessure id Nom :: description  blessure nommée (garde ses effets jusqu'à guérison)
+   guerit id / guerit tout       guérit une blessure, ou toutes
    ===================================================================== */
 import { AFFINITES, STATUTS, ID_RANGS, VRAIS_NOMS } from './constantes.js';
 import { topAffinites } from './conditions.js';
@@ -44,6 +46,8 @@ export function compilerEffet(e) {
   else if ((m = e.match(/^rang (\w+)$/))) r = ID_RANGS.includes(m[1]) ? { type: 'rang', rang: m[1] } : { type: 'erreur', msg: 'rang inconnu « ' + m[1] + ' »' };
   else if ((m = e.match(/^cauchemar([+-]\d+)$/))) r = { type: 'cauchemar', delta: +m[1] };
   else if (e === 'vrainom auto') r = { type: 'vrainom' };
+  else if ((m = e.match(/^blessure (\w+) (.+?) :: (.+)$/))) r = { type: 'blessure', id: m[1], nom: m[2], description: m[3] };
+  else if ((m = e.match(/^guerit (\w+)$/))) r = { type: 'guerit', id: m[1] };
   else r = { type: 'erreur', msg: 'effet inconnu « ' + e + ' »' };
   cache.set(e, r);
   return r;
@@ -74,5 +78,10 @@ export function appliquerEffet(s, e, texte) {
     case 'rang': s.rang = f.rang; break;
     case 'cauchemar': s.cauchemars += f.delta; break;
     case 'vrainom': if (!s.vraiNom) s.vraiNom = VRAIS_NOMS[topAffinites(s)[0]]; break;
+    case 'blessure':
+      if (!s.blessures) s.blessures = [];
+      if (!s.blessures.some(b => b.id === f.id)) s.blessures.push({ id: f.id, nom: t(f.nom), description: t(f.description) });
+      break;
+    case 'guerit': s.blessures = f.id === 'tout' ? [] : (s.blessures || []).filter(b => b.id !== f.id); break;
   }
 }

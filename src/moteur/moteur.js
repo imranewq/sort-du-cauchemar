@@ -29,6 +29,16 @@ export function creerMoteur(histoire, donnees, options = {}) {
   function resoudreCible(s, cible) {
     if (!cible) return cible;
     if (cible === '@retour') return tirerEvenement(s);
+    if (cible === '@tirage') {
+      // Tirage au sort parmi les @tirage de la scène dont la condition est vraie ;
+      // la @suite de la scène sert de secours si aucune n'est possible.
+      const sc = scenes[s.scene];
+      // Si toutes sont écartées, tirage parmi toutes celles qui existent.
+      const existe = ((sc && sc.tirages) || []).filter(x => scenes[x.cible]);
+      const ok = existe.filter(x => evalCond(s, x.cond, donnees));
+      const l = ok.length ? ok : existe;
+      return l.length ? l[Math.floor(rng() * l.length)].cible : sc && sc.suite;
+    }
     const m = cible.match(/^~(\w+)(?:\*(\d+))?>(.+)$/);
     if (m) { s.pool = m[1]; s.poolReste = +(m[2] || 1); s.retour = m[3]; return tirerEvenement(s); }
     return cible;
@@ -77,7 +87,12 @@ export function creerMoteur(histoire, donnees, options = {}) {
     return entrer(s, cible, opts.sansTexte ? null : t(c.texte), opts);
   }
 
-  const choixVisibles = (s, sc) => sc.choix.filter(c => evalCond(s, c.si, donnees));
+  /* Choix affichés : ceux dont la condition « si » est vraie. Un choix
+     « bloque » (Défaut, blessure…) reste affiché, grisé, avec sa raison. */
+  const estBloque = (s, c) => !!c.bloque && evalCond(s, c.bloque.cond, donnees);
+  const choixAffiches = (s, sc) => sc.choix.filter(c => evalCond(s, c.si, donnees)).map(c => ({ c, bloque: estBloque(s, c) ? remplacer(c.bloque.raison, s, donnees) : null }));
+  /* Choix jouables (affichés et non bloqués) */
+  const choixVisibles = (s, sc) => sc.choix.filter(c => evalCond(s, c.si, donnees) && !estBloque(s, c));
 
   /* Paragraphes visibles, regroupés par page (les pages vides sont sautées) */
   function pages(s, sc) {
@@ -92,5 +107,5 @@ export function creerMoteur(histoire, donnees, options = {}) {
   /* Cible utilisée quand aucun choix n'est visible (ne devrait pas arriver) */
   const suiteParDefaut = sc => sc.suite || (sc.choix[0] && sc.choix[0].cible) || null;
 
-  return { scenes, pools, donnees, entrer, choisir, choixVisibles, pages, suiteParDefaut, resoudreCible, texte: t => t };
+  return { scenes, pools, donnees, entrer, choisir, choixVisibles, choixAffiches, pages, suiteParDefaut, resoudreCible, texte: t => t };
 }

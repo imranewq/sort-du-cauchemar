@@ -41,6 +41,50 @@ export const TITRES = { courage: 'Celui qui ne recule pas', ruse: 'Le Renard des
 /* Capacité commune au rang Divin */
 export const CAPA_DIVINE = ['Au-delà du Nom', "Il n'y a plus de Sort pour nommer ce que tu es. Tu marches dans un monde libre, avec une puissance qui n'a plus de limite que ta propre volonté."];
 
+/* Familles d'Aspects : ce que l'Aspect permet de faire dans un choix (condition famille:x) */
+export const FAMILLES = {
+  force: 'frapper, briser, abattre',
+  garde: 'protéger, encaisser, tenir',
+  ombre: 'se cacher, tromper, frapper sans être vu',
+  esprit: 'peser sur les esprits : peur, voix, illusions',
+  soin: 'soigner, réchauffer, partager ses forces',
+  mouvement: 'vitesse, passages, sauts, fuite',
+  perception: 'voir, lire, sentir, deviner',
+  parole: 'convaincre, commander, négocier',
+  element: 'froid, eau, brume, sel, maladie…',
+  mort: 'les morts, le sang, les sacrifices'
+};
+
+/* Entraves des Défauts : ce que le Défaut empêche ou rend coûteux (condition dtag:x) */
+export const ENTRAVES = {
+  peur: 'paralysie face à plus fort que soi',
+  fuite: 'le corps fuit tout seul quand il est blessé',
+  mensonge: 'mentir coûte ou trahit',
+  discretion: 'impossible de passer inaperçu',
+  soin: 'les soins des autres marchent mal',
+  tuer: 'tuer un humain blesse',
+  epargner: 'impossible de s’arrêter, d’épargner',
+  frapper: 'chaque coup porté fait mal aussi',
+  commander: 'mener un groupe affaiblit',
+  seul: 'seul, on faiblit',
+  souvenirs: 'les Souvenirs donnés se brisent',
+  runes: 'les runes du Sort restent illisibles',
+  defi: 'impossible de refuser un défi',
+  danger: 'le danger attire',
+  sommeil: 'le sommeil ne repose pas',
+  voix: 'la voix porte mal',
+  faim: 'la faim commande',
+  froid: 'le froid ralentit',
+  eau: 'l’eau profonde paralyse',
+  portes: 'les Portes appellent',
+  confiance: 'on se méfie de toi',
+  secret: 'les secrets ne se gardent ou ne se disent pas',
+  memoire: 'les visages s’effacent',
+  humains: 'les gens ordinaires ont peur de toi',
+  loyaute: 'la mort d’un allié éteint les Capacités',
+  malheur: 'ceux qui restent près de toi meurent'
+};
+
 /* Valeurs de @special */
 export const SPECIAUX = ['mort', 'aspect', 'fin', 'jalon', 'fin_acte'];
 
