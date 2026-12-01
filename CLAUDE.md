@@ -77,7 +77,7 @@ Commits :
 | Contenu | Emplacement |
 |---|---|
 | Scènes | `histoire/*.txt` par acte, `histoire/cauchemars/N_nom.txt` par Cauchemar, `histoire/evenements/*.txt` par réserve |
-| Aspects | `donnees/aspects/*.js`, exportant une liste `{ id, paires, tags, nom, desc, capa: { dormeur, eveille, maitre, saint, supreme, sacre } }`, assemblée dans `donnees/index.js` |
+| Aspects | `donnees/aspects/*.js`, exportant une liste `{ id, paires, tags, nom, desc, capa: { dormeur, eveille, maitre, saint, supreme, sacre }, poids }` (`poids` : voir l'en-tête de `src/moteur/aspect.js`), assemblée dans `donnees/index.js` |
 | Défauts | `donnees/defauts/*.js` |
 | Lieux, mondes, noms de Cauchemars (carte et ambiance) | `donnees/lieux.js`. Ajouter chaque nouveau lieu ou Cauchemar ici. |
 | Moteur (sans DOM) | `src/moteur/`. L'attribution de l'Aspect est dans `src/moteur/aspect.js`. |

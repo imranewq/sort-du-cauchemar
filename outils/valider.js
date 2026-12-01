@@ -14,7 +14,7 @@ import { nouvelEtat, copier } from '../src/moteur/etat.js';
 import { atomesCond, evalCond } from '../src/moteur/conditions.js';
 import { compilerEffet } from '../src/moteur/effets.js';
 import { jetonsDe } from '../src/moteur/texte.js';
-import { ACTES, JETONS, DEPARTS, ORIGINES, GENRES, AFFINITES } from '../src/moteur/constantes.js';
+import { ACTES, JETONS, DEPARTS, ORIGINES, GENRES, AFFINITES, TONS } from '../src/moteur/constantes.js';
 
 const args = process.argv.slice(2);
 const opt = (nom, def) => { const i = args.indexOf('--' + nom); return i >= 0 ? +args[i + 1] : def; };
@@ -305,10 +305,22 @@ for (const f of FINS) {
 if (!finsManquantes.length) console.log('  ' + VERT('✓') + ' Toutes les fins (' + FINS.length + ') sont atteignables.');
 
 const aspectsManquants = [];
+/* Gain d'un choix pour un Aspect : affinités pondérées par ses poids
+   (les autres affinités comptent -0,3) et flags qui lui rapportent des points. */
+function gainPour(a) {
+  const w = {};
+  for (const p of a.paires) for (const k of p.split('+')) w[k] = 1;
+  Object.assign(w, (a.poids && a.poids.aff) || {});
+  const fl = (a.poids && a.poids.flags) || {};
+  return c => c.effets.concat(c.effetsOk).map(compilerEffet).reduce((t, f) => {
+    if (f.type === 'aff') for (const [k, v] of Object.entries(f.deltas)) t += v * (w[k] ?? (v > 0 ? -0.3 : 0));
+    if (f.type === 'flag' && !f.retirer && fl[f.nom]) t += fl[f.nom];
+    return t;
+  }, 0);
+}
 for (const a of Object.values(donnees.aspects)) {
   if (S.aspects[a.id]) continue;
-  const [x, y] = a.paires[0].split('+');
-  const gain = c => c.effets.concat(c.effetsOk).map(compilerEffet).filter(f => f.type === 'aff').reduce((t, f) => t + (f.deltas[x] || 0) + (f.deltas[y] || 0) - 0.3 * Object.entries(f.deltas).filter(([k]) => k !== x && k !== y).reduce((u, [, v]) => u + Math.max(0, v), 0), 0);
+  const gain = gainPour(a);
   const politique = (s, sc, vis) => { if (rng() < 0.2) return vis[Math.floor(rng() * vis.length)]; let m = vis[0]; for (const c of vis) if (gain(c) > gain(m)) m = c; return m; };
   let trouve = false;
   for (let k = 0; k < 3000 && !trouve; k++) { const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.aspect && s.aspect.id === a.id) trouve = true; }
@@ -316,6 +328,31 @@ for (const a of Object.values(donnees.aspects)) {
   if (!trouve) { aspectsManquants.push(a.id); err('Aspect impossible à obtenir « ' + a.id + ' »'); }
 }
 if (!aspectsManquants.length) console.log('  ' + VERT('✓') + ' Tous les Aspects (' + Object.keys(donnees.aspects).length + ') peuvent être obtenus.');
+
+/* =====================================================================
+   5. STYLES DE JEU : deux styles différents donnent-ils des Aspects différents ?
+   Un style choisit son ton (prudent, audacieux…) 80 % du temps quand il le peut.
+   On compare la chance que deux parties donnent le même Aspect, entre deux
+   parties du même style et entre deux styles différents.
+   ===================================================================== */
+titre('Styles de jeu et Aspects');
+const NB_STYLE = Math.max(100, Math.min(600, Math.round(NB_PARTIES / 20)));
+const repStyles = {};
+for (const ton of TONS) {
+  const politique = (s, sc, vis) => { const l = vis.filter(c => c.ton === ton); const t = l.length && rng() < 0.8 ? l : vis; return t[Math.floor(rng() * t.length)]; };
+  const rep = {}; let n = 0;
+  for (let k = 0; k < NB_STYLE; k++) { const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.aspect) { rep[s.aspect.id] = (rep[s.aspect.id] || 0) + 1; n++; } }
+  for (const k in rep) rep[k] /= n || 1;
+  repStyles[ton] = rep;
+  console.log('  ' + ton.padEnd(13) + Object.keys(rep).length + ' Aspects · les plus fréquents : ' + tri(rep).slice(0, 4).map(([k, v]) => k + ' ' + (100 * v).toFixed(0) + ' %').join(', '));
+}
+const collision = (p, q) => Object.keys(p).reduce((t, k) => t + p[k] * (q[k] || 0), 0);
+const tons = Object.keys(repStyles);
+let intra = 0, inter = 0, nInter = 0;
+for (const a of tons) { intra += collision(repStyles[a], repStyles[a]); for (const b of tons) if (a < b) { inter += collision(repStyles[a], repStyles[b]); nInter++; } }
+intra /= tons.length; inter /= nInter || 1;
+console.log('Même Aspect pour deux parties du même style : ' + (100 * intra).toFixed(1) + ' % · de deux styles différents : ' + (100 * inter).toFixed(1) + ' %');
+if (inter > 0.1) avert('deux styles de jeu différents donnent le même Aspect dans ' + (100 * inter).toFixed(1) + ' % des cas (objectif : moins de 10 %)');
 
 /* =====================================================================
    BILAN

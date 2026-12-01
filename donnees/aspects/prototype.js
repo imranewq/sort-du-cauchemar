@@ -3,7 +3,10 @@
    Format compact : A(id, paire, tags, nom, description, [7 capacités])
    Les capacités suivent les rangs : dormeur, eveille, maitre, saint,
    supreme, sacre (le rang divin utilise une capacité commune).
-   L'attribution par score (étape 2) ajoutera un champ « poids ».
+   Le champ « poids » (attribution par score, voir src/moteur/aspect.js)
+   est ajouté à la fin du fichier : il départage les deux Aspects d'une
+   même paire par une 3e affinité, des flags du Prologue et du Premier
+   Cauchemar, et des traits (alliés, mensonges, sacrifices…).
    ===================================================================== */
 const L = [];
 const A = (id, paire, tags, nom, desc, d, e, m, s, sup, sac) =>
@@ -457,5 +460,66 @@ A('fauve', 'courage+survie', '', 'Fauve Acculé',
   ['La Bête qui ne Meurt Pas', "Tant que tu as de la rage, tu refuses de tomber."],
   ['La Bête Immortelle', "Plus tu es blessé{|e}, plus tu deviens fort{|e}. À l'agonie, tu es invincible."],
   ['Le Fauve Sacré', "Tu ne peux plus être acculé{|e}. Tu deviens ce qui accule les autres."]);
+
+/* Poids de l'attribution par score. Les 2 affinités de la paire valent 1. */
+const POIDS = {
+  bastion:        { aff: { loyaute: 0.5 }, traits: { allies: 1 } },
+  lanterne:       { aff: { curiosite: 0.5 }, flags: { gamin_sauve: 2, mira_sauvee: 3, bram_sauve: 3 } },
+  lame:           { aff: { ambition: 0.5 }, traits: { exploit: 2 }, flags: { face_a_face: 1 } },
+  bourreau:       { aff: { loyaute: 0.5 }, traits: { ennemis: 1 }, flags: { capitaine_jete: 3 } },
+  veilleur:       { aff: { ruse: 0.5 }, flags: { tunnel: 2, porte_ouverte: 2, serrure: 1 } },
+  explorateur:    { aff: { survie: 0.5 }, flags: { vu_crypte: 1, vu_epave: 1, vu_cale: 1 } },
+  bouclier:       { aff: { compassion: 0.5 }, flags: { mira_amie: 2, bram_sauve: 2 } },
+  chevalier:      { aff: { survie: 0.3 }, traits: { seul: 2, mensonge: -1 }, flags: { doute_rite: 2 } },
+  givre:          { aff: { survie: 0.5 }, flags: { fuite_sentier: 2 }, cauchemar: 'col', bonusCauchemar: 2 },
+  duelliste:      { aff: { ambition: 0.5 }, flags: { face_a_face: 2, defi_chose: 2 } },
+  roc:            { aff: { loyaute: 0.5 }, traits: { allies: 0.5 }, flags: { promesse_maison: 1 } },
+  fauve:          { aff: { cruaute: 0.5 }, traits: { seul: 1.5 } },
+  mangeur:        { aff: { survie: 0.5 }, traits: { sacrifice: 1.5 } },
+  tyran:          { aff: { loyaute: 0.3 }, traits: { ennemis: 1 }, flags: { capitaine_enferme: 2, capitaine_brise: 1 } },
+  anatomiste:     { aff: { survie: 0.5 }, flags: { vu_crypte: 1, journal_epave: 2 } },
+  collectionneur: { aff: { ambition: 0.5 }, traits: { morts: 1 }, flags: { legende: 1 } },
+  meute:          { aff: { courage: 0.5 }, traits: { allies: 1.5 } },
+  juge:           { aff: { ruse: 0.5 }, traits: { trahison: 2, mensonge: -1 }, flags: { capitaine_jete: 1, doute_rite: 1 } },
+  charognard:     { aff: { ambition: 0.5 }, flags: { couteau: 2, pistolet: 2, carte_volee: 1 } },
+  epine:          { aff: { courage: 0.5 }, traits: { ennemis: 1.5 } },
+  lecteur:        { aff: { ruse: 0.3 }, flags: { legende: 1, rumeurs: 1, journal_epave: 1 } },
+  mue:            { aff: { courage: 0.5 }, traits: { seul: 1 }, flags: { vu_crypte: 1 } },
+  echo:           { aff: { curiosite: 0.5 }, traits: { allies: 0.7 } },
+  foyer:          { aff: { survie: 0.5 }, flags: { promesse_maison: 2, partage_pain: 1 } },
+  archiviste:     { aff: { compassion: 0.5 }, flags: { odo_nom: 2, compte_equipage: 2, legende: 1 } },
+  messager:       { aff: { ambition: 0.3 }, flags: { savoir_sort: 2, delia_question: 1 } },
+  marees:         { aff: { courage: 0.3 }, cauchemar: 'nav', bonusCauchemar: 3 },
+  sentinelle:     { aff: { courage: 0.5 }, flags: { observe_garnison: 2, rumeurs: 1 } },
+  courtier:       { aff: { cruaute: 0.3 }, traits: { mensonge: 1 }, flags: { pacte_chose: 3, offre_tibor: 1, marchande: 2 } },
+  eminence:       { aff: { loyaute: 0.5 }, flags: { remarque: 2, offrande_promise: 2 } },
+  fil:            { aff: { curiosite: 0.5 }, flags: { soupcon_sunny: 2, delia_question: 1 } },
+  masque:         { aff: { loyaute: 0.5 }, traits: { mensonge: 1 } },
+  tisseur:        { aff: { curiosite: 0.3 }, traits: { mensonge: 1.5 }, flags: { fausse_offrande: 3 } },
+  araignee:       { aff: { ambition: 0.5 }, flags: { capitaine_appat: 3, offre_tibor: 1 } },
+  cartographe:    { aff: { survie: 0.5 }, flags: { tunnel: 2, fuite_sentier: 2, carte_volee: 2 } },
+  voleur:         { aff: { ambition: 0.3 }, flags: { cle_cabine: 1.5, serrure: 1.5 } },
+  ombre_fidele:   { aff: { courage: 0.5 }, traits: { allies: 1.5 } },
+  espion:         { aff: { survie: 0.5 }, traits: { seul: 1 }, flags: { rumeurs: 2, observe_garnison: 1 } },
+  chasseur:       { aff: { cruaute: 0.5 }, cauchemar: 'nav', bonusCauchemar: 2 },
+  cameleon:       { aff: { curiosite: 0.5 }, flags: { mousse_cache: 2 }, cauchemar: 'col', bonusCauchemar: 1 },
+  couronne:       { aff: { courage: 0.5 }, traits: { sacrifice: 1 }, flags: { capitaine_brise: 2 } },
+  heraut:         { aff: { loyaute: 0.5 }, traits: { allies: 1 } },
+  misericorde:    { aff: { survie: 0.5 }, traits: { morts: 1 } },
+  chirurgien:     { aff: { curiosite: 0.5 }, traits: { sacrifice: 1 } },
+  herboriste:     { aff: { survie: 0.5 }, flags: { partage_pain: 2 } },
+  interprete:     { aff: { ruse: 0.3 }, flags: { louveteau: 3, connait_chose: 2, pacte_chose: 1 } },
+  coeur:          { aff: { courage: 0.5 }, traits: { sacrifice: 1, allies: 0.5 } },
+  racine:         { aff: { loyaute: 0.5 }, flags: { partage_pain: 2, gamin_sauve: 1 } },
+  conquerant:     { aff: { cruaute: 0.5 }, traits: { exploit: 2 } },
+  comete:         { aff: { curiosite: 0.5 }, flags: { defi_chose: 1, face_a_face: 1 } },
+  serment:        { aff: { courage: 0.5 }, traits: { mensonge: -1.5 }, flags: { promesse_maison: 2 } },
+  etendard:       { aff: { compassion: 0.5 }, traits: { allies: 1.5 } },
+  couronne_survie:{ aff: { cruaute: 0.5 }, traits: { seul: 1, morts: 1 } },
+  negociant:      { aff: { ruse: 0.5 }, traits: { mensonge: 0.5 }, flags: { pacte_chose: 2, marchande: 2 } },
+  alchimiste:     { aff: { survie: 0.3 }, traits: { souvenirs: 1 } },
+  astronome:      { aff: { courage: 0.3 }, flags: { savoir_sort: 1.5, legende: 1 } }
+};
+for (const a of L) a.poids = POIDS[a.id];
 
 export default L;

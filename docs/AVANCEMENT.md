@@ -51,15 +51,16 @@ Chiffres tirés de `npm run valider`.
 - **Morts** : 59 % des parties jouées au hasard finissent par une mort (avec reprise, le joueur continue). Le ton voulu est plus brutal, donc c'est cohérent.
 - 13 avertissements de cohérence (deux choix posent le même flag raconté) sont à reprendre lors des réécritures.
 
-## Prochaine étape : étape 2 (rien n'est commencé)
+## Étape 2 : en cours
 
 Ordre de travail conseillé. Pousser après chaque point.
 
-1. [ ] **Attribution de l'Aspect par score** (`src/moteur/aspect.js`).
-   - Chaque Aspect reçoit un champ `poids`, par exemple `{ aff: { courage: 2, compassion: 2 }, flags: { secret_col: 8, sacrifie: -10 }, cauchemar: 'col' }`.
-   - Le score combine les affinités, les flags et les compteurs. On prend le meilleur, avec un tirage entre les Aspects à 5 % du meilleur score.
-   - Garder la nature (ordinaire, rare, divin) selon les exploits et les secrets.
-   - Ajouter au validateur une statistique « deux styles différents donnent-ils des Aspects différents ? ».
+1. [x] **Attribution de l'Aspect par score** (`src/moteur/aspect.js`).
+   - Chaque Aspect a un champ `poids` : `aff` (les 2 affinités de la paire valent 1 par défaut, une 3e affinité départage la paire), `flags`, `compteurs`, `traits` (`allies`, `seul`, `ennemis`, `morts`, `exploit`, `secret`, `sacrifice`, `trahison`, `mensonge`, `souvenirs`, plafonnés à 3), `cauchemar` (+3 par défaut, ou `bonusCauchemar`), `seulCauchemar` et `exige` (condition du langage des scènes).
+   - On prend le meilleur score, avec un tirage entre les Aspects à 5 % du meilleur.
+   - La nature (ordinaire, rare, divin) dépend toujours des exploits, des secrets (`secret_*`) et des sacrifices.
+   - Le validateur mesure les styles de jeu (un style par ton) : deux parties de styles différents donnent le même Aspect dans **0,5 %** des cas (19,5 % pour deux parties du même style). Avertissement au-delà de 10 %.
+   - Répartition au hasard : 50 Aspects sur 56 obtenus en 2 000 parties, les 56 par recherche ciblée. Les plus rares (bouclier, masque, héraut : 0,1 %) seront rééquilibrés avec les nouveaux Aspects.
 2. [ ] **Environ 100 Aspects.**
    - Ajouter environ 44 Aspects aux 56 existants (fichier `donnees/aspects/nouveaux.js`) : exploits, secrets, sacrifices, trahisons, alliances, et Aspects propres à un Cauchemar.
    - Chaque Aspect a ses 6 capacités et ses tags.
