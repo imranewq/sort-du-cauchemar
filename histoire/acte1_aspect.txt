@@ -1,25 +1,50 @@
 # =====================================================================
 # ACTE I — FIN COMMUNE : ATTRIBUTION DE L'ASPECT ET RÉVEIL
+# (version longue, étape 2) — commune aux 5 Premiers Cauchemars.
 # =====================================================================
 
 === a1_aspect
 @lieu ?
 @special aspect
 @journal L'Aspect | Le Sort t'a jugé{|e} digne.
-Le monde se fige. La neige, ou la pluie, ou la mer, s'arrête en plein mouvement, comme une image sur un écran en panne. Puis tout se défait en lignes de lumière froide, et il ne reste que toi, et la voix.
+?cauchemar:col :: La neige s'arrête en l'air. Chaque flocon, immobile, suspendu, comme dans un globe de verre qu'on aurait cessé de secouer. Les remparts, la cour, les visages autour de toi se figent dans leur dernier geste.
+?cauchemar:nav :: La mer s'arrête. Une vague reste dressée au-dessus du bastingage, sans retomber, une paroi d'eau noire et lisse où se reflètent les lanternes. Les cordages cessent de grincer.
+?cauchemar:vaudrenne :: La pluie s'arrête en l'air. Chaque goutte, immobile, brillante, suspendue entre le ciel et les pavés. Pour la première fois depuis ton arrivée à Vaudrenne, tu entends le silence d'une ville où il ne pleut pas.
+?cauchemar:cloches :: Le silence change de nature. Il n'est plus vivant, il n'est plus menaçant : il est vide, simplement, comme une pièce dont on aurait ôté les meubles. La brume se fige autour du pic, solide comme du marbre.
+?cauchemar:mine :: Le sel se met à briller. Chaque cristal, chaque mur, chaque visage figé dans la paroi s'allume d'une lumière blanche, froide, qui ne vient de nulle part. Tu vois toute la mine d'un coup, et elle est immobile.
+Puis tout se défait. Pas d'un coup : lentement, par morceaux, comme une fresque qui s'écaillerait. Le décor tombe en lignes de lumière froide, les visages s'effacent un par un, les voix se taisent. Ceux que tu as connus là-bas, ceux que tu as sauvés, ceux que tu as perdus, ceux que tu as donnés, deviennent des silhouettes, puis des contours, puis rien.
+Il ne reste que toi, debout dans un vide blanc sans haut ni bas. Et la voix.
+---
 [[Candidat. Ton Premier Cauchemar est terminé.]]
 [[Tu as été évalué{|e}.]]
+La voix ne se presse pas. Elle n'a jamais été pressée. Tu as l'impression, pour la première fois, qu'elle te regarde vraiment, qu'elle te soupèse comme on soupèse une pierre avant de la tailler. Elle passe en revue ce que tu as fait. Tu le sens. Chaque choix, chaque mot, chaque silence.
+?flag:exploit :: [[Tu as abattu ce que le Cauchemar t'opposait. Tes actes ont été remarqués.]]
+?flag:secret_col / flag:secret_nav / flag:secret_vau / flag:secret_clo / flag:secret_mine :: [[Tu as trouvé ce que le Cauchemar cachait. Peu le trouvent.]]
+?flag:sacrifie :: [[Tu as payé ton passage avec la vie d'un autre. Tes choix ont été remarqués aussi.]]
+?compte:mensonge>=3 :: [[Tu as menti souvent. Le Sort n'oublie pas les mensonges.]]
+?compte:trahison>=1 :: [[Tu as trahi. Le Sort a pris note de qui, et de quand.]]
+---
 [[Aspect reçu : {aspect}.]]
 {aspect_desc}
-[[Nature de l'Aspect : {nature}. Rang : Dormant.]]
+?nature:rare :: [[Nature de l'Aspect : rare.]] Un frisson te traverse, comme si quelque chose en toi venait de s'ouvrir un peu plus large que prévu.
+?nature:divin :: [[Nature de l'Aspect : divine.]] La voix marque une pause, une seule, si brève que tu crois l'avoir rêvée. Puis elle reprend, exactement sur le même ton. Mais quelque chose, dans le vide blanc autour de toi, s'est mis à trembler.
+?nature:ordinaire :: [[Nature de l'Aspect : ordinaire.]] Ordinaire. Le mot tombe comme une pierre. Ça ne veut pas dire faible. Ça veut dire que tout reste à faire.
+[[Rang : Dormant.]]
 [[Capacité Dormante reçue : {capa}.]]
 {capa_desc}
+---
 [[Défaut reçu : {defaut}.]]
 {defaut_desc}
-?flag:exploit :: [[Tes actes ont été remarqués.]]
-?flag:sacrifie :: [[Tes choix ont été remarqués aussi.]]
+Tu sens le Défaut se poser en toi comme une chaîne qu'on referme, quelque part tout au fond, là où tu ne pourras jamais aller la défaire. Ce n'est pas une punition, dit une voix dans ta mémoire, une ligne lue sur un vieux forum. C'est le prix.
+?dtag:peur / dtag:fuite :: Tu sais déjà qu'un jour, devant quelque chose de trop grand, tes jambes ne t'obéiront pas.
+?dtag:mensonge / dtag:bluff :: Tu sais déjà que tes mensonges, désormais, te coûteront plus qu'aux autres.
+?dtag:tuer / dtag:frapper / dtag:epargner :: Tu sais déjà que chaque coup que tu porteras laissera une trace. Sur eux, ou sur toi.
+?dtag:discretion / dtag:humains :: Tu sais déjà que, partout où tu iras, on te remarquera.
 [[Prépare-toi au réveil, Dormeur.]]
-* audacieux | Te réveiller. -> a1_reveil
+* prudent | Accepter, en silence. Ce qui est donné est donné. -> a1_reveil ; aff survie+1 loyaute+1 ; flag a1_accepte
+* audacieux | Demander au Sort pourquoi ce Défaut. -> a1_reveil ; aff curiosite+1 courage+1 ; flag a1_question_defaut
+* compatissant | Demander au Sort ce que deviennent ceux qui sont restés là-bas. -> a1_reveil ; aff compassion+2 ; flag a1_question_restes
+* cruel | Le remercier pour l'Aspect, et lui dire que le Défaut, tu t'en arrangeras. -> a1_reveil ; aff ambition+1 cruaute+1 ; flag a1_defi
 
 === a1_reveil
 @lieu centre_sommeil
@@ -27,9 +52,37 @@ Le monde se fige. La neige, ou la pluie, ou la mer, s'arrête en plein mouvement
 @special fin_acte 1
 @suite a2_reveil
 @journal Le réveil | Tu as survécu à ton Premier Cauchemar.
+?flag:a1_question_defaut :: [[Parce que tu es ce que tu es.]] C'est tout ce que la voix a répondu. Tu ne sais pas si c'est une explication ou une insulte.
+?flag:a1_question_restes :: La voix ne t'a pas répondu. Mais le vide blanc, autour de toi, s'est assombri un instant, comme un ciel qui se voile.
+?flag:a1_defi :: [[Nous verrons.]] Pour la première fois, tu as cru entendre quelque chose comme de l'amusement dans la voix du Sort.
+?flag:a1_accepte :: La voix s'est tue. Tu as senti, très loin, quelque chose qui approuvait, ou qui notait.
 Tu te réveilles en hurlant, ce qui, d'après l'infirmier qui te tient les épaules, est parfaitement normal.
-Les sangles du lit t'ont laissé des marques rouges aux poignets. Tes muscles brûlent comme si tu avais réellement porté des seaux, ou ramé, ou couru dans la neige pendant des jours. Dans ta poitrine, quelque chose de nouveau s'est installé. Pas un organe. Une présence. Ton Aspect, qui attend.
+Les sangles du lit t'ont laissé des marques rouges aux poignets. Le plafond est blanc. Les lumières sont blanches. Le moniteur, à côté de toi, bipe trop vite, puis moins vite, puis normalement. Tu as le goût du métal dans la bouche. Tu as soif comme jamais.
+---
+?cauchemar:col :: Tu as froid. Un froid qui vient des os, alors que la salle est chauffée. Tes doigts cherchent l'anneau de fer à ta cheville. Il n'y est pas. Tu les cherches encore, longtemps, comme une langue cherche une dent arrachée.
+?cauchemar:nav :: Le lit tangue. Il ne tangue pas, tu le sais, mais ton corps en est persuadé, et ton estomac aussi. Tu as le goût du sel dans la gorge. Tu as envie de regarder par terre pour voir si l'eau monte.
+?cauchemar:vaudrenne :: Tu as de la terre sous les ongles. Ce n'est pas possible, et pourtant tu la vois, noire, incrustée. Et tu entends la pluie, partout, sur les vitres, sur le toit. L'infirmier te dit qu'il fait beau, dehors. Tu ne le crois pas.
+?cauchemar:cloches :: Tout est trop fort. Le bip du moniteur, les pas de l'infirmier, la toux d'un patient trois lits plus loin. Chaque bruit te fait sursauter, et tu poses tes mains sur ta bouche, par réflexe, avant de comprendre que personne, ici, ne va venir te prendre pour avoir parlé.
+?cauchemar:mine :: La lumière te brûle les yeux. Tu les fermes, tu les rouvres, tu pleures. Le plafond blanc est la chose la plus lumineuse que tu aies jamais vue. Quelqu'un tire un rideau. Tu murmures ta note, tout bas, sans t'en rendre compte, pour dire que tu es vivant{|e}.
+Tes muscles brûlent comme si tu avais vraiment porté des seaux, ou ramé, ou creusé, ou couru dans la neige pendant des jours. Dans ta poitrine, quelque chose de nouveau s'est installé. Pas un organe. Une présence. Ton Aspect, qui attend, comme un animal roulé en boule.
 ?flag:cicatrices_cauchemar :: Tes blessures sont restées là-bas, sur un corps qui n'était pas le tien. Pourtant, tu sens encore chacune d'elles, à sa place exacte, comme une douleur qu'on aurait oublié de reprendre.
-Autour de toi, la plupart des lits sont vides. Quelques-uns sont occupés par des corps que personne ne réveillera plus.
+---
+Tu penses à eux. Tu ne peux pas t'en empêcher.
+?flag:mira_amie & !flag:sacrifie :: Mira, dans la neige, qui ne parlait jamais. Tu te demandes si, là-bas, quelqu'un lui donnera du pain.
+?flag:odo_nom & !flag:odo_mort :: Le vieil Odo, avec ses mains de porteur d'eau.
+?flag:ami_bram / flag:bram_sauve :: Bram, sa jambe de bois, ses chansons fausses.
+?cauchemar:nav & !flag:nav_fin_pacte :: Delia, et les noms sur ses bras.
+?cauchemar:vaudrenne & !flag:vau_ancel_cloue :: Ancel, son œil unique, ses clous rangés par taille.
+?cauchemar:vaudrenne & !flag:elsa_morte :: Elsa, qui vendait ses larmes, et qui t'en a donné une gratuitement.
+?cauchemar:cloches & !flag:tome_pris :: Frère Tomé, qui n'entendait rien et qui comprenait tout.
+?cauchemar:cloches & !flag:lucan_pris :: Lucan, qui chuchotait quand il faisait jour.
+?cauchemar:mine & !flag:nadeje_morte :: Nadeje, la Voix, qui comptait les vivants dans le noir.
+?cauchemar:mine & !flag:jory_descendu :: Jory, qui chantait faux, plus fort que les autres.
+Ils n'existent pas. Le Sort les a inventés, ou les a tirés d'un monde mort. Tu le sais. Ça ne change rien.
+---
+Autour de toi, la plupart des lits sont vides. Quelques-uns sont occupés par des corps que personne ne réveillera plus. Des gardes en gris attendent, la main sur leur arme, au pied de certains d'entre eux.
+?flag:centre_voisin :: Le lit 113, à ta gauche, est vide. Le drap a été changé. Personne ne te dit rien. Tu ne demandes pas.
+?flag:transfert_fille :: Plus loin, une fille au tablier de cantine se redresse, hagarde. Ilse. Elle te voit. Elle éclate en sanglots, de soulagement, et elle rit en même temps.
 ?flag:soupcon_sunny / rel:Sunny>=10 :: Plus loin dans la salle, un lit grince. Le garçon maigre du poste de police se redresse lui aussi, pâle comme un mort, vivant. Vos regards se croisent. Il hausse un sourcil, comme pour dire : « Toi aussi, hein ? »
+?!flag:soupcon_sunny & !rel:Sunny>=10 :: Quelque part dans la salle, un lit grince, et quelqu'un se redresse en silence. Tu ne vois pas qui. Tu n'as pas la force de tourner la tête.
 Tu as survécu. Le monde ne le sait pas encore. Mais le Sort, lui, ne l'oubliera pas.

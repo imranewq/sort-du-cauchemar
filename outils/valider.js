@@ -436,8 +436,8 @@ for (const a of Object.values(donnees.aspects)) {
   let alea = 0.2;
   const politique = (s, sc, vis) => { if (rng() < alea) return vis[Math.floor(rng() * vis.length)]; let m = vis[0]; for (const c of vis) if (gain(c) > gain(m)) m = c; return m; };
   let trouve = false;
-  // Deux passes : la seconde explore davantage (Aspects rares, compétition entre Cauchemars).
-  for (let k = 0; k < 6000 && !trouve; k++) { if (k === 3000) alea = 0.4; const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.aspect && s.aspect.id === a.id) trouve = true; }
+  // Trois passes, de plus en plus exploratoires (Aspects rares, compétition entre Cauchemars).
+  for (let k = 0; k < 12000 && !trouve; k++) { alea = k < 3000 ? 0.2 : k < 7000 ? 0.35 : 0.5; const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.aspect && s.aspect.id === a.id) trouve = true; }
   console.log('  ' + (trouve ? VERT('✓') : ROUGE('✗')) + ' Aspect « ' + a.nom + ' »');
   if (!trouve) { aspectsManquants.push(a.id); err('Aspect impossible à obtenir « ' + a.id + ' »'); }
 }
@@ -451,10 +451,16 @@ for (const d of Object.values(donnees.defauts)) {
   const p = d.poids || {};
   // Un Défaut se gagne en montant ses affinités « haut » et en évitant ses affinités « bas ».
   const faux = { paires: [], poids: { aff: Object.fromEntries([...Object.entries(p.haut || {}), ...Object.entries(p.bas || {}).map(([k, v]) => [k, -v])]), flags: p.flags, traits: p.traits, compteurs: p.compteurs, exige: p.exige, cauchemar: p.cauchemar } };
-  const gain = gainPour(faux);
+  const gainD = gainPour(faux);
+  // Défaut lié à l'Aspect reçu (atags) : viser aussi, à tour de rôle, un Aspect qui porte l'étiquette.
+  const porteurs = Object.values(donnees.aspects).filter(x => Object.keys(p.atags || {}).some(t => (x.tags || '').split(' ').includes(t))).map(gainPour);
+  let gain = gainD;
   const politique = (s, sc, vis) => { if (rng() < 0.3) return vis[Math.floor(rng() * vis.length)]; let m = vis[0]; for (const c of vis) if (gain(c) > gain(m)) m = c; return m; };
   let trouve = false;
-  for (let k = 0; k < 5000 && !trouve; k++) { const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.defaut === d.id) trouve = true; }
+  for (let k = 0; k < 10000 && !trouve; k++) {
+    if (porteurs.length) { const gA = porteurs[k % porteurs.length]; gain = c => gainD(c) + gA(c); }
+    const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.defaut === d.id) trouve = true;
+  }
   console.log('  ' + (trouve ? VERT('✓') : ROUGE('✗')) + ' Défaut « ' + d.nom + ' »');
   if (!trouve) { defautsManquants.push(d.id); err('Défaut impossible à obtenir « ' + d.id + ' »'); }
 }

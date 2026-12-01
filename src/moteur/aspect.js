@@ -6,7 +6,8 @@
    hasard entre les Aspects à 5 % du meilleur score.
 
    Score d'un Aspect =
-     Σ poids.aff[k] × affinité k      (1 par défaut pour les 2 affinités de la paire)
+     Σ poids.aff[k] × affinité k      (1 par défaut pour les 2 affinités de la paire ;
+                                        affinités normalisées, la plus haute valant 10)
    + Σ poids.flags[f]                  (si le flag f est posé)
    + Σ poids.compteurs[c] × min(c, 3)
    + Σ poids.traits[t] × trait t       (voir traitsDe, plafonné à 3)
@@ -22,6 +23,11 @@
 import { evalCond } from './conditions.js';
 
 const PLAFOND = 3;
+/* Les affinités sont normalisées : la plus haute vaut ECHELLE. Ainsi les
+   bonus (flags, traits, Cauchemar) gardent le même poids, que la partie
+   ait accumulé 10 ou 40 points d'affinité. */
+const ECHELLE = 18;
+const facteurAff = s => ECHELLE / Math.max(ECHELLE, ...Object.values(s.affinites || {}));
 const plaf = v => Math.max(-PLAFOND, Math.min(PLAFOND, v));
 
 /* Traits de comportement tirés de l'état, utilisés par les poids. */
@@ -68,7 +74,8 @@ export function scoreAspect(a, s, donnees, traits = traitsDe(s)) {
   const sc = scoreCommun(a.poids || {}, s, donnees, traits);
   if (sc === null) return null;
   let aff = 0;
-  for (const [k, w] of Object.entries(poidsAff(a))) aff += w * (s.affinites[k] || 0);
+  const f = facteurAff(s);
+  for (const [k, w] of Object.entries(poidsAff(a))) aff += w * (s.affinites[k] || 0) * f;
   return sc + aff;
 }
 
@@ -109,9 +116,10 @@ export function scoreDefaut(d, s, donnees, idAspect, traits = traitsDe(s)) {
   if (sc === null) return null;
   const vals = Object.values(s.affinites);
   const moy = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
+  const f = facteurAff(s);
   let r = sc;
-  for (const [k, w] of Object.entries(p.bas || {})) r += w * (moy - (s.affinites[k] || 0));
-  for (const [k, w] of Object.entries(p.haut || {})) r += w * ((s.affinites[k] || 0) - moy);
+  for (const [k, w] of Object.entries(p.bas || {})) r += w * (moy - (s.affinites[k] || 0)) * f;
+  for (const [k, w] of Object.entries(p.haut || {})) r += w * ((s.affinites[k] || 0) - moy) * f;
   const tags = ((idAspect && donnees.aspects[idAspect] && donnees.aspects[idAspect].tags) || '').split(' ');
   for (const [t, w] of Object.entries(p.atags || {})) if (tags.includes(t)) r += w;
   return r;

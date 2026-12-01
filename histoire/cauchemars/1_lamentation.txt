@@ -1,219 +1,680 @@
 # =====================================================================
 # PREMIER CAUCHEMAR B : LA DERNIÈRE TRAVERSÉE DU LAMENTATION
-# Mer noire, brume, la Chose sous la Coque.
-# Correctif : « test … / flag ami_bram » → « flag:ami_bram » (le « : » manquait).
+# (version longue, étape 2)
+# Une mer noire sans étoiles, la brume, la Chose sous la Coque, qui porte
+# les visages des noyés et prend ceux qui les reconnaissent.
+# Rôle : mousse. Épreuve : atteindre le port. Quatre nuits.
+# Réserve d'événements : « nav ».
+# Secret : le Harpon de Nacre de l'Épave Jumelle, ou le silence face aux
+# visages (secret_nav).
+# Fin définitive : « La Dernière Traversée » (le héros reste).
 # =====================================================================
+
+# ---------------------------------------------------------------------
+# PREMIÈRE NUIT
+# ---------------------------------------------------------------------
 
 === nav_01
 @lieu nav_pont
 @acte acte1
 @effets decouvre nav_pont ; flag cauchemar_nav
 @journal Le Lamentation | Le Sort t'a jeté{|e} sur un navire perdu dans une mer sans étoiles.
-Le pont tangue sous tes pieds avant même que tu ouvres les yeux. Le bois craque, les cordages gémissent, et l'air a un goût de sel et de quelque chose de plus vieux que le sel.
+Le pont tangue sous tes pieds avant même que tu ouvres les yeux.
+Le bois craque, les cordages gémissent, et l'air a un goût de sel et de quelque chose de plus vieux que le sel : de la vase, du fer, des choses restées longtemps au fond. Tu es debout, agrippé{|e} à un cordage mouillé, les pieds nus sur des planches glissantes. Ton corps n'est pas le tien. Il est petit, nerveux, avec des mains couvertes de corne et d'écorchures, et des jambes qui savent déjà compenser le roulis avant que ta tête comprenne ce qu'est le roulis.
+---
 [[Bienvenue dans ton Premier Cauchemar, candidat.]]
-[[Rôle : Mousse du Lamentation.]]
-[[Épreuve : atteins le port.]]
-Autour du navire, une brume noire si épaisse qu'on pourrait y planter un couteau. Pas d'étoiles. Pas de lune. Juste le bruit de l'eau contre la coque, et parfois, très loin dessous, un autre bruit, comme si quelque chose de grand se retournait dans son sommeil.
-Le second, une femme massive au visage tanné nommée Delia, te colle un seau et une brosse dans les mains. « On a perdu Joss cette nuit. Passé par-dessus bord, d'après le capitaine. Tu prends son quart. Et tu ne poses pas de questions, mousse. Personne ne pose de questions sur ce bateau. »
+[[Ton rôle : mousse du Lamentation.]]
+[[Ton épreuve : atteindre le port.]]
+Autour du navire, une brume noire si épaisse qu'on pourrait y planter un couteau. Pas d'étoiles. Pas de lune. Pas d'horizon. La lumière vient de quelques lanternes accrochées aux mâts, jaunes, tremblantes, qui n'éclairent rien au-delà du bastingage. Le reste du monde est un noir mouillé qui respire.
+Et dans ce noir, le bruit de l'eau contre la coque. Régulier. Et parfois, très loin, sous les pieds, un autre bruit. Un frottement long, lent, contre le bois, comme une main qui caresserait le navire par en dessous.
+---
+Le navire est un trois-mâts ancien, aux voiles grises et rapiécées, avec à la proue une figure de bois sculpté : une femme qui pleure, les mains sur le visage. Le Lamentation. Le nom est peint sur la poupe en lettres écaillées.
+Une femme massive au visage tanné, aux bras couverts de tatouages délavés, te colle un seau et une brosse dans les mains. Elle a une voix de corne de brume.
+« Delia. Second. » Elle te regarde à peine. « On a perdu Joss cette nuit. Passé par-dessus bord, d'après le quart. Tu frottes, tu te tais, tu ne regardes pas l'eau. Surtout, tu ne regardes pas l'eau. »
+Elle s'éloigne. Sur le pont, une douzaine de marins vont et viennent, maigres, les yeux creux, en silence. Aucun ne regarde par-dessus bord. Aucun.
 * rusé | Compter discrètement les membres d'équipage. Combien de hamacs, combien d'hommes ? -> nav_02 ; aff curiosite+1 ruse+1 ; flag compte_equipage
-* compatissant | Demander à Delia si Joss avait de la famille à bord. -> nav_02 ; aff compassion+1 ; flag delia_question ; rel Delia+10 inconnu "Le second du navire. Dure, mais juste."
+* compatissant | Demander à Delia si Joss avait de la famille à bord. -> nav_02 ; aff compassion+1 ; flag delia_question ; rel Delia+10 inconnu "Le second du navire. Dure, juste, épuisée."
 * prudent | Frotter le pont sans un mot et écouter ce que disent les marins. -> nav_02 ; aff survie+2 ; flag rumeurs
-* audacieux | Demander à Delia comment un mousse devient second sur ce navire. -> nav_02 ; aff ambition+2 curiosite+2 ; flag rumeurs
+* audacieux | Regarder l'eau. Juste une fois. Pour savoir pourquoi on ne doit pas. -> nav_02 ; aff curiosite+2 courage+1 ; flag nav_regarde_eau ; compte peur+1
 
 === nav_02
 @lieu nav_pont
 @journal Les disparus | Des marins disparaissent, et personne n'en parle.
-?flag:compte_equipage :: Dix-neuf hamacs dans l'entrepont. Quatorze marins à la soupe. Personne ne semble remarquer la différence. Toi si, et c'est peut-être une très mauvaise nouvelle.
-?flag:rumeurs :: Les marins chuchotent. Le capitaine Orrin ne dort plus. Il passe ses nuits dans sa cabine, à parler avec quelqu'un. Il est toujours seul quand on ouvre la porte.
-?flag:delia_question :: Delia ne répond pas tout de suite. « Joss avait un frère. Il a disparu la semaine dernière. » Elle te regarde enfin. « Fais attention à toi, mousse. »
-Le cuisinier, Bram, un vieil homme à la jambe de bois qui chante faux, t'offre un bol de soupe et un clin d'œil. « Mange. Les mousses maigres, la mer les prend en premier. »
-Le capitaine, lui, reste invisible derrière la porte de sa cabine. Une seule fois, la porte s'entrouvre : tu aperçois un homme décharné, une lanterne verte et un grand livre relié de cuir noir.
-* rusé | Voler la clé de la cabine pendant que le capitaine dort, pour lire ce livre. -> nav_03 ; aff ruse+2 curiosite+1 ; flag cle_cabine
-* compatissant | Aider Bram en cuisine. Les cuisiniers savent toujours tout. -> nav_03 ; aff compassion+1 loyaute+1 ; rel Bram+15 allié "Le cuisinier à la jambe de bois. Il chante faux et il sait des choses." ; flag ami_bram
-* audacieux | Descendre dans la cale, là où Joss a été vu pour la dernière fois. -> nav_03 ; aff curiosite+2 courage+1 ; flag vu_cale
+?flag:compte_equipage :: Dix-neuf hamacs dans l'entrepont. Quatorze marins à la soupe. Personne ne semble remarquer la différence. Toi si, et c'est peut-être une très mauvaise idée de l'avoir remarquée.
+?flag:rumeurs :: Les marins chuchotent en frottant. Le capitaine Orrin ne dort plus. Il passe ses nuits dans sa cabine, à parler avec quelqu'un. Il est toujours seul quand on ouvre la porte.
+?flag:delia_question :: Delia ne répond pas tout de suite. « Joss avait un frère. Il a disparu la semaine dernière. » Elle te regarde enfin. « Fais attention à toi, mousse. Ici, on disparaît par familles. »
+?flag:nav_regarde_eau :: Tu te penches par-dessus le bastingage. L'eau est noire, lisse, presque huileuse. Et juste sous la surface, à une brasse de profondeur, un visage te regarde. Un jeune homme aux cheveux collés, les yeux ouverts. Il sourit. Tu recules si vite que tu tombes sur le pont. Quand tu te relèves, il n'y a plus rien. Personne n'a rien vu. Ou tout le monde fait semblant.
+Le cuisinier, Bram, un vieil homme à la jambe de bois qui chante faux, t'offre un bol de soupe et un clin d'œil. « Mange. Les mousses maigres, la mer les prend en premier. Les gros aussi, remarque. Elle n'est pas difficile. » Il rit tout seul, et sa jambe de bois claque sur les planches.
+---
+Le capitaine, lui, reste invisible derrière la porte de sa cabine, à la poupe. Une seule fois, dans l'après-midi qui ressemble à la nuit, la porte s'entrouvre. Tu aperçois un homme décharné, en uniforme d'officier trop grand pour lui, une lanterne verte posée sur son bureau, et un grand livre noir ouvert devant lui. Il écrit. Il lève la tête. Il te regarde.
+La porte se referme.
+?flag:nav_regarde_eau :: Bram, qui a suivi ton regard vers la cabine, se penche vers toi. « T'as regardé l'eau, hein ? » Tu ne réponds pas. Il hoche la tête. « Tout le monde le fait une fois. Ceux qui le font deux fois, on les revoit plus. »
+* rusé | Repérer où le capitaine range la clé de sa cabine, pour lire ce livre plus tard. -> nav_02b ; aff ruse+2 curiosite+1 ; flag cle_cabine
+* compatissant | Aider Bram en cuisine. Les cuisiniers savent toujours tout. -> nav_02b ; aff compassion+1 loyaute+1 ; flag ami_bram ; rel Bram+15 allié "Le cuisinier à la jambe de bois. Il chante faux et il sait tout."
+* audacieux | Descendre dans la cale, là où Joss a été vu pour la dernière fois. -> nav_02b ; aff curiosite+2 courage+1 ; flag vu_cale
+* prudent | Grimper dans le gréement avec les gabiers, et apprendre le navire. -> nav_02b ; aff survie+2 ; flag nav_gabier
+
+=== nav_02b
+@lieu nav_pont
+@journal Le quart de nuit | Bram raconte, et l'eau frotte la coque.
+?flag:cle_cabine :: Le capitaine garde la clé de sa cabine autour du cou, au bout d'une chaîne. Mais quand il boit, et il boit tous les soirs, il l'accroche au clou derrière la porte. Tu l'as vu par l'entrebâillement.
+?flag:ami_bram :: Dans la cuisine, entre deux chansons fausses, Bram t'a appris à éplucher des pommes de terre ridées sans perdre un millimètre de chair. « Un jour, ça te sauvera la vie », a-t-il dit. Tu n'as pas compris si c'était une blague.
+?flag:vu_cale :: Dans la cale, l'eau t'arrive aux chevilles. Sur les parois, des griffures. De l'intérieur vers l'extérieur. Comme si quelqu'un avait voulu sortir. Ou entrer. Et, dans le bois mouillé, à hauteur de visage, l'empreinte d'une main, plus grande qu'une main d'homme, avec des doigts palmés.
+?flag:nav_gabier :: Les gabiers t'ont fait grimper jusqu'à la grand-vergue. De là-haut, la brume est la même, noire, sans fin. Mais l'un d'eux t'a montré comment s'attacher, comment tenir, comment ne jamais lâcher les deux mains en même temps. « Là-haut, la mer ne te voit pas », a-t-il dit.
+Le soir, ou ce qui en tient lieu, on se rassemble à la poupe pour le quart de nuit. On boit un fond de rhum coupé d'eau. Bram raconte. Il raconte toujours, d'après les autres, et personne ne l'écoute plus, sauf toi.
+« Le Lamentation, c'était un beau navire. Il y a longtemps. Il a quitté le port avec quarante hommes, des épices dans la cale et un capitaine qui riait fort. Et puis la brume est venue. Et on n'a plus jamais trouvé le port. »
+---
+« Ça fait combien de temps ? »
+Bram réfléchit. « Je sais plus. Je sais plus quel âge j'avais quand on est partis. » Il tape sur sa jambe de bois. « Ça, je l'avais pas. Je crois. »
+Les autres marins se taisent. L'un d'eux crache par-dessus bord, et un autre lui donne une tape sur la main, très fort. On ne crache pas dans l'eau. On ne jette rien dans l'eau. On ne regarde pas l'eau.
+Sous la coque, le frottement recommence. Plus fort. Plus long. Et une cloche, sur le pont avant, se met à sonner toute seule, une fois, très doucement, comme si quelqu'un l'avait effleurée de la main.
+Delia se lève d'un coup. « Aux armes », dit-elle, sans crier. « Elles montent. »
+* audacieux | Prendre une gaffe sur le râtelier, et suivre Delia. -> nav_03 ; aff courage+2 ; flag nav_gaffe
+* prudent | Rester près de Bram, qui ne court pas vite avec sa jambe. -> nav_03 ; aff loyaute+1 compassion+1 ; flag nav_pres_bram
+* rusé | Demander à Delia ce qui monte, exactement. -> nav_03 ; aff curiosite+2 ; flag nav_question_delia
 
 === nav_03
 @lieu nav_cale
 @effets decouvre nav_cale
+@combat
 @journal La première nuit | Des choses sont montées de la cale.
-?flag:vu_cale :: Dans la cale, l'eau t'arrive aux chevilles. Sur les parois, des griffures. De l'intérieur vers l'extérieur. Comme si quelqu'un avait voulu sortir. Ou entrer.
-La nuit tombe, si l'on peut dire qu'elle tombe dans un monde où il fait toujours noir. Une cloche sonne sur le pont. Puis une autre. Puis plus rien.
-Elles montent de la cale par toutes les écoutilles à la fois : des formes pâles, gonflées, à moitié crabes, à moitié noyés. Des pinces là où devraient être des mains. Des visages humains là où devraient être des carapaces.
+?flag:nav_question_delia :: « Les noyés », a répondu Delia en armant une gaffe. « Ce qu'il en reste. Elle nous les renvoie. »
+?flag:nav_gaffe :: La gaffe est un long bâton de frêne terminé par un crochet de fer. Elle est lourde. Elle est rassurante. Un peu.
+?flag:nav_pres_bram :: Bram s'est armé d'un couperet de boucher. Il chante, tout bas, une chanson de guerre plus fausse que toutes les autres.
+Elles montent de la cale par toutes les écoutilles à la fois.
+Des formes pâles, gonflées, luisantes. À moitié crabes, à moitié noyés : des corps d'hommes enflés par l'eau, gris-bleu, avec des carapaces qui ont poussé sur leurs dos comme des croûtes, et des pinces là où devraient être des mains. Elles grimpent les échelles en cliquetant. Elles sentent la vase et le poisson pourri. Leurs yeux sont blancs, laiteux, et ils te cherchent.
 [[Noyé-Crabe. Monstre Dormant.]]
-Les marins se battent avec des gaffes et des couteaux. Bram hurle une chanson de guerre plus fausse que toutes les autres. L'une des choses te repère. Elle a le visage de Joss.
-* audacieux | Te battre avec ce que tu trouves. -> nav_04_combat ; aff courage+2 ; test aff:courage>=4 / flag:ami_bram sinon nav_mort_crabes
-* prudent | Grimper dans les haubans jusqu'au nid-de-pie. Les crabes ne grimpent pas. Probablement. -> nav_04_mat ; aff survie+2
-* cruel | Fermer l'écoutille de la cuisine sur Bram pour qu'il retienne les choses à ta place. -> nav_04_appat ; aff cruaute+3 survie+1 ; flag sacrifie ; rel Bram-30 mort "Tu l'as enfermé avec les Noyés-Crabes."
-* compatissant | Courir aider Bram, coincé dans la cuisine. -> nav_04_combat ; aff compassion+2 courage+1 ; test aff:courage>=3 / flag:ami_bram sinon nav_mort_crabes ; flag bram_sauve ; rel Bram+15 allié
-
-=== nav_mort_crabes
-@lieu nav_cale
-@special mort
-Tu frappes la chose avec une barre de fer, une fois, deux fois. Sa carapace se fend, mais d'autres pinces sortent de l'ombre, puis d'autres encore.
-Elles t'entraînent vers la cale. L'eau noire te monte aux genoux, à la taille, aux épaules. Le dernier visage que tu vois est celui de Joss, qui te regarde avec une immense tristesse avant de t'emmener plus bas.
-[[Le candidat a échoué.]]
+---
+Les marins se battent avec des gaffes, des couteaux, des barres de cabestan. Bram hurle sa chanson. Delia fend une carapace d'un coup de hache, et la chose continue d'avancer, la tête à moitié arrachée.
+L'une d'elles te repère. Elle sort de l'écoutille à trois pas de toi, sur ses pinces. Elle a un visage. Un visage de jeune homme, gonflé, gris, avec des cheveux collés.
+Le visage de l'eau. Joss, peut-être. Il te regarde, et ses lèvres bougent, et elles disent quelque chose. Ton nom. Le vrai.
+* audacieux | Te battre avec ce que tu trouves. -> nav_04_combat ; aff courage+2 ; compte affront+1 ; flag nav_combat_crabe ; test aff:courage>=4 / flag:ami_bram / flag:nav_gaffe & aff:courage>=3 sinon nav_04_blesse
+* prudent | Grimper dans les haubans jusqu'au nid-de-pie. Les crabes ne grimpent pas. Probablement. -> nav_04_mat ; aff survie+2 ; test aff:survie>=5 / flag:nav_gabier sinon nav_04_blesse
+* cruel | Fermer l'écoutille de la cuisine sur Bram, pour qu'il retienne les choses à ta place. -> nav_04_appat ; aff cruaute+3 survie+1 ; flag sacrifie ; compte meurtre+1 ; rel Bram-30 mort "Tu l'as enfermé avec les monstres."
+* compatissant | Courir aider Bram, coincé dans la cuisine. -> nav_04_combat ; aff compassion+2 courage+1 ; flag bram_sauve ; test aff:courage>=3 / flag:ami_bram / flag:nav_pres_bram sinon nav_04_blesse
+* audacieux | Lui répondre. Il connaît ton nom. Tu veux savoir comment. -> nav_mort_crabes ; aff curiosite+1
 
 === nav_04_combat
 @lieu nav_pont
 @journal La bataille du pont | Tu as tué ton premier Monstre.
-?flag:bram_sauve :: Tu arrives dans la cuisine au moment où une pince se referme sur la jambe de bois de Bram. Tu frappes. La pince lâche le bois. Bram, lui, ne lâche pas sa louche, et il s'en sert.
-Le combat est sale, confus, interminable. Tu frappes avec une gaffe, puis avec un tabouret, puis avec tes mains. Une carapace cède sous ton pied. Quelque chose passe de la chose morte à toi, comme une chaleur volée.
+?flag:bram_sauve :: Tu arrives dans la cuisine au moment où une pince se referme sur la jambe de bois de Bram. Tu frappes. La pince lâche le bois. Bram, lui, ne lâche pas son couperet, et il l'abat sur la carapace en hurlant le refrain.
+?flag:nav_combat_crabe :: Tu ne réfléchis pas. Tu frappes le visage de Joss avec la gaffe, ou avec un tabouret, ou avec tes poings. Il ne crie pas. Il continue de dire ton nom, jusqu'à ce que sa carapace cède sous ton pied.
+Le combat est sale, confus, interminable. Une carapace cède. Une autre. Quelque chose passe de la chose morte à toi, froid et salé, comme une gorgée d'eau de mer qui descendrait dans ta poitrine au lieu de ton estomac.
 [[Tu as tué un Monstre Dormant : Noyé-Crabe.]]
 [[Tu as reçu un éclat d'âme.]]
-Quand les dernières choses refluent dans la cale, il manque trois marins. Delia te regarde, essoufflée, couverte de sang pâle. « Pas mal, mousse. Pas mal du tout. »
-* prudent | Continuer. -> ~nav>nav_05 ; eclat Éclat de Noyé-Crabe :: Un fragment d'âme froid et salé. ; rel Delia+10 allié "Elle t'a vu{|e} te battre."
+---
+Quand les dernières choses refluent dans la cale, en cliquetant, il manque trois marins. On ne retrouve pas leurs corps. On retrouve des traces mouillées qui descendent l'échelle de la cale, et qui s'arrêtent au bord de l'eau noire.
+Delia te regarde, essoufflée, couverte de sang pâle. « Pas mal, mousse. Pas mal du tout. »
+?flag:bram_sauve :: Bram s'assoit sur un tonneau, la jambe de bois entaillée. Il te tend la main. Tu la prends. Il ne la lâche pas tout de suite. « Je te dois une jambe », dit-il. « Enfin, une deuxième. »
+* prudent | Ramasser l'éclat froid dans ta poitrine, et aider à laver le pont. -> nav_04b ; eclat Éclat de Noyé-Crabe :: Un fragment d'âme froid et salé. ; rel Delia+10 allié "Elle t'a vu{|e} te battre."
+* audacieux | Descendre jusqu'à l'échelle de la cale, et regarder où vont les traces. -> nav_04b ; eclat Éclat de Noyé-Crabe :: Un fragment d'âme froid et salé. ; flag vu_cale ; flag nav_traces ; rel Delia+10 allié "Elle t'a vu{|e} te battre."
 
 === nav_04_mat
 @lieu nav_mat
 @effets decouvre nav_mat
 @journal Le nid-de-pie | Du haut du mât, tu as vu une autre épave.
-Tu grimpes jusqu'à ce que tes mains saignent. En bas, les cris. Ici, seulement le vent et la brume.
-Puis la brume se déchire, une seconde, et tu la vois : à trois encablures, un autre navire. Le même. Exactement le même, jusqu'à la figure de proue et à la voile rapiécée. Mais couché sur le flanc, mort, couvert de coquillages, comme si le Lamentation regardait sa propre tombe.
+Tu grimpes jusqu'à ce que tes mains saignent. Les haubans sont glissants de brume. Le navire roule, et à chaque roulis, le mât décrit un arc immense au-dessus de l'eau noire. Tu t'accroches. Tu montes. En bas, les cris, les cliquetis, la chanson fausse de Bram. Ici, seulement le vent et la brume.
+Tu atteins le nid-de-pie, un petit panier de bois tout en haut du grand mât, et tu t'y laisses tomber, haletant{|e}.
+Puis la brume se déchire. Une seconde. Pas plus.
+---
+Et tu la vois : à trois encablures, un autre navire. Le même. Exactement le même, jusqu'à la figure de proue qui pleure et à la voile rapiécée au même endroit. Couché sur le flanc, immobile, à moitié englouti, couvert de coquillages blancs comme d'une lèpre.
 Sur le pont de l'épave, une lanterne verte brille. La même que celle du capitaine.
 [[Tu as découvert un lieu : l'Épave Jumelle.]]
-* prudent | Graver cette image dans ta mémoire avant que la brume ne se referme. -> ~nav>nav_05 ; flag vu_epave ; decouvre nav_epave ; aff curiosite+2
+La brume se referme. En bas, les combats s'éteignent. Tu restes là-haut jusqu'à l'aube, à fixer l'endroit où tu l'as vue, en te demandant si tu as rêvé.
+* prudent | Graver cette image dans ta mémoire avant de redescendre. -> nav_04b ; flag vu_epave ; decouvre nav_epave ; aff curiosite+2
+* audacieux | Redescendre tout de suite et le dire à Delia. -> nav_04b ; flag vu_epave ; flag nav_dit_epave ; decouvre nav_epave ; aff loyaute+1 curiosite+1 ; rel Delia+5 "Elle t'a écouté{|e} parler de l'Épave Jumelle, sans rien dire."
 
 === nav_04_appat
 @lieu nav_pont
 @journal La porte fermée | Tu as enfermé Bram avec les monstres.
-La porte de la cuisine se ferme sous ta main. De l'autre côté, Bram cesse de chanter. Il frappe une fois, deux fois. Puis les choses se concentrent sur la porte, et plus du tout sur toi.
-Tu survis à la nuit. Le matin, la cuisine est vide. Il ne reste de Bram qu'une jambe de bois rongée et une louche tordue.
+La porte de la cuisine se ferme sous ta main. Tu tires le loquet. De l'autre côté, Bram cesse de chanter.
+Il frappe une fois, deux fois. Il dit ton nom, ton nom de mousse, sans comprendre. Puis les choses se concentrent sur la porte, sur les coups, sur la voix, et elles cessent de te chercher, toi.
+Tu survis à la nuit. Recroquevillé{|e} dans un rouleau de cordage, sur le pont avant. Tu entends tout. Jusqu'au bout.
+---
+Le matin, la cuisine est vide. Il ne reste de Bram qu'une jambe de bois rongée et une louche tordue. Les marins la regardent sans rien dire. L'un d'eux ramasse la louche et la pend au clou, à sa place, comme pour que Bram la retrouve.
 Delia te regarde longtemps. Elle n'a rien vu. Elle n'a pas besoin d'avoir vu.
 [[Le Sort a pris note de ton choix.]]
-* prudent | Continuer. -> ~nav>nav_05 ; rel Delia-15 rival "Elle soupçonne ce que tu as fait."
+* prudent | Continuer. -> nav_04b ; rel Delia-15 rival "Elle soupçonne ce que tu as fait." ; flag nav_bram_mort
+
+=== nav_04_blesse
+@lieu nav_pont
+@journal La pince | Une chose t'a ouvert le bras.
+@effets blessure pince_bras Pince dans le bras :: Une pince de Noyé-Crabe t'a ouvert l'avant-bras jusqu'à l'os. La plaie pique comme du sel, et elle sent la vase.
+?flag:nav_combat_crabe :: Tu frappes, mais elle est plus rapide. Sa pince se referme sur ton bras, et serre.
+?flag:bram_sauve :: Tu arrives dans la cuisine. Une pince se tourne vers toi au lieu de Bram, et se referme sur ton bras.
+?!flag:nav_combat_crabe & !flag:bram_sauve :: Tu glisses dans les haubans mouillés, à mi-hauteur. Tu retombes sur le pont, au milieu d'eux. Une pince se referme sur ton bras.
+La douleur est blanche. La chose te tire vers l'écoutille, vers la cale, vers l'eau. Le visage gonflé de Joss murmure ton nom.
+Puis une hache. Delia. Elle fend la pince au ras de la carapace, et la pince reste plantée dans ton bras, inerte, comme un piège à loup. La chose recule en cliquetant. Delia te relève d'une main, et de l'autre, elle arrache la pince.
+Tu ne cries pas. Tu crois que tu ne cries pas.
+---
+Au matin, Delia recoud ton bras avec une aiguille à voile et du fil goudronné. Elle verse du rhum sur la plaie. « La vase, ça pourrit », dit-elle. « Lave-la à l'eau de pluie. Jamais à l'eau de mer. Jamais. »
+?flag:bram_sauve :: Bram, lui, est vivant. Il te fait une soupe de plus, ce matin-là. Il ne dit rien. Il te la sert avec deux fois plus de pommes de terre.
+* prudent | Serrer le bandage, et continuer. -> nav_04b ; aff survie+2 ; rel Delia+10 allié "Elle t'a sauvé{|e} d'une pince et recousu{|e}."
+
+=== nav_04b
+@lieu nav_pont
+@journal Le matin des morts | On lave le pont, et personne ne regarde l'eau.
+?flag:nav_traces :: Tu as suivi les traces mouillées jusqu'à l'échelle de la cale. Elles descendaient dans l'eau noire. Aucune ne remontait.
+?flag:vu_epave & !flag:nav_dit_epave :: Tu n'arrêtes pas de penser à l'Épave Jumelle. Personne ne te croirait. Tu ne la racontes pas.
+?flag:nav_dit_epave :: Delia t'a écouté{|e} parler de l'Épave Jumelle sans rien dire. Puis elle a hoché la tête, comme quelqu'un qui savait déjà.
+?flag:nav_bram_mort :: Personne ne prononce le nom de Bram. Sa louche tordue pend au clou de la cuisine.
+Le matin ressemble à la nuit, en un peu moins noir. On lave le pont. Le sang pâle des Noyés-Crabes ne part pas : il a imprégné le bois, en taches grises qui ressemblent à des visages quand on les regarde trop longtemps.
+On compte les morts. Trois marins de moins. Personne ne fait de prière. On ne jette pas les corps à l'eau : il n'y a pas de corps. On raye trois noms à la craie sur le tableau de l'entrepont, et on passe à autre chose.
+---
+Delia distribue les tâches d'une voix sans timbre. Elle s'arrête devant toi. Elle te regarde longtemps, comme on regarde quelqu'un qu'on n'avait pas remarqué et qu'on ne pourra plus ignorer.
+« Le capitaine veut te voir », dit-elle. « Ce soir, ou demain. Il a demandé le nom du mousse. » Elle baisse la voix. « Il demande jamais le nom de personne. »
+* prudent | Hocher la tête, et retourner frotter. -> ~nav*3>nav_05 ; aff survie+1
+* audacieux | Demander à Delia ce que veut le capitaine. -> ~nav*3>nav_05 ; aff curiosite+1 courage+1 ; flag nav_question_capitaine ; rel Delia+5 "Le second. Elle ne t'a pas répondu, mais elle t'a regardé{|e} longtemps."
+
+=== nav_mort_crabes
+@lieu nav_cale
+@special mort
+Tu ouvres la bouche pour lui répondre. Pour lui demander comment il connaît ton nom.
+Il sourit. Ses pinces se referment sur tes épaules, doucement, presque tendrement, et il t'entraîne vers la cale. L'eau noire te monte aux genoux, à la taille, aux épaules. Tu ne te débats pas. Tu as répondu. C'est tout ce qu'elle voulait.
+Le dernier visage que tu vois est celui de Joss, qui te regarde avec une immense pitié.
+[[Le candidat a péri.]]
+
+# ---------------------------------------------------------------------
+# DEUXIÈME JOUR : LE JOURNAL DE BORD
+# ---------------------------------------------------------------------
 
 === nav_05
 @lieu nav_cabine
 @effets decouvre nav_cabine
 @journal Le journal de bord | La vérité sur le pacte du capitaine.
-?flag:cle_cabine :: Ta clé volée tourne sans bruit. Le capitaine dort, affalé sur son bureau. Le livre est ouvert devant lui.
-?!flag:cle_cabine :: Le capitaine ne sort pas pour constater les morts. Il fait demander le mousse. Toi. Dans sa cabine, il pousse vers toi un grand livre de cuir noir. « Lis-moi ça. Mes yeux ne voient plus les lettres. »
-Le journal de bord raconte une histoire simple. Il y a très longtemps, le Lamentation s'est perdu dans la mer sans étoiles. Une voix est venue de sous la coque. Elle a proposé un marché : un marin par nuit, et le navire avancerait vers le port. Le capitaine a accepté.
-La dernière page est datée de cette nuit. Il ne reste plus assez de marins pour atteindre le port. Il est écrit, de la main tremblante du capitaine : « Le mousse. Il veut le mousse. Il dit que le mousse est différent. »
+?flag:nav_traces :: Les traces mouillées s'arrêtaient au bord de l'eau, dans la cale. Mais sur le bois de la coque, juste au-dessus, quelqu'un avait gravé des traits, de l'intérieur. Des dizaines de petits traits, par groupes de cinq. Comme on compte des jours. Ou des marins.
+?blessure:pince_bras :: Ton bras recousu te lance au rythme du roulis.
+?flag:nav_bram_mort :: Ce matin, il n'y a pas de soupe. Personne ne sait la faire. Personne n'essaie.
+?flag:cle_cabine :: À l'aube, le capitaine dort, affalé sur son bureau, une bouteille vide à la main. La clé pend à son clou derrière la porte. Elle tourne sans bruit. Le livre est ouvert devant lui.
+?!flag:cle_cabine :: Le capitaine ne sort pas pour constater les morts. Il fait demander le mousse. Toi. Dans sa cabine, sans un mot, il pousse vers toi un grand livre de cuir noir. Puis il se détourne et regarde par le hublot.
+Le journal de bord du Lamentation est épais comme une bible, et il pue l'encre de seiche. Les premières pages sont d'une belle écriture ronde, pleine de chiffres : des vents, des caps, des cargaisons. Puis l'écriture change. Elle devient serrée, penchée. Puis tremblante.
+---
+Il raconte une histoire simple. Il y a très longtemps, le Lamentation s'est perdu dans la brume. Les vivres ont manqué. L'eau aussi. Et une nuit, une voix est venue de sous la coque. Elle a proposé un marché.
+« Elle connaît le chemin du port, a écrit le capitaine. Elle nous y conduira. En échange, elle demande un marin par semaine. Un seul. Je l'ai choisi moi-même, le premier. Le plus vieux. Il était malade. »
+Les pages suivantes sont des listes. Des noms. Des dates. Un par semaine. Puis un tous les trois jours. Puis un par nuit. À côté de certains noms, une note : « Il l'a reconnu{|e}. Il est allé à elle. » À côté d'autres : « Je l'ai donné. »
+La dernière page est datée de cette nuit. Il ne reste plus assez de marins pour manœuvrer jusqu'au port. Il est écrit, de la main tremblante du capitaine : « Le mousse. Il le faut. Elle le veut. Elle dit qu'il ne sent pas comme les autres. »
 Sous la coque, très loin, quelque chose prononce ton vrai nom. Pas celui du mousse. Le tien.
-* audacieux | Confronter le capitaine. -> nav_06_capitaine ; aff courage+2 ; rel Orrin-10 ennemi "Le capitaine qui vend son équipage à la chose sous la coque."
+* audacieux | Confronter le capitaine. -> nav_06_capitaine ; aff courage+2 ; compte affront+1 ; rel Orrin-10 ennemi "Le capitaine qui vend son équipage à la chose sous la coque."
 * compatissant | Montrer le journal à l'équipage. Ils ont le droit de savoir. -> nav_06_mutinerie ; aff loyaute+2 compassion+1
-* rusé | Répondre à la voix. Si elle négocie avec le capitaine, elle négociera avec toi. -> nav_06_voix ; aff ruse+2 ambition+1
-* prudent | Voler la chaloupe et ramer vers l'Épave Jumelle. Tout commence peut-être là-bas. -> nav_06_epave ; aff curiosite+2 ; si flag:vu_epave
+* rusé | Descendre dans la cale et répondre à la voix. Si elle négocie avec le capitaine, elle négociera avec toi. -> nav_06_voix ; aff ruse+2 ambition+1
+* prudent | Voler la chaloupe et ramer vers l'Épave Jumelle. Tout commence peut-être là-bas. -> nav_06_epave ; aff curiosite+2 ; si flag:vu_epave ; compte recul+1
 
 === nav_06_capitaine
 @lieu nav_cabine
+@combat
 @journal Le capitaine Orrin | Tu as affronté le capitaine.
-Le capitaine Orrin ne nie pas. Il rit, d'un rire de papier mouillé. « Tu crois que j'ai eu le choix ? Sans le marché, on dérivait pour l'éternité. Avec, au moins, on avance. »
-Il sort un pistolet à silex de son tiroir et le pose sur la table, pas encore pointé vers toi. « Ce soir, il te réclame. Je te livre, on arrive au port, et les autres vivent. C'est de l'arithmétique, mousse. Tu sais compter, non ? »
-* audacieux | Lui arracher le pistolet. -> nav_07 ; aff courage+2 ; test aff:courage>=5 / aff:ruse>=5 sinon nav_mort_pistolet ; flag pistolet
-* rusé | Lui faire croire que tu acceptes de te livrer. -> nav_07 ; aff ruse+2 ; compte mensonge+1 ; flag fausse_offrande
-* compatissant | Lui demander combien de visages il voit quand il ferme les yeux. -> nav_07 ; aff compassion+2 ; flag capitaine_brise ; rel Orrin+10 rival "Un homme brisé qui ne sait plus comment arrêter."
+Le capitaine Orrin ne nie pas. Il se retourne vers toi, et il rit, d'un rire de papier mouillé. De près, il est jeune. Beaucoup plus jeune que ses cheveux blancs et ses joues creusées. Trente ans, peut-être. Le Lamentation l'a vieilli de l'intérieur.
+« Tu crois que j'ai eu le choix ? Sans le marché, on dérivait pour l'éternité, à manger nos bottes. Avec, au moins, on avance. Je sens le port. Je le sens, là. » Il se frappe la poitrine. « Encore quelques nuits. Encore quelques noms. »
+Il sort un pistolet à silex de son tiroir et le pose sur la table. Pas encore pointé vers toi. Sa main reste dessus.
+« Ce soir, elle te réclame. Je te livre, on arrive au port, et les autres vivent. Huit vies contre une. Tu sais compter, mousse. Tu sais très bien compter. »
+* audacieux | Lui arracher le pistolet. -> nav_07_pre ; aff courage+2 ; compte affront+1 ; test aff:courage>=5 / aff:ruse>=6 sinon nav_06_balle ; flag pistolet
+* audacieux | Lui dire de tirer, s'il ose. Tu ne bougeras pas. -> nav_mort_pistolet ; aff courage+2 ; compte affront+1
+* rusé | Lui faire croire que tu acceptes de te livrer. -> nav_07_pre ; aff ruse+2 ; compte mensonge+1 ; flag fausse_offrande
+* compatissant | Lui demander combien de visages il voit quand il ferme les yeux. -> nav_07_pre ; aff compassion+2 ; flag capitaine_brise ; rel Orrin+10 rival "Un homme brisé qui ne sait plus comment s'arrêter."
+* cruel | Lui proposer un autre nom. Celui de Delia. Elle est forte, elle comptera pour deux. -> nav_07_pre ; aff cruaute+2 ruse+1 ; flag nav_propose_delia ; compte trahison+1 ; rel Orrin+10 allié "Le capitaine. Tu lui as proposé un autre nom que le tien."
 
-=== nav_mort_pistolet
+=== nav_06_balle
 @lieu nav_cabine
-@special mort
-Tu te jettes sur la table. Le vieil homme est plus rapide que tu ne l'aurais cru. Le coup de feu est assourdissant dans la petite cabine.
-Tu tombes sur le plancher, une chaleur étrange dans la poitrine. Au-dessus de toi, le capitaine pleure. Sous la coque, quelque chose soupire de déception.
-[[Le candidat a échoué.]]
+@journal Le coup de feu | Le capitaine a tiré.
+@effets blessure balle_flanc Balle dans le flanc :: Le plomb du capitaine t'a traversé le flanc, juste sous les côtes. La plaie brûle, et quand tu respires fort, elle siffle.
+Tu te jettes sur la table. Le vieil homme jeune est plus rapide que tu ne l'aurais cru. Le coup de feu est assourdissant dans la petite cabine, et la fumée blanche te pique les yeux.
+Tu ne sens rien, d'abord. Puis une chaleur, dans le flanc. Puis une douleur énorme, qui te plie en deux. Tu tombes sur le plancher.
+Le capitaine regarde son pistolet fumant, puis toi. Il pleure. « Je ne voulais pas », dit-il. « Je ne voulais pas, je ne voulais jamais. »
+La porte s'ouvre à la volée. Delia. Elle voit le pistolet, le sang, le capitaine. Elle ne pose pas de question. Elle arrache le pistolet de la main d'Orrin, et elle le frappe au visage avec la crosse, une fois, et il s'effondre dans son fauteuil.
+---
+Elle s'agenouille près de toi. Elle regarde la plaie. « Ça a traversé », dit-elle. « C'est bien. Si ça avait pas traversé, t'étais mort{|e}. » Elle te bande serré avec un morceau de voile.
+Puis elle regarde le livre ouvert sur la table. Elle lit la dernière page. Son visage ne change pas. Il devient seulement plus vieux.
+* prudent | Lui laisser le pistolet, et la laisser décider. -> nav_07_pre ; aff survie+2 ; flag nav_delia_sait ; rel Delia+10 allié "Elle t'a sauvé{|e} du capitaine."
 
 === nav_06_mutinerie
 @lieu nav_pont
 @journal La mutinerie | L'équipage s'est retourné contre le capitaine.
-Tu lis le journal à voix haute sur le pont. À la troisième page, Delia t'arrache le livre des mains et finit elle-même. À la dernière, plus personne ne parle.
-Puis tout le monde parle en même temps. On enfonce la porte de la cabine. On traîne le capitaine sur le pont. Delia lève un couteau, hésite, et se tourne vers toi. « C'est toi qu'il voulait livrer. C'est à toi de décider. »
-* compatissant | L'enfermer dans la cale. On ne devient pas ce qu'on combat. -> nav_07 ; aff compassion+2 loyaute+1 ; flag capitaine_enferme ; rel Delia+15 allié "Elle a suivi ta décision."
-* cruel | Le jeter par-dessus bord. Qu'il aille rejoindre son ami. -> nav_07 ; aff cruaute+2 ; flag capitaine_jete ; rel Orrin+0 mort "Jeté à la mer par l'équipage." ; rel Delia+5 allié
-* rusé | Le garder vivant. Il connaît la voix. Il peut servir d'appât. -> nav_07 ; aff ruse+2 ; flag capitaine_appat ; rel Delia+10 allié
-* audacieux | Prendre toi-même le commandement du navire et promettre de ramener tout le monde. -> nav_07 ; aff ambition+2 loyaute+1 compassion+1 ; flag capitaine_enferme ; rel Delia+15 allié "Elle t'a suivi{|e} quand tu as pris le commandement."
+Tu lis le journal à voix haute sur le pont, devant les marins réunis, dans la lumière jaune des lanternes. Ta voix tremble. À la troisième page, Delia t'arrache le livre des mains et finit elle-même, d'une voix sans expression. À la dernière, plus personne ne parle.
+Puis tout le monde parle en même temps.
+On enfonce la porte de la cabine. On traîne le capitaine sur le pont, par les bras, comme un sac. Il ne se débat pas. Il pleure, et il rit, et il répète « Le port, le port, je le sens, le port. »
+---
+On le jette à genoux au pied du grand mât. Les marins font cercle. Delia lève un couteau, hésite, et se tourne vers toi.
+« C'est toi qui as trouvé le livre, mousse. C'est toi qui décides. »
+Tous les yeux se tournent vers toi. Des yeux creux, fatigués, qui ont vu leurs amis partir un par un. Ils attendent. Sous la coque, le frottement a recommencé, très doucement, comme une main qui hésite.
+* compatissant | L'enfermer dans la cale. On ne devient pas ce qu'on combat. -> nav_07_pre ; aff compassion+2 loyaute+1 ; flag capitaine_enferme ; compte epargne+1 ; rel Delia+15 allié "Elle a respecté ta décision."
+* cruel | Le jeter par-dessus bord. Qu'il aille rejoindre son amie. -> nav_07_pre ; aff cruaute+2 ; flag capitaine_jete ; compte meurtre+1 ; rel Orrin+0 mort "Jeté à la mer par l'équipage." ; rel Delia+5 allié
+* rusé | Le garder vivant. Il connaît la voix. Il peut servir d'appât. -> nav_07_pre ; aff ruse+2 ; flag capitaine_appat ; rel Delia+10 allié
+* audacieux | Prendre toi-même le commandement du navire et promettre de ramener tout le monde. -> nav_07_pre ; aff ambition+2 loyaute+1 compassion+1 ; flag capitaine_enferme ; flag nav_commande ; compte commande+1 ; rel Delia+15 allié "Elle t'a laissé{|e} prendre le commandement."
 
 === nav_06_voix
 @lieu nav_cale
 @journal La voix sous la coque | Tu as parlé à la chose sous le navire.
-Tu descends dans la cale noyée, tu poses la main sur la coque froide, et tu parles. Pas fort. Elle entend tout.
-La réponse vient à travers le bois, avec la voix de Joss, puis celle de son frère, puis celle de ta propre mère. « Tu es différent{|e}. Tu ne sens pas comme eux. Tu viens d'ailleurs. Donne-moi les autres, tous, cette nuit. Et je te porterai jusqu'au port sur mon dos. »
+Tu descends dans la cale noyée. L'eau froide te monte aux genoux. Il fait noir. Tu poses la main sur la coque, à l'endroit où le bois est le plus mince, là où il y a l'empreinte d'une grande main palmée, et tu parles. Pas fort. Elle entend tout.
+La réponse vient à travers le bois.
+D'abord avec la voix de Joss, jeune, essoufflée. Puis avec celle de son frère, plus grave. Puis avec celle de quelqu'un que tu connais, toi, quelqu'un d'avant, du monde éveillé. Elle choisit bien. Elle choisit toujours bien.
+---
+« Tu es différent{|e}. Tu ne sens pas comme eux. Tu sens comme quelqu'un qui va partir. »
+Le bois tremble sous ta main. « Je connais le port. Je peux t'y mener. Toi seul{|e}. Les autres sont à moi depuis longtemps. Ils ne le savent pas, mais ils sont à moi. Laisse-les-moi, et je te conduirai. »
 Tu sens qu'elle dit la vérité. Ou plutôt, qu'elle ne ment pas. Ce n'est pas la même chose, et tu commences à comprendre la différence.
-* cruel | Accepter. Le port, c'est l'épreuve. Les autres ne sont que des rôles. -> nav_07 ; aff cruaute+3 ambition+2 ; flag pacte_chose ; flag sacrifie
-* rusé | Faire semblant d'accepter, pour apprendre comment elle pense. -> nav_07 ; aff ruse+2 curiosite+1 ; flag connait_chose ; compte mensonge+1
-* audacieux | Refuser. Et lui promettre que tu la tueras. -> nav_07 ; aff courage+2 ; flag defi_chose
+Elle ajoute, plus bas, avec ta propre voix : « Tu n'as qu'à ne pas regarder. »
+* cruel | Accepter. Le port, c'est l'épreuve. Les autres ne sont que des rôles. -> nav_07_pre ; aff cruaute+3 ambition+2 ; flag pacte_chose ; flag sacrifie ; compte trahison+1
+* rusé | Faire semblant d'accepter, pour apprendre comment elle pense. -> nav_07_pre ; aff ruse+2 curiosite+1 ; flag connait_chose ; compte mensonge+1
+* audacieux | Refuser. Et lui promettre que tu la tueras. -> nav_07_pre ; aff courage+2 ; flag defi_chose ; compte affront+1
+* compatissant | Lui demander à qui étaient les voix, avant elle. -> nav_07_pre ; aff compassion+2 curiosite+1 ; flag connait_chose ; flag nav_question_voix
 
 === nav_06_epave
 @lieu nav_epave
 @effets decouvre nav_epave ; flag vu_epave
 @journal L'Épave Jumelle | Tu as exploré le double mort du Lamentation.
-La chaloupe glisse dans la brume. Tu rames vers la lanterne verte jusqu'à ce que la coque de l'épave se dresse devant toi, couchée sur le flanc, couverte de coquillages blancs comme des dents.
-À l'intérieur, tout est identique au Lamentation. La cabine, le bureau, le livre noir. Mais ici, le capitaine est un squelette, et la dernière page du journal dit autre chose : « Le marché était un mensonge. Il ne nous a jamais menés au port. Il nous a menés à lui. Le seul moyen de le blesser : le harpon de nacre, forgé dans sa propre écaille. Il est resté dans la cale. »
-Dans la cale de l'épave, planté dans une poutre, un long harpon nacré luit doucement dans le noir.
-* audacieux | Prendre le harpon. -> nav_07 ; flag harpon ; flag secret_nav ; aff courage+1 curiosite+2 ; souvenir Harpon de Nacre :: Un harpon forgé dans l'écaille d'une Terreur. Il connaît le chemin de son cœur.
-* prudent | Prendre le journal plutôt que le harpon. Comprendre avant de frapper. -> nav_07 ; flag journal_epave ; aff curiosite+2 survie+1
+La chaloupe glisse dans la brume. Tu rames vers l'endroit où tu as vu la lanterne verte, en comptant tes coups de rame, en ne regardant pas l'eau. Sous la chaloupe, quelque chose suit. Tu le sens à la façon dont l'eau bouge. Il ne t'attaque pas. Il regarde où tu vas.
+La coque de l'épave se dresse devant toi, couchée sur le flanc, couverte de coquillages blancs. La lanterne verte brille sur le pont. Personne ne la tient.
+À l'intérieur, tout est identique au Lamentation. La même cabine, le même bureau, le même livre noir. Mais ici, le capitaine est un squelette assis dans son fauteuil, et la dernière page du journal dit autre chose.
+---
+« Elle ne connaît pas le port. Elle n'a jamais connu de port. Elle tourne en rond dans la brume, et elle nous fait tourner avec elle, et chaque fois qu'on lui donne quelqu'un, elle devient plus forte et la brume plus épaisse. Nous ne sommes pas les premiers. Il y a eu d'autres Lamentation. Il y en aura d'autres. Elle se fabrique des navires avec nos souvenirs. »
+Et en dessous, d'une main qui tremble à peine : « Elle ne prend que ceux qui reconnaissent les visages. Ne regardez pas. Ne répondez pas. Ne reconnaissez personne. »
+Dans la cale de l'épave, planté dans une poutre, un long harpon nacré luit doucement dans le noir. Sur le manche, gravé au couteau : « POUR SON CŒUR. ENTRE DEUX VISAGES, L'ÉCAILLE TERNE. »
+* audacieux | Prendre le harpon. -> nav_07_pre ; flag harpon ; flag secret_nav ; aff courage+1 curiosite+2 ; souvenir Harpon de Nacre :: Un harpon forgé dans l'écaille d'une Terreur. Il connaît le chemin de son cœur.
+* prudent | Prendre le journal plutôt que le harpon. Comprendre avant de frapper. -> nav_07_pre ; flag journal_epave ; aff curiosite+2 survie+1
+* compatissant | Prendre les deux, et fermer les yeux du squelette avant de partir. -> nav_07_pre ; aff compassion+1 curiosite+2 ; test aff:curiosite>=8 / aff:survie>=10 sinon nav_06_epave_chute ; flag harpon ; flag secret_nav ; flag journal_epave ; souvenir Harpon de Nacre :: Un harpon forgé dans l'écaille d'une Terreur. Il connaît le chemin de son cœur.
 
-=== nav_07
+=== nav_06_epave_chute
+@lieu nav_epave
+@journal L'épave qui bascule | L'Épave Jumelle s'est retournée sur toi.
+@effets blessure jambe_coquillages Jambe lacérée :: Les coquillages de l'épave t'ont ouvert la jambe en dix endroits. Le sel entre dans chaque coupure.
+Tu fermes les yeux du squelette. Ses paupières tombent en poussière sous tes doigts. Et l'épave bouge.
+Un craquement énorme. Le navire mort roule sur lui-même, lentement, comme un dormeur qui se retourne. Tu glisses le long du plancher incliné, contre les cloisons couvertes de coquillages qui coupent comme des rasoirs. Le harpon t'échappe des mains. Le journal aussi.
+Tu sors par un hublot éclaté, dans l'eau noire, et tu nages vers la chaloupe sans regarder sous toi. Des mains frôlent tes pieds. Tu ne te retournes pas. Tu te hisses dans la chaloupe, la jambe en sang.
+Derrière toi, l'Épave Jumelle s'enfonce, avec sa lanterne verte qui brille encore sous l'eau, de plus en plus bas, puis plus du tout.
+* prudent | Ramer vers le Lamentation, les mains en sang. -> nav_07_pre ; aff survie+2 ; flag nav_epave_coulee
+
+=== nav_mort_pistolet
+@lieu nav_cabine
+@special mort
+Tu te jettes sur la table. Le vieil homme est plus rapide que tu ne l'aurais cru, et il ne vise pas le flanc.
+Le coup de feu est assourdissant dans la petite cabine. Tu tombes sur le plancher, une chaleur étrange dans la poitrine. Au-dessus de toi, le capitaine pleure. Sous la coque, quelque chose soupire de déception.
+[[Le candidat a péri.]]
+
+# ---------------------------------------------------------------------
+# DEUXIÈME NUIT : LES VISAGES DANS L'EAU
+# ---------------------------------------------------------------------
+
+=== nav_07_pre
 @lieu nav_pont
-@journal La dernière nuit | La chose monte à bord.
-?flag:pistolet :: Tu as arraché le pistolet des mains du capitaine. Il s'est effondré dans son fauteuil et n'en a plus bougé. Le pistolet pèse à ta ceinture : un seul coup, pas un de plus.
-?flag:capitaine_brise :: Le capitaine n'a pas répondu à ta question. Il a posé le pistolet, il a pleuré, et il ne t'a plus regardé{|e}. Il ne te livrera pas. Il ne fera plus rien du tout.
+@combat
+@journal La deuxième nuit | Les visages sont montés à la surface.
+?flag:pistolet :: Tu as arraché le pistolet des mains du capitaine. Il s'est effondré dans son fauteuil et n'en a plus bougé. Le pistolet pèse à ta ceinture : un seul coup, a dit Delia, pas plus.
+?flag:fausse_offrande :: Le capitaine t'a cru{|e}. Il t'a serré la main, en pleurant. « Merci », a-t-il dit. « Merci. » Il t'a donné une double ration. On engraisse ce qu'on offre.
+?flag:capitaine_brise :: Le capitaine n'a pas répondu à ta question. Il a posé le pistolet, il a pleuré, et il ne t'a plus regardé{|e}. Il ne te livrera pas. Il ne fera plus rien, plus jamais.
+?flag:nav_propose_delia :: Le capitaine a hoché la tête, lentement. Il a écrit un nom sur la dernière page. Pas le tien.
+?flag:capitaine_enferme & !flag:nav_commande :: On a enfermé le capitaine parce que tu l'as voulu. Personne n'a contesté.
+?flag:nav_commande :: Les marins t'appellent « capitaine », à moitié pour rire. À moitié seulement.
+?flag:connait_chose & !flag:nav_question_voix & !flag:harpon & !flag:journal_epave :: Tu as fait semblant d'accepter, en bas. Elle a peut-être cru. Elle a peut-être fait semblant de croire.
+?flag:nav_question_voix :: « À d'autres, avant », a répondu la voix. « À d'autres, et à d'autres encore. La première était une fille. Elle avait froid. » Puis elle s'est tue.
+?flag:capitaine_enferme :: Le capitaine est dans la cale, enchaîné à une poutre. On l'entend parler, à travers le plancher. Il ne parle pas aux marins.
+?flag:capitaine_jete :: Le capitaine a disparu dans l'eau noire sans un cri. La surface s'est refermée. Puis, à l'endroit exact où il est tombé, un visage est remonté. Le sien. Il souriait.
+?flag:capitaine_appat :: Le capitaine est attaché au grand mât, un bâillon dans la bouche. Il regarde l'eau. Il attend qu'elle vienne.
+?flag:pacte_chose :: Depuis que tu as accepté, le frottement sous la coque a changé. Il suit tes pas, sur le pont, comme un chien suit son maître.
+?flag:connait_chose :: Tu as compris une chose, en bas, dans la cale : elle ne ment jamais. Elle choisit seulement ce qu'elle dit.
+?flag:defi_chose :: Depuis ta promesse, l'eau est agitée autour du navire. Elle t'en veut. Elle te cherche.
+?flag:harpon / flag:journal_epave / flag:nav_epave_coulee :: Tu as ramé jusqu'au Lamentation dans le noir. On t'a hissé{|e} à bord sans poser de question. Tu as caché ce que tu ramenais.
+La deuxième nuit, la mer devient lisse.
+---
+Plus une vague. Plus un clapotis. L'eau noire autour du navire devient un miroir parfait, huileux, où se reflètent les lanternes. Le vent tombe. Les voiles pendent.
+Et à la surface, les visages montent.
+Des dizaines. Des centaines. Des visages gonflés, gris, les yeux ouverts, qui flottent juste sous la surface, tout autour du navire, comme des lys d'eau. Joss. Son frère. Les marins des listes. Des inconnus d'autres Lamentation. Et, parmi eux, des visages que tu connais, toi, du monde éveillé, qui n'ont rien à faire ici.
+Ils ouvrent la bouche. Ils appellent. Chacun appelle quelqu'un à bord.
+Un jeune marin, à côté de toi, se penche par-dessus le bastingage. Il pleure. « Maman », dit-il. Il enjambe la rambarde.
+* audacieux | Le rattraper par la ceinture, de toutes tes forces, et le tirer en arrière. -> nav_07_tenu ; aff courage+2 compassion+1 ; flag nav_rattrape_marin ; test aff:courage>=6 / aff:compassion>=9 sinon nav_07_blesse ; bloque blessure:pince_bras / blessure:balle_flanc :: Ta blessure ne te laisserait pas retenir un homme qui tire de tout son poids.
+* rusé | Couvrir ses yeux avec ta main, et lui chuchoter que ce n'est pas elle. -> nav_07_tenu ; aff ruse+1 compassion+1 ; flag nav_yeux_marin ; test aff:ruse>=6 / aff:compassion>=8 sinon nav_07_blesse
+* prudent | Fermer les yeux toi-même. Ne pas regarder. Ne reconnaître personne. -> nav_07_tenu ; aff survie+2 ; flag nav_yeux_fermes ; compte recul+1
+* compatissant | Courir sonner la cloche du bord, très fort, pour couvrir les voix. -> nav_07_tenu ; aff loyaute+2 ; flag nav_cloche ; test aff:loyaute>=5 / aff:courage>=7 sinon nav_07_blesse
+* audacieux | Regarder les visages, un par un. Si tu dois la tuer, tu dois la connaître. -> nav_07_blesse ; aff curiosite+2 courage+1 ; flag nav_regarde_visages ; compte affront+1
+
+=== nav_07_tenu
+@lieu nav_pont
+@journal La nuit tenue | Personne n'a sauté. Ou presque.
+?flag:nav_rattrape_marin :: Tu attrapes sa ceinture au moment où il bascule. Il est lourd, il se débat, il crie « Maman ! » vers l'eau. Tu tires. Delia arrive, puis un autre. Vous le plaquez sur le pont, à trois, jusqu'à ce qu'il arrête de crier.
+?flag:nav_yeux_marin :: Ta main se pose sur ses yeux. Il se fige. Tu lui chuchotes à l'oreille : « Ce n'est pas elle. Ta mère est loin, elle est au chaud, ce n'est pas elle. » Il tremble. Il recule. Il s'assoit sur le pont, la tête dans les mains.
+?flag:nav_yeux_fermes :: Tu fermes les yeux. Tu entends les voix. Tu entends ton nom. Tu entends quelqu'un enjamber le bastingage, et un bruit d'eau, très doux. Tu ne rouvres pas les yeux avant l'aube.
+?flag:nav_cloche :: La cloche du bord sonne à toute volée. Les marins sursautent, se retournent vers le son, se bouchent les oreilles. Les voix se brouillent. Personne ne saute, tant que la cloche sonne. Tu sonnes jusqu'à ne plus sentir tes bras.
+À l'aube, les visages redescendent. La mer reste lisse. Le vent ne revient pas.
+On compte. Il manque un marin.
+?flag:nav_rattrape_marin / flag:nav_yeux_marin :: Pas celui que tu as tenu. Un autre, à la poupe, que personne n'a vu partir.
+?!flag:nav_rattrape_marin & !flag:nav_yeux_marin :: Celui qui a dit « Maman ».
+* prudent | Continuer. -> ~nav*4>nav_08 ; aff survie+1 ; flag nav_nuit2_tenue
+* compatissant | Aller voir le marin que tu as retenu. -> ~nav*4>nav_08 ; aff compassion+1 loyaute+1 ; si flag:nav_rattrape_marin / flag:nav_yeux_marin ; flag nav_nuit2_tenue ; rel Kerr+15 allié "Un jeune marin. Tu l'as retenu quand les visages l'appelaient."
+
+=== nav_07_blesse
+@lieu nav_pont
+@journal Le visage qui t'a regardé{|e} | Elle t'a reconnu{|e}, et elle a laissé sa marque.
+@effets blessure marque_chose Marque de la Chose :: Un visage dans l'eau t'a regardé{|e} trop longtemps. Depuis, ta peau garde, au creux du cou, une empreinte de main palmée, gris-bleu, froide comme l'eau du fond.
+?flag:nav_regarde_visages :: Tu regardes. Un visage. Un autre. Un autre encore. Tu les regardes tous, tu les retiens, tu les comptes. Et au milieu d'eux, un visage te regarde en retour. Le tien.
+?!flag:nav_regarde_visages :: Tu n'es pas assez rapide. Le marin bascule, t'entraîne à moitié par-dessus le bastingage, et ton regard tombe dans l'eau. Un visage te regarde. Le tien.
+Il sourit. Il tend la main. Une main palmée, gris-bleu, qui sort de l'eau et touche ton cou.
+C'est froid. C'est doux. Ça ne fait pas mal. Ça te prend quelque chose, tu ne sais pas quoi, un souvenir peut-être, ou un peu de chaleur.
+Delia t'attrape par le col et te tire en arrière. Tu tombes sur le pont. Le marin, lui, n'est plus là. La surface se referme sur lui sans une ride.
+---
+À l'aube, les visages redescendent. Au creux de ton cou, il reste une marque : une main, petite, palmée, gris-bleu. Elle ne s'efface pas quand tu la frottes.
+Delia la regarde, et elle se signe, ce qu'elle n'a jamais fait devant toi.
+* prudent | Remonter ton col sur la marque, et continuer. -> ~nav*4>nav_08 ; aff survie+1 ; flag nav_marque
+
+# ---------------------------------------------------------------------
+# TROISIÈME JOUR : LE CALME PLAT
+# ---------------------------------------------------------------------
+
+=== nav_08
+@lieu nav_pont
+@journal Le calme plat | Plus de vent, plus de vagues, et l'eau qui s'épuise.
+?flag:nav_nuit2_tenue :: Le marin que tu as retenu, Kerr, te suit des yeux toute la matinée. À midi, il t'apporte sa ration d'eau, sans un mot, et la pose à côté de toi.
+?flag:nav_marque :: La marque au creux de ton cou est froide. Quand tu passes près du bastingage, elle tire, légèrement, vers l'eau. Comme une main qui te tiendrait par la peau.
+Le troisième jour, il n'y a pas de vent.
+Les voiles pendent. La mer est un miroir noir, lisse jusqu'à l'horizon qu'on ne voit pas. Le Lamentation ne bouge plus. Il flotte, immobile, au milieu de rien, dans un silence si épais qu'on entend les cordages craquer sous leur propre poids.
+Et l'eau douce s'épuise. Il reste deux tonneaux. Delia rationne : une louche par marin, matin et soir. Les lèvres se fendent. Les marins regardent la mer, qui n'a jamais été si calme, si proche, si buvable en apparence.
+---
+L'un d'eux, à midi, plonge une écope dans la mer et boit. Personne ne l'arrête. Il boit, longtemps, avec des bruits d'animal. Il s'essuie la bouche. Il sourit. Le soir, il ne répondra plus à son nom, et il regardera l'eau sans cligner des yeux.
+?!flag:nav_bram_mort :: Bram, dans sa cuisine, fait bouillir de l'eau de mer dans une marmite couverte et récolte les gouttes sur le couvercle. Une tasse par heure. « Ça sauve pas », dit-il. « Ça retarde. »
+Delia réunit ce qui reste de l'équipage au pied du grand mât. Ils sont neuf. Peut-être huit. « Si le vent revient pas, on meurt de soif dans quatre jours », dit-elle. « Si le vent revient, elle nous emmène où elle veut. Et cette nuit, elle montera. Je le sens. Elle a jamais été si près. »
+Elle te regarde. Tout le monde te regarde. Depuis la nuit des crabes, depuis le journal, ils te regardent comme ça.
+* rusé | Descendre à la soute à poudre avec Kerr, voir ce qu'il reste. -> nav_08_poudre ; aff ruse+1 curiosite+1 ; flag nav_va_poudre
+* compatissant | Aller voir Bram dans sa cuisine. Il est à bord depuis plus longtemps que tout le monde. -> nav_08_bram ; aff compassion+1 curiosite+1 ; si !flag:nav_bram_mort ; flag nav_va_bram
+* audacieux | Demander à Delia ce qu'elle compte faire, et lui proposer ton aide. -> nav_08_delia ; aff loyaute+2 ; flag nav_va_delia
+* prudent | Grimper au nid-de-pie, et chercher une lumière. N'importe laquelle. -> nav_08_mat ; aff survie+1 curiosite+1 ; flag nav_va_mat
+
+=== nav_08_poudre
+@lieu nav_cale
+@journal La soute à poudre | Assez de poudre pour faire sauter le navire.
+La soute à poudre est un réduit au fond de la cale, derrière une porte doublée de cuivre. Kerr porte la lanterne, enfermée dans une cage de verre épais. Il ne la pose jamais. Une étincelle, ici, et il n'y aurait plus de Lamentation.
+Des barils. Huit, dix, empilés contre la coque. Certains sont humides, gâtés, la poudre en pâte noire. D'autres sont secs. Kerr en tâte un, le soupèse, le renifle. « Ça, ça marche encore », dit-il. « Ça, ça ferait un trou dans le monde. »
+Il te regarde. « La poupe. Elle monte toujours par la poupe. Si elle était enroulée autour quand ça saute… »
+Il ne finit pas. Vous savez tous les deux qu'il n'y aurait plus de poupe, et plus de navire, et peut-être plus de vous.
+---
+« Il faudrait une mèche », dit-il. « Longue. Quarante secondes, une minute. Le temps de courir jusqu'à la chaloupe. » Il hésite. « Et quelqu'un pour l'allumer. »
+* audacieux | Préparer la mèche toi-même, et la cacher. -> nav_09 ; aff courage+1 ruse+2 ; flag poudre_prete ; flag nav_meche_soi ; rel Kerr+10 allié "Un jeune marin. Vous avez préparé la poudre ensemble."
+* prudent | Préparer la chaloupe d'abord : de l'eau, des rames, une lanterne. On ne fait sauter un navire que si on a où aller. -> nav_09 ; aff survie+2 ruse+1 ; flag poudre_prete ; flag chaloupe_prete
+* cruel | Laisser Kerr préparer la mèche, et retenir où il la cache. Le moment venu, c'est toi qui décideras qui monte dans la chaloupe. -> nav_09 ; aff cruaute+1 ruse+2 ; flag poudre_prete ; flag nav_chaloupe_a_toi
+
+=== nav_08_bram
+@lieu nav_pont
+@journal Ce que Bram se rappelle | La première faute du Lamentation.
+Bram fait bouillir son eau de mer. La cuisine est chaude, humide, pleine de vapeur. C'est le seul endroit chaud du navire. Il te fait asseoir sur un tonneau et te donne une tasse d'eau tiède, qui a le goût de la marmite.
+Il parle sans que tu demandes. Il parle comme on vide un sac.
+« Je me rappelle, aujourd'hui. Je sais pas pourquoi. Peut-être parce qu'elle est si près. » Il remue l'eau. « Le premier jour de la brume, on avait une passagère clandestine. Une fille. Une gamine, quinze ans, cachée dans la cale avec ses frères. Le capitaine d'avant, le premier, il a dit qu'elle portait malheur. On l'a jetée par-dessus bord. Elle et ses frères. Moi, j'ai tenu ses pieds. »
+---
+Il se tait longtemps. La vapeur monte entre vous.
+« Elle a crié qu'on trouverait jamais le port. Et puis elle a cessé de crier. Et le lendemain, il y avait un visage dans l'eau. Le sien. »
+Il te regarde. « C'est elle, en bas. Ou c'était elle, au début. Maintenant c'est tout le monde. Tous ceux qu'elle a pris. Elle porte leurs visages comme on porte des bijoux. Mais au fond, c'est une gamine de quinze ans qu'on a jetée à l'eau et qui n'a jamais eu de réponse. »
+* compatissant | Lui demander son nom, à la fille. -> nav_09 ; aff compassion+2 curiosite+1 ; flag nav_sait_origine ; flag nav_nom_fille ; rel Bram+10 allié "Le cuisinier. Il t'a raconté la première faute du Lamentation."
+* audacieux | Lui demander pourquoi il ne l'a jamais dit à personne. -> nav_09 ; aff courage+1 curiosite+1 ; flag nav_sait_origine ; flag nav_bram_honte ; rel Bram+5 "Le cuisinier. Il t'a raconté la première faute, et il a pleuré."
+* prudent | Boire ton eau, et ne rien dire. Certaines histoires se racontent seules. -> nav_09 ; aff survie+1 ; flag nav_sait_origine ; flag nav_bram_silence
+
+=== nav_08_delia
+@lieu nav_pont
+@journal Le plan de Delia | Les harpons de baleinier.
+Delia t'emmène à la proue, sous la figure de bois de la femme qui pleure. Elle soulève une bâche goudronnée. Dessous, six harpons de baleinier, rouillés, avec leurs lignes enroulées. Des armes énormes, plus longues qu'un homme.
+« Le Lamentation chassait la baleine, avant », dit-elle. « Avant la brume. Personne s'en souvient. Moi si. » Elle passe la main sur un fer. « Cette nuit, quand elle montera par la poupe, on lui plante tout ça dans le flanc. Six harpons, six lignes, attachées au cabestan. Elle tirera. Le navire tiendra. Ou pas. »
+---
+Elle te regarde. « Il me faut quelqu'un pour lancer. Quelqu'un qui n'a pas peur de regarder où il vise. Le problème, c'est que pour viser, il faut la regarder. Et ceux qui la regardent… » Elle ne finit pas.
+?flag:nav_marque :: Elle regarde la marque à ton cou. « Toi, elle t'a déjà touché{|e}. Elle te connaît. Tu crois que ça aide, ou que ça te tue ? »
+* audacieux | Accepter de lancer le premier harpon. -> nav_09 ; aff courage+2 loyaute+1 ; flag harpons_prets ; flag nav_lanceur ; rel Delia+15 allié "Le second. Tu lanceras le premier harpon avec elle."
+* rusé | Proposer de lancer les yeux bandés, guidé{|e} par la voix de Delia. -> nav_09 ; aff ruse+2 ; flag harpons_prets ; flag nav_yeux_bandes ; rel Delia+10 allié "Le second. Elle a ri de ton idée, puis elle a dit oui."
+* compatissant | Lui dire que tu préfères qu'on essaie autre chose d'abord. Ne plus tuer de visages. -> nav_09 ; aff compassion+2 ; flag nav_refuse_harpons ; rel Delia-5 "Le second. Elle ne comprend pas, mais elle respecte."
+
+=== nav_08_mat
+@lieu nav_mat
+@journal La lumière | Tout là-haut, quelque chose brillait.
+Tu grimpes. Sans vent, le mât ne bouge plus, et c'est presque pire : une colonne immobile au milieu d'un monde immobile. Tu montes jusqu'au nid-de-pie. Tu regardes.
+Rien. La brume, noire, sans fin. Tu regardes encore. Tu regardes jusqu'à ce que tes yeux brûlent.
+Et puis, très loin, si loin que c'est peut-être une illusion, un point. Une lumière. Blanche, pas verte. Elle s'allume, s'éteint, s'allume. Trois fois. Puis plus rien. Puis encore trois fois.
+Un phare.
+---
+Tu restes là-haut une heure à compter les éclats. Trois, puis une pause, puis trois. Toujours au même endroit, sur ta gauche, un peu derrière la proue. Le Lamentation ne va pas dans cette direction. Le Lamentation ne va nulle part.
+Quand tu redescends, Delia t'attend au pied du mât. Tu lui dis. Elle ne te croit pas, d'abord. Puis elle monte, elle, avec ses gros bras tatoués, et elle reste là-haut longtemps. Quand elle redescend, elle a les yeux rouges.
+« Si le vent revient », dit-elle, « on sait où aller, maintenant. Si on lui échappe. »
+* prudent | Graver la direction du phare sur le bastingage, avec un couteau. -> nav_09 ; aff survie+1 curiosite+1 ; flag phare_vu ; flag nav_phare_grave
+* audacieux | Proposer de ramer jusque-là, dans la chaloupe, s'il le faut. -> nav_09 ; aff courage+1 ambition+1 ; flag phare_vu ; flag chaloupe_prete
+
+=== nav_09
+@lieu nav_pont
+@combat
+@journal La troisième nuit | Un bras de visages est monté sur le pont.
+?flag:poudre_prete :: La mèche est prête, cachée sous un rouleau de cordage, près de l'écoutille de la soute. Quarante secondes.
+?flag:chaloupe_prete :: La chaloupe est prête, à bâbord, avec un tonneau d'eau, deux rames et une lanterne.
+?flag:nav_meche_soi :: Tu as préparé la mèche toi-même, coupée à la bonne longueur, enduite de suif.
+?flag:nav_chaloupe_a_toi :: Tu sais où Kerr a caché la mèche. Lui ne sait pas que tu sais.
+?flag:harpons_prets :: Les harpons sont à la proue, sous la bâche, les lignes attachées au cabestan.
+?flag:nav_lanceur :: Delia t'a montré comment tenir le harpon, comment prendre l'élan, comment lâcher. Tes épaules s'en souviennent.
+?flag:nav_yeux_bandes :: Delia a déchiré un foulard rouge en deux. Une moitié pour tes yeux. Elle garde l'autre.
+?flag:nav_refuse_harpons :: Delia a remis la bâche sur les harpons, sans un mot. Elle n'a pas dit non. Elle n'a pas dit oui.
+?flag:nav_sait_origine :: Tu penses à la fille de quinze ans, jetée à l'eau le premier jour. Tu penses qu'elle n'a jamais eu de réponse.
+?flag:nav_bram_honte :: « Parce que j'ai tenu ses pieds », a dit Bram. Rien d'autre.
+?flag:nav_bram_silence :: Tu as bu ton eau, en silence, à côté de Bram. Il t'a été reconnaissant de ce silence, tu l'as senti.
+?flag:nav_nom_fille :: Bram t'a dit son nom, à voix très basse, comme un secret honteux. Tu le gardes dans ta bouche.
+?flag:phare_vu :: Trois éclats, une pause, trois éclats. Tu les vois encore quand tu fermes les yeux.
+?flag:nav_phare_grave :: Sur le bastingage, à bâbord, une flèche gravée au couteau montre la direction. Tu la touches en passant.
+?flag:phare_vu & flag:chaloupe_prete :: S'il le faut, tu rameras jusque-là.
+La troisième nuit, elle monte. Pas tout entière : un bras.
+Il sort de l'eau à tribord, lentement, comme une plante qui pousserait trop vite. Un bras long comme le grand mât, épais comme un tonneau, fait de chair nacrée et de visages. Des dizaines de visages incrustés dans sa peau, côte à côte, qui ouvrent les yeux tous en même temps quand il se pose sur le pont.
+Les planches craquent sous son poids. Le Lamentation gîte d'un coup. Les marins glissent, crient, s'accrochent.
+---
+Le bras rampe sur le pont. Il cherche. Les visages sur sa peau regardent partout à la fois, et chacun appelle quelqu'un.
+?!flag:capitaine_jete :: Il passe devant le grand mât. Il s'arrête. Il cherche le capitaine.
+?flag:capitaine_appat :: Le capitaine, attaché au mât, se met à hurler à travers son bâillon. Le bras se tourne vers lui. Lentement.
+Puis il se tourne vers toi. Un visage, sur sa peau, à hauteur de tes yeux. Le tien.
+* audacieux | Le frapper à la hache, au poignet, là où il sort de l'eau. -> nav_09_tenu ; aff courage+2 ; compte affront+1 ; flag nav_hache_bras ; test aff:courage>=8 / aff:cruaute>=8 sinon nav_09_blesse ; bloque blessure:pince_bras / blessure:balle_flanc :: Ton bras blessé ne soulèvera pas une hache de cette taille.
+* prudent | Fermer les yeux, ne pas reconnaître, ne pas répondre. Laisser le bras passer. -> nav_09_tenu ; aff survie+2 ; flag nav_bras_ignore ; test aff:survie>=10 / flag:journal_epave / flag:connait_chose sinon nav_09_blesse
+* rusé | Tirer le pistolet sur le visage qui porte le tien. -> nav_09_tenu ; aff ruse+1 courage+1 ; si flag:pistolet ; flag nav_tire_visage
+* compatissant | Couvrir les yeux du marin le plus proche avec tes mains, et lui chanter n'importe quoi. -> nav_09_blesse ; aff compassion+2 loyaute+1 ; flag nav_couvre_marin
+* cruel | Pousser le capitaine vers le bras. Qu'elle prenne celui qui l'a nourrie. -> nav_09_tenu ; aff cruaute+2 ; si !flag:capitaine_jete ; flag nav_donne_capitaine ; flag sacrifie ; compte meurtre+1 ; rel Orrin+0 mort "Poussé vers la Chose par toi, la troisième nuit."
+
+=== nav_09_tenu
+@lieu nav_pont
+@journal Le bras repoussé | Il est redescendu, pour cette nuit.
+?flag:nav_hache_bras :: La hache entre dans la chair nacrée. Les visages hurlent, tous ensemble, un cri sans air. Tu frappes encore. Le bras se tord, se retire, glisse sur le pont en arrachant le bastingage, et retombe dans l'eau avec un bruit de baleine. Une entaille immense, sur son poignet, saigne une encre noire qui flotte sur la mer.
+?flag:nav_bras_ignore :: Tu fermes les yeux. Tu entends ton nom, prononcé par ta propre voix. Tu ne réponds pas. Tu sens le bras passer, tout près, si près que l'air devient froid. Il hésite. Il cherche quelqu'un qui le reconnaisse. Il ne trouve pas, chez toi. Il passe.
+?flag:nav_tire_visage :: Le coup part. Le visage qui porte le tien éclate comme une bulle. Le bras se tord, recule, se retire dans l'eau en emportant un morceau de bastingage. Il ne reste dans ta main qu'un pistolet vide et fumant.
+?flag:nav_donne_capitaine :: Tu pousses. Le capitaine Orrin bascule vers le bras. Il ne se débat pas. Il tend même les mains, comme vers quelqu'un qu'on retrouve. Le bras l'enlace, très doucement, et redescend avec lui dans l'eau. Il ne crie pas. Il dit « Enfin », peut-être.
+Le bras redescend. La mer se referme. Le Lamentation se redresse en grinçant.
+On compte. Il manque deux marins, qui ont reconnu un visage sur le bras et sont allés à lui.
+---
+Et puis, vers l'aube, un souffle. Une voile frissonne. Une autre. Le vent revient, faible, froid, venu de nulle part.
+Delia se met à rire, d'un rire qui ressemble à un sanglot.
+* prudent | Continuer. -> nav_09b ; aff survie+1 ; flag nav_nuit3_tenue
+* audacieux | Prendre la barre, et tourner vers la gauche, vers le phare, si tu l'as vu. -> nav_09b ; aff courage+1 ambition+1 ; flag nav_nuit3_tenue ; flag nav_cap_phare ; compte commande+1
+
+=== nav_09_blesse
+@lieu nav_pont
+@journal Les visages sur ta peau | Le bras t'a pris dans ses visages.
+@effets blessure peau_nacre Peau de nacre :: Le bras de la Chose s'est refermé sur toi. Ta peau a gardé, sur l'épaule et le flanc, des plaques nacrées, dures, froides, où l'on devine parfois des traits de visages.
+?flag:nav_couvre_marin :: Tu couvres les yeux du marin. Il se calme. Toi, tu regardes encore. Et le bras te voit regarder.
+?!flag:nav_couvre_marin :: Tu n'es pas assez rapide, ou assez fort{|e}, ou assez aveugle.
+Le bras s'enroule autour de toi. Les visages se collent à ta peau, froids, mouillés, et ils te parlent tous à la fois, à l'oreille, dans le cou, sur les mains. Ils te demandent de les reconnaître. Ils te supplient.
+Tu serres les dents. Tu ne réponds pas. Tu ne réponds pas.
+Le bras te soulève au-dessus de l'eau. Puis il hésite. Puis il te lâche, sur le pont, d'une hauteur d'homme, et il redescend, déçu, emportant à ta place un marin qui, lui, a répondu.
+---
+Sur ton épaule et ton flanc, là où les visages t'ont touché{|e}, la peau a changé. Elle est dure, lisse, nacrée, froide. On y devine, quand la lanterne l'éclaire de côté, la forme d'une joue, d'un œil fermé.
+?flag:nav_couvre_marin :: Le marin que tu as protégé, Kerr, s'agenouille à côté de toi. Il ne dit rien. Il pose sa main sur la nacre de ton épaule, comme pour la réchauffer.
+Vers l'aube, le vent revient.
+* prudent | Te relever. Encore une nuit. -> nav_09b ; aff survie+2 ; flag nav_nuit3_tenue
+
+=== nav_09b
+@lieu nav_pont
+@journal Le dernier matin | Le vent est revenu, et chacun se prépare.
+Le vent tient. Faible, froid, régulier. Le Lamentation avance, enfin, en grinçant de toutes ses membrures, comme un vieil homme qui se lève après un trop long sommeil.
+Personne ne parle de ce qui viendra cette nuit. Tout le monde y pense. Les marins aiguisent leurs couteaux, réparent les gaffes, nouent des cordes autour de leur taille pour s'attacher aux mâts. Certains écrivent des lettres qu'ils glissent dans des bouteilles bouchées à la cire.
+?!flag:nav_bram_mort :: Bram fait une dernière soupe. Avec tout ce qui reste : trois pommes de terre, un oignon germé, un morceau de lard ranci. Il la sert à chacun en chantant, faux. C'est la meilleure soupe de ta vie.
+?flag:harpons_prets :: À la proue, Delia vérifie les lignes des harpons, une à une, et les noue au cabestan avec des nœuds que tu n'as jamais vus.
+?flag:poudre_prete :: Kerr passe devant la soute à poudre trois fois dans la matinée, en faisant semblant de ne pas la regarder.
+---
+Vers le soir, la brume se referme. Le vent tombe. L'eau redevient lisse.
+Sous la coque, très loin, le frottement recommence. Lent. Patient. Comme quelqu'un qui caresse une chose qui lui appartient, avant de la prendre.
+* compatissant | Passer les dernières heures avec l'équipage, à écouter leurs histoires. -> ~nav*4>nav_10 ; aff compassion+1 loyaute+1 ; flag nav_dernier_jour_equipage
+* audacieux | Monter au nid-de-pie, et regarder la brume venir. -> ~nav*4>nav_10 ; aff courage+1 curiosite+1 ; flag nav_dernier_jour_mat
+* prudent | Dormir, attaché{|e} au mât. Tu auras besoin de forces. -> ~nav*4>nav_10 ; aff survie+2 ; flag nav_dernier_jour_sommeil
+
+=== nav_mort_noyade
+@lieu nav_pont
+@special mort
+Tu tombes dans l'eau noire. Elle est tiède. C'est ce qui surprend le plus : elle est tiède, comme un bain qu'on aurait fait couler pour toi.
+Des mains te prennent. Des visages te sourient. Ils te reconnaissent tous. Et toi, enfin, tu les reconnais.
+[[Le candidat a péri.]]
+
+# ---------------------------------------------------------------------
+# QUATRIÈME NUIT : LA CHOSE MONTE À BORD
+# ---------------------------------------------------------------------
+
+=== nav_10
+@lieu nav_pont
+@combat
+@journal La dernière nuit | La Chose monte à bord.
+?flag:nav_cap_phare :: Tu tiens la barre toute la journée. Le vent est faible, capricieux. Mais le Lamentation tourne, lentement, vers la gauche. Vers là où tu as vu trois éclats. À la tombée de la nuit, tu les revois. Plus près.
+?flag:pistolet & !flag:nav_tire_visage :: Le pistolet pèse à ta ceinture. Un seul coup.
+?flag:fausse_offrande :: Le capitaine vient te chercher, au crépuscule. Il te prend par le bras. Il pleure. Il te conduit à la poupe. Il croit que tu y vas de ton plein gré.
+?flag:capitaine_brise :: Le capitaine n'est pas sorti de sa cabine depuis deux jours. On entend parfois un bruit de verre, et des mots qui ne sont pas pour nous.
 Les cloches sonnent seules, sans que personne ne les touche. La brume se colle au pont comme une seconde peau. L'eau, autour du navire, devient parfaitement lisse.
-Et elle monte. Par la poupe, lentement, comme une marée qui aurait des mains. Une forme immense, pâle, faite d'écailles nacrées et de visages noyés qui s'ouvrent et se ferment sur ses flancs. Chaque visage parle. Chaque visage appelle quelqu'un.
+Et elle monte. Par la poupe, lentement, comme une marée qui aurait des mains.
+---
+Une forme immense, pâle, faite d'écailles nacrées et de visages noyés qui s'ouvrent et se ferment comme des bouches de poisson. Elle s'enroule autour de la poupe, et le navire s'enfonce de l'arrière sous son poids. Elle se hisse sur le pont. Elle est plus grande que le Lamentation. Elle est faite de tous ceux qu'il a perdus.
 [[La Chose sous la Coque. Terreur Éveillée.]]
 ?flag:pacte_chose :: Elle te salue. Elle t'appelle par ton vrai nom, avec tendresse, comme un complice. Les marins se tournent vers toi.
-?flag:capitaine_appat / flag:capitaine_enferme :: Dans la cale, le capitaine Orrin hurle qu'il savait, qu'il a toujours su, qu'on ne peut pas la tuer.
+?flag:capitaine_appat / flag:capitaine_enferme :: Dans la cale, ou au pied du mât, le capitaine Orrin hurle qu'il savait, qu'il a toujours su, qu'on ne peut pas la tuer.
 ?flag:fausse_offrande :: Le capitaine te pousse vers la poupe en sanglotant des excuses. Tu as quelques secondes avant d'être livré{|e} pour de vrai.
 ?flag:defi_chose :: Elle se souvient de ta promesse. Elle vient pour toi en premier.
-Un visage sur son flanc s'ouvre. C'est le tien.
-* audacieux | Frapper son cœur avec le Harpon de Nacre. -> nav_08_harpon ; aff courage+2 ; flag exploit ; si flag:harpon
-* rusé | Faire exploser la soute à poudre et fuir dans la chaloupe. -> nav_08_poudre ; aff ruse+2 survie+1 ; test aff:ruse>=6 / aff:survie>=7 sinon nav_mort_explosion
-* cruel | Lui donner le capitaine. Ou n'importe qui. Elle a faim, nourris-la. -> nav_08_offrande ; aff cruaute+3 ; flag sacrifie ; si !flag:capitaine_jete
-* compatissant | Refuser de répondre aux voix. Ne pas reconnaître les morts. Lui retirer tout pouvoir sur toi. -> nav_08_silence ; aff curiosite+2 courage+1 ; si flag:connait_chose / flag:journal_epave / flag:defi_chose
-* cruel | Tenir ta part du pacte : laisser la chose prendre l'équipage. -> nav_08_pacte ; aff cruaute+3 ; si flag:pacte_chose
+?flag:nav_sait_origine :: Au centre d'elle, au milieu des centaines de visages, il y en a un plus petit, plus jeune, plus ancien que les autres. Une fille. Quinze ans. Les yeux fermés.
+---
+Un visage sur son flanc s'ouvre. C'est le tien. Il te sourit. Il dit ton nom.
+?blessure:marque_chose / blessure:peau_nacre :: La marque à ton cou, la nacre sur ton épaule, se mettent à brûler de froid. Elle te reconnaît. Elle sait que tu es déjà un peu à elle.
+* audacieux | Frapper son cœur avec le Harpon de Nacre, entre deux visages, là où l'écaille est terne. -> nav_11_harpon ; aff courage+2 ; si flag:harpon ; flag exploit
+* audacieux | Lancer les harpons de baleinier avec Delia, et attacher la Chose au navire. -> nav_11_harpons ; aff courage+2 loyaute+1 ; si flag:harpons_prets ; compte affront+1 ; test aff:courage>=10 / aff:loyaute>=9 / flag:nav_yeux_bandes sinon nav_mort_noyade ; flag exploit ; bloque blessure:pince_bras / blessure:balle_flanc :: Ton bras blessé ne lancera jamais un harpon de baleinier.
+* rusé | Allumer la mèche de la soute à poudre, et courir jusqu'à la chaloupe. -> nav_11_poudre ; aff ruse+2 survie+1 ; test aff:ruse>=9 / flag:poudre_prete & aff:ruse>=6 / flag:chaloupe_prete & aff:survie>=10 sinon nav_mort_explosion ; flag exploit
+* compatissant | Appeler la fille par son nom. Lui donner enfin une réponse. -> nav_11_reponse ; aff compassion+3 ; si flag:nav_nom_fille ; flag secret_nav ; flag exploit ; compte epargne+1
+* compatissant | Fermer les yeux. Refuser de reconnaître les morts. Lui retirer tout pouvoir sur toi. -> nav_11_silence ; aff curiosite+2 courage+1 ; si flag:connait_chose / flag:journal_epave / flag:nav_sait_origine ; test aff:survie>=10 / aff:courage>=10 / flag:journal_epave sinon nav_mort_noyade
+* cruel | Lui donner le capitaine. Ou n'importe qui. Elle a faim, nourris-la. -> nav_11_offrande ; aff cruaute+3 ; si !flag:capitaine_jete & !flag:nav_donne_capitaine ; flag sacrifie ; compte meurtre+1
+* cruel | Tenir ta part du pacte : laisser la Chose prendre l'équipage. -> nav_11_pacte ; aff cruaute+3 ; si flag:pacte_chose
+* prudent | Prendre la barre, et lui proposer ce qu'elle a toujours eu : un capitaine qui la nourrit, pour toujours. -> nav_fin_traversee ; aff survie+2 ambition+2
+* audacieux | Répondre au visage qui porte ton nom. Lui demander ce qu'il veut. -> nav_mort_noyade ; aff curiosite+1
+
+# ---------------------------------------------------------------------
+# ISSUES
+# ---------------------------------------------------------------------
+
+=== nav_11_harpon
+@lieu nav_pont
+@journal Le Harpon de Nacre | Tu as transpercé le cœur de la Terreur.
+Le harpon tire ta main vers l'avant, comme un chien qui a flairé sa proie. Tu ne vises pas : tu suis.
+Entre deux visages noyés, il y a une écaille plus terne que les autres, à peine, comme une vitre embuée. C'est là que la pointe entre.
+La Chose sous la Coque crie avec toutes ses voix à la fois. Le pont tremble. Les mâts craquent. Les marins tombent à genoux, les mains sur les oreilles. Puis, une à une, les voix se taisent, comme des bougies qu'on souffle. Les visages se ferment. Ils ne sourient plus. Ils dorment.
+---
+Elle glisse en arrière, dans l'eau lisse, sans éclaboussure. Le Lamentation se redresse d'un coup, la poupe libérée, et les voiles claquent : le vent. Un vrai vent, froid, salé, qui sent le large et le goudron et les algues.
+La brume se lève. Elle ne se déchire pas : elle se lève, comme un rideau, d'un seul mouvement, jusqu'au ciel. Et au-dessus du Lamentation, pour la première fois, il y a des étoiles. Des milliers.
+Et droit devant, un phare. Trois éclats, une pause, trois éclats.
+?flag:ami_bram / flag:bram_sauve :: Bram chante. Faux. Plus fort que jamais. Personne ne lui dit de se taire.
+[[Tu as vaincu une Terreur Éveillée : la Chose sous la Coque.]]
+[[Le Premier Cauchemar est accompli.]]
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag nav_fin_harpon ; echo Chose sous la Coque (fragment) :: Un écho nacré, encore trop faible pour être invoqué. Il porte un seul visage : le tien.
+
+=== nav_11_harpons
+@lieu nav_pont
+@journal Les harpons de baleinier | Le Lamentation a chassé une dernière fois.
+?flag:nav_yeux_bandes :: Delia te bande les yeux avec un foulard rouge. « Plus haut. Plus à gauche. Là. LANCE ! » Tu lances, à l'aveugle, de toutes tes forces.
+?!flag:nav_yeux_bandes :: Tu soulèves le premier harpon. Il pèse comme un homme. Tu regardes la Chose, en face, tous ses visages, et tu choisis l'endroit où il n'y en a pas. Tu lances.
+Le fer entre. La ligne file, siffle, se tend, et le cabestan gémit. Delia lance le deuxième. Kerr le troisième. Les marins, tous ceux qui restent, lancent les autres, en hurlant, les yeux fermés ou ouverts, peu importe.
+Six harpons. Six lignes. La Chose se tord, tire, et le Lamentation tout entier se couche sur le flanc, et les mâts frôlent l'eau. Le navire tient. Le cabestan tient. Les lignes tiennent.
+---
+Elle ne peut plus redescendre. Elle ne peut plus monter. Elle reste là, accrochée à la poupe, prise dans ses propres filets, et ses visages s'ouvrent et se ferment de plus en plus lentement.
+À l'aube, elle ne bouge plus. Le soleil la touche, le premier soleil depuis toujours, et elle fond. Comme du sel. Comme de l'écume. Les visages s'effacent un par un, et la dernière chose qui reste, accrochée aux six harpons, c'est une forme minuscule, une fille de quinze ans peut-être, qui ouvre les yeux, regarde le ciel, et disparaît.
+Le vent souffle. Droit devant, un phare.
+[[Tu as vaincu une Terreur Éveillée : la Chose sous la Coque.]]
+[[Le Premier Cauchemar est accompli.]]
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag nav_fin_harpons ; souvenir Harpon de baleinier :: Un vieux fer de harpon rouillé, au bout d'une ligne qui ne casse jamais.
+
+=== nav_11_poudre
+@lieu nav_pont
+@journal La soute à poudre | Tu as fait sauter le Lamentation.
+Tu dévales l'escalier vers la soute. Tu arraches une lanterne. Tu fais le compte : une mèche, quarante secondes, un escalier, une chaloupe. Tu as déjà fait pire calcul. Pas souvent.
+?flag:poudre_prete :: La mèche est là où tu l'as cachée, sous le rouleau de cordage. Kerr t'attend en bas de l'escalier. Vous l'allumez ensemble.
+?!flag:poudre_prete :: Tu n'as pas de mèche. Tu en fais une, avec une corde trempée dans l'huile de la lanterne. Tes mains tremblent. Tu l'allumes.
+Tu remontes en courant. Sur le pont, la Chose a enroulé la poupe. Elle ne te regarde pas. Elle regarde l'équipage, et elle choisit.
+?rel:Delia>=10 :: Delia comprend en voyant ton visage. Elle crie à l'équipage de sauter dans la chaloupe, et ils sautent.
+?flag:chaloupe_prete :: La chaloupe est prête, à bâbord, avec de l'eau, des rames, une lanterne. Tu l'avais préparée. Tu y sautes le dernier, ou la dernière.
+---
+La chaloupe s'éloigne de dix coups de rame quand le Lamentation explose.
+Une gerbe de flammes blanches, immense, qui illumine la mer sans étoiles pour la première fois depuis des siècles. La Chose sous la Coque, enroulée autour de la poupe, prend le feu en plein cœur. Ses voix hurlent toutes ensemble, puis plus aucune.
+Des morceaux de bois retombent dans l'eau autour de vous, en sifflant. La figure de proue, la femme qui pleure, flotte un moment, intacte, à côté de la chaloupe. Puis elle s'enfonce.
+Quand le silence revient, la brume s'est déchirée. Droit devant, il y a un phare.
+[[Tu as atteint le port. Le Premier Cauchemar est accompli.]]
+* rusé | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag nav_fin_poudre ; souvenir Lanterne du Lamentation :: Une lanterne verte qui brûle sans huile et montre ce que la brume cache.
+
+=== nav_11_reponse
+@lieu nav_pont
+@journal La réponse | Tu as appelé la fille par son nom.
+Tu ne regardes pas le visage qui porte le tien. Tu ne regardes pas Joss, ni les marins, ni ceux que tu as connus avant. Tu cherches, au milieu de la Chose, le plus petit visage. Celui qui a les yeux fermés.
+Bram t'a dit son nom. Tu le dis.
+Pas fort. Comme on appelle quelqu'un dans une maison endormie.
+---
+Tout s'arrête. Les visages, les centaines de visages, se taisent en même temps. La Chose se fige, enroulée autour de la poupe, immense, immobile.
+Et le petit visage ouvre les yeux.
+Ils sont noirs, très jeunes, très fatigués. Ils te regardent. Personne ne l'a appelée par son nom depuis qu'on l'a jetée par-dessus bord. Personne ne lui a jamais répondu.
+« Pardon », dis-tu. Ce n'est pas toi qui l'as jetée. Ce n'est pas à toi de le dire. Tu le dis quand même. Quelqu'un doit le dire.
+?!flag:nav_bram_mort :: Derrière toi, une jambe de bois claque sur les planches. Bram s'avance, le chapeau à la main, et il s'agenouille devant elle. Il ne dit rien. Il pleure.
+---
+Elle te regarde longtemps. Puis elle ferme les yeux, et elle sourit.
+La Chose se défait. Pas en hurlant, pas en fondant : en se dénouant, comme une corde qu'on lâche. Les visages se détachent, un par un, et remontent vers le ciel comme des bulles, et chaque bulle éclate en une petite lumière. Des centaines de petites lumières qui montent, et qui deviennent, là-haut, des étoiles.
+Le vent se lève. Droit devant, un phare.
+[[La Chose sous la Coque s'est apaisée.]]
+[[Le Premier Cauchemar est accompli.]]
+[[Tu as entendu ce que le navire avait noyé.]]
+* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag nav_fin_reponse ; souvenir Larme de nacre :: Une perle grise, en forme de larme. Tenue serrée, elle calme ceux qui se noient dans leur peur.
+
+=== nav_11_silence
+@lieu nav_pont
+@journal Le silence | Tu as refusé de reconnaître les voix des morts.
+Le visage qui porte tes traits t'appelle. Tu ne réponds pas. Joss t'appelle. Tu ne réponds pas. Quelqu'un de ta vie d'avant t'appelle, avec une voix si exacte que ton cœur se fend. Tu ne réponds pas.
+Tu as compris ce qu'elle est : une chose qui ne possède que ceux qui lui répondent. Chaque marin qui a reconnu un visage s'est donné à elle. Toi, tu fermes les yeux, et tu ne reconnais personne.
+---
+Tu marches vers elle, les yeux fermés. Tu poses ta main sur sa peau, sur la nacre, sur les visages. Ils sont froids. Ils te parlent tous. Tu ne réponds à aucun.
+La Chose hésite. Pour la première fois depuis des siècles, quelqu'un la touche sans lui appartenir. Elle recule. Elle se défait, lentement, à partir de l'endroit où ta main est posée, comme de la glace sous une paume. La brume se lève, et il y a des étoiles.
+[[Tu as vaincu une Terreur Éveillée sans arme. Le Premier Cauchemar est accompli.]]
+* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag exploit ; flag secret_nav ; flag nav_fin_silence
+
+=== nav_11_offrande
+@lieu nav_pont
+@journal L'offrande | Tu as nourri la Chose pour qu'elle te laisse passer.
+?flag:capitaine_appat / flag:capitaine_enferme :: Tu ouvres la cale, ou tu détaches le mât. Tu traînes le capitaine jusqu'à la poupe. Il ne se débat même plus.
+?!flag:capitaine_appat & !flag:capitaine_enferme :: Tu choisis vite. Le plus proche. Le plus faible. Un marin dont tu n'as jamais retenu le nom bascule par-dessus le bastingage.
+La Chose sous la Coque prend ce qu'on lui donne, avec une politesse effrayante. Puis elle te regarde, longtemps, de tous ses yeux noyés, et elle redescend sous le navire comme on se recouche.
+Le vent se lève. La brume s'éclaircit. Vers l'aube, il y a un port. Elle a tenu sa part.
+Personne à bord ne te parle plus jusqu'au port. Ça te convient. Tu n'as rien à leur dire.
+[[Tu as atteint le port. Le Premier Cauchemar est accompli.]]
+[[Le Sort a pris note de la manière.]]
+* cruel | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag nav_fin_offrande
+
+=== nav_11_pacte
+@lieu nav_pont
+@journal Le pacte | Tu as laissé la Chose prendre l'équipage.
+Tu restes immobile pendant qu'elle travaille. C'est long. Plus long que tu ne l'aurais cru. Delia se bat jusqu'au bout et te regarde jusqu'au bout.
+?!flag:nav_bram_mort :: Bram chante, jusqu'à la fin. Faux. Puis il ne chante plus.
+Quand le pont est vide, la Chose s'enroule sous le navire comme promis, et le Lamentation file sur l'eau noire, plus vite qu'il n'a jamais filé. Au matin, le port est là, gris, réel, avec des quais, des grues, des mouettes.
+Tu descends seul{|e} sur le quai. Elle a tenu parole. Toi aussi. Tu ne sais pas encore lequel des deux devrait t'inquiéter le plus.
+[[Tu as atteint le port. Le Premier Cauchemar est accompli.]]
+[[Le Sort a pris note de la manière.]]
+* cruel | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag nav_fin_pacte ; rel Delia+0 mort "Elle t'a regardé{|e} jusqu'au bout."
+
+=== nav_fin_traversee
+@lieu nav_cabine
+@special fin La Dernière Traversée
+@journal La Dernière Traversée | Tu as pris la place du capitaine, pour toujours.
+Tu montes à la barre. Tu poses tes mains sur le bois usé. Et tu parles à la Chose, comme le capitaine Orrin lui parlait, la nuit, dans sa cabine.
+« Je te nourrirai. Un par semaine. Puis un par nuit, s'il le faut. Mais garde le navire. Garde-moi. »
+Elle s'arrête. Elle te regarde, de tous ses visages. Et elle accepte, parce qu'elle a toujours accepté. Elle redescend sous la coque, et s'enroule autour de la quille, et le Lamentation se remet en route, lentement, dans la brume.
+---
+[[Candidat. Ton épreuve n'est pas accomplie.]]
+[[Le port n'est pas atteint.]]
+[[Réveille-toi.]]
+Tu ne te réveilles pas. Le navire t'a pris, ou tu as pris le navire. Le Sort ne sait pas faire la différence, et il te laisse.
+---
+Tu t'installes dans la cabine du capitaine. Tu ouvres le grand livre noir. Tu écris la date. Tu écris un nom.
+Les années passent dans la brume. Les marins changent. Il en vient toujours de nouveaux, du fond de la cale, de nulle part, avec des visages que tu ne reconnais pas, puis que tu reconnais. Tu en choisis un par semaine. Puis un par nuit. Tu ne regardes jamais l'eau.
+Dans le monde éveillé, dans un Centre de confinement aux lits blancs, un corps de seize ans se met à sentir le sel, puis la vase, et on le retrouve un matin les poumons pleins d'eau, sans qu'il y ait une goutte d'eau dans la pièce.
+Sur une mer sans étoiles, un navire perdu cherche un port qui n'existe pas. Son capitaine écrit des noms dans un livre noir. Il ne dort plus. Il parle, la nuit, à quelqu'un sous la coque. Il est toujours seul quand on ouvre la porte.
 
 === nav_mort_explosion
 @lieu nav_pont
 @special mort
 La mèche est trop courte. Ou tes jambes trop lentes. La soute à poudre s'embrase pendant que tu es encore dans l'escalier.
 Le Lamentation se déchire en deux dans une gerbe de flammes blanches. La mer sans étoiles s'illumine, pour la première fois depuis des siècles. C'est magnifique. Tu ne le vois pas.
-[[Le candidat a échoué.]]
-
-=== nav_08_harpon
-@lieu nav_pont
-@journal Le Harpon de Nacre | Tu as transpercé le cœur de la Terreur.
-Le harpon tire ta main vers l'avant, comme un chien qui a flairé sa proie. Tu ne vises pas : tu suis. Entre deux visages noyés, il y a une écaille plus terne que les autres, une écaille qui manque. La pointe y entre sans résistance.
-La Chose sous la Coque crie avec toutes ses voix à la fois. Puis, une à une, les voix se taisent, comme des bougies qu'on souffle. Elle glisse en arrière, dans l'eau lisse, et l'eau se referme sur elle.
-La brume se lève. Au-dessus du Lamentation, pour la première fois, il y a des étoiles. Et droit devant, un phare.
-[[Tu as vaincu une Terreur Éveillée : la Chose sous la Coque.]]
-[[Le Premier Cauchemar est accompli.]]
-* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; echo Chose sous la Coque (fragment) :: Un écho nacré, encore trop faible pour être invoqué, qui chuchote avec des voix qui ne sont plus les siennes.
-
-=== nav_08_poudre
-@lieu nav_pont
-@journal La soute à poudre | Tu as fait sauter le Lamentation.
-Tu dévales l'escalier vers la soute, tu arraches une lanterne, tu fais le compte : une mèche, quarante secondes, un escalier, une chaloupe. Tu as déjà fait pire calcul. Pas souvent.
-?rel:Delia>=10 :: Delia comprend en voyant ton visage. Elle crie à l'équipage de sauter dans la chaloupe, et ils sautent.
-La chaloupe s'éloigne de dix coups de rame quand le Lamentation explose. La Chose sous la Coque, enroulée autour de la poupe, prend le feu en plein cœur. Ses voix hurlent, puis se taisent. Les débris pleuvent longtemps.
-Quand le silence revient, la brume s'est déchirée. Droit devant, il y a un phare.
-[[Tu as atteint le port. Le Premier Cauchemar est accompli.]]
-* rusé | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; souvenir Lanterne du Lamentation :: Une lanterne verte qui brûle sans huile et montre ce que la brume cache.
-
-=== nav_08_offrande
-@lieu nav_pont
-@journal L'offrande | Tu as nourri la Chose pour qu'elle te laisse passer.
-?flag:capitaine_appat / flag:capitaine_enferme :: Tu ouvres la cale. Tu traînes le capitaine jusqu'à la poupe. Il ne se débat même plus.
-?!flag:capitaine_appat & !flag:capitaine_enferme :: Tu choisis vite. Le plus proche. Le plus faible. Un marin dont tu n'as jamais retenu le nom bascule par-dessus le bastingage.
-La Chose sous la Coque prend ce qu'on lui donne, avec une politesse effrayante. Puis elle te regarde, longtemps, de tous ses yeux noyés, et elle redescend sous le navire. Le Lamentation se remet à avancer. Au matin, il y a un phare.
-Personne à bord ne te parle plus jusqu'au port. Ça te convient. Tu n'as rien à leur dire.
-[[Tu as atteint le port. Le Premier Cauchemar est accompli.]]
-[[Le Sort a pris note de la manière.]]
-* cruel | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1
-
-=== nav_08_silence
-@lieu nav_pont
-@journal Le silence | Tu as refusé de reconnaître les voix des morts.
-Le visage qui porte tes traits t'appelle. Tu ne réponds pas. Joss t'appelle. Tu ne réponds pas. Ta mère t'appelle, avec une voix si exacte que ton cœur se fend. Tu ne réponds pas.
-Tu as compris ce qu'elle est : une chose qui ne possède que ceux qui lui répondent. Chaque marin qui a reconnu un visage s'est donné à elle. Toi, tu fermes les yeux, et tu récites à voix haute la seule chose dont tu sois certain{|e} : ton propre nom.
-La Chose hésite. Pour la première fois depuis des siècles, quelqu'un ne lui appartient pas. Elle recule. Elle se défait. La brume se lève, et il y a des étoiles.
-[[Tu as vaincu une Terreur Éveillée sans arme. Le Premier Cauchemar est accompli.]]
-* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag exploit ; flag secret_nav
-
-=== nav_08_pacte
-@lieu nav_pont
-@journal Le pacte | Tu as laissé la Chose prendre l'équipage.
-Tu restes immobile pendant qu'elle travaille. C'est long. Plus long que tu ne l'aurais cru. Delia se bat jusqu'au bout et te regarde jusqu'au bout.
-Quand le pont est vide, la Chose s'enroule sous le navire comme promis, et le Lamentation file sur l'eau noire, plus vite qu'il n'a jamais filé. Au matin, le port est là, avec ses quais vides et sa lumière grise.
-Tu descends seul{|e} sur le quai. Elle a tenu parole. Toi aussi. Tu ne sais pas encore lequel des deux devrait t'inquiéter le plus.
-[[Tu as atteint le port. Le Premier Cauchemar est accompli.]]
-[[Le Sort a pris note de la manière.]]
-* cruel | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; rel Delia+0 mort "Elle t'a regardé{|e} jusqu'au bout."
+[[Le candidat a péri.]]

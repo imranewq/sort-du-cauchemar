@@ -26,11 +26,112 @@ Dans la cale, tu découvres un garçon qui se cache derrière les tonneaux. Il p
 Pendant ton quart de nuit, un chant monte de l'eau. Doux. Familier. C'est une berceuse que ta mère chantait, exactement, jusqu'aux fausses notes. Tu sens tes pieds qui avancent tout seuls vers le bastingage.
 * prudent | Te boucher les oreilles et t'attacher au mât. -> @retour ; aff survie+2 ; flag connait_chose
 * audacieux | Chanter plus fort qu'elle, pour couvrir sa voix. -> @retour ; aff courage+2 ; flag defi_chose
-* rusé | Écouter, en restant attaché{|e}, pour comprendre comment elle imite les voix. -> @retour ; aff curiosite+2 ; test aff:curiosite>=5 / aff:survie>=5 sinon nav_mort_chant ; flag connait_chose
+* rusé | Écouter, en restant attaché{|e}, pour comprendre comment elle imite les voix. -> @retour ; aff curiosite+2 ; test aff:curiosite>=7 / aff:survie>=9 sinon nav_mort_chant ; flag connait_chose
 
 === nav_mort_chant
 @lieu nav_mat
 @special mort
 Tu écoutes. Tu comprends presque. Encore une note, juste une, et tu sauras.
 La corde que tu as nouée n'était pas assez serrée. Tu ne t'en rends compte qu'au moment où l'eau noire se referme au-dessus de ta tête, et la berceuse continue, juste à côté de ton oreille, sans fausse note cette fois.
-[[Le candidat a échoué.]]
+[[Le candidat a péri.]]
+
+=== ev_nav_poisson
+@pool nav
+@lieu nav_pont
+@journal Le poisson | Ce qu'on a pêché avait un visage.
+Pour la première fois depuis des jours, un marin a lancé une ligne. Il a faim. Tout le monde a faim. La ligne se tend presque tout de suite. Il tire, en riant, en appelant les autres.
+Sur le pont, il jette un poisson. Gros, gris, luisant, qui se tord sur les planches. Puis il cesse de se tordre. Puis il tourne la tête vers vous.
+Il a un visage. Petit, humain, gris, à la place de la tête. Un visage de vieil homme, aux yeux fermés. Il ouvre la bouche, et il dit, avec une toute petite voix : « Fils. »
+Le marin qui l'a pêché devient blanc comme un linge. Il lâche la ligne. « Papa ? »
+* audacieux | Écraser le poisson sous ton talon, avant que le marin réponde encore. -> @retour ; aff courage+1 cruaute+1 ; flag ev_nav_poisson_ecrase ; compte cruaute+1
+* compatissant | Prendre le marin par les épaules, le retourner dos au poisson, et le serrer contre toi. -> @retour ; aff compassion+2 ; flag ev_nav_marin_tenu ; rel Kerr+10 allié "Un jeune marin. Tu l'as empêché de répondre à son père."
+* prudent | Rejeter le poisson à la mer avec un seau, sans le regarder. -> @retour ; aff survie+2 ; flag connait_chose
+
+=== ev_nav_tatouages
+@pool nav
+@lieu nav_pont
+@journal Les tatouages de Delia | Une liste de noms, sur sa peau.
+Pendant un quart de nuit, Delia s'assoit à côté de toi pour réparer une voile. Elle a retroussé ses manches. Sur ses avant-bras, ce que tu prenais pour des tatouages délavés sont des noms. Des dizaines de noms, à l'encre noire, piqués à l'aiguille, serrés les uns contre les autres. Certains sont récents, la peau encore rouge.
+Elle voit que tu regardes. Elle ne cache pas ses bras.
+« Ceux qu'elle a pris », dit-elle. « Je les écris. Quelqu'un doit les écrire. Le capitaine les écrit dans son livre, moi sur ma peau. » Elle montre le dernier nom, tout frais : JOSS. « Il reste de la place sur les jambes. Après, je sais pas. »
+* compatissant | Lui demander de t'apprendre à piquer l'encre, pour l'aider. -> @retour ; aff compassion+1 loyaute+2 ; flag ev_nav_noms ; rel Delia+15 allié "Le second. Elle porte les noms des disparus sur sa peau. Tu l'aides à les écrire."
+* audacieux | Lui demander si elle a de la place pour le tien, au cas où. -> @retour ; aff courage+1 ; rel Delia+5 "Le second. Elle a ri, pour la première fois depuis que tu la connais."
+* prudent | Ne rien dire, et l'aider à recoudre la voile. -> @retour ; aff survie+1 loyaute+1
+
+=== ev_nav_cartes
+@pool nav
+@lieu nav_cale
+@journal Les cartes | On jouait les rations dans l'entrepont.
+Dans l'entrepont, à la lueur d'une bougie, trois marins jouent aux cartes sur un tonneau. Ils jouent leurs rations d'eau. Un des trois a déjà perdu les siennes pour deux jours, et il continue, les mains tremblantes.
+« Le mousse ! Assieds-toi. T'as ta louche de ce soir ? Joue-la. »
+Les cartes sont vieilles, grasses, cornées. Tu remarques que le marin qui gagne a une carte de trop dans sa manche. Il te voit le remarquer. Il te fait un clin d'œil.
+* rusé | Jouer, et tricher mieux que lui. -> @retour ; aff ruse+2 ; compte mensonge+1 ; flag ev_nav_triche ; souvenir Jeu de cartes graissé :: Un jeu de cartes de marin, avec une carte de trop. On gagne toujours la main qu'on a besoin de gagner.
+* compatissant | Payer la dette du marin qui a tout perdu, avec ta propre ration. -> @retour ; aff compassion+2 ; flag ev_nav_dette_payee ; rel Kerr+5 "Un jeune marin. Tu as payé sa dette de cartes."
+* audacieux | Montrer la carte cachée à tout le monde. -> @retour ; aff courage+1 loyaute+1 ; flag ev_nav_tricheur_demasque
+* prudent | Refuser, et aller dormir. -> @retour ; aff survie+1
+
+=== ev_nav_fou
+@pool nav
+@lieu nav_pont
+@combat
+@journal Le marin qui avait bu l'eau | Il voulait t'emmener avec lui.
+Un marin, Hollis, a bu l'eau de mer pendant le calme. Il ne parle plus. Il regarde l'eau sans cligner des yeux. Cette nuit, il se lève de son hamac et marche vers toi, sur le pont, avec un couteau de calfat à la main.
+Il sourit. Il dit, avec une voix qui n'est pas la sienne : « Viens. On t'attend en bas. Tout le monde t'attend. »
+Il est entre toi et l'écoutille. Derrière toi, le bastingage, et l'eau lisse.
+* audacieux | Lui sauter dessus et lui arracher le couteau. -> ev_nav_fou_fin ; aff courage+2 ; compte affront+1 ; flag ev_nav_fou_desarme ; test aff:courage>=7 / aff:cruaute>=7 sinon ev_nav_fou_blesse
+* rusé | Reculer en lui parlant, doucement, jusqu'à ce que Delia arrive par derrière. -> ev_nav_fou_fin ; aff ruse+2 ; flag ev_nav_fou_delia ; test aff:ruse>=6 / aff:survie>=9 sinon ev_nav_fou_blesse
+* compatissant | L'appeler par son nom, son vrai nom, Hollis, encore et encore. -> ev_nav_fou_fin ; aff compassion+2 ; flag ev_nav_fou_nom ; compte epargne+1 ; test aff:compassion>=9 sinon ev_nav_fou_blesse
+* cruel | Le pousser par-dessus bord. Il appartient déjà à l'eau. -> ev_nav_fou_fin ; aff cruaute+2 survie+1 ; flag ev_nav_fou_noye ; compte meurtre+1
+
+=== ev_nav_fou_fin
+@lieu nav_pont
+@journal Hollis | Le marin qui avait bu l'eau.
+?flag:ev_nav_fou_desarme :: Tu lui sautes dessus. Il est faible, desséché, et pourtant il se bat comme une bête. Le couteau tombe. Il continue de sourire, plaqué sur le pont, même quand Delia arrive et le ligote au mât.
+?flag:ev_nav_fou_delia :: Tu recules en parlant. De n'importe quoi : de la terre ferme, de pain chaud, de lits secs. Il te suit, pas à pas, le couteau levé. Et Delia, arrivée sans bruit, l'assomme d'un coup de cabillot.
+?flag:ev_nav_fou_nom :: « Hollis. Hollis. Hollis. » Il s'arrête. Le sourire tremble. Quelque chose remonte dans ses yeux, de très loin. Il lâche le couteau. Il s'assoit sur le pont et il pleure, et il demande de l'eau douce, de sa vraie voix.
+?flag:ev_nav_fou_noye :: Tu le pousses. Il bascule sans résister. Il tombe dans l'eau sans un bruit. La surface se referme. Et un instant plus tard, un visage remonte, juste sous la surface. Le sien. Il sourit encore.
+Le reste de la nuit, tu ne dors pas.
+* prudent | Continuer. -> @retour ; aff survie+1
+
+=== ev_nav_fou_blesse
+@lieu nav_pont
+@journal Le couteau de calfat | Hollis t'a entaillé{|e}.
+@effets blessure entaille_calfat Entaille de couteau de calfat :: Le couteau à étoupe de Hollis t'a ouvert la paume. La plaie est sale, goudronnée, et elle tire quand tu serres le poing.
+Il est plus rapide que tu ne le croyais. Le couteau de calfat passe sur ta main levée, et ouvre ta paume en deux. Le sang coule sur le pont. Hollis le regarde couler, fasciné.
+Puis Delia le frappe par derrière, et il s'effondre.
+Elle te prend la main, regarde la plaie, crache dessus, et la serre dans un morceau de voile. « Ça, ça va pourrir », dit-elle. « Garde-la au sec. »
+* prudent | Serrer le poing dans le bandage. -> @retour ; aff survie+2
+
+=== ev_nav_figure
+@pool nav
+@lieu nav_pont
+@journal La figure de proue | La femme de bois pleurait.
+À l'aube, tu vas à la proue jeter les eaux sales. La figure de proue, la femme de bois qui pleure les mains sur le visage, est mouillée. Pas d'embruns : la mer est calme. Des larmes. De vraies larmes, qui coulent entre ses doigts sculptés et tombent goutte à goutte dans l'eau noire.
+Tu tends la main. Une goutte tombe dans ta paume. Elle est tiède. Elle est douce. Ce n'est pas de l'eau de mer.
+De l'eau douce. Sur un navire qui meurt de soif.
+* audacieux | Récolter les larmes dans un seau, toute la matinée. -> @retour ; aff courage+1 curiosite+1 ; flag ev_nav_larmes_recoltees ; flag nav_sait_origine
+* compatissant | Poser ta main sur le bois, sur ses mains, et rester là un moment. -> @retour ; aff compassion+2 ; flag nav_sait_origine ; flag ev_nav_figure_touchee
+* prudent | Ne rien dire à personne, et ne plus aller à la proue. -> @retour ; aff survie+1 ; compte peur+1
+
+=== ev_nav_orrin
+@pool nav
+@condpool !flag:capitaine_jete & !flag:nav_donne_capitaine
+@lieu nav_cabine
+@journal Le capitaine, la nuit | Il parlait à quelqu'un.
+Tard dans la nuit, en passant devant la cabine du capitaine, tu entends sa voix à travers la porte. Il parle. Pas à lui-même : à quelqu'un. Il pose des questions, et il attend des réponses, et il hoche la tête, et il rit.
+« Combien encore ? … Oui. … Oui, je sais. … Et après, tu me laisseras ? … Tu promets ? »
+Par le trou de la serrure, tu le vois. Il est assis à son bureau, face au hublot. Et dans le hublot, collé à la vitre de l'autre côté, il y a un visage. Le sien. Plus jeune. Celui qu'il avait le jour du départ.
+* rusé | Écouter jusqu'au bout. -> @retour ; aff curiosite+2 ; flag connait_chose ; flag ev_nav_ecoute_orrin
+* compatissant | Frapper à la porte. Doucement. Pour qu'il ne soit pas seul avec ça. -> @retour ; aff compassion+2 ; rel Orrin+10 "Le capitaine. Tu as frappé à sa porte, la nuit où il parlait au hublot."
+* prudent | Partir sans bruit. -> @retour ; aff survie+1 ; compte peur+1
+
+=== ev_nav_rats
+@pool nav
+@lieu nav_cale
+@journal Les rats | Ils quittent le navire.
+Dans la cale, un bruit de pluie. Des milliers de petites pattes. Les rats du Lamentation, tous, sortent de leurs trous en même temps et courent vers les écoutilles, vers le pont, vers le bastingage. Et ils sautent. Un par un, dans l'eau noire. Ils ne nagent pas. Ils coulent, sans se débattre.
+Le dernier rat s'arrête devant toi. Il est vieux, gris, il lui manque une oreille. Il te regarde.
+Puis il fait demi-tour, et il retourne dans son trou, au fond de la cale, tout seul.
+* compatissant | Lui laisser une miette de ton biscuit, à l'entrée du trou. -> @retour ; aff compassion+1 curiosite+1 ; echo Rat du Lamentation (fragment) :: L'écho d'un vieux rat gris à l'oreille coupée. Il sent toujours d'où viendra le danger.
+* prudent | Remonter dire à Delia que les rats sont partis. -> @retour ; aff loyaute+1 survie+1 ; rel Delia+5 "Le second. Elle a pâli quand tu lui as parlé des rats."
+* cruel | L'écraser. Les rats portent malheur. -> @retour ; aff cruaute+1 ; compte cruaute+1

@@ -6,14 +6,14 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 575 (Prologue et 4 Premiers Cauchemars en version longue, le reste du prototype) | environ 1 200 à 1 300, en version longue |
+| Scènes écrites | 603 (Prologue, Acte I et les 5 Premiers Cauchemars en version longue ; actes II à VIII encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
 | Cauchemars | 10 (5 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
-| Fins (définitives) | 14 | environ 50 |
+| Fins (définitives) | 15 (dont 5 fins définitives de Premier Cauchemar) | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
-| Défauts | 31 (29 obtenables, 2 liés au Col et au Lamentation) | environ 30 |
-| Événements tirés au hasard | 94 (16 réserves) | au moins 150 |
-| Longueur d'une partie terminée | médiane 120 scènes | 150 à 250 |
+| Défauts | 31 (tous obtenables) | environ 30 |
+| Événements tirés au hasard | 101 (16 réserves) | au moins 150 |
+| Longueur d'une partie terminée | médiane 76 scènes (beaucoup de fins précoces), max 158 ; chaque Premier Cauchemar : 27 à 33 scènes avec ses événements | 150 à 250 |
 
 ## Étape 1 : terminée
 
@@ -51,7 +51,7 @@ Chiffres tirés de `npm run valider`.
 - **Morts** : 59 % des parties jouées au hasard finissent par une mort (avec reprise, le joueur continue). Le ton voulu est plus brutal, donc c'est cohérent.
 - 13 avertissements de cohérence (deux choix posent le même flag raconté) sont à reprendre lors des réécritures.
 
-## Étape 2 : en cours
+## Étape 2 : terminée
 
 Ordre de travail conseillé. Pousser après chaque point.
 
@@ -86,13 +86,21 @@ Ordre de travail conseillé. Pousser après chaque point.
    - [x] Passe sur les actes II à VIII existants : 14 scènes de combat (`@combat`) avec choix d'Aspect par famille, blessures qui pèsent sur les combats suivants (le flanc percé par le Centurion empêche la charge contre Harus…), marqueurs de Défaut ; entraves explicites (discrétion, eau, froid, faim, Portes, gens ordinaires, confiance, seul, fuite, runes, sommeil, soins).
    - Résultat de la simulation : 6 choix d'Aspect par partie en moyenne (jusqu'à 14) ; le Défaut bloque au moins un choix dans 35 % des parties ; une blessure en bloque un dans 23 %.
    - [ ] À faire dans chaque réécriture : chaque grand combat a ses choix par famille, au moins un choix qui blesse et un qui tue ; chaque Cauchemar utilise au moins 3 entraves différentes.
-5. [ ] **5 Premiers Cauchemars** (reste le Lamentation à réécrire) en version longue, de 28 à 35 scènes par partie chacun, avec leur réserve d'événements, leurs morts, au moins un secret (nature rare ou divine) et **une fin définitive** (le héros reste dans le Cauchemar) :
+5. [x] **5 Premiers Cauchemars** en version longue en version longue, de 28 à 35 scènes par partie chacun, avec leur réserve d'événements, leurs morts, au moins un secret (nature rare ou divine) et **une fin définitive** (le héros reste dans le Cauchemar) :
    - [x] **Col des Mille Lames** réécrit en version longue (`1_col.txt`, réserve `ev_col.txt` de 11 événements) : 4 jours jusqu'à la Nuit la Plus Longue, environ 28 scènes par partie (18 scènes du Cauchemar et 10 événements). Nouveaux : la deuxième nuit des Gelés sur les remparts, le troisième jour (le rite de Vael qu'on peut convaincre en lisant la fresque, le complot de Tibor, le Sentier et la louve, la forge de Hask), la nuit où le Seigneur Pâle marche sur les remparts, le dernier matin. Issues gardées et réécrites (Lame Funéraire = `secret_col`, serment des chaînes, offrande, force, aube) et fin définitive « La Couronne de Givre ».
-   - Lamentation : à réécrire (`1_lamentation.txt`) ;
+   - [x] **Lamentation** réécrit en version longue (`1_lamentation.txt`, réserve `ev_nav.txt` de 11 événements) : 4 nuits, environ 28 scènes par partie. Nouveaux : la nuit des visages dans l'eau, le calme plat (la poudre avec Kerr, la première faute racontée par Bram, les harpons de baleinier de Delia, le phare), le bras de la Chose, le dernier matin. Issues : Harpon de Nacre, harpons de baleinier, soute à poudre, la réponse (rendre son nom à la fille noyée = `secret_nav`), le silence, l'offrande, le pacte, et la fin définitive « La Dernière Traversée ».
    - [x] **Quarantaine de Vaudrenne** (`1_vaudrenne.txt`, réserve `ev_vaudrenne.txt`) : écrit. 27 à 32 scènes par partie (médiane 28, environ 7 900 mots), 4 jours, 11 événements, 7 morts, 6 issues (le nom d'Aubin rendu = secret `secret_vau` ; le feu ; le clou ; Ancel prend sa place ; l'offrande d'Odile ; l'aube et la ville brûlée) et la fin définitive « Le Dernier Fossoyeur ». Combats : le premier Muet, les Tanneries, la poterne, l'ossuaire, le Gisant ; blessures qui pèsent ensuite (morsure qui devient bras gris, carreau, eau dans les poumons…). Les 3 Aspects de Vaudrenne ont leurs flags.
    - [x] **Monastère des Cloches Muettes** (`1_cloches.txt`, réserve `ev_cloches.txt`) : écrit. 26 à 30 scènes par partie (médiane 28, environ 7 200 mots), 4 jours, 12 événements (dont un combat), morts, 6 issues (le retour de la voix de Wulfran = secret `secret_clo` ; la cloche qui détruit l'Écoutant ; Tomé qui sonne ; les poings contre le bronze ; l'offrande d'un novice) et la fin définitive « Le Vœu ». L'Écoutant emporte ceux qui parlent la nuit ; blessures qui servent (la voix à moitié volée protège d'un cri, mais empêche de chanter). « Prière Inversée » passe en paire cruauté + curiosité.
    - [x] **Mine des Chanteurs** (`1_mine.txt`, réserve `ev_mine.txt`) : écrit. 26 à 30 scènes par partie (médiane 28, environ 7 000 mots), 4 postes, 12 événements (dont une bagarre pour l'eau), 4 morts, 6 issues (la source rendue à la mer morte = secret `secret_mine` ; l'effondrement de la Grande Taille ; le cœur brisé ; le chant ; la dernière Dîme ; la fuite seul ou seule au jour) et la fin définitive « Le Pilier de Sel ». Les Figés, la Dîme, la révolte du Trou, la saumure qui boit l'eau des corps.
    - Les 5 Premiers Cauchemars sont dans le tirage (15 à 19 % chacun au hasard).
    - Corrigé au passage : accords mal formés (« fier{|ère} », « dangereux{|se} »…), y compris dans le texte du prototype ; le validateur les détecte désormais.
-6. [ ] **Acte I** (commencé : `a1_reveil` soigne les blessures du Cauchemar et les raconte) : réécrire `a1_aspect` et `a1_reveil` pour les 5 Cauchemars, ajouter les lieux dans `donnees/lieux.js` et les ambiances dans `src/ui/ambiance.js` si besoin.
-7. [ ] Lancer `npm run valider` et `npm run test:e2e`, mettre à jour ce fichier, puis faire un commit et pousser.
+6. [x] **Acte I** réécrit en version longue : `a1_aspect` (le décor qui s'arrête, propre à chaque Cauchemar, le verdict du Sort selon les exploits, secrets, sacrifices, mensonges et trahisons, la nature, le Défaut et ce qu'il annonce, et une réaction du joueur) et `a1_reveil` (le corps qui se souvient du Cauchemar, les compagnons laissés là-bas, les blessures, Ilse, Sunny). Lieux et ambiances ajoutés : réécrire `a1_aspect` et `a1_reveil` pour les 5 Cauchemars, ajouter les lieux dans `donnees/lieux.js` et les ambiances dans `src/ui/ambiance.js` si besoin.
+7. [x] `npm run valider` (aucune erreur, sur plusieurs graines) et `npm run test:e2e` (6 tests) passent.
+8. [x] **Équilibrage de l'attribution** :
+   - les affinités sont normalisées dans le score (la plus haute vaut 18, voir `ECHELLE` dans `src/moteur/aspect.js`), pour que les flags et les traits gardent leur poids quand la partie s'allonge ;
+   - la recherche ciblée du validateur choisit l'image avant le sommeil qui mène au bon Cauchemar, vise un Aspect porteur de l'étiquette pour les Défauts liés à l'Aspect, et insiste jusqu'à 12 000 essais pour les Aspects rares ;
+   - styles : 0,5 % de même Aspect entre deux styles différents ; aucun Défaut au-dessus de 18 % des parties au hasard.
+
+## Prochaine étape : étape 3 (Actes II à IV)
+
+Réécrire en version longue l'Académie (Acte II), le Royaume des Rêves (Acte III) et le retour au monde éveillé (Acte IV), avec combats par familles d'Aspect, entraves de Défaut et blessures dans chaque grand combat (voir CLAUDE.md, règle 7). Reprendre au passage les avertissements de cohérence hérités du prototype (Cour, Brasier, Acte III).

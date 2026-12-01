@@ -28,5 +28,5 @@ export default [
   { id: 'vide', nom: 'Écho du Vide', desc: "Ta voix porte mal dans le Royaume des Rêves : on t'entend à peine au-delà de quelques pas.",
     poids: { traits: { seul: 2.5, allies: -0.5 }, compteurs: { solitude: 1 } } },
   { id: 'appetit', nom: 'Appétit de Cendre', desc: "Tu dois manger trois fois plus qu'un humain normal, ou ton corps se consume.",
-    poids: { atags: { faim: 4 }, haut: { survie: 0.3 } } }
+    poids: { atags: { faim: 5 }, haut: { survie: 0.3 } } }
 ];
