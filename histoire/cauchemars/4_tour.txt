@@ -82,6 +82,7 @@ L'avant-dernier étage est vide, sauf pour un vieil homme en haillons, assis con
 
 === q7_05
 @lieu tour_sommet
+@combat
 @effets decouvre tour_sommet
 @journal Le sommet | Le trône des Mille Rois.
 ?flag:don_nom :: Le Roi Mendiant a pris ton nom. Tu ne t'en souviens plus. Ce n'est pas douloureux. C'est léger. Tu montes plus vite, sans lui.
@@ -90,11 +91,14 @@ Au sommet de la tour, au-dessus des nuages, sous un ciel noir piqué d'étoiles 
 Et devant le trône, son gardien : le premier de tous les rois, celui qui a construit la tour avec les royaumes qu'il avait dévorés. Il n'a plus de forme humaine. Il est fait de couronnes fondues ensemble.
 [[Le Premier Roi. Titan Maudit.]]
 ?flag:alliance_finale :: Nephis arrive en même temps que toi par l'autre escalier, couverte de sang, les yeux brûlants. Il n'y a qu'un trône. Vous êtes deux.
-* audacieux | L'affronter avec tout ce que tu es. -> q7_06_combat ; aff courage+3 ; test aff:courage>=30 / flag:exploit_sommet & aff:courage>=24 / flag:alliance_finale & aff:courage>=24 sinon q7_mort
-* compatissant | Céder le trône à Nephis, et l'aider à vaincre le Premier Roi. -> q7_06_ceder ; aff loyaute+3 compassion+2 ; si flag:alliance_finale
+* audacieux | L'affronter avec tout ce que tu es. -> q7_06_combat ; aff courage+3 ; compte affront+1 ; flag roi_tout ; test aff:courage>=30 / flag:exploit_sommet & aff:courage>=24 / flag:alliance_finale & aff:courage>=24 sinon q7_mort
+* compatissant | Céder le trône à Nephis, et l'aider à vaincre le Premier Roi. -> q7_06_ceder ; aff loyaute+3 compassion+2 ; compte recul+1 ; si flag:alliance_finale
 * rusé | Briser le trône lui-même. Sans trône, il n'y a plus de roi à garder. -> q7_06_briser ; aff curiosite+3 ruse+1 ; si flag:miroir_inconnu / flag:don_nom / flag:fer_libere
 * cruel | T'asseoir sur le trône avant de l'affronter. -> q7_06_trone ; aff ambition+4 cruaute+1 ; test aff:ambition>=24 / flag:don_refus sinon q7_mort
-* prudent | Attendre qu'il frappe le premier, et apprendre de chacun de ses gestes. -> q7_06_combat ; aff survie+2 curiosite+1 ; test aff:survie>=28 / aff:curiosite>=28 sinon q7_mort
+* prudent | Lire dans ses couronnes, avec {capa}, l'histoire de chaque roi dévoré, et frapper la plus jeune, la plus fragile. -> q7_06_combat ; aff curiosite+3 ; si famille:perception / famille:mort ; flag roi_lu ; test aff:curiosite>=20 / aff:survie>=24 sinon q7_mort
+* audacieux | Frapper avec {capa} poussé au-delà de son rang, quoi qu'il en coûte. -> q7_06_combat ; aff courage+2 ambition+2 ; si famille:force / famille:element / famille:garde ; compte affront+1 ; flag roi_force ; test aff:courage>=22 / aff:ambition>=24 sinon q7_mort ; blessure ame_fendue Âme fendue :: Ton Aspect a dépassé ses limites. Quelque chose en toi s'est fissuré, et ne se refermera peut-être jamais.
+* rusé | Réveiller, avec {capa}, les rois prisonniers de ses couronnes, pour qu'ils se retournent contre lui. -> q7_06_combat ; aff ruse+2 compassion+1 ; si famille:esprit / famille:parole / famille:ombre ; flag roi_reveilles ; test aff:ruse>=20 / aff:compassion>=22 sinon q7_mort
+* prudent | Attendre qu'il frappe le premier, et apprendre de chacun de ses gestes. -> q7_06_combat ; aff survie+2 curiosite+1 ; flag roi_attente ; test aff:survie>=28 / aff:curiosite>=28 sinon q7_mort
 
 === q7_mort
 @lieu tour_sommet
@@ -107,6 +111,9 @@ Tu as été Saint{|e}. Tu as survécu à des Tyrans, des Terreurs, des guerres. 
 @lieu tour_sommet
 @journal La chute du Premier Roi | Tu as vaincu le Premier Roi.
 Le combat n'a pas de témoins. Il n'a pas de durée. Il a seulement une fin.
+?flag:roi_lu :: Ton Aspect lit les couronnes une à une : des rois anciens, des rois cruels, des rois enfants. La plus petite couronne, au creux de son épaule, appartenait à un garçon de huit ans. C'est là qu'il est faible. C'est là que tu frappes.
+?flag:roi_force :: Tu pousses ton Aspect au-delà de tout. Quelque chose craque en toi, un bruit que personne d'autre n'entend. Tu frappes quand même.
+?flag:roi_reveilles :: Ton Aspect appelle les rois dévorés par leur nom. Un, puis dix, puis cent. Les couronnes se mettent à trembler sur son corps, à tirer chacune de son côté. Le Premier Roi se déchire de l'intérieur.
 Ton Aspect brûle au-delà de son rang. Tu le sens se fendre, comme une coquille, et quelque chose de plus grand pousse à l'intérieur. {capa}, au rang de Saint{|e}, n'est plus qu'un souvenir de ce que tu es en train de devenir.
 Le Premier Roi tombe. Ses couronnes roulent sur la pierre et s'éteignent une à une.
 [[Tu as vaincu un Titan Maudit : le Premier Roi.]]

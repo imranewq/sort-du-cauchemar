@@ -109,17 +109,21 @@ Il y a trois cours avancés, et pas assez de temps pour les suivre tous avant le
 
 === a2_duel
 @lieu aca_arene
+@combat
 @journal La salle d'armes | Un duel contre un Héritier.
 La salle d'armes sent la sueur et l'orgueil. On t'appaire avec un Héritier nommé Rhyse, un garçon trapu qui manie l'épée depuis qu'il sait marcher, et qui te sourit comme on sourit à un repas.
 Garrow observe, les bras croisés. Au fond de la salle, Nephis s'entraîne seule contre un mannequin qui ne survivra pas à la semaine. Elle s'arrête pour regarder.
 Rhyse attaque. Il est rapide, propre, académique. Tu n'as aucune chance de le battre à son jeu. Il va falloir jouer au tien.
 * audacieux | Encaisser et rendre coup pour coup. -> a2_nephis ; aff courage+2 ; flag duel_frontal ; test aff:courage>=8 sinon a2_duel_perdu ; flag duel_gagne ; rel Nephis+10 "Elle t'a vu{|e} battre un Héritier."
 * rusé | Utiliser ta Capacité Dormante d'une façon qu'il n'a pas prévue. -> a2_nephis ; aff ruse+2 ; flag duel_gagne ; flag capa_maitrisee ; rel Nephis+10 "Elle a remarqué ta façon de te battre."
-* cruel | Viser là où ça fait mal, longtemps. Qu'on se souvienne de toi. -> a2_nephis ; aff cruaute+2 ambition+1 ; flag duel_cruel ; flag duel_gagne ; rel Rhyse-30 ennemi "Un Héritier que tu as humilié et blessé." ; rel Caster-5 rival
+* audacieux | Écraser sa garde avec {capa}. -> a2_nephis ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag duel_force ; flag duel_gagne ; rel Nephis+10 "Elle a vu ton Aspect briser une garde d'Héritier."
+* prudent | Lire chacune de ses attaques avec {capa} avant qu'elle parte. -> a2_nephis ; aff curiosite+1 survie+1 ; si famille:perception / famille:mouvement ; flag duel_lu ; flag duel_gagne ; rel Nephis+10 "Elle a remarqué que tu voyais venir les coups."
+* prudent | Tenir derrière {capa} jusqu'à ce qu'il s'épuise. -> a2_nephis ; aff loyaute+1 survie+1 ; si famille:garde / famille:soin ; flag duel_garde ; flag duel_gagne ; rel Nephis+5 "Elle a vu un Héritier s'épuiser contre toi."
+* cruel | Viser là où ça fait mal, longtemps. Qu'on se souvienne de toi. -> a2_nephis ; aff cruaute+2 ambition+1 ; compte cruaute+1 ; flag duel_cruel ; flag duel_gagne ; rel Rhyse-30 ennemi "Un Héritier que tu as humilié et blessé." ; rel Caster-5 rival
 
 === a2_duel_perdu
 @lieu aca_arene
-@effets flag !duel_frontal
+@effets flag !duel_frontal ; blessure tempe Tempe recousue :: Huit points de suture au-dessus de l'oreille. Les maux de tête reviennent quand tu te concentres trop longtemps.
 @journal Défaite | Rhyse t'a battu{|e}.
 Tu tiens deux échanges. Au troisième, la lame d'entraînement de Rhyse te frappe la tempe et la salle bascule.
 Quand tu reprends tes esprits, Garrow est penché sur toi. « Bon cœur, mauvaise garde. Ça se corrige. Le cœur, non. » Il t'aide à te relever. Au fond de la salle, Nephis a recommencé à frapper son mannequin, mais tu as le sentiment, absurde, qu'elle a vu exactement l'erreur que tu as faite.
@@ -149,6 +153,9 @@ Dans un fauteuil, près des écouteurs de la section audio, la fille aveugle de 
 @journal Étoile Changeante | Nephis s'entraîne seule, la nuit.
 ?flag:duel_frontal & flag:duel_gagne :: Tu as pris trois coups pour en rendre un. Le dernier a suffi : Rhyse a fini à genoux, plus surpris que blessé. Garrow a hoché la tête une seule fois.
 ?flag:capa_maitrisee :: Rhyse s'attendait à un duel d'escrime. Tu lui as servi {capa}. Il n'a jamais compris ce qui l'avait mis au tapis, et toute la salle en a parlé jusqu'au soir.
+?flag:duel_force :: Ton Aspect a frappé sa lame comme un marteau frappe une cloche. L'épée de Rhyse a volé à travers la salle. Il a regardé sa main vide pendant trois longues secondes.
+?flag:duel_lu :: Tu as vu chacune de ses attaques avant qu'il la lance. Il a frappé vingt fois dans le vide. Au vingt et unième coup, il a trébuché sur sa propre colère, et ta lame était déjà sur sa gorge.
+?flag:duel_garde :: Il a frappé, frappé, frappé contre ton Aspect, jusqu'à ce que ses bras tremblent. Tu n'as porté qu'un coup, à la fin, quand il ne pouvait plus lever son épée.
 ?flag:duel_cruel :: Tu as gagné. Lentement. Rhyse a quitté la salle d'armes en boitant, et personne n'a ri. Garrow ne t'a rien dit. Ça ressemblait à un avertissement.
 ?flag:piege_sunny :: Sunny ouvre la bouche, la referme. Il te regarde avec une méfiance toute neuve. « Question intéressante », dit-il. Et il ne répond pas. Tu as l'impression très nette qu'il ne pouvait pas répondre. Pas qu'il ne voulait pas : qu'il ne pouvait pas.
 Une nuit, incapable de dormir, tu sors dans la cour. La neige tombe en silence. Et au milieu de la cour, il y a Nephis, seule, une épée d'entraînement à la main, qui répète le même mouvement depuis on ne sait combien d'heures.

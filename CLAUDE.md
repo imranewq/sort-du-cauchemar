@@ -40,6 +40,11 @@ Fan-game narratif à choix, **en français**, dans l'univers de *Shadow Slave* (
 4. Écrire en français, dans un style simple, sombre et vivant. Pas de copier-coller entre les scènes : chaque Cauchemar a son atmosphère.
 5. En cas de doute sur un choix important (moteur, structure, trame), demander à l'utilisateur.
 6. Effets placés après `test` dans un choix : appliqués seulement en cas de réussite. Les conséquences d'un échec vont dans la scène d'échec.
+7. **Les Aspects et les Défauts doivent compter** (demande de l'utilisateur) :
+   - chaque combat (`@combat`) a des choix par famille d'Aspect (`si famille:…`), un mauvais choix qui blesse (`blessure …`) ou tue, et un bon choix qui fait survivre ou vaincre ;
+   - les blessures nommées pèsent sur les choix suivants (`bloque blessure:…`) ;
+   - marquer les choix avec les compteurs conventionnels (`compte mensonge+1`, `meurtre`, `epargne`, `affront`, `recul`, `cruaute`, `commande`) : le moteur applique le Défaut tout seul ;
+   - utiliser aussi `bloque dtag:… :: raison` pour les autres entraves (voir `docs/DSL.md`).
 
 ## Commandes
 
@@ -77,8 +82,8 @@ Commits :
 | Contenu | Emplacement |
 |---|---|
 | Scènes | `histoire/*.txt` par acte, `histoire/cauchemars/N_nom.txt` par Cauchemar, `histoire/evenements/*.txt` par réserve |
-| Aspects | `donnees/aspects/*.js`, exportant une liste `{ id, paires, tags, nom, desc, capa: { dormeur, eveille, maitre, saint, supreme, sacre }, poids }` (`poids` : voir l'en-tête de `src/moteur/aspect.js`), assemblée dans `donnees/index.js` |
-| Défauts | `donnees/defauts/*.js` |
+| Aspects | `donnees/aspects/*.js`, exportant une liste `{ id, paires, tags, nom, desc, capa: { dormeur, eveille, maitre, saint, supreme, sacre }, poids }` (`poids` : voir l'en-tête de `src/moteur/aspect.js`), assemblée dans `donnees/index.js` ; familles dans `donnees/aspects/familles.js` |
+| Défauts | `donnees/defauts/*.js` ; entraves dans `donnees/defauts/entraves.js`, règles automatiques dans `src/moteur/defauts.js` |
 | Lieux, mondes, noms de Cauchemars (carte et ambiance) | `donnees/lieux.js`. Ajouter chaque nouveau lieu ou Cauchemar ici. |
 | Moteur (sans DOM) | `src/moteur/`. L'attribution de l'Aspect est dans `src/moteur/aspect.js`. |
 | Interface | `src/ui/` |

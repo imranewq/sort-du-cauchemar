@@ -5,7 +5,7 @@
    entrée ici (le validateur le vérifie).
    ===================================================================== */
 export default {
-  lievre: ['peur'], verre: ['mensonge', 'discretion'], froide: ['soin'], sang: ['tuer'],
+  lievre: ['peur'], verre: ['bluff', 'discretion'], froide: ['soin'], sang: ['tuer'],
   ombre: ['commander'], rompu: ['souvenirs'], oeilleres: ['runes'], gouffre: ['danger'],
   langue: ['mensonge'], dette: ['sommeil'], vide: ['voix'], appetit: ['faim'],
   aimant: ['discretion', 'danger'], soif_rang: ['defi'], appel_portes: ['portes'], carnage: ['epargner'],

@@ -32,6 +32,7 @@ Une créature à carapace rampe vers elles.
 
 === a3_cache
 @lieu labyrinthe
+@combat
 @effets decouvre labyrinthe
 @journal Le Charognard | Une créature est passée tout près de toi.
 Tu t'aplatis contre le corail. Le bruit de combat cesse. Puis un autre bruit approche : un raclement, des pattes nombreuses sur la pierre, un souffle humide.
@@ -40,7 +41,10 @@ Elle passe au bout du couloir. Grande comme un cheval, couverte d'une carapace g
 Elle s'arrête. Elle renifle. Elle tourne lentement vers toi une tête sans yeux.
 * prudent | Ne pas bouger. Ne pas respirer. -> a3_rencontre ; aff survie+2 ; test aff:survie>=10 / aff:ruse>=8 sinon a3_mort_charognard ; flag arrive_apres
 * rusé | Lancer un éclat de corail dans l'autre couloir pour la détourner. -> a3_rencontre ; aff ruse+2 ; flag arrive_apres
-* audacieux | Attaquer la première. Elle ne s'y attend pas. -> a3_combat ; aff courage+2
+* audacieux | Attaquer la première. Elle ne s'y attend pas. -> a3_combat ; aff courage+2 ; flag charognard_charge ; blessure mandibule Morsure de mandibule :: Une mandibule t'a entaillé la cuisse avant que tu touches la bête. Tu boites.
+* audacieux | Frapper avec {capa} avant qu'elle charge. -> a3_combat ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag charognard_capa
+* rusé | Te fondre dans le corail grâce à {capa}, et la laisser passer. -> a3_rencontre ; aff ruse+1 survie+1 ; si famille:ombre / famille:mouvement ; flag charognard_ombre
+* prudent | Laisser {capa} te dire où elle va tourner, et te placer ailleurs. -> a3_rencontre ; aff curiosite+1 survie+1 ; si famille:perception / famille:esprit ; flag charognard_lu
 
 === a3_mort_charognard
 @lieu labyrinthe
@@ -57,6 +61,8 @@ Le Royaume des Rêves ne t'aura gardé{|e} que quelques heures.
 Tu débouches au pied d'une statue colossale de chevalier agenouillé. Un Charognard à Carapace, grand comme un cheval, harcèle un garçon maigre aux cheveux noirs qui se bat avec une épée trop longue pour lui et une hargne trop grande pour sa taille.
 [[Charognard à Carapace. Bête Dormante.]]
 Sunny. Évidemment que c'est Sunny.
+?flag:charognard_charge :: Elle t'a vu{|e} venir quand même. Ses mandibules se referment sur ta cuisse et la lâchent aussitôt, parce que tu frappes déjà.
+?flag:charognard_capa :: Ton Aspect répond avant ta peur. {capa} : la bête recule d'un pas, sonnée, et tu as le temps de choisir où frapper.
 Tu frappes la créature au flanc, là où la carapace s'articule. Elle se retourne vers toi, et c'est tout ce dont Sunny avait besoin : son épée s'enfonce sous la mâchoire de la bête. Elle s'effondre.
 [[Tu as participé à la mort d'une Bête Dormante.]]
 Sunny te regarde, essoufflé, couvert de sang gris. « Toi », dit-il. « Bien sûr. » Il essuie sa lame. « J'avais la situation en main. » Il ne l'avait pas. Il le sait. Il ne l'a pas dit comme un mensonge, d'ailleurs : plutôt comme un espoir.
@@ -66,6 +72,8 @@ Sunny te regarde, essoufflé, couvert de sang gris. « Toi », dit-il. « Bien s
 @lieu labyrinthe
 @journal Trois Dormeurs | Tu as rejoint Sunny, Nephis et Cassie.
 ?flag:arrive_apres :: Quand tu arrives au pied de la statue, la créature est morte et un garçon maigre essuie sa lame. Sunny. Évidemment.
+?flag:charognard_ombre :: Le corail t'a gardé{|e} contre lui comme une mère. La bête est passée à un bras de toi sans rien sentir. Quand tu arrives au pied de la statue, elle est morte, et un garçon maigre essuie sa lame. Sunny. Évidemment.
+?flag:charognard_lu :: Ton Aspect t'a montré sa route avant qu'elle la prenne. Tu étais déjà dans le couloir d'à côté quand elle a tourné. Quand tu arrives au pied de la statue, elle est morte, et un garçon maigre essuie sa lame. Sunny. Évidemment.
 Ils sont trois au pied de la statue du chevalier. Sunny, le souffle court. Cassie, assise contre le genou de pierre, les mains serrées sur sa canne. Et Nephis, debout, une épée d'argent à la main que tu ne lui as jamais vue à l'Académie, qui te regarde approcher sans baisser sa garde d'un millimètre.
 ?flag:cohorte_nephis :: Ses yeux s'adoucissent d'un degré. « Tu es venu{|e} », dit-elle, comme si tu avais eu le choix.
 ?flag:cohorte_cassie :: Cassie tourne la tête vers toi avant que tu aies parlé. Elle sourit. « Tu as tenu parole. »
@@ -100,7 +108,9 @@ Sunny. Il te hisse, les dents serrées, et tu sens, sous la surface de l'eau noi
 
 === a3_nuit
 @lieu labyrinthe
+@si dtag:sommeil :: blessure epuisement Épuisement :: Ton Défaut ne t'a pas laissé dormir. Tes gestes ont une demi-seconde de retard.
 @journal La nuit sur la statue | Une nuit au-dessus de la mer noire.
+?dtag:sommeil :: Toi, tu ne dors pas du tout. Ton Défaut s'en charge. Au matin, tes mains tremblent et le monde a des bords flous.
 Vous passez la nuit sur l'épaule de pierre du chevalier, serrés autour d'un feu minuscule fait de lichen sec. En bas, la mer noire clapote contre la statue. Parfois, quelque chose d'énorme passe dessous, et l'eau se gonfle sans un bruit.
 Personne ne dort vraiment. Nephis veille, l'épée sur les genoux. Cassie fredonne, très bas. Sunny est assis à l'écart, là où la lumière du feu ne porte pas, et tu remarques une chose étrange : dans l'ombre, il voit. Il suit des yeux des choses que tu ne vois pas.
 ?flag:abandon_cassie :: Personne ne t'adresse la parole. Le feu est petit, et tu es assis{|e} du côté le plus froid.
@@ -122,16 +132,21 @@ Tu commences à sentir ton Aspect pour de vrai. {capa} n'est plus un mot dans la
 
 === a3_centurion
 @lieu labyrinthe
+@combat
 @journal Le Centurion de Nacre | Un Démon garde le chemin de la cité.
 ?flag:eclaireur :: C'est vous qui le trouvez, Sunny et toi, au détour d'un couloir. Vous reculez sans un bruit, ce qui vous sauve la vie.
 ?flag:ecoute_cassie :: Cassie s'arrête net, la veille du jour où vous le croisez. « Il y a quelque chose de blanc », dit-elle. « Quelque chose de blanc qui garde la route. »
 Le dernier couloir avant la Cité Sombre est gardé. La chose qui s'y tient fait trois fois la taille d'un homme. Une carapace blanche comme de la nacre, des bras en forme de lances, et une démarche lente, presque cérémonieuse, de soldat à la parade.
 [[Centurion de Nacre. Démon Déchu.]]
+?dtag:runes :: Les runes du Sort s'allument au-dessus de lui, et ton Défaut les brouille, comme toujours. Tu ne sais pas ce qu'il est. Tu le comprends au visage de Nephis.
 Un Déchu. Deux rangs au-dessus de tout ce que vous avez affronté. Nephis serre la mâchoire. Sunny calcule. Cassie attend.
-* audacieux | L'affronter de front avec Nephis pendant que les autres le harcèlent. -> a3_centurion_front ; aff courage+2 ; test aff:courage>=10 / flag:chasse_nephis & aff:courage>=7 sinon a3_mort_centurion
+* audacieux | L'affronter de front avec Nephis pendant que les autres le harcèlent. -> a3_centurion_front ; aff courage+2 ; compte affront+1 ; flag centurion_charge ; test aff:courage>=10 / flag:chasse_nephis & aff:courage>=7 sinon a3_mort_centurion ; blessure lance_nacre Flanc percé :: La pointe d'un bras-lance de nacre t'a ouvert le flanc. La plaie se referme mal. ; bloque blessure:mandibule / blessure:epuisement :: Ton corps blessé ou épuisé ne te laisserait pas suivre Nephis dans la charge.
+* audacieux | Bloquer ses bras-lances pendant que Nephis frappe : {capa}. -> a3_centurion_front ; aff courage+1 loyaute+1 ; si famille:garde ; compte affront+1 ; flag centurion_garde ; bloque dtag:fuite & blessure:nombre>=1 :: {defaut} : blessé{|e}, ton corps refuse de rester face à lui. ; blessure bras_engourdi Bras engourdi :: Tu as bloqué un coup de Démon. Ton bras gauche ne sent plus rien jusqu'au coude.
+* rusé | L'aveugler et le désorienter avec {capa}. -> a3_centurion_front ; aff ruse+2 ; si famille:esprit / famille:ombre / famille:element ; flag centurion_esprit ; test aff:ruse>=6 / aff:curiosite>=6 sinon a3_mort_centurion
+* prudent | Observer sa parade : {capa} te montrera la faille entre ses plaques. -> a3_centurion_front ; aff curiosite+2 ; si famille:perception ; flag centurion_faille
 * rusé | L'attirer dans un couloir bas juste avant la marée. Que la mer fasse le travail. -> a3_centurion_piege ; aff ruse+2 ; flag piege_maree
 * cruel | Utiliser Cassie comme appât. Elle ne peut pas courir, mais elle peut attirer son attention. -> a3_centurion_appat ; aff cruaute+3 ; flag sacrifie ; si !statut:Cassie=mort
-* prudent | Faire un long détour par la côte. Trois jours de plus, mais sans combat. -> a3_centurion_detour ; aff survie+2
+* prudent | Faire un long détour par la côte. Trois jours de plus, mais sans combat. -> a3_centurion_detour ; aff survie+2 ; compte recul+1
 
 === a3_mort_centurion
 @lieu labyrinthe
@@ -143,7 +158,10 @@ Le Centurion de Nacre a vu des milliers de charges magnifiques. Son bras-lance t
 === a3_centurion_front
 @lieu labyrinthe
 @journal La chute du Centurion | Vous avez abattu un Démon Déchu.
-Nephis attaque par la gauche, toi par la droite. Le Centurion pare l'une, puis l'autre, avec une élégance de maître d'armes mort depuis des siècles.
+?flag:centurion_charge :: Nephis attaque par la gauche, toi par la droite. Le Centurion pare l'une, puis l'autre, avec une élégance de maître d'armes mort depuis des siècles. Sa riposte t'ouvre le flanc. Tu ne sens rien. Pas encore.
+?flag:centurion_garde :: Les bras-lances s'abattent sur toi, l'un après l'autre. Ton Aspect les reçoit comme un mur reçoit la grêle, mais chaque coup remonte dans tes os. Au troisième, ton bras gauche cesse de répondre. Tu tiens quand même. Nephis est libre de frapper.
+?flag:centurion_esprit :: Ton Aspect frappe là où une lame ne peut pas aller. Le Centurion s'arrête au milieu d'un geste, la tête tournée vers une menace qui n'existe pas. Pour une créature qui a passé des siècles à parer, c'est une éternité.
+?flag:centurion_faille :: Tu le regardes parer trois fois, et à la troisième, ton Aspect te la montre : une plaque, sous l'aisselle droite, qui ne se referme jamais complètement. Tu cries l'endroit à Nephis.
 Puis Sunny fait quelque chose que tu ne comprends pas : il disparaît dans l'ombre d'un mur et réapparaît derrière la créature. Une seconde de distraction. Nephis la prend. Son épée s'illumine d'une flamme blanche et s'enfonce entre deux plaques de nacre.
 Tu frappes au même endroit. Le Démon s'effondre dans un fracas de porcelaine brisée.
 [[Vous avez tué un Démon Déchu : Centurion de Nacre.]]
@@ -201,8 +219,10 @@ Dans un coin de la salle, un jeune homme aux cheveux sombres chante pour la cour
 ?flag:cohorte_caster :: Caster t'accueille comme un frère retrouvé. « Je savais que tu viendrais. J'ai parlé de toi à notre seigneur. »
 Gunlaug pose sur toi un regard que tu sens à travers le métal. « Ceux qui vivent sous mon toit me servent. Que sais-tu faire ? »
 * prudent | T'agenouiller et offrir tes services. -> a3_vie_chateau ; aff survie+2 ; rel Gunlaug+10 inconnu "Le seigneur du Château Lumineux. Il tolère ceux qui servent."
-* audacieux | Rester debout. Tu ne t'agenouilles devant personne. -> a3_vie_chateau ; aff courage+2 ambition+1 ; test aff:courage>=8 / aff:ruse>=8 sinon a3_mort_harus_salle ; rel Gunlaug-15 ennemi "Il n'oublie pas ceux qui restent debout." ; rel Harus-15 ennemi "L'exécuteur de Gunlaug. Il t'a dans le collimateur." ; flag defi_gunlaug
-* rusé | Proposer d'être ses yeux et ses oreilles parmi les Dormeurs du dehors. -> a3_vie_chateau ; aff ruse+2 ambition+2 ; rel Gunlaug+15 allié "Tu es devenu{|e} son informateur." ; flag espion_gunlaug
+* audacieux | Rester debout. Tu ne t'agenouilles devant personne. -> a3_vie_chateau ; aff courage+2 ambition+1 ; compte affront+1 ; test aff:courage>=8 / aff:ruse>=8 sinon a3_mort_harus_salle ; rel Gunlaug-15 ennemi "Il n'oublie pas ceux qui restent debout." ; rel Harus-15 ennemi "L'exécuteur de Gunlaug. Il t'a dans le collimateur." ; flag defi_gunlaug
+* rusé | Proposer d'être ses yeux et ses oreilles parmi les Dormeurs du dehors. -> a3_vie_chateau ; aff ruse+2 ambition+2 ; rel Gunlaug+15 allié "Tu es devenu{|e} son informateur." ; flag espion_gunlaug ; compte mensonge+1
+* audacieux | Répondre en lui montrant ton Aspect : {capa}. -> a3_vie_chateau ; aff ambition+2 ; si famille:force / famille:element / famille:garde / famille:mort ; rel Gunlaug+10 inconnu "Il a vu ton Aspect. Il le veut pour lui." ; flag gunlaug_demo
+* rusé | Lui répondre avec les mots que ton Aspect te souffle : {capa}. -> a3_vie_chateau ; aff ruse+1 ambition+1 ; si famille:parole ; rel Gunlaug+10 allié "Tu lui as parlé comme il aime qu'on lui parle." ; flag gunlaug_parole
 
 === a3_mort_harus_salle
 @lieu chateau
@@ -218,7 +238,7 @@ On traîne ton corps hors du Château et on le laisse dans les ruines, pour l'ex
 Effie vit dans les ruines d'un ancien temple, avec une poignée d'irréductibles qui préfèrent la faim à la génuflexion. Elle chasse tout ce qui bouge, mange tout ce qu'elle chasse, et rit de tout le reste.
 Elle t'apprend les toits de la cité, les créatures qui dorment le jour, celles qui ne dorment jamais. Elle t'apprend aussi à ne pas aller près du Château quand Harus fait sa tournée.
 Un soir, un visiteur se glisse dans le temple : Kai, le chanteur du Château, une capuche sur ses beaux cheveux, un sac de pain sous le bras. Il vient en secret, souvent, nourrir ceux du dehors. « Gunlaug ne le sait pas », dit-il avec un sourire désarmant. « Enfin, je préfère le croire. »
-* compatissant | Aider Kai à distribuer le pain sans rien demander en échange. -> a3_vie_dehors ; aff compassion+2 ; rel Kai+20 allié "Le chanteur du Château, qui nourrit en secret ceux du dehors."
+* compatissant | Aider Kai à distribuer le pain sans rien demander en échange. -> a3_vie_dehors ; aff compassion+2 ; rel Kai+20 allié "Le chanteur du Château, qui nourrit en secret ceux du dehors." ; bloque dtag:faim :: {defaut} : ta faim ne te laisse pas donner ce pain.
 * audacieux | Chasser avec Effie toute la nuit. Tu veux mériter ta place. -> a3_vie_dehors ; aff courage+2 ; rel Effie+15 allié "Vous avez chassé ensemble dans la Cité Sombre." ; echo Rôdeur des Toits :: Un écho souple et silencieux, chasseur de la Cité Sombre.
 * rusé | Demander à Kai tout ce qu'il sait du Château et de la Flèche. -> a3_vie_dehors ; aff curiosite+2 ; rel Kai+10 "Il t'a parlé de Gunlaug et de la Flèche." ; flag info_chateau
 
@@ -227,6 +247,8 @@ Un soir, un visiteur se glisse dans le temple : Kai, le chanteur du Château, un
 @journal La vie au Château | Des semaines sous le toit de Gunlaug.
 Les semaines passent. Au Château, on mange tous les jours. On dort au chaud. On apprend vite à ne jamais regarder Harus dans les yeux et à ne jamais demander ce qui arrive à ceux qui disparaissent.
 ?flag:espion_gunlaug :: Tu rapportes à Gunlaug ce qui se dit dehors. Tu arranges un peu les faits. Il le sait sans doute. Il te garde quand même : un menteur utile vaut mieux qu'un honnête inutile.
+?flag:gunlaug_demo :: Depuis que tu lui as montré ton Aspect, Gunlaug te fait appeler chaque fois qu'un Dormeur refuse d'obéir. Tu deviens, sans l'avoir voulu, une partie de sa menace.
+?flag:gunlaug_parole :: Gunlaug t'invite parfois à sa table. Il parle peu, écoute beaucoup, et tu as l'impression désagréable qu'il apprend ton Aspect aussi vite que toi.
 ?flag:defi_gunlaug :: Harus te fait payer chaque jour ta désobéissance, en corvées, en coups, en humiliations. Kai, le chanteur, te glisse parfois un onguent pour les bleus, sans un mot.
 Tu apprends l'essentiel : Gunlaug contrôle l'unique route sûre vers la Flèche Écarlate. Il n'a aucune intention de la gravir. Un seigneur n'abandonne pas son trône pour redevenir un simple Éveillé parmi d'autres.
 ?!statut:Cassie=mort :: Et tu remarques que Gunlaug s'intéresse beaucoup, beaucoup trop, à une certaine fille aveugle qui voit l'avenir.
@@ -264,20 +286,24 @@ La nuit de l'ascension, rien ne se passe comme prévu. Ça ne se passe jamais co
 ?flag:pacte_caster :: C'est toi qui as ouvert la porte du clocher aux hommes de Gunlaug. Caster te serre la main dans le noir. Nephis se retourne et te voit. Elle comprend. Elle n'a pas besoin de plus.
 Harus n'est pas parti chasser. Il est là, au pied de la route de la Flèche, avec une hache à la main et vingt hommes derrière lui. Gunlaug savait. Dans la cour du Château, les Dormeurs se battent les uns contre les autres à la lueur des torches.
 * audacieux | Affronter Harus pour ouvrir la route. -> a3_harus ; aff courage+3 ; si !flag:pacte_caster
-* rusé | Te glisser avec Sunny dans les ombres jusqu'à la salle du trône, pour frapper Gunlaug lui-même. -> a3_gunlaug ; aff ruse+2 courage+1 ; si (flag:secret_sunny / rel:Sunny>=30) & !flag:pacte_caster
+* rusé | Te glisser avec Sunny dans les ombres jusqu'à la salle du trône, pour frapper Gunlaug lui-même. -> a3_gunlaug ; aff ruse+2 courage+1 ; si (flag:secret_sunny / rel:Sunny>=30) & !flag:pacte_caster ; bloque dtag:discretion :: {defaut} : on te repérerait bien avant la salle du trône.
 * compatissant | Protéger Cassie, coûte que coûte. -> a3_cassie ; aff compassion+3 loyaute+1 ; si !statut:Cassie=mort & !flag:pacte_caster
 * rusé | Retourner ton pacte contre Caster au moment décisif. -> a3_cassie ; aff ruse+2 loyaute+1 ; flag piege_caster ; si flag:double_jeu & !statut:Cassie=mort
 * cruel | Rester du côté de Caster et de Gunlaug jusqu'au bout. -> a3_trahison ; aff cruaute+2 ; si flag:pacte_caster
-* prudent | Profiter du chaos pour te faufiler seul{|e} vers la Flèche. -> a3_fleche ; aff survie+3 ; flag fuite_solitaire ; si !flag:pacte_caster
+* prudent | Profiter du chaos pour te faufiler seul{|e} vers la Flèche. -> a3_fleche ; aff survie+3 ; flag fuite_solitaire ; si !flag:pacte_caster ; bloque dtag:discretion :: {defaut} : impossible de passer inaperçu{|e} dans cette foule.
 
 === a3_harus
 @lieu chateau
+@combat
 @journal Harus | Tu as affronté l'exécuteur de Gunlaug.
 Harus te voit venir et sourit. C'est la première fois que tu le vois sourire. Ça ne lui va pas.
 Il frappe comme une avalanche. Chaque coup de hache fend la pierre là où tu étais un instant avant. Tu esquives, tu recules, tu cherches une faille. Il n'en a pas. Il a seulement une habitude : il lève toujours la hache un peu trop haut avant le coup final.
 ?flag:exploit_reves :: Tu as abattu un Déchu avec Nephis. Harus n'est qu'un homme. Un homme énorme, mais un homme.
-* audacieux | Attendre ce coup final et frapper dans l'ouverture. -> a3_harus_victoire ; aff courage+2 ; flag harus_attente ; test aff:courage>=12 / flag:exploit_reves & aff:courage>=8 / aff:survie>=12 sinon a3_mort_harus
-* rusé | Utiliser ta Capacité, {capa}, au moment où il ne s'y attend pas. -> a3_harus_victoire ; aff ruse+2 ; flag harus_capa ; test flag:capa_maitrisee / aff:ruse>=10 sinon a3_mort_harus
+* audacieux | Attendre ce coup final et frapper dans l'ouverture. -> a3_harus_victoire ; aff courage+2 ; flag harus_attente ; compte affront+1 ; test aff:courage>=12 / flag:exploit_reves & aff:courage>=8 / aff:survie>=12 sinon a3_mort_harus ; compte meurtre+1 ; bloque blessure:lance_nacre / blessure:mandibule :: Ta blessure te ralentit : tu n'entrerais jamais dans sa garde à temps.
+* rusé | Utiliser ta Capacité, {capa}, au moment où il ne s'y attend pas. -> a3_harus_victoire ; aff ruse+2 ; flag harus_capa ; test flag:capa_maitrisee / aff:ruse>=10 sinon a3_mort_harus ; compte meurtre+1
+* audacieux | Recevoir sa hache de plein fouet avec {capa}, et frapper pendant qu'il est collé à toi. -> a3_harus_victoire ; aff courage+2 ; si famille:garde ; flag harus_garde ; test aff:courage>=6 / aff:loyaute>=8 sinon a3_mort_harus ; compte meurtre+1 ; blessure epaule_hache Épaule fendue :: La hache de Harus a mordu ton épaule malgré ton Aspect. Tu ne lèves plus le bras droit au-dessus de la tête. ; bloque blessure:bras_engourdi :: Ton bras engourdi ne tiendra pas un deuxième coup de cette force.
+* rusé | Te glisser dans son angle mort avec {capa}. -> a3_harus_victoire ; aff ruse+2 ; si famille:ombre / famille:mouvement ; flag harus_ombre ; test aff:ruse>=6 / aff:survie>=8 sinon a3_mort_harus ; compte meurtre+1
+* prudent | Laisser {capa} lire la hache avant qu'elle parte. -> a3_harus_victoire ; aff curiosite+2 ; si famille:perception / famille:esprit ; flag harus_lu ; test aff:curiosite>=6 / aff:survie>=8 sinon a3_mort_harus ; compte meurtre+1
 
 === a3_mort_harus
 @lieu chateau
@@ -285,6 +311,8 @@ Il frappe comme une avalanche. Chaque coup de hache fend la pierre là où tu é
 ?flag:harus_attente :: Tu attends l'ouverture. Elle vient. Tu frappes.
 ?flag:harus_capa :: Tu fais appel à {capa}. Ton Aspect répond, mais une demi-seconde trop tard, comme une main qui hésite.
 ?flag:harus_attente :: Harus a vu ce geste mille fois.
+?flag:harus_garde :: Ton Aspect reçoit le premier coup. Le deuxième passe à travers, comme si le premier avait servi à mesurer ta force.
+?flag:harus_ombre / flag:harus_lu :: Tu as été rapide{|e}. Harus a été plus patient.
 ?flag:harus_capa :: Harus a déjà affronté des Dormeurs qui comptaient sur leur Aspect. Il ne regarde jamais leurs mains : il regarde leurs yeux, et les tiens t'ont trahi{|e}. Il a laissé l'ouverture exprès, comme on laisse une porte entrouverte à un animal qu'on veut attraper. Le manche de la hache te cueille sous le menton.
 Tu tombes sur les pavés de la cour, et le dernier son que tu entends, au loin, c'est la voix de Kai qui chante, très haut, au-dessus du vacarme.
 [[Le Dormeur a péri.]]
@@ -294,6 +322,9 @@ Tu tombes sur les pavés de la cour, et le dernier son que tu entends, au loin, 
 @journal La chute de Harus | Tu as abattu l'exécuteur de Gunlaug.
 ?flag:harus_attente :: La hache monte. Un peu trop haut. Tu entres dans sa garde comme on entre dans une maison dont on connaît la clé.
 ?flag:harus_capa :: Tu ne l'attaques pas comme il l'attend. Tu fais appel à {capa}, et ton Aspect répond d'une façon qu'aucun Dormeur du Château n'a jamais vue. Harus hésite. Une seconde. C'est la première fois de sa vie qu'il hésite, et c'est la dernière.
+?flag:harus_garde :: La hache s'abat sur toi. Ton Aspect la reçoit, et quelque chose cède dans ton épaule, mais tu es là, collé{|e} à lui, là où sa hache ne sert plus à rien. Tu frappes. Tu frappes encore.
+?flag:harus_ombre :: Il frappe là où tu étais. Tu n'y es plus. Tu es dans le seul endroit où un homme de cette taille ne peut pas regarder : juste derrière son épaule.
+?flag:harus_lu :: Ton Aspect voit la hache partir avant qu'elle parte. Un coup, deux coups, trois. Tu n'es jamais où elle tombe. Au quatrième, c'est lui qui est trop loin de sa propre arme.
 Harus tombe à genoux, puis sur le côté, et la cour entière s'arrête de se battre pour le regarder tomber. Personne ne croyait que c'était possible. Toi non plus, pour être honnête.
 [[Tu as vaincu Harus.]]
 Dans le silence, Gunlaug apparaît sur le balcon du Château, sans hâte, son heaume doré luisant à la lueur des torches. Il regarde le corps de son exécuteur. Puis il te regarde, toi.
@@ -327,6 +358,7 @@ Nephis se bat comme une flamme dans le vent. Il faut huit hommes pour la mettre 
 Gunlaug tient parole, à sa manière. À l'aube, il te fait conduire, avec Caster, au pied de la Flèche Écarlate. La route est libre. Derrière toi, la Cité Sombre fume.
 « Va », dit Caster en te tapotant l'épaule. « Toi d'abord. Je te suis. » Il sourit. Tu sais exactement ce que vaut ce sourire, parce que tu viens d'en offrir un pareil.
 * rusé | Le laisser passer devant. On ne tourne pas le dos à un traître. -> a3_fin_traitre ; aff ruse+2 ; flag traitre_derriere ; test aff:ruse>=9 / aff:survie>=12 sinon a3_mort_traitre
+* prudent | Laisser ton Aspect surveiller ton dos à ta place : {capa}. -> a3_fin_traitre ; aff ruse+1 survie+1 ; si famille:perception / famille:esprit / famille:ombre ; flag traitre_aspect
 * audacieux | Monter en premier, vite, et ne jamais te retourner. -> a3_fin_traitre ; aff courage+1 ; flag traitre_devant ; test aff:courage>=9 / aff:survie>=10 sinon a3_mort_traitre
 
 === a3_mort_traitre
@@ -360,7 +392,7 @@ Au dernier palier, devant une arche de lumière blanche, quelque chose se dépli
 Une Terreur. Les runes semblent saigner sur ta vue. Elle n'attaque pas encore. Elle attend de voir qui passera en premier.
 ?!statut:Kai=mort & rel:Kai>=10 :: Kai encoche une flèche. Il n'avait jamais dit qu'il savait tirer. Il tire comme il chante.
 ?rel:Effie>=10 :: Effie fait tourner sa lance et sourit d'une oreille à l'autre. « Enfin quelque chose d'assez gros. »
-* audacieux | Retenir la Sentinelle seul{|e}, pour que les autres passent. -> a3_fin_gardien ; aff courage+3 loyaute+3 ; si !flag:trahi
+* audacieux | Retenir la Sentinelle seul{|e}, pour que les autres passent. -> a3_fin_gardien ; aff courage+3 loyaute+3 ; si !flag:trahi ; compte affront+1 ; bloque dtag:seul :: {defaut} : seul{|e}, ton Aspect ne vaudrait que la moitié de ce qu'il faut.
 * rusé | Tenter un plan d'équipe : Nephis et toi au centre, les autres sur les flancs, et ta Capacité au moment décisif. -> a3_porte ; aff ruse+1 loyaute+2 ; flag plan_equipe ; test aff:loyaute>=8 / flag:exploit_reves / aff:ruse>=12 sinon a3_porte_cher
 * cruel | Laisser les autres l'affronter, et passer la Porte pendant qu'elle est occupée. -> a3_porte_cher ; aff cruaute+2 survie+2 ; flag abandon_fleche
 * compatissant | Couvrir Cassie et la faire passer en premier. -> a3_porte ; aff compassion+2 ; rel Cassie+10 ; flag couvre_cassie ; si !statut:Cassie=mort ; test aff:courage>=8 / aff:compassion>=12 sinon a3_porte_cher
@@ -446,6 +478,7 @@ Tu restes {Dormeur|Dormeuse|Dormeur·euse}, pour toujours peut-être, maître{|s
 @special jalon Seul{|e} de l'autre côté
 @journal Seul{|e} de l'autre côté | Tu as trahi pour passer la Porte.
 ?flag:traitre_derriere :: Tu montes derrière lui, sans jamais le quitter des yeux. Deux fois, il ralentit sur un palier étroit. Deux fois, tu restes hors de portée.
+?flag:traitre_aspect :: Tu montes derrière lui, et ton Aspect veille à ta place. Au deuxième palier, il te prévient d'un frisson : Caster vient de déplacer son poids, comme pour se retourner. Il ne se retourne pas. Il sait que tu sais.
 ?flag:traitre_devant :: Tu montes en premier, vite, sans te retourner, avec le dos qui brûle comme si une lame y était déjà plantée.
 Au dernier palier, la Sentinelle Écarlate se déplie devant l'arche. Caster te regarde. Tu le regardes. Vous avez la même idée exactement au même moment, et c'est toi qui es le plus rapide.
 Caster tombe vers la Sentinelle. Elle se retourne vers lui. Tu passes.

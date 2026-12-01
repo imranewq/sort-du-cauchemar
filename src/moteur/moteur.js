@@ -7,6 +7,7 @@ import { evalCond } from './conditions.js';
 import { appliquerEffet } from './effets.js';
 import { remplacer } from './texte.js';
 import { attribuerAspect } from './aspect.js';
+import { reglesPour } from './defauts.js';
 
 export function creerMoteur(histoire, donnees, options = {}) {
   const { scenes, pools } = histoire;
@@ -52,6 +53,7 @@ export function creerMoteur(histoire, donnees, options = {}) {
     if (!sc) return { type: 'introuvable', id: id || idDemande };
     if (!s.vus.includes(id)) s.vus.push(id);
     s.choixPrecedent = texteChoix || null;
+    s.alertes = opts.alertes || [];
     s.scene = id;
     s.page = 0;
     if (sc.acte) s.acte = sc.acte;
@@ -79,18 +81,30 @@ export function creerMoteur(histoire, donnees, options = {}) {
   function choisir(s, c, opts = {}) {
     const t = tx(s);
     c.effets.forEach(e => appliquerEffet(s, e, t));
+    // Coûts automatiques du Défaut (voir defauts.js)
+    const alertes = [];
+    for (const r of reglesPour(c, s.defaut && donnees.defauts[s.defaut])) {
+      if (r.type !== 'cout') continue;
+      if (r.blessure) appliquerEffet(s, { type: 'blessure', id: r.blessure[0], nom: r.blessure[1], description: r.blessure[2] }, t);
+      if (r.alerte) alertes.push(remplacer(r.alerte, s, donnees));
+    }
     let cible = c.cible;
     if (c.test) {
       if (evalCond(s, c.test, donnees)) c.effetsOk.forEach(e => appliquerEffet(s, e, t));
       else cible = c.sinon;
     }
-    return entrer(s, cible, opts.sansTexte ? null : t(c.texte), opts);
+    return entrer(s, cible, opts.sansTexte ? null : t(c.texte), Object.assign({}, opts, { alertes }));
   }
 
   /* Choix affichés : ceux dont la condition « si » est vraie. Un choix
      « bloque » (Défaut, blessure…) reste affiché, grisé, avec sa raison. */
-  const estBloque = (s, c) => !!c.bloque && evalCond(s, c.bloque.cond, donnees);
-  const choixAffiches = (s, sc) => sc.choix.filter(c => evalCond(s, c.si, donnees)).map(c => ({ c, bloque: estBloque(s, c) ? remplacer(c.bloque.raison, s, donnees) : null }));
+  const regleBloque = (s, c) => reglesPour(c, s.defaut && donnees.defauts[s.defaut]).find(r => r.type === 'bloque');
+  const estBloque = (s, c) => (!!c.bloque && evalCond(s, c.bloque.cond, donnees)) || !!regleBloque(s, c);
+  const raisonBloque = (s, c) => {
+    if (c.bloque && evalCond(s, c.bloque.cond, donnees)) return { raison: remplacer(c.bloque.raison, s, donnees), cond: c.bloque.cond };
+    const r = regleBloque(s, c); return r ? { raison: remplacer(r.raison, s, donnees), cond: 'dtag:' + r.entrave } : null;
+  };
+  const choixAffiches = (s, sc) => sc.choix.filter(c => evalCond(s, c.si, donnees)).map(c => { const b = raisonBloque(s, c); return { c, bloque: b ? b.raison : null, bloqueCond: b ? b.cond : null }; });
   /* Choix jouables (affichés et non bloqués) */
   const choixVisibles = (s, sc) => sc.choix.filter(c => evalCond(s, c.si, donnees) && !estBloque(s, c));
 

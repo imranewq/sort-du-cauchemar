@@ -67,6 +67,7 @@ body.theme-parchemin #barre .ico { color: #e8dcc2; }
 #texte p { margin-bottom: 1em; }
 #texte p.sort { color: var(--sort); font-style: italic; text-align: center; letter-spacing: .5px; text-shadow: 0 0 12px rgba(156,196,255,.35); }
 body.theme-parchemin #texte p.sort { text-shadow: none; }
+#texte p.alerte { color: var(--rouge); font-style: italic; font-size: .92em; border-left: 2px solid var(--rouge); padding-left: 12px; }
 #texte p.joueur { color: var(--doux); font-style: italic; border-left: 2px solid var(--bord); padding-left: 12px; font-size: .92em; }
 #indice { font-family: system-ui, sans-serif; font-size: 12px; color: var(--doux); opacity: .7; text-align: right; min-height: 16px; }
 #pagination { font-family: system-ui, sans-serif; font-size: 12px; color: var(--doux); text-align: center; margin-top: 8px; letter-spacing: 2px; }

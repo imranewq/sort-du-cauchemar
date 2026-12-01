@@ -13,6 +13,7 @@ import { creerMoteur } from '../src/moteur/moteur.js';
 import { nouvelEtat, copier } from '../src/moteur/etat.js';
 import { atomesCond, evalCond, compilerCond } from '../src/moteur/conditions.js';
 import { traitsDe } from '../src/moteur/aspect.js';
+import { REGLES_DEFAUT } from '../src/moteur/defauts.js';
 const TRAITS = Object.keys(traitsDe({ relations: {}, compteurs: {}, flags: {}, souvenirs: [] }));
 import { compilerEffet } from '../src/moteur/effets.js';
 import { jetonsDe } from '../src/moteur/texte.js';
@@ -294,8 +295,8 @@ function jouer(politique, { reprise = 0, arret = null } = {}) {
     const sc = scenes[s.scene];
     if (r.type === 'jalon' || r.type === 'fin_acte') { r = moteur.entrer(s, sc.suite, null, { sansTexte: true }); interdits = null; continue; }
     let vis = moteur.choixVisibles(s, sc);
-    if (s.defaut || s.aspect || (s.blessures || []).length) for (const { c, bloque } of moteur.choixAffiches(s, sc)) {
-      if (bloque) { const t = atomesCond(c.bloque.cond).map(a => a.type); if (t.includes('dtag') || t.includes('defaut')) stat.parDefaut = true; else if (t.includes('blessure')) stat.parBlessure = true; }
+    if (s.defaut || s.aspect || (s.blessures || []).length) for (const { c, bloque, bloqueCond } of moteur.choixAffiches(s, sc)) {
+      if (bloque) { const t = atomesCond(bloqueCond).map(a => a.type); if (t.includes('dtag') || t.includes('defaut')) stat.parDefaut = true; else if (t.includes('blessure')) stat.parBlessure = true; }
       else if (atomesCond(c.si).some(a => a.type === 'famille' || a.type === 'aspect' || a.type === 'atag')) stat.choixAspect = (stat.choixAspect || 0) + 1;
     }
     if (!vis.length) { stat.incidents.push(sc.id); r = moteur.entrer(s, moteur.suiteParDefaut(sc), null, { sansTexte: true }); continue; }
@@ -304,6 +305,7 @@ function jouer(politique, { reprise = 0, arret = null } = {}) {
     if (reprise) avant = { etat: copier(s), choix: c, interdits: interdits && s.scene === avant?.etat.scene ? interdits : new Set() };
     interdits = null;
     r = moteur.choisir(s, c, { sansTexte: true });
+    if ((s.alertes || []).length) stat.coutDefaut = true;
   }
   stat.incidents.push('boucle infinie ?');
   return { s, fin: null, stat };
@@ -311,11 +313,11 @@ function jouer(politique, { reprise = 0, arret = null } = {}) {
 const auHasard = (s, sc, vis) => vis[Math.floor(rng() * vis.length)];
 
 titre('Simulation de ' + NB_PARTIES + ' parties au hasard');
-const S = { bloqueDefaut: 0, bloqueBlessure: 0, choixAspect: [], blesses: 0, fins: {}, morts: {}, aspects: {}, defauts: {}, natures: {}, premiers: {}, longueurs: [], evenements: [], vus: new Set(), incidents: {}, introuvables: {}, jalons: {} };
+const S = { coutDefaut: 0, bloqueDefaut: 0, bloqueBlessure: 0, choixAspect: [], blesses: 0, fins: {}, morts: {}, aspects: {}, defauts: {}, natures: {}, premiers: {}, longueurs: [], evenements: [], vus: new Set(), incidents: {}, introuvables: {}, jalons: {} };
 let nbFins = 0, nbMorts = 0, nbAutres = 0, avecAspect = 0;
 for (let i = 0; i < NB_PARTIES; i++) {
   const { s, fin, mort, stat } = jouer(auHasard);
-  if (s.aspect) { if (stat.parDefaut) S.bloqueDefaut++; if (stat.parBlessure) S.bloqueBlessure++; S.choixAspect.push(stat.choixAspect || 0); }
+  if (s.aspect) { if (stat.coutDefaut) S.coutDefaut++; if (stat.parDefaut) S.bloqueDefaut++; if (stat.parBlessure) S.bloqueBlessure++; S.choixAspect.push(stat.choixAspect || 0); }
   if ((s.blessures || []).length) S.blesses++;
   if (fin === 'mort') { nbMorts++; S.morts[mort] = (S.morts[mort] || 0) + 1; }
   else if (fin) { nbFins++; S.fins[fin] = (S.fins[fin] || 0) + 1; S.longueurs.push(s.nbScenes); }
@@ -347,9 +349,11 @@ console.log('  ' + tri(S.defauts).map(([k, v]) => k + ' ' + pct(v, avecAspect)).
 console.log('Natures : ' + tri(S.natures).map(([k, v]) => k + ' ' + pct(v, avecAspect)).join(' · '));
 console.log('\nAspects et Défauts dans l’histoire (parties avec un Aspect) :');
 console.log('  Choix d’Aspect proposés par partie : ' + stats(S.choixAspect));
-console.log('  Parties où le Défaut a bloqué au moins un choix : ' + pct(S.bloqueDefaut, avecAspect) + ' · une blessure : ' + pct(S.bloqueBlessure, avecAspect) + ' · parties finies avec une blessure : ' + pct(S.blesses, NB_PARTIES));
+console.log('  Parties où le Défaut a bloqué au moins un choix : ' + pct(S.bloqueDefaut, avecAspect) + ' · a fait payer un choix : ' + pct(S.coutDefaut, avecAspect) + ' · une blessure a bloqué un choix : ' + pct(S.bloqueBlessure, avecAspect) + ' · parties finies avec une blessure : ' + pct(S.blesses, NB_PARTIES));
 console.log('  Choix par famille d’Aspect écrits : ' + Object.keys(FAMILLES).map(f => f + ' ' + (usageFamilles[f] || 0)).join(' · '));
-console.log('  Choix bloqués par entrave de Défaut écrits : ' + Object.keys(ENTRAVES).map(e => e + ' ' + (usageEntraves[e] || 0)).join(' · '));
+// Les marqueurs « compte x+1 » déclenchent aussi les règles automatiques (src/moteur/defauts.js)
+for (const sc of Object.values(scenes)) for (const c of sc.choix) for (const r of REGLES_DEFAUT) if (c.effets.concat(c.effetsOk).some(e => { const f = compilerEffet(e); return f.type === 'compte' && f.nom === r.compteur && f.delta > 0; })) usageEntraves[r.entrave] = (usageEntraves[r.entrave] || 0) + 1;
+console.log('  Choix touchés par chaque entrave de Défaut : ' + Object.keys(ENTRAVES).map(e => e + ' ' + (usageEntraves[e] || 0)).join(' · '));
 console.log('\nLongueur des parties terminées (scènes) : ' + stats(S.longueurs));
 console.log('Événements tirés par partie : ' + stats(S.evenements));
 const jamais = ids.filter(id => !S.vus.has(id));

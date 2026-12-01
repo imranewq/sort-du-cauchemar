@@ -2,16 +2,32 @@
 # ACTE IV — LE MONDE ÉVEILLÉ : LES CLANS, LA PORTE, LE QUADRANT SUD
 # =====================================================================
 
+=== a4_sud_eclaireur_blesse
+@lieu sud_route
+@journal Le souffle du Gardien | Le Tyran t'a touché{|e}, mais le groupe est passé.
+@effets blessure souffle_givre Souffle du Gardien :: Le côté gauche de ton visage et ton épaule sont brûlés par le froid. La peau ne sent plus rien, et elle craque quand tu souris.
+?flag:col_tenu :: Tu te plantes au milieu du col. Ton Aspect se dresse entre le Tyran et les éclaireurs, et le Gardien Givré frappe ce mur une fois, deux fois, trois fois, avec une patience de montagne. Derrière toi, les pas du groupe s'éloignent sur la glace.
+?!flag:col_tenu :: Ton illusion tient dix secondes. Le Gardien n'est pas stupide : il se retourne vers la vraie chaleur, la vraie vie, et il te trouve, toi.
+Puis il souffle. Un souffle blanc, qui ne ressemble pas à du vent mais à de la mort qui aurait décidé de prendre son temps. Tu te jettes sur le côté. La moitié de ton corps n'y arrive pas tout à fait.
+Quand tu rouvres les yeux, tu es de l'autre côté du col, sur le dos, et la cheffe des éclaireurs te tire par le col de ton manteau. « Tous passés », dit-elle. « À cause de toi, ou grâce à toi. Je n'ai pas encore décidé. »
+Ta joue gauche ne sent plus rien. Quand tu la touches, elle craque comme du givre.
+* prudent | Te relever et suivre le groupe. -> ~sud>a4_sud_falaise ; aff survie+1
+* audacieux | Te relever et prendre la tête de la colonne, pour montrer que tu tiens encore debout. -> ~sud>a4_sud_falaise ; aff courage+1 ambition+1 ; compte commande+1
+
 === a4_retour
 @lieu hopital
 @acte acte4
 @effets decouvre hopital
+@si blessure:nombre>=1 & !dtag:soin :: flag soigne_hopital ; guerit tout
+@si blessure:nombre>=1 & dtag:soin :: flag soin_rate
 @journal Le retour | Tu es revenu{|e} dans le monde éveillé, Éveillé{|e}.
 Trois jours. C'est le temps qu'il faut pour que les médecins arrêtent de te regarder comme une anomalie statistique, et pour que les journalistes commencent à camper devant l'hôpital.
 ?flag:fin_ensemble :: Un groupe entier revenu du Rivage Oublié. Les chaînes d'info ne parlent que de ça. Sur les écrans, on voit en boucle une photo floue de Nephis, prise à la sortie de la Porte, le regard tourné vers l'objectif comme vers une cible.
 ?flag:fin_prix :: Les écrans parlent de « survivants du Rivage Oublié ». Ils ne donnent pas les noms de ceux qui ne sont pas revenus. Tu les connais, toi.
 ?flag:fin_traitre :: Les écrans parlent d'un{|e} survivant{|e} isolé{|e}, revenu{|e} seul{|e} du Rivage Oublié. Un miracle, disent-ils. Tu évites de regarder ton reflet quand le mot passe.
 ?flag:fin_veilleur :: La phrase est toujours là, dans ta tête, dans une langue que personne ne parle. Tu l'as écrite sur le mur de ta chambre avec un stylo d'infirmière. Quelqu'un l'a effacée pendant ton sommeil.
+?flag:soin_rate :: Les soigneurs des Éveillés posent leurs Souvenirs sur tes blessures, et rien ne se passe. Ou presque. {defaut}. « Désolée », dit l'une d'elles. « Il faudra que ça guérisse tout seul. Lentement. » Tes blessures restent.
+?flag:soigne_hopital :: Les soigneurs des Éveillés ont refermé tes blessures du Royaume des Rêves avec des Souvenirs qui sentent l'ozone et le miel. Il ne reste que des cicatrices blanches, et le souvenir précis de chaque coup.
 L'inspectrice Varga entre sans frapper, avec la même tablette et les mêmes cernes. « Félicitations, Éveillé{|e}. Vous avez maintenant de la valeur. » Elle pose une pile d'enveloppes sur ta table de chevet. « Des offres. Elles vont arriver par dizaines. Ne signez rien avant d'avoir dormi. »
 * rusé | Ouvrir les enveloppes tout de suite. -> a4_offres ; aff ambition+1 curiosite+1
 * compatissant | Demander à Varga des nouvelles des autres survivants. -> a4_offres ; aff loyaute+2 ; flag nouvelles_autres
@@ -142,7 +158,7 @@ Une Porte s'est ouverte dans les Périphéries. Pas une petite : une déchirure 
 ?orig:peripherie :: C'est ton marché. Ta rue. Le stand de Nan est quelque part sous les débris.
 Au milieu du chaos, une ombre maigre se faufile entre les créatures, et elles ne semblent pas la voir. Sunny, évidemment. Il évacue un groupe d'enfants par une ruelle, sans un bruit, comme s'il avait fait ça toute sa vie.
 [[Une créature sort de la Porte. Démon Déchu.]]
-* compatissant | Aider Sunny à évacuer les civils. Les monstres attendront. -> a4_porte_civils ; aff compassion+2 loyaute+1 ; rel Sunny+10 "Vous avez évacué des enfants ensemble pendant l'attaque de la Porte."
+* compatissant | Aider Sunny à évacuer les civils. Les monstres attendront. -> a4_porte_civils ; aff compassion+2 loyaute+1 ; rel Sunny+10 "Vous avez évacué des enfants ensemble pendant l'attaque de la Porte." ; bloque dtag:humains :: {defaut} : les civils fuient devant toi autant que devant les monstres.
 * audacieux | Affronter le Démon avant qu'il n'atteigne les immeubles. -> a4_porte_demon ; aff courage+2 ; test aff:courage>=14 / flag:exploit_reves / aff:survie>=16 sinon a4_porte_blesse
 * rusé | Trouver le cœur de la Porte et chercher comment la refermer. -> a4_porte_coeur ; aff curiosite+2 ruse+1
 * cruel | Obéir à ta faction, même si elle te demande de laisser des gens derrière. -> a4_porte_ordre ; aff ambition+2 cruaute+1 ; si flag:faction_valor / flag:faction_song
@@ -182,8 +198,8 @@ Tu contournes les combats et tu t'approches de la déchirure. De près, elle res
 ?flag:etude_portes :: Les rapports que tu as lus disaient tous la même chose : une Porte s'affaiblit quand ce qui la maintient ouverte, de l'autre côté, est tué ou effrayé.
 ?flag:fin_veilleur :: La phrase dans ta tête se met à vibrer. Tu ne la comprends toujours pas. Mais la Porte, elle, semble la comprendre, et elle frémit quand tu la murmures.
 Au fond de la lumière, tu distingues une forme immense, enchaînée, qui pousse de l'autre côté. Elle n'essaie pas d'entrer. Elle essaie de fuir quelque chose de pire encore.
-* audacieux | Plonger ton bras dans la Porte et frapper la forme. -> a4_apres_porte ; aff courage+2 curiosite+1 ; test aff:courage>=12 / aff:curiosite>=14 sinon a4_porte_blesse ; flag porte_fermee ; flag exploit_monde
-* rusé | Laisser la Porte et rapporter ce que tu as vu. Quelqu'un doit savoir. -> a4_apres_porte ; aff curiosite+2 survie+1 ; flag secret_porte
+* audacieux | Plonger ton bras dans la Porte et frapper la forme. -> a4_apres_porte ; aff courage+2 curiosite+1 ; test aff:courage>=12 / aff:curiosite>=14 sinon a4_porte_blesse ; flag porte_fermee ; flag exploit_monde ; compte affront+1
+* rusé | Laisser la Porte et rapporter ce que tu as vu. Quelqu'un doit savoir. -> a4_apres_porte ; aff curiosite+2 survie+1 ; flag secret_porte ; bloque dtag:portes :: {defaut} : la Porte t'appelle. Tu n'arrives pas à lui tourner le dos.
 
 === a4_porte_ordre
 @lieu porte_peripherie
@@ -248,6 +264,7 @@ Le septième jour, un navire de moins arrive. Il reste six cents places et deux 
 
 === a4_sud_eclaireur
 @lieu sud_route
+@combat
 @effets decouvre sud_route
 @journal Les éclaireurs | Tu es allé{|e} voir d'où viennent les Portes.
 Les éclaireurs sont une poignée d'Éveillés silencieux qui partent vers l'intérieur des terres quand tout le monde fuit vers la côte. On t'accepte parce que tu sais te taire, et parce qu'il en meurt un par semaine.
@@ -256,8 +273,11 @@ Ce que tu vois au cœur du Quadrant Sud ne figure dans aucun rapport officiel. L
 Au retour, ton groupe tombe sur une créature qui garde un col entre deux glaciers.
 [[Gardien Givré. Tyran Corrompu.]]
 Un Tyran. Corrompu. Trois rangs au-dessus de tout ce qu'un Éveillé devrait affronter.
-* prudent | Contourner le col, même si cela prend des jours. -> ~sud>a4_sud_falaise ; aff survie+2 ; flag rapport_chaine
-* audacieux | L'attirer pour que les autres passent. -> ~sud>a4_sud_falaise ; aff courage+3 loyaute+1 ; test aff:courage>=15 / aff:survie>=15 / flag:exploit_monde sinon a4_sud_mort_tyran ; flag rapport_chaine
+* prudent | Contourner le col, même si cela prend des jours. -> ~sud>a4_sud_falaise ; aff survie+2 ; flag rapport_chaine ; compte recul+1 ; bloque dtag:froid :: {defaut} : des jours de plus dans ce froid te figeraient en route.
+* prudent | Ouvrir un passage à travers le glacier avec {capa}, loin de son regard. -> ~sud>a4_sud_falaise ; aff curiosite+1 survie+1 ; si famille:mouvement / famille:element / famille:perception ; flag rapport_chaine ; flag col_contourne_aspect ; blessure engelures Engelures :: Tes doigts ont gelé dans la glace du passage. Deux ongles sont tombés. ; bloque dtag:froid :: {defaut} : le froid du glacier te ralentirait jusqu'à te figer.
+* rusé | L'attirer vers un faux groupe créé par {capa}, pendant que le vrai passe. -> ~sud>a4_sud_falaise ; aff ruse+2 ; si famille:esprit / famille:ombre ; flag rapport_chaine ; test aff:ruse>=10 / aff:curiosite>=10 sinon a4_sud_eclaireur_blesse
+* audacieux | Tenir le col face à lui avec {capa}, le temps que tout le groupe passe. -> a4_sud_eclaireur_blesse ; aff courage+2 loyaute+2 ; si famille:garde ; compte affront+1 ; flag rapport_chaine ; flag col_tenu
+* audacieux | L'attirer pour que les autres passent. -> ~sud>a4_sud_falaise ; aff courage+3 loyaute+1 ; compte affront+1 ; test aff:courage>=15 / aff:survie>=15 / flag:exploit_monde sinon a4_sud_mort_tyran ; flag rapport_chaine
 
 === a4_sud_mort_tyran
 @lieu sud_route

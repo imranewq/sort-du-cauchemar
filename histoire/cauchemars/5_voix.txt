@@ -27,9 +27,10 @@ Le blanc se déchire. Et tu la vois. La forme enchaînée, de près. Elle n'est 
 Elle te parle, elle aussi. Avec ta voix.
 « Il te ment. Il ne protège rien. Il garde pour lui. Libère-moi, et je te donnerai tout ce qu'il t'a refusé. Le pouvoir de ne plus jamais avoir peur. Le pouvoir de décider seul{|e}. »
 ?flag:sacrifie / aff:cruaute>=25 :: Une part de toi l'écoute. Une part de toi a toujours écouté ce genre de voix.
-* audacieux | La défier. Tu ne seras jamais à elle. -> c8_03 ; aff courage+3 ; test aff:courage>=32 / flag:exploit_cauchemar4 / flag:compagnons_chaine sinon c8_mort
+* audacieux | La défier. Tu ne seras jamais à elle. -> c8_03 ; aff courage+3 ; test aff:courage>=32 / flag:exploit_cauchemar4 / flag:compagnons_chaine sinon c8_mort ; compte affront+1
 * compatissant | L'ignorer, et te tourner vers le Sort. -> c8_03 ; aff loyaute+3
 * rusé | Lui répondre en prononçant la phrase de la Flèche Écarlate. -> c8_03 ; aff curiosite+3 ; flag phrase_prononcee ; si flag:fin_veilleur
+* prudent | Laisser {capa} te montrer ce qu'elle est vraiment, derrière ta propre voix. -> c8_03 ; aff curiosite+2 ; si famille:perception / famille:esprit ; flag enchaine_vu
 * cruel | L'écouter jusqu'au bout. -> c8_03 ; aff ambition+2 cruaute+2 ; flag ecoute_enchaine
 
 === c8_mort
@@ -44,6 +45,7 @@ Elle n'a pas besoin de te frapper. Elle t'avale, simplement, comme elle a avalé
 @effets rang sacre ; cauchemar+1
 @journal Le Sacre | Tu es devenu{|e} Sacré{|e}.
 ?flag:phrase_prononcee :: Tu prononces la phrase. L'Enchaîné se tait d'un coup, comme une bête qui entend le nom de son maître. Le Sort, lui, retient son souffle. [[Tu la connais. Je l'ai cachée dans la Flèche il y a très longtemps. Pour celui qui viendrait.]]
+?flag:enchaine_vu :: Ton Aspect a regardé derrière la voix. Il n'y avait rien. Pas de faim, pas de promesse : un vide qui imite. Elle s'est tue dès que tu as compris.
 ?flag:ecoute_enchaine :: Tu as écouté l'Enchaîné jusqu'au bout. Ses promesses résonnent encore en toi, douces et terribles.
 Le Sort fait quelque chose qu'il n'a jamais fait pour personne. Il ne te donne pas une épreuve. Il te donne une partie de lui-même.
 [[Suprême. Tu as franchi la dernière Porte.]]

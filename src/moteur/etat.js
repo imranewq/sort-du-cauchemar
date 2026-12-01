@@ -23,7 +23,7 @@ export function nouvelEtat() {
     pool: null, poolReste: 0, retour: null, evenements: 0,
     lieuxDecouverts: [], lieu: null, acte: 'prologue',
     scene: null, page: 0, journal: [], historiqueLieux: {},
-    nbScenes: 0, choixPrecedent: null
+    nbScenes: 0, choixPrecedent: null, alertes: []
   };
 }
 

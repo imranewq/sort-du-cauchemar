@@ -59,7 +59,8 @@ export const FAMILLES = {
 export const ENTRAVES = {
   peur: 'paralysie face à plus fort que soi',
   fuite: 'le corps fuit tout seul quand il est blessé',
-  mensonge: 'mentir coûte ou trahit',
+  mensonge: 'mentir brûle la gorge',
+  bluff: 'impossible de mentir sans être vu',
   discretion: 'impossible de passer inaperçu',
   soin: 'les soins des autres marchent mal',
   tuer: 'tuer un humain blesse',

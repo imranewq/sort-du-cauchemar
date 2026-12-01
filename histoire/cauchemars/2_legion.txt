@@ -147,6 +147,7 @@ Tu recules lentement. L'œil ne cligne pas.
 
 === r5_08
 @lieu arm_cite
+@combat
 @effets decouvre arm_cite
 @journal La Cité Promise | La Légion atteint enfin la Cité.
 ?flag:oeil_creve :: L'oasis hurle quand l'étendard la transperce. Le désert entier tremble. Au loin, dans la Cité Promise, quelque chose s'est réveillé.
@@ -157,9 +158,12 @@ Elle ressemble à un scarabée de la taille d'une cathédrale, couverte de verre
 ?flag:legion_intacte :: La Légion est presque entière derrière toi. Deux mille lances.
 ?flag:pertes_oasis :: La Légion est diminuée, épuisée, terrifiée. Mais elle est là.
 L'épreuve est simple : mener la Légion jusqu'à la Cité Promise. Vous y êtes. Il faut juste survivre à ce qui vous y attend.
-* audacieux | Lever l'étendard et lancer la Légion à l'assaut. -> r5_09_assaut ; aff courage+2 loyaute+1 ; si flag:commande_legion ; test flag:legion_intacte / aff:courage>=16 sinon r5_09_assaut_cher
+* audacieux | Lever l'étendard et lancer la Légion à l'assaut. -> r5_09_assaut ; aff courage+2 loyaute+1 ; compte commande+1 ; si flag:commande_legion ; test flag:legion_intacte / aff:courage>=16 sinon r5_09_assaut_cher
 * rusé | Frapper le cœur de la Reine, que tu as senti dans le mirage. -> r5_09_coeur ; aff ruse+1 courage+2 ; flag exploit_cauchemar2 ; si flag:coeur_reine / flag:oeil_creve
-* compatissant | Faire entrer la Légion dans les tours pendant que tu détournes la Reine. -> r5_09_diversion ; aff compassion+2 courage+2 ; test aff:courage>=14 / aff:survie>=16 sinon r5_mort_reine
+* compatissant | Faire entrer la Légion dans les tours pendant que tu détournes la Reine. -> r5_09_diversion ; aff compassion+2 courage+2 ; flag reine_cours ; compte affront+1 ; test aff:courage>=14 / aff:survie>=16 sinon r5_mort_reine
+* rusé | Lui faire voir, avec {capa}, une Légion qui n'existe pas, pendant que la vraie entre dans les tours. -> r5_09_diversion ; aff ruse+2 ; si famille:esprit / famille:ombre / famille:element ; flag reine_mirage ; test aff:ruse>=10 / aff:curiosite>=10 sinon r5_mort_reine
+* audacieux | Grimper sur sa carapace et frapper entre les joyaux avec {capa}. -> r5_09_diversion ; aff courage+2 ; si famille:force / famille:mouvement ; compte affront+1 ; flag reine_dos ; test aff:courage>=10 / aff:survie>=12 sinon r5_mort_reine ; blessure eclats_verre Éclats de verre rouge :: Des fragments de sa carapace se sont plantés dans tes paumes et tes avant-bras. Certains sont trop profonds pour être retirés.
+* prudent | Lire dans ses mouvements le moment où elle se retourne, avec {capa}, et guider la Légion au bon instant. -> r5_09_diversion ; aff curiosite+2 loyaute+1 ; si famille:perception / famille:parole ; flag reine_lue
 * cruel | Sacrifier une cohorte pour l'occuper et planter l'étendard au sommet de la plus haute tour. -> r5_09_sommet ; aff cruaute+2 ambition+2 ; flag sacrifie
 * prudent | Laisser Kassa mener l'assaut et le soutenir. -> r5_09_kassa ; aff loyaute+2 ; si !flag:commande_legion & !statut:Kassa=mort
 
@@ -201,7 +205,10 @@ Tu plantes l'étendard dans le sol, exactement au-dessus. Le verre se fend. La R
 === r5_09_diversion
 @lieu arm_cite
 @journal La diversion | Tu as détourné la Reine pour sauver la Légion.
-Tu cours au milieu de la place en hurlant, l'étendard levé comme une torche. La Reine se tourne vers toi. Toute sa masse. Tout son regard.
+?flag:reine_cours :: Tu cours au milieu de la place en hurlant, l'étendard levé comme une torche. La Reine se tourne vers toi. Toute sa masse. Tout son regard.
+?flag:reine_mirage :: Ton Aspect lui montre une Légion sur la gauche, deux mille lances qui scintillent dans la poussière. Elle s'y jette de toute sa masse. Il n'y a rien. Il n'y a jamais rien eu.
+?flag:reine_dos :: Tu grimpes sur sa patte arrière, puis sur son dos, entre des joyaux gros comme des têtes. Elle se cabre pour te jeter. Ton arme s'enfonce entre deux plaques. Le verre explose autour de toi en mille couteaux rouges.
+?flag:reine_lue :: Ton Aspect lit son corps immense comme un texte. Le poids qui change. La patte qui se lève. Tu cries « Maintenant ! », et chaque fois, la Légion avance au moment exact où la Reine regarde ailleurs.
 Pendant que tu danses entre ses pattes de verre, la Légion s'engouffre dans les tours. Tu tiens une minute. Deux. Cinq. Puis le soleil se couche, pour la première fois, et la Reine, aveuglée par une nuit qu'elle n'a jamais connue, se fige.
 L'épreuve est accomplie : la Légion est dans la Cité. Toute la Légion.
 [[Le Deuxième Cauchemar est accompli.]]

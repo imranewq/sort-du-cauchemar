@@ -20,6 +20,7 @@ Dans la cellule d'en face, un vieil homme aux yeux brillants te regarde avec une
 
 === t6_02
 @lieu brasier_place
+@combat
 @effets decouvre brasier_place
 @journal La première nuit | La ville brûle.
 ?flag:evasion_force :: Les chaînes cèdent sous {capa}. Le garde n'a même pas le temps de crier. Tu remontes l'escalier quatre à quatre, et tu débouches dans la ville au moment exact où le feu commence.
@@ -29,7 +30,10 @@ Le feu se répand. Les gens hurlent, courent, brûlent. Et pourtant, certains d'
 * audacieux | Courir vers le Palais de Braise, à contre-courant du feu. -> t6_03 ; aff courage+2 ; test aff:courage>=18 / flag:observe_feu sinon t6_mort_feu ; flag palais_vu
 * compatissant | Sauver autant de gens que possible, même s'ils renaîtront demain. -> t6_03 ; aff compassion+3 ; flag sauve_brasier
 * rusé | Suivre ceux qui ne fuient pas. Pourquoi attendent-ils le feu ? -> t6_03 ; aff curiosite+3 ; flag suivi_immobiles
-* prudent | Te cacher dans les canaux et survivre à cette première nuit. -> t6_03 ; aff survie+2 ; decouvre brasier_canaux
+* prudent | Te cacher dans les canaux et survivre à cette première nuit. -> t6_03 ; aff survie+2 ; decouvre brasier_canaux ; flag canaux_caches ; bloque dtag:eau :: {defaut} : l'eau noire des canaux te paralyse avant que tu y descendes.
+* audacieux | Traverser le feu à l'abri de {capa}, jusqu'au Palais. -> t6_03 ; aff courage+2 ; si famille:garde / famille:element ; flag palais_feu_aspect ; blessure brulures_brasier Brûlures du Brasier :: Ton Aspect a tenu le feu, mais pas tout. Ta nuque et tes avant-bras sont couverts de cloques.
+* rusé | Courir sur les toits avec {capa}, au-dessus des flammes, jusqu'au Palais. -> t6_03 ; aff ruse+1 courage+1 ; si famille:mouvement / famille:ombre ; flag palais_toits ; test aff:ruse>=12 / aff:survie>=14 sinon t6_mort_feu
+* compatissant | Soigner les brûlés qui se traînent dans les rues avec {capa}. -> t6_03 ; aff compassion+3 ; si famille:soin ; flag soins_brasier
 
 === t6_mort_feu
 @lieu brasier_place
@@ -44,6 +48,10 @@ Le matin, la ville renaît, neuve et propre. Toi, tu ne renais pas.
 @journal La boucle | Tu as compris la nature de la boucle.
 Le matin revient. La ville est neuve. Les murs noircis sont blancs, les morts sont vivants, et toi, tu te réveilles enchaîné{|e} dans ton cachot, avec le souvenir de tout.
 ?flag:suivi_immobiles :: Ceux qui ne fuyaient pas sont des citoyens qui ont compris : la Reine-Bûcher brûle la ville parce qu'elle refuse qu'elle meure. Il y a des siècles, une armée allait la prendre. Elle a préféré la brûler elle-même, avec tout le monde dedans. Et chaque soir, elle recommence, pour que personne ne puisse jamais la lui prendre.
+?flag:palais_feu_aspect :: Tu as marché dans le feu, et ton Aspect a tenu. Presque. Tu as vu le Palais de Braise de près, et la femme qui pleurait au sommet.
+?flag:palais_toits :: Tu as couru sur les toits au-dessus des flammes, jusqu'au mur du palais. Tu as vu la femme au sommet. Elle t'a vu{|e} aussi.
+?flag:soins_brasier :: Toute la nuit, tu as soigné des brûlés qui mouraient quand même, un peu plus tard, un peu moins seuls. Au matin, ils se souviennent de toi. Ils sont les seuls, avec toi, à se souvenir.
+?flag:canaux_caches :: Tu as passé la nuit dans l'eau noire des canaux, avec le feu au-dessus de toi comme un ciel rouge.
 ?flag:palais_vu :: Tu as vu le Palais de Braise. Au sommet, une femme couronnée de flammes, qui pleurait en allumant le feu.
 ?flag:sauve_brasier :: Tu as sauvé une famille entière. Ce matin, ils sont vivants, comme tout le monde. Mais eux, tu le vois à leurs yeux, se souviennent de toi.
 Il faut briser la boucle. Pour ça, il faut que la ville meure vraiment, une fois, ou que la Reine accepte de la laisser mourir.
@@ -52,6 +60,7 @@ Il faut briser la boucle. Pour ça, il faut que la ville meure vraiment, une foi
 
 === t6_04
 @lieu brasier_palais
+@combat
 @effets decouvre brasier_palais
 @journal La Reine-Bûcher | Le cœur du Troisième Cauchemar.
 Le Palais de Braise est fait de pierres rouges qui ne refroidissent jamais. Au sommet, sur une terrasse ouverte au-dessus de la ville, une femme en robe de cendres tient une torche. Elle ne t'attaque pas. Elle te regarde arriver avec une infinie fatigue.
@@ -59,9 +68,12 @@ Le Palais de Braise est fait de pierres rouges qui ne refroidissent jamais. Au s
 « Tu viens me prendre ma ville », dit-elle. « Comme les autres. Ils voulaient tous me la prendre. Je ne la donnerai à personne. Je préfère qu'elle brûle. »
 Derrière elle, le soleil se couche. Dans quelques instants, elle allumera le feu.
 ?flag:memoire_aurel :: Aurel t'a dit son nom, celui d'avant. Elle s'appelait Ysmé. Personne ne l'a prononcé depuis des siècles.
-* compatissant | Lui dire que la ville peut mourir, et qu'elle peut la laisser partir. Prononcer son ancien nom. -> t6_05_paix ; aff compassion+3 curiosite+1 ; si flag:memoire_aurel ; flag exploit_cauchemar3
-* audacieux | L'affronter avant qu'elle n'allume le feu. -> t6_05_combat ; aff courage+3 ; test aff:courage>=22 / flag:exploit_cauchemar2 & aff:courage>=16 sinon t6_mort_reine
+* compatissant | Lui dire que la ville peut mourir, et qu'elle peut la laisser partir. Prononcer son ancien nom. -> t6_05_paix ; aff compassion+3 curiosite+1 ; compte epargne+1 ; si flag:memoire_aurel ; flag exploit_cauchemar3
+* audacieux | L'affronter avant qu'elle n'allume le feu. -> t6_05_combat ; aff courage+3 ; compte affront+1 ; test aff:courage>=22 / flag:exploit_cauchemar2 & aff:courage>=16 sinon t6_mort_reine
 * rusé | Éteindre la torche avec l'eau des canaux, avant qu'elle ne touche le palais. -> t6_05_eau ; aff ruse+2 curiosite+1 ; si flag:observe_feu / flag:sauve_brasier ; test aff:ruse>=16 / aff:curiosite>=18 sinon t6_mort_reine
+* audacieux | Lui arracher la torche avec {capa} avant qu'elle touche la ville. -> t6_05_combat ; aff courage+2 ; si famille:force / famille:mouvement ; compte affront+1 ; flag reine_torche ; test aff:courage>=14 / aff:survie>=16 sinon t6_mort_reine ; blessure mains_brulees Mains brûlées :: La torche de la Reine t'a brûlé les paumes jusqu'à l'os. Tu ne fermes plus complètement les mains.
+* compatissant | Apaiser sa douleur avec {capa}, assez pour qu'elle t'écoute. -> t6_05_paix ; aff compassion+2 ; si famille:soin / famille:esprit / famille:parole ; compte epargne+1 ; flag reine_apaisee ; test aff:compassion>=14 / aff:curiosite>=16 sinon t6_mort_reine
+* rusé | Étouffer la flamme de sa torche avec {capa}. -> t6_05_eau ; aff ruse+2 ; si famille:element / famille:ombre ; flag torche_etouffee ; test aff:ruse>=12 / aff:curiosite>=14 sinon t6_mort_reine
 * cruel | Allumer le feu toi-même, et la jeter dedans. -> t6_05_flamme ; aff cruaute+3 ambition+1
 * prudent | Laisser la ville brûler une dernière fois, et tuer la Reine pendant qu'elle pleure. -> t6_05_combat ; aff survie+2 cruaute+1 ; test aff:survie>=18 / aff:cruaute>=14 sinon t6_mort_reine
 
@@ -76,7 +88,9 @@ Le matin, la ville renaît. Pour la trois cent treizième fois.
 === t6_05_paix
 @lieu brasier_palais
 @journal Ysmé | Tu as convaincu la Reine de laisser mourir sa ville.
-« Ysmé », dis-tu.
+?flag:reine_apaisee :: Ton Aspect touche sa douleur, très doucement, comme on touche une brûlure. Elle tressaille. Pour la première fois depuis des siècles, elle a un peu moins mal. Assez pour écouter.
+?flag:memoire_aurel :: « Ysmé », dis-tu.
+?!flag:memoire_aurel :: Tu ne connais pas son nom. Tu lui demandes. Elle met longtemps à s'en souvenir. « Ysmé », dit-elle enfin, comme on ramasse un objet tombé il y a très longtemps.
 La torche tremble. La Reine te regarde comme si tu venais de la frapper. Personne n'a prononcé ce nom depuis que le premier feu a pris.
 Tu lui parles longtemps. De la ville qui a le droit de mourir. Des gens qui ont le droit de finir. D'elle, qui a le droit de se reposer. Elle pleure. Elle pleure sans flammes, pour la première fois.
 Puis elle pose la torche sur la pierre, et elle s'assoit, et la nuit tombe sans incendie. Au matin, la ville ne renaît pas. Elle est vieille, poussiéreuse, vide. Morte. Libre.
@@ -86,6 +100,7 @@ Puis elle pose la torche sur la pierre, et elle s'assoit, et la nuit tombe sans 
 === t6_05_combat
 @lieu brasier_palais
 @journal Le combat de braise | Tu as abattu la Reine-Bûcher.
+?flag:reine_torche :: Tu bondis avant qu'elle abaisse la torche. Ta main se referme sur le bois, et le feu te mord jusqu'à l'os. Tu ne lâches pas. La torche est à toi. La Reine hurle.
 Le combat embrase la terrasse. La Reine se bat comme une forêt en feu, et chaque coup que tu portes s'enfonce dans une chaleur qui te dévore les mains.
 {capa} te répond. Ton Aspect se tend, s'étire, se dépasse. Au moment où la torche s'abaisse vers la ville, ton coup atteint la Reine au cœur. Elle tombe à genoux. La torche roule sur la pierre et s'éteint.
 « Enfin », murmure-t-elle. Et elle se défait en cendres froides.
@@ -96,7 +111,8 @@ Le combat embrase la terrasse. La Reine se bat comme une forêt en feu, et chaqu
 === t6_05_eau
 @lieu brasier_palais
 @journal L'eau des canaux | Tu as éteint le feu avant qu'il ne prenne.
-Tu as passé des nuits entières dans les canaux. Tu sais où ils passent sous le palais. Tu as ouvert les vannes avant de monter.
+?!flag:torche_etouffee :: Tu as passé des nuits entières dans les canaux. Tu sais où ils passent sous le palais. Tu as ouvert les vannes avant de monter.
+?flag:torche_etouffee :: Tu n'as pas besoin des canaux. Ton Aspect se referme sur la flamme de sa torche comme une main sur une bougie.
 Au moment où la Reine abaisse la torche, l'eau jaillit des fontaines de la terrasse, des gouttières, des fissures. La torche s'éteint dans un sifflement. La Reine regarde sa main vide, incrédule.
 Sans le feu, elle n'est plus rien qu'une femme fatiguée. La nuit passe. Le feu ne vient pas. Au matin, la ville ne renaît pas, parce qu'elle n'est jamais morte. La boucle n'a plus de raison d'être.
 [[La boucle est brisée. Le Troisième Cauchemar est accompli.]]

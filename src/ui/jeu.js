@@ -43,6 +43,7 @@ function ecrire(paragraphes, fin) {
     const m = t.match(/^\[\[([\s\S]*)\]\]$/);
     if (m) { cls = 'sort'; contenu = m[1].trim(); }
     else if (t.startsWith('> ')) { cls = 'joueur'; contenu = t.slice(2); }
+    else if (t.startsWith('!! ')) { cls = 'alerte'; contenu = '⛓ ' + t.slice(3); }
     const p = el('p', cls); zone.appendChild(p); return { p, contenu };
   });
   let bi = 0, ci = 0, fini = false, h = null;
@@ -94,12 +95,12 @@ function bouton(txt, ton, fn, opts = {}) {
 /* Icônes discrètes d'un choix : combat, Aspect, Défaut ou blessure qui bloque.
    Elles ne disent jamais si le choix est le bon. */
 const ATOMES_ASPECT = ['famille', 'aspect', 'atag', 'nature'];
-function iconesChoix(sc, c, bloque) {
+function iconesChoix(sc, c, bloqueCond) {
   const l = [];
   if (sc.combat) l.push(['⚔', 'Combat']);
   if (atomesCond(c.si).some(a => ATOMES_ASPECT.includes(a.type))) l.push(['✦', 'Ton Aspect']);
-  if (bloque) {
-    const t = atomesCond(c.bloque.cond).map(a => a.type);
+  if (bloqueCond) {
+    const t = atomesCond(bloqueCond).map(a => a.type);
     if (t.includes('defaut') || t.includes('dtag')) l.push(['⛓', 'Ton Défaut']);
     else if (t.includes('blessure')) l.push(['🩸', 'Une blessure']);
   }
@@ -117,7 +118,7 @@ export function afficherScene(animer = true) {
   if (!sc) return;
   const pages = ctx.moteur.pages(G, sc);
   const p = clamp(G.page || 0, 0, pages.length - 1);
-  const paras = (p === 0 && G.choixPrecedent ? ['> ' + G.choixPrecedent] : []).concat(pages[p]);
+  const paras = (p === 0 && G.choixPrecedent ? ['> ' + G.choixPrecedent] : []).concat(p === 0 ? (G.alertes || []).map(a => '!! ' + a) : [], pages[p]);
   $('pagination').textContent = pages.length > 1 ? 'Page ' + (p + 1) + ' / ' + pages.length : '';
   $('scene').scrollTop = 0;
   ecrire(paras, () => {
@@ -136,7 +137,7 @@ function afficherChoix(sc) {
   if (sc.special === 'jalon') { bouton('Voir le bilan', 'special', () => Bilan.jalon(tx(sc.specialArg), sc.suite)); return montrerChoix(); }
   if (sc.special === 'fin') { bouton('Voir la fin', 'special', () => Bilan.fin(tx(sc.specialArg))); return montrerChoix(); }
   const aff = ctx.moteur.choixAffiches(G, sc);
-  aff.forEach(({ c, bloque }) => bouton(tx(c.texte), TONS.includes(c.ton) ? c.ton : 'prudent', () => jouerChoix(c), { bloque, icones: iconesChoix(sc, c, bloque) }));
+  aff.forEach(({ c, bloque, bloqueCond }) => bouton(tx(c.texte), TONS.includes(c.ton) ? c.ton : 'prudent', () => jouerChoix(c), { bloque, icones: iconesChoix(sc, c, bloqueCond) }));
   if (!aff.some(x => !x.bloque)) bouton('Continuer', 'special', () => aller(ctx.moteur.suiteParDefaut(sc)));
   montrerChoix();
 }
