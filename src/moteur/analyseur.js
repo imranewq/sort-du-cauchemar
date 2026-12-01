@@ -98,7 +98,7 @@ function analyserFichier(fichier, texte, scenes, pools, erreurs) {
       for (const sg of segs) {
         const t = sg.trim();
         if (!t) continue;
-        if (t.startsWith('si ')) { ch.si = t.slice(3).trim(); verifCond(ch.si, err); }
+        if (t.startsWith('si ')) { if (ch.si) err('deux « si » dans un même choix : les combiner avec « & »'); ch.si = t.slice(3).trim(); verifCond(ch.si, err); }
         else if (t.startsWith('bloque ')) {
           // bloque condition :: raison   (choix affiché grisé, avec la raison)
           const k2 = t.indexOf(' :: ');

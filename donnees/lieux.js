@@ -56,6 +56,14 @@ export const LIEUX = {
   vau_remparts:   { nom: 'Le Cordon des Remparts', monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'pluie', x: 330, y: 80 },
   vau_cathedrale: { nom: 'La Cathédrale Saint-Gilles', monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'temple', x: 220, y: 70 },
   vau_ossuaire:   { nom: "L'Ossuaire Noyé", monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'ossuaire', x: 220, y: 270 },
+  // Premier Cauchemar : le Monastère des Cloches Muettes
+  clo_cellule:    { nom: 'Les Cellules des Novices', monde: 'cauchemar1', groupe: 'cloches', amb: 'interieur', x: 120, y: 220 },
+  clo_cloitre:    { nom: 'Le Cloître Muet', monde: 'cauchemar1', groupe: 'cloches', amb: 'falaise', x: 200, y: 170 },
+  clo_refectoire: { nom: 'Le Réfectoire', monde: 'cauchemar1', groupe: 'cloches', amb: 'interieur', x: 280, y: 215 },
+  clo_recluserie: { nom: 'La Recluserie', monde: 'cauchemar1', groupe: 'cloches', amb: 'interieur', x: 80, y: 130 },
+  clo_falaise:    { nom: "L'Escalier de la Falaise", monde: 'cauchemar1', groupe: 'cloches', amb: 'falaise', x: 330, y: 260 },
+  clo_grottes:    { nom: 'Les Grottes des Battants', monde: 'cauchemar1', groupe: 'cloches', amb: 'ossuaire', x: 330, y: 120 },
+  clo_clocher:    { nom: 'Le Clocher de la Cloche Mère', monde: 'cauchemar1', groupe: 'cloches', amb: 'temple', x: 200, y: 60 },
   // Royaume des Rêves
   rivage_oublie:  { nom: 'Le Rivage Oublié', monde: 'reves', amb: 'mer_noire', x: 90, y: 215 },
   labyrinthe:     { nom: 'Le Labyrinthe de Corail', monde: 'reves', amb: 'brume', x: 140, y: 170 },
