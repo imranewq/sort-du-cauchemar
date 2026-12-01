@@ -1,37 +1,134 @@
-# Réserve « col » : le Col des Mille Lames (Premier Cauchemar)
+# =====================================================================
+# RÉSERVE « col » : les journées de la forteresse assiégée
+# 8 tirés par partie (3 + 3 + 2). Ambiance : froid, faim, peur, neige.
+# =====================================================================
 
 === ev_col_ration
 @pool col
-@lieu ?
-@journal La ration volée | Quelqu'un a volé la ration d'un vieil esclave.
-Au matin, une rumeur court dans le dortoir : quelqu'un a volé la ration de pain d'un vieil esclave malade. Sans pain, il ne passera pas la semaine. Tout le monde regarde ses pieds. Toi, tu as vu qui l'a pris : un garçon maigre, à peine plus âgé que toi, qui serre quelque chose contre son ventre.
+@lieu col_forteresse
+@journal La ration volée | Un vieil esclave n'a plus de pain.
+À la distribution du soir, un vieil esclave reste les mains vides. Sa ration de pain noir, gros comme un poing, a disparu pendant qu'il portait son dernier seau. Il cherche dans la paille, à quatre pattes, sous les yeux des autres. Personne ne l'aide.
+Tu sais qui l'a prise. Tu l'as vu faire : un jeune esclave aux yeux vifs, qui mange déjà, dans le coin de l'écurie, le dos tourné, très vite, comme un chien.
+Le vieux renonce. Il s'assoit contre le mur, les bras autour des genoux. Il a l'air de quelqu'un qui vient de comprendre combien de jours il lui reste.
 * compatissant | Partager ta propre ration avec le vieil homme. -> @retour ; aff compassion+2 ; flag partage_pain
-* audacieux | Obliger le voleur à rendre le pain, devant tout le monde. -> @retour ; aff courage+1 loyaute+1
-* rusé | Ne rien dire, mais garder l'information. Elle pourra servir. -> @retour ; aff ruse+2
-* cruel | Prendre le pain au voleur, et le garder pour toi. -> @retour ; aff cruaute+2 survie+1
+* audacieux | Obliger le voleur à rendre le pain, devant tout le monde. -> @retour ; aff courage+1 loyaute+1 ; flag ev_col_voleur_puni
+* rusé | Ne rien dire, mais garder l'information. Elle pourra servir. -> @retour ; aff ruse+2 ; flag ev_col_voleur_su
+* cruel | Prendre le pain au voleur, et le garder pour toi. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1
 
 === ev_col_soldat
 @pool col
 @lieu col_remparts
-@journal Le soldat qui chante | Un soldat t'a parlé du monde d'avant.
-Pendant ta corvée sur les remparts, un jeune soldat te fait signe d'approcher. Il a le visage gelé et les yeux d'un gamin. Il fredonne une chanson dans une langue que tu ne connais pas, puis te demande, à voix basse, si tu sais à quoi ressemblait le pays avant la tempête.
-« Moi non plus », dit-il. « Mais je m'en souviens quand même. C'est bizarre, non ? »
-* compatissant | Lui demander de te chanter la chanson en entier. -> @retour ; aff compassion+1 curiosite+1 ; rel Soldat+10 allié "Un jeune soldat qui chante des chansons d'un pays oublié."
+@journal La chanson du rempart | Un jeune soldat chantait pour ne pas dormir.
+Sur le chemin de ronde, en portant de l'eau aux sentinelles, tu passes devant un soldat qui chante. Très bas, pour lui-même, une chanson de montagne sur un berger et une étoile. Il a seize ans, peut-être. Il a les lèvres bleues et la lance posée contre le créneau.
+Il s'arrête quand il te voit, gêné. Puis il hausse les épaules. « C'est pour ne pas dormir », dit-il. « Ceux qui dorment sur le rempart, la tempête les prend. On les retrouve au matin, debout, gelés, les yeux ouverts. »
+Il regarde la tempête. « Mon grand-père était soldat ici. Il disait que l'ancien commandant n'est jamais vraiment parti. »
+* compatissant | Lui demander de te chanter la chanson en entier. -> @retour ; aff compassion+1 curiosite+1 ; rel Soldat+10 allié "Un jeune soldat du rempart. Il t'a chanté une chanson de berger."
 * rusé | Lui demander ce qu'il sait de la crypte et de l'ancien commandant. -> @retour ; aff curiosite+2 ; flag legende
 * prudent | Hocher la tête et repartir. Les soldats qui parlent aux esclaves finissent mal. -> @retour ; aff survie+2
 
 === ev_col_loup
 @pool col
-@lieu col_sentier
+@lieu col_forteresse
 @journal Le louveteau | Un petit loup de givre blessé dans la neige.
-En allant chercher de la neige propre pour les citernes, tu trouves derrière un rocher un loup de givre minuscule, à peine plus gros qu'un chat, une patte brisée. Il te regarde avec ses yeux en grappe. Il ne grogne pas. Il attend.
-* compatissant | Lui attacher la patte avec un chiffon et le laisser partir. -> @retour ; aff compassion+2 curiosite+1 ; flag louveteau
-* cruel | Le tuer. Les petits deviennent grands. -> @retour ; aff cruaute+2 survie+1 ; eclat Éclat de Louveteau :: Un minuscule fragment d'âme, glacé.
+Derrière les écuries, dans un tas de neige sale, quelque chose gémit. Un louveteau. Un petit loup de givre, pas plus gros qu'un chat, avec une fourrure blanche qui crisse et des yeux en grappe qui ne voient presque rien encore. Sa patte arrière est cassée. Il a dû tomber du mur pendant l'attaque, et les autres l'ont laissé.
+Il te regarde. Il ne grogne pas. Il tremble.
+Les petits deviennent grands. Les grands passent les murs et mangent les gens. Tout le monde dans la forteresse le sait.
+* compatissant | Lui attacher la patte avec un chiffon et le laisser partir par la brèche du mur sud. -> @retour ; aff compassion+2 curiosite+1 ; flag louveteau
+* cruel | Le tuer. Les petits deviennent grands. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1 ; eclat Éclat de Louveteau :: Un minuscule fragment d'âme, froid, qui ressemble à un regret.
 * prudent | Le laisser là et t'éloigner. La nature fera son travail. -> @retour ; aff survie+1
-* rusé | Le ramener discrètement au dortoir et l'apprivoiser. -> @retour ; aff ruse+1 curiosite+2 ; test aff:curiosite>=4 / aff:compassion>=5 sinon ev_col_loup_morsure ; flag louveteau
+* rusé | Le ramener discrètement au dortoir et l'apprivoiser. -> @retour ; aff ruse+1 curiosite+2 ; test aff:curiosite>=4 / aff:compassion>=5 sinon ev_col_loup_morsure ; flag louveteau ; echo Louveteau de givre (fragment) :: L'écho d'un petit loup blanc aux yeux en grappe. Il ne grandira qu'avec toi.
 
 === ev_col_loup_morsure
 @lieu col_forteresse
 @journal La morsure | Le louveteau t'a mordu{|e} et s'est enfui.
-Le louveteau te mord la main jusqu'à l'os au moment où tu passes la porte du dortoir, puis file dans la nuit. La morsure ne saigne pas. Elle gèle. Pendant trois jours, tu ne sens plus tes doigts.
-* prudent | Continuer. -> @retour ; aff survie+1
+@effets blessure morsure_louveteau Morsure de louveteau :: De petites dents en aiguilles, profondes, dans le gras de la main. La plaie ne saigne pas. Elle gèle.
+Le louveteau te mord la main jusqu'à l'os au moment où tu passes la porte du dortoir, puis file dans la nuit, en boitant, vers la brèche du mur sud.
+La morsure ne saigne pas. Elle gèle. Ta main reste froide toute la nuit, et au matin, il y a autour des petits trous une étoile de givre qui ne fond pas.
+* prudent | Serrer la main sous ton aisselle et attendre que ça passe. -> @retour ; aff survie+1
+
+=== ev_col_cheval
+@pool col
+@lieu col_forteresse
+@journal Le dernier cheval | Il ne restait qu'un cheval dans les écuries.
+Dans l'écurie des officiers, il reste un cheval. Un seul, une jument grise, si maigre qu'on voit ses côtes à travers la couverture. Elle ne tient plus debout. Elle est couchée sur la paille, et elle respire mal.
+Un soldat entre avec une hache. Il a l'ordre du commandant : de la viande pour la garnison. Il hésite devant la jument. Elle le regarde. Il ne peut pas.
+Il te tend la hache. « Toi. T'es esclave. T'as l'habitude des sales boulots. »
+* cruel | Prendre la hache, et le faire. Vite et proprement. -> @retour ; aff cruaute+1 survie+2 ; flag ev_col_jument_tuee
+* compatissant | Prendre la hache, mais d'abord t'asseoir à côté d'elle et lui parler, jusqu'à ce qu'elle ferme les yeux. -> @retour ; aff compassion+2 survie+1 ; flag ev_col_jument_tuee
+* audacieux | Refuser. Lui rendre sa hache. Qu'il le fasse lui-même. -> @retour ; aff courage+1 ; rel Brann-5 "Un jeune soldat de la garnison. Tu lui as rendu sa hache."
+
+=== ev_col_corbeau
+@pool col
+@lieu col_remparts
+@journal Le corbeau | Un oiseau est venu de la vallée.
+Un corbeau se pose sur le créneau, devant toi. Un vrai corbeau, noir, luisant, ébouriffé par le vent. Il vient d'en bas, de la vallée, de là où il n'y a pas de tempête. Il a un petit tube de cuir attaché à la patte.
+Un message. Pour le commandant, sans doute. De quelqu'un, en bas, qui sait que le fort est assiégé.
+Le corbeau te regarde, la tête penchée. Il attend que quelqu'un prenne le tube. Personne d'autre n'est sur cette portion du rempart.
+* rusé | Ouvrir le tube et lire le message avant de le porter. -> @retour ; aff ruse+1 curiosite+2 ; flag ev_col_message_lu
+* prudent | Porter le corbeau au commandant sans rien ouvrir. -> @retour ; aff loyaute+2 ; rel Vael+5 "Le commandant. Tu lui as porté un message de la vallée."
+* cruel | Tordre le cou du corbeau et garder la viande. Personne ne saura. -> @retour ; aff cruaute+1 survie+2 ; compte cruaute+1
+
+=== ev_col_gele
+@pool col
+@lieu col_remparts
+@journal Le guetteur gelé | Il s'était endormi sur le rempart.
+Au matin, sur le rempart nord, un soldat est debout contre un créneau, les yeux ouverts, la lance à la main. Il ne bouge pas. Il ne bougera plus. Il s'est endormi pendant sa garde, et la tempête l'a pris debout, couvert de givre comme d'un manteau.
+Ses bottes sont en bon cuir, doublées de fourrure. Les tiennes sont des bandes de cuir enroulées autour de tes pieds. Tu ne sens plus tes orteils depuis deux jours.
+Autour de toi, personne. Le sergent est en bas, dans la cour.
+* cruel | Prendre ses bottes. Il n'en a plus besoin. -> @retour ; aff survie+2 cruaute+1 ; flag ev_col_bottes ; souvenir Bottes du guetteur :: Des bottes de soldat doublées de fourrure. Tant que tu les portes, tes pieds ne gèlent pas.
+* compatissant | Lui fermer les yeux, avec ton pouce, et prévenir les autres. -> @retour ; aff compassion+2 loyaute+1
+* prudent | Ne rien toucher. Les morts du rempart appartiennent à la tempête. -> @retour ; aff survie+1 ; compte peur+1
+
+=== ev_col_rixe
+@pool col
+@lieu col_forteresse
+@combat
+@journal La couverture | Deux hommes de Hask voulaient ta couverture.
+Dans le dortoir, la nuit, deux hommes te secouent. Pas des esclaves : deux soldats de Hask, qui ont bu et qui ont froid. L'un d'eux tire sur ta couverture. L'autre tient une torche.
+« Donne », dit le premier. « T'en auras plus besoin, de toute façon. Le commandant cherche une offrande. »
+Autour de toi, les esclaves font semblant de dormir. La couverture, c'est la différence entre se réveiller et ne pas se réveiller.
+* audacieux | Frapper celui qui tire, au nez, de toutes tes forces. -> ev_col_rixe_fin ; aff courage+2 ; compte affront+1 ; flag ev_col_rixe_coup ; test aff:courage>=5 / aff:cruaute>=5 sinon ev_col_rixe_coups
+* rusé | Lui dire que le sergent Hask cherche justement les deux soldats qui ont volé du vin. -> ev_col_rixe_fin ; aff ruse+2 ; compte mensonge+1 ; flag ev_col_rixe_ruse ; test aff:ruse>=5 sinon ev_col_rixe_coups
+* prudent | Leur laisser la couverture. -> @retour ; aff survie+1 ; compte recul+1 ; blessure froid_nuit Engelures :: Une nuit sans couverture a laissé tes pieds et tes oreilles rouges, gonflés, brûlants.
+* compatissant | Réveiller tout le dortoir d'un cri. Trente esclaves contre deux ivrognes. -> ev_col_rixe_fin ; aff loyaute+2 courage+1 ; flag ev_col_rixe_dortoir ; test aff:loyaute>=4 / aff:compassion>=7 sinon ev_col_rixe_coups
+
+=== ev_col_rixe_fin
+@lieu col_forteresse
+@journal La couverture gardée | Ils sont repartis sans rien.
+?flag:ev_col_rixe_coup :: Ton poing trouve son nez. Il recule en jurant, le sang plein la bouche. L'autre lève la torche, hésite, et l'emmène dehors en le traînant par le col.
+?flag:ev_col_rixe_ruse :: Ils se regardent. Ils ont volé du vin, bien sûr. Tous les soldats volent du vin. Ils lâchent la couverture et sortent, en se disputant à voix basse.
+?flag:ev_col_rixe_dortoir :: Tu cries. Une seconde, rien. Puis trente silhouettes se lèvent dans le noir, en même temps, sans un mot. Les deux soldats reculent jusqu'à la porte. Ils ne reviennent pas.
+Tu te recouches. La couverture est chaude. Tes mains tremblent jusqu'à l'aube.
+* prudent | Dormir. -> @retour ; aff survie+1
+
+=== ev_col_rixe_coups
+@lieu col_forteresse
+@journal Les coups de botte | Ils ont pris la couverture, et un peu plus.
+@effets blessure cotes_bottes Côtes enfoncées :: Des coups de botte dans le flanc. Une côte, peut-être deux, ont cédé. Tu respires à petits coups.
+Ils sont deux, et ils sont soldats. Le premier coup de botte te plie en deux. Le deuxième te jette contre le mur. Ils prennent la couverture, et ta ration de demain, et ils s'en vont en riant.
+Tu restes contre le mur jusqu'au matin, roulé{|e} en boule, sans couverture. Quelqu'un, dans le noir, vient s'allonger contre toi, sans un mot, pour te tenir chaud.
+* prudent | Serrer les dents. -> @retour ; aff survie+2
+
+=== ev_col_odo
+@pool col
+@condpool !flag:odo_mort & !flag:col_appat_fait
+@lieu col_forteresse
+@journal Le vieil Odo | Il avait été soldat, autrefois.
+Pendant la pause, le vieil Odo s'assoit près de toi, sur un seau renversé. Il frotte ses mains déformées. Puis, sans que tu demandes rien, il parle.
+« J'ai été soldat ici. Avant. Quand j'avais ton âge. Le vieux commandant, le grand-père de Vael. La nuit la plus longue, il m'a choisi. Pour le rite. » Il rit, un petit rire sec. « Je me suis enfui. La veille. J'ai couru dans la tempête. Ils m'ont rattrapé au bout de trois jours, et ils m'ont mis la chaîne. Ils ont pris quelqu'un d'autre pour le rite. »
+Il regarde la crypte, au fond de la cour. « Cinquante ans que je porte de l'eau. Cinquante ans que je pense à celui qu'ils ont pris à ma place. »
+* compatissant | Lui demander qui c'était. -> @retour ; aff compassion+2 ; rel Odo+10 allié "Le vieil esclave. Il t'a raconté sa fuite, il y a cinquante ans." ; flag ev_col_odo_histoire
+* audacieux | Lui demander ce qu'il a vu dans la tempête, ces trois jours-là. -> @retour ; aff curiosite+2 ; flag legende ; flag ev_col_odo_tempete
+* prudent | Ne rien dire, et rester assis à côté de lui. -> @retour ; aff loyaute+1 ; rel Odo+5
+
+=== ev_col_mira
+@pool col
+@condpool flag:mira_amie & !flag:col_appat_fait & !flag:col_denonce_mira
+@lieu col_forteresse
+@journal Le dessin de Mira | Elle dessinait dans la neige.
+Mira est accroupie dans un coin de la cour, avec un bâton. Elle dessine dans la neige. Elle ne parle jamais, mais elle dessine, tout le temps, partout où il y a de la neige propre.
+Tu t'approches. C'est la forteresse, vue d'en haut, avec ses tours. Et autour, la tempête, en spirale. Et dans la tempête, une grande silhouette avec une couronne. Et dans la cour, des petites silhouettes, en rond, qui se tiennent par la main.
+Elle a dessiné une chaîne entre leurs mains.
+Elle lève les yeux vers toi. Elle pointe une des petites silhouettes, puis toi. Puis elle efface tout, d'un revers de manche, et elle s'en va.
+* compatissant | La rattraper, et lui demander de te redessiner la chaîne. -> @retour ; aff compassion+2 curiosite+1 ; flag legende ; rel Mira+10 allié "Une enfant esclave. Elle t'a montré un dessin dans la neige."
+* prudent | Mémoriser le dessin, avant que la neige l'efface tout à fait. -> @retour ; aff curiosite+1 survie+1 ; flag legende

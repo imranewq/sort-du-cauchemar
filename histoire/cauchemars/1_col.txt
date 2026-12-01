@@ -1,91 +1,153 @@
 # =====================================================================
-# PREMIER CAUCHEMAR A : LE COL DES MILLE LAMES
-# Montagne enneigée, forteresse assiégée, le Seigneur Pâle.
+# PREMIER CAUCHEMAR A : LE COL DES MILLE LAMES (version longue, étape 2)
+# Une forteresse de montagne, l'hiver qui assiège, le Seigneur Pâle.
+# Rôle : porteur{|se} d'eau, esclave. Épreuve : survivre jusqu'à la fin
+# du siège. Quatre jours jusqu'à la Nuit la Plus Longue.
+# Réserve d'événements : « col ».
+# Secret : la fresque de la crypte et la Lame Funéraire (secret_col).
+# Fin définitive : « La Garde Éternelle » (le héros reste).
 # =====================================================================
+
+# ---------------------------------------------------------------------
+# PREMIER JOUR
+# ---------------------------------------------------------------------
 
 === col_01
 @lieu col_forteresse
 @acte acte1
 @effets decouvre col_forteresse ; flag cauchemar_col
 @journal Le Col des Mille Lames | Le Sort t'a jeté{|e} dans une forteresse de montagne assiégée par l'hiver.
-Le froid te réveille avant la voix. Un froid qui mord à travers des vêtements qui ne sont pas les tiens, sur un corps qui n'est pas tout à fait le tien non plus : plus maigre, plus marqué, avec un anneau de fer autour de la cheville.
+Le froid te réveille avant la voix.
+Un froid qui mord à travers des vêtements qui ne sont pas les tiens, une tunique de laine grise râpée jusqu'à la trame, des bandes de cuir enroulées autour des pieds en guise de bottes. Un froid qui mord un corps qui n'est pas tout à fait le tien non plus : plus maigre, plus dur, couvert de vieux bleus et de cals, avec un anneau de fer autour de la cheville gauche, relié à rien. Une chaîne coupée, qui traîne derrière toi dans la neige comme une queue.
+Tu es debout. Tu t'es endormi{|e} debout, appuyé{|e} contre un mur de pierre noire, un seau vide à la main.
+---
 [[Bienvenue dans ton Premier Cauchemar, candidat.]]
-[[Rôle : Porteur d'eau de la Forteresse du Col.]]
-[[Épreuve : survis jusqu'à la fin du siège.]]
-Autour de toi, une cour pavée de glace, des remparts noirs, des soldats en manteaux de fourrure qui ne te regardent pas. Au-delà des murs, une tempête qui ne s'arrête jamais tout à fait. Et quelque part dans la tempête, quelque chose qui hurle, très loin, d'une voix trop longue pour une gorge de loup.
-Un vieil esclave aux mains déformées pose un seau vide à tes pieds. « Tu as dormi debout, petit{|e}. Ici, ça s'appelle mourir lentement. Remue-toi. »
-* rusé | Examiner ta chaîne et la serrure de l'anneau. Tout se crochète, un jour. -> col_02 ; aff curiosite+1 ruse+1 ; flag serrure
-* compatissant | Demander son nom au vieil homme et le remercier. -> col_02 ; aff compassion+1 loyaute+1 ; flag odo_nom ; rel Odo+15 allié "Vieil esclave de la forteresse. Il en a trop vu."
-* prudent | Prendre le seau et observer les soldats en silence. Qui commande ? Qui frappe ? -> col_02 ; aff survie+2 ; flag observe_garnison
-* audacieux | Repérer qui a du pouvoir dans cette forteresse, et comment s'en approcher. -> col_02 ; aff ambition+2 curiosite+2 ; flag observe_garnison
+[[Ton rôle : porteur{|se} d'eau de la Forteresse du Col.]]
+[[Ton épreuve : survivre jusqu'à la fin du siège.]]
+La voix se tait. Le vent, non.
+Autour de toi, une cour pavée de glace, entourée de remparts si hauts qu'ils cachent la moitié du ciel. Des tours carrées aux toits de lauze. Des soldats en manteaux de fourrure qui marchent sur les chemins de ronde, la tête rentrée dans les épaules, sans te regarder. Au centre de la cour, une citerne couverte, et une file de silhouettes grises comme toi, des seaux à la main, qui attendent leur tour en tapant des pieds.
+---
+Au-delà des murs, il n'y a que la montagne. Des pics blancs, des falaises, des glaciers bleus. Et sur le col, à l'est et à l'ouest, une tempête. Elle ne bouge pas. Elle tourne sur elle-même, comme un mur de neige vivant, de part et d'autre de la forteresse, et elle ne s'approche ni ne s'éloigne. Elle attend.
+Dans le vent, quelque chose siffle. Pas un loup, pas une bourrasque. Une note longue, aiguë, qui ressemble à une lame qu'on tirerait lentement de son fourreau.
+Un vieil esclave aux mains déformées par le froid pose un deuxième seau à tes pieds. Il a une barbe blanche gelée, des yeux bleus très pâles, et le dos courbé de quelqu'un qui a porté des seaux toute sa vie.
+« Tu as dormi debout, petit{|e}. Ici, ça s'appelle mourir lentement. » Il te regarde mieux. « Tu as l'air d'avoir vu un fantôme. Remue-toi. Le sergent arrive, et il n'aime pas les fantômes. »
+* rusé | Examiner ta chaîne coupée et l'anneau de ta cheville. Tout se crochète, un jour. -> col_02 ; aff curiosite+1 ruse+1 ; flag serrure
+* compatissant | Demander son nom au vieil homme, et le remercier. -> col_02 ; aff compassion+1 loyaute+1 ; flag odo_nom ; rel Odo+15 allié "Vieil esclave de la forteresse. Il en a trop vu."
+* prudent | Prendre les deux seaux et observer les soldats en silence. Qui commande ? Qui frappe ? -> col_02 ; aff survie+2 ; flag observe_garnison
+* audacieux | Regarder la tempête en face, longtemps, et chercher d'où vient ce sifflement. -> col_02 ; aff courage+1 curiosite+2 ; flag col_regarde_tempete
 
 === col_02
 @lieu col_forteresse
 @journal Le sergent Hask | La cruauté a un nom dans cette forteresse.
-?flag:odo_nom :: « Odo », t'a dit le vieil homme. « Retiens-le si tu veux. Ici, les noms ne servent pas longtemps. »
-?flag:observe_garnison :: En une heure d'observation, tu as compris l'essentiel : le commandant Vael ne descend jamais dans la cour, et c'est le sergent Hask qui tient les esclaves. Hask porte un couteau à la ceinture et un sourire qui ne sert qu'à lui.
-Tu portes ton premier seau jusqu'aux citernes quand le bruit éclate. Hask a attrapé une gamine par les cheveux. Elle a renversé de l'eau sur ses bottes. Elle a peut-être neuf ans et elle ne pleure même pas, ce qui est pire que tout.
-« Mira », murmure Odo à côté de toi. « Laisse. On ne peut rien. »
-Hask lève le bras. Les autres esclaves regardent leurs pieds. Les soldats regardent ailleurs. Le monde entier a décidé de ne pas voir.
-* audacieux | T'interposer entre Hask et la gamine. -> col_02b ; aff courage+2 compassion+1 ; rel Mira+20 allié "Une enfant esclave que tu as protégée." ; flag mira_amie
-* rusé | Renverser ton seau sur les marches glacées pour faire tomber Hask, et lui voler son couteau dans la confusion. -> col_03 ; aff ruse+2 ; flag couteau ; flag mira_amie ; rel Mira+10 allié "Elle a vu ce que tu as fait."
-* prudent | Écouter Odo. Baisser les yeux. Survivre. -> col_03 ; aff survie+2 ; rel Odo+5
-* cruel | Signaler à Hask que la gamine vole aussi de la nourriture. Il t'en sera reconnaissant. -> col_03 ; aff cruaute+2 ambition+1 ; rel Hask+15 rival "Le sergent des esclaves. Il te trouve utile." ; rel Mira-20 ennemi "Elle sait que tu l'as vendue." ; compte mensonge+1
+?flag:odo_nom :: « Odo », t'a dit le vieil homme, surpris qu'on le lui demande. « Retiens-le si tu veux. Ici, les noms ne servent pas longtemps. »
+?flag:observe_garnison :: En une heure, tu as compris l'essentiel. Le commandant ne descend jamais dans la cour. Ses ordres passent par un sergent, Hask, qui tient les esclaves comme on tient des chiens : avec un fouet, une voix, et la certitude qu'on ne le mordra pas.
+?flag:serrure :: L'anneau à ta cheville est vieux, rouillé, fermé par un rivet et pas par une serrure. Mais la chaîne a été coupée net, au ciseau. Quelqu'un t'a détaché{|e} d'autre chose, ou d'autre quelqu'un. Tu ne sais pas qui.
+?flag:col_regarde_tempete :: Plus tu regardes la tempête, plus tu crois y voir des formes. Des silhouettes, très grandes, debout dans la neige, immobiles. Puis le vent tourne, et il n'y a plus rien. Le vieil homme te tire par la manche. « Regarde pas trop. Elle te regarde aussi. »
+Tu portes ton premier seau jusqu'aux cuisines, puis ton deuxième, puis tu perds le compte. L'eau gèle en surface pendant le trajet. Tes mains brûlent, puis ne sentent plus rien. Les autres esclaves ne parlent pas. Ils économisent leur souffle comme on économise du pain.
+---
+C'est près de la citerne que le bruit éclate.
+Un homme large comme une porte, au visage rougi par le froid et le vin, a attrapé une gamine par les cheveux. Il porte un manteau de sergent, un fouet enroulé autour du poing, et à la ceinture un couteau à manche d'os. La gamine a renversé de l'eau sur ses bottes. L'eau a gelé tout de suite, en plaques blanches sur le cuir.
+Elle a peut-être neuf ans. Elle ne pleure pas. Elle a les yeux fixés sur un point invisible, très loin, comme si elle n'était déjà plus là.
+« Mira », murmure le vieil homme à côté de toi. « Laisse. On ne peut rien. Il l'a déjà fait. Il le refera. »
+Hask lève le bras. Les autres esclaves regardent leurs pieds. Les soldats, sur les remparts, regardent la tempête. Le monde entier a décidé de ne pas voir.
+* audacieux | T'interposer entre Hask et la gamine. -> col_02b ; aff courage+2 compassion+1 ; rel Mira+20 allié "Une enfant esclave que tu as protégée." ; flag mira_amie ; compte affront+1
+* rusé | Renverser ton seau sur les marches glacées pour le faire tomber, et lui voler son couteau dans la confusion. -> col_02c ; aff ruse+2 ; flag couteau ; flag mira_amie ; rel Mira+10 allié "Une enfant esclave. Elle a vu ce que tu as fait." ; test aff:ruse>=3 / aff:curiosite>=4 sinon col_02b
+* prudent | Écouter le vieil homme. Baisser les yeux. Survivre. -> col_02c ; aff survie+2 ; flag col_baisse_yeux ; rel Odo+5 "Vieil esclave de la forteresse. Il approuve ta prudence."
+* cruel | Signaler à Hask que la gamine vole aussi de la nourriture. Il t'en sera reconnaissant. -> col_02c ; aff cruaute+2 ambition+1 ; flag col_denonce_mira ; compte trahison+1 ; rel Hask+15 rival "Le sergent des esclaves. Il te trouve utile." ; rel Mira-20 ennemi "Une enfant esclave. Tu l'as dénoncée."
 
 === col_02b
 @lieu col_forteresse
 @journal Les coups | Tu as pris des coups à la place d'une enfant.
-Hask ne s'attendait pas à toi. Ça lui prend une seconde. Ensuite, ça lui prend beaucoup plus longtemps, et c'est toi qui paies chaque seconde.
-Quand c'est fini, tu es par terre, la joue contre la glace, avec le goût du fer dans la bouche. Hask crache à côté de ta tête. « Demain, tu porteras double. Et la petite aussi. »
-Le soir, dans le dortoir des esclaves, Odo nettoie ton arcade avec un chiffon et de la neige fondue. Mira dort contre ton flanc, sans rien demander, comme un chat qui aurait choisi son humain.
-« Tu es fou{|lle} », dit Odo. Puis, plus bas : « Écoute. Il y a une histoire que les anciens racontent. Sur le Seigneur Pâle, qui commandait ce fort avant le commandant Vael, et avant son père, et avant le père de son père. On l'a enterré sous la forteresse. Mais l'hiver, dit-on, il se souvient qu'il n'a jamais rendu les clés. »
-* prudent | Demander ce que le Seigneur Pâle veut. -> col_03 ; aff curiosite+1 ; flag legende ; rel Odo+10
-* compatissant | Demander à Odo s'il a déjà vu cet hiver-là. -> col_03 ; aff compassion+1 ; flag legende ; rel Odo+10
+@effets blessure arcade Arcade ouverte :: La bague de Hask t'a ouvert le sourcil. Le sang gèle dans ton œil, et la paupière gonflée te cache la moitié du monde à gauche.
+?flag:couteau :: Ton seau glisse, mais Hask ne tombe pas. Il se retourne vers toi, très lentement, ta main encore tendue vers son couteau. Il sourit.
+Hask ne s'attendait pas à toi. Ça lui prend une seconde. Ensuite, ça lui prend beaucoup plus longtemps, et c'est toi qui paies chaque seconde. Le fouet, d'abord. Puis le poing, avec une bague de fer au doigt. Puis les bottes, quand tu es par terre.
+Quand c'est fini, tu as la joue contre la glace, le goût du fer dans la bouche, et un œil qui ne s'ouvre plus. Hask crache à côté de ta tête. « Demain, tu porteras double. Et la petite aussi. Elle te remerciera. »
+---
+Le soir, dans le dortoir des esclaves, une écurie désaffectée où trente corps se serrent sur la paille pour ne pas geler, le vieil homme nettoie ton arcade avec un chiffon et de la neige fondue. Mira dort contre ton flanc, sans rien demander, comme un chat qui aurait choisi son humain.
+« Tu es fou{|lle} », dit-il. Puis, plus bas : « Mais Mira est vivante, et toi aussi. C'est plus que d'habitude. »
+Il regarde vers la porte, la tempête au-dehors, les torches des remparts. « Écoute. Il y a une histoire que les anciens racontent. Sur le Seigneur Pâle, qui commandait ce fort avant le commandant Vael, et avant son père, et avant le père de son père. On dit qu'il revient. Chaque hiver. Et que cet hiver, il est en avance. »
+* prudent | Demander ce que le Seigneur Pâle veut. -> col_03 ; aff curiosite+1 ; flag legende ; flag col_question_veut ; rel Odo+10
+* compatissant | Demander au vieil homme s'il a déjà vu cet hiver-là. -> col_03 ; aff compassion+1 ; flag legende ; flag col_question_hiver ; rel Odo+10
+* audacieux | Lui demander ce qu'on fait, nous, quand il revient. -> col_03 ; aff courage+1 curiosite+1 ; flag legende ; flag col_question_faire ; rel Odo+10
+
+=== col_02c
+@lieu col_forteresse
+@journal Le dortoir | Trente corps sur la paille, et le vieil Odo qui raconte.
+?flag:couteau :: Le seau se renverse, l'eau gèle sur les marches, et Hask s'étale de tout son long avec un juron qui fait rire un soldat sur le rempart. Dans la confusion, ta main trouve le manche d'os à sa ceinture. Le couteau glisse dans ta manche. Mira s'est déjà enfuie. Hask se relève, cherche un coupable, n'en trouve pas. Il ne cherche pas son couteau. Pas encore.
+?flag:col_baisse_yeux :: Tu baisses les yeux. Tu entends le fouet. Une fois. Deux fois. Mira ne crie pas. Quand tu relèves la tête, elle est par terre, et Hask s'éloigne en essuyant son fouet sur sa cuisse. Le vieil homme t'effleure le bras. « Bien », dit-il. Ça ne sonne pas comme un compliment.
+?flag:col_denonce_mira :: « Elle vole », dis-tu. Hask se tourne vers toi, surpris, puis ravi. Il fouille la gamine. Dans sa manche, un croûton de pain noir, gros comme un pouce. Il le jette dans la neige, l'écrase sous sa botte, et frappe. Quand il a fini, il te tape sur l'épaule. Mira, par terre, te regarde. Elle ne te quittera plus des yeux, jusqu'à la fin.
+Le soir, dans le dortoir des esclaves, une écurie désaffectée où trente corps se serrent sur la paille pour ne pas geler, le vieil homme s'assoit près de toi. Il a une voix grave, lente, de conteur fatigué.
+« Il y a une histoire que les anciens racontent », dit-il, pour personne en particulier, et tout le dortoir se tait pour écouter. « Sur le Seigneur Pâle, qui commandait ce fort avant le commandant Vael, et avant son père, et avant le père de son père. On dit qu'il revient. Chaque hiver. Et que cet hiver, il est en avance. »
+---
+Quelqu'un, dans le noir, demande : « Et qu'est-ce qu'il veut ? »
+Le vieil homme se tait longtemps. « Ce qu'il a toujours voulu. Rentrer chez lui. » Il montre le sol, les murs, les remparts. « Et chez lui, c'est ici. »
+Un enfant se met à pleurer. Une femme le fait taire. Dehors, sur les remparts, les cors sonnent une seule note, longue, et toute l'écurie retient son souffle jusqu'à ce qu'elle s'arrête.
+?flag:couteau :: Le couteau de Hask est froid contre ton avant-bras. Tu dors avec la main dessus.
+* prudent | Demander au vieil homme ce qu'on fait, nous, les esclaves, quand il revient. -> col_03 ; aff curiosite+1 ; flag legende ; flag col_question_faire ; rel Odo+5
+* rusé | Dormir près de la porte, pour être le premier dehors si quelque chose arrive. -> col_03 ; aff survie+1 ruse+1 ; flag col_pres_porte
+* compatissant | Chercher Mira dans le noir, et lui donner une part de ta couverture. -> col_03 ; aff compassion+2 ; si !flag:col_denonce_mira ; flag mira_amie ; flag col_couverture_mira ; rel Mira+10 allié "Une enfant esclave. Tu lui as donné ta couverture."
 
 === col_03
 @lieu col_remparts
 @effets decouvre col_remparts
+@combat
 @journal La première nuit | Les loups de givre ont passé les murs.
-?flag:legende :: « Il veut ce qu'il a toujours voulu, a répondu Odo. Rentrer chez lui. Et chez lui, c'est ici. »
-La nuit tombe d'un coup, comme une lame. Les cors sonnent sur les remparts : trois notes basses, puis une quatrième qui casse en plein milieu.
-Ils arrivent par-dessus le mur nord. Des loups, si l'on veut. Trop grands, trop maigres, avec une fourrure de givre et des yeux en grappe, comme des baies pourries. Sur ta vue, quelque chose s'imprime, des runes que tu comprends sans les avoir apprises.
+?flag:col_question_veut / flag:col_question_faire :: « Ce qu'on fait ? » a répondu le vieil homme. « On porte de l'eau. On se tait. Et la nuit la plus longue, le commandant en choisit un. » Il n'a pas dit pour quoi faire.
+?flag:col_question_hiver :: « Une fois », a répondu le vieil homme. « J'avais ton âge. Il y a eu un hiver comme celui-là. Le matin, il manquait quelqu'un, et la tempête est partie. » Il n'a pas dit qui.
+?flag:col_couverture_mira :: Mira s'est glissée sous la couverture sans un mot. Elle s'est endormie en serrant ton pouce dans sa main, comme un nourrisson.
+?flag:col_pres_porte :: Tu t'es couché{|e} contre la porte de l'écurie, dans le courant d'air. Tu n'as pas dormi. C'est pour ça que tu les entends arriver la première.
+La nuit tombe d'un coup, comme une lame. Les cors sonnent sur les remparts : trois notes basses, puis une quatrième qui casse en plein milieu, comme une voix qui s'étrangle.
+Puis des cris. Des bruits de fer. Et un hurlement qui n'a rien d'humain, long, aigu, le sifflement de la tempête devenu chair.
+---
+Ils arrivent par-dessus le mur nord. Des loups, si l'on veut. Trop grands, trop maigres, avec une fourrure de givre qui crisse quand ils bougent, et des yeux en grappe, comme des baies pourries. Ils sautent des créneaux dans la cour sans se faire mal, et là où ils posent les pattes, les pavés gèlent en étoiles blanches.
 [[Loup de Givre. Bête Dormante.]]
-Les soldats se battent sur le chemin de ronde. Dans la cour, il n'y a que les esclaves, les seaux et la panique. Un loup atterrit à dix pas de toi, la gueule fumante.
-?flag:mira_amie :: Mira est juste derrière toi. Elle te tient par la manche.
-* audacieux | Te battre. Tu n'as pas fait tout ce chemin pour mourir en porteur d'eau. -> col_04_combat ; aff courage+2 ; test flag:couteau / aff:courage>=4 sinon col_mort_loups
-* prudent | Plonger dans la citerne. L'eau glacée cache l'odeur. -> col_04_citerne ; aff survie+2
+Les mots s'impriment sur ta vue, gravés dans l'air, et disparaissent. Les soldats se battent sur le chemin de ronde. Dans la cour, il n'y a que les esclaves, les seaux et la panique. Un loup atterrit à dix pas de toi. Il a la gueule fumante. Il lève la tête. Il te voit.
+?flag:mira_amie :: Mira est juste derrière toi, sortie de l'écurie en chemise. Elle te tient par la manche.
+* audacieux | Te battre. Tu n'as pas fait tout ce chemin pour mourir en porteur{|se} d'eau. -> col_04_combat ; aff courage+2 ; compte affront+1 ; test flag:couteau / aff:courage>=4 sinon col_04_morsure ; bloque blessure:arcade :: Avec un œil fermé, tu ne vois pas où il va sauter.
+* prudent | Plonger dans la citerne. L'eau glacée cache l'odeur. -> col_04_citerne ; aff survie+2 ; flag col_citerne_seul
 * compatissant | Entraîner Mira dans la citerne avec toi. -> col_04_citerne ; aff compassion+2 ; flag mira_sauvee ; si flag:mira_amie
-* cruel | Pousser quelqu'un vers le loup pour gagner trois secondes. -> col_04_appat ; aff cruaute+3 survie+1 ; flag sacrifie
-
-=== col_mort_loups
-@lieu col_forteresse
-@special mort
-Tu te jettes sur le loup les mains nues, avec toute la rage d'un corps qui refuse de finir ici.
-C'est beau, le courage. C'est même la plus belle chose que le Sort ait vue cette nuit. Ça ne change rien au fait que la bête pèse trois fois ton poids et que ses mâchoires se referment plus vite que ta volonté.
-Le froid revient. Il ne repart pas.
-[[Le candidat a échoué.]]
+* rusé | Lui jeter ton seau d'eau au museau : elle gèle sur ses yeux, et tu cours vers les cuisines. -> col_04_cuisines ; aff ruse+2 ; flag col_seau_loup ; test aff:ruse>=4 / aff:survie>=6 sinon col_04_morsure
+* cruel | Pousser quelqu'un vers le loup pour gagner trois secondes. -> col_04_appat ; aff cruaute+3 survie+1 ; flag sacrifie ; compte meurtre+1
 
 === col_04_combat
 @lieu col_forteresse
 @journal Le premier loup | Tu as tué une Bête Dormante.
-?flag:couteau :: Le couteau de Hask entre sous la mâchoire du loup jusqu'à la garde. Tu sens la chaleur, puis le froid, puis plus rien.
-?!flag:couteau :: Tu ne sais pas comment tu fais. Un seau en fer, une marche verglacée, ton poids entier au bon moment. Le crâne du loup cède avec un bruit de bois mouillé.
-La bête s'effondre. Quelque chose de subtil passe d'elle à toi, comme une braise qui changerait de mains.
+?flag:couteau :: Il saute. Tu ne recules pas. Le couteau de Hask entre sous la mâchoire du loup jusqu'à la garde, et le poids de la bête te renverse dans la neige. Tu sens la chaleur de son sang sur ta main, puis le froid, puis plus rien.
+?!flag:couteau :: Tu ne sais pas comment tu fais. Un seau en fer, une marche verglacée, ton poids entier au bon moment. Le loup glisse, sa tête heurte l'angle de la citerne, et tu frappes, encore, avec le seau, jusqu'à ce que le crâne cède avec un bruit de bois mouillé.
+La bête s'effondre. Quelque chose de subtil passe d'elle à toi, comme une braise qui changerait de mains, chaude au creux de la poitrine.
 [[Tu as tué une Bête Dormante : Loup de Givre.]]
 [[Tu as reçu un éclat d'âme.]]
-Sur le rempart, une silhouette en manteau gris t'observe. Le commandant Vael lui-même, qui ne descend jamais dans la cour. Il ne dit rien. Il retient ton visage, et tu n'aimes pas la façon dont il le retient.
-* prudent | Continuer. -> ~col>col_05 ; eclat Éclat de Loup de Givre :: Un fragment d'âme arraché à ta première proie. ; flag remarque ; rel Vael+10 inconnu "Le commandant de la forteresse. Il t'a remarqué{|e}."
+---
+Autour de toi, la bataille finit comme elle a commencé : d'un coup. Les loups se retirent par-dessus le mur nord, aussi vite qu'ils sont venus, en laissant dans la cour des corps qui fument et des taches de sang qui gèlent.
+Sur le rempart, une silhouette en manteau gris t'observe. Grande, pâle, immobile. Le commandant Vael lui-même, qui ne descend jamais dans la cour. Il ne dit rien. Il retient ton visage, et tu n'aimes pas la façon dont il le retient : comme on retient le prix d'une chose qu'on compte acheter.
+?flag:mira_amie :: Mira sort de derrière la citerne et vient se coller contre toi. Elle regarde le loup mort. Puis elle te regarde, toi, avec quelque chose dans les yeux qui ressemble à de la peur, et qui ressemble aussi à autre chose.
+* prudent | Ramasser l'éclat de chaleur dans ta poitrine, et rentrer au dortoir. -> col_04b ; eclat Éclat de Loup de Givre :: Un fragment d'âme arraché à ta première proie. ; flag remarque ; rel Vael+10 inconnu "Le commandant de la forteresse. Il t'a remarqué{|e}."
+* audacieux | Soutenir le regard du commandant jusqu'à ce qu'il détourne le sien. -> col_04b ; eclat Éclat de Loup de Givre :: Un fragment d'âme arraché à ta première proie. ; flag remarque ; flag col_regard_vael ; rel Vael+5 rival "Le commandant de la forteresse. Il n'aime pas qu'on le regarde."
 
 === col_04_citerne
 @lieu col_crypte
 @effets decouvre col_crypte
 @journal La citerne | Caché{|e} dans l'eau glacée, tu as entendu quelque chose.
-L'eau te coupe la respiration et le peu de pensées qui te restait. Tu restes sous la surface aussi longtemps que tu peux, puis un peu plus.
+L'eau te coupe la respiration et le peu de pensées qui te restait. Elle est si froide qu'elle brûle. Tu restes sous la surface aussi longtemps que tu peux, puis un peu plus, les yeux ouverts dans le noir, les oreilles pleines d'un silence épais.
 ?flag:mira_sauvee :: Mira se colle à toi, les lèvres bleues, les yeux grands ouverts. Elle ne fait pas un bruit. Elle a appris tôt.
-Quand tu remontes respirer, tu remarques ce que personne n'a remarqué : la citerne ne finit pas contre la roche. Au fond, sous l'arche, un vieux conduit descend plus bas, vers les fondations. Et de ce conduit monte un bruit.
-Un bruit de métal sur la pierre. Patient. Régulier. Comme une clé qui tourne dans une serrure très ancienne, quelque part sous tes pieds.
-* prudent | Retenir ce bruit et remonter à l'aube. -> ~col>col_05 ; flag tunnel ; aff survie+1
-* audacieux | Plonger vers le conduit pour voir d'où vient le bruit. -> ~col>col_05 ; flag tunnel ; flag vu_crypte ; aff curiosite+2 courage+1
+Au-dessus, des pattes passent sur la grille de la citerne. Une gueule renifle. Le givre craque. Puis les pattes s'éloignent.
+---
+Quand tu remontes respirer, tu remarques ce que personne n'a remarqué. La citerne ne finit pas contre la roche. Au fond, sous une arche maçonnée, un vieux conduit descend plus bas, vers les fondations de la forteresse. Une eau noire y coule, lentement, vers le bas.
+Et de ce conduit monte un bruit.
+Un bruit de métal sur la pierre. Patient. Régulier. Comme une clé qui tourne dans une serrure très ancienne, quelque part sous tes pieds. Ou comme une lame qu'on aiguise, longtemps, avec soin, pour une occasion qui approche.
+Tu restes dans l'eau jusqu'à ce que les cors sonnent la fin de l'alerte. Quand tu sors, tu ne sens plus tes jambes. Tes doigts sont blancs jusqu'à la deuxième phalange.
+* prudent | Retenir ce bruit et remonter vite au dortoir, te frotter les mains jusqu'au sang. -> col_04b ; flag tunnel ; aff survie+1
+* audacieux | Plonger vers le conduit pour voir d'où vient le bruit. -> col_04b ; flag tunnel ; flag vu_crypte ; aff curiosite+2 courage+1 ; blessure doigts_geles Doigts gelés :: Les bouts de tes doigts sont restés blancs, durs, insensibles. Tu fais tomber les choses.
+
+=== col_04_cuisines
+@lieu col_forteresse
+@journal Les cuisines | Tu as aveuglé un loup avec de l'eau.
+L'eau de ton seau frappe le loup en plein museau. Elle gèle à l'instant, en masque blanc sur ses yeux en grappe. Il secoue la tête, aveugle, en grognant. Tu cours.
+Les cuisines. Une porte basse, une barre de fer. Tu la claques derrière toi. Dans le noir, il y a déjà du monde : des cuisinières, deux esclaves, un soldat blessé qui saigne contre le four éteint. Personne ne parle. Dehors, les griffes raclent la porte, longtemps, puis s'éloignent.
+Le soldat blessé te regarde. Il a ton âge, à peine. Il a une jambe ouverte jusqu'à l'os. Il serre les dents. « Les loups », dit-il, « ils ne viennent jamais si tôt. Jamais avant la nuit la plus longue. C'est lui qui les envoie. Il a faim. »
+Quand les cors sonnent la fin de l'alerte, une cuisinière te met une croûte de pain dans la main, sans un mot. Pour l'eau sur le museau, peut-être. Pour avoir fermé la porte.
+* compatissant | Serrer la jambe du soldat avec ta ceinture, avant de partir. -> col_04b ; aff compassion+2 ; flag col_soldat_soigne ; rel Brann+15 allié "Un jeune soldat de la garnison. Tu lui as serré la jambe pendant l'attaque."
+* rusé | Demander au soldat qui « il ». -> col_04b ; aff curiosite+2 ; flag legende ; flag col_soldat_parle
 
 === col_04_appat
 @lieu col_forteresse
@@ -93,197 +155,582 @@ Un bruit de métal sur la pierre. Patient. Régulier. Comme une clé qui tourne 
 ?flag:mira_amie :: Ta main trouve une épaule. Petite. Tu sais à qui elle appartient avant même de pousser. Tu pousses quand même.
 ?!flag:mira_amie :: Ta main trouve une épaule, n'importe laquelle. Un esclave dont tu ne connaîtras jamais le nom bascule vers la gueule fumante.
 Trois secondes. C'est ce que ça t'achète. Trois secondes pour atteindre l'escalier, la porte, l'ombre. Derrière toi, le bruit continue un moment, puis s'arrête.
-Le matin, Odo te regarde longtemps. Il ne dit rien. Il n'a pas besoin. Dans ses yeux, tu viens de changer de catégorie.
+Tu restes dans l'ombre de l'escalier jusqu'à la fin de l'alerte, les genoux contre la poitrine, les mains sur les oreilles. Ça ne sert à rien. Tu entends quand même.
+---
+Le matin, on ramasse les morts dans la cour. Le vieil homme passe à côté du corps, s'arrête, regarde. Puis il te regarde, toi, longtemps. Il ne dit rien. Il n'a pas besoin. Dans ses yeux, tu viens de changer de catégorie.
 [[Le Sort a pris note de ton choix.]]
-* prudent | Continuer. -> ~col>col_05 ; rel Odo-25 ennemi "Il sait ce que tu as fait cette nuit-là." ; flag sacrifie
+?flag:mira_amie :: Dans le dortoir, ce soir-là, il y a une place vide sur la paille, juste à côté de toi. Personne ne la prend.
+* prudent | Continuer. -> col_04b ; rel Odo-25 ennemi "Il sait ce que tu as fait cette nuit-là." ; flag col_appat_fait
+
+=== col_04_morsure
+@lieu col_forteresse
+@journal La morsure de givre | Le loup t'a eu{|e}, et quelqu'un t'a sauvé{|e}.
+@effets blessure morsure_givre Morsure de givre :: Les crocs du loup ont traversé ton épaule gauche. La plaie ne saigne presque pas : elle est gelée de l'intérieur, et elle brûle de froid.
+Le loup est plus rapide que toi. Ses mâchoires se referment sur ton épaule, et ce n'est pas la douleur qui te fait crier : c'est le froid. Un froid qui entre dans la chair, dans l'os, dans le sang, comme si on t'avait planté un glaçon dans le cœur.
+Il te secoue comme une poupée. Tu vois le ciel, la neige, les remparts, le ciel encore.
+Puis un choc. Le loup te lâche. Une lance l'a traversé de part en part, lancée du rempart. Il s'effondre à côté de toi, et sa fourrure de givre fond sur les pavés.
+Sur le chemin de ronde, un soldat baisse le bras. Derrière lui, une silhouette en manteau gris regarde la scène, immobile. Le commandant Vael. Il dit quelque chose au soldat. Le soldat hoche la tête, et te désigne du menton.
+?flag:mira_amie :: Mira arrive en courant. Elle déchire sa chemise pour te faire un pansement, avec des gestes rapides d'enfant qui a déjà vu beaucoup de blessures.
+?!flag:mira_amie :: Le vieil homme arrive en boitant, te relève, te traîne jusqu'au dortoir sans un mot.
+* prudent | Serrer les dents, et laisser la nuit passer. -> col_04b ; aff survie+2 ; flag remarque ; rel Vael+5 inconnu "Le commandant de la forteresse. Il a fait tuer le loup qui te mordait."
+
+=== col_04b
+@lieu col_forteresse
+@journal L'aube après les loups | On compte, on empile, on se tait.
+?flag:remarque :: Le commandant t'a regardé{|e} jusqu'à ce que la dernière torche s'éteigne. Au matin, un soldat vient te chercher au dortoir. Puis il repart, sans t'emmener, comme si on avait changé d'avis au dernier moment.
+?flag:col_appat_fait :: Personne ne te parle. Personne ne s'assoit près de toi. On te laisse porter tes seaux, seul{|e}, d'un bout à l'autre de la cour.
+?flag:tunnel :: Tu n'arrêtes pas de penser au bruit sous la citerne. Une clé qui tourne. Une lame qu'on aiguise. Tu le cherches dans chaque bruit de la journée.
+L'aube se lève grise, sans soleil. On ramasse les loups morts avec des crocs de boucher et on les jette par-dessus le mur, dans la tempête, qui les avale. On ne garde pas leur viande. Personne ne veut manger ce qui vient de là-bas.
+Les esclaves portent l'eau, comme chaque jour. Les soldats réparent la porte de la cuisine. Un charpentier remplace les planches arrachées du dortoir. La forteresse fait comme si de rien n'était, avec l'application d'un blessé qui refuse de regarder sa plaie.
+---
+À midi, le vieil esclave s'assoit à côté de toi, sur le rebord de la citerne. Il mâche un morceau de pain noir, lentement, pour qu'il dure.
+« Trois jours », dit-il sans te regarder. « Trois jours avant la nuit la plus longue. Les loups, c'était pour voir. Il compte. Il compte combien on est. »
+Il te tend la moitié de son pain. Tu ne sais pas pourquoi.
+* compatissant | Prendre le pain, et lui donner en échange la moitié du tien, demain. -> ~col*3>col_05 ; aff compassion+1 loyaute+1 ; flag col_pain_odo
+* audacieux | Lui demander ce qu'il compte, exactement. -> ~col*3>col_05 ; aff curiosite+1 courage+1 ; flag legende ; flag col_odo_compte
+* prudent | Prendre le pain, et le manger en silence. -> ~col*3>col_05 ; aff survie+1
+
+=== col_mort_loups
+@lieu col_forteresse
+@special mort
+Tu te jettes sur le loup les mains nues, avec toute la rage d'un corps qui refuse de finir ici.
+C'est beau, le courage. C'est même la plus belle chose que le Sort ait vue cette nuit. Ça ne change rien au fait que la bête pèse trois fois ton poids et que ses mâchoires se referment plus vite que tu ne peux penser.
+Le froid revient. Il ne repart pas.
+[[Le candidat a péri.]]
+
+# ---------------------------------------------------------------------
+# DEUXIÈME JOUR : LE TRAÎTRE ET LA CRYPTE
+# ---------------------------------------------------------------------
 
 === col_05
 @lieu col_forteresse
 @journal Le traître de l'intérieur | Quelqu'un a ouvert la poterne de l'intérieur.
-Au matin, on compte les morts dans la cour. Onze esclaves, quatre soldats. Les loups, eux, se sont évaporés avec l'aube, ne laissant que des empreintes et une évidence que personne n'ose dire : la poterne nord a été ouverte de l'intérieur.
-?flag:sacrifie & flag:mira_amie :: Mira n'est pas dans le rang des vivants. Tu ne cherches pas son corps.
-Le commandant Vael descend enfin dans la cour. Grand, pâle, des yeux de quelqu'un qui n'a pas dormi depuis la dernière lune. Il veut un coupable. Hask lui en propose un par heure, choisi parmi les esclaves, pendu au portail jusqu'à ce que le vrai se dénonce.
-Vael hésite. Puis il hoche la tête.
-* prudent | Raconter ce que tu as entendu dans la citerne, devant tout le monde. -> col_06_officiel ; aff loyaute+2 courage+1 ; si flag:tunnel
-* rusé | Accuser les hommes de Hask. Un mensonge bien placé vaut une corde. -> col_06_deserteurs ; aff ruse+2 ; compte mensonge+1
-* prudent | Te taire. Ce n'est pas ton combat. Ce n'est pas ta forteresse. -> col_06_pendaison ; aff survie+2
-* audacieux | Profiter de l'agitation pour descendre seul{|e} vers les fondations. -> col_06_crypte ; aff curiosite+2 courage+1
+?blessure:morsure_givre :: Ton épaule a gelé pendant la nuit. Quand tu bouges le bras, elle craque, comme une branche sous la neige.
+?blessure:doigts_geles :: Tu ne sens plus le bout de tes doigts. Tu fais tomber ta cuillère deux fois au repas du matin. Personne ne rit.
+?flag:col_soldat_parle :: « Lui », a répondu le soldat blessé, en regardant la tempête. « Celui qui était là avant. » Puis il s'est évanoui.
+Au matin, on compte les morts dans la cour. Onze esclaves, quatre soldats. On les aligne contre le mur de la citerne, sous des couvertures, parce que la terre est trop gelée pour les enterrer. Les loups, eux, se sont évaporés avec l'aube, ne laissant que des empreintes de givre et une évidence que personne n'ose dire à voix haute.
+La petite poterne du mur nord, celle qui donne sur la falaise, était ouverte. Pas forcée. Ouverte. De l'intérieur.
+?flag:col_appat_fait :: Tu ne regardes pas les couvertures. Tu sais laquelle tu ne veux pas soulever.
+---
+Le commandant Vael descend enfin dans la cour. De près, il est plus jeune que tu ne le croyais, trente ans à peine, grand, pâle, avec des yeux de quelqu'un qui n'a pas dormi depuis la dernière lune et une barbe mal taillée. Il porte un manteau gris trop grand pour lui, comme s'il avait hérité aussi du manteau. Il marche lentement le long des corps.
+Il veut un coupable. Ça se voit. Il a besoin qu'il y ait un coupable, parce que s'il n'y en a pas, il faut admettre autre chose.
+Le sergent Hask lui en propose un par heure, choisi parmi les esclaves. « Celui-là. Il dort près de la poterne. Celle-là. Elle a regardé la tempête. » Il ne se presse pas. Il choisit avec soin ceux qui ne servent plus à rien, ou ceux qui l'ont regardé de travers.
+Vael hésite. Puis il hoche la tête. Il dit : « Trois. Pour l'exemple. Au portail, à midi. »
+* prudent | Raconter ce que tu as entendu dans la citerne, devant tout le monde. -> col_06_officiel ; aff loyaute+2 courage+1 ; si flag:tunnel ; flag col_parle_citerne
+* rusé | Accuser les hommes de Hask. Un mensonge bien placé vaut une corde. -> col_06_deserteurs ; aff ruse+2 ; compte mensonge+1 ; flag col_accuse_hask
+* prudent | Te taire. Ce n'est pas ton combat. Ce n'est pas ta forteresse. -> col_06_pendaison ; aff survie+2 ; flag col_se_tait ; compte peur+1
+* audacieux | Profiter de l'agitation pour descendre seul{|e} vers les fondations, par le conduit de la citerne. -> col_06_crypte ; aff curiosite+2 courage+1 ; flag col_descend_seul
+* compatissant | Te proposer toi-même, à la place du vieil homme que Hask vient de désigner. -> col_06_pendaison ; aff compassion+3 courage+2 ; flag col_propose_soi ; compte affront+1
 
 === col_06_pendaison
 @lieu col_forteresse
-@effets flag odo_mort ; flag legende ; rel Odo+0 mort "Pendu au portail pour l'exemple."
 @journal Le portail | On a pendu des esclaves pour l'exemple.
-Hask choisit vite. Il choisit ceux qui ne servent plus à rien, ou ceux qui l'ont regardé de travers.
-Il choisit Odo. Le vieil homme ne se débat pas. En passant devant toi, il murmure : « La crypte, petit{|e}. Tout part de la crypte. »
-Le bruit de la corde ne ressemble à rien. Tu l'entendras longtemps.
-Le soir, un soldat déserteur nommé Tibor te coince près des écuries. Il a un visage de renard et une proposition de marchand. « Le commandant va tous nous faire tuer. Moi, je sais qui ouvre la porte. Et je sais ce qu'il veut. On peut négocier avec lui. Il me faut quelqu'un de discret parmi les esclaves. »
-* prudent | Écouter Tibor jusqu'au bout. -> col_07 ; flag offre_tibor ; rel Tibor+5 inconnu "Un déserteur qui négocie avec ce qui hante la tempête."
-* rusé | Écouter, et faire semblant d'accepter. -> col_07 ; flag offre_tibor ; aff ruse+1 ; rel Tibor+10 allié "Il te croit avec lui." ; compte mensonge+1
+@si !flag:col_propose_soi :: flag odo_mort ; flag legende ; rel Odo+0 mort "Pendu au portail pour l'exemple."
+@si flag:col_propose_soi :: flag legende ; flag col_odo_sauve
+?flag:col_se_tait :: Tu te tais. Hask choisit vite. Il choisit ceux qui ne servent plus à rien. Et il choisit le vieil homme, celui qui t'a réveillé{|e} le premier matin.
+?flag:col_propose_soi :: Tu t'avances. « Pas lui. Moi. » Hask te regarde, la bouche ouverte. Vael te regarde aussi, longtemps. Puis il dit, très calmement : « Non. Lui. Et toi, tu regarderas. » Mais Hask, vexé, ajoute un nom à la liste pour te punir, celui d'un autre, et le vieil homme reste dans le rang. Vael ne corrige pas. Il a déjà trop parlé.
+?!flag:col_propose_soi :: Le vieil homme ne se débat pas. Il marche jusqu'au portail tout seul, les mains liées, le dos droit pour la première fois depuis que tu le connais. En passant devant toi, il murmure : « La crypte, petit{|e}. Tout part de la crypte. » Le bruit de la corde ne ressemble à rien. Tu l'entendras longtemps.
+?flag:col_propose_soi :: Ce sont trois autres qui montent au portail. Tu les regardes, comme on te l'a ordonné. Le vieil homme, à côté de toi, te prend le poignet et le serre. Puis il souffle : « La crypte, petit{|e}. Tout part de la crypte. Va voir, puisque tu es fou{|lle}. »
+---
+Le soir, un soldat te coince près des écuries. Un homme sec, au visage de renard, avec un sourire de marchand et une oreille coupée. Il s'appelle Tibor. Il a déserté deux fois, dit-on, et deux fois on l'a repris, et deux fois le commandant lui a laissé la vie, parce qu'il ne reste plus assez de soldats pour en pendre.
+« Le commandant va tous nous faire tuer », dit-il à voix basse, en surveillant la cour. « Moi, je sais qui ouvre la poterne. Et je sais ce qu'il veut, celui qui attend dans la tempête. Il veut rentrer. Il a promis que ceux qui lui ouvriraient la grande porte, la nuit la plus longue, pourraient partir par le col. Vivants. »
+Il te regarde. « Il me faut des bras. Et quelqu'un qui connaît la citerne. »
+* prudent | Écouter Tibor jusqu'au bout, sans rien promettre. -> col_07 ; flag offre_tibor ; flag col_tibor_ecoute ; rel Tibor+5 inconnu "Un déserteur qui négocie avec ce qui hante la tempête."
+* rusé | Écouter, et faire semblant d'accepter. -> col_07 ; flag offre_tibor ; flag col_tibor_ruse ; aff ruse+1 ; rel Tibor+10 allié "Il te croit avec lui." ; compte mensonge+1
+* audacieux | Lui dire que s'il ouvre cette porte, tu préviendras le commandant. -> col_07 ; aff courage+1 loyaute+1 ; flag col_menace_tibor ; rel Tibor-15 ennemi "Un déserteur. Tu as menacé de le dénoncer."
 
 === col_06_deserteurs
 @lieu col_forteresse
 @journal Le mensonge | Tu as accusé les hommes de Hask.
-Ton mensonge prend comme le feu dans la paille. Deux soldats de Hask avaient des dettes, l'un d'eux avait la clé de la poterne, et la cour entière a envie de croire que les coupables portent l'uniforme.
-Vael fait enfermer les deux hommes. Hask te regarde comme on regarde une dette à recouvrer. Tu viens de te faire un ennemi qui sait exactement où tu dors.
-Le soir, un autre soldat te coince près des écuries. Tibor, un déserteur au visage de renard. Il sourit. « Joli coup. Faux, mais joli. Moi, je sais qui ouvre vraiment la porte. Et je sais ce qu'il veut. Il me faut quelqu'un qui sait mentir. »
-* prudent | Écouter Tibor jusqu'au bout. -> col_07 ; flag offre_tibor ; rel Hask-20 ennemi "Il sait que tu as menti pour sauver ta peau." ; rel Tibor+10 allié "Un déserteur qui admire les menteurs."
-* rusé | Lui demander ce que tu gagnes, toi. -> col_07 ; flag offre_tibor ; aff ambition+2 ; rel Hask-20 ennemi "Il sait que tu as menti pour sauver ta peau." ; rel Tibor+10 allié "Un déserteur qui admire les menteurs."
+Ton mensonge prend comme le feu dans la paille. Deux soldats de Hask avaient des dettes, l'un d'eux avait la clé de la poterne autour du cou, et la cour entière a envie de croire que les coupables portent l'uniforme plutôt que des chaînes.
+Vael fait enfermer les deux hommes dans la tour de garde. Personne n'est pendu, ce midi. Les esclaves te regardent autrement : pas avec reconnaissance, avec méfiance. Un esclave qui fait enfermer des soldats, c'est un esclave dangereux.
+Hask, lui, te regarde comme on regarde une dette à recouvrer. Tu viens de te faire un ennemi qui sait exactement où tu dors.
+---
+Le soir, un autre soldat te coince près des écuries. Un homme sec, au visage de renard, avec une oreille coupée. Tibor. Il sourit, et son sourire est presque admiratif.
+« Joli coup. Faux, mais joli. Les deux idiots que tu as fait enfermer n'ont jamais ouvert de poterne de leur vie. » Il se penche. « Moi, je sais qui ouvre vraiment la porte. Et je sais ce qu'il veut, celui qui attend dans la tempête. Il a promis que ceux qui lui ouvriraient la grande porte, la nuit la plus longue, pourraient partir par le col. Vivants. Il me faut des menteurs de ta qualité. »
+* prudent | Écouter Tibor jusqu'au bout. -> col_07 ; flag offre_tibor ; flag col_tibor_ecoute ; rel Hask-20 ennemi "Il sait que tu as menti pour sauver ta peau." ; rel Tibor+10 allié "Un déserteur qui admire les menteurs."
+* rusé | Lui demander ce que tu gagnes, toi. -> col_07 ; flag offre_tibor ; flag col_tibor_prix ; aff ambition+2 ; rel Hask-20 ennemi "Il sait que tu as menti pour sauver ta peau." ; rel Tibor+10 allié "Un déserteur qui t'a promis une part."
+* audacieux | Lui dire que tu préviendras le commandant. -> col_07 ; aff courage+1 loyaute+1 ; flag col_menace_tibor ; rel Hask-20 ennemi "Il sait que tu as menti pour sauver ta peau." ; rel Tibor-15 ennemi "Un déserteur. Tu as menacé de le dénoncer."
 
 === col_06_officiel
 @lieu col_crypte
 @effets decouvre col_crypte
 @journal La crypte des Commandants | Vael t'a emmené{|e} sous la forteresse.
-Le silence qui suit ton récit est total. Puis Vael fait un geste, et deux soldats t'escortent avec lui vers les fondations, par un escalier que les esclaves n'ont pas le droit d'emprunter.
-La crypte des Commandants est longue, basse, glaciale. Des sarcophages alignés, chacun portant un nom effacé. Le dernier est ouvert. Vide. Le couvercle de pierre a été poussé de l'intérieur, et sur la poussière, des traces de pas mènent vers la poterne.
-Vael parle sans te regarder. « Chaque hiver, depuis toujours, le fort donne quelqu'un au Seigneur Pâle. Un esclave, la nuit la plus longue. En échange, il dort. Cet hiver, mon père est mort avant d'avoir choisi. Le rite n'a pas été fait. »
-Il se tourne enfin vers toi. « Tu es courageu{x|se}. Tu n'as pas de famille ici. Tu ferais une offrande convenable. »
-* audacieux | Lui dire qu'un rite qui exige un esclave par an n'a jamais fait dormir personne. -> col_07 ; aff courage+2 curiosite+1 ; flag doute_rite ; rel Vael-5 rival "Il veut t'offrir au Seigneur Pâle."
+Le silence qui suit ton récit est total. Le bruit de métal sous la citerne. Le conduit qui descend. La clé qui tourne. Vael te fixe pendant un temps si long que Hask commence à sourire, sûr de lui.
+Puis Vael fait un geste, et deux soldats t'escortent avec lui vers les fondations, par un escalier que les esclaves n'ont pas le droit d'emprunter.
+La crypte des Commandants est longue, basse, glaciale. Des sarcophages alignés, chacun portant un nom effacé et une épée de pierre posée sur le couvercle. Une odeur de pierre et de vieux fer. Le dernier sarcophage, au fond, est ouvert. Vide. Le couvercle de pierre a été poussé de l'intérieur, et sur le sol, dans la poussière, des traces de pas mènent vers le conduit de la citerne, et reviennent.
+---
+Vael parle sans te regarder, les yeux sur la tombe vide.
+« Chaque hiver, depuis toujours, le fort donne quelqu'un au Seigneur Pâle. Un esclave, la nuit la plus longue. On l'attache ici, devant sa tombe, et au matin, il n'est plus là, et la tempête est partie. Mon père l'a fait. Son père avant lui. Cet hiver, mon père est mort avant la nuit la plus longue, et le Seigneur Pâle s'est réveillé en avance. Il est sorti de sa tombe. Il ouvre lui-même la poterne, la nuit, pour laisser entrer ses loups. »
+Il se tourne enfin vers toi. Ses yeux sont rouges.
+« Tu es courageu{x|se}. Tu n'as pas de famille ici. Tu ferais une offrande convenable. »
+* audacieux | Lui dire qu'un rite qui exige un esclave par an n'a jamais fait dormir personne. -> col_07 ; aff courage+2 curiosite+1 ; flag doute_rite ; rel Vael-5 rival "Il veut t'offrir au Seigneur Pâle. Tu l'as contredit."
 * rusé | Accepter, pour gagner du temps et sa confiance. -> col_07 ; aff ruse+2 ; flag offrande_promise ; rel Vael+15 allié "Il compte sur ton sacrifice." ; compte mensonge+1
-* compatissant | Proposer de chercher une autre solution dans les archives de la crypte. -> col_07 ; aff curiosite+2 loyaute+1 ; flag legende ; rel Vael+5 rival "Il t'accorde une nuit pour trouver mieux."
+* compatissant | Proposer de chercher une autre solution dans la crypte, cette nuit, seul{|e}. -> col_07 ; aff curiosite+2 loyaute+1 ; flag legende ; flag col_nuit_crypte ; rel Vael+5 rival "Il t'accorde une nuit pour trouver mieux."
 
 === col_06_crypte
 @lieu col_crypte
 @effets decouvre col_crypte ; flag vu_crypte
-@journal Seul{|e} sous la forteresse | Tu as trouvé la tombe vide et la lame funéraire.
-Le conduit de la citerne, un escalier de service, une grille rouillée. Tu descends dans les fondations avec le cœur qui cogne contre tes côtes comme un prisonnier contre sa porte.
-La crypte des Commandants est longue et basse. Des sarcophages alignés. Le dernier est ouvert, vide, son couvercle poussé de l'intérieur. Sur la paroi, au-dessus, une fresque presque effacée montre un homme en armure blanche, une épée plantée dans son propre cœur, et des esclaves enchaînés autour de lui qui tiennent l'épée ensemble.
-Pas un sacrifice. Un serment. Ce ne sont pas les esclaves qu'on lui donnait. Ce sont les esclaves qui le tenaient.
+@journal Seul{|e} sous la forteresse | Tu as trouvé la tombe vide, la fresque et la lame funéraire.
+Le conduit de la citerne, l'eau noire jusqu'à la taille, un escalier de service, une grille rouillée qui cède sous ton épaule. Tu descends dans les fondations avec le cœur qui cogne contre tes côtes comme un prisonnier contre sa porte.
+La crypte des Commandants est longue et basse. Des sarcophages alignés, chacun portant une épée de pierre posée sur le couvercle. Le dernier est ouvert, vide, son couvercle poussé de l'intérieur. Des traces de pas, dans la poussière, vont et viennent entre la tombe et le conduit.
+Sur la paroi, au-dessus de la tombe vide, une fresque presque effacée par l'humidité. Tu approches ta torche.
+---
+Elle montre un homme immense en armure blanche, une couronne de givre sur la tête. Autour de lui, des dizaines de silhouettes enchaînées. Pas agenouillées. Debout. Elles tiennent leurs chaînes à deux mains, et les chaînes s'enroulent autour de l'homme en armure, et le tiennent, et le retiennent, et le couchent dans sa tombe. Au-dessus, une inscription à moitié effacée : « … LES SERVITEURS … LE SERMENT … TANT QU'ILS TIENDRONT, IL DORMIRA … »
+Pas un sacrifice. Un serment. Ce ne sont pas les esclaves qu'on lui donnait. Ce sont les esclaves qui le tenaient. Quelque part, au fil des générations, quelqu'un a mal lu la fresque, ou a voulu mal la lire.
+Sur un dernier panneau, presque invisible, une seule silhouette, petite, plante une épée courte dans le cœur de l'homme en armure. Et l'homme sourit.
 Au pied du sarcophage, à moitié enfouie dans la poussière, une épée courte d'os et d'argent terni attend que quelqu'un la ramasse.
-* audacieux | Prendre l'épée. -> col_07 ; flag lame_funeraire ; flag secret_col ; flag legende ; aff courage+1 curiosite+2 ; souvenir Lame Funéraire :: Une épée courte d'os et d'argent, forgée pour lier un mort à sa tombe.
-* prudent | La laisser. Ce qui appartient aux morts attire les morts. -> col_07 ; flag legende ; aff survie+2
+* audacieux | Prendre l'épée. -> col_07 ; flag lame_funeraire ; flag secret_col ; flag legende ; aff courage+1 curiosite+2 ; souvenir Lame Funéraire :: Une épée courte d'os et d'argent, forgée pour coucher les morts. Elle est froide, et pourtant elle réchauffe.
+* compatissant | Recopier la fresque dans ta mémoire, trait par trait, pour pouvoir la raconter. -> col_07 ; flag legende ; flag col_fresque_apprise ; aff curiosite+2 loyaute+1
+* prudent | La laisser. Ce qui appartient aux morts attire les morts. -> col_07 ; flag legende ; flag col_lame_laissee ; aff survie+2
 
 === col_07
-@lieu col_forteresse
-@journal La dernière nuit approche | Trois camps, une seule nuit.
-Il reste une nuit. La plus longue. Tout le monde le sait sans que personne ne l'ait dit, et la forteresse entière se divise comme une glace qui craque.
-?flag:offrande_promise :: Vael t'a fait porter des vêtements propres. On prépare l'autel dans la crypte. Pour toi.
-?flag:doute_rite :: Vael ne t'a plus adressé la parole. Il a fait doubler la garde de la crypte. Il cherche une autre offrande, et il en trouvera une.
-?flag:offre_tibor :: Tibor t'a tout expliqué : à minuit, ses hommes ouvriront la grande porte au Seigneur Pâle. Le mort a promis de laisser passer ceux qui la lui ouvriront. Les autres resteront avec lui pour l'éternité.
-?!flag:odo_mort & !flag:sacrifie :: Odo réunit les esclaves dans le dortoir. Il connaît le Sentier des Pendus, un passage de contrebandiers qui descend le versant sud. Avec de la chance, et sans les loups, on peut atteindre la vallée avant l'aube.
-?flag:odo_mort & !flag:sacrifie :: Sans Odo, c'est vers toi que les esclaves se tournent. Le vieil homme leur avait parlé du Sentier des Pendus, un passage de contrebandiers sur le versant sud. Personne ne le connaît. Tout le monde est prêt à le tenter.
-?flag:lame_funeraire :: L'épée d'os pèse contre ta hanche. Elle est froide, et pourtant elle te réchauffe.
-Il n'y aura pas de deuxième chance. Le Sort ne t'a jamais promis de deuxième chance.
-* prudent | Rester avec la garnison et défendre les remparts. -> col_08_remparts ; aff loyaute+2 courage+1
-* audacieux | Proposer à Vael de mener les esclaves sur les remparts, sous tes ordres. -> col_08_remparts ; aff ambition+2 loyaute+2 ; rel Vael+10 allié "Il t'a confié les esclaves pour la dernière nuit."
-* cruel | Rejoindre Tibor. Ouvrir la porte. Survivre du bon côté. -> col_08_pacte ; aff ambition+2 cruaute+2 ; si flag:offre_tibor
-* compatissant | Emmener les esclaves par le Sentier des Pendus. -> col_08_sentier ; aff compassion+2 courage+1 ; si !flag:sacrifie
-* audacieux | Prendre la tête des esclaves et leur promettre la liberté, sous ta bannière. -> col_08_sentier ; aff ambition+2 compassion+2 ; si !flag:sacrifie
-* audacieux | Descendre seul{|e} dans la crypte et affronter le Seigneur Pâle là où tout a commencé. -> col_08_crypte ; aff courage+2 curiosite+1 ; si flag:legende
-
-=== col_08_remparts
 @lieu col_remparts
-@journal Sur les remparts | Tu as défendu la forteresse.
-Sur le rempart, le vent arrache les flammes des torches. Les soldats te donnent une lance sans te demander ton nom. La tempête approche comme un mur qui marcherait.
-À minuit, elle s'ouvre en deux. Au milieu de la neige, une silhouette de deux têtes plus grande qu'un homme avance sans laisser de traces. Armure blanche, couronne de givre, une épée brisée à la main. Il ne regarde pas les remparts. Il regarde la porte, comme on regarde sa propre maison.
-[[Le Seigneur Pâle. Tyran Éveillé.]]
-Les runes te brûlent les yeux. Un Tyran. Dans un Premier Cauchemar. Le Sort a un sens de l'humour que tu n'apprécies pas.
-* prudent | Continuer. -> col_10
+@combat
+@journal La deuxième nuit | Les esclaves sur les remparts, face aux Gelés.
+?flag:col_tibor_ecoute / flag:col_tibor_ruse / flag:col_tibor_prix :: Tibor t'a laissé{|e} partir avec un clin d'œil. « Réfléchis. Il reste deux nuits avant la plus longue. »
+?flag:col_menace_tibor :: Tibor a souri, sans joie. « Préviens qui tu veux. Le commandant ne t'écoutera pas. Et moi, je me souviendrai. »
+?flag:doute_rite :: Vael ne t'a plus adressé la parole. Il a fait doubler la garde de la crypte.
+?flag:offrande_promise :: Vael t'a fait donner une couverture neuve et une double ration. On engraisse ce qu'on compte offrir.
+?flag:col_nuit_crypte :: Vael t'a accordé une nuit dans la crypte, pour plus tard. Pas ce soir. Ce soir, il a besoin de bras.
+?flag:lame_funeraire :: L'épée d'os pèse contre ta hanche, sous ta tunique. Elle est froide, et pourtant elle te réchauffe.
+?flag:col_fresque_apprise / flag:col_lame_laissee :: La fresque ne te quitte pas. Les chaînes. Les mains. Le serment.
+La deuxième nuit, il ne reste plus assez de soldats pour tenir les remparts. Hask fait monter les esclaves, avec des lances, des fourches, des torches. « Vous mourez ici, ou vous mourez dans le dortoir. Ici, au moins, vous servez à quelque chose. »
+On te met une lance dans les mains. Elle est plus lourde que tu ne l'aurais cru. La pointe est ébréchée.
+---
+À minuit, la tempête avance.
+Elle ne s'est jamais approchée si près. Elle touche presque le pied du mur, une muraille blanche qui tourne sur elle-même avec un sifflement de lames. Et de la tempête, ils sortent.
+Pas des loups. Des hommes. Ou ce qu'il en reste. Des soldats en armures anciennes, couvertes de givre, aux visages blancs et durs comme de la glace, aux yeux vides. Ils grimpent la paroi sans échelle, les doigts plantés dans la pierre comme des crochets. Des garnisons mortes depuis des siècles. Les Gelés.
+[[Garde Gelé. Bête Dormante.]]
+Un Gelé passe la tête par le créneau, à trois pas de toi. Il a un visage d'homme jeune, blanc comme du sel, avec une moustache de givre. Il lève une épée rouillée.
+?flag:mira_amie & !flag:col_appat_fait :: Mira est derrière toi, sur le chemin de ronde, avec une torche trop grande pour elle.
+* audacieux | Le frapper au visage avec ta lance avant qu'il passe le créneau. -> col_07_tenu ; aff courage+2 ; compte affront+1 ; flag col_lance_geles ; test aff:courage>=6 / aff:survie>=8 sinon col_07_blesse ; bloque blessure:morsure_givre :: Avec ton épaule gelée, tu ne lèveras pas cette lance.
+* rusé | Lui jeter ta torche à la figure. Ce qui est de glace craint le feu. -> col_07_tenu ; aff ruse+2 ; flag col_torche_geles ; test aff:ruse>=5 / aff:curiosite>=7 sinon col_07_blesse ; bloque blessure:doigts_geles :: Tes doigts gelés lâcheraient la torche avant de la lancer.
+* compatissant | Couvrir Mira, et reculer avec elle vers l'escalier. -> col_07_blesse ; aff compassion+2 courage+1 ; si flag:mira_amie & !flag:col_appat_fait ; flag col_couvre_mira
+* prudent | Te coucher contre le parapet, et laisser les soldats faire. -> col_07_tenu ; aff survie+2 ; flag col_couche_parapet ; compte recul+1 ; test aff:survie>=7 sinon col_mort_loups
+* cruel | Pousser l'esclave à côté de toi vers le Gelé, et filer. -> col_07_tenu ; aff cruaute+2 survie+1 ; flag col_pousse_rempart ; flag sacrifie ; compte meurtre+1
 
-=== col_08_pacte
+=== col_07_tenu
+@lieu col_remparts
+@journal Le rempart a tenu | Tu as survécu à la nuit des Gelés.
+?flag:col_lance_geles :: Ta lance frappe le visage blanc. La glace éclate en morceaux, comme un miroir. Le Gelé lâche la pierre et tombe en arrière, dans la tempête, sans un cri. Un autre le remplace. Tu frappes encore. Et encore. Tu frappes jusqu'à ce que tes bras ne soient plus que de la douleur.
+?flag:col_torche_geles :: La torche le frappe en plein visage. La glace siffle, fond, coule. Il porte les mains à sa figure, et ses doigts fondent aussi. Il tombe. Autour de toi, d'autres esclaves comprennent et jettent leurs torches. Le rempart s'allume.
+?flag:col_couche_parapet :: Tu te couches contre le parapet, sous les créneaux, la lance contre ta poitrine. Des pieds de glace passent au-dessus de toi. Des soldats crient. Tu attends. Tu attends encore.
+?flag:col_pousse_rempart :: Tu pousses. L'esclave tombe contre le Gelé, qui le prend dans ses bras de glace et l'emporte dans la tempête. Tu cours vers l'escalier. Personne ne t'arrête. Personne n'a le temps.
+À l'aube, la tempête recule. Les Gelés qui restaient sur les murs se défont en neige au premier rayon de soleil, et le vent emporte la neige.
+On compte. Sur les remparts, il y a moins d'esclaves que de lances.
+---
+Hask passe le long du chemin de ronde, avec sa liste. Il s'arrête devant toi. Il te regarde, la lance, le visage noir de suie, les mains en sang.
+?flag:col_accuse_hask :: « Toi », dit-il. Juste ça. Puis il passe. Mais il a fait une croix à côté de ton nom.
+?!flag:col_accuse_hask :: Il ne dit rien. Il passe.
+?flag:remarque :: Sur la tour, le commandant Vael t'a regardé{|e} toute la nuit. Tu le sais. Tu l'as senti.
+* prudent | Rentrer au dortoir, et dormir, enfin. -> ~col*3>col_08 ; aff survie+1 ; flag col_nuit2_tenue
+* audacieux | Monter voir Vael sur sa tour, et lui dire ce que tu as vu : des soldats d'autrefois, pas des monstres. -> ~col*3>col_08 ; aff courage+1 curiosite+1 ; flag col_nuit2_tenue ; flag col_parle_vael ; rel Vael+10 "Le commandant. Tu lui as parlé des Gelés."
+
+=== col_07_blesse
+@lieu col_remparts
+@journal L'épée rouillée | Le Gelé t'a frappé{|e}.
+@effets blessure entaille_gele Entaille de glace :: L'épée rouillée d'un Gelé t'a ouvert le flanc. Le bord de la plaie est bleu, gelé, et ne se referme pas.
+?flag:col_couvre_mira :: Tu te mets entre Mira et le créneau. Le Gelé passe le mur. Son épée descend. Elle ne descend pas sur Mira.
+?!flag:col_couvre_mira :: Tu n'es pas assez rapide. Le Gelé passe le mur, et son épée rouillée descend sur toi.
+Le coup t'ouvre le flanc. Ce n'est pas la douleur qui te fait tomber : c'est le froid, qui entre par la plaie comme par une porte ouverte. Tu tombes à genoux sur le chemin de ronde. Le Gelé lève son épée une deuxième fois.
+Une lance le traverse. Un soldat, jeune, avec une jambe bandée, qui boite et qui frappe encore, en hurlant. Le Gelé tombe en morceaux de glace.
+?flag:col_soldat_soigne :: C'est le soldat des cuisines. Brann. Celui à qui tu as serré la jambe. Il te relève par le col. « On est quittes », dit-il.
+?!flag:col_soldat_soigne :: Le soldat ne te regarde même pas. Il est déjà reparti frapper ailleurs.
+À l'aube, la tempête recule. On te descend au dortoir sur une civière faite de deux lances et d'un manteau. Tu as froid, d'un froid qui vient de l'intérieur.
+?flag:col_couvre_mira :: Mira ne te quitte pas. Elle frotte ta plaie avec de la neige, sans savoir que ça ne sert à rien. Ça sert quand même.
+* prudent | Serrer les dents. Encore deux nuits. -> ~col*3>col_08 ; aff survie+2 ; flag col_nuit2_tenue
+
+# ---------------------------------------------------------------------
+# TROISIÈME JOUR : LES TROIS CAMPS SE FORMENT
+# ---------------------------------------------------------------------
+
+=== col_08
 @lieu col_forteresse
-@journal La porte ouverte | Tu as aidé Tibor à ouvrir la porte au mort.
-À minuit, la grande porte grince sur ses gonds gelés. Tibor rit nerveusement. Ses hommes reculent. La tempête entre dans la cour comme une marée blanche.
-Et dans la tempête, il y a lui. Deux têtes de plus qu'un homme, une armure blanche, une couronne de givre, une épée brisée. Il passe la porte sans un regard pour ceux qui l'ont ouverte.
-[[Le Seigneur Pâle. Tyran Éveillé.]]
-Tibor s'avance, les mains ouvertes. « Seigneur ! Nous avons tenu notre parole ! » Le mort tourne la tête, lentement, et le regarde enfin. Ce qui se passe ensuite prend moins d'une seconde, et Tibor ne parle plus jamais.
-Les promesses des morts, apprends-tu, ont exactement la valeur de la peau de ceux qui les croient.
-* prudent | Continuer. -> col_10 ; rel Tibor+0 mort "Il a cru aux promesses d'un mort." ; flag porte_ouverte
+@journal La veille de la veille | La forteresse se divise comme une glace qui craque.
+?flag:col_parle_vael :: Sur la tour, Vael t'a écouté{|e}, les yeux sur la tempête. « Des soldats d'autrefois », a-t-il répété. « Ceux de mon grand-père. Ceux de son grand-père. Ils sont à lui, maintenant. » Il t'a renvoyé{|e} sans un mot de plus.
+?blessure:entaille_gele :: Ta plaie au flanc ne se referme pas. Le bord est bleu. Le froid ne s'en va jamais tout à fait.
+Le troisième jour, la forteresse change de bruit.
+Ce n'est plus le silence épuisé des jours d'avant. C'est un murmure partout, dans les coins de la cour, dans les écuries, dans les cuisines, sur les escaliers. Des groupes qui se forment et se défont quand quelqu'un approche. Des regards qui se croisent et se détournent. Tout le monde a compris la même chose : il reste deux nuits, et la deuxième sera la plus longue. Et personne ne croit plus que les murs tiendront.
+---
+Il y a trois camps. Tu les vois se dessiner dans la journée comme des lignes sur la neige.
+Le commandant Vael, qui prépare le rite dans la crypte. Il fait porter des chaînes neuves, des torches, de l'encens. Il cherche une offrande. Il en trouvera une.
+Tibor et une poignée de soldats sans espoir, qui parlent à voix basse près de la grande porte et regardent la tempête comme on regarde un acheteur.
+?!flag:odo_mort :: Et les esclaves, autour du vieil Odo, qui parlent d'un sentier. Le Sentier des Pendus, un passage de contrebandiers qui descend le versant sud, à travers la forêt morte. Avec de la chance, et sans les loups, on pourrait atteindre la vallée en une nuit.
+?flag:odo_mort :: Et les esclaves, sans Odo, qui se souviennent de ce qu'il racontait : un sentier, le Sentier des Pendus, qui descend le versant sud. Personne ne le connaît vraiment. Ils te regardent, comme si tu pouvais le connaître.
+---
+Et puis il y a Hask. Hask n'est d'aucun camp. Hask attend. Hask regarde Mira, et te regarde, et sourit, et fait passer son fouet d'une main dans l'autre.
+?flag:couteau :: Il a cherché son couteau toute la matinée. Il a fini par comprendre. Il te regarde depuis la porte de la forge, et il ne cherche plus.
+* audacieux | Descendre à la crypte voir Vael, et lui parler du rite. -> col_08_rite ; aff loyaute+1 curiosite+1 ; flag col_va_vael
+* rusé | Aller voir Tibor, et apprendre exactement ce qu'il prépare. -> col_08_tibor ; aff ruse+2 ; si flag:offre_tibor ; flag col_va_tibor
+* compatissant | Partir reconnaître le Sentier des Pendus avant la nuit, pour les esclaves. -> col_08_sentier ; aff compassion+1 courage+1 ; flag col_va_sentier
+* audacieux | Aller trouver Hask dans sa forge, avant qu'il vienne te trouver. -> col_08_hask ; aff courage+2 cruaute+1 ; flag col_va_hask ; compte affront+1
+
+=== col_08_rite
+@lieu col_crypte
+@journal Le rite | Vael prépare la nuit la plus longue.
+Vael est dans la crypte, à genoux devant la tombe vide, entouré de torches. Il a fait porter des chaînes neuves, longues, épaisses, qui brillent sous la lumière. Il les enroule lui-même autour d'un pilier, maladroitement, comme quelqu'un qui n'a jamais fait de nœud de sa vie.
+Il ne se retourne pas quand tu entres. « Tu es venu{|e} voir l'autel ? » dit-il. « Ou te proposer ? »
+?flag:offrande_promise :: Il se retourne, enfin. « Ah. C'est toi. Bien. » Il te montre le pilier, les chaînes. « C'est ici. Demain soir. »
+?flag:doute_rite :: Il se retourne, enfin, et son visage se ferme. « Toi. Tu viens me dire encore que mon père et son père étaient des imbéciles ? »
+---
+Tu regardes la fresque, au-dessus de la tombe. Il l'a fait nettoyer pour le rite. À la lumière des torches, tout est plus net : l'homme en armure, les silhouettes enchaînées, debout, qui tiennent leurs chaînes à deux mains.
+?flag:legende :: Et tu comprends, d'un coup, ce que le vieil homme, ce que la fresque, ce que tout disait depuis le début. Les esclaves ne sont pas attachés à l'autel. Ils tiennent les chaînes. Ils ne sont pas offerts. Ils le retiennent.
+Vael suit ton regard. Il regarde la fresque comme s'il la voyait pour la première fois. « Mon père disait qu'il fallait lire de droite à gauche. L'offrande, puis le sommeil. » Il hésite. « Je n'ai jamais demandé pourquoi de droite à gauche. »
+* audacieux | Lui montrer la fresque, panneau par panneau, de gauche à droite. Lui dire ce qu'elle dit vraiment. -> col_09 ; aff courage+1 curiosite+2 ; si flag:legende ; flag vael_convaincu ; rel Vael+20 allié "Le commandant. Tu lui as montré ce que disait vraiment la fresque."
+* rusé | Le laisser à ses erreurs, et lui voler une clé de la crypte pendant qu'il prie. -> col_09 ; aff ruse+2 ; flag col_cle_crypte ; souvenir Clé de la crypte :: Une clé de fer noir, froide comme un tombeau. Elle ouvre la grille de la crypte des Commandants.
+* compatissant | Lui demander s'il a peur. -> col_09 ; aff compassion+2 ; flag col_peur_vael ; rel Vael+10 "Le commandant. Il t'a avoué qu'il avait peur."
+* cruel | Lui suggérer une offrande meilleure que toi : le sergent Hask. Personne ne le pleurera. -> col_09 ; aff cruaute+2 ruse+1 ; flag col_propose_hask ; rel Vael+5 "Le commandant. Il a écouté ta suggestion sans dire non."
+
+=== col_08_tibor
+@lieu col_forteresse
+@journal Le complot de la porte | Tibor t'a montré son plan.
+Tibor t'attend dans une remise derrière les écuries, avec quatre soldats aux visages fermés et une jarre de vin qu'ils se passent sans verres. Il fait de la place sur un tonneau.
+« La grande porte », dit-il. « Deux barres de chêne, un verrou, et la herse. Les barres, c'est nous. Le verrou, c'est la clé du commandant, et j'ai un double. La herse… » Il sourit. « La herse, il faut quelqu'un dans la salle du treuil, à minuit, qui tourne la manivelle pendant qu'on pousse les barres. Quelqu'un de léger, qui passe par la citerne. »
+Il te regarde.
+---
+« Et après ? »
+« Après, il entre. Il prend ce qu'il veut. Le commandant, la garnison, peu importe. Nous, on sort par le col, derrière lui, pendant qu'il est occupé. Il a promis. » Il dit « promis » comme on dit « signé devant notaire ».
+« Promis comment ? »
+Tibor ne répond pas tout de suite. Un des soldats regarde le sol. Un autre boit. « Il nous a parlé », finit par dire Tibor. « La nuit. Depuis la tempête. Avec la voix de mon père. »
+* cruel | Accepter de tourner la manivelle. -> col_09 ; aff cruaute+2 ambition+2 ; flag col_manivelle ; rel Tibor+10 allié "Un déserteur. Tu tourneras la manivelle pour lui."
+* rusé | Accepter, et voler le double de la clé du verrou quand il aura trop bu. -> col_09 ; aff ruse+2 ; flag col_cle_verrou ; compte mensonge+1 ; rel Tibor+5 "Un déserteur. Il croit que tu tourneras la manivelle."
+* audacieux | Lui dire que son père est mort, et que les morts ne promettent rien. -> col_09 ; aff courage+2 ; flag col_detrompe_tibor ; rel Tibor-10 rival "Un déserteur. Tu lui as dit que son père était mort."
+* prudent | Lui dire que tu réfléchis, et partir. -> col_09 ; aff survie+1 ; flag col_reflechit_tibor
 
 === col_08_sentier
 @lieu col_sentier
 @effets decouvre col_sentier
-@journal Le Sentier des Pendus | Tu as guidé les esclaves hors du fort.
-Vous partez à quinze, en file, chaînes enveloppées de chiffons pour ne pas tinter. Le Sentier des Pendus mérite son nom : des cordes pourries pendent encore aux arbres morts, et certaines ne sont pas vides.
-?flag:mira_sauvee / !flag:sacrifie & flag:mira_amie :: Mira marche juste devant toi, dans tes traces, sans jamais se retourner.
-?!flag:odo_mort :: Odo ferme la marche, une lanterne voilée à la main, en fredonnant une chanson que personne d'autre ne connaît.
-À mi-pente, la tempête se fend derrière vous. Une silhouette immense descend le sentier sans laisser de traces, et la neige s'écarte pour la laisser passer.
-[[Le Seigneur Pâle. Tyran Éveillé.]]
-Il ne poursuit pas la forteresse. Il vous poursuit, vous. Les esclaves. Comme un propriétaire qui rattrape ce qu'on lui a pris.
-* prudent | Continuer. -> col_10 ; flag fuite_sentier
+@combat
+@journal Le Sentier des Pendus | Tu as reconnu le chemin des esclaves, et quelque chose t'y attendait.
+?!flag:odo_mort :: Odo te montre la brèche dans le mur sud, une fente où une pierre est tombée il y a des années et que personne n'a jamais réparée. « Vas-y. Reviens avant la nuit. Si tu ne reviens pas, on saura que le sentier est fermé. »
+?flag:odo_mort :: Une vieille femme du dortoir te montre la brèche dans le mur sud, celle dont parlait Odo. « Vas-y. Reviens avant la nuit. »
+?flag:mira_amie & !flag:col_appat_fait :: Mira te suit jusqu'à la brèche. Tu lui dis de rester. Elle reste, accroupie dans la neige, et elle te regarde partir.
+Dehors, le monde change. Le vent est moins fort sur le versant sud, abrité par la forteresse. La neige est profonde, molle, et tes jambes s'y enfoncent jusqu'aux genoux. Un sentier descend en lacets dans une forêt d'arbres morts, noirs, sans écorce, qui craquent sous le poids de la glace.
+Des cordes pendent aux branches. Des vieilles cordes pourries, gelées, nouées en boucles. Certaines ne sont pas vides : des formes enveloppées de givre se balancent doucement, des contrebandiers d'autrefois, des déserteurs, des esclaves en fuite. Le Sentier des Pendus mérite son nom.
+---
+À mi-pente, le sentier tourne autour d'un gros rocher. Derrière le rocher, une tanière. Et dans la tanière, une louve de givre, couchée en rond, énorme, qui lève la tête vers toi. Contre son ventre, trois louveteaux, blancs, aveugles.
+Elle se lève. Elle est entre toi et le reste du sentier. Elle ne grogne pas. Elle te regarde, la tête basse, comme on regarde un intrus dans sa maison.
+* audacieux | La frapper la première, avec ce que tu as, avant qu'elle bondisse. -> col_08_sentier_fin ; aff courage+2 cruaute+1 ; compte affront+1 ; flag col_louve_tuee ; test aff:courage>=7 / flag:couteau & aff:courage>=5 / flag:lame_funeraire sinon col_08_sentier_mordu
+* prudent | Reculer lentement, sans la quitter des yeux, et contourner la tanière par la pente. -> col_08_sentier_fin ; aff survie+2 ; flag col_louve_contournee ; test aff:survie>=8 / aff:curiosite>=8 sinon col_08_sentier_mordu
+* compatissant | Poser ta ration de pain sur la neige, devant ses petits, et attendre. -> col_08_sentier_fin ; aff compassion+2 ; flag col_louve_nourrie ; test aff:compassion>=8 sinon col_08_sentier_mordu
+* rusé | Remonter, et revenir au fort sans avoir vu le bas du sentier. -> col_09 ; aff survie+1 ruse+1 ; flag col_sentier_inconnu ; compte recul+1
 
-=== col_08_crypte
-@lieu col_crypte
-@journal Face au mort | Tu es descendu{|e} seul{|e} dans la crypte.
-La crypte est plus froide que la tempête. Tu marches entre les sarcophages, et chacun de tes pas résonne comme s'il comptait à rebours.
-Il t'attend devant sa tombe vide. Assis sur le couvercle de pierre, une épée brisée posée en travers des genoux, comme un roi fatigué à la fin d'un très long banquet. Deux têtes de plus qu'un homme. Une couronne de givre. Des yeux qui n'ont plus de couleur.
+=== col_08_sentier_fin
+@lieu col_sentier
+@journal La tanière | Le sentier est ouvert.
+?flag:col_louve_tuee :: Elle bondit. Tu frappes. Avec le couteau, avec la lame d'os, avec une pierre, avec tout ton poids. Elle tombe dans la neige, et ses petits glapissent derrière elle. Tu les laisses. Tu ne peux pas faire autrement. Tu ne peux pas faire mieux.
+?flag:col_louve_contournee :: Tu recules. Un pas. Dix. Elle ne te suit pas. Tu fais un grand détour par la pente, en t'accrochant aux arbres morts, en glissant, en te relevant. Quand tu retrouves le sentier, plus bas, elle est toujours là-haut, la tête tournée vers toi.
+?flag:col_louve_nourrie :: Tu poses le pain. Tu recules. Elle le regarde longtemps. Puis elle le prend, délicatement, et le dépose devant ses petits. Elle se recouche. Tu passes à côté de la tanière, à trois pas d'elle, et elle ne bouge pas.
+Le sentier descend encore longtemps, à travers la forêt des pendus, jusqu'à une crête d'où tu vois, très loin en bas, une vallée. Sans neige. Verte, peut-être, ou grise. Des toits. De la fumée.
+C'est possible. Ce sera dur, ce sera long, il y aura des morts. Mais c'est possible.
+Tu remontes avant la nuit. Tu as gravé le chemin dans tes jambes.
+* prudent | Rentrer, et dire aux esclaves que le sentier est ouvert. -> col_09 ; aff loyaute+1 ; flag col_sentier_connu
+
+=== col_08_sentier_mordu
+@lieu col_sentier
+@journal La louve | Elle t'a mordu{|e}, et tu es remonté{|e}.
+@effets blessure morsure_louve Morsure de louve :: La louve t'a mordu le mollet jusqu'à l'os. Tu boites, et la jambe gèle par la plaie.
+Elle bondit avant que tu aies fini ton geste. Ses mâchoires se referment sur ton mollet. Le froid, la douleur, la neige. Tu frappes au hasard, et elle lâche, et tu roules dans la pente, entre les arbres morts, sous les pendus qui se balancent.
+Tu t'arrêtes contre un tronc. Elle ne te poursuit pas. Elle est retournée à ses petits.
+Tu remontes au fort en rampant, à moitié, en t'aidant des branches. La nuit tombe quand tu atteins la brèche. Ta jambe ne te porte plus. Tu ne sais pas jusqu'où descend le sentier. Tu sais seulement qu'il y a une louve au milieu.
+* prudent | Rentrer, et serrer la plaie. -> col_09 ; aff survie+2 ; flag col_sentier_inconnu
+
+=== col_08_hask
+@lieu col_forteresse
+@combat
+@journal La forge | Hask t'attendait.
+La forge est au fond de la cour, une salle basse et noire où un feu de charbon brûle jour et nuit, le seul endroit chaud de la forteresse. Hask est là, torse nu malgré le froid, en sueur, en train d'affûter quelque chose sur la meule. Il ne s'arrête pas quand tu entres.
+« Je me demandais quand tu viendrais », dit-il. Il lève ce qu'il affûtait. Un crochet de boucher, long comme un avant-bras. « Le commandant cherche une offrande. Je vais lui en donner une. Toi, ou la petite. J'hésite. »
+Il pose le crochet. Il ramasse son fouet. Il se tourne vers toi, et il n'y a personne d'autre dans la forge, et le bruit du feu couvre tout.
+?flag:couteau :: « Et rends-moi mon couteau, d'abord. Que je t'ouvre avec. »
+* audacieux | Te jeter sur lui avant qu'il fasse claquer le fouet. -> col_08_hask_fin ; aff courage+2 cruaute+1 ; flag col_hask_mort ; compte meurtre+1 ; test aff:courage>=8 / flag:couteau & aff:courage>=6 / flag:lame_funeraire & aff:courage>=5 sinon col_08_hask_blesse ; bloque blessure:morsure_givre / blessure:entaille_gele :: Ta blessure te ralentit trop. Il te verrait venir de l'autre bout de la cour.
+* rusé | Renverser le seau de la trempe sur les braises. La vapeur l'aveuglera. -> col_08_hask_fin ; aff ruse+2 ; flag col_hask_vapeur ; test aff:ruse>=7 / aff:curiosite>=9 sinon col_08_hask_blesse
+* compatissant | Lui demander pourquoi. Pourquoi Mira. Pourquoi les autres. -> col_08_hask_blesse ; aff compassion+1 curiosite+1 ; flag col_hask_pourquoi
+* prudent | Reculer jusqu'à la porte, et appeler la garde. -> col_09 ; aff survie+2 ; flag col_hask_fui ; compte recul+1
+
+=== col_08_hask_fin
+@lieu col_forteresse
+@journal La fin de Hask | Il n'y aura plus de fouet dans la cour.
+?flag:col_hask_mort :: Le fouet claque, trop tard. Tu es déjà sur lui. Vous tombez contre l'enclume, contre le seau, contre le feu. Il est plus lourd, plus fort, plus méchant. Tu es plus désespéré{|e}. Quand vous vous relevez, c'est toi qui te relèves.
+?flag:col_hask_vapeur :: Le seau tombe sur les braises. La vapeur explose, blanche, brûlante, et remplit la forge. Hask hurle, les mains sur les yeux. Tu attrapes le crochet qu'il a posé. Tu ne réfléchis pas. Quand la vapeur se dissipe, il est par terre, et il ne bouge plus.
+Tu restes debout dans la forge, à côté du corps, le souffle court. Le feu crépite. Dehors, personne n'a rien entendu.
+Tu le traînes jusqu'au fond, derrière le tas de charbon. Ce soir, on le cherchera. Demain, la nuit sera trop longue pour qu'on continue à chercher.
+?flag:mira_amie :: Quand tu ressors, Mira est devant la forge. Elle te regarde, regarde tes mains, et ne dit rien. Puis elle te prend la main, la sale, la noire, et elle la serre.
+[[Le Sort a pris note de ton premier meurtre.]]
+* prudent | Laver tes mains dans la neige, longtemps. -> col_09 ; aff survie+1 ; rel Hask+0 mort "Tué dans sa forge, de ta main." ; flag col_hask_tue
+
+=== col_08_hask_blesse
+@lieu col_forteresse
+@journal Le fouet de Hask | Il t'a marqué{|e}, et il t'a laissé{|e} vivre.
+@effets blessure fouet_hask Visage fouetté :: Le fouet de Hask t'a ouvert la joue, de la tempe au menton. La plaie a gelé avant de saigner. Elle tire à chaque mot.
+?flag:col_hask_pourquoi :: « Pourquoi ? » répète-t-il, comme si la question était drôle. « Parce que je peux. Parce qu'il faut que quelqu'un le fasse. Parce que si ce n'est pas moi qui tiens le fouet, c'est moi qui le reçois. » Le fouet part avant qu'il ait fini sa phrase.
+?!flag:col_hask_pourquoi :: Le fouet claque. Tu n'as pas été assez rapide. Il te prend au visage.
+La douleur est blanche, puis rouge, puis froide. Tu tombes contre le mur de la forge. Hask s'approche, le fouet enroulé, le crochet à la main. Il se penche sur toi.
+Puis il s'arrête. Il sourit. Il range le crochet.
+« Non », dit-il. « Pas comme ça. Demain soir, au rite. Devant tout le monde. Tu verras. » Il te relève par le col et te jette dehors, dans la neige. « Va. Profite de ta dernière nuit. »
+* prudent | Te relever, la main sur la joue. -> col_09 ; aff survie+2 ; flag col_hask_promesse
+
+=== col_09
+@lieu col_forteresse
+@journal La troisième nuit | Le Seigneur Pâle a marché sur les remparts.
+?flag:vael_convaincu :: Vael a passé l'après-midi devant la fresque, avec une torche, à la lire de gauche à droite, encore et encore. Puis il a fait monter les chaînes neuves au dortoir. Pas pour attacher. Pour tenir.
+?flag:col_cle_crypte :: La clé de la crypte est sous ta tunique. Froide comme un tombeau.
+?flag:col_peur_vael :: « Oui », a dit Vael. « J'ai peur. Mon père n'avait pas peur. C'est pour ça qu'il est mort, je crois. »
+?flag:col_propose_hask :: Vael n'a pas dit non. Il a regardé Hask, dans la cour, longtemps, avec une expression que tu n'avais pas encore vue sur son visage.
+?flag:col_manivelle / flag:col_cle_verrou :: Tibor t'a donné rendez-vous à minuit, la nuit la plus longue, dans la salle du treuil.
+?flag:col_detrompe_tibor :: Tibor n'a rien répondu. Il a bu, longtemps. Mais il ne t'a pas menacé{|e}.
+?flag:col_reflechit_tibor :: Tibor t'a laissé{|e} partir avec un haussement d'épaules. « Réfléchis vite. Il ne reste qu'une nuit après celle-ci. »
+?flag:col_sentier_connu :: Les esclaves t'ont écouté{|e} décrire le sentier, la forêt, la vallée. Personne n'a parlé. Puis une vieille femme a dit : « Demain soir. » Tout le monde a hoché la tête.
+?flag:col_sentier_inconnu :: Tu n'as pas pu dire aux esclaves jusqu'où descendait le sentier. Ils t'ont regardé{|e}, et ils ont baissé les yeux.
+?flag:col_hask_tue :: On cherche Hask toute la soirée. Personne ne cherche derrière le tas de charbon.
+?flag:col_hask_promesse / flag:col_hask_fui :: Hask a fait le tour du dortoir, ce soir, en comptant les esclaves. Il s'est arrêté devant toi. Il a souri.
+La troisième nuit, la tempête ne monte pas à l'assaut. Elle s'ouvre.
+---
+Tu es réveillé{|e} par le silence. Le vent s'est arrêté. Pour la première fois depuis que tu es là, le vent s'est arrêté, et le silence est pire que tout ce que tu as entendu. Les esclaves, dans le dortoir, se redressent un par un, sans un mot.
+Par la fente de la porte, tu le vois.
+Il marche sur le rempart. Seul. Lentement. Deux têtes de plus qu'un homme, une armure blanche, une couronne de givre sur une tête sans cheveux, et une épée brisée qui pend au bout de sa main gauche. Il ne laisse pas de traces dans la neige. Les soldats de garde se sont aplatis contre les créneaux. Il passe devant eux sans les regarder.
 [[Le Seigneur Pâle. Tyran Éveillé.]]
-« Un esclave », dit-il, et sa voix fait tomber du givre du plafond. « Ils m'envoient toujours un esclave. Mais toi, tu es venu{|e} seul{|e}. C'est nouveau. »
-* prudent | Continuer. -> col_10 ; flag face_a_face
+Les runes te brûlent les yeux. Un Tyran. Trois rangs au-dessus de tout ce que ce corps pourrait jamais affronter. Dans un Premier Cauchemar. Le Sort a un sens de l'humour que tu n'apprécies pas.
+---
+Il s'arrête au-dessus de la cour. Il regarde en bas. Il regarde le dortoir.
+Il regarde la porte du dortoir.
+Il ne bouge pas pendant un temps qui n'a pas de fin. Puis il se retourne, et il redescend dans la tempête, et le vent revient d'un coup, comme une porte qui claque.
+Dans le dortoir, quelqu'un pleure. Quelqu'un prie. Quelqu'un dit, très bas : « Il nous regardait. Il regardait ses serviteurs. »
+* audacieux | Sortir sur le rempart, à l'endroit où il s'est arrêté, et regarder ce qu'il regardait. -> col_09b ; aff courage+2 curiosite+1 ; flag col_rempart_seigneur
+* compatissant | Rester avec les esclaves, et parler jusqu'à l'aube, pour que personne ne dorme seul. -> col_09b ; aff compassion+2 loyaute+1 ; flag col_veille_esclaves
+* prudent | Te recoucher, et faire semblant de dormir jusqu'à l'aube. -> col_09b ; aff survie+2 ; compte peur+1
+
+=== col_09b
+@lieu col_forteresse
+@journal Le dernier matin | Chacun dit au revoir à sa façon.
+Le dernier matin, personne ne travaille. Hask ne crie pas. Les seaux restent empilés contre la citerne. Les soldats aiguisent leurs armes sur les marches des remparts, sans parler, et l'odeur des pierres à aiguiser se mêle à celle de la neige.
+Il fera nuit dans six heures. Elle durera seize heures.
+?!flag:odo_mort :: Le vieil Odo fait le tour du dortoir. Il serre des mains. Il remet un bonnet sur la tête d'un enfant. Il s'arrête devant toi. « Quoi que tu choisisses, petit{|e}, choisis-le debout. » Puis il passe au suivant.
+?flag:mira_amie & !flag:col_appat_fait :: Mira t'apporte quelque chose, dans ses deux mains fermées. Elle les ouvre. C'est un maillon de chaîne, rouillé, qu'elle a dû arracher à sa propre cheville pendant la nuit, avec les dents peut-être. Elle te le donne. Elle ne dit rien.
+?flag:vael_convaincu :: Vael traverse la cour à pied, sans escorte, et il serre la main du premier esclave qu'il croise. Le vieil homme en reste bouche bée. Toute la cour aussi.
+---
+Tu montes sur le rempart, une dernière fois, regarder la tempête. Elle ne tourne plus. Elle s'est arrêtée, figée, une muraille blanche de part et d'autre du col, et en son milieu, juste devant la grande porte, un passage s'est ouvert. Un chemin. Comme une allée de cérémonie.
+Il viendra par là.
+* compatissant | Redescendre passer les dernières heures avec les esclaves. -> ~col*4>col_10 ; aff compassion+1 loyaute+1 ; flag col_dernier_matin_esclaves
+* audacieux | Rester sur le rempart jusqu'à la nuit, à regarder l'allée. -> ~col*4>col_10 ; aff courage+2 ; flag col_dernier_matin_rempart
+* prudent | Dormir. Tu as besoin de forces pour seize heures de nuit. -> ~col*4>col_10 ; aff survie+2 ; flag col_dernier_matin_sommeil
+
+# ---------------------------------------------------------------------
+# QUATRIÈME JOUR : LA NUIT LA PLUS LONGUE
+# ---------------------------------------------------------------------
 
 === col_10
+@lieu col_forteresse
+@journal La nuit la plus longue | Trois camps, une seule nuit.
+?flag:col_rempart_seigneur :: Sur le rempart, à l'endroit où il s'était arrêté, la neige n'avait pas fondu sous ses pieds. Elle avait gelé en deux empreintes parfaites, tournées vers le dortoir. Tu as posé tes pieds dedans. Ils étaient exactement de la bonne taille pour cent hommes.
+?flag:col_veille_esclaves :: Vous avez parlé jusqu'à l'aube, à voix basse, de vos vies d'avant le fort, ceux qui en avaient une. Toi, tu as parlé d'une ville sous la pluie, d'écrans, de trains. Ils t'ont écouté{|e} comme on écoute un conte.
+Le quatrième jour se lève à peine. Il fera nuit au milieu de l'après-midi. Ce soir, c'est la nuit la plus longue.
+Tout le monde le sait sans que personne l'ait dit, et la forteresse entière se divise comme une glace qui craque.
+?flag:offrande_promise :: Vael t'a fait porter des vêtements propres. On prépare l'autel dans la crypte. Pour toi.
+?flag:doute_rite & !flag:vael_convaincu :: Vael a fait doubler la garde de la crypte. Il cherche une autre offrande. Il en trouvera une.
+?flag:vael_convaincu :: Vael est venu au dortoir, seul, sans escorte. Il a posé les chaînes neuves au milieu de la paille, et il a dit, devant tous les esclaves : « Ce soir, personne n'est offert. Ce soir, on tient. Tous. Moi compris. »
+?flag:offre_tibor :: Tibor t'a fait passer un message : à minuit, ses hommes ouvriront la grande porte. Le mort a promis de laisser passer ceux qui la lui ouvriront. Les autres resteront avec lui pour l'éternité.
+?!flag:odo_mort & !flag:sacrifie :: Odo réunit les esclaves dans le dortoir. Il connaît le Sentier des Pendus. Avec de la chance, et sans les loups, on peut atteindre la vallée avant l'aube.
+?flag:odo_mort & !flag:sacrifie :: Sans Odo, c'est vers toi que les esclaves se tournent. Ils attendent un mot.
+?flag:lame_funeraire :: L'épée d'os pèse contre ta hanche. Elle est froide, et pourtant elle te réchauffe.
+---
+?blessure:nombre>=2 :: Tu comptes tes blessures en te levant. Il y en a trop pour un seul corps. Celui-ci tient quand même. Pour une nuit encore.
+Il n'y aura pas de deuxième chance. Le Sort ne t'a jamais promis de deuxième chance.
+* prudent | Rester avec la garnison et défendre les remparts. -> col_11_remparts ; aff loyaute+2 courage+1 ; flag col_choix_remparts
+* audacieux | Proposer à Vael de mener les esclaves sur les remparts, sous tes ordres. -> col_11_remparts ; aff ambition+2 loyaute+2 ; flag col_choix_commande ; compte commande+1 ; rel Vael+10 allié "Il t'a confié les esclaves pour la dernière nuit."
+* compatissant | Prendre les chaînes avec Vael et les esclaves, et descendre tenir le serment dans la crypte. -> col_11_crypte ; aff loyaute+2 compassion+2 ; si flag:vael_convaincu ; flag col_choix_serment
+* cruel | Rejoindre Tibor. Ouvrir la porte. Survivre du bon côté. -> col_11_pacte ; aff ambition+2 cruaute+2 ; si flag:offre_tibor ; compte trahison+1
+* compatissant | Emmener les esclaves par le Sentier des Pendus. -> col_11_sentier ; aff compassion+2 courage+1 ; si !flag:sacrifie ; flag col_choix_sentier
+* audacieux | Descendre seul{|e} dans la crypte et affronter le Seigneur Pâle là où tout a commencé. -> col_11_crypte ; aff courage+2 curiosite+1 ; si flag:legende ; flag col_choix_seul ; compte affront+1
+
+=== col_11_remparts
+@lieu col_remparts
+@journal Sur les remparts | Tu as défendu la forteresse.
+?flag:col_choix_commande :: Les esclaves montent derrière toi, avec des lances, des fourches, des torches. Ils te regardent. Tu leur montres où se placer. Tu ne sais pas si tu fais bien. Ils non plus. Ils le font quand même.
+?flag:col_choix_remparts :: Sur le rempart, on te donne une lance sans te demander ton nom. Le soldat à côté de toi te fait une place derrière le créneau.
+?flag:col_soldat_soigne :: C'est Brann, le soldat des cuisines. Il boite. Il te sourit.
+Le vent arrache les flammes des torches. La tempête approche comme un mur qui marcherait. Il fait nuit depuis des heures, et la nuit ne fait que commencer.
+---
+À minuit, la tempête s'ouvre en deux. Les Gelés n'en sortent pas, cette fois. Les loups non plus. Il n'y a que lui.
+Il avance au milieu de la neige sans laisser de traces. Armure blanche, couronne de givre, épée brisée. Il ne regarde pas les soldats. Il ne regarde pas le commandant, debout sur la tour. Il marche vers la grande porte, tranquillement, comme on rentre chez soi après une longue absence.
+[[Le Seigneur Pâle. Tyran Éveillé.]]
+Il pose la main à plat sur la grande porte. Le bois gèle jusqu'au cœur, devient blanc, cristallin, puis éclate en mille éclats qui retombent en neige.
+Il entre dans la cour.
+* prudent | Descendre dans la cour. -> col_12 ; flag col_cour
+
+=== col_11_pacte
+@lieu col_forteresse
+@journal La porte ouverte | Tu as aidé Tibor à ouvrir la porte au mort.
+?flag:col_manivelle :: À minuit, dans la salle du treuil, tu tournes la manivelle. La herse monte en grinçant, chaîne après chaîne. Tu sens le froid entrer par-dessous avant même qu'elle soit levée.
+?flag:col_cle_verrou :: À minuit, tu ouvres le verrou toi-même, avec le double volé. Tibor te regarde, surpris, puis il rit. « Je savais que tu étais des nôtres. »
+?!flag:col_manivelle & !flag:col_cle_verrou :: À minuit, tu es avec Tibor et ses hommes, devant la grande porte. Ils retirent les barres de chêne. Tu aides.
+La grande porte grince sur ses gonds gelés. Tibor rit nerveusement. Ses hommes reculent. La tempête entre dans la cour comme une marée blanche.
+Et dans la tempête, il y a lui. Deux têtes de plus qu'un homme, une armure blanche, une couronne de givre, une épée brisée. Il passe la porte sans un regard pour ceux qui l'ont ouverte.
+[[Le Seigneur Pâle. Tyran Éveillé.]]
+---
+Tibor s'avance, les mains ouvertes. « Seigneur ! Nous avons tenu notre parole ! Le col ! Tu as promis le col ! »
+Le mort tourne la tête, lentement, et le regarde enfin. Ce qui se passe ensuite prend moins d'une seconde. L'épée brisée se lève et redescend. Tibor ne parle plus jamais. Ses hommes s'enfuient vers les écuries. La tempête les rattrape avant le milieu de la cour.
+Les promesses des morts, apprends-tu, ont exactement la valeur de la peau de ceux qui les croient.
+Le Seigneur Pâle se tourne vers toi.
+* prudent | Ne pas bouger. -> col_12 ; rel Tibor+0 mort "Il a cru aux promesses d'un mort." ; flag porte_ouverte
+
+=== col_11_sentier
+@lieu col_sentier
+@journal Le Sentier des Pendus | Tu as guidé les esclaves hors du fort.
+Vous partez à quinze, en file, chaînes enveloppées de chiffons pour ne pas tinter. Par la brèche du mur sud, dans la neige jusqu'aux genoux, sous les arbres morts et les cordes pourries.
+?flag:col_sentier_connu :: Tu ouvres la marche. Tu reconnais chaque tournant, chaque rocher, chaque pendu. Les esclaves marchent dans tes traces, en silence.
+?flag:col_louve_nourrie :: Au rocher, la louve lève la tête. Elle te reconnaît. Elle laisse passer toute la file, un par un, et ses petits regardent les chaînes passer.
+?flag:col_louve_tuee :: Au rocher, la tanière est vide. Les petits sont partis, ou morts. Tu passes vite.
+?flag:col_sentier_inconnu :: Tu ouvres la marche sans savoir ce qu'il y a après le rocher. Personne ne te le reproche. Personne ne le sait non plus.
+?flag:mira_sauvee / flag:mira_amie & !flag:sacrifie :: Mira marche juste derrière toi, dans tes traces, sans jamais se retourner.
+?!flag:odo_mort :: Odo ferme la marche, une lanterne voilée à la main, en fredonnant une chanson que personne d'autre ne connaît.
+---
+À mi-pente, la tempête se fend derrière vous. Une silhouette immense descend le sentier sans laisser de traces, et la neige s'écarte pour la laisser passer. Les cordes des pendus se balancent sur son passage, toutes en même temps, comme pour saluer.
+[[Le Seigneur Pâle. Tyran Éveillé.]]
+Il ne poursuit pas la forteresse. Il vous poursuit, vous. Les esclaves. Comme un propriétaire qui rattrape ce qu'on lui a pris. Comme un seigneur qui rappelle ses serviteurs.
+* prudent | Faire face. -> col_12 ; flag fuite_sentier
+
+=== col_11_crypte
+@lieu col_crypte
+@journal Face au mort | Tu es descendu{|e} dans la crypte.
+?flag:col_choix_serment :: Vous descendez à vingt dans la crypte. Vael en tête, une chaîne à la main, puis les esclaves, chacun avec une chaîne, puis toi. Personne ne parle. Les torches font danser la fresque sur le mur.
+?flag:col_choix_seul :: Tu descends seul{|e}.
+?flag:col_cle_crypte :: La clé de Vael ouvre la grille sans un bruit.
+La crypte est plus froide que la tempête. Tu marches entre les sarcophages, et chacun de tes pas résonne comme s'il comptait à rebours.
+Il t'attend devant sa tombe vide. Assis sur le couvercle de pierre, une épée brisée posée en travers des genoux, comme un roi fatigué à la fin d'un très long banquet. Deux têtes de plus qu'un homme. Une couronne de givre. Des yeux sans couleur, qui ne cillent pas.
+[[Le Seigneur Pâle. Tyran Éveillé.]]
+---
+« Un esclave », dit-il, et sa voix fait tomber du givre du plafond. « Ils m'envoient toujours un esclave. Attaché à un pilier. Qui pleure. »
+?flag:col_choix_seul :: Il te regarde. « Mais toi, tu es venu{|e} seul{|e}. Debout. Sans chaîne. C'est nouveau. »
+?flag:col_choix_serment :: Il regarde les chaînes dans vos mains. Il les regarde longtemps. Et quelque chose passe sur son visage de glace, qui ressemble à un souvenir. « Debout », dit-il. « Comme autrefois. »
+Il se lève. La crypte rétrécit autour de lui.
+* prudent | Ne pas reculer. -> col_12 ; flag face_a_face
+
+=== col_12
 @lieu ?
+@combat
 @journal Le Seigneur Pâle | L'affrontement final du Premier Cauchemar.
-?flag:face_a_face :: Il se lève. La crypte rétrécit autour de lui.
-?flag:fuite_sentier :: Derrière toi, les esclaves se figent. Ils attendent que quelqu'un fasse quelque chose. Ce quelqu'un, visiblement, c'est toi.
+?flag:face_a_face :: Il fait un pas vers toi. Un seul. Les torches s'éteignent toutes en même temps, sauf une.
+?flag:fuite_sentier :: Derrière toi, les esclaves se figent sur le sentier. Ils attendent que quelqu'un fasse quelque chose. Ce quelqu'un, visiblement, c'est toi.
 ?flag:porte_ouverte :: La cour est déjà rouge. Les soldats de Vael se jettent sur le mort et se brisent sur lui comme des vagues sur une falaise.
-?!flag:face_a_face & !flag:fuite_sentier & !flag:porte_ouverte :: Le mort pose la main sur la grande porte, et le bois gèle jusqu'au cœur, puis éclate. Vael hurle des ordres que personne n'écoute.
-Le Seigneur Pâle avance vers toi. Pas vers les soldats, pas vers le commandant. Vers toi. Comme s'il avait reconnu quelque chose. Peut-être l'anneau à ta cheville. Peut-être autre chose.
-?flag:legende :: Tu repenses à la fresque, à ce que racontait Odo. Les esclaves ne lui étaient pas offerts. Ils le tenaient.
+?flag:col_cour :: Tu descends dans la cour. Les soldats se jettent sur lui et se brisent sur lui comme des vagues sur une falaise. Vael hurle des ordres que personne n'écoute.
+Le Seigneur Pâle avance vers toi. Pas vers les soldats, pas vers le commandant. Vers toi. Comme s'il avait reconnu quelque chose. Peut-être l'anneau de fer à ta cheville, et la chaîne coupée. Peut-être autre chose.
+Il s'arrête à trois pas. Il est si grand que tu dois lever la tête pour voir ses yeux.
+« Serviteur », dit-il. « Pourquoi as-tu lâché ta chaîne ? »
+---
+?flag:legende :: Tu repenses à la fresque, à ce que racontait le vieil homme. Les esclaves ne lui étaient pas offerts. Ils le tenaient. Il n'est pas venu prendre. Il est venu chercher ceux qui le tenaient, parce que plus personne ne le tient.
+?flag:lame_funeraire :: L'épée d'os, à ta hanche, s'est mise à chanter. Un son aigu, très faible, comme une cloche qui reconnaît sa tour.
+Il lève l'épée brisée. Pas pour frapper. Il te la tend, par la lame, la poignée vers toi. Et il dit, si bas que toi seul{|e} l'entends : « Ou prends ma place. Je suis si fatigué. »
 Tu as quelques secondes pour décider comment ce Cauchemar va finir.
-* audacieux | Planter la Lame Funéraire dans son cœur, comme sur la fresque. -> col_11_lame ; aff courage+2 ; flag exploit ; si flag:lame_funeraire
-* rusé | Le ramener à sa tombe avec les chaînes des esclaves, comme le serment d'origine. -> col_11_serment ; aff ruse+1 loyaute+2 ; si flag:legende & !flag:porte_ouverte
-* cruel | Lui offrir quelqu'un d'autre. Hask, Vael, n'importe qui. Le rite exige une offrande. -> col_11_offrande ; aff cruaute+3 survie+1 ; flag sacrifie
-* audacieux | L'attaquer de front avec tout ce que tu as. -> col_11_force ; aff courage+3 ; test aff:courage>=9 sinon col_mort_seigneur
-* prudent | Fuir et survivre jusqu'à l'aube. L'épreuve, c'est de survivre, pas de gagner. -> col_11_aube ; aff survie+3 ; test aff:survie>=8 sinon col_mort_froid
+* audacieux | Planter la Lame Funéraire dans son cœur, comme sur la fresque. -> col_13_lame ; aff courage+2 ; si flag:lame_funeraire ; flag exploit
+* compatissant | Reprendre ta chaîne, et crier aux autres de reprendre les leurs. Le tenir, tous ensemble, comme autrefois. -> col_13_serment ; aff loyaute+2 compassion+1 ; si flag:legende & !flag:porte_ouverte ; test aff:loyaute>=8 / flag:vael_convaincu / flag:fuite_sentier / flag:col_choix_commande sinon col_mort_seigneur
+* cruel | Lui offrir quelqu'un d'autre. Hask, Vael, n'importe qui. Le rite exige une offrande. -> col_13_offrande ; aff cruaute+3 survie+1 ; flag sacrifie ; compte meurtre+1
+* audacieux | L'attaquer de front avec tout ce que tu as. -> col_13_force ; aff courage+3 ; compte affront+1 ; test aff:courage>=12 / flag:col_hask_tue & aff:courage>=10 sinon col_mort_seigneur ; flag exploit ; bloque blessure:morsure_givre / blessure:entaille_gele / blessure:morsure_louve :: Ton corps blessé ne passerait pas sa garde.
+* prudent | Fuir et survivre jusqu'à l'aube. L'épreuve, c'est de survivre, pas de gagner. -> col_13_aube ; aff survie+3 ; compte recul+1 ; test aff:survie>=13 / aff:ruse>=11 sinon col_mort_froid ; bloque blessure:morsure_louve :: Avec ta jambe, tu ne courras pas jusqu'à l'aube.
+* prudent | Prendre l'épée brisée qu'il te tend. Prendre sa place. -> col_fin_couronne ; aff loyaute+2 ambition+2
 
 === col_mort_seigneur
 @lieu ?
 @special mort
-Tu frappes. Il ne pare même pas. Ta lance se brise contre son armure comme un mensonge contre la vérité.
+Tu frappes, ou tu tiens, ou tu tires. Il ne pare même pas. Ce que tu as se brise contre lui comme un mensonge contre la vérité.
 L'épée brisée descend une seule fois. Ce n'est pas douloureux. C'est froid, d'un froid si complet qu'il n'y a plus de place pour rien d'autre, ni la peur, ni le regret, ni toi.
-[[Le candidat a échoué.]]
+Au matin, dans la tempête, il y a un Gelé de plus. Il a ton visage, et une chaîne coupée à la cheville.
+[[Le candidat a péri.]]
 
 === col_mort_froid
 @lieu col_sentier
 @special mort
 Tu cours. La neige t'avale jusqu'aux genoux, puis jusqu'à la taille. Derrière toi, il ne court pas. Il n'en a pas besoin.
 Tu trouves une crevasse, tu t'y glisses, tu attends l'aube. Elle vient, d'ailleurs. Elle se lève, belle et rose, sur un corps qui a cessé de trembler depuis longtemps.
-[[Le candidat a échoué.]]
+[[Le candidat a péri.]]
 
-=== col_11_lame
+# ---------------------------------------------------------------------
+# ISSUES
+# ---------------------------------------------------------------------
+
+=== col_13_lame
 @lieu ?
 @journal La Lame Funéraire | Tu as rendu le Seigneur Pâle à sa tombe.
 La Lame Funéraire chante en sortant de ta ceinture. Un son aigu, ancien, comme une cloche qui reconnaît sa tour.
-Tu ne vises pas l'armure. Tu vises la fissure, juste sous la couronne de givre, là où la fresque montrait l'épée. Le Seigneur Pâle te voit venir. Il pourrait t'arrêter. Il ne le fait pas.
-La lame entre. Le mort pousse un soupir qui dure des siècles. « Enfin », dit-il, ou peut-être que c'est le vent. Puis il se défait en neige, et la neige retombe, et la tempête s'arrête net, comme un orchestre dont on a coupé la musique.
+Tu ne vises pas l'armure. Tu vises la fissure, juste sous la couronne de givre, là où la fresque montrait l'épée. Le Seigneur Pâle te voit venir. Il pourrait t'arrêter d'un geste. Il ne le fait pas. Il baisse même un peu la tête, pour que tu atteignes.
+La lame entre. Le mort pousse un soupir qui dure des siècles. « Enfin », dit-il, ou peut-être que c'est le vent.
+---
+Il se défait en neige. Pas d'un coup : lentement, de la couronne jusqu'aux pieds, comme une statue qu'on effacerait avec un chiffon. La neige retombe en pluie fine sur ses sarcophages, sur ta tête, sur ta lame. Et la tempête s'arrête net, partout, comme un orchestre dont le chef a baissé les bras.
+Dans la cour, sur les remparts, sur le sentier, tout le monde lève la tête. Il y a des étoiles. Il n'y a jamais eu d'étoiles, au-dessus du col.
+La Lame Funéraire, dans ta main, n'est plus froide. Elle est tiède, comme une main qu'on serre.
+?!flag:odo_mort :: Le vieil Odo, quelque part, se met à rire, d'un rire qui ne s'arrête plus.
+?flag:mira_amie & !flag:sacrifie :: Mira court vers toi dans la neige. Elle ne dit rien. Elle n'a jamais rien dit. Elle te prend la main.
 [[Tu as vaincu un Tyran Éveillé : le Seigneur Pâle.]]
 [[Le Premier Cauchemar est accompli.]]
-* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; echo Seigneur Pâle (fragment) :: Un écho glacé du Tyran, encore trop faible pour être invoqué, qui grandira avec toi. ; cauchemar+1
+[[Tu as lu ce que la forteresse avait oublié.]]
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; echo Seigneur Pâle (fragment) :: Un écho glacé du Tyran, encore trop faible pour être invoqué, qui grandira avec toi. ; cauchemar+1 ; flag col_fin_lame
 
-=== col_11_serment
+=== col_13_serment
 @lieu ?
 @journal Le serment des chaînes | Les esclaves ont renoué le serment ancien.
 Tu ne cries pas « à l'attaque ». Tu cries le contraire. « Les chaînes ! Tenez-le ! »
-?flag:fuite_sentier :: Les esclaves comprennent avant toi. Quinze chaînes s'enroulent autour du mort, quinze paires de mains qui ne lâchent pas.
-?!flag:fuite_sentier :: Les esclaves accourent du dortoir, chaînes à la main. Même certains soldats lâchent leurs armes pour tirer avec eux.
-Le Seigneur Pâle s'arrête. Il regarde les chaînes, puis les mains, puis toi. Et tu vois dans ses yeux sans couleur quelque chose qui ressemble à du soulagement. On le ramène vers la crypte, pas à pas, et il se laisse ramener. Le couvercle de pierre retombe. La tempête s'éteint.
+?flag:fuite_sentier :: Les esclaves comprennent avant toi. Quinze chaînes s'enroulent autour du mort, quinze paires de mains qui ne lâchent pas, dans la neige du sentier, sous les pendus.
+?flag:col_choix_serment :: Vael lance la première chaîne. Elle s'enroule autour du bras du mort. Puis les esclaves, un par un, et toi. Vingt chaînes. Le commandant tient la sienne à côté d'un vieil esclave, épaule contre épaule.
+?!flag:fuite_sentier & !flag:col_choix_serment :: Les esclaves accourent du dortoir, chaînes à la main. Même certains soldats lâchent leurs armes pour tirer avec eux.
+Le Seigneur Pâle s'arrête. Il regarde les chaînes, puis les mains, puis toi. Et tu vois dans ses yeux sans couleur quelque chose qui ressemble à du soulagement.
+---
+On le ramène vers la crypte, pas à pas. Il se laisse faire. Il marche lentement, entre vous, comme un vieillard qu'on raccompagne. Devant sa tombe, il s'allonge de lui-même. Les chaînes s'enroulent autour du sarcophage. Le couvercle de pierre glisse et se referme.
+« Merci », dit une voix sous la pierre. « Ne lâchez plus. »
+La tempête retombe. Pas d'un coup : lentement, comme une respiration qui se calme. Au matin, le col est blanc, silencieux, et on voit la vallée.
+?!flag:odo_mort :: Le vieil Odo s'assoit sur le couvercle de la tombe, la main sur sa chaîne. « Je reste », dit-il. « Quelqu'un doit tenir. » Il sourit. « Ça fait cinquante ans que je tiens des seaux. »
 [[Le serment est restauré. Le Premier Cauchemar est accompli.]]
-* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; souvenir Chaîne du Serment :: Un maillon de fer froid. Tant que tu le portes, ceux qui marchent à tes côtés tiennent un peu plus longtemps.
+* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag col_fin_serment ; souvenir Chaîne du Serment :: Un maillon de fer froid. Tant que tu le portes, ceux qui marchent à tes côtés tiennent un peu plus longtemps.
 
-=== col_11_offrande
+=== col_13_offrande
 @lieu ?
 @journal L'offrande | Tu as offert quelqu'un au mort pour qu'il se rendorme.
-Hask est le plus proche. Tu ne réfléchis pas, ce qui est un mensonge : tu réfléchis très vite. Un croc-en-jambe, une poussée, et le sergent tombe à genoux devant le mort, les yeux écarquillés.
+?!flag:col_hask_tue :: Hask est le plus proche. Tu ne réfléchis pas, ce qui est un mensonge : tu réfléchis très vite. Un croc-en-jambe, une poussée, et le sergent tombe à genoux devant le mort, les yeux écarquillés.
+?flag:col_hask_tue :: Hask n'est plus là pour servir. Vael, si. Il est à deux pas, l'épée à la main, et il te regarde comprendre. Il ne recule pas. Une poussée, et le commandant tombe à genoux devant le mort.
 « Le rite », dis-tu. « Il est fait. »
-Le Seigneur Pâle regarde l'offrande. Il te regarde. Et il incline la tête, lentement, avec la courtoisie terrible des choses qui ont l'éternité devant elles. Il prend Hask et retourne vers la crypte. La tempête se calme. Dans la cour, personne ne te regarde en face.
+Le Seigneur Pâle regarde l'offrande. Il te regarde. Et il incline la tête, lentement, avec la courtoisie terrible des choses qui ont l'éternité devant elles. Il prend ce qu'on lui donne, et il retourne vers la crypte. La tempête se calme derrière lui.
+Mais elle ne disparaît pas. Elle recule, simplement, jusqu'à l'hiver prochain. Le rite est fait. Le serment, lui, est toujours brisé.
 [[Le rite a été accompli. Le Premier Cauchemar est accompli.]]
 [[Le Sort a pris note de la manière.]]
-* cruel | Écouter ce que le Sort a encore à dire. -> a1_aspect ; rel Hask+0 mort "Tu l'as offert au Seigneur Pâle." ; cauchemar+1
+* cruel | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag col_fin_offrande
 
-=== col_11_force
+=== col_13_force
 @lieu ?
 @journal Le combat | Tu as affronté un Tyran de face, et tu as survécu.
 Tu n'as aucune chance. Tu le sais. Tu y vas quand même, parce que le reste n'est plus une option.
-Le premier coup te frôle et t'arrache un morceau d'épaule. Le deuxième passe là où tu étais une demi-seconde plus tôt. Au troisième, tu es déjà sous sa garde, contre son armure glacée, et tu enfonces ce que tu as dans la seule fissure que tu vois.
-Ce n'est pas assez pour le tuer. C'est assez pour qu'il recule. Et à cet instant précis, l'aube se lève sur le col. Le Seigneur Pâle lève les yeux vers le ciel, comme surpris, puis se défait en neige.
+Le premier coup te frôle et t'arrache un morceau d'épaule. Le deuxième passe là où tu étais une demi-seconde plus tôt. Au troisième, tu es déjà sous sa garde, contre son armure glacée, et tu enfonces ce que tu as dans la seule fissure que tu vois, sous le bras, là où l'armure ne se ferme pas.
+Ce n'est pas assez pour le tuer. C'est assez pour qu'il recule. Un pas. Le premier pas en arrière qu'il ait fait depuis cinq cents ans.
+---
+Et à cet instant précis, l'aube se lève sur le col. Un rayon rose, qui passe entre deux pics et touche sa couronne.
+Le Seigneur Pâle lève les yeux vers le ciel, comme surpris. Il te regarde. Il dit : « Pas mal, serviteur. » Puis il se défait en neige, d'un coup, et la neige s'envole dans le premier vent du matin.
+Tu tombes à genoux dans la cour. Ton épaule saigne. Tu ris. Tu ne sais pas pourquoi tu ris.
 [[Tu as survécu au siège. Le Premier Cauchemar est accompli.]]
-* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag exploit
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag col_fin_force
 
-=== col_11_aube
+=== col_13_aube
 @lieu col_sentier
 @journal Jusqu'à l'aube | Tu as survécu en fuyant jusqu'au lever du jour.
-Tu cours, tu te caches, tu changes de direction, tu marches dans le lit gelé d'un torrent pour effacer tes traces. Derrière toi, la tempête cherche. Elle te frôle deux fois.
-?flag:fuite_sentier :: Tu entends des cris derrière toi. Tu ne te retournes pas. Tu te détestes un peu pour ça, et tu continues.
-Quand l'aube se lève enfin, tu es seul{|e} sur un rocher au-dessus de la vallée, les doigts noirs de froid, vivant{|e}. Le siège est fini. Tu ne l'as pas gagné. Tu y as survécu, et c'était tout ce qu'on te demandait.
+Tu cours, tu te caches, tu changes de direction, tu marches dans le lit gelé d'un torrent pour effacer tes traces. Derrière toi, la tempête cherche. Elle te frôle deux fois. Une fois, une main de glace t'effleure la nuque, et tu te jettes dans une congère et tu ne bouges plus jusqu'à ce que le froid passe.
+?flag:fuite_sentier :: Tu entends des cris derrière toi, sur le sentier. Tu ne te retournes pas. Tu te détestes un peu pour ça, et tu continues.
+L'aube se lève. Elle se lève sur toi, vivant{|e}, recroquevillé{|e} sous un rocher, les mains gelées, les lèvres bleues. La tempête est partie.
+Tu as survécu au siège. C'était l'épreuve. Tu ne sais pas si tu as gagné quelque chose. Tu sais que tu es vivant{|e}.
 [[Tu as survécu au siège. Le Premier Cauchemar est accompli.]]
-* prudent | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1
+* prudent | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag col_fin_aube
+
+=== col_fin_couronne
+@lieu col_crypte
+@special fin La Couronne de Givre
+@journal La Couronne de Givre | Tu as pris la place du Seigneur Pâle.
+Tu prends l'épée brisée par la poignée.
+Elle est froide. Elle est lourde. Elle est à toi. Le Seigneur Pâle te regarde la tenir, et il sourit, pour la première et la dernière fois, d'un vrai sourire d'homme, fatigué, soulagé. Il pose sa couronne de givre sur ta tête. Elle ne pèse rien. Elle brûle de froid.
+Puis il s'assoit dans la neige, contre le mur de sa forteresse, et il s'endort. Et en s'endormant, il redevient un homme. Un vieil homme maigre, en armure ternie, avec une chaîne coupée à la cheville.
+---
+[[Candidat. Ton épreuve n'est pas accomplie.]]
+[[Réveille-toi.]]
+Tu ne te réveilles pas. La couronne t'en empêche, ou tu ne veux pas. Le Sort ne sait pas quoi faire de quelqu'un qui accepte une couronne de givre.
+La tempête se lève autour de toi. Elle t'obéit. Les Gelés s'agenouillent dans la neige. Les loups se couchent à tes pieds.
+---
+Les années passent sur le col. La forteresse se vide. Les esclaves partent par le sentier, un printemps, et personne ne les poursuit. Les soldats partent aussi. Il ne reste que toi, sur les remparts, dans la tempête, à garder un col où plus personne ne passe.
+?flag:mira_amie & !flag:sacrifie :: Une fois, une seule, une jeune femme monte le sentier, des années plus tard. Elle s'arrête devant la porte brisée. Elle te regarde, toi, debout sur le rempart, dans ton armure blanche. Elle ne dit rien. Elle n'a jamais rien dit. Elle dépose quelque chose dans la neige, et elle redescend. C'est un croûton de pain noir.
+Dans le monde éveillé, dans un Centre de confinement aux lits blancs, un corps de seize ans devient froid, très froid, et les infirmiers trouvent du givre sur ses cils.
+Au sommet d'un col qui n'a jamais existé, un Seigneur Pâle garde la frontière d'un royaume mort. Il n'a pas peur. Il n'a plus de Sort. Il a une couronne, et le froid, et toute l'éternité pour attendre que quelqu'un vienne la lui prendre.

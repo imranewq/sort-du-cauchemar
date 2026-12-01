@@ -14,7 +14,7 @@ export default [
   { id: 'sang', nom: 'Lien de Sang', desc: "Chaque vie humaine que tu prends te laisse une blessure fantôme qui saigne pendant des jours.",
     poids: { bas: { cruaute: 0.8 }, haut: { compassion: 0.3 }, traits: { morts: 0.5 } } },
   { id: 'ombre', nom: 'Ombre Portée', desc: "Quand tu donnes des ordres ou mènes un groupe, tes Capacités faiblissent.",
-    poids: { bas: { ambition: 1 } } },
+    poids: { bas: { ambition: 0.7 }, traits: { allies: 0.3 } } },
   { id: 'rompu', nom: 'Serment Rompu', desc: "Les Souvenirs qu'on te donne se brisent au premier usage ; seuls ceux que tu gagnes toi-même t'obéissent.",
     poids: { bas: { loyaute: 1 }, traits: { trahison: 1 } } },
   { id: 'oeilleres', nom: 'Œillères', desc: "Tu ne peux pas lire les runes du Sort qui décrivent les créatures : tu ignores leur rang et leur classe.",

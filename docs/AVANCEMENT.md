@@ -6,13 +6,13 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 546 (Prologue, Vaudrenne, les Cloches et la Mine en version longue, le reste du prototype) | environ 1 200 à 1 300, en version longue |
+| Scènes écrites | 575 (Prologue et 4 Premiers Cauchemars en version longue, le reste du prototype) | environ 1 200 à 1 300, en version longue |
 | Cauchemars | 10 (5 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
-| Fins (définitives) | 13 | environ 50 |
+| Fins (définitives) | 14 | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
 | Défauts | 31 (29 obtenables, 2 liés au Col et au Lamentation) | environ 30 |
-| Événements tirés au hasard | 88 (16 réserves) | au moins 150 |
+| Événements tirés au hasard | 94 (16 réserves) | au moins 150 |
 | Longueur d'une partie terminée | médiane 120 scènes | 150 à 250 |
 
 ## Étape 1 : terminée
@@ -86,8 +86,8 @@ Ordre de travail conseillé. Pousser après chaque point.
    - [x] Passe sur les actes II à VIII existants : 14 scènes de combat (`@combat`) avec choix d'Aspect par famille, blessures qui pèsent sur les combats suivants (le flanc percé par le Centurion empêche la charge contre Harus…), marqueurs de Défaut ; entraves explicites (discrétion, eau, froid, faim, Portes, gens ordinaires, confiance, seul, fuite, runes, sommeil, soins).
    - Résultat de la simulation : 6 choix d'Aspect par partie en moyenne (jusqu'à 14) ; le Défaut bloque au moins un choix dans 35 % des parties ; une blessure en bloque un dans 23 %.
    - [ ] À faire dans chaque réécriture : chaque grand combat a ses choix par famille, au moins un choix qui blesse et un qui tue ; chaque Cauchemar utilise au moins 3 entraves différentes.
-5. [ ] **5 Premiers Cauchemars** (les 3 nouveaux sont écrits ; restent le Col et le Lamentation à réécrire) en version longue, de 28 à 35 scènes par partie chacun, avec leur réserve d'événements, leurs morts, au moins un secret (nature rare ou divine) et **une fin définitive** (le héros reste dans le Cauchemar) :
-   - Col des Mille Lames : à réécrire (`histoire/cauchemars/1_col.txt`) ;
+5. [ ] **5 Premiers Cauchemars** (reste le Lamentation à réécrire) en version longue, de 28 à 35 scènes par partie chacun, avec leur réserve d'événements, leurs morts, au moins un secret (nature rare ou divine) et **une fin définitive** (le héros reste dans le Cauchemar) :
+   - [x] **Col des Mille Lames** réécrit en version longue (`1_col.txt`, réserve `ev_col.txt` de 11 événements) : 4 jours jusqu'à la Nuit la Plus Longue, environ 28 scènes par partie (18 scènes du Cauchemar et 10 événements). Nouveaux : la deuxième nuit des Gelés sur les remparts, le troisième jour (le rite de Vael qu'on peut convaincre en lisant la fresque, le complot de Tibor, le Sentier et la louve, la forge de Hask), la nuit où le Seigneur Pâle marche sur les remparts, le dernier matin. Issues gardées et réécrites (Lame Funéraire = `secret_col`, serment des chaînes, offrande, force, aube) et fin définitive « La Couronne de Givre ».
    - Lamentation : à réécrire (`1_lamentation.txt`) ;
    - [x] **Quarantaine de Vaudrenne** (`1_vaudrenne.txt`, réserve `ev_vaudrenne.txt`) : écrit. 27 à 32 scènes par partie (médiane 28, environ 7 900 mots), 4 jours, 11 événements, 7 morts, 6 issues (le nom d'Aubin rendu = secret `secret_vau` ; le feu ; le clou ; Ancel prend sa place ; l'offrande d'Odile ; l'aube et la ville brûlée) et la fin définitive « Le Dernier Fossoyeur ». Combats : le premier Muet, les Tanneries, la poterne, l'ossuaire, le Gisant ; blessures qui pèsent ensuite (morsure qui devient bras gris, carreau, eau dans les poumons…). Les 3 Aspects de Vaudrenne ont leurs flags.
    - [x] **Monastère des Cloches Muettes** (`1_cloches.txt`, réserve `ev_cloches.txt`) : écrit. 26 à 30 scènes par partie (médiane 28, environ 7 200 mots), 4 jours, 12 événements (dont un combat), morts, 6 issues (le retour de la voix de Wulfran = secret `secret_clo` ; la cloche qui détruit l'Écoutant ; Tomé qui sonne ; les poings contre le bronze ; l'offrande d'un novice) et la fin définitive « Le Vœu ». L'Écoutant emporte ceux qui parlent la nuit ; blessures qui servent (la voix à moitié volée protège d'un cri, mais empêche de chanter). « Prière Inversée » passe en paire cruauté + curiosité.

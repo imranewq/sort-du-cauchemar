@@ -24,7 +24,7 @@ const TRAHISON = 'compte:trahison>=1 / compte:mensonge>=2 / flag:capitaine_appat
    --------------------------------------------------------------------- */
 A('tueur_geants', 'courage+ambition', 'exploit', 'Tueur de Géants',
   "Plus ton ennemi est grand, plus ta main est sûre. Le Sort a vu ce que tu as abattu, et il t'a taillé{|e} pour recommencer.",
-  { exige: 'flag:exploit', traits: { exploit: 3 }, flags: { face_a_face: 1.5, lame_funeraire: 1, harpon: 1 } },
+  { exige: 'flag:exploit', traits: { exploit: 3 }, flags: { face_a_face: 1.5, lame_funeraire: 1, harpon: 1, col_fin_force: 3, col_louve_tuee: 1.5, vau_fin_clou: 2.5, clo_fin_sonne: 2.5, mine_fin_coeur: 2.5 } },
   ['Mesure du Colosse', "Face à une créature plus grande que toi, tu vois d'instinct où son poids la rend lente."],
   ['Coup Montant', "Tes coups portés vers le haut frappent avec la force de ceux qui tombent."],
   ['La Chute des Tours', "Une créature que tu as blessée aux jambes ne se relève qu'au prix d'un effort terrible."],
@@ -359,7 +359,7 @@ A('gardien_col', 'courage+loyaute', 'equipe', 'Gardien du Col',
 
 A('souffle_pale', 'cruaute+ambition', 'inquietant', 'Souffle du Seigneur Pâle',
   "Le froid du Seigneur Pâle est entré en toi au moment de sa mort. Il n'est pas reparti.",
-  { cauchemar: 'col', seulCauchemar: true, bonusCauchemar: 2, traits: { exploit: 1.5, sacrifice: 1 }, flags: { offrande_promise: 1 } },
+  { cauchemar: 'col', seulCauchemar: true, bonusCauchemar: 4, traits: { exploit: 1.5, sacrifice: 1.5 }, flags: { offrande_promise: 1.5, col_fin_force: 2, col_fin_offrande: 3, col_hask_tue: 2, col_manivelle: 2, porte_ouverte: 2 } },
   ['Haleine de Givre', "Ton souffle gèle l'eau, la sueur et le sang sur quelques pas."],
   ['La Couronne Pâle', "Les créatures de glace te reconnaissent et hésitent à t'attaquer."],
   ['L’Hiver Obéissant', "Tu fais tomber la neige et monter le froid sur une colline entière."],

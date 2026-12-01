@@ -33,7 +33,7 @@ export default [
     poids: { haut: { loyaute: 0.6 }, traits: { allies: 1 }, flags: { promesse_maison: 1 } } },
   { id: 'fuite', nom: 'Instinct de Fuite',
     desc: "Gravement blessé{|e}, ton corps fuit tout seul. Tu ne décides plus : tes jambes t'emportent, même loin de ceux qui ont besoin de toi.",
-    poids: { haut: { survie: 0.6 }, bas: { courage: 0.4 }, compteurs: { peur: 1 }, flags: { fuite_sentier: 1.5 } } },
+    poids: { haut: { survie: 0.45 }, bas: { courage: 0.35 }, compteurs: { peur: 0.8 }, flags: { fuite_sentier: 1.5 } } },
 
   /* --- Ce que le joueur a fait --- */
   { id: 'parjure', nom: 'Marque du Parjure',
@@ -69,7 +69,7 @@ export default [
   /* --- Liés au Premier Cauchemar --- */
   { id: 'morsure_froid', nom: 'Morsure du Froid',
     desc: "Le froid du Col est resté dans tes os. Tu as toujours froid, et quand la température baisse, tes gestes ralentissent.",
-    poids: { cauchemar: 'col', seulCauchemar: true, bonusCauchemar: 2.5, flags: { fuite_sentier: 1.5, image_neige: 1 }, bas: { survie: 0.3 } } },
+    poids: { cauchemar: 'col', seulCauchemar: true, bonusCauchemar: 4, flags: { fuite_sentier: 1.5, image_neige: 1, col_citerne_seul: 1.5, col_fin_aube: 2, col_sentier_inconnu: 1, ev_col_bottes: -1 }, bas: { survie: 0.3 } } },
   { id: 'eau_noire', nom: "Peur de l'Eau Noire",
     desc: "L'eau profonde te paralyse. Devant un lac, une mer ou même un puits, ton corps refuse d'avancer.",
     poids: { cauchemar: 'nav', seulCauchemar: true, bonusCauchemar: 2, flags: { connait_chose: 0.5, image_mer: 1 }, bas: { courage: 0.3 } } }

@@ -413,6 +413,9 @@ function gainPour(a) {
   // Les flags cités par la condition « exige » rapportent aussi des points.
   if (p.exige) for (const at of atomesCond(p.exige)) if (at.type === 'flag') fl[at.v] = Math.max(fl[at.v] || 0, 3);
   const tr = p.traits || {}, cp = p.compteurs || {};
+  // Image avant le sommeil qui oriente vers le Cauchemar de l'Aspect
+  const IMAGES = { col: 'image_neige', nav: 'image_mer', vaudrenne: 'image_pluie', cloches: 'image_cloche', mine: 'image_noir' };
+  if (p.cauchemar && IMAGES[p.cauchemar]) fl[IMAGES[p.cauchemar]] = Math.max(fl[IMAGES[p.cauchemar]] || 0, 50);
   return c => c.effets.concat(c.effetsOk).map(compilerEffet).reduce((t, f) => {
     if (f.type === 'aff') for (const [k, v] of Object.entries(f.deltas)) t += v * (w[k] ?? (v > 0 ? -0.3 : 0));
     if (f.type === 'flag' && !f.retirer) {
@@ -430,9 +433,11 @@ for (const a of Object.values(donnees.aspects)) {
   if (S.aspects[a.id]) continue;
   if (aspectsEnAttente.has(a.id)) { console.log('  ' + JAUNE('…') + ' Aspect « ' + a.nom + ' » en attente du Cauchemar « ' + a.poids.cauchemar + ' »'); continue; }
   const gain = gainPour(a);
-  const politique = (s, sc, vis) => { if (rng() < 0.2) return vis[Math.floor(rng() * vis.length)]; let m = vis[0]; for (const c of vis) if (gain(c) > gain(m)) m = c; return m; };
+  let alea = 0.2;
+  const politique = (s, sc, vis) => { if (rng() < alea) return vis[Math.floor(rng() * vis.length)]; let m = vis[0]; for (const c of vis) if (gain(c) > gain(m)) m = c; return m; };
   let trouve = false;
-  for (let k = 0; k < 3000 && !trouve; k++) { const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.aspect && s.aspect.id === a.id) trouve = true; }
+  // Deux passes : la seconde explore davantage (Aspects rares, compétition entre Cauchemars).
+  for (let k = 0; k < 6000 && !trouve; k++) { if (k === 3000) alea = 0.4; const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.aspect && s.aspect.id === a.id) trouve = true; }
   console.log('  ' + (trouve ? VERT('✓') : ROUGE('✗')) + ' Aspect « ' + a.nom + ' »');
   if (!trouve) { aspectsManquants.push(a.id); err('Aspect impossible à obtenir « ' + a.id + ' »'); }
 }
@@ -445,11 +450,11 @@ for (const d of Object.values(donnees.defauts)) {
   if (defautsEnAttente.has(d.id)) { console.log('  ' + JAUNE('…') + ' Défaut « ' + d.nom + ' » en attente de son Cauchemar'); continue; }
   const p = d.poids || {};
   // Un Défaut se gagne en montant ses affinités « haut » et en évitant ses affinités « bas ».
-  const faux = { paires: [], poids: { aff: Object.fromEntries([...Object.entries(p.haut || {}), ...Object.entries(p.bas || {}).map(([k, v]) => [k, -v])]), flags: p.flags, traits: p.traits, compteurs: p.compteurs, exige: p.exige } };
+  const faux = { paires: [], poids: { aff: Object.fromEntries([...Object.entries(p.haut || {}), ...Object.entries(p.bas || {}).map(([k, v]) => [k, -v])]), flags: p.flags, traits: p.traits, compteurs: p.compteurs, exige: p.exige, cauchemar: p.cauchemar } };
   const gain = gainPour(faux);
   const politique = (s, sc, vis) => { if (rng() < 0.3) return vis[Math.floor(rng() * vis.length)]; let m = vis[0]; for (const c of vis) if (gain(c) > gain(m)) m = c; return m; };
   let trouve = false;
-  for (let k = 0; k < 2000 && !trouve; k++) { const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.defaut === d.id) trouve = true; }
+  for (let k = 0; k < 5000 && !trouve; k++) { const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.defaut === d.id) trouve = true; }
   console.log('  ' + (trouve ? VERT('✓') : ROUGE('✗')) + ' Défaut « ' + d.nom + ' »');
   if (!trouve) { defautsManquants.push(d.id); err('Défaut impossible à obtenir « ' + d.id + ' »'); }
 }
