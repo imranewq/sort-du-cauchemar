@@ -1,0 +1,490 @@
+# =====================================================================
+# ACTE III — LE ROYAUME DES RÊVES : LE RIVAGE OUBLIÉ ET LA CITÉ SOMBRE
+# Les anciennes « fins » qui continuent sont devenues des jalons
+# (@special jalon) : elles ne comptent plus parmi les fins.
+# =====================================================================
+
+=== a3_arrivee
+@lieu rivage_oublie
+@acte acte3
+@effets decouvre rivage_oublie
+@journal Le Rivage Oublié | Le Sort t'a déposé{|e} dans un labyrinthe de corail.
+Tu atterris sur de la pierre humide, face contre le sol, avec la sensation d'avoir été recraché{|e} par quelque chose qui ne t'a pas trouvé{|e} à son goût.
+[[Dormeur. Tu es entré{|e} dans le Royaume des Rêves.]]
+[[Tu es seul{|e}. Survis.]]
+Le ciel est gris, uniforme, sans soleil. L'air sent le sel, la vase et une odeur plus douce, presque florale, qui te met mal à l'aise sans que tu saches pourquoi. Autour de toi, des murailles de corail rouge et noir s'élèvent à hauteur de maison, tordues comme des racines, formant des couloirs qui partent dans toutes les directions.
+?flag:savoir_rivage :: Tu reconnais tout. Les murs de corail, l'odeur, le ciel. Le Rivage Oublié. Le pire endroit possible. Évidemment.
+Quelque part, assez loin, quelque chose se bat. Un cri humain. Un claquement de carapace.
+* rusé | Escalader le mur de corail le plus haut pour comprendre où tu es. -> a3_vue ; aff curiosite+2 survie+1
+* audacieux | Courir vers les bruits de combat. -> a3_combat ; aff courage+2 compassion+1
+* prudent | Rester immobile et écouter. Ce qui court meurt en premier. -> a3_cache ; aff survie+2
+
+=== a3_vue
+@lieu labyrinthe
+@effets decouvre labyrinthe ; decouvre cite_sombre ; decouvre fleche_ecarlate ; decouvre mer_sombre
+@journal La vue d'en haut | Tu as vu la Cité Sombre et la Flèche Écarlate.
+Le corail t'écorche les mains jusqu'au sang. En haut, le vent te gifle, et tu oublies la douleur.
+Le labyrinthe s'étend dans toutes les directions jusqu'à l'horizon, rouge et noir, comme une plaie qui ne cicatrise pas. À l'ouest, une ligne sombre : la mer. Au centre, loin, très loin, les ruines d'une cité immense, noire comme du charbon. Et au-dessus de la cité, une tour fine, écarlate, qui perce le ciel gris comme une aiguille dans un tissu.
+Plus près, à quelques centaines de pas, il y a une statue colossale d'un chevalier agenouillé, à moitié enfouie dans le corail. Et à ses pieds, trois petites silhouettes humaines.
+Une créature à carapace rampe vers elles.
+* audacieux | Descendre en courant pour les aider. -> a3_combat ; aff courage+1 compassion+1
+* prudent | Descendre prudemment, en gardant la créature à l'œil. -> a3_rencontre ; aff survie+1 ; flag arrive_apres
+
+=== a3_cache
+@lieu labyrinthe
+@effets decouvre labyrinthe
+@journal Le Charognard | Une créature est passée tout près de toi.
+Tu t'aplatis contre le corail. Le bruit de combat cesse. Puis un autre bruit approche : un raclement, des pattes nombreuses sur la pierre, un souffle humide.
+Elle passe au bout du couloir. Grande comme un cheval, couverte d'une carapace grise et luisante, des mandibules qui claquent dans le vide.
+[[Charognard à Carapace. Bête Dormante.]]
+Elle s'arrête. Elle renifle. Elle tourne lentement vers toi une tête sans yeux.
+* prudent | Ne pas bouger. Ne pas respirer. -> a3_rencontre ; aff survie+2 ; test aff:survie>=10 / aff:ruse>=8 sinon a3_mort_charognard ; flag arrive_apres
+* rusé | Lancer un éclat de corail dans l'autre couloir pour la détourner. -> a3_rencontre ; aff ruse+2 ; flag arrive_apres
+* audacieux | Attaquer la première. Elle ne s'y attend pas. -> a3_combat ; aff courage+2
+
+=== a3_mort_charognard
+@lieu labyrinthe
+@special mort
+Tu retiens ton souffle. Tu ne bouges pas. Tu fais tout comme on te l'a appris à l'Académie.
+Le Charognard n'a pas d'yeux. Il n'a jamais eu besoin d'yeux. Il entend ton cœur, qui bat si fort qu'il pourrait réveiller la cité morte au centre du labyrinthe.
+Le Royaume des Rêves ne t'aura gardé{|e} que quelques heures.
+[[Le Dormeur a péri.]]
+
+=== a3_combat
+@lieu labyrinthe
+@effets decouvre labyrinthe
+@journal Le premier combat | Tu as aidé un Dormeur contre un Charognard.
+Tu débouches au pied d'une statue colossale de chevalier agenouillé. Un Charognard à Carapace, grand comme un cheval, harcèle un garçon maigre aux cheveux noirs qui se bat avec une épée trop longue pour lui et une hargne trop grande pour sa taille.
+[[Charognard à Carapace. Bête Dormante.]]
+Sunny. Évidemment que c'est Sunny.
+Tu frappes la créature au flanc, là où la carapace s'articule. Elle se retourne vers toi, et c'est tout ce dont Sunny avait besoin : son épée s'enfonce sous la mâchoire de la bête. Elle s'effondre.
+[[Tu as participé à la mort d'une Bête Dormante.]]
+Sunny te regarde, essoufflé, couvert de sang gris. « Toi », dit-il. « Bien sûr. » Il essuie sa lame. « J'avais la situation en main. » Il ne l'avait pas. Il le sait. Il ne l'a pas dit comme un mensonge, d'ailleurs : plutôt comme un espoir.
+* prudent | Continuer. -> a3_rencontre ; rel Sunny+15 "Vous avez tué ensemble votre premier Charognard." ; echo Charognard à Carapace :: Un écho fidèle et un peu stupide, qui se bat pour toi tant qu'on ne lui demande pas de réfléchir.
+
+=== a3_rencontre
+@lieu labyrinthe
+@journal Trois Dormeurs | Tu as rejoint Sunny, Nephis et Cassie.
+?flag:arrive_apres :: Quand tu arrives au pied de la statue, la créature est morte et un garçon maigre essuie sa lame. Sunny. Évidemment.
+Ils sont trois au pied de la statue du chevalier. Sunny, le souffle court. Cassie, assise contre le genou de pierre, les mains serrées sur sa canne. Et Nephis, debout, une épée d'argent à la main que tu ne lui as jamais vue à l'Académie, qui te regarde approcher sans baisser sa garde d'un millimètre.
+?flag:cohorte_nephis :: Ses yeux s'adoucissent d'un degré. « Tu es venu{|e} », dit-elle, comme si tu avais eu le choix.
+?flag:cohorte_cassie :: Cassie tourne la tête vers toi avant que tu aies parlé. Elle sourit. « Tu as tenu parole. »
+?flag:cohorte_sunny :: Sunny lève les yeux au ciel. « Évidemment. Il fallait que ce soit toi. » Il a l'air presque content.
+?flag:cohorte_caster :: Nephis connaît ton allégeance à Caster. Ça se voit à la façon dont elle se place entre toi et Cassie.
+?flag:cohorte_seul :: Personne ne t'attendait. Personne ne te le reproche. Ce n'est pas tout à fait la même chose qu'être le bienvenu.
+« La nuit tombe vite, ici », dit Nephis. « Il nous faut un point haut. La statue. Maintenant. »
+* prudent | Suivre son plan sans discuter. -> a3_mer ; aff loyaute+2 ; rel Nephis+10 allié "Tu as suivi son commandement."
+* audacieux | Proposer ton propre plan. Tu ne suivras pas quelqu'un juste parce qu'il parle fort. -> a3_mer ; aff ambition+2 courage+1 ; rel Nephis+5 rival "Vous vous êtes affrontés sur le commandement."
+* rusé | Demander à Sunny ce qu'il en pense, pour voir qui suit qui dans ce groupe. -> a3_mer ; aff ruse+1 curiosite+1 ; rel Sunny+5
+
+=== a3_mer
+@lieu labyrinthe
+@effets decouvre mer_sombre
+@journal La marée noire | La mer sombre monte chaque nuit.
+La nuit ne tombe pas : elle monte. Par l'ouest, une ligne noire avance entre les murs de corail, lisse comme de l'huile, silencieuse comme un mensonge. La mer. Elle remplit le labyrinthe couloir après couloir, et dans l'eau noire, des formes bougent.
+Vous escaladez la statue. Elle est haute, glissante, et Cassie ne voit pas les prises. L'eau monte plus vite que vous.
+Sunny est déjà au-dessus, à tendre une main. Nephis assure le bas, l'épée tournée vers l'eau. Cassie, entre les deux, cherche une prise qui n'existe pas.
+* compatissant | Porter Cassie sur ton dos jusqu'en haut. -> a3_nuit ; aff compassion+2 courage+1 ; test aff:courage>=6 / aff:compassion>=8 sinon a3_chute ; rel Cassie+15 allié "Tu l'as portée sur la statue quand la mer montait."
+* rusé | Grimper en premier et assurer une corde pour tout le monde. -> a3_nuit ; aff ruse+1 loyaute+1 ; rel Nephis+10 "Ta corde a sauvé le groupe."
+* prudent | Grimper vite pour ta propre vie. Chacun son mur. -> a3_nuit ; aff survie+2 ; flag abandon_cassie ; rel Cassie-10 "Tu as grimpé sans l'attendre." ; rel Nephis-10
+* cruel | Grimper en t'aidant de l'épaule de Cassie. Elle te ralentit de toute façon. -> a3_nuit ; aff cruaute+3 survie+1 ; flag abandon_cassie ; rel Cassie-25 ennemi "Tu t'es servi{|e} d'elle pour grimper." ; rel Nephis-25 ennemi "Elle t'a vu{|e} faire."
+
+=== a3_chute
+@lieu labyrinthe
+@journal La chute | Tu es tombé{|e} dans la mer noire.
+Tu portes Cassie sur trois mètres. Le quatrième est de trop. Ta prise cède.
+Vous tombez ensemble. Ce qui sauve Cassie, c'est Nephis, qui la rattrape au vol par le col. Ce qui te sauve, toi, c'est une main maigre qui se referme sur ton poignet au dernier moment.
+Sunny. Il te hisse, les dents serrées, et tu sens, sous la surface de l'eau noire, quelque chose qui t'a frôlé la jambe et qui a décidé, pour cette fois, d'attendre.
+« Tu me dois une vie », dit Sunny en haut, à bout de souffle. « Je note. »
+* prudent | Continuer. -> a3_nuit ; rel Sunny+10 "Il t'a sorti{|e} de l'eau noire. Tu lui dois une vie." ; rel Cassie+10 ; flag dette_sunny
+
+=== a3_nuit
+@lieu labyrinthe
+@journal La nuit sur la statue | Une nuit au-dessus de la mer noire.
+Vous passez la nuit sur l'épaule de pierre du chevalier, serrés autour d'un feu minuscule fait de lichen sec. En bas, la mer noire clapote contre la statue. Parfois, quelque chose d'énorme passe dessous, et l'eau se gonfle sans un bruit.
+Personne ne dort vraiment. Nephis veille, l'épée sur les genoux. Cassie fredonne, très bas. Sunny est assis à l'écart, là où la lumière du feu ne porte pas, et tu remarques une chose étrange : dans l'ombre, il voit. Il suit des yeux des choses que tu ne vois pas.
+?flag:abandon_cassie :: Personne ne t'adresse la parole. Le feu est petit, et tu es assis{|e} du côté le plus froid.
+* rusé | Poser à Sunny une question piège sur son Aspect. Une question à laquelle on ne peut répondre qu'en mentant ou en se taisant. -> a3_jours ; aff ruse+2 curiosite+1 ; flag secret_sunny ; si flag:soupcon_sunny
+* compatissant | Demander à Nephis ce qu'elle compte faire, vraiment. -> a3_jours ; aff curiosite+1 loyaute+1 ; rel Nephis+10 "Elle t'a parlé de la tour rouge et de la Porte." ; flag plan_nephis
+* compatissant | Rester près de Cassie et lui raconter le ciel, qu'elle ne voit pas. -> a3_jours ; aff compassion+2 ; rel Cassie+15 "Tu lui as décrit le ciel gris du Royaume des Rêves."
+* prudent | Monter la garde avec Nephis sans un mot. -> a3_jours ; aff loyaute+1 survie+1 ; rel Nephis+10
+
+=== a3_jours
+@lieu rivage_oublie
+@journal Les jours du Rivage | Survivre, jour après jour.
+?flag:secret_sunny :: Sunny te fixe longtemps après ta question. Il ne répond pas. Puis il dit, très bas : « Tu es plus malin{|e} que tu n'en as l'air. Ce n'est pas un compliment. » Il a compris que tu as compris : il ne peut pas mentir. Il ne te le pardonnera peut-être jamais. Ou peut-être que si, justement.
+?flag:plan_nephis :: Nephis t'a dit, sans détour, ce qu'elle veut : traverser le labyrinthe, atteindre la Cité Sombre, gravir la Flèche Écarlate et passer la Porte qui s'y trouve. « Les autres attendront qu'on vienne les chercher. Personne ne viendra. »
+Les jours suivants se ressemblent. Le matin, la mer se retire. Vous avancez dans le labyrinthe vers la cité. Le soir, vous cherchez un point haut avant la marée. Vous mangez la chair des Charognards, qui a le goût d'un crabe qui aurait mal vécu.
+Tu commences à sentir ton Aspect pour de vrai. {capa} n'est plus un mot dans la bouche du Sort : c'est une chose que ton corps sait faire.
+* audacieux | Chasser avec Nephis. Apprendre de la meilleure. -> a3_centurion ; aff courage+1 ; rel Nephis+10 "Vous avez chassé ensemble sur le Rivage." ; flag chasse_nephis
+* rusé | Partir en éclaireur avec Sunny. Il voit dans le noir ; toi, tu sais regarder. -> a3_centurion ; aff curiosite+1 ruse+1 ; rel Sunny+10 "Vous avez exploré le labyrinthe ensemble." ; flag eclaireur
+* compatissant | Rester avec Cassie et apprendre à écouter ses visions. -> a3_centurion ; aff compassion+1 curiosite+1 ; rel Cassie+10 "Elle t'a appris à écouter ce qu'elle voit." ; flag ecoute_cassie
+
+=== a3_centurion
+@lieu labyrinthe
+@journal Le Centurion de Nacre | Un Démon garde le chemin de la cité.
+?flag:eclaireur :: C'est vous qui le trouvez, Sunny et toi, au détour d'un couloir. Vous reculez sans un bruit, ce qui vous sauve la vie.
+?flag:ecoute_cassie :: Cassie s'arrête net, la veille du jour où vous le croisez. « Il y a quelque chose de blanc », dit-elle. « Quelque chose de blanc qui garde la route. »
+Le dernier couloir avant la Cité Sombre est gardé. La chose qui s'y tient fait trois fois la taille d'un homme. Une carapace blanche comme de la nacre, des bras en forme de lances, et une démarche lente, presque cérémonieuse, de soldat à la parade.
+[[Centurion de Nacre. Démon Déchu.]]
+Un Déchu. Deux rangs au-dessus de tout ce que vous avez affronté. Nephis serre la mâchoire. Sunny calcule. Cassie attend.
+* audacieux | L'affronter de front avec Nephis pendant que les autres le harcèlent. -> a3_centurion_front ; aff courage+2 ; test aff:courage>=10 / flag:chasse_nephis & aff:courage>=7 sinon a3_mort_centurion
+* rusé | L'attirer dans un couloir bas juste avant la marée. Que la mer fasse le travail. -> a3_centurion_piege ; aff ruse+2 ; flag piege_maree
+* cruel | Utiliser Cassie comme appât. Elle ne peut pas courir, mais elle peut attirer son attention. -> a3_centurion_appat ; aff cruaute+3 ; flag sacrifie ; si !statut:Cassie=mort
+* prudent | Faire un long détour par la côte. Trois jours de plus, mais sans combat. -> a3_centurion_detour ; aff survie+2
+
+=== a3_mort_centurion
+@lieu labyrinthe
+@special mort
+Tu charges. Nephis charge avec toi, et pendant une seconde magnifique, vous êtes deux lames qui ne reculent pas.
+Le Centurion de Nacre a vu des milliers de charges magnifiques. Son bras-lance te traverse avant que tu n'atteignes sa garde. Tu as le temps de voir Nephis hurler ton nom, et la flamme blanche qui jaillit de ses mains, trop tard.
+[[Le Dormeur a péri.]]
+
+=== a3_centurion_front
+@lieu labyrinthe
+@journal La chute du Centurion | Vous avez abattu un Démon Déchu.
+Nephis attaque par la gauche, toi par la droite. Le Centurion pare l'une, puis l'autre, avec une élégance de maître d'armes mort depuis des siècles.
+Puis Sunny fait quelque chose que tu ne comprends pas : il disparaît dans l'ombre d'un mur et réapparaît derrière la créature. Une seconde de distraction. Nephis la prend. Son épée s'illumine d'une flamme blanche et s'enfonce entre deux plaques de nacre.
+Tu frappes au même endroit. Le Démon s'effondre dans un fracas de porcelaine brisée.
+[[Vous avez tué un Démon Déchu : Centurion de Nacre.]]
+[[Tu as reçu des éclats d'âme.]]
+* audacieux | Continuer vers la Cité Sombre. -> a3_cite ; eclat Éclats de Centurion :: Des fragments d'une âme ancienne et disciplinée. ; rel Nephis+15 allié "Vous avez abattu un Déchu côte à côte." ; flag exploit_reves
+
+=== a3_centurion_piege
+@lieu labyrinthe
+@journal Le piège de la marée | La mer noire a emporté le Centurion.
+Tu passes la journée à préparer le piège, et la soirée à te demander si tu es génial{|e} ou suicidaire.
+Au crépuscule, tu te montres. Le Centurion te poursuit dans un couloir bas, si étroit qu'il doit s'y courber. Tu cours. Il te suit. Derrière vous, la mer noire arrive.
+Tu atteins la corde que Sunny a tendue au dernier moment. Le Centurion, lui, se retourne vers l'eau qui monte, comme s'il comprenait enfin. Puis la mer le recouvre, et quelque chose de bien plus grand que lui, dans l'eau, s'occupe du reste.
+[[Le Centurion de Nacre a été emporté par la mer sombre.]]
+* rusé | Continuer vers la Cité Sombre. -> a3_cite ; rel Sunny+10 "Il a tenu la corde au bon moment." ; rel Nephis+10 "Elle respecte un plan qui fonctionne."
+
+=== a3_centurion_appat
+@lieu labyrinthe
+@journal L'appât | Tu as utilisé Cassie comme appât.
+Tu présentes le plan avec des mots raisonnables. Nephis refuse. Sunny te regarde comme on regarde un serpent. Cassie, elle, dit oui, très doucement, avant que les autres ne puissent l'en empêcher. « Je savais que quelqu'un le proposerait », dit-elle. « Je ne savais pas que ce serait toi. »
+Le plan fonctionne. Le Centurion fond sur la silhouette immobile au milieu du couloir, et pendant qu'il frappe, vous frappez. Il meurt. Cassie aussi.
+?!flag:ecoute_cassie :: Elle ne crie pas. Elle avait vu ça aussi, sans doute.
+Nephis ne t'adresse plus la parole. Sunny non plus. Le reste de la route se fait en silence.
+[[Vous avez tué un Démon Déchu : Centurion de Nacre.]]
+[[Le Sort a pris note de la manière.]]
+* cruel | Continuer vers la Cité Sombre. -> a3_cite ; rel Cassie+0 mort "Sacrifiée comme appât face au Centurion de Nacre." ; rel Nephis-40 ennemi "Elle ne te pardonnera jamais Cassie." ; rel Sunny-30 ennemi "Il ne te tourne plus jamais le dos." ; div Cassie est morte sur le Rivage Oublié, sacrifiée comme appât. ; flag mort_compagnon ; eclat Éclats de Centurion :: Des fragments d'une âme ancienne et disciplinée.
+
+=== a3_centurion_detour
+@lieu mer_sombre
+@journal Le détour | Trois jours de plus par la côte.
+Le détour par la côte coûte trois jours, deux nuits sans point haut, et beaucoup de choses que vous préférez ne pas raconter.
+La deuxième nuit, la mer monte plus vite que prévu. Vous vous en sortez sur un rocher à peine assez grand pour quatre. Quelque chose arrache la manche de Sunny. Quelque chose d'autre emporte le sac de vivres.
+Vous arrivez devant la Cité Sombre affamés, épuisés, vivants. Nephis ne dit rien, mais quand vous franchissez la première porte en ruine, elle te tape une fois sur l'épaule. Un seul coup. Comme on valide un compte.
+* prudent | Entrer dans la Cité Sombre. -> a3_cite ; rel Nephis+5 ; rel Cassie+10 "Personne n'est mort. Elle te l'a fait remarquer."
+
+=== a3_cite
+@lieu cite_sombre
+@effets decouvre cite_sombre ; decouvre fleche_ecarlate ; decouvre chateau
+@journal La Cité Sombre | Des centaines de Dormeurs vivent dans les ruines.
+La Cité Sombre est immense, noire, morte, et pourtant elle n'est pas vide. Des feux fument entre les ruines. Des silhouettes humaines guettent depuis les fenêtres crevées. Des Dormeurs. Des dizaines. Des centaines peut-être.
+Au sommet d'une colline, au cœur de la cité, se dresse un château intact, éclairé comme pour une fête. Et au-delà, la Flèche Écarlate, si haute que son sommet se perd dans le ciel gris.
+Une fille immense, aux épaules de forgeron et au sourire de pirate, surgit d'un toit et atterrit devant vous avec une lance sur l'épaule et un Charognard entier sur l'autre. « Nouveaux ? » Elle vous détaille avec un plaisir évident. « Moi, c'est Effie. Bienvenue dans la Cité Sombre. Petit conseil : ne montez pas au Château sans savoir ce que vous y vendez. »
+Elle désigne la colline. « Là-haut, c'est Gunlaug qui commande. Les Dormeurs qui vivent au Château mangent tous les jours. Ils paient en obéissance. Ceux qui vivent dehors, comme moi, mangent quand ils chassent. Et ils paient en sang. »
+* prudent | Monter au Château. La sécurité a un prix, et tu sais payer. -> a3_chateau ; aff survie+1 ambition+1
+* audacieux | Rester dehors avec Effie. Mieux vaut chasser que s'agenouiller. -> a3_dehors ; aff courage+1 loyaute+1 ; rel Effie+15 allié "La chasseresse de la Cité Sombre. Elle rit fort et frappe plus fort."
+* rusé | Suivre ce que décidera Nephis, mais garder un pied dans chaque camp. -> a3_chateau ; aff ruse+2 ; flag double_pied ; rel Effie+5 "Elle t'a montré la cité."
+
+=== a3_chateau
+@lieu chateau
+@effets decouvre chateau
+@journal Le Château Lumineux | Tu as rencontré Gunlaug.
+?flag:double_pied :: Nephis décide de monter au Château, pour voir de près celui qui tient la route de la Flèche. Tu la suis, en gardant en tête le chemin du temple d'Effie.
+Le Château Lumineux mérite son nom. Des centaines de chandelles, des tapisseries anciennes, des Dormeurs propres et nourris qui baissent les yeux quand on passe. Une prison dorée, mais dorée quand même.
+Dans la grande salle, sur un trône de pierre noire, siège Gunlaug. Un homme massif, immobile, le visage caché derrière un heaume doré, la voix calme et lente des gens qui n'ont jamais eu besoin de crier. À sa droite, un colosse bossu aux bras de bûcheron : Harus, celui qui fait respecter ce que Gunlaug décide.
+Dans un coin de la salle, un jeune homme aux cheveux sombres chante pour la cour, d'une voix si belle que même Harus ferme les yeux. On l'appelle Kai. Et parmi les fidèles de Gunlaug, à une place d'honneur, tu reconnais un sourire élégant : Caster.
+?flag:cohorte_caster :: Caster t'accueille comme un frère retrouvé. « Je savais que tu viendrais. J'ai parlé de toi à notre seigneur. »
+Gunlaug pose sur toi un regard que tu sens à travers le métal. « Ceux qui vivent sous mon toit me servent. Que sais-tu faire ? »
+* prudent | T'agenouiller et offrir tes services. -> a3_vie_chateau ; aff survie+2 ; rel Gunlaug+10 inconnu "Le seigneur du Château Lumineux. Il tolère ceux qui servent."
+* audacieux | Rester debout. Tu ne t'agenouilles devant personne. -> a3_vie_chateau ; aff courage+2 ambition+1 ; test aff:courage>=8 / aff:ruse>=8 sinon a3_mort_harus_salle ; rel Gunlaug-15 ennemi "Il n'oublie pas ceux qui restent debout." ; rel Harus-15 ennemi "L'exécuteur de Gunlaug. Il t'a dans le collimateur." ; flag defi_gunlaug
+* rusé | Proposer d'être ses yeux et ses oreilles parmi les Dormeurs du dehors. -> a3_vie_chateau ; aff ruse+2 ambition+2 ; rel Gunlaug+15 allié "Tu es devenu{|e} son informateur." ; flag espion_gunlaug
+
+=== a3_mort_harus_salle
+@lieu chateau
+@special mort
+Tu restes debout. Toute la salle retient son souffle.
+Gunlaug ne fait qu'un geste, à peine un mouvement de doigt. Harus traverse la salle en trois pas. Le premier coup te plie en deux. Le deuxième, tu ne le sens pas.
+On traîne ton corps hors du Château et on le laisse dans les ruines, pour l'exemple. La Cité Sombre comprend le message. Elle le comprend toujours.
+[[Le Dormeur a péri.]]
+
+=== a3_dehors
+@lieu cite_sombre
+@journal Les Dormeurs du dehors | Tu vis dans les ruines avec Effie.
+Effie vit dans les ruines d'un ancien temple, avec une poignée d'irréductibles qui préfèrent la faim à la génuflexion. Elle chasse tout ce qui bouge, mange tout ce qu'elle chasse, et rit de tout le reste.
+Elle t'apprend les toits de la cité, les créatures qui dorment le jour, celles qui ne dorment jamais. Elle t'apprend aussi à ne pas aller près du Château quand Harus fait sa tournée.
+Un soir, un visiteur se glisse dans le temple : Kai, le chanteur du Château, une capuche sur ses beaux cheveux, un sac de pain sous le bras. Il vient en secret, souvent, nourrir ceux du dehors. « Gunlaug ne le sait pas », dit-il avec un sourire désarmant. « Enfin, je préfère le croire. »
+* compatissant | Aider Kai à distribuer le pain sans rien demander en échange. -> a3_vie_dehors ; aff compassion+2 ; rel Kai+20 allié "Le chanteur du Château, qui nourrit en secret ceux du dehors."
+* audacieux | Chasser avec Effie toute la nuit. Tu veux mériter ta place. -> a3_vie_dehors ; aff courage+2 ; rel Effie+15 allié "Vous avez chassé ensemble dans la Cité Sombre." ; echo Rôdeur des Toits :: Un écho souple et silencieux, chasseur de la Cité Sombre.
+* rusé | Demander à Kai tout ce qu'il sait du Château et de la Flèche. -> a3_vie_dehors ; aff curiosite+2 ; rel Kai+10 "Il t'a parlé de Gunlaug et de la Flèche." ; flag info_chateau
+
+=== a3_vie_chateau
+@lieu chateau
+@journal La vie au Château | Des semaines sous le toit de Gunlaug.
+Les semaines passent. Au Château, on mange tous les jours. On dort au chaud. On apprend vite à ne jamais regarder Harus dans les yeux et à ne jamais demander ce qui arrive à ceux qui disparaissent.
+?flag:espion_gunlaug :: Tu rapportes à Gunlaug ce qui se dit dehors. Tu arranges un peu les faits. Il le sait sans doute. Il te garde quand même : un menteur utile vaut mieux qu'un honnête inutile.
+?flag:defi_gunlaug :: Harus te fait payer chaque jour ta désobéissance, en corvées, en coups, en humiliations. Kai, le chanteur, te glisse parfois un onguent pour les bleus, sans un mot.
+Tu apprends l'essentiel : Gunlaug contrôle l'unique route sûre vers la Flèche Écarlate. Il n'a aucune intention de la gravir. Un seigneur n'abandonne pas son trône pour redevenir un simple Éveillé parmi d'autres.
+?!statut:Cassie=mort :: Et tu remarques que Gunlaug s'intéresse beaucoup, beaucoup trop, à une certaine fille aveugle qui voit l'avenir.
+* prudent | Continuer. -> ~cite*2>a3_complot ; rel Kai+5 "Le chanteur du Château. Gentil, avec tout le monde."
+
+=== a3_vie_dehors
+@lieu cite_sombre
+@journal La vie au dehors | Des semaines de chasse et de faim.
+Les semaines passent. Dehors, on mange quand on chasse, et parfois on ne chasse pas. Mais on dort sans craindre qu'Harus enfonce la porte.
+?flag:info_chateau :: Kai t'a tout dit : Gunlaug contrôle l'unique route sûre vers la Flèche Écarlate et n'a aucune intention de la gravir. Un seigneur ne quitte pas son trône pour redevenir un simple Éveillé.
+?!flag:info_chateau :: Effie te l'a résumé un soir, la bouche pleine : « Gunlaug tient la seule route vers la Flèche. Il n'y montera jamais. Pourquoi est-ce qu'un roi irait se faire Éveillé parmi d'autres, hein ? »
+Nephis, elle, n'a jamais abandonné son idée. Elle passe ses journées à observer la Flèche depuis les toits. Elle compte les gardes. Elle compte les jours.
+* prudent | Continuer. -> ~cite*2>a3_complot ; rel Effie+5
+
+=== a3_complot
+@lieu cite_sombre
+@journal Le complot | Nephis prépare l'ascension. Caster prépare autre chose.
+Nephis te convoque une nuit, dans un clocher en ruine. Sunny est là, adossé à l'ombre. Effie aussi. Et Kai, la capuche baissée.
+?!statut:Cassie=mort :: Cassie est assise près de Nephis, les mains sur sa canne.
+« Dans dix jours, Gunlaug envoie Harus chasser au nord avec ses meilleurs hommes », dit Nephis. « Le Château sera à moitié vide. Nous prendrons la route de la Flèche cette nuit-là. Ceux qui veulent rentrer chez eux viendront. Les autres resteront. »
+Le lendemain, Caster te trouve seul{|e}. Son sourire est le même que d'habitude, et c'est justement ce qui t'inquiète.
+?!statut:Cassie=mort :: « Gunlaug veut la voyante », dit-il doucement. « Si on la lui livre, il nous ouvrira la route. Pas à tous. À nous. Les Portes ne sont pas faites pour les foules. » Il pose une main sur ton épaule. « Je ne te demande pas de me répondre maintenant. »
+?statut:Cassie=mort :: « Gunlaug sait pour le plan de Nephis », dit-il doucement. « Quelqu'un a parlé. Si on lui livre Nephis la veille de l'ascension, il nous ouvrira la route. Pas à tous. À nous. » Il pose une main sur ton épaule. « Je ne te demande pas de me répondre maintenant. »
+* compatissant | Refuser et avertir Nephis immédiatement. -> a3_revolte ; aff loyaute+3 ; flag caster_demasque ; rel Caster-30 ennemi "Tu as révélé sa trahison." ; rel Nephis+15 allié "Tu l'as prévenue de la trahison de Caster."
+* rusé | Faire semblant d'accepter, pour piéger Caster le moment venu. -> a3_revolte ; aff ruse+3 ; compte mensonge+1 ; flag double_jeu ; rel Caster+10 "Il te croit avec lui."
+* cruel | Accepter. Les Portes ne sont pas faites pour les foules. -> a3_revolte ; aff cruaute+2 ambition+3 ; flag pacte_caster ; flag trahi ; rel Caster+20 allié "Vous avez conclu un pacte contre les autres."
+* prudent | Refuser, sans rien dire à personne. Ce n'est pas ton combat. -> a3_revolte ; aff survie+2 ; flag silence_caster
+
+=== a3_revolte
+@lieu chateau
+@journal La nuit de l'ascension | Tout bascule en une nuit.
+La nuit de l'ascension, rien ne se passe comme prévu. Ça ne se passe jamais comme prévu.
+?flag:caster_demasque :: Nephis a changé le plan à la dernière minute, grâce à toi. Caster s'en rend compte trop tard. Quand il arrive avec les hommes de Gunlaug pour enlever Cassie, il ne trouve qu'un lit vide et toi, qui l'attends.
+?flag:silence_caster / flag:double_jeu :: Caster arrive avec les hommes de Gunlaug à l'heure exacte où le groupe se rassemble. Quelqu'un a parlé. Ce n'était pas toi. Ça ne change rien.
+?flag:pacte_caster :: C'est toi qui as ouvert la porte du clocher aux hommes de Gunlaug. Caster te serre la main dans le noir. Nephis se retourne et te voit. Elle comprend. Elle n'a pas besoin de plus.
+Harus n'est pas parti chasser. Il est là, au pied de la route de la Flèche, avec une hache à la main et vingt hommes derrière lui. Gunlaug savait. Dans la cour du Château, les Dormeurs se battent les uns contre les autres à la lueur des torches.
+* audacieux | Affronter Harus pour ouvrir la route. -> a3_harus ; aff courage+3 ; si !flag:pacte_caster
+* rusé | Te glisser avec Sunny dans les ombres jusqu'à la salle du trône, pour frapper Gunlaug lui-même. -> a3_gunlaug ; aff ruse+2 courage+1 ; si (flag:secret_sunny / rel:Sunny>=30) & !flag:pacte_caster
+* compatissant | Protéger Cassie, coûte que coûte. -> a3_cassie ; aff compassion+3 loyaute+1 ; si !statut:Cassie=mort & !flag:pacte_caster
+* rusé | Retourner ton pacte contre Caster au moment décisif. -> a3_cassie ; aff ruse+2 loyaute+1 ; flag piege_caster ; si flag:double_jeu & !statut:Cassie=mort
+* cruel | Rester du côté de Caster et de Gunlaug jusqu'au bout. -> a3_trahison ; aff cruaute+2 ; si flag:pacte_caster
+* prudent | Profiter du chaos pour te faufiler seul{|e} vers la Flèche. -> a3_fleche ; aff survie+3 ; flag fuite_solitaire ; si !flag:pacte_caster
+
+=== a3_harus
+@lieu chateau
+@journal Harus | Tu as affronté l'exécuteur de Gunlaug.
+Harus te voit venir et sourit. C'est la première fois que tu le vois sourire. Ça ne lui va pas.
+Il frappe comme une avalanche. Chaque coup de hache fend la pierre là où tu étais un instant avant. Tu esquives, tu recules, tu cherches une faille. Il n'en a pas. Il a seulement une habitude : il lève toujours la hache un peu trop haut avant le coup final.
+?flag:exploit_reves :: Tu as abattu un Déchu avec Nephis. Harus n'est qu'un homme. Un homme énorme, mais un homme.
+* audacieux | Attendre ce coup final et frapper dans l'ouverture. -> a3_harus_victoire ; aff courage+2 ; flag harus_attente ; test aff:courage>=12 / flag:exploit_reves & aff:courage>=8 / aff:survie>=12 sinon a3_mort_harus
+* rusé | Utiliser ta Capacité, {capa}, au moment où il ne s'y attend pas. -> a3_harus_victoire ; aff ruse+2 ; flag harus_capa ; test flag:capa_maitrisee / aff:ruse>=10 sinon a3_mort_harus
+
+=== a3_mort_harus
+@lieu chateau
+@special mort
+?flag:harus_attente :: Tu attends l'ouverture. Elle vient. Tu frappes.
+?flag:harus_capa :: Tu fais appel à {capa}. Ton Aspect répond, mais une demi-seconde trop tard, comme une main qui hésite.
+?flag:harus_attente :: Harus a vu ce geste mille fois.
+?flag:harus_capa :: Harus a déjà affronté des Dormeurs qui comptaient sur leur Aspect. Il ne regarde jamais leurs mains : il regarde leurs yeux, et les tiens t'ont trahi{|e}. Il a laissé l'ouverture exprès, comme on laisse une porte entrouverte à un animal qu'on veut attraper. Le manche de la hache te cueille sous le menton.
+Tu tombes sur les pavés de la cour, et le dernier son que tu entends, au loin, c'est la voix de Kai qui chante, très haut, au-dessus du vacarme.
+[[Le Dormeur a péri.]]
+
+=== a3_harus_victoire
+@lieu chateau
+@journal La chute de Harus | Tu as abattu l'exécuteur de Gunlaug.
+?flag:harus_attente :: La hache monte. Un peu trop haut. Tu entres dans sa garde comme on entre dans une maison dont on connaît la clé.
+?flag:harus_capa :: Tu ne l'attaques pas comme il l'attend. Tu fais appel à {capa}, et ton Aspect répond d'une façon qu'aucun Dormeur du Château n'a jamais vue. Harus hésite. Une seconde. C'est la première fois de sa vie qu'il hésite, et c'est la dernière.
+Harus tombe à genoux, puis sur le côté, et la cour entière s'arrête de se battre pour le regarder tomber. Personne ne croyait que c'était possible. Toi non plus, pour être honnête.
+[[Tu as vaincu Harus.]]
+Dans le silence, Gunlaug apparaît sur le balcon du Château, sans hâte, son heaume doré luisant à la lueur des torches. Il regarde le corps de son exécuteur. Puis il te regarde, toi.
+« Tu pourrais prendre sa place », dit-il. « Ou la mienne, un jour. Réfléchis bien à ce que tu vas trouver en haut de cette tour. »
+* prudent | Continuer. -> a3_trone ; rel Harus+0 mort "Abattu dans la cour du Château." ; div Harus est tombé sous ta main la nuit de l'ascension.
+
+=== a3_gunlaug
+@lieu chateau
+@journal Dans les ombres | Avec Sunny, tu as atteint la salle du trône.
+Sunny te prend le poignet. « Ne lâche pas. Et ne pose pas de questions. » Puis le monde devient noir et froid, et vous marchez dans les ombres du Château comme on marche dans une rivière.
+Tu ne sauras jamais exactement ce que Sunny a fait. Tu sais seulement que vous ressortez de l'ombre derrière le trône de pierre noire, et que Gunlaug, pour la première fois de son règne, n'a pas vu venir quelque chose.
+?flag:secret_sunny :: « Tu as deviné, pour moi », souffle Sunny. « Alors devine ça aussi : je n'ai aucune envie de mourir ici. »
+Gunlaug se lève, immense, lent, terrifiant. Mais il est seul, et vous êtes deux.
+* audacieux | Frapper ensemble. Maintenant. -> a3_trone ; aff courage+2 ; rel Sunny+20 allié "Vous avez affronté Gunlaug ensemble, dans l'ombre." ; flag gunlaug_vaincu ; rel Gunlaug+0 mort "Tombé dans sa propre salle du trône." ; div Gunlaug est tombé la nuit de l'ascension, par la main de Sunny et la tienne. ; flag exploit_reves
+
+=== a3_cassie
+@lieu chateau
+@journal Pour Cassie | Tu as protégé la voyante.
+?flag:piege_caster :: Caster arrive avec trois hommes de Gunlaug. Il te sourit, complice. Tu lui rends son sourire. Puis tu tires le verrou de la porte derrière lui, et ses trois hommes se retrouvent dehors, et lui dedans, avec toi, Nephis et Effie.
+?!flag:piege_caster :: Caster arrive avec trois hommes de Gunlaug pour prendre Cassie. Tu te mets en travers de la porte. Effie arrive dans ton dos, sa lance à la main, et elle rit, ce qui n'est jamais bon signe pour ceux d'en face.
+Le combat est court. Les hommes de Gunlaug n'ont pas envie de mourir pour une voyante. Caster, lui, se bat jusqu'au bout, avec une élégance terrible, et il perd.
+Il est à genoux, désarmé, l'épée de Nephis sous la gorge. Il te regarde, toi. « Tu aurais fait pareil, à ma place », dit-il. « Tout le monde fait pareil. »
+* compatissant | Demander à Nephis de l'épargner. -> a3_trone ; aff compassion+2 ; rel Caster-10 rival "Épargné, humilié, dangereux." ; flag caster_epargne ; rel Cassie+20 allié "Tu l'as protégée la nuit de l'ascension."
+* cruel | Laisser Nephis faire ce qu'elle a à faire. -> a3_trone ; aff cruaute+1 loyaute+1 ; rel Caster+0 mort "Mort la nuit de l'ascension, après sa trahison." ; div Caster est mort la nuit de l'ascension, après avoir trahi les siens. ; rel Cassie+20 allié "Tu l'as protégée la nuit de l'ascension."
+
+=== a3_trahison
+@lieu chateau
+@journal La trahison | Tu as choisi Caster et Gunlaug.
+Nephis se bat comme une flamme dans le vent. Il faut huit hommes pour la mettre à genoux. Sunny disparaît dans les ombres avant qu'on puisse le saisir.
+?!statut:Cassie=mort :: Cassie ne se débat pas quand Harus la prend. Elle tourne seulement la tête vers toi. « C'était donc ta main », dit-elle. « Celle qui lâche. »
+Gunlaug tient parole, à sa manière. À l'aube, il te fait conduire, avec Caster, au pied de la Flèche Écarlate. La route est libre. Derrière toi, la Cité Sombre fume.
+« Va », dit Caster en te tapotant l'épaule. « Toi d'abord. Je te suis. » Il sourit. Tu sais exactement ce que vaut ce sourire, parce que tu viens d'en offrir un pareil.
+* rusé | Le laisser passer devant. On ne tourne pas le dos à un traître. -> a3_fin_traitre ; aff ruse+2 ; flag traitre_derriere ; test aff:ruse>=9 / aff:survie>=12 sinon a3_mort_traitre
+* audacieux | Monter en premier, vite, et ne jamais te retourner. -> a3_fin_traitre ; aff courage+1 ; flag traitre_devant ; test aff:courage>=9 / aff:survie>=10 sinon a3_mort_traitre
+
+=== a3_mort_traitre
+@lieu fleche_ecarlate
+@special mort
+@effets div Tu as trahi Nephis et Cassie, puis Caster t'a trahi{|e} à ton tour.
+?flag:traitre_devant :: Tu montes vite. Pas assez. Au tiers de la Flèche, sur un palier étroit au-dessus du vide, Caster te rattrape.
+?flag:traitre_derriere :: Tu le laisses passer devant. Il te remercie d'un sourire. Au tiers de la Flèche, sur un palier étroit au-dessus du vide, il s'arrête, se retourne, et t'attend.
+Il ne dit rien. Il n'a pas besoin. Une poussée, élégante, précise, et le ciel gris tourne autour de toi.
+Les Portes ne sont pas faites pour les foules. Ni pour ceux qui les ont ouvertes pour les autres.
+[[Le Dormeur a péri.]]
+
+=== a3_trone
+@lieu chateau
+@journal Le trône vide | Le Château t'appartient, si tu le veux.
+?flag:gunlaug_vaincu :: Gunlaug gît au pied de son trône. Le heaume doré a roulé sur les dalles. Sous le métal, il n'y avait qu'un homme fatigué.
+?!flag:gunlaug_vaincu :: Gunlaug s'est retiré dans ses appartements, barricadé avec ses derniers fidèles. Sa cour s'est vidée en une nuit. Le trône de pierre noire attend.
+Dans la cour, les Dormeurs te regardent. Toi. Pas Nephis, pas Sunny. Toi, parce que tu étais là où ça comptait. Certains baissent déjà les yeux, par habitude. Il suffirait d'un mot pour qu'ils les baissent pour toi.
+Nephis attend au pied de la route de la Flèche. Elle ne te demande rien. Elle ne demande jamais.
+* audacieux | Rejoindre Nephis. La Porte d'abord. Le reste n'a jamais compté. -> a3_fleche ; aff loyaute+2 courage+1
+* cruel | T'asseoir sur le trône. Un seigneur ne quitte pas son royaume. -> a3_fin_seigneur ; aff ambition+4 cruaute+1 ; div Tu as pris le Château Lumineux au lieu de gravir la Flèche.
+
+=== a3_fleche
+@lieu fleche_ecarlate
+@effets decouvre fleche_ecarlate
+@journal La Flèche Écarlate | L'ascension.
+?flag:fuite_solitaire :: Tu t'es faufilé{|e} seul{|e} jusqu'au pied de la Flèche pendant que les autres se battaient. Mais tu n'es pas seul{|e} très longtemps : Nephis, Sunny et les autres te rejoignent au premier palier, couverts de sang et de suie. Nephis te regarde, sans reproche. Elle constate.
+La Flèche Écarlate monte en spirale, marche après marche, palier après palier. Le vent hurle. La Cité Sombre rapetisse sous vous jusqu'à n'être qu'une tache de charbon sur la carte rouge du labyrinthe.
+Au dernier palier, devant une arche de lumière blanche, quelque chose se déplie. Une silhouette faite de verre rouge et d'angles impossibles, haute comme la porte qu'elle garde, avec un visage qui n'a jamais appris à être un visage.
+[[Sentinelle Écarlate. Terreur Déchue.]]
+Une Terreur. Les runes semblent saigner sur ta vue. Elle n'attaque pas encore. Elle attend de voir qui passera en premier.
+?!statut:Kai=mort & rel:Kai>=10 :: Kai encoche une flèche. Il n'avait jamais dit qu'il savait tirer. Il tire comme il chante.
+?rel:Effie>=10 :: Effie fait tourner sa lance et sourit d'une oreille à l'autre. « Enfin quelque chose d'assez gros. »
+* audacieux | Retenir la Sentinelle seul{|e}, pour que les autres passent. -> a3_fin_gardien ; aff courage+3 loyaute+3 ; si !flag:trahi
+* rusé | Tenter un plan d'équipe : Nephis et toi au centre, les autres sur les flancs, et ta Capacité au moment décisif. -> a3_porte ; aff ruse+1 loyaute+2 ; flag plan_equipe ; test aff:loyaute>=8 / flag:exploit_reves / aff:ruse>=12 sinon a3_porte_cher
+* cruel | Laisser les autres l'affronter, et passer la Porte pendant qu'elle est occupée. -> a3_porte_cher ; aff cruaute+2 survie+2 ; flag abandon_fleche
+* compatissant | Couvrir Cassie et la faire passer en premier. -> a3_porte ; aff compassion+2 ; rel Cassie+10 ; flag couvre_cassie ; si !statut:Cassie=mort ; test aff:courage>=8 / aff:compassion>=12 sinon a3_porte_cher
+
+=== a3_porte_cher
+@lieu fleche_ecarlate
+@si !statut:Kai=mort & rel:Kai>=10 :: flag kai_tombe ; rel Kai+0 mort "Resté en arrière sur la Flèche Écarlate, en chantant." ; div Kai est mort sur la Flèche Écarlate pour couvrir le passage des autres.
+@si statut:Kai=mort / rel:Kai<10 :: flag effie_tombe ; rel Effie+0 mort "Restée en arrière sur la Flèche Écarlate, en riant." ; div Effie est morte sur la Flèche Écarlate pour couvrir le passage des autres.
+@journal Le prix | Quelqu'un est tombé sur la Flèche.
+?flag:plan_equipe :: Le plan tient trois secondes. Puis la Sentinelle bouge, et le plan se brise comme elle, en éclats rouges.
+?flag:couvre_cassie :: Tu te places devant Cassie et tu la pousses vers l'arche. La Sentinelle frappe. Tu encaisses, tu tiens, mais pas assez longtemps : quelqu'un doit prendre le relais.
+?flag:abandon_fleche :: Tu recules d'un pas. Puis d'un autre. Les autres s'avancent vers la Sentinelle sans te regarder, et tu longes le mur vers l'arche.
+?flag:kai_tombe :: C'est Kai qui reste en arrière. Il chante en tirant sa dernière flèche, et la Sentinelle se retourne vers la voix. Il vous sourit une dernière fois, désolé, comme s'il s'excusait de partir avant la fin du concert.
+?flag:effie_tombe :: C'est Effie qui reste en arrière. Elle plante sa lance dans le verre rouge et hurle de rire, et la Sentinelle se retourne vers elle. « Allez ! Je vous rattrape ! » Elle ne vous rattrapera pas.
+?flag:abandon_fleche :: Tu étais déjà sous l'arche quand c'est arrivé. Tu as entendu. Tu ne t'es pas retourné{|e}.
+La Sentinelle, blessée, se replie dans les angles impossibles de sa propre forme. La Porte est libre. Le prix a été payé.
+* prudent | Avancer vers la Porte. -> a3_porte ; flag mort_compagnon ; flag mort_fleche
+
+=== a3_porte
+@lieu fleche_ecarlate
+@journal La Porte | L'arche de lumière blanche.
+?flag:couvre_cassie & !flag:mort_fleche :: Tu pousses Cassie sous l'arche pendant que Nephis et les autres frappent. La Sentinelle se retourne vers toi une seconde trop tard.
+?!flag:mort_fleche :: La Sentinelle Écarlate se brise. Pas d'un coup : petit à petit, comme une vitre sous la grêle. Quand le dernier éclat tombe, il y a un long silence, et puis Effie se met à rire, et Kai la rejoint, et même Sunny sourit, ce qui est sans doute le signe que le monde va finir.
+?flag:kai_tombe :: Personne ne parle. La voix de Kai résonne encore dans l'escalier, plus bas, de plus en plus loin.
+?flag:effie_tombe :: Personne ne parle. En bas, il n'y a plus de rire.
+La Porte est là. Une arche de lumière blanche, qui ne chauffe pas, qui n'éclaire rien autour d'elle, et derrière laquelle tu devines, très loin, le bruit d'une ville qui vit. Le monde éveillé. Chez toi.
+Nephis s'arrête devant l'arche. Elle se tourne vers vous, et pour la première fois depuis que tu la connais, elle hésite à parler.
+« Merci », dit-elle. Un seul mot. Elle n'en gaspille pas.
+* audacieux | Passer la Porte ensemble. -> a3_fin_ensemble ; si !flag:mort_compagnon & !flag:trahi
+* prudent | Passer la Porte en portant ceux qui ne sont pas là. -> a3_fin_prix ; si flag:mort_compagnon
+* rusé | Écouter la voix qui murmure derrière la Porte, une voix qui n'est pas tout à fait celle du Sort. -> a3_fin_veilleur ; aff curiosite+3 ; si (flag:secret_col / flag:secret_nav) & top:curiosite
+
+=== a3_fin_ensemble
+@suite a4_retour
+@lieu fleche_ecarlate
+@effets rang eveille ; flag fin_ensemble
+@special jalon Ceux qui sont revenus
+@journal Ceux qui sont revenus | Vous avez passé la Porte ensemble.
+Vous passez la Porte côte à côte, et la lumière blanche vous avale.
+[[Dormeur. Tu as franchi la Porte.]]
+[[Tu es désormais un{|e} Éveillé{|e}.]]
+[[Ton Aspect s'éveille avec toi : {aspect}, rang Éveillé.]]
+[[Capacité Éveillée reçue : {capa}.]]
+{capa_desc}
+[[Ton Défaut, lui, n'a pas changé : {defaut}.]]
+Tu te réveilles dans un lit blanc, sous une lumière blanche, et quelqu'un te dit ton nom, ton vrai nom de ce monde-ci, {nom}. Dans les lits voisins, il y a Nephis, qui regarde déjà la fenêtre comme une nouvelle tour à gravir. Cassie, qui sourit. Sunny, qui fait semblant de dormir pour ne pas avoir à remercier qui que ce soit.
+Tout le monde est revenu. Dans le Royaume des Rêves, ça n'arrive jamais. Le Sort, quelque part, a dû trouver ça très intéressant.
+
+=== a3_fin_prix
+@suite a4_retour
+@lieu fleche_ecarlate
+@effets rang eveille ; flag fin_prix
+@special jalon Le prix du passage
+@journal Le prix du passage | Tu as passé la Porte, mais pas tout le monde.
+Tu passes la Porte avec les vivants, et la lumière blanche ne fait aucune différence entre eux et toi.
+[[Dormeur. Tu as franchi la Porte.]]
+[[Tu es désormais un{|e} Éveillé{|e}.]]
+[[Ton Aspect s'éveille avec toi : {aspect}, rang Éveillé.]]
+[[Capacité Éveillée reçue : {capa}.]]
+{capa_desc}
+[[Ton Défaut, lui, n'a pas changé : {defaut}.]]
+Tu te réveilles dans un lit blanc. Les médecins sourient, les inspecteurs prennent des notes, les écrans du couloir parlent déjà d'un groupe revenu du Rivage Oublié, une première depuis des années.
+?statut:Cassie=mort :: Personne, sur les écrans, ne parle d'une fille aveugle qui voyait l'avenir. Toi, tu y penses tous les jours.
+?flag:mort_fleche :: Personne ne parle non plus de ceux qui sont restés sur la Flèche pour que les autres passent. Tu te promets que quelqu'un le fera. Peut-être toi.
+Tu es Éveillé{|e}. Tu es vivant{|e}. Tu as payé pour ça, et pas seulement avec ta propre monnaie.
+
+=== a3_fin_seigneur
+@lieu chateau
+@effets flag fin_seigneur
+@special fin Le Seigneur du Château Lumineux
+@journal Le Seigneur du Château | Tu as pris le trône de la Cité Sombre.
+Tu t'assois sur le trône de pierre noire. Il est froid. Il est confortable. Il te va.
+Nephis te regarde depuis le bas des marches. Elle ne dit rien. Elle tourne le dos et part vers la Flèche avec ceux qui veulent rentrer. Tu les regardes s'éloigner sans un geste.
+[[Dormeur. Tu as choisi de rester.]]
+[[Le Sort prend note qu'un roi est né dans la Cité Sombre.]]
+Les semaines passent, puis les mois. Les Dormeurs du Château mangent tous les jours. Ils paient en obéissance. Ceux du dehors chassent et paient en sang. Rien n'a changé, sauf le visage sous la couronne.
+Tu restes {Dormeur|Dormeuse|Dormeur·euse}, pour toujours peut-être, maître{|sse} d'un royaume de ruines au bord d'une mer qui monte chaque nuit. Parfois, la nuit, tu regardes la Flèche Écarlate. Tu ne sais jamais si c'est de la nostalgie ou de la peur.
+
+=== a3_fin_traitre
+@suite a4_retour
+@lieu fleche_ecarlate
+@effets rang eveille ; flag fin_traitre ; div Tu as trahi Nephis et Cassie pour passer la Porte avec Caster. ; rel Caster+0 mort "Poussé vers la Sentinelle Écarlate, sur la Flèche."
+@special jalon Seul{|e} de l'autre côté
+@journal Seul{|e} de l'autre côté | Tu as trahi pour passer la Porte.
+?flag:traitre_derriere :: Tu montes derrière lui, sans jamais le quitter des yeux. Deux fois, il ralentit sur un palier étroit. Deux fois, tu restes hors de portée.
+?flag:traitre_devant :: Tu montes en premier, vite, sans te retourner, avec le dos qui brûle comme si une lame y était déjà plantée.
+Au dernier palier, la Sentinelle Écarlate se déplie devant l'arche. Caster te regarde. Tu le regardes. Vous avez la même idée exactement au même moment, et c'est toi qui es le plus rapide.
+Caster tombe vers la Sentinelle. Elle se retourne vers lui. Tu passes.
+[[Dormeur. Tu as franchi la Porte.]]
+[[Tu es désormais un{|e} Éveillé{|e}.]]
+[[Ton Aspect s'éveille avec toi : {aspect}, rang Éveillé.]]
+[[Capacité Éveillée reçue : {capa}.]]
+{capa_desc}
+[[Ton Défaut, lui, n'a pas changé : {defaut}.]]
+[[Le Sort a pris note de la manière. Il n'oublie jamais.]]
+Tu te réveilles seul{|e} dans un lit blanc. Personne ne t'attend. Personne ne sait ce que tu as fait. Tu es le seul témoin, et c'est un témoin qui ne dort plus très bien.
+
+=== a3_fin_gardien
+@lieu fleche_ecarlate
+@effets flag fin_gardien ; div Tu es resté{|e} sur la Flèche Écarlate pour que les autres puissent passer la Porte.
+@special fin Celui qui a tenu la porte
+@journal Celui qui a tenu la porte | Tu as retenu la Sentinelle pour que les autres passent.
+« Allez-y », dis-tu. Personne ne bouge. Alors tu le répètes, plus fort, et tu te jettes sur la Sentinelle avant que quiconque puisse t'en empêcher.
+Le verre rouge te coupe. La Terreur te frappe, encore, encore. Tu tiens. Tu tiens parce qu'il faut tenir, et parce que, du coin de l'œil, tu les vois passer sous l'arche, un par un.
+Nephis passe la dernière. Elle se retourne. Tu lui fais un signe. Elle ne sourit pas. Elle hoche la tête, une fois, comme on scelle un serment.
+[[Dormeur. Tu n'as pas franchi la Porte.]]
+[[Le Sort te regarde, longtemps.]]
+[[Il se souviendra de ton nom, {nom}.]]
+Dans le monde éveillé, quelques jours plus tard, une Héritière aux cheveux argentés grave un nom sur un mur de l'Académie de l'Éveil. Le tien. On dit qu'elle y passe parfois, la nuit, et qu'elle ne dit jamais rien. Elle n'en gaspille pas.
+
+=== a3_fin_veilleur
+@suite a4_retour
+@lieu fleche_ecarlate
+@effets rang eveille ; flag fin_veilleur ; flag nature_divine
+@special jalon Celui qui a entendu
+@journal Celui qui a entendu | Tu as entendu ce qui se cache derrière le Sort.
+Les autres passent. Toi, tu t'arrêtes sous l'arche, parce que tu l'entends encore : une voix sous la voix du Sort, ancienne, lasse, qui ne parle à personne en particulier.
+Tu l'as déjà entendue. Dans la crypte, ou sur l'épave. Dans ce qui reste des choses que le Sort a enterrées.
+Elle ne dit qu'une phrase. Tu ne la comprends pas. Tu la retiens quand même, mot pour mot, et la lumière blanche t'avale.
+[[Dormeur. Tu as franchi la Porte.]]
+[[Tu es désormais un{|e} Éveillé{|e}.]]
+[[Ton Aspect s'éveille avec toi : {aspect}, rang Éveillé.]]
+[[Capacité Éveillée reçue : {capa}.]]
+{capa_desc}
+[[Ton Défaut, lui, n'a pas changé : {defaut}.]]
+[[Tu as entendu quelque chose que tu n'aurais pas dû entendre.]]
+Tu te réveilles dans un lit blanc avec une phrase dans la tête, dans une langue morte que personne ne parle plus. Tu ne sais pas encore ce qu'elle veut dire. Mais tu as la certitude, froide et tranquille, que le jour où tu le sauras, le monde ne sera plus le même.

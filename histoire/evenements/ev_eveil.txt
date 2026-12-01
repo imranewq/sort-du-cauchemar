@@ -1,0 +1,88 @@
+# Réserves « eveil » (monde éveillé, Acte IV) et « sud » (Quadrant Sud)
+
+=== ev_eveil_interview
+@pool eveil
+@lieu ville
+@journal L'interview | Une chaîne d'info veut ton histoire.
+Une journaliste célèbre te propose une interview en direct, à une heure de grande écoute. Beaucoup d'argent. Beaucoup d'attention. Elle veut que tu racontes le Rivage Oublié, « avec les détails qui font pleurer ».
+* rusé | Accepter et raconter une version arrangée, qui te met en valeur. -> @retour ; aff ambition+2 ruse+1 ; compte mensonge+1 ; flag celebre
+* compatissant | Accepter, mais parler de ceux qui ne sont pas revenus. -> @retour ; aff compassion+2 loyaute+1 ; flag celebre
+* prudent | Refuser. Ce qui s'est passé là-bas ne regarde personne. -> @retour ; aff survie+1 loyaute+1
+* audacieux | Accepter, et dénoncer en direct la façon dont l'Académie envoie des enfants mourir. -> @retour ; aff courage+2 ; flag celebre ; flag denonciation
+
+=== ev_eveil_sunny
+@pool eveil
+@lieu peripherie
+@journal Sunny dans les Périphéries | Tu as retrouvé Sunny là où il a grandi.
+Tu retrouves Sunny dans les Périphéries, assis sur un toit, à regarder la pluie. Il a l'air d'avoir de l'argent maintenant, et de ne pas savoir quoi en faire. Il ne te demande pas comment tu l'as trouvé.
+« Tout le monde veut quelque chose de moi », dit-il. « Les Clans, le gouvernement, les journalistes. C'est épuisant d'être intéressant. »
+* compatissant | Lui dire que toi, tu ne veux rien. -> @retour ; aff compassion+1 loyaute+1 ; rel Sunny+15 "Tu lui as dit que tu ne voulais rien de lui. Il a eu l'air de te croire."
+* rusé | Lui proposer de faire équipe : à deux, on négocie mieux avec les Clans. -> @retour ; aff ruse+1 ambition+1 ; rel Sunny+10 "Il a trouvé ta proposition « pas complètement idiote »."
+* audacieux | Lui demander, enfin, ce qu'est vraiment son Aspect. -> @retour ; aff curiosite+2 ; flag soupcon_sunny ; rel Sunny+5 "Il a répondu à côté. Parfaitement à côté."
+* prudent | T'asseoir à côté de lui et regarder la pluie. -> @retour ; aff survie+1 ; rel Sunny+10
+
+=== ev_eveil_attentat
+@pool eveil
+@lieu ville
+@journal L'attentat | Un groupe hostile aux Éveillés t'a pris{|e} pour cible.
+Dans le métro, un homme te reconnaît. Il hurle que les Éveillés sont des monstres, que les Portes s'ouvrent à cause de vous, et il sort quelque chose de sa poche. Une arme bricolée. Autour de toi, des dizaines de civils.
+* audacieux | Le désarmer avant qu'il ne tire. -> @retour ; aff courage+2 ; test aff:courage>=10 / aff:survie>=12 sinon ev_eveil_attentat_blesse
+* compatissant | Lui parler. Il a peur, comme tout le monde. -> @retour ; aff compassion+2 ; test aff:compassion>=10 / aff:ruse>=10 sinon ev_eveil_attentat_blesse
+* rusé | Utiliser ta Capacité pour le neutraliser sans qu'il comprenne ce qui arrive. -> @retour ; aff ruse+2
+* cruel | Le neutraliser définitivement. -> @retour ; aff cruaute+2 ; div Tu as tué un civil hostile aux Éveillés dans le métro.
+
+=== ev_eveil_attentat_blesse
+@lieu hopital
+@journal Blessé{|e} | Le coup est parti.
+Le coup part. Pas vers toi : vers une femme derrière toi. Tu te jettes devant elle sans réfléchir. La blessure n'est pas mortelle pour un Éveillé. Pour elle, elle l'aurait été.
+Tu passes deux semaines à l'hôpital. La femme vient te voir tous les jours avec des fleurs qu'elle n'a pas les moyens d'acheter.
+* prudent | Continuer. -> @retour ; aff compassion+1 ; flag celebre
+
+=== ev_eveil_varga
+@pool eveil
+@lieu qg_gouv
+@journal Le dossier de Varga | L'inspectrice t'a montré un dossier secret.
+L'inspectrice Varga t'invite à boire un café immonde dans son bureau. Elle pousse vers toi un dossier épais, sans titre. « Je n'ai pas le droit de vous montrer ça. » Dedans, des rapports sur des Dormeurs dont l'Aspect a été « réévalué » par les Clans, et qui ont disparu peu après.
+* rusé | Photographier le dossier. -> @retour ; aff curiosite+1 ruse+2 ; flag dossier_varga
+* compatissant | Lui demander pourquoi elle prend ce risque pour toi. -> @retour ; aff loyaute+1 ; rel Varga+15 allié "L'inspectrice qui t'a montré ce qu'elle n'avait pas le droit de montrer."
+* prudent | Refermer le dossier sans le lire. Certaines connaissances sont des cibles. -> @retour ; aff survie+2 ; rel Varga+5
+
+=== ev_eveil_bal
+@pool eveil
+@lieu residence_song
+@journal Le bal des Clans | Tu as été invité{|e} à un bal des Grands Clans.
+Une invitation dorée t'arrive : un bal donné par les Grands Clans en l'honneur des survivants. Robes, armures d'apparat, champagne, et derrière chaque sourire, un calcul. Au milieu de la salle, tu aperçois Nephis, seule, dans une robe noire très simple. Personne n'ose l'inviter à danser.
+* audacieux | Inviter Nephis à danser devant tout le monde. -> @retour ; aff courage+2 ; rel Nephis+15 "Tu l'as invitée à danser au bal des Clans. Elle a accepté, à la surprise générale."
+* rusé | Écouter les conversations des Maîtres pour savoir ce que préparent les Clans. -> @retour ; aff curiosite+2 ruse+1 ; flag info_clans
+* cruel | Te rendre utile auprès des Souverains, quitte à rabaisser les autres survivants. -> @retour ; aff ambition+3 cruaute+1
+* prudent | Partir avant le dessert. Ces gens-là mangent les gens. -> @retour ; aff survie+2
+
+# ---------- Réserve « sud » : le Quadrant Sud ----------
+
+=== ev_sud_chien
+@pool sud
+@lieu ?
+@journal Le chien de traîneau | Un chien perdu dans la neige.
+Un chien de traîneau, le poil collé de givre, te suit depuis des kilomètres. Il appartenait sans doute à une famille qui n'a pas atteint le port. Il ne mendie pas. Il marche juste à côté de toi, comme s'il avait décidé que tu étais sa nouvelle famille.
+* compatissant | Le garder avec toi. -> @retour ; aff compassion+2 ; flag chien
+* prudent | Le confier à un civil qui embarque. -> @retour ; aff compassion+1 survie+1
+* cruel | Le chasser. Tu n'as pas de nourriture pour deux. -> @retour ; aff survie+2 cruaute+1
+
+=== ev_sud_deserteur
+@pool sud
+@lieu ?
+@journal Le déserteur | Un Éveillé a abandonné son poste.
+Tu surprends un Éveillé d'un Grand Clan en train de voler un véhicule de transport pour fuir vers le port, laissant son secteur sans défense. Il te supplie : il a une femme, deux enfants, il ne veut pas mourir ici.
+* audacieux | L'obliger à retourner à son poste. -> @retour ; aff loyaute+2 courage+1
+* compatissant | Le laisser partir. Tu comprends. -> @retour ; aff compassion+2
+* rusé | Le laisser partir, en échange de ses Souvenirs. -> @retour ; aff ruse+1 ambition+1 ; souvenir Lame de Givre Clair :: Une épée longue, froide au toucher, abandonnée par un déserteur.
+* cruel | Le dénoncer à son Clan. Les déserteurs sont exécutés. -> @retour ; aff cruaute+2 loyaute+1
+
+=== ev_sud_aurore
+@pool sud
+@lieu ?
+@journal L'aurore | Une aurore australe au-dessus de la fin du monde.
+Une nuit, entre deux attaques, le ciel s'embrase d'une aurore verte et violette. Pendant quelques minutes, tout le monde s'arrête : soldats, civils, Éveillés, même les blessés sur leurs brancards. Personne ne parle. Quelqu'un pleure. Quelqu'un rit.
+* compatissant | Prendre la main de la personne la plus proche. -> @retour ; aff compassion+1 loyaute+1
+* prudent | En profiter pour dormir dix minutes. -> @retour ; aff survie+2
+* rusé | Remarquer que les créatures, elles aussi, se sont arrêtées pour regarder. -> @retour ; aff curiosite+2 ; flag rapport_chaine

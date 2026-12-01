@@ -1,0 +1,33 @@
+# =====================================================================
+# ACTE I — FIN COMMUNE : ATTRIBUTION DE L'ASPECT ET RÉVEIL
+# =====================================================================
+
+=== a1_aspect
+@lieu ?
+@special aspect
+@journal L'Aspect | Le Sort t'a jugé{|e} digne.
+Le monde se fige. La neige, ou la brume, ou la mer, s'arrête en plein mouvement, comme une image sur un écran en panne. Puis tout se défait en lignes de lumière froide, et il ne reste que toi, et la voix.
+[[Candidat. Ton Premier Cauchemar est terminé.]]
+[[Tu as été évalué{|e}.]]
+[[Aspect reçu : {aspect}.]]
+{aspect_desc}
+[[Nature de l'Aspect : {nature}. Rang : Dormant.]]
+[[Capacité Dormante reçue : {capa}.]]
+{capa_desc}
+[[Défaut reçu : {defaut}.]]
+{defaut_desc}
+?flag:exploit :: [[Tes actes ont été remarqués.]]
+?flag:sacrifie :: [[Tes choix ont été remarqués aussi.]]
+[[Prépare-toi au réveil, Dormeur.]]
+* audacieux | Te réveiller. -> a1_reveil
+
+=== a1_reveil
+@lieu centre_sommeil
+@special fin_acte 1
+@suite a2_reveil
+@journal Le réveil | Tu as survécu à ton Premier Cauchemar.
+Tu te réveilles en hurlant, ce qui, d'après l'infirmier qui te tient les épaules, est parfaitement normal.
+Les sangles du lit t'ont laissé des marques rouges aux poignets. Tes muscles brûlent comme si tu avais réellement porté des seaux, ou ramé, ou couru dans la neige pendant des jours. Dans ta poitrine, quelque chose de nouveau s'est installé. Pas un organe. Une présence. Ton Aspect, qui attend.
+Autour de toi, la plupart des lits sont vides. Quelques-uns sont occupés par des corps que personne ne réveillera plus.
+?flag:soupcon_sunny / rel:Sunny>=10 :: Plus loin dans la salle, un lit grince. Le garçon maigre du poste de police se redresse lui aussi, pâle comme un mort, vivant. Vos regards se croisent. Il hausse un sourcil, comme pour dire : « Toi aussi, hein ? »
+Tu as survécu. Le monde ne le sait pas encore. Mais le Sort, lui, ne l'oubliera pas.

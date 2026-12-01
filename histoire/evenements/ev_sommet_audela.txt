@@ -1,0 +1,96 @@
+# Réserves « sommet » (Acte VII) et « audela » (Acte VIII)
+
+=== ev_sommet_disciple
+@pool sommet
+@lieu ?
+@journal Le disciple | Un jeune Éveillé veut apprendre de toi.
+Un jeune Éveillé des Périphéries frappe à ta porte. Il a fait trois jours de marche pour venir. Il veut que tu lui apprennes. N'importe quoi. Tout.
+* compatissant | Le prendre comme disciple. -> @retour ; aff compassion+1 loyaute+1 ; rel Disciple+20 allié "Un jeune Éveillé des Périphéries, ton disciple."
+* prudent | Le confier à quelqu'un de confiance. -> @retour ; aff loyaute+1
+* cruel | Le renvoyer. Tu n'as pas de temps pour les faibles. -> @retour ; aff ambition+1 cruaute+1
+
+=== ev_sommet_maison
+@pool sommet
+@lieu ?
+@journal La maison, encore | Tu es retourné{|e} là où tout a commencé.
+?orig:peripherie :: La vieille Nan est morte, pendant la guerre. On t'a gardé son auvent. Personne ne s'y est assis depuis.
+?orig:ville :: Ta mère a vieilli. Elle te regarde comme on regarde un étranger qu'on aime quand même.
+?orig:orphelinat :: L'Orphelinat n° 9 porte maintenant ton nom sur une plaque. Tomas y travaille. Il est devenu le matron que vous n'aviez jamais eu.
+?orig:vassal :: Tes parents ne servent plus aucun Clan. Ils vivent dans une petite maison, loin des Hauts-Quartiers. Ils ont l'air heureux, pour la première fois.
+* compatissant | Rester une nuit entière. -> @retour ; aff loyaute+2 compassion+1
+* prudent | Laisser quelque chose, et repartir avant d'être reconnu{|e}. -> @retour ; aff survie+1 compassion+1
+* audacieux | Promettre que plus personne ici ne vivra ce que tu as vécu. -> @retour ; aff ambition+1 compassion+1 ; flag cherche_paix
+
+=== ev_sommet_cassie
+@pool sommet
+@lieu ?
+@condpool !statut:Cassie=mort
+@journal La dernière vision | Cassie a vu quelque chose de très lointain.
+Cassie vient te voir. Elle a l'air plus fatiguée que jamais. « J'ai vu au-delà », dit-elle. « Au-delà des Souverains, au-delà du Sort. Il y a quelque chose qui attend. Quelque chose qui nous a créés, ou que nous avons créé. Je ne sais pas. Je sais seulement que tu y vas. »
+* compatissant | Lui prendre la main, et la remercier. -> @retour ; aff loyaute+1 ; rel Cassie+15 allié "Elle t'a confié sa vision la plus lointaine."
+* rusé | Lui demander tout ce qu'elle a vu. -> @retour ; aff curiosite+3 ; flag vision_audela
+
+=== ev_sommet_effie
+@pool sommet
+@lieu ?
+@condpool !statut:Effie=mort
+@journal Effie | Une vieille amie est revenue.
+Effie débarque chez toi à l'improviste, avec un sac de viande séchée et un sourire de pirate. Elle est Maîtresse, maintenant, et chasse des Démons pour le plaisir. « Alors, Souverain{|e} en devenir ? Tu manges toujours, au moins ? »
+* compatissant | Passer la nuit à manger et à rire avec elle. -> @retour ; aff compassion+1 loyaute+1 ; rel Effie+20 allié "Elle est revenue te voir quand tu étais au sommet. Avec de la viande."
+* audacieux | Lui proposer de chasser avec toi, comme avant. -> @retour ; aff courage+2 ; rel Effie+15 allié ; echo Bête de la Chasse d’Effie :: Un écho rapporté d'une chasse insensée avec Effie.
+
+=== ev_sommet_ennemi
+@pool sommet
+@lieu ?
+@journal Un ancien ennemi | Quelqu'un du passé est revenu.
+?flag:fin_traitre :: Un homme se présente à ta porte. Il te faut un moment pour le reconnaître : c'est un Dormeur du Château Lumineux, qui était là la nuit où tu as trahi. Il ne vient pas se venger. Il vient seulement te regarder en face.
+?!flag:fin_traitre :: Rhyse, l'Héritier que tu avais affronté à l'Académie, se présente à ta porte. Il est Maître, maintenant. Il vient te demander pardon, ou te provoquer en duel. Il ne sait pas encore lequel.
+* compatissant | L'écouter. -> @retour ; aff compassion+2 loyaute+1
+* audacieux | Accepter un duel, pour l'honneur. -> @retour ; aff courage+2
+* cruel | Le faire jeter dehors. -> @retour ; aff cruaute+1 ambition+1
+
+# ---------- Réserve « audela » : Acte VIII ----------
+
+=== ev_audela_enfant
+@pool audela
+@lieu ?
+@journal L'enfant qui rêve | Une enfant rêve de la chaîne.
+Une petite fille du monde éveillé, à peine six ans, dessine la même chose tous les jours depuis trois mois : une chaîne, une porte, et quelqu'un qui tient la chaîne. Ses parents te l'amènent, terrifiés. Sur le dessin, la personne qui tient la chaîne a ton visage.
+* compatissant | Lui demander ce que fait la personne du dessin. -> @retour ; aff compassion+1 curiosite+1 ; flag vision_audela
+* prudent | Rassurer les parents, et garder le dessin. -> @retour ; aff loyaute+1 ; souvenir Dessin d’Enfant :: Un dessin d'enfant : une chaîne, une porte, et toi.
+
+=== ev_audela_sunny
+@pool audela
+@lieu ?
+@condpool rel:Sunny>=20
+@journal La confidence de Sunny | Sunny t'a dit la vérité sur lui.
+Sunny te rejoint une nuit, sans blague, sans sarcasme. « Tu sais pourquoi je ne mens jamais ? » demande-t-il. « Parce que je ne peux pas. Mon Défaut. Depuis le début. » Il te regarde. « Tu le savais. Tu as toujours su. Tu ne l'as jamais utilisé contre moi. »
+* compatissant | « Tu es mon ami. Ça ne se fait pas. » -> @retour ; aff loyaute+2 ; rel Sunny+25 allié "Il t'a confié son Défaut. Tu le savais depuis longtemps."
+* rusé | « Je préfère les amis qui ne peuvent pas me mentir. » -> @retour ; aff ruse+1 loyaute+1 ; rel Sunny+20 allié "Il a ri. Vraiment ri."
+
+=== ev_audela_nephis
+@pool audela
+@lieu ?
+@condpool !statut:Nephis=ennemi
+@journal La flamme de Nephis | Nephis t'a montré ce qu'elle cache.
+Nephis te montre sa main. Une flamme blanche y danse, mais elle ne regarde pas la flamme : elle te regarde toi. « Chaque fois que je guéris quelqu'un, ça me brûle », dit-elle. « Chaque fois. Je ne l'ai jamais dit à personne. »
+* compatissant | Lui prendre la main, malgré la flamme. -> @retour ; aff compassion+2 loyaute+1 ; rel Nephis+20 allié "Tu as pris sa main brûlante."
+* audacieux | Lui dire que c'est pour ça qu'elle est la plus forte. -> @retour ; aff courage+1 ; rel Nephis+15 allié
+
+=== ev_audela_porte
+@pool audela
+@lieu ?
+@journal La Porte de l'école | Une Porte s'est ouverte dans une école.
+Une Porte s'ouvre dans une école du monde éveillé, en pleine journée. Tu es le seul Suprême à des centaines de kilomètres.
+* audacieux | Y aller seul{|e}, immédiatement. -> @retour ; aff courage+2 compassion+1 ; flag exploit_sommet
+* rusé | Étudier la Porte en la refermant : elle t'apprendra quelque chose sur la chaîne. -> @retour ; aff curiosite+2 ; flag etude_chaine
+* compatissant | Évacuer les enfants d'abord, la Porte ensuite. -> @retour ; aff compassion+3
+
+=== ev_audela_souverain
+@pool audela
+@lieu ?
+@journal Le Souverain qui a peur | Un Souverain t'a demandé de l'aide.
+Un Souverain, un de ceux qui t'auraient fait assassiner il y a un an, vient te voir seul, sans escorte. Les Portes s'ouvrent dans son Domaine. Il ne sait pas les arrêter. Il te supplie.
+* compatissant | L'aider, sans conditions. -> @retour ; aff compassion+2 ; flag allies_souverains
+* cruel | L'aider, contre son Domaine. -> @retour ; aff ambition+3 ; flag domaine_empire
+* rusé | L'aider, contre tout ce qu'il sait sur les purges. -> @retour ; aff ruse+2 ; flag cherche_preuves

@@ -1,0 +1,96 @@
+# =====================================================================
+# ACTE VIII — AU-DELÀ DU SORT (rang Sacré)
+# Le Cinquième Cauchemar est dans cauchemars/5_voix.txt,
+# les fins dans epilogue.txt.
+# =====================================================================
+
+=== a8_debut
+@lieu ?
+@acte acte8
+@journal Le silence du Sort | Le Sort ne parle plus.
+Trois mois. Trois mois que le Sort ne t'a pas adressé la parole. Pas un murmure, pas une rune, pas une annonce quand tu tues une créature. Rien.
+Et pendant ces trois mois, le monde se défait. Les Portes s'ouvrent partout, plus nombreuses chaque semaine, en chaîne, exactement comme dans le Quadrant Sud. Des villes entières sont évacuées. Les Souverains se renvoient la faute.
+?flag:guerre_souverains :: Les autres Souverains préparent une guerre contre toi. Tu le sais. Ils le savent. Personne n'a encore porté le premier coup.
+?flag:secret_porte / flag:rapport_chaine :: Tu te souviens de la forme enchaînée, derrière la Porte des Périphéries, puis dans le Quadrant Sud. Elle ne poussait pas pour entrer. Elle fuyait. Maintenant, tu te demandes ce qu'elle fuyait.
+?flag:fin_veilleur :: La phrase dans ta tête, celle de la Flèche Écarlate, s'est mise à brûler. Elle brûle un peu plus chaque fois qu'une Porte s'ouvre.
+* rusé | Chercher pourquoi le Sort s'est tu. -> a8_silence ; aff curiosite+3
+* audacieux | Affronter les Souverains avant qu'ils ne t'affrontent. -> a8_guerre ; aff courage+2 ambition+1
+* compatissant | Réunir ceux en qui tu as confiance. -> a8_amis ; aff loyaute+2
+* prudent | Protéger ton Domaine et ceux qui y vivent. -> a8_domaine ; aff survie+1 compassion+1
+
+=== a8_silence
+@lieu ?
+@journal Les archives du silence | Tu as cherché pourquoi le Sort s'est tu.
+Tu fouilles les archives des Clans, celles du gouvernement, celles que personne n'a ouvertes depuis l'apparition du Sort. Tu interroges des Saints très vieux, des Maîtres fous, des Dormeurs qui rêvent trop.
+Tous disent la même chose, à leur façon : le Sort ne s'est jamais tu. Jamais. Pas une fois depuis qu'il est apparu, il y a des décennies.
+?flag:vision_audela :: Cassie t'avait parlé de quelque chose qui attend au-delà. Tu commences à comprendre qu'elle ne parlait pas d'un lieu.
+Dans un vieux livre, tu trouves un dessin : une chaîne immense, tendue entre deux mondes, et au milieu, une forme enchaînée. Sous le dessin, une phrase, dans une langue que personne ne parle plus.
+?flag:fin_veilleur :: C'est ta phrase. Celle de la Flèche. Mot pour mot.
+* rusé | Continuer. -> ~audela*2>a8_porte ; flag comprend_chaine
+
+=== a8_guerre
+@lieu concile
+@journal La guerre des Souverains | Tu as frappé le premier.
+Tu frappes le premier. Pas avec une armée : avec ta présence. Tu te rends seul{|e} dans le Domaine de Valor, puis dans celui de Song, et tu te tiens debout au milieu de leurs citadelles jusqu'à ce que leurs Souverains viennent à toi.
+?flag:alliance_finale :: Nephis fait la même chose, de l'autre côté du monde. Deux flammes, dans deux Domaines.
+Ils viennent. Ils ne combattent pas. Quelque chose les en empêche, et ce n'est pas toi. C'est la peur. La même que la tienne, depuis que le Sort s'est tu.
+« Les Portes », dit le Souverain de Valor, d'une voix qui a perdu son assurance. « Elles s'ouvrent même dans nos Domaines. Même là où nous sommes. Rien ne les arrête. »
+* audacieux | Continuer. -> ~audela*2>a8_porte ; flag souverains_ebranles
+
+=== a8_amis
+@lieu ?
+@journal Les anciens compagnons | Tu as réuni ceux qui comptent.
+Tu les réunis, un soir, dans la Cité Sombre, au sommet de la Flèche Écarlate, là où tout a commencé. Ceux qui sont encore vivants. Ceux qui te font encore confiance.
+?!statut:Nephis=ennemi :: Nephis, Suprême ou presque, droite comme une lame.
+?!statut:Cassie=mort :: Cassie, qui ne voit rien et qui voit tout.
+?rel:Sunny>=20 :: Sunny, qui fait semblant de ne pas être content d'être là.
+?!statut:Effie=mort & rel:Effie>=10 :: Effie, qui a apporté à manger pour vingt.
+?!statut:Kai=mort & rel:Kai>=10 :: Kai, qui chante très doucement, pour que personne ne l'entende.
+Vous parlez toute la nuit. Du Sort qui se tait. Des Portes qui s'ouvrent. De ce qu'il faudrait faire. À l'aube, il n'y a qu'une conclusion : quelqu'un doit aller voir ce qu'il y a de l'autre côté.
+Ils te regardent tous.
+* compatissant | Continuer. -> ~audela*2>a8_porte ; flag compagnons_reunis
+
+=== a8_domaine
+@lieu citadelle_libre
+@journal Le Domaine assiégé | Les Portes s'ouvrent dans ton Domaine.
+Les Portes s'ouvrent dans ton propre Domaine. Trois en une semaine. Tu les fermes une par une, de tes mains, avec ton Aspect, avec tout ce que tu as.
+?flag:domaine_refuge :: Les réfugiés de ton Domaine se battent à tes côtés. Ils n'ont pas d'Aspect pour la plupart. Ils se battent quand même.
+?flag:domaine_empire :: Tes vassaux se battent parce qu'ils te craignent plus que les créatures. Ça marche. Pour l'instant.
+?flag:domaine_forteresse :: Tes murs tiennent. Ce qui sort des Portes n'a pas besoin de murs.
+À la quatrième Porte, tu vois quelque chose à travers la déchirure : la forme enchaînée, immense, qui te regarde. Elle ne fuit plus. Elle t'appelle.
+* prudent | Continuer. -> ~audela*2>a8_porte ; flag appel_enchaine
+
+=== a8_porte
+@lieu porte_premiere
+@effets decouvre porte_premiere
+@journal La Première Porte | Le lieu d'où partent toutes les Portes.
+Tous les chemins mènent au même endroit. Tu le comprends quand tu le trouves : au cœur du Royaume des Rêves, plus loin que la Plaine des Dieux Morts, plus loin que tous les Domaines, il y a une Porte qui n'a jamais été ouverte.
+Elle est immense, faite de lumière blanche, et une chaîne la traverse. Une chaîne d'argent noir, épaisse comme une rivière, qui part de la Porte et s'enfonce dans le ciel. La chaîne vibre. Elle craque. Elle va céder.
+De l'autre côté de la Porte, quelque chose tire sur la chaîne. Et de ce côté-ci, il n'y a personne pour tenir.
+?flag:compagnons_reunis / flag:alliance_finale :: Tes compagnons sont avec toi. Ils regardent la chaîne. Personne ne parle.
+?flag:comprend_chaine :: Tu comprends enfin. Le Sort n'est pas un fléau. C'est une chaîne. Et les Cauchemars en sont les maillons : ils forgent des gardiens assez forts pour tenir. Il en a forgé pendant des décennies. Il n'en a pas forgé assez.
+* audacieux | Franchir la Porte. -> c8_01 ; aff courage+2
+* rusé | Étudier la chaîne avant d'agir. -> c8_01 ; aff curiosite+2 ; flag etude_chaine
+* compatissant | Demander à tes compagnons de tenir la chaîne pendant que tu passes. -> c8_01 ; aff loyaute+2 ; si flag:compagnons_reunis / flag:alliance_finale ; flag compagnons_chaine
+
+=== a8_choix
+@lieu porte_premiere
+@journal Le choix | Ce que tu feras de ce que tu es devenu{|e}.
+Tu reviens de l'autre côté de la Porte, Sacré{|e}, avec la chaîne vibrant dans ton âme. Le monde t'attend. Le monde entier, sans le savoir.
+?flag:compagnons_chaine :: Tes compagnons tiennent encore la chaîne, les mains en sang. Ils ont tenu pendant tout le temps où tu étais de l'autre côté. Nephis te regarde. « Alors ? »
+Tu sais ce que tu pourrais faire. Plusieurs choses. Une seule à la fois.
+* audacieux | Avec Nephis et Sunny, renverser les Souverains et refonder le monde autour de la chaîne. -> e8_etoile ; aff loyaute+2 courage+2 ; si rel:Nephis>=40 & rel:Sunny>=25 & !flag:trahi
+* compatissant | Régner sur ton Domaine en Souverain{|e} juste, et faire de la chaîne la responsabilité de tous. -> e8_juste ; aff compassion+2 loyaute+2 ; si flag:domaine_refuge / flag:pacte_ouvert / flag:allies_souverains / flag:citadelle_hopital
+* cruel | Prendre le contrôle de la chaîne, et donc de tous les Souverains. -> e8_empereur ; aff ambition+4 ; si flag:concile_domine / flag:domaine_empire / flag:trone_pris / aff:ambition>=30
+* prudent | Devenir le nouveau Gardien de la chaîne, seul{|e}, pour toujours. -> e8_gardien ; aff loyaute+3 ; si flag:comprend_chaine / flag:secret_porte / flag:rapport_chaine / flag:vision_audela / flag:etude_chaine
+* rusé | Briser la chaîne et le Sort avec elle, en affrontant l'Enchaîné toi-même. -> e8_briseur ; aff curiosite+4 courage+2 ; si flag:fin_veilleur & (flag:phrase_prononcee / flag:trone_brise) ; test aff:curiosite>=30 / flag:nature_divine sinon e8_mort_briseur
+* compatissant | Offrir ta puissance pour forger une paix entre tous les Domaines, et redevenir simplement toi. -> e8_paix ; aff compassion+4 ; si flag:cherche_paix
+* cruel | Accepter l'offre de l'Enchaîné. -> e8_chute ; aff cruaute+4 ambition+2 ; si flag:ecoute_enchaine / flag:sacrifie & aff:cruaute>=20
+* prudent | Tenir la chaîne le temps qu'il faut, puis rentrer chez toi et vivre. -> e8_survivant ; aff survie+3
+
+=== e8_mort_briseur
+@lieu au_dela
+@special mort
+Tu retournes de l'autre côté. Tu affrontes l'Enchaîné. Tu frappes la chaîne de l'intérieur, de toute ta puissance Sacrée.
+Elle cède. Mais c'est toi qui cèdes en premier. Ce qui reste de toi se disperse dans le blanc, et le Sort, avec ses dernières forces, retient la chaîne une seconde de plus, en murmurant ton nom.
+[[Le Sacré a péri. La chaîne tient encore. Pour combien de temps ?]]

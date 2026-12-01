@@ -1,0 +1,220 @@
+# =====================================================================
+# DEUXIÈME CAUCHEMAR A : LA COUR DU ROI SANS VISAGE
+# Palais doré, banquet des Cent Nuits, courtisans vides.
+# =====================================================================
+
+=== c5_01
+@lieu cour_salle
+@effets decouvre cour_salle ; flag cauchemar2_cour
+@journal La Cour du Roi Sans Visage | Le Sort t'a jeté{|e} dans un palais où tout le monde sourit.
+Tu ouvres les yeux dans une robe de soie grise, debout derrière une chaise de banquet, une cuillère d'argent à la main.
+[[Rôle : Goûteur du Roi.]]
+[[Épreuve : découvre qui veut tuer le Roi avant la fin du Banquet des Cent Nuits.]]
+La salle du trône est immense, dorée jusqu'au plafond. Des centaines de courtisans mangent en silence, avec des gestes parfaitement synchronisés. Ils sourient. Tous. Tout le temps.
+Sur le trône, le Roi. Grand, vêtu de blanc, le visage couvert d'un masque de porcelaine lisse, sans yeux ni bouche. Il ne mange pas. Il regarde. Tu sens son regard sans voir ses yeux.
+?rel:Nephis>=30 / flag:faction_nephis :: Près du trône, en armure de capitaine de la garde, une silhouette aux cheveux argentés. Nephis. Elle aussi est ici, dans un autre rôle. Elle croise ton regard une seconde, et tu comprends qu'elle te reconnaît.
+Le banquet en est à sa quatre-vingt-dixième nuit. Il en reste dix.
+* rusé | Observer les courtisans. Qui sourit un peu moins que les autres ? -> c5_02 ; aff curiosite+2 ; flag observe_cour
+* compatissant | Aller aux cuisines. Les domestiques savent toujours tout. -> c5_02 ; aff compassion+1 loyaute+1 ; flag ami_cuisines ; rel Bertil+10 inconnu "Le chef cuisinier du palais. Il a peur de quelque chose."
+* prudent | Étudier les poisons de la pharmacie du palais. Un goûteur doit savoir ce qu'il goûte. -> c5_02 ; aff survie+1 ruse+1 ; flag connait_poisons
+* audacieux | Te présenter à la Chancelière, la seule courtisane qui ne sourit pas. -> c5_02 ; aff ambition+2 ; flag vu_chanceliere ; rel Iseult+10 inconnu "La Chancelière du Roi. Elle ne sourit jamais."
+
+=== c5_02
+@lieu cour_salle
+@journal Le plat empoisonné | Le premier plat que tu goûtes est empoisonné.
+?flag:observe_cour :: Tu as remarqué une chose : les courtisans ne clignent jamais des yeux. Jamais. Sauf la Chancelière, qui cligne pour eux tous.
+?flag:ami_cuisines :: Bertil, le chef, t'a glissé à l'oreille : « Ne goûte jamais le troisième plat. Jamais. Fais semblant. »
+?flag:connait_poisons :: La pharmacie du palais contient de quoi tuer une armée. Il manque trois flacons. Tous du même poison : la Larme Grise, qui tue en une heure et ne laisse aucune trace.
+?flag:vu_chanceliere :: La Chancelière Iseult t'a regardé{|e} longtemps sans rien dire. Puis : « Un goûteur qui pose des questions. C'est rare. Les rares meurent vite, ici. »
+On apporte le troisième plat. Un faisan doré, sur un lit de pétales. Tu le goûtes. Et tu sens, au fond de ta gorge, le goût amer de la Larme Grise.
+Le Roi te regarde. Les courtisans te regardent. Tout le monde attend que tu dises si le plat est sûr.
+* audacieux | Déclarer à voix haute que le plat est empoisonné. -> c5_03_denonce ; aff courage+2 loyaute+1
+* prudent | Ne rien dire, et compter sur ton corps d'Éveillé pour encaisser le poison. -> c5_03_silence ; aff survie+2 ; test aff:survie>=12 / flag:connait_poisons / flag:ami_cuisines sinon c5_mort_poison
+* cruel | Échanger discrètement l'assiette avec celle de la Chancelière. -> c5_03_echange ; aff cruaute+2 ruse+1 ; flag empoisonne_iseult
+* rusé | Déclarer le plat sûr, et observer qui réagit. -> c5_03_enquete ; aff ruse+2 curiosite+1 ; compte mensonge+1
+
+=== c5_mort_poison
+@lieu cour_salle
+@special mort
+Tu souris, tu poses ta cuillère, tu déclares le plat parfait. Ton corps d'Éveillé tiendra. Il a tenu contre bien pire.
+Il ne tient pas. La Larme Grise n'a pas été faite pour des corps humains. Elle a été faite pour des goûteurs. Une heure plus tard, tu glisses de ta chaise au milieu du banquet, et les courtisans continuent de manger en souriant pendant qu'on emporte ton corps.
+[[L'Éveillé{|e} a échoué.]]
+
+=== c5_03_denonce
+@lieu cour_salle
+@journal La dénonciation | Tu as annoncé le poison devant toute la cour.
+« Empoisonné », dis-tu. Le mot tombe dans le silence comme une pierre dans un puits.
+Pendant une seconde, rien ne bouge. Puis tous les courtisans, exactement en même temps, tournent la tête vers toi. Tous. Avec le même sourire.
+Le Roi lève une main. Le silence devient absolu. « Le goûteur dit la vérité », dit-il, d'une voix qui semble venir de partout à la fois. « C'est rare. J'aime ce qui est rare. »
+* prudent | Continuer. -> ~cour*2>c5_04 ; flag faveur_roi
+
+=== c5_03_silence
+@lieu cour_salle
+@journal Le silence | Tu as avalé le poison sans rien dire.
+?flag:connait_poisons :: Tu reconnais la Larme Grise. Tu sais qu'elle se neutralise avec du sel et de l'eau froide. Tu fais semblant de tousser, tu bois trois verres d'eau, tu sales ton pain jusqu'à l'écœurement.
+?flag:ami_cuisines & !flag:connait_poisons :: Tu fais semblant de goûter, comme Bertil te l'a dit. Une infime quantité passe quand même. Assez pour te tordre le ventre toute la nuit.
+?!flag:connait_poisons & !flag:ami_cuisines :: Tu avales, tu souris, tu déclares le plat parfait. Ton corps d'Éveillé se bat contre le poison toute la nuit, en sueur, tremblant, et il gagne de justesse.
+Personne ne meurt au banquet. Mais quelqu'un, quelque part dans le palais, sait maintenant que tu as survécu à la Larme Grise. Et il va se demander comment.
+* prudent | Continuer. -> ~cour*2>c5_04 ; flag survecu_poison
+
+=== c5_03_echange
+@lieu cour_salle
+@journal L'échange | Tu as servi le poison à la Chancelière.
+Ton geste est si rapide que personne ne le voit. L'assiette dorée glisse devant la Chancelière Iseult, la sienne devant toi.
+Elle mange une bouchée. Elle s'arrête. Elle te regarde, et dans ses yeux, il y a quelque chose qui ressemble à de l'admiration. Puis elle repose sa fourchette, très calmement, et ne touche plus à son assiette de la soirée.
+Elle savait. Elle a toujours su. Et maintenant, elle sait que tu sais.
+[[Le Sort a pris note de ton choix.]]
+* prudent | Continuer. -> ~cour*2>c5_04 ; rel Iseult-10 rival "Elle sait que tu as tenté de l'empoisonner. Elle t'admire un peu pour ça."
+
+=== c5_03_enquete
+@lieu cour_salle
+@journal L'enquête | Tu as menti pour voir qui réagirait.
+« Parfait », dis-tu en souriant. « Le Roi peut manger. »
+Tu regardes la salle. Trois personnes réagissent. Le chef Bertil, dans l'encadrement de la porte des cuisines, pâlit. La Chancelière Iseult hausse un sourcil. Et le Roi, lui, ne bouge pas, mais ses doigts se crispent une demi-seconde sur l'accoudoir du trône.
+Le Roi ne mange pas le faisan. Il ne mange jamais rien. Alors pourquoi empoisonner son plat ?
+* rusé | Continuer. -> ~cour*2>c5_04 ; flag question_roi
+
+=== c5_04
+@lieu cour_salle
+@journal L'audience | Le Roi Sans Visage t'a convoqué{|e}.
+?flag:faveur_roi :: Le Roi te fait appeler dans ses appartements. Il te veut près de lui. « Les menteurs m'ennuient », dit-il. « Ils sont tous des menteurs. »
+?flag:survecu_poison :: Le Roi te fait appeler. « On me dit que tu as avalé la Larme Grise et que tu respires encore. Je collectionne les choses qui ne meurent pas. »
+?flag:empoisonne_iseult :: Ce n'est pas le Roi qui te convoque. C'est la Chancelière, dans une tour isolée. « Toi et moi, nous allons parler franchement », dit-elle.
+?flag:question_roi :: Tu passes trois nuits à observer. Tu remarques que le Roi ne dort pas, ne mange pas, ne boit pas. Et qu'après chaque banquet, un courtisan de moins se présente au suivant.
+Le palais commence à se fissurer. Trois forces s'y affrontent en silence.
+La Chancelière Iseult, qui veut le trône et prétend que le Roi n'est plus un homme depuis longtemps.
+Le chef Bertil et les domestiques, qui préparent une révolte pour la centième nuit.
+Le Roi lui-même, qui ne semble rien craindre, et qui sourit derrière son masque sans bouche.
+* prudent | Servir le Roi. Ton épreuve, c'est de le protéger. -> c5_05_roi ; aff loyaute+2
+* rusé | T'allier à la Chancelière. Elle en sait plus que tout le monde. -> c5_05_chanceliere ; aff ambition+2 ruse+1 ; rel Iseult+15 allié "La Chancelière du Roi, ton alliée de circonstance."
+* compatissant | Rejoindre la révolte des domestiques. -> c5_05_rebelles ; aff compassion+2 courage+1 ; rel Bertil+20 allié "Le chef cuisinier qui mène la révolte des domestiques."
+* audacieux | Découvrir ce qu'il y a sous le masque. -> c5_05_masque ; aff curiosite+3 courage+1
+
+=== c5_05_roi
+@lieu cour_tour
+@effets decouvre cour_tour
+@journal Au service du Roi | Tu es devenu{|e} l'ombre du Roi.
+Tu deviens l'ombre du Roi. Tu marches derrière lui dans les couloirs dorés, tu goûtes l'air qu'il respire, tu dors devant sa porte.
+Il te parle, parfois. De l'empire qu'il a construit, il y a des siècles. Des gens qu'il aimait. De la peur de mourir, qui l'a poussé à faire quelque chose, autrefois, qu'il ne nomme pas.
+Une nuit, il pose sa main gantée sur ta tête. Sa main est froide comme de la porcelaine. « Tu es loyal{|e} », dit-il. « Les loyaux sont les meilleurs. Ils ne se débattent pas. »
+?rel:Nephis>=30 / flag:faction_nephis :: Ce soir-là, Nephis te bloque le passage dans un couloir. « Il te ment », dit-elle à voix basse. « Les courtisans ne sont pas vivants. Ouvre les yeux. »
+* prudent | Continuer à le servir, mais garder les yeux ouverts. -> c5_06 ; flag doute_roi
+* audacieux | Lui demander ce qu'il a fait, autrefois, par peur de mourir. -> c5_06 ; aff curiosite+2 courage+1 ; flag doute_roi ; flag aveu_roi
+
+=== c5_05_chanceliere
+@lieu cour_tour
+@effets decouvre cour_tour
+@journal La Chancelière | Iseult t'a révélé la vérité sur le Roi.
+La tour de la Chancelière est pleine de livres, de cartes et de bougies qui ne coulent jamais. Iseult te sert du vin sans sourire.
+« Le Roi est mort il y a quatre cents ans », dit-elle. « Ce qui porte son masque s'est nourri de sa cour pour survivre. Chaque banquet, il mange un courtisan, et le remplace par une marionnette qui sourit. Je suis la dernière vivante. Je veux le tuer. Et je veux le trône. Dans cet ordre. »
+Elle pose sur la table une fiole de Larme Grise, différente des autres : d'un gris presque argenté. « Celle-ci a été faite pour lui. Il faut qu'il la boive. Il ne boit jamais. Sauf une fois par siècle : à la centième nuit, il boit le vin du goûteur. Le tien. »
+* rusé | Accepter le plan. -> c5_06 ; flag poison_roi ; aff ruse+2
+* cruel | Accepter, et prévoir de la trahir une fois le Roi mort. -> c5_06 ; flag poison_roi ; flag trahir_iseult ; aff ambition+2 cruaute+1
+* audacieux | Lui demander pourquoi elle ne le fait pas elle-même. -> c5_06 ; flag poison_roi ; aff curiosite+2 ; flag iseult_aveu
+
+=== c5_05_rebelles
+@lieu cour_cuisines
+@effets decouvre cour_cuisines
+@journal La révolte des cuisines | Les domestiques préparent la centième nuit.
+Dans les cuisines, sous les marmites et les fumées, une quarantaine de domestiques préparent autre chose qu'un banquet : des couteaux, des torches, de l'huile.
+Bertil t'explique, les mains tremblantes : les domestiques sont les seuls encore vivants. Les courtisans sont des coquilles. Le Roi mange les vivants un par un, et ce sont toujours les domestiques qui servent le plat. « À la centième nuit, il nous mangera tous. Il le fait à chaque siècle. On le sait. On a trouvé les registres. »
+Ils ont besoin de quelqu'un qui approche le Roi. Quelqu'un qui goûte ce qu'il ne mange pas.
+* audacieux | Promettre de frapper le Roi quand les cuisines se soulèveront. -> c5_06 ; flag revolte_cuisines ; aff courage+2 loyaute+1
+* compatissant | Proposer plutôt de faire évacuer les domestiques par les souterrains. -> c5_06 ; flag evacuation_cour ; aff compassion+2 ; decouvre cour_jardins
+* rusé | Leur suggérer d'attendre ton signal, pour coordonner avec la garde. -> c5_06 ; flag revolte_cuisines ; aff ruse+2 ; si rel:Nephis>=30 / flag:faction_nephis
+
+=== c5_05_masque
+@lieu cour_jardins
+@effets decouvre cour_jardins
+@journal Sous le masque | Tu as découvert le secret du masque.
+Tu fouilles le palais pendant trois nuits. Les archives. Les tombeaux. Les jardins pétrifiés, où des statues de courtisans regardent un trône vide.
+Au cœur des jardins, une statue plus ancienne que les autres : un homme sans masque, au visage doux, qui tient dans ses mains un masque de porcelaine. Sur le socle, une inscription : « Il a donné son visage pour ne jamais mourir. »
+Tu comprends. Le masque n'est pas sur le Roi. Le masque EST le Roi. L'homme dessous est mort depuis des siècles. Ce qui vit, c'est la porcelaine.
+[[Tu as découvert un secret.]]
+* audacieux | Retenir l'endroit exact où le masque est fêlé sur la statue. -> c5_06 ; flag masque_secret ; flag secret_cauchemar2 ; aff curiosite+2
+* rusé | Prendre l'éclat de porcelaine tombé au pied de la statue. -> c5_06 ; flag masque_secret ; flag secret_cauchemar2 ; souvenir Éclat du Masque :: Un éclat de porcelaine froide, qui fait mal aux yeux de ceux qui le regardent trop longtemps.
+
+=== c5_06
+@lieu cour_salle
+@journal La centième nuit | Le Roi Sans Visage se révèle.
+La centième nuit, le banquet est plus somptueux que jamais. Les courtisans sourient. Les domestiques tremblent. Le Roi se lève, pour la première fois depuis que tu es là, et lève une coupe de vin : la tienne.
+?flag:aveu_roi :: Il t'a tout avoué, la veille, sans remords : la peur de mourir, le masque, les siècles de banquets. « Tu comprends, toi », a-t-il dit. « Tout le monde a peur de mourir. »
+?flag:poison_roi :: La fiole argentée est dans ta manche. Tu as versé la moitié dans la coupe pendant que tu la goûtais.
+?flag:revolte_cuisines :: Dans les cuisines, quarante couteaux attendent ton signal.
+?flag:evacuation_cour :: Dans les souterrains, les domestiques sont déjà partis vers les jardins. Il ne reste que toi.
+?flag:masque_secret :: Tu fixes la fêlure du masque, à gauche, juste au-dessus de l'endroit où devrait être l'œil.
+Le Roi boit. Puis il baisse la coupe, et son masque se tourne vers les courtisans. Tous, en même temps, cessent de sourire. Leurs visages se défont comme de la cire, et en dessous, il n'y a rien.
+[[Le Roi Sans Visage. Terreur Corrompue.]]
+Une Terreur Corrompue. Le Sort ne plaisante plus.
+* audacieux | Frapper la fêlure du masque. -> c5_07_masque ; aff courage+2 ; flag exploit_cauchemar2 ; si flag:masque_secret
+* rusé | Attendre que le poison agisse, et l'achever pendant qu'il vacille. -> c5_07_poison ; aff ruse+2 ; si flag:poison_roi ; test aff:ruse>=14 / flag:iseult_aveu sinon c5_mort_roi
+* compatissant | Donner le signal aux cuisines. -> c5_07_revolte ; aff loyaute+2 courage+1 ; si flag:revolte_cuisines
+* cruel | Lui offrir ton visage. Un roi a besoin d'un visage. -> c5_07_visage ; aff ambition+3 cruaute+2 ; flag sacrifie
+* audacieux | L'affronter de front avec {capa}. -> c5_07_force ; aff courage+3 ; test aff:courage>=20 / flag:exploit_monde & aff:courage>=14 sinon c5_mort_roi
+* prudent | Fuir vers les jardins et survivre jusqu'à l'aube. -> c5_07_fuite ; aff survie+3 ; test aff:survie>=16 / flag:evacuation_cour sinon c5_mort_roi
+
+=== c5_mort_roi
+@lieu cour_salle
+@special mort
+Le masque se tourne vers toi. Il n'a pas d'yeux, et pourtant tu te sens vu{|e} jusqu'au fond de l'âme.
+Il ne frappe pas. Il n'a pas besoin. Il tend simplement la main, et tu sens ton visage devenir froid, lisse, souriant. Tu souris. Tu souris pour toujours, à la cent-unième nuit, à la cent-deuxième, à toutes celles qui viendront.
+[[L'Éveillé{|e} a échoué.]]
+
+=== c5_07_masque
+@lieu cour_salle
+@journal Le masque brisé | Tu as brisé le Roi Sans Visage.
+Tu traverses la salle en courant. Les courtisans vides s'écartent, ou s'effondrent, tu ne sais plus. Le Roi lève une main vers toi, et la porcelaine se fend déjà avant que ton coup ne l'atteigne, comme si elle attendait ça depuis des siècles.
+Le masque éclate. Dessous, un visage d'homme, très vieux, très doux, qui te regarde avec une gratitude infinie, puis tombe en poussière.
+[[Tu as vaincu une Terreur Corrompue : le Roi Sans Visage.]]
+[[Le Deuxième Cauchemar est accompli.]]
+* audacieux | Écouter le Sort. -> a5_ascension ; echo Masque de Porcelaine (fragment) :: Un écho silencieux qui porte les visages de ceux qu'il a vus mourir.
+
+=== c5_07_poison
+@lieu cour_salle
+@journal Le poison | La Larme d'argent a fait son œuvre.
+?flag:iseult_aveu :: Iseult t'avait dit pourquoi elle ne pouvait pas le faire elle-même : elle était son premier courtisan. Une moitié d'elle était déjà en porcelaine. Elle ne pouvait pas lever la main contre lui. Toi, si.
+Le Roi vacille. La porcelaine se couvre de fissures grises, comme une toile d'araignée. Il tend la main vers toi, et sa main se brise au poignet.
+Tu frappes au centre du masque. Il éclate en mille morceaux qui ne retombent jamais : ils se dissolvent dans l'air comme de la neige.
+?flag:trahir_iseult :: Iseult s'avance vers le trône. Tu lui barres la route. Elle comprend. Elle sourit, pour la première fois. « Bien joué », dit-elle, et elle se laisse tomber, déjà à moitié porcelaine, déjà finie.
+[[Tu as vaincu une Terreur Corrompue : le Roi Sans Visage.]]
+[[Le Deuxième Cauchemar est accompli.]]
+* rusé | Écouter le Sort. -> a5_ascension ; souvenir Fiole d’Argent :: Une fiole vide qui garde l'odeur d'un poison capable de tuer une Terreur.
+
+=== c5_07_revolte
+@lieu cour_salle
+@journal La révolte | Les domestiques ont renversé le Roi.
+Tu lèves le bras. Les portes des cuisines explosent. Quarante domestiques entrent en hurlant, torches et couteaux levés, et l'huile se répand sur le marbre doré.
+Le Roi recule. Pour la première fois de son long règne, il recule. Le feu prend sur sa robe blanche, puis sur la porcelaine, qui craque sous la chaleur.
+?rel:Nephis>=30 / flag:faction_nephis :: Nephis, en armure de capitaine, ouvre la grande porte de la salle à ses gardes. Une épée enflammée de blanc s'abat sur le masque fissuré.
+Bertil frappe le dernier coup, avec un hachoir de boucher. Le masque tombe en deux morceaux sur le sol.
+[[Le Roi Sans Visage est tombé.]]
+[[Le Deuxième Cauchemar est accompli.]]
+* compatissant | Écouter le Sort. -> a5_ascension ; rel Bertil+20 allié "Il t'a serré dans ses bras après la chute du Roi." ; souvenir Tablier de Bertil :: Un tablier taché, ridicule, qui protège étonnamment bien du feu.
+
+=== c5_07_visage
+@lieu cour_salle
+@journal Le nouveau visage | Tu as offert ton visage au Roi.
+Tu t'avances vers le trône et tu lui offres ce qu'il veut. Pas ton visage, en vérité : celui de la Chancelière, de Bertil, de n'importe qui. Tu lui livres la cour entière, tous les vivants qui restent, en échange de ta vie.
+Le Roi accepte. Il mange. Longtemps. Puis, rassasié pour un siècle, il te laisse partir, et le banquet s'achève, comme le Sort l'exigeait : le Roi est vivant à la fin de la centième nuit.
+[[L'épreuve est accomplie. Le Deuxième Cauchemar est accompli.]]
+[[Le Sort a pris note de la manière. Le Sort n'oublie jamais.]]
+* cruel | Écouter le Sort. -> a5_ascension ; div Tu as livré toute la cour vivante au Roi Sans Visage pour survivre à ton Deuxième Cauchemar.
+
+=== c5_07_force
+@lieu cour_salle
+@journal L'affrontement | Tu as affronté une Terreur de front.
+Tu ne cherches pas de faille. Tu ne cherches pas de plan. Tu frappes, avec tout ce que tu es, et {capa} répond comme jamais il n'a répondu.
+Le combat détruit la moitié de la salle du trône. Les courtisans vides tombent comme des quilles. Le Roi te frappe trois fois, et trois fois tu te relèves. À la quatrième, c'est son masque qui se fend.
+[[Tu as vaincu une Terreur Corrompue : le Roi Sans Visage.]]
+[[Le Deuxième Cauchemar est accompli.]]
+* audacieux | Écouter le Sort. -> a5_ascension ; flag exploit_cauchemar2
+
+=== c5_07_fuite
+@lieu cour_jardins
+@journal L'aube | Tu as fui et survécu jusqu'à l'aube.
+Tu cours vers les jardins pétrifiés. Derrière toi, le Roi ne court pas. Il n'en a pas besoin : ses courtisans vides le font pour lui.
+?flag:evacuation_cour :: Les domestiques t'attendent au bout du souterrain. Ils ont bloqué la porte avec tout ce qu'ils ont pu porter. Vous tenez ensemble jusqu'à l'aube.
+?!flag:evacuation_cour :: Tu te caches dans une statue creuse, au milieu des jardins, et tu écoutes les pas te frôler pendant des heures.
+L'aube se lève. La centième nuit est finie. Le banquet est terminé. Et le Roi, sur son trône, est toujours vivant : c'était l'épreuve. Tu ne l'as pas sauvé. Tu as survécu.
+[[Le Deuxième Cauchemar est accompli.]]
+* prudent | Écouter le Sort. -> a5_ascension

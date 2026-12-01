@@ -1,0 +1,104 @@
+# =====================================================================
+# ÉPILOGUE — LES FINS
+# =====================================================================
+
+=== e8_etoile
+@lieu concile
+@acte epilogue
+@effets flag fin_etoile ; div Nephis, Sunny et toi avez renversé les Souverains et refondé le monde.
+@special fin L'Étoile et l'Ombre
+@journal L'Étoile et l'Ombre | Vous avez refondé le monde ensemble.
+Vous entrez ensemble dans le Concile. Nephis à ta droite, flamme blanche. Sunny à ta gauche, ombre vivante. Toi au milieu, Sacré{|e}, avec la chaîne dans l'âme.
+Les Souverains ne se battent pas. Ils comprennent avant même que vous ayez parlé. Le monde qu'ils tenaient par la peur n'existe plus.
+Les années qui suivent sont difficiles, bruyantes, imparfaites. Les Domaines s'ouvrent. Les Cauchemars restent, parce que la chaîne a besoin de gardiens, mais plus personne n'y est envoyé pour mourir. On y va en sachant pourquoi.
+?!statut:Cassie=mort :: Cassie devient la voix du nouveau Concile. Elle voit l'avenir. Pour la première fois, l'avenir lui sourit un peu.
+Un soir, sur un toit des Périphéries, Sunny te demande si tu regrettes quelque chose. Tu réfléchis longtemps. « Non », dis-tu. Il hoche la tête. Il sait que tu ne mens pas. Il a toujours su reconnaître les gens qui ne mentent pas.
+
+=== e8_juste
+@lieu citadelle_libre
+@acte epilogue
+@effets flag fin_juste
+@special fin Le Souverain Juste
+@journal Le Souverain Juste | Tu as régné avec justice.
+Tu rentres dans ton Domaine et tu fais ce que personne n'avait fait avant toi : tu expliques. À tout le monde. Ce qu'est le Sort, ce qu'est la chaîne, pourquoi les Cauchemars existent.
+La vérité change tout. Les Éveillés ne sont plus des armes. Ce sont des gardiens. Les Dormeurs ne sont plus des victimes. Ce sont des recrues. Ça ne rend pas les Cauchemars moins cruels. Ça leur donne un sens.
+Ton Domaine devient le cœur d'un nouveau monde. Pas un empire. Un refuge qui a grandi.
+Des années plus tard, un{|e} jeune Dormeur{|euse} des Périphéries arrive à ta porte, fiévreux{|se}, terrifié{|e}. Tu lui dis ce que personne ne t'avait dit à son âge : « Tu n'es pas seul{|e}. » Et tu le penses.
+
+=== e8_empereur
+@lieu concile
+@acte epilogue
+@effets flag fin_empereur ; div Tu as pris le contrôle de la chaîne et soumis tous les Souverains.
+@special fin L'Empereur des Rêves
+@journal L'Empereur des Rêves | Tu as soumis tous les Souverains.
+Tu prends la chaîne. Et avec elle, tout le reste. Ceux qui tiennent la chaîne tiennent le monde : sans toi, les Portes s'ouvrent partout. Les Souverains le comprennent. Ils s'agenouillent, un par un.
+Ton règne est long. Ordonné. Efficace. Les Portes ne s'ouvrent plus que là où tu le permets. Les Cauchemars ne forgent plus que les gardiens que tu choisis. Le monde est sûr, comme une prison est sûre.
+Tu es l'Empereur des Rêves. Personne ne te défie. Personne ne t'aime. Tu t'y habitues.
+Parfois, la nuit, tu entends l'Enchaîné rire, très loin, de l'autre côté de la chaîne. Il n'a pas besoin d'être libre, finalement. Il a juste besoin que quelqu'un lui ressemble de ce côté-ci.
+
+=== e8_gardien
+@lieu porte_premiere
+@acte epilogue
+@effets flag fin_gardien_chaine
+@special fin Le Gardien de la Chaîne
+@journal Le Gardien de la Chaîne | Tu tiens la chaîne, pour toujours.
+Tu prends la chaîne dans tes mains. Pas pour la contrôler : pour la tenir. Le Sort s'efface doucement, soulagé, comme un vieux veilleur qui passe enfin le relais.
+Les Portes cessent de s'ouvrir. Le monde respire. Personne ne sait pourquoi. Personne ne saura jamais.
+Toi, tu restes devant la Première Porte. Des années. Des siècles, peut-être. Tu ne vieillis plus. Tu ne dors plus. Tu tiens.
+?rel:Nephis>=30 :: Nephis vient te voir, parfois. Elle s'assoit à côté de toi, et vous ne dites rien. Elle n'en gaspille pas.
+?rel:Sunny>=30 :: Sunny aussi. Il arrive par ton ombre, sans prévenir, avec des nouvelles du monde. Il fait semblant de passer par hasard. Il passe toutes les semaines.
+Un jour, peut-être, quelqu'un viendra te relayer. En attendant, tu tiens. C'est ce que tu fais de mieux. Ça l'a toujours été.
+
+=== e8_briseur
+@lieu au_dela
+@acte epilogue
+@effets rang divin ; flag fin_briseur ; flag nature_divine ; div Tu as brisé la chaîne et le Sort du Cauchemar.
+@special fin Celui qui a Brisé le Sort
+@journal Celui qui a Brisé le Sort | Tu as mis fin au Sort du Cauchemar.
+Tu retournes de l'autre côté. Tu affrontes l'Enchaîné, pas avec ta force, mais avec la phrase, et avec tout ce que tu as compris en chemin. Elle ne veut pas dire « je t'enchaîne ». Elle veut dire « je te libère ». Les dieux ne l'avaient jamais prononcée. Ils avaient trop peur.
+Tu la prononces. La chaîne se dissout. L'Enchaîné aussi. Il n'était qu'une faim qu'on avait trop longtemps empêchée de finir. Libéré, il s'éteint, comme une flamme qu'on cesse de protéger du vent.
+Et le Sort, sans rien à garder, s'éteint avec lui.
+[[Merci.]]
+C'est le dernier mot qu'il prononce.
+Dans le monde éveillé, cette nuit-là, des millions de Dormeurs se réveillent pour de bon. Plus de Cauchemars. Plus de Portes. Les Éveillés gardent leurs Aspects, mais plus personne n'en recevra de nouveaux.
+Toi, tu n'es plus Sacré{|e}. Tu es quelque chose qui n'a pas de nom, que le Sort aurait appelé Divin s'il était encore là pour le dire. Tu marches dans un monde qui ne sait pas encore qu'il est libre. Tu as tout le temps de le lui apprendre.
+
+=== e8_paix
+@lieu concile
+@acte epilogue
+@effets flag fin_paix ; div Tu as donné ta puissance pour forger une paix entre tous les Domaines.
+@special fin La Paix des Cendres
+@journal La Paix des Cendres | Tu as tout donné pour la paix.
+Tu fais quelque chose qu'aucun Souverain n'a jamais fait. Tu donnes ta puissance. Pas toute : assez pour forger, avec ton âme Sacrée, un pacte que personne ne peut briser. Un pacte entre tous les Domaines, scellé dans la chaîne elle-même.
+Plus de purges. Plus de guerres de Domaines. Les Souverains qui le violent sentent la chaîne se resserrer autour d'eux.
+Tu redescends au rang de Saint{|e}. Puis de Maître. Tu continues de perdre ta puissance, doucement, au fil des années, jusqu'à n'être plus qu'un{|e} Éveillé{|e} parmi d'autres, avec un Aspect ordinaire et un Défaut qui ne change pas.
+Tu vis dans les Périphéries. Tu cultives un petit jardin sous la pluie acide. Les enfants du quartier ne savent pas qui tu es. Tu ne le leur dis pas.
+
+=== e8_chute
+@lieu au_dela
+@acte epilogue
+@effets flag fin_chute ; div Tu as accepté l'offre de l'Enchaîné et tu es devenu{|e} une Créature du Cauchemar.
+@special fin La Chute
+@journal La Chute | Tu as accepté l'offre de l'Enchaîné.
+Tu retournes de l'autre côté, et tu tends la main à l'Enchaîné. Il la prend.
+Il ne te donne pas son pouvoir. Il te donne sa faim. Elle entre en toi par la main, par les yeux, par la bouche, et tu sens ton Aspect se tordre, ton âme se retourner comme un gant, ton nom se défaire lettre par lettre.
+[[Non.]]
+C'est le Sort. Il essaie de te retenir. Trop tard.
+Quand tu reviens dans le Royaume des Rêves, les créatures s'écartent devant toi. Les Éveillés qui te voient fuient en hurlant. Sur leur vue, des runes s'impriment, que tu ne peux plus lire toi-même.
+[[{nom}. Terreur Impie.]]
+Tu es la plus grande Créature du Cauchemar que le monde ait connue. Et tu as faim.
+
+=== e8_survivant
+@lieu ?
+@acte epilogue
+@effets flag fin_survivant
+@special fin Le Dernier Survivant
+@journal Le Dernier Survivant | Tu as tenu, puis tu es rentré{|e} vivre.
+Tu tiens la chaîne. Une semaine. Un mois. Le temps qu'il faut pour que le Sort retrouve assez de forces pour tenir seul encore un peu. Ce n'est pas une solution. C'est un répit.
+Puis tu rentres chez toi.
+?orig:peripherie :: Dans les Périphéries, la pluie tombe toujours. Tu t'achètes un bol de bouillon sous un auvent qui ressemble beaucoup à celui de la vieille Nan.
+?orig:ville :: Dans les quartiers centraux, l'appartement fait toujours vingt-deux mètres carrés. Tu en achètes un plus grand pour tes parents. Ils le trouvent trop grand.
+?orig:orphelinat :: À l'Orphelinat n° 9, Tomas te sert un café imbuvable et te raconte les dernières bêtises des petits.
+?orig:vassal :: Tu achètes une maison au bord de la mer. Tu n'as jamais vu la mer, avant. Enfin, pas une vraie.
+Tu as été Dormeur{|euse}, Éveillé{|e}, Maître{|sse}, Saint{|e}, Suprême, Sacré{|e}. Tu as survécu à tout. Ce soir, tu t'endors sans peur, pour la première fois depuis une nuit d'hiver où une voix t'a dit qu'un candidat avait été trouvé.
+Le Sort ne vient pas te chercher. Il te laisse dormir. Tu l'as bien mérité.

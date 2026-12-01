@@ -1,0 +1,37 @@
+# Réserve « col » : le Col des Mille Lames (Premier Cauchemar)
+
+=== ev_col_ration
+@pool col
+@lieu ?
+@journal La ration volée | Quelqu'un a volé la ration d'un vieil esclave.
+Au matin, une rumeur court dans le dortoir : quelqu'un a volé la ration de pain d'un vieil esclave malade. Sans pain, il ne passera pas la semaine. Tout le monde regarde ses pieds. Toi, tu as vu qui l'a pris : un garçon maigre, à peine plus âgé que toi, qui serre quelque chose contre son ventre.
+* compatissant | Partager ta propre ration avec le vieil homme. -> @retour ; aff compassion+2 ; flag partage_pain
+* audacieux | Obliger le voleur à rendre le pain, devant tout le monde. -> @retour ; aff courage+1 loyaute+1
+* rusé | Ne rien dire, mais garder l'information. Elle pourra servir. -> @retour ; aff ruse+2
+* cruel | Prendre le pain au voleur, et le garder pour toi. -> @retour ; aff cruaute+2 survie+1
+
+=== ev_col_soldat
+@pool col
+@lieu col_remparts
+@journal Le soldat qui chante | Un soldat t'a parlé du monde d'avant.
+Pendant ta corvée sur les remparts, un jeune soldat te fait signe d'approcher. Il a le visage gelé et les yeux d'un gamin. Il fredonne une chanson dans une langue que tu ne connais pas, puis te demande, à voix basse, si tu sais à quoi ressemblait le pays avant la tempête.
+« Moi non plus », dit-il. « Mais je m'en souviens quand même. C'est bizarre, non ? »
+* compatissant | Lui demander de te chanter la chanson en entier. -> @retour ; aff compassion+1 curiosite+1 ; rel Soldat+10 allié "Un jeune soldat qui chante des chansons d'un pays oublié."
+* rusé | Lui demander ce qu'il sait de la crypte et de l'ancien commandant. -> @retour ; aff curiosite+2 ; flag legende
+* prudent | Hocher la tête et repartir. Les soldats qui parlent aux esclaves finissent mal. -> @retour ; aff survie+2
+
+=== ev_col_loup
+@pool col
+@lieu col_sentier
+@journal Le louveteau | Un petit loup de givre blessé dans la neige.
+En allant chercher de la neige propre pour les citernes, tu trouves derrière un rocher un loup de givre minuscule, à peine plus gros qu'un chat, une patte brisée. Il te regarde avec ses yeux en grappe. Il ne grogne pas. Il attend.
+* compatissant | Lui attacher la patte avec un chiffon et le laisser partir. -> @retour ; aff compassion+2 curiosite+1 ; flag louveteau
+* cruel | Le tuer. Les petits deviennent grands. -> @retour ; aff cruaute+2 survie+1 ; eclat Éclat de Louveteau :: Un minuscule fragment d'âme, glacé.
+* prudent | Le laisser là et t'éloigner. La nature fera son travail. -> @retour ; aff survie+1
+* rusé | Le ramener discrètement au dortoir et l'apprivoiser. -> @retour ; aff ruse+1 curiosite+2 ; test aff:curiosite>=4 / aff:compassion>=5 sinon ev_col_loup_morsure ; flag louveteau
+
+=== ev_col_loup_morsure
+@lieu col_forteresse
+@journal La morsure | Le louveteau t'a mordu{|e} et s'est enfui.
+Le louveteau te mord la main jusqu'à l'os au moment où tu passes la porte du dortoir, puis file dans la nuit. La morsure ne saigne pas. Elle gèle. Pendant trois jours, tu ne sens plus tes doigts.
+* prudent | Continuer. -> @retour ; aff survie+1

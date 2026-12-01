@@ -1,0 +1,158 @@
+# Réserves « cour », « armee » (Deuxièmes Cauchemars), « guerre » (Acte VI)
+# et « brasier » (Troisième Cauchemar)
+
+=== ev_cour_bal
+@pool cour
+@lieu cour_salle
+@journal Le bal masqué | Un bal où personne ne porte de masque, sauf un.
+Une nuit, le banquet devient un bal. Les courtisans dansent en silence, en cercles parfaits. Une seule personne porte un masque, à part le Roi : une danseuse au loup de velours noir, qui t'invite d'un geste.
+* audacieux | Danser avec elle. -> @retour ; aff courage+1 curiosite+1 ; flag danseuse
+* rusé | Refuser, et la suivre quand elle quitte la salle. -> @retour ; aff curiosite+2 ; flag masque_secret
+* prudent | Rester à ton poste derrière la chaise du Roi. -> @retour ; aff loyaute+2
+
+=== ev_cour_enfant
+@pool cour
+@lieu cour_cuisines
+@journal Le marmiton | Un enfant vivant parmi les marionnettes.
+Dans les cuisines, un marmiton de huit ans tourne une broche en chantonnant. Il est vivant. Il le sait. Il te demande, très bas, si les gens d'en haut vont le manger un jour, lui aussi.
+* compatissant | Lui promettre que non. -> @retour ; aff compassion+2 ; flag promesse_marmiton
+* rusé | Lui demander ce qu'il a vu dans les couloirs la nuit. -> @retour ; aff curiosite+2 ; flag question_roi
+* prudent | Lui conseiller de ne jamais monter dans la salle du trône. -> @retour ; aff survie+1 compassion+1
+
+=== ev_cour_bibliotheque
+@pool cour
+@lieu cour_tour
+@journal La bibliothèque interdite | Des registres vieux de plusieurs siècles.
+Une porte dérobée derrière une tapisserie mène à une bibliothèque couverte de poussière. Des registres de banquets, siècle après siècle. Chaque registre se termine par la même ligne : « Le Roi a été servi. »
+* rusé | Lire le dernier registre en entier. -> @retour ; aff curiosite+2 ; flag aveu_roi
+* prudent | Prendre un registre avec toi comme preuve. -> @retour ; aff ruse+1 ; souvenir Registre des Cent Nuits :: Un livre de comptes qui note les noms de ceux qui ont été servis au Roi.
+* audacieux | Brûler la bibliothèque. -> @retour ; aff courage+1 cruaute+1
+
+=== ev_cour_garde
+@pool cour
+@lieu cour_salle
+@journal Le garde vivant | Un garde t'a demandé de l'aide.
+Un garde de la salle du trône t'arrête dans un couloir. Ses yeux clignent. Il est vivant, lui aussi, et il a peur. Il te supplie de le faire affecter aux cuisines, loin du Roi.
+* compatissant | User de ta position pour le faire muter. -> @retour ; aff compassion+2 ; flag revolte_cuisines
+* cruel | Le dénoncer au Roi pour gagner sa faveur. -> @retour ; aff cruaute+2 ambition+1 ; flag faveur_roi
+* rusé | Lui demander en échange les clés des appartements royaux. -> @retour ; aff ruse+2 ; flag masque_secret
+
+# ---------- Réserve « armee » : la Neuvième Légion ----------
+
+=== ev_armee_tavi
+@pool armee
+@lieu arm_camp
+@journal Tavi | Le plus jeune soldat de la Légion.
+Tavi, le plus jeune de la Légion, quinze ans, te demande de lui apprendre à tenir une lance correctement. Il n'a jamais appris. Il a menti sur tout pour s'engager.
+* compatissant | Lui apprendre pendant les haltes. -> @retour ; aff compassion+1 loyaute+1 ; rel Tavi+20 allié "Le plus jeune soldat de la Neuvième. Tu lui as appris à tenir une lance."
+* prudent | Le faire affecter aux bagages, loin du front. -> @retour ; aff compassion+1 survie+1 ; rel Tavi+10 "Il t'en veut un peu. Il est vivant."
+* audacieux | L'envoyer en première ligne : on apprend en se battant. -> @retour ; aff courage+1 cruaute+1
+
+=== ev_armee_mirage
+@pool armee
+@lieu arm_desert
+@journal Le mirage | Une vision dans la chaleur.
+Dans la chaleur blanche de midi, tu vois une silhouette marcher à côté de la colonne. Elle te ressemble trait pour trait. Elle te fait signe de la suivre, loin de la Légion.
+* prudent | Détourner les yeux et continuer à marcher. -> @retour ; aff survie+2
+* rusé | La suivre de loin pour voir où elle mène. -> @retour ; aff curiosite+2 ; flag coeur_reine
+* audacieux | La frapper avec la hampe de l'étendard. -> @retour ; aff courage+2
+
+=== ev_armee_chant
+@pool armee
+@lieu arm_camp
+@journal Le chant de marche | La Légion chante.
+Un soir sans soir, la Légion épuisée refuse de se lever. Personne ne parle. Personne ne bouge.
+* audacieux | Entonner un chant de marche toi-même. -> @retour ; aff courage+1 loyaute+1 ; flag legion_disciplinee
+* compatissant | Accorder une heure de repos supplémentaire, contre l'avis des officiers. -> @retour ; aff compassion+2 ; rel Veterans+10 "Ils n'ont pas oublié l'heure de repos que tu leur as donnée."
+* cruel | Menacer de laisser les traînards derrière. -> @retour ; aff cruaute+2 ambition+1
+
+=== ev_armee_tombe
+@pool armee
+@lieu arm_desert
+@journal La tombe de la Huitième | Une autre légion est passée par là.
+Le sable découvre, sous le verre, des armures de bronze identiques aux vôtres. Des centaines. Sur les boucliers, un chiffre : VIII. La Huitième Légion est passée ici avant vous. Elle n'est jamais arrivée.
+* rusé | Fouiller les corps pour comprendre comment ils sont morts. -> @retour ; aff curiosite+2 ; flag eclaireur_desert
+* compatissant | Leur rendre les honneurs avant de repartir. -> @retour ; aff loyaute+2
+* prudent | Cacher la découverte à la Légion pour ne pas briser son moral. -> @retour ; aff ruse+1 survie+1 ; compte mensonge+1
+
+# ---------- Réserve « guerre » : la guerre des Domaines ----------
+
+=== ev_guerre_lettre
+@pool guerre
+@lieu ?
+@journal La lettre d'un mort | Une lettre trouvée sur un cadavre ennemi.
+Sur le corps d'un Éveillé ennemi, tu trouves une lettre jamais envoyée. Il écrivait à sa sœur, dans le monde éveillé. Il lui disait qu'il ne savait plus pourquoi il se battait.
+* compatissant | Faire parvenir la lettre à sa sœur. -> @retour ; aff compassion+2 loyaute+1
+* prudent | La garder. -> @retour ; aff curiosite+1 ; flag doute_souverains
+* cruel | La brûler. Les morts n'écrivent pas. -> @retour ; aff cruaute+1 survie+1
+
+=== ev_guerre_sunny
+@pool guerre
+@lieu ?
+@journal Une ombre amie | Sunny t'a rendu visite en pleine guerre.
+Une nuit, ton ombre se lève toute seule et prend la forme de Sunny. Il te regarde avec un sourire fatigué. « Ne panique pas. Je passais. Enfin, je passe toujours un peu partout. »
+Il t'apporte une information : un assassin a été payé pour te tuer pendant ton sommeil.
+* rusé | Lui demander qui a payé. -> @retour ; aff curiosite+1 ; rel Sunny+10 "Il t'a sauvé la vie en pleine guerre, comme d'habitude." ; flag doute_souverains
+* compatissant | Le remercier, sincèrement. -> @retour ; aff loyaute+1 ; rel Sunny+15 "Tu l'as remercié. Il a eu l'air terriblement gêné."
+* audacieux | Tendre un piège à l'assassin. -> @retour ; aff courage+1 ruse+1 ; eclat Éclats de l’Assassin :: Des fragments d'âme d'un tueur discret.
+
+=== ev_guerre_serpent
+@pool guerre
+@lieu plaine_dieux
+@journal La bête de la plaine | Une créature colossale traverse le champ de bataille.
+Une créature traverse la plaine sans se soucier des armées : un serpent d'os long de plusieurs kilomètres, réveillé par les combats.
+[[Serpent des Ossuaires. Grand Démon.]]
+Les deux armées reculent. Entre elles, un groupe de blessés est sur son chemin.
+* audacieux | Te placer sur son chemin. -> @retour ; aff courage+2 compassion+1 ; test aff:courage>=20 / aff:survie>=22 sinon ev_guerre_serpent_blesse
+* compatissant | Évacuer les blessés pendant qu'il passe. -> @retour ; aff compassion+2
+* rusé | L'attirer vers le camp ennemi. -> @retour ; aff ruse+2 cruaute+1
+
+=== ev_guerre_serpent_blesse
+@lieu plaine_dieux
+@journal Blessé{|e} par le serpent | Le Grand Démon t'a fauché{|e}.
+Le serpent passe sur toi comme un train sur une brindille. Tu survis, de justesse, parce que tu es ce que tu es. Les blessés, eux, ont eu le temps de fuir. Tu passes une semaine à recoller tes os.
+* prudent | Continuer. -> @retour ; aff survie+1
+
+=== ev_guerre_treve
+@pool guerre
+@lieu ?
+@journal La proposition | Un officier ennemi propose une trêve locale.
+Un officier ennemi traverse la ligne, sans arme, avec un drapeau blanc. Il propose une trêve de trois jours sur votre secteur, pour ramasser les morts.
+* compatissant | Accepter, même sans l'accord de tes supérieurs. -> @retour ; aff compassion+2 ; flag cherche_paix
+* rusé | Accepter, et en profiter pour repositionner tes forces. -> @retour ; aff ruse+2 cruaute+1 ; compte mensonge+1
+* prudent | En référer à tes supérieurs. -> @retour ; aff loyaute+2
+
+=== ev_guerre_disparus
+@pool guerre
+@lieu ?
+@journal Les disparus | Des Saints disparaissent sans combat.
+Tu remarques une chose étrange : les Saints les plus prometteurs des deux camps disparaissent les uns après les autres, souvent loin des combats. On ne retrouve jamais les corps.
+* rusé | Enquêter. -> @retour ; aff curiosite+2 ; flag cherche_preuves ; flag doute_souverains
+* prudent | Ne jamais dormir deux fois au même endroit. -> @retour ; aff survie+2
+* audacieux | En parler ouvertement devant les officiers. -> @retour ; aff courage+2 ; flag doute_souverains
+
+# ---------- Réserve « brasier » : le Troisième Cauchemar ----------
+
+=== ev_brasier_aurel
+@pool brasier
+@lieu brasier_cachot
+@journal Les souvenirs d'Aurel | Le vieux prisonnier t'a raconté sa première nuit.
+Aurel te raconte, une nuit, la première fois que la ville a brûlé. Il était jeune, il était garde, et il a vu la Reine pleurer en allumant le feu. Il ne l'a jamais dit à personne. Il ne savait pas à qui le dire.
+* compatissant | L'écouter jusqu'au bout. -> @retour ; aff compassion+2 ; flag memoire_aurel ; rel Aurel+10
+* rusé | Lui demander le chemin exact vers la terrasse du palais. -> @retour ; aff ruse+1 curiosite+1 ; flag observe_feu
+
+=== ev_brasier_famille
+@pool brasier
+@lieu brasier_place
+@journal La famille | Une famille qui se souvient.
+Une famille t'arrête dans la rue, la veille d'un incendie. Ils se souviennent. Ils te supplient de les faire sortir de la ville avant le feu, même si ça ne sert à rien.
+* compatissant | Les guider jusqu'aux canaux. -> @retour ; aff compassion+2 ; flag sauve_brasier
+* prudent | Leur expliquer que tu vas briser la boucle. -> @retour ; aff loyaute+1 curiosite+1
+
+=== ev_brasier_canaux
+@pool brasier
+@lieu brasier_canaux
+@journal Les canaux | Tu as exploré les canaux sous la ville.
+Les canaux de la ville passent sous le Palais de Braise. Leur eau est tiède, même pendant le feu. Ils mènent à des vannes que personne n'a ouvertes depuis des siècles.
+* rusé | Mémoriser l'emplacement de chaque vanne. -> @retour ; aff curiosite+2 ; flag observe_feu
+* prudent | Te reposer dans l'eau tiède, la seule nuit sans peur depuis longtemps. -> @retour ; aff survie+2

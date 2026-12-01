@@ -1,0 +1,195 @@
+# =====================================================================
+# ACTE VII — LES SOUVERAINS (Quatrième Cauchemar : cauchemars/4_tour.txt)
+# =====================================================================
+
+=== a7_debut
+@lieu ville
+@acte acte7
+@journal L'après-guerre | Les Souverains te regardent.
+La trêve tient. Les journaux du monde éveillé parlent de « la guerre la plus coûteuse de l'histoire des Clans ». Ils ne disent pas qui l'a voulue. Ils ne le disent jamais.
+Toi, tu es Saint{|e}, et ça change tout. Les portes s'ouvrent devant toi. Les gens baissent la voix quand tu entres. Et chaque nuit, depuis la fin de la bataille, tu sens peser sur toi un regard qui n'est pas humain : celui des Souverains.
+?flag:preuves_purge :: Tu as vu, depuis le crâne du dieu mort, comment les Souverains ont envoyé leurs meilleurs mourir. Tu as des souvenirs. Ce ne sont pas encore des preuves.
+?flag:serment_nephis2 :: Nephis est venue te voir, le premier soir. « On avait dit : ensemble », a-t-elle rappelé. Elle n'oublie rien.
+?flag:valor_loyal / flag:song_loyal :: Ton Souverain t'attend. Le serment que tu as promis de prêter pèse sur toi comme un collier qu'on n'a pas encore fermé.
+* audacieux | Rendre publique la vérité sur la purge. -> a7_verite ; aff courage+2 loyaute+1 ; flag revele_purge
+* prudent | Bâtir ton propre Domaine dans le Royaume des Rêves avant qu'ils ne frappent. -> a7_domaine_debut ; aff survie+1 ambition+2 ; flag batit_domaine
+* compatissant | Rejoindre Nephis pour affronter les Souverains ensemble. -> a7_nephis ; aff loyaute+2 ; si !flag:fin_traitre
+* rusé | Approcher un Souverain en secret, et lui proposer un marché. -> a7_marche ; aff ruse+2 ambition+2
+
+=== a7_verite
+@lieu ville
+@journal La vérité | Tu as dénoncé la purge des Souverains.
+?flag:preuves_purge / flag:cherche_preuves :: Tu as rassemblé des témoignages, des listes, des noms : les Saints envoyés mourir, toujours les plus forts, toujours aux pires endroits.
+?!flag:preuves_purge & !flag:cherche_preuves :: Tu n'as que ta parole, ton rang et ce que tu as vu. Il faudra que ça suffise.
+Tu parles en direct, devant tous les écrans du monde éveillé. Pas comme un héros de guerre : comme un témoin. Tu nommes les Saints morts. Tu racontes la plaine. Tu dis ce que personne n'ose dire.
+Le monde éveillé retient son souffle. Les Grands Clans démentent dans l'heure. Le gouvernement demande une enquête. Et les gens, dans les rues, commencent à regarder les Souverains autrement.
+* audacieux | Continuer. -> ~sommet*2>a7_assassin ; flag verite_publique ; flag celebre
+
+=== a7_domaine_debut
+@lieu citadelle_libre
+@journal Le Domaine | Tu as commencé à bâtir ton Domaine.
+Tu retournes dans le Royaume des Rêves et tu choisis un territoire : la Citadelle des Sans-Clan et les terres autour, entre les ruines de la Plaine des Dieux Morts.
+?flag:camp_libres :: Corvin t'accueille comme on accueille un seigneur qu'on n'a pas choisi mais qu'on n'aurait pas pu mieux choisir.
+?flag:camp_propre :: Ta bannière flotte déjà là. Tes hommes t'attendaient.
+?!flag:camp_libres & !flag:camp_propre :: Les habitants de la Citadelle se méfient de toi. Puis ils voient ce que fait un{|e} Saint{|e} quand une horde de créatures attaque leurs murs, et ils cessent de se méfier.
+Un Domaine se construit lentement. Des murs. Des alliés. Des Échos. Et surtout, un lien entre toi et la terre, un lien d'âme que le Sort reconnaît.
+* audacieux | En faire une forteresse que personne n'osera attaquer. -> ~sommet*2>a7_assassin ; aff ambition+1 courage+1 ; flag domaine_forteresse
+* compatissant | En faire un refuge pour ceux que les Clans rejettent. -> ~sommet*2>a7_assassin ; aff compassion+2 ; flag domaine_refuge
+* rusé | En faire un carrefour de commerce et d'informations. -> ~sommet*2>a7_assassin ; aff ruse+1 curiosite+1 ; flag domaine_carrefour
+* cruel | En faire un empire, en annexant les citadelles voisines. -> ~sommet*2>a7_assassin ; aff ambition+2 cruaute+1 ; flag domaine_empire
+
+=== a7_nephis
+@lieu plaine_dieux
+@journal Ensemble | Nephis et toi contre les Souverains.
+Nephis t'attend au sommet d'un os de dieu, au-dessus de la plaine encore fumante. Elle aussi est Sainte maintenant. Tu sens sa présence comme une flamme blanche qui ne vacille jamais.
+« Ils ont peur de nous », dit-elle. « C'est la première fois depuis des décennies qu'ils ont vraiment peur de quelqu'un. Ça veut dire qu'on peut gagner. »
+?!statut:Cassie=mort :: Cassie est là, assise sur un fragment d'os. « Il y a un chemin », dit-elle. « Je ne le vois pas en entier. Je vois seulement qu'il passe par un quatrième Cauchemar. Pour chacun de vous. »
+?rel:Sunny>=30 :: Sunny sort de l'ombre d'une côte. « Je viens aussi », dit-il. « Pas parce que je vous aime bien. Parce que je n'aime pas les gens qui envoient les autres mourir à leur place. Enfin, si, un peu parce que je vous aime bien. Ne le répétez pas. »
+* audacieux | « Alors on y va. Tous ensemble. » -> ~sommet*2>a7_assassin ; aff loyaute+2 courage+1 ; flag alliance_finale ; rel Nephis+15 allié "Vous avez juré d'affronter les Souverains ensemble."
+* rusé | « D'abord, on se renforce. Un Domaine, des alliés, des preuves. » -> ~sommet*2>a7_assassin ; aff ruse+1 curiosite+1 ; flag alliance_finale ; flag batit_domaine ; flag domaine_refuge
+* compatissant | « Et après ? Qui protégera les gens quand les Souverains seront tombés ? » -> ~sommet*2>a7_assassin ; aff compassion+2 ; flag alliance_finale ; flag cherche_paix ; rel Nephis+10 "Ta question l'a fait réfléchir longtemps."
+
+=== a7_marche
+@lieu residence_song
+@journal Le marché | Un Souverain t'a reçu{|e} en secret.
+?flag:camp_valor / flag:faction_valor :: C'est le Souverain de Valor qui accepte de te recevoir, dans une salle d'armes vide, à minuit. Tu ne vois pas son visage : seulement une armure, et une présence si lourde que tes genoux plient.
+?!flag:camp_valor & !flag:faction_valor :: C'est la Souveraine de Song qui accepte de te recevoir, dans un jardin de racines au cœur de son Domaine. Tu ne vois pas son visage : seulement un trône vivant, et une présence qui te fait oublier ton propre nom.
+« Tu es dangereux{|se} », dit la présence. « Les dangereux ont deux destins : servir ou disparaître. Lequel veux-tu ? »
+* cruel | Servir, et grimper. Un jour, tu prendras sa place. -> ~sommet*2>a7_assassin ; aff ambition+3 cruaute+1 ; flag pacte_souverain
+* rusé | Servir en apparence, et préparer sa chute. -> ~sommet*2>a7_assassin ; aff ruse+3 ; flag pacte_souverain ; flag double_souverain ; compte mensonge+1
+* audacieux | « Ni l'un ni l'autre. » -> ~sommet*2>a7_assassin ; aff courage+3 ; flag defi_souverain
+
+=== a7_assassin
+@lieu ?
+@journal L'assassin | Les Souverains ont envoyé quelqu'un.
+Ils viennent une nuit, comme tu savais qu'ils viendraient.
+?flag:pacte_souverain & !flag:double_souverain :: Même avec ton pacte, ils viennent. Les Souverains ne font confiance à personne, surtout pas à ceux qui leur ressemblent.
+Un seul assassin. Pas besoin de plus. Un Saint, en armure noire sans emblème, avec un masque d'argent. Le même genre de masque que portait l'émissaire de la plaine. Il traverse tes défenses comme si elles n'existaient pas et se dresse au pied de ton lit.
+« Rien de personnel », dit-il. « Les Souverains ne supportent pas qu'on monte trop haut. »
+* audacieux | Te battre. -> a7_assassin_combat ; aff courage+2 ; test aff:courage>=26 / flag:exploit_guerre & aff:courage>=20 sinon a7_assassin_blesse
+* rusé | Le retourner : lui proposer ce que les Souverains ne lui donneront jamais. -> a7_assassin_retourne ; aff ruse+2 ambition+1 ; test aff:ruse>=22 / flag:emissaire_ecoute sinon a7_assassin_blesse
+* compatissant | Lui demander son nom, celui d'avant le masque. -> a7_assassin_nom ; aff compassion+2 curiosite+1
+* prudent | Fuir par une ombre, une fenêtre, n'importe quoi. -> a7_assassin_fuite ; aff survie+2
+
+=== a7_assassin_blesse
+@lieu ?
+@journal La blessure | L'assassin a failli te tuer.
+Il est plus rapide que toi. Plus vieux, plus froid, plus entraîné à tuer des gens comme toi. Sa lame entre sous ton bras et ressort de l'autre côté.
+Tu survis. Parce que tu es Saint{|e}, parce que ton corps refuse de mourir de quelque chose d'aussi bête qu'une lame, et parce qu'au dernier moment, quelqu'un s'interpose.
+?rel:Sunny>=30 :: Une ombre se lève de ton propre corps et frappe l'assassin à la gorge. Sunny. « Je te l'ai dit », souffle-t-il, « je tiens une comptabilité. »
+?rel:Sunny<30 & rel:Nephis>=30 :: Une flamme blanche traverse la pièce. Nephis. L'assassin fuit par la fenêtre.
+?rel:Sunny<30 & rel:Nephis<30 :: Ton Défaut, ton Aspect, quelque chose en toi que tu ne contrôles pas, se déchaîne. L'assassin fuit, à moitié brûlé. Toi, tu restes à terre jusqu'à l'aube.
+* prudent | Continuer. -> a7_appel ; flag blesse_assassin
+
+=== a7_assassin_combat
+@lieu ?
+@journal Le combat nocturne | Tu as vaincu l'assassin des Souverains.
+Le combat dure moins d'une minute. Il détruit la pièce, la moitié du bâtiment, et une bonne partie de ce qui restait de ta patience.
+{capa}. Ton Aspect au rang de Saint{|e} ne ressemble plus à rien de ce que tu as connu. L'assassin le comprend trop tard. Il tombe à genoux, son masque fendu en deux.
+* audacieux | Arracher le masque et regarder son visage. -> a7_appel ; flag assassin_vaincu ; flag exploit_sommet ; souvenir Masque Fendu :: Le masque d'argent d'un assassin des Souverains, fendu par ta main.
+
+=== a7_assassin_retourne
+@lieu ?
+@journal L'assassin retourné | L'assassin a changé de camp.
+Tu ne lèves pas d'arme. Tu parles. De ce que les Souverains lui ont promis et ne lui donneront jamais. De la façon dont ils traitent ceux qui ont fini de servir. De la plaine des os.
+L'assassin hésite. Puis il retire son masque. Dessous, un visage fatigué, celui d'un homme qui n'a pas dormi depuis des années. « Ils me tueront », dit-il. « Peut-être », réponds-tu. « Mais pas pour eux. »
+* rusé | Continuer. -> a7_appel ; flag assassin_allie ; rel Masque+20 allié "Un ancien assassin des Souverains, passé à ton service." ; flag cherche_preuves
+
+=== a7_assassin_nom
+@lieu ?
+@journal Le nom | Tu as demandé son nom à l'assassin.
+« Ton nom », dis-tu. « Celui d'avant. »
+Il s'arrête. La lame tremble. Personne ne lui a posé cette question depuis des décennies. Il réfléchit, longtemps, comme quelqu'un qui cherche un objet dans une maison qu'il a habitée enfant.
+« Je ne m'en souviens plus », dit-il enfin. Et il pose sa lame au sol, et il s'en va par la fenêtre, et tu ne le revois jamais.
+* compatissant | Continuer. -> a7_appel ; flag assassin_epargne
+
+=== a7_assassin_fuite
+@lieu ?
+@journal La fuite | Tu as fui l'assassin.
+Tu fuis. Par la fenêtre, par les toits, par les ombres. Il te poursuit jusqu'à l'aube, puis renonce, ou fait semblant.
+Tu passes trois semaines à changer de cachette toutes les nuits. Un{|e} Saint{|e}, réduit{|e} à se cacher comme un rat des Périphéries. Ça te rappelle quelque chose. Ça te rappelle d'où tu viens.
+* prudent | Continuer. -> a7_appel ; aff survie+1
+
+=== a7_appel
+@lieu ?
+@journal L'appel du sommet | Le Quatrième Cauchemar t'appelle.
+?flag:assassin_vaincu :: Sous le masque fendu, un visage que tu connais : un Saint célèbre, mort officiellement pendant la guerre. Les Souverains ne gaspillent rien, pas même leurs morts.
+?flag:assassin_allie :: L'ancien assassin te dit tout ce qu'il sait. Les noms. Les ordres. Les Saints qu'il a tués pour eux. Tu as tes preuves, maintenant.
+Ton âme est pleine. Plus pleine que jamais. Tu le sens comme une pression derrière les yeux, une chaleur dans les os : ton Aspect ne peut plus grandir sans briser la coquille qui le contient.
+Ceux qui deviennent Suprêmes le font par un Quatrième Cauchemar. Très peu en reviennent. Ceux qui en reviennent deviennent des Souverains, et le monde change autour d'eux.
+?flag:alliance_finale :: Nephis va affronter le sien en même temps que toi. « On se retrouve en haut », dit-elle. Ce n'est pas une prière. C'est un rendez-vous.
+Cette nuit, tu ne t'endors pas. Tu n'en as pas besoin. Le Sort vient te chercher les yeux ouverts.
+* audacieux | Y aller. -> q7_01
+
+=== a7_supreme
+@lieu ?
+@effets rang supreme ; cauchemar+1
+@journal La Suprématie | Tu es devenu{|e} Suprême.
+[[Saint{|e}. Ton Quatrième Cauchemar est accompli.]]
+[[Tu es désormais Suprême.]]
+[[Ton Aspect atteint son sommet : {aspect}, rang Suprême.]]
+[[Capacité Suprême reçue : {capa}.]]
+{capa_desc}
+[[Ton Défaut, lui, demeure : {defaut}.]]
+?flag:trone_cede :: [[Le trône n'était pas pour toi. Le sommet, si.]]
+?flag:trone_brise :: [[Tu n'as pas pris de trône. Tu n'en as pas besoin.]]
+?flag:trone_pris :: [[Mille rois vivent désormais en toi. Ils parlent, parfois.]]
+Tu te réveilles. Pas dans un lit : debout, au milieu de la Plaine des Dieux Morts. Et la plaine te reconnaît. L'herbe grise se couche. Les os des dieux résonnent. Ton Domaine, si tu en as un, s'étend d'un coup sur des kilomètres, comme une tache d'encre sur un papier buvard.
+Il y a dans tout le monde éveillé une poignée de Suprêmes. Les Souverains. Tu en es un{|e}, maintenant.
+* audacieux | Continuer. -> a7_concile
+
+=== a7_concile
+@lieu concile
+@effets decouvre concile
+@journal Le Concile des Souverains | Les Souverains t'ont convoqué{|e}.
+Ils te convoquent dans les jours qui suivent. Pas dans le monde éveillé : dans un lieu du Royaume des Rêves qui n'apparaît sur aucune carte, une salle ronde suspendue au-dessus d'un gouffre, où chaque siège est un trône.
+Les Souverains sont là. Valor. Song. Et d'autres, dont tu ne connaissais que les noms. Tous te regardent comme on regarde une pièce qui vient de bouger toute seule sur un échiquier.
+?flag:trone_cede & flag:alliance_finale :: Nephis est là aussi. Suprême, elle aussi, par le trône que tu lui as cédé. Elle s'assoit à côté de toi. Elle ne regarde pas les autres Souverains. Elle les mesure.
+?flag:alliance_finale & !flag:trone_cede :: Nephis est là aussi. Elle a atteint le sommet par un autre chemin. Elle s'assoit à côté de toi.
+?flag:verite_publique :: Les Souverains savent ce que tu as dit au monde. Ils ne le mentionnent pas. Leur silence en dit long.
+« Bienvenue parmi nous », dit le Souverain de Valor. « Il y a des règles, ici. La première : on ne se fait pas la guerre directement. La deuxième : on ne parle pas de la première au monde éveillé. »
+* audacieux | Accuser les Souverains de la purge, ici et maintenant. -> a7_accusation ; aff courage+3 ; flag accuse_concile
+* rusé | Accepter les règles, et préparer leur chute de l'intérieur. -> a7_infiltre ; aff ruse+3 ; flag concile_infiltre ; compte mensonge+1
+* compatissant | Proposer un nouveau pacte : plus de purges, plus de guerres, des Domaines ouverts. -> a7_pacte ; aff compassion+2 loyaute+1 ; flag pacte_ouvert
+* cruel | Accepter les règles, et en proposer une troisième : c'est toi qui décides qui monte. -> a7_ambition ; aff ambition+4 cruaute+1 ; flag concile_domine
+
+=== a7_accusation
+@lieu concile
+@journal L'accusation | Tu as accusé les Souverains en face.
+Tu nommes les morts. Un par un. Les Saints de la Plaine. Le père de Nephis. Ceux que l'assassin au masque d'argent a tués. Ceux dont tu ne connais pas les noms mais dont tu connais les places vides.
+La salle se tait. Puis le Souverain de Valor se lève. Puis la Souveraine de Song. Et pour la première fois depuis des générations, deux Souverains se tiennent du même côté de la salle. Contre toi.
+?flag:alliance_finale :: Nephis se lève aussi. De ton côté.
+?rel:Sunny>=40 :: Et dans l'ombre derrière ton siège, quelque chose se lève aussi, qui a la forme d'un garçon maigre des Périphéries.
+* audacieux | Continuer. -> a7_fin ; flag guerre_souverains
+
+=== a7_infiltre
+@lieu concile
+@journal L'infiltration | Tu as accepté les règles du Concile.
+Tu t'inclines. Tu acceptes. Tu souris au Souverain de Valor, tu complimentes la Souveraine de Song, tu écoutes les autres comme un élève attentif.
+Et tu retiens tout. Qui craint qui. Qui doit quoi à qui. Quel Domaine est fragile, quelle alliance est fausse. Le Concile est un nid de serpents, et les serpents ne se méfient jamais de ceux qui sifflent comme eux.
+* rusé | Continuer. -> a7_fin ; flag secrets_concile
+
+=== a7_pacte
+@lieu concile
+@journal Le pacte ouvert | Tu as proposé une autre façon de régner.
+Tu proposes un pacte. Plus de purges. Plus d'Éveillés envoyés mourir pour que les Souverains dorment tranquilles. Des Domaines ouverts aux Sans-Clan. Des Cauchemars affrontés librement.
+Les Souverains rient. Pas tous. Deux d'entre eux, des Souverains de petits Domaines lointains, ne rient pas. Ils te regardent longuement. Après le Concile, ils viennent te voir. « Nous avons peur, nous aussi », dit l'un. « De ceux qui sont plus forts. Ton pacte nous intéresse. »
+* compatissant | Continuer. -> a7_fin ; flag allies_souverains ; flag cherche_paix
+
+=== a7_ambition
+@lieu concile
+@journal L'ambition | Tu as revendiqué le droit de décider.
+« Une troisième règle », dis-tu. « Désormais, c'est moi qui décide qui monte. »
+Le silence est total. Puis la Souveraine de Song éclate de rire, un rire de racines qui craquent. « Enfin quelqu'un d'intéressant », dit-elle. Le Souverain de Valor, lui, ne rit pas. Il pose la main sur la garde de son épée.
+Le Concile se termine sans vote. Mais tout le monde a compris : un nouveau prédateur est entré dans la pièce.
+* cruel | Continuer. -> a7_fin ; flag guerre_souverains ; flag pretendant_empire
+
+=== a7_fin
+@lieu concile
+@special fin_acte 7
+@suite a8_debut
+@journal Fin de l'Acte VII | Suprême, au sommet du monde.
+Tu es Suprême. Tu es Souverain{|e}. Tu as un Domaine, des ennemis, des alliés, et un monde entier qui retient son souffle en attendant de voir ce que tu vas faire.
+Mais quelque chose te trouble depuis ton retour. Une sensation que les autres Souverains ne semblent pas partager, ou qu'ils cachent. Une pression, au-delà du sommet. Comme si le sommet n'était pas le sommet. Comme si, au-dessus du rang de Suprême, il y avait encore quelque chose.
+Le Sort, depuis ton Quatrième Cauchemar, ne parle plus. Pour la première fois de ta vie, il se tait.
+Et ce silence-là ressemble à une porte.

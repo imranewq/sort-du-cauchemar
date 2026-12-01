@@ -1,0 +1,56 @@
+# =====================================================================
+# CINQUIÈME CAUCHEMAR A : LA VOIX DU SORT
+# Le blanc absolu, la chaîne, l'Enchaîné.
+# =====================================================================
+
+=== c8_01
+@lieu au_dela
+@effets decouvre au_dela ; flag cauchemar5
+@journal L'autre côté | Tu as franchi la Première Porte.
+De l'autre côté, il n'y a rien. Un blanc absolu, sans haut ni bas. Et au milieu du blanc, une voix. Pas la voix froide et ironique que tu connais depuis l'enfance. Une voix fatiguée. Très vieille.
+[[Tu es venu{|e}.]]
+[[Je ne savais pas si quelqu'un viendrait.]]
+Le Sort. Le Sort lui-même, qui te parle comme on parle à quelqu'un, pas comme on annonce une épreuve.
+[[Je suis ce qui reste de ceux qui ont construit la chaîne. Les dieux de ton Royaume des Rêves. Ils sont morts en la forgeant. Je suis leur dernière volonté.]]
+[[De l'autre côté, il y a ce qu'ils ont enchaîné. Ce qui a dévoré leur monde. J'ai besoin de gardiens pour tenir la chaîne. Les Cauchemars les forgent. Ils sont durs. Ils doivent l'être.]]
+[[Je me suis tu parce que je n'ai plus la force de parler et de tenir en même temps.]]
+* compatissant | Lui demander ce qu'il attend de toi. -> c8_02 ; aff loyaute+2 compassion+1
+* audacieux | Lui reprocher tous ceux qui sont morts dans ses Cauchemars. -> c8_02 ; aff courage+2 ; flag reproche_sort
+* rusé | Lui demander ce qu'il y a vraiment de l'autre côté. -> c8_02 ; aff curiosite+3
+* cruel | Lui demander ce que tu gagnes, toi. -> c8_02 ; aff ambition+3
+
+=== c8_02
+@lieu au_dela
+@journal L'Enchaîné | Tu as vu ce que la chaîne retient.
+?flag:reproche_sort :: [[Je sais. Je les compte tous. Je n'oublie jamais.]] Pour la première fois, la voix du Sort tremble.
+Le blanc se déchire. Et tu la vois. La forme enchaînée, de près. Elle n'est pas un monstre. Elle n'a pas de forme du tout. Elle est une absence, un trou dans le monde, une faim qui a pris la place de tout ce qu'elle a mangé.
+Elle te parle, elle aussi. Avec ta voix.
+« Il te ment. Il ne protège rien. Il garde pour lui. Libère-moi, et je te donnerai tout ce qu'il t'a refusé. Le pouvoir de ne plus jamais avoir peur. Le pouvoir de décider seul{|e}. »
+?flag:sacrifie / aff:cruaute>=25 :: Une part de toi l'écoute. Une part de toi a toujours écouté ce genre de voix.
+* audacieux | La défier. Tu ne seras jamais à elle. -> c8_03 ; aff courage+3 ; test aff:courage>=32 / flag:exploit_cauchemar4 / flag:compagnons_chaine sinon c8_mort
+* compatissant | L'ignorer, et te tourner vers le Sort. -> c8_03 ; aff loyaute+3
+* rusé | Lui répondre en prononçant la phrase de la Flèche Écarlate. -> c8_03 ; aff curiosite+3 ; flag phrase_prononcee ; si flag:fin_veilleur
+* cruel | L'écouter jusqu'au bout. -> c8_03 ; aff ambition+2 cruaute+2 ; flag ecoute_enchaine
+
+=== c8_mort
+@lieu au_dela
+@special mort
+Tu la défies. Elle rit, avec ta voix, avec toutes les voix que tu as jamais entendues.
+Elle n'a pas besoin de te frapper. Elle t'avale, simplement, comme elle a avalé les dieux. Et la chaîne, quelque part, cède d'un maillon de plus.
+[[Le Suprême a péri. Le Sort se souviendra de ton nom. Il n'y aura bientôt plus personne pour s'en souvenir avec lui.]]
+
+=== c8_03
+@lieu au_dela
+@effets rang sacre ; cauchemar+1
+@journal Le Sacre | Tu es devenu{|e} Sacré{|e}.
+?flag:phrase_prononcee :: Tu prononces la phrase. L'Enchaîné se tait d'un coup, comme une bête qui entend le nom de son maître. Le Sort, lui, retient son souffle. [[Tu la connais. Je l'ai cachée dans la Flèche il y a très longtemps. Pour celui qui viendrait.]]
+?flag:ecoute_enchaine :: Tu as écouté l'Enchaîné jusqu'au bout. Ses promesses résonnent encore en toi, douces et terribles.
+Le Sort fait quelque chose qu'il n'a jamais fait pour personne. Il ne te donne pas une épreuve. Il te donne une partie de lui-même.
+[[Suprême. Tu as franchi la dernière Porte.]]
+[[Tu es désormais Sacré{|e}.]]
+[[Ton Aspect devient ce que tu es : {aspect}, rang Sacré.]]
+[[Capacité Sacrée reçue : {capa}.]]
+{capa_desc}
+[[Ton Défaut, lui, demeure. Il est ce qui te garde humain{|e} : {defaut}.]]
+Tu sens la chaîne. Toute la chaîne, d'un bout à l'autre, comme tu sentirais tes propres veines. Elle va céder. Tu peux faire quelque chose. Mais pas tout. Il faut choisir.
+* audacieux | Choisir. -> a8_choix

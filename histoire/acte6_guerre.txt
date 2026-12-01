@@ -1,0 +1,261 @@
+# =====================================================================
+# ACTE VI — LA GUERRE DES DOMAINES (le Troisième Cauchemar est dans
+# cauchemars/3_brasier.txt ; on y revient par t6_saint → a6_bataille)
+# =====================================================================
+
+=== a6_debut
+@lieu plaine_dieux
+@acte acte6
+@effets decouvre plaine_dieux
+@journal La Plaine des Dieux Morts | La guerre des Domaines a commencé.
+La Plaine des Dieux Morts s'étend jusqu'à l'horizon : une étendue grise jonchée d'ossements si grands qu'on y a construit des forteresses. Des côtes de la taille de tours. Des crânes qui servent de citadelles. Personne ne sait quels dieux sont morts ici. Personne n'ose le demander au Sort.
+D'un côté, les armées de Valor : des rangs d'armures claires, des chevaliers par milliers, des Saints dont la seule présence fait plier l'herbe. De l'autre, les armées de Song : moins ordonnées, plus nombreuses, plus étranges, avec des créatures apprivoisées et des Éveillés aux Aspects que personne n'a jamais classés.
+Entre les deux, des citadelles de Dormeurs et d'Éveillés sans Clan, prises au piège.
+?flag:pacte_sunny :: Sunny est à côté de toi, adossé à un os de dieu. « Alors », dit-il. « On choisit un camp, ou on fait comme d'habitude ? »
+Tu es Maître. Tu ne peux plus te contenter de survivre. Ton choix pèsera.
+* audacieux | Rejoindre les rangs du Clan Valor. -> v6_01 ; aff loyaute+1 courage+1 ; flag camp_valor ; si flag:faction_valor / flag:serment_valor / aff:courage>=20
+* rusé | Rejoindre le Clan Song. -> s6_01 ; aff ruse+1 ambition+1 ; flag camp_song ; si flag:faction_song / flag:agent_song / aff:ruse>=20
+* compatissant | Suivre Nephis, qui refuse les deux Clans. -> n6_01 ; aff loyaute+2 ; flag camp_nephis ; si !flag:fin_traitre
+* prudent | Protéger les citadelles sans Clan prises entre les deux armées. -> g6_01 ; aff compassion+1 survie+1 ; flag camp_libres
+* cruel | Lever ta propre bannière et profiter du chaos. -> o6_01 ; aff ambition+3 ; flag camp_propre
+
+# ---------- Voie de Valor ----------
+
+=== v6_01
+@lieu domaine_valor
+@effets decouvre domaine_valor
+@journal Sous la bannière de Valor | Tu combats pour le Clan Valor.
+Le Domaine de Valor est un réseau de citadelles reliées par des routes pavées d'os blancs. Partout, l'ordre, la discipline, les armures polies. Dame Ilse, devenue Sainte depuis la chute du Quadrant Sud, t'accueille au sommet d'un crâne-forteresse.
+Ta première mission arrive dès le lendemain. Une citadelle de Dormeurs sans Clan, sur la frontière, a laissé passer des éclaireurs de Song. Le Clan ordonne de la « neutraliser ». Le mot est choisi avec soin.
+* prudent | Obéir, mais neutraliser au sens le plus doux : désarmer, pas tuer. -> v6_02 ; aff loyaute+1 compassion+1 ; flag valor_doux
+* cruel | Obéir à la lettre. Le Clan a ses raisons. -> v6_02 ; aff loyaute+2 cruaute+2 ; flag valor_brutal ; div Tu as rasé une citadelle de Dormeurs sans Clan sur ordre de Valor.
+* compatissant | Prévenir la citadelle en secret pour qu'elle évacue. -> v6_02 ; aff compassion+2 ruse+1 ; flag valor_trahison_douce ; compte mensonge+1
+* audacieux | Refuser l'ordre devant Dame Ilse. -> v6_02 ; aff courage+2 ; flag valor_refus ; rel Ilse-15 rival "Elle t'a vu{|e} refuser un ordre du Clan."
+
+=== v6_02
+@lieu plaine_dieux
+@journal Le champion de Song | Un champion de Song t'a défié{|e}.
+?flag:valor_refus :: Ton refus a fait le tour du Domaine. Certains chevaliers ne te saluent plus. D'autres te saluent plus bas qu'avant.
+Au troisième jour de bataille, un champion de Song s'avance seul entre les deux armées. Un Maître, comme toi, au visage couvert d'un voile de soie, armé d'une lance d'os. Il défie le meilleur de Valor. Dame Ilse te désigne.
+Le duel dure longtemps. Au bout du compte, ton adversaire est à genoux, désarmé, ta lame sur sa gorge. Les deux armées retiennent leur souffle.
+* cruel | L'achever. C'est la guerre. -> v6_03 ; aff cruaute+2 courage+1 ; flag champion_tue ; eclat Éclats du Champion de Song :: Des fragments d'âme d'un Maître, soyeux et froids.
+* compatissant | L'épargner devant les deux armées. -> v6_03 ; aff compassion+2 ; flag champion_epargne
+* rusé | Le faire prisonnier pour l'interroger. -> v6_03 ; aff ruse+2 curiosite+1 ; flag champion_prisonnier
+* audacieux | Lever son voile et regarder son visage. -> v6_03 ; aff curiosite+2 ; flag champion_visage
+
+=== v6_03
+@lieu domaine_valor
+@journal Le serment du Saint | Valor exige ton âme.
+?flag:champion_visage :: Sous le voile, un garçon à peine plus vieux que toi, des Périphéries, comme beaucoup. Il te regarde sans peur. « On est les mêmes », dit-il. « Ils nous font juste porter des couleurs différentes. »
+?flag:champion_prisonnier :: Le prisonnier parle. Il raconte que Song n'a pas commencé la guerre. Que personne ne sait qui l'a commencée. Que les deux Souverains semblent presque soulagés qu'elle ait lieu.
+?flag:champion_tue :: Le Domaine de Valor t'acclame comme un héros. Tu as du sang sur les mains et des fleurs dans les bras.
+Dame Ilse te convoque. « Tu vas bientôt affronter ton Troisième Cauchemar », dit-elle. « Tu le sens, comme moi je l'ai senti. Si tu en reviens Saint{|e}, le Clan Valor veut ton serment éternel au Souverain. Pas à moi. À lui. » Elle hésite. « Ceux qui le prêtent ne sont plus tout à fait les mêmes après. »
+* prudent | Promettre de prêter serment au Souverain. -> ~guerre*2>t6_01 ; aff loyaute+2 ; flag valor_loyal
+* rusé | Promettre, sans intention de tenir. -> ~guerre*2>t6_01 ; aff ruse+2 ; compte mensonge+1 ; flag valor_feinte
+* audacieux | Lui demander ce qu'elle entend par « plus tout à fait les mêmes ». -> ~guerre*2>t6_01 ; aff curiosite+2 ; flag doute_souverains ; rel Ilse+10 "Elle t'a avoué que le serment l'avait changée."
+* compatissant | Refuser. Tu ne donneras ton âme à personne. -> ~guerre*2>t6_01 ; aff courage+1 loyaute-1 ; flag valor_rupture ; rel Ilse-10 rival
+
+# ---------- Voie de Song ----------
+
+=== s6_01
+@lieu domaine_song
+@effets decouvre domaine_song
+@journal Dans le Domaine de Song | Tu sers le Clan Song.
+Le Domaine de Song ne ressemble à aucune forteresse. Ce sont des jardins suspendus entre des côtes de dieux morts, des palais de soie et de verre, des fontaines qui coulent vers le haut. Le Sénéchal Orel t'y accueille comme un vieil ami.
+« Le Clan a besoin de vos yeux », dit-il. « Vous connaissez des gens chez Valor. Des gens qui vous font confiance. Il nous faut la position de leurs réserves d'éclats d'âme. »
+* rusé | Donner de fausses positions. Song n'a pas besoin de savoir que tu mens. -> s6_02 ; aff ruse+2 ; flag song_faux ; compte mensonge+1
+* cruel | Donner les vraies. La guerre se gagne avec des informations. -> s6_02 ; aff ambition+2 cruaute+1 ; flag song_vrai ; div Tu as livré les réserves de Valor au Clan Song.
+* prudent | Prétendre ne rien savoir. -> s6_02 ; aff survie+2 ; flag song_rien
+* audacieux | Demander à Orel ce que Song gagnera vraiment avec cette guerre. -> s6_02 ; aff curiosite+2 ; flag doute_souverains
+
+=== s6_02
+@lieu domaine_song
+@journal La demande du Sénéchal | Song veut quelqu'un que tu connais.
+Le Sénéchal te convoque une nuit dans un pavillon de verre, au-dessus du vide.
+?!statut:Cassie=mort :: « La voyante », dit-il. « Cassie. Elle voit l'avenir de cette guerre. Si elle était avec nous, la guerre serait finie en une semaine. Moins de morts. Vous voyez ? Ce serait presque charitable. »
+?statut:Cassie=mort :: « Étoile Changeante », dit-il. « Elle frappe nos convois et ceux de Valor. Elle allonge la guerre. Si vous nous aidiez à l'arrêter, la guerre serait finie en une semaine. Moins de morts. Vous voyez ? Ce serait presque charitable. »
+Il ne te demande pas de la tuer. Il te demande de l'attirer dans un piège. Il appelle ça « une invitation ».
+* cruel | Accepter. La guerre finira plus vite. -> s6_03 ; aff ambition+2 cruaute+2 ; flag piege_song ; flag trahi
+* rusé | Accepter, et prévenir la cible en secret. -> s6_03 ; aff ruse+3 loyaute+1 ; flag song_double ; compte mensonge+1
+* audacieux | Refuser, et le dire en face. -> s6_03 ; aff courage+2 loyaute+1 ; flag song_refus ; rel Orel-20 ennemi "Tu as refusé de lui livrer quelqu'un. Il ne l'oubliera pas."
+* compatissant | Proposer une autre solution : des négociations, avec toi comme messager. -> s6_03 ; aff compassion+2 ; flag cherche_paix
+
+=== s6_03
+@lieu domaine_song
+@journal La Souveraine | Tu as été présenté{|e} à la Souveraine de Song.
+?flag:piege_song :: Le piège fonctionne. Tu ne veux pas savoir ce qui se passe ensuite. Tu le sauras quand même.
+?flag:song_double :: Le piège se referme sur du vide. La cible avait disparu une heure avant. Le Sénéchal te regarde longtemps, sans rien dire. Puis il sourit. Ça, c'est inquiétant.
+On te mène, les yeux bandés, jusqu'au cœur du Domaine. Quand on te retire le bandeau, tu es dans une salle sans murs, au milieu d'un jardin infini, face à une femme assise sur un trône de racines. Tu sens sa présence comme on sent la gravité. Une Suprême. Une Souveraine.
+Elle ne dit qu'une phrase. « Reviens Saint{|e}, et tu seras à moi. »
+* prudent | T'incliner. -> ~guerre*2>t6_01 ; aff survie+1 loyaute+1 ; flag song_loyal
+* rusé | T'incliner, en gardant ton âme pour toi. -> ~guerre*2>t6_01 ; aff ruse+2 ; flag song_feinte
+* audacieux | Lui demander pourquoi les Souverains veulent cette guerre. -> ~guerre*2>t6_01 ; aff courage+2 curiosite+1 ; flag doute_souverains
+* cruel | Lui offrir plus que ton âme : la tête de Valor. -> ~guerre*2>t6_01 ; aff ambition+3 cruaute+1 ; flag song_loyal ; flag ambition_song
+
+# ---------- Voie de Nephis ----------
+
+=== n6_01
+@lieu plaine_dieux
+@journal La troisième voie | Tu suis Nephis entre les deux armées.
+Nephis ne combat pour personne. Avec une poignée d'Éveillés sans Clan, elle frappe les convois des deux camps, détruit les réserves d'éclats d'âme, libère les prisonniers, et disparaît avant qu'on puisse la poursuivre.
+?!statut:Cassie=mort :: Cassie guide le groupe. Elle voit où seront les patrouilles une heure avant qu'elles n'y soient.
+?rel:Sunny>=30 :: Sunny vous accompagne, quand ça lui chante. Il apparaît sorti d'une ombre, livre une information, et repart.
+Ce soir, la cible est un convoi de Valor. Mais le convoi transporte aussi des blessés de Song capturés.
+* compatissant | Attaquer, mais libérer les blessés avant de détruire le convoi. -> n6_02 ; aff compassion+2 courage+1 ; flag blesses_liberes
+* audacieux | Attaquer de front, comme Nephis. -> n6_02 ; aff courage+2 loyaute+1 ; rel Nephis+10 "Vous avez frappé le convoi côte à côte."
+* rusé | Proposer de saboter plutôt que d'attaquer : moins de morts, autant d'effet. -> n6_02 ; aff ruse+2 compassion+1 ; flag sabotage
+* prudent | Proposer de laisser passer ce convoi-là. -> n6_02 ; aff survie+1 compassion+1 ; rel Nephis-5 "Elle n'a pas aimé ta prudence, mais elle t'a écouté{|e}."
+
+=== n6_02
+@lieu plaine_dieux
+@journal La vérité de Nephis | Nephis t'a dit ce qu'elle veut vraiment.
+Une nuit, près d'un feu caché au creux d'un crâne de dieu, Nephis parle. Ça ne lui arrive presque jamais.
+« Mon père était un Saint », dit-elle. « Les Souverains l'ont envoyé mourir dans un Cauchemar dont personne ne revient. Ils savaient. Ils l'ont fait parce qu'il devenait trop fort. » Elle regarde le feu. « Cette guerre, ce sont eux qui la veulent. Elle fait mourir les forts, ceux qui pourraient un jour les remplacer. Je veux qu'elle s'arrête. Ensuite, je veux qu'ils paient. »
+?flag:doute_souverains :: Tu repenses à ce que tu as entendu ailleurs. Tout concorde.
+* audacieux | « Alors on les fera payer ensemble. » -> n6_03 ; aff loyaute+2 courage+1 ; rel Nephis+20 allié "Tu as juré de l'aider à affronter les Souverains." ; flag serment_nephis2
+* compatissant | « Arrêtons d'abord la guerre. La vengeance peut attendre. » -> n6_03 ; aff compassion+2 ; rel Nephis+10 ; flag cherche_paix
+* rusé | « Il nous faut des preuves. Sans preuves, personne ne te suivra. » -> n6_03 ; aff curiosite+2 ruse+1 ; flag cherche_preuves ; rel Nephis+10
+* cruel | « Et si c'était toi qui prenais leur place ? » -> n6_03 ; aff ambition+2 ; rel Nephis-10 "Elle n'a pas aimé ta question. Elle y a réfléchi quand même."
+
+=== n6_03
+@lieu plaine_dieux
+@journal La vision de la guerre | Une vision sur la fin de la guerre.
+?!statut:Cassie=mort :: Cassie te prend la main, un matin, sans prévenir. Ses yeux aveugles fixent quelque chose que personne ne voit. « Je vois la fin de la guerre », dit-elle. « Je vois une ville qui brûle chaque nuit. Tu y es. Et tu en reviens… différent{|e}. »
+?statut:Cassie=mort :: Personne ne voit l'avenir pour toi, cette fois. Mais tu le sens quand même : ton Troisième Cauchemar approche. Quelque chose qui brûle. Quelque chose qui recommence.
+Nephis te regarde. Elle aussi le sent. « Si tu y vas maintenant, tu nous manqueras ici », dit-elle. « Mais si tu en reviens Saint{|e}, tout change. »
+* prudent | Te préparer au Troisième Cauchemar. -> ~guerre*2>t6_01 ; aff survie+1 loyaute+1
+* audacieux | Promettre de revenir à temps pour la dernière bataille. -> ~guerre*2>t6_01 ; aff loyaute+2 ; flag promesse_bataille
+
+# ---------- Voie des citadelles libres ----------
+
+=== g6_01
+@lieu citadelle_libre
+@effets decouvre citadelle_libre
+@journal La Citadelle des Sans-Clan | Tu protèges ceux que personne ne protège.
+La Citadelle des Sans-Clan est une tour creusée dans le fémur d'un dieu, au milieu de la plaine, exactement entre les deux armées. Huit cents Dormeurs et Éveillés y vivent, sans Clan, sans protecteur, sans illusion.
+Le chef de la citadelle, un vieil Éveillé nommé Corvin, t'accueille sans enthousiasme. « Les Maîtres viennent ici pour recruter ou pour piller. Toi, tu viens pour quoi ? »
+* compatissant | « Pour vous protéger. Rien d'autre. » -> g6_02 ; aff compassion+2 ; rel Corvin+10 inconnu "Le chef de la Citadelle des Sans-Clan. Il ne croit pas encore en toi."
+* rusé | « Pour vous aider à négocier avec les deux Clans. » -> g6_02 ; aff ruse+1 compassion+1 ; flag negociateur ; rel Corvin+10 inconnu "Le chef de la Citadelle des Sans-Clan."
+* audacieux | « Pour faire de cette citadelle un endroit que personne n'osera toucher. » -> g6_02 ; aff ambition+2 courage+1 ; rel Corvin+5 inconnu "Il se méfie de ton ambition."
+* prudent | « Je ne sais pas encore. » -> g6_02 ; aff survie+1 curiosite+1 ; rel Corvin+15 inconnu "Il a apprécié ta franchise."
+
+=== g6_02
+@lieu citadelle_libre
+@journal Le siège | Les deux Clans veulent la Citadelle.
+Une semaine plus tard, les deux Clans exigent la Citadelle en même temps. Valor veut en faire un avant-poste. Song veut ses habitants comme main-d'œuvre. Les deux donnent trois jours.
+Corvin réunit les habitants. Ils regardent tous vers toi. Tu es le seul Maître de la tour.
+* audacieux | Défendre la Citadelle contre les deux Clans à la fois. -> g6_03 ; aff courage+3 loyaute+1 ; flag defend_citadelle
+* rusé | Monter les deux Clans l'un contre l'autre pour qu'ils se battent devant les murs. -> g6_03 ; aff ruse+3 ; flag clans_monte
+* compatissant | Évacuer tout le monde de nuit vers les ruines du nord. -> g6_03 ; aff compassion+2 survie+1 ; flag citadelle_evacuee
+* prudent | Négocier : la Citadelle neutre, en échange de soins pour les blessés des deux camps. -> g6_03 ; aff compassion+1 curiosite+1 loyaute+1 ; flag citadelle_hopital ; flag cherche_paix
+
+=== g6_03
+@lieu citadelle_libre
+@journal Le prix de la neutralité | La Citadelle a survécu, à sa manière.
+?flag:defend_citadelle :: Tu tiens les murs pendant deux jours contre les avant-gardes des deux Clans. Le troisième jour, ils renoncent tous les deux : une tour qui coûte autant de Maîtres ne vaut pas la peine.
+?flag:clans_monte :: Les deux avant-gardes se rencontrent au pied des murs, chacune persuadée que l'autre est venue lui voler la tour. Ils se battent toute la nuit. Au matin, ils se retirent tous les deux, épuisés. Personne n'a touché la Citadelle.
+?flag:citadelle_evacuee :: Les huit cents habitants marchent toute la nuit vers le nord. Quand les Clans entrent dans la tour, ils la trouvent vide. Elle ne vaut plus rien pour personne.
+?flag:citadelle_hopital :: Les deux Clans acceptent, de mauvaise grâce. En une semaine, la Citadelle devient le seul endroit de la plaine où un chevalier de Valor et un Éveillé de Song peuvent dormir côte à côte, sur des brancards voisins.
+Corvin te serre la main longuement. « Tu n'es pas comme les autres Maîtres. » Ce n'est pas un compliment. Pas tout à fait. Une inquiétude, plutôt.
+* prudent | Te préparer au Troisième Cauchemar, qui approche. -> ~guerre*2>t6_01 ; rel Corvin+20 allié "Le chef de la Citadelle des Sans-Clan. Il te fait confiance."
+
+# ---------- Voie de la bannière propre ----------
+
+=== o6_01
+@lieu plaine_dieux
+@journal Ta propre bannière | Tu as levé ta propre bannière.
+Tu plantes ta propre bannière au sommet d'un os de dieu, entre les deux armées. Un tissu sans armoiries. Pour l'instant.
+?flag:commande_legion :: Les souvenirs de la Neuvième Légion te reviennent. Tu sais ce que c'est, de faire marcher des hommes derrière un bout de tissu.
+?flag:celebre :: Ton nom est connu dans le monde éveillé. Des Éveillés sans Clan viennent à toi parce qu'ils l'ont vu sur les écrans.
+En une semaine, deux cents Éveillés se rallient à toi : des déserteurs, des mercenaires, des orphelins de Clan, des Maîtres déçus. Pas une armée. Une bande. Mais une bande qui t'appartient.
+* audacieux | Les mener piller les arrières des deux Clans. -> o6_02 ; aff ambition+2 courage+1 ; flag bande_pillarde
+* rusé | Proposer leurs services au plus offrant. -> o6_02 ; aff ruse+2 ambition+1 ; flag bande_mercenaire
+* compatissant | En faire les protecteurs des Dormeurs pris entre les feux. -> o6_02 ; aff compassion+2 loyaute+1 ; flag bande_protectrice
+* cruel | Les tenir par la peur. Une bande obéit mieux quand elle tremble. -> o6_02 ; aff cruaute+2 ambition+2 ; flag bande_peur
+
+=== o6_02
+@lieu citadelle_libre
+@effets decouvre citadelle_libre
+@journal La citadelle conquise | Tu t'es emparé{|e} d'une citadelle.
+Une citadelle abandonnée se dresse au nord de la plaine, creusée dans la cage thoracique d'un dieu. Ses défenseurs sont morts ou partis. Tu la prends en une nuit.
+?flag:bande_protectrice :: Les Dormeurs de la plaine viennent s'y réfugier par centaines. Tu ne les refuses pas.
+?flag:bande_peur :: Tes hommes la tiennent bien. Ils dorment mal.
+?flag:bande_mercenaire :: Les envoyés des deux Clans arrivent dès le lendemain, avec des coffres d'éclats d'âme.
+?flag:bande_pillarde :: Tes hommes y entassent le butin de leurs raids. La citadelle sent l'or et la fumée.
+Pour la première fois de ta vie, tu possèdes un territoire dans le Royaume des Rêves. C'est petit. C'est fragile. C'est à toi.
+* audacieux | Lui donner un nom. -> o6_03 ; aff ambition+2 ; flag citadelle_nommee
+* prudent | Fortifier ses murs avant tout. -> o6_03 ; aff survie+2
+* compatissant | Y installer un hôpital pour les blessés des deux camps. -> o6_03 ; aff compassion+2 ; flag cherche_paix
+
+=== o6_03
+@lieu citadelle_libre
+@journal L'émissaire | Les Clans courtisent ta bannière.
+Un émissaire arrive à tes portes. Ni de Valor, ni de Song. Il porte une armure noire sans emblème et un masque d'argent. Il parle au nom de « ceux qui veulent que la guerre continue ».
+« Les Souverains ont besoin que la guerre dure », dit-il. « Elle élimine ceux qui pourraient les remplacer. Vous êtes de ceux-là. Mais vous pourriez être de notre côté. Nous avons de l'avenir pour les ambitieux. »
+* cruel | L'écouter jusqu'au bout. -> ~guerre*2>t6_01 ; aff ambition+2 ; flag emissaire_ecoute ; flag doute_souverains
+* audacieux | Le jeter dehors. -> ~guerre*2>t6_01 ; aff courage+2 ; flag doute_souverains
+* rusé | Le capturer et le faire parler. -> ~guerre*2>t6_01 ; aff ruse+2 curiosite+1 ; flag doute_souverains ; flag cherche_preuves ; souvenir Masque d’Argent de l’Émissaire :: Un masque d'argent sans visage, porté par un serviteur des Souverains.
+
+# ---------- Retour du Troisième Cauchemar : la bataille ----------
+
+=== a6_bataille
+@lieu plaine_dieux
+@journal La bataille des Os | La bataille décisive de la guerre des Domaines.
+La bataille décisive a commencé pendant ton Cauchemar. Les deux armées se sont jetées l'une sur l'autre au centre de la plaine, et des milliers d'Éveillés meurent entre les côtes des dieux morts.
+?flag:camp_valor :: Les chevaliers de Valor te voient revenir et poussent un cri. Dame Ilse lève son épée vers toi.
+?flag:camp_song :: Les Éveillés de Song s'écartent devant toi, avec respect et méfiance. Le Sénéchal te fait signe depuis une litière.
+?flag:camp_nephis :: Nephis combat seule au centre de la plaine, entre les deux armées, une flamme blanche dans chaque main. Elle t'attendait.
+?flag:camp_libres :: La Citadelle des Sans-Clan brûle. Les deux Clans ont fini par s'en prendre à elle. Corvin tient la porte avec trois hommes.
+?flag:camp_propre :: Ta bannière flotte encore au nord. Tes hommes tiennent. Ils regardent vers toi.
+Au-dessus de la plaine, deux présences immenses s'affrontent à distance, sans jamais se toucher : les Souverains de Valor et de Song, qui regardent leurs armées s'entretuer comme on regarde une partie d'échecs.
+* audacieux | Te jeter dans la bataille pour ton camp. -> a6_combat ; aff courage+2 loyaute+1
+* compatissant | Courir vers ceux qui ont le plus besoin de toi. -> a6_sauver ; aff compassion+3
+* rusé | Comprendre pourquoi les Souverains ne combattent pas eux-mêmes. -> a6_souverains ; aff curiosite+3
+* cruel | Profiter du chaos pour éliminer tes rivaux. -> a6_rivaux ; aff cruaute+2 ambition+2
+
+=== a6_combat
+@lieu plaine_dieux
+@journal Au cœur de la bataille | Tu as combattu comme un{|e} Saint{|e}.
+Tu entres dans la bataille comme une pierre dans une mare. Les rangs ennemis se plient autour de toi. {capa} fait ce que tu n'aurais jamais cru possible : il change le cours de la mêlée sur cent mètres.
+?flag:camp_valor :: Valor avance. Les chevaliers crient ton nom.
+?flag:camp_song :: Song avance. Des créatures apprivoisées se ruent dans la brèche que tu as ouverte.
+?flag:camp_nephis / flag:camp_libres / flag:camp_propre :: Tu ne combats pour aucun Clan. Tu frappes ceux qui frappent les faibles, d'un côté comme de l'autre. Les deux armées finissent par t'éviter.
+Un Saint ennemi se dresse devant toi, puis un autre. Tu les affrontes. Tu survis. Eux pas tous.
+* audacieux | Continuer. -> a6_fin ; flag exploit_guerre ; eclat Éclats d’un Saint :: Des fragments d'âme d'une puissance presque insoutenable.
+
+=== a6_sauver
+@lieu citadelle_libre
+@journal Ceux qui avaient besoin de toi | Tu as sauvé ceux que la guerre allait écraser.
+Tu laisses la bataille aux armées et tu cours vers ceux qui n'ont pas d'armée : les blessés abandonnés, les Dormeurs piégés, les porteurs, les cuisiniers, les enfants des citadelles.
+?flag:camp_libres :: Tu arrives à la Citadelle au moment où la porte cède. Corvin est à terre. Tu te places dans l'embrasure, et la porte ne cède plus.
+?!flag:camp_libres :: Tu ouvres un passage à travers les lignes et tu fais sortir de la plaine des centaines de personnes que personne n'aurait comptées parmi les pertes.
+Personne ne chantera cette partie de la bataille. Elle compte quand même.
+* compatissant | Continuer. -> a6_fin ; flag sauve_plaine
+
+=== a6_souverains
+@lieu plaine_dieux
+@journal Le regard des Souverains | Tu as compris le jeu des Souverains.
+Tu prends de la hauteur, au sommet d'un crâne de dieu, et tu regardes la bataille comme les Souverains la regardent : d'en haut.
+Et tu vois. Les deux armées ne sont pas envoyées n'importe où. Les Saints et les Maîtres les plus forts des deux camps, ceux qui auraient pu un jour devenir Suprêmes, sont systématiquement placés là où ils mourront. Les faibles, eux, sont gardés en réserve.
+La guerre n'est pas une guerre entre Valor et Song. C'est une purge, menée ensemble par deux Souverains qui se haïssent mais qui ont la même peur : être remplacés.
+?flag:doute_souverains / flag:cherche_preuves :: Tout ce que tu avais entendu se met en place, morceau par morceau.
+* rusé | Graver tout ce que tu as vu dans ta mémoire. Ce sont des preuves. -> a6_fin ; flag preuves_purge ; flag exploit_guerre
+
+=== a6_rivaux
+@lieu plaine_dieux
+@journal Le chaos | Tu as éliminé tes rivaux dans la mêlée.
+Dans le chaos d'une bataille de cette taille, personne ne sait qui frappe qui. Tu en profites.
+?flag:camp_valor :: Un Maître de Valor qui te jalousait tombe au cours de la bataille. Personne ne remarque que la blessure est dans son dos.
+?flag:camp_song :: Un conseiller du Sénéchal, qui avait des projets pour ta place, ne revient pas de la bataille.
+?!flag:camp_valor & !flag:camp_song :: Deux Saints qui auraient pu te barrer la route dans les années à venir disparaissent dans la mêlée.
+[[Le Sort a pris note de ton choix.]]
+* cruel | Continuer. -> a6_fin ; flag rivaux_elimines ; div Tu as assassiné des alliés pendant la bataille des Os.
+
+=== a6_fin
+@lieu plaine_dieux
+@special fin_acte 6
+@suite a7_debut
+@journal Fin de l'Acte VI | La guerre s'achève. Une autre commence.
+La bataille dure trois jours. Au soir du troisième, les deux armées se retirent, épuisées, sans vainqueur. Les Souverains déclarent une trêve. Ils ont obtenu ce qu'ils voulaient : la plaine est couverte de Saints et de Maîtres morts, et aucun d'entre eux ne les menacera plus.
+Sauf toi.
+Tu es Saint{|e}. Tu as survécu. Et tu sens, au fond de ton âme, que tu n'es plus très loin du sommet. Les Souverains le sentent aussi. Leurs regards, désormais, se tournent vers toi.

@@ -1,0 +1,85 @@
+/* =====================================================================
+   LIEUX : carte (monde, position) et ambiance (amb = type de décor).
+   Mondes : eveil, sud, reves, cauchemar1..5, audela.
+   « groupe » = Cauchemar auquel le lieu appartient (une partie n'en voit qu'un).
+   ===================================================================== */
+export const MONDES = {
+  eveil: 'Monde éveillé', sud: 'Quadrant Sud', reves: 'Royaume des Rêves',
+  cauchemar1: 'Premier Cauchemar', cauchemar2: 'Deuxième Cauchemar', cauchemar3: 'Troisième Cauchemar',
+  cauchemar4: 'Quatrième Cauchemar', cauchemar5: 'Cinquième Cauchemar', audela: 'Au-delà'
+};
+
+/* Nom affiché de chaque Cauchemar (groupe) sur la carte */
+export const CAUCHEMARS = {
+  col: 'Le Col des Mille Lames', nav: 'Le Lamentation',
+  cour: 'La Cour du Roi Sans Visage', armee: 'La Neuvième Légion',
+  brasier: 'La Ville qui Brûle Chaque Nuit', tour: 'La Tour des Mille Rois', voix: 'La Voix du Sort'
+};
+
+export const LIEUX = {
+  peripherie:     { nom: 'Les Périphéries', monde: 'eveil', amb: 'peripherie', x: 70, y: 215 },
+  orphelinat:     { nom: "Orphelinat d'État n° 9", monde: 'eveil', amb: 'interieur', x: 125, y: 255 },
+  ville:          { nom: 'NQSC — Quartiers centraux', monde: 'eveil', amb: 'ville_nuit', x: 190, y: 150 },
+  quartier_haut:  { nom: 'Les Hauts-Quartiers', monde: 'eveil', amb: 'ville_nuit', x: 255, y: 90 },
+  poste_police:   { nom: 'Poste de police du secteur Est', monde: 'eveil', amb: 'interieur', x: 120, y: 165 },
+  centre_sommeil: { nom: 'Centre de confinement des Dormeurs', monde: 'eveil', amb: 'interieur', x: 205, y: 220 },
+  academie:       { nom: "Académie de l'Éveil", monde: 'eveil', amb: 'academie', x: 330, y: 160 },
+  aca_dortoirs:   { nom: 'Académie — Dortoirs', monde: 'eveil', amb: 'interieur', x: 368, y: 188 },
+  aca_arene:      { nom: "Académie — Salle d'armes", monde: 'eveil', amb: 'interieur', x: 368, y: 130 },
+  aca_bibli:      { nom: 'Académie — Bibliothèque des Cauchemars', monde: 'eveil', amb: 'interieur', x: 300, y: 122 },
+  aca_cour:       { nom: 'Académie — Cour enneigée', monde: 'eveil', amb: 'academie', x: 300, y: 198 },
+  hopital:        { nom: 'Hôpital des Éveillés', monde: 'eveil', amb: 'interieur', x: 245, y: 255 },
+  siege_valor:    { nom: 'Siège du Clan Valor', monde: 'eveil', amb: 'ville_nuit', x: 55, y: 95 },
+  residence_song: { nom: 'Résidence du Clan Song', monde: 'eveil', amb: 'interieur', x: 190, y: 55 },
+  qg_gouv:        { nom: 'QG des Éveillés du gouvernement', monde: 'eveil', amb: 'interieur', x: 150, y: 100 },
+  porte_peripherie: { nom: 'La Porte des Périphéries', monde: 'eveil', amb: 'cendres', x: 40, y: 250 },
+  sud_port:       { nom: 'Port d’évacuation', monde: 'sud', amb: 'neige', x: 290, y: 90 },
+  sud_route:      { nom: 'La Route des Glaces', monde: 'sud', amb: 'neige', x: 170, y: 170 },
+  sud_falaise:    { nom: 'La Falaise du Dernier Convoi', monde: 'sud', amb: 'neige', x: 330, y: 150 },
+  // Premier Cauchemar : le Col
+  col_forteresse: { nom: 'La Forteresse du Col', monde: 'cauchemar1', groupe: 'col', amb: 'neige', x: 200, y: 150 },
+  col_remparts:   { nom: 'Les Remparts Gelés', monde: 'cauchemar1', groupe: 'col', amb: 'neige', x: 200, y: 70 },
+  col_crypte:     { nom: 'La Crypte des Commandants', monde: 'cauchemar1', groupe: 'col', amb: 'interieur', x: 115, y: 220 },
+  col_sentier:    { nom: 'Le Sentier des Pendus', monde: 'cauchemar1', groupe: 'col', amb: 'neige', x: 305, y: 230 },
+  // Premier Cauchemar : le Lamentation
+  nav_pont:       { nom: 'Le Pont du Lamentation', monde: 'cauchemar1', groupe: 'nav', amb: 'mer_noire', x: 200, y: 140 },
+  nav_cale:       { nom: 'La Cale Inondée', monde: 'cauchemar1', groupe: 'nav', amb: 'interieur', x: 200, y: 230 },
+  nav_cabine:     { nom: 'La Cabine du Capitaine', monde: 'cauchemar1', groupe: 'nav', amb: 'interieur', x: 290, y: 120 },
+  nav_mat:        { nom: 'Le Nid-de-Pie', monde: 'cauchemar1', groupe: 'nav', amb: 'mer_noire', x: 200, y: 50 },
+  nav_epave:      { nom: "L'Épave Jumelle", monde: 'cauchemar1', groupe: 'nav', amb: 'brume', x: 70, y: 180 },
+  // Royaume des Rêves
+  rivage_oublie:  { nom: 'Le Rivage Oublié', monde: 'reves', amb: 'mer_noire', x: 90, y: 215 },
+  labyrinthe:     { nom: 'Le Labyrinthe de Corail', monde: 'reves', amb: 'brume', x: 140, y: 170 },
+  mer_sombre:     { nom: 'La Mer Sombre', monde: 'reves', amb: 'mer_noire', x: 55, y: 262 },
+  cite_sombre:    { nom: 'La Cité Sombre', monde: 'reves', amb: 'ruines', x: 220, y: 135 },
+  chateau:        { nom: 'Le Château Lumineux', monde: 'reves', amb: 'interieur', x: 260, y: 160 },
+  fleche_ecarlate:{ nom: 'La Flèche Écarlate', monde: 'reves', amb: 'cendres', x: 245, y: 60 },
+  plaine_dieux:   { nom: 'La Plaine des Dieux Morts', monde: 'reves', amb: 'ruines', x: 300, y: 250 },
+  domaine_valor:  { nom: 'Le Domaine de Valor', monde: 'reves', amb: 'neige', x: 370, y: 210 },
+  domaine_song:   { nom: 'Le Domaine de Song', monde: 'reves', amb: 'temple', x: 370, y: 280 },
+  citadelle_libre:{ nom: 'La Citadelle des Sans-Clan', monde: 'reves', amb: 'brume', x: 330, y: 220 },
+  concile:        { nom: 'Le Concile des Souverains', monde: 'reves', amb: 'temple', x: 250, y: 290 },
+  // Deuxièmes Cauchemars
+  cour_salle:     { nom: 'La Salle du Trône Doré', monde: 'cauchemar2', groupe: 'cour', amb: 'temple', x: 200, y: 130 },
+  cour_cuisines:  { nom: 'Les Cuisines du Palais', monde: 'cauchemar2', groupe: 'cour', amb: 'interieur', x: 110, y: 220 },
+  cour_jardins:   { nom: 'Les Jardins Pétrifiés', monde: 'cauchemar2', groupe: 'cour', amb: 'brume', x: 300, y: 220 },
+  cour_tour:      { nom: 'La Tour de la Chancelière', monde: 'cauchemar2', groupe: 'cour', amb: 'interieur', x: 310, y: 70 },
+  arm_camp:       { nom: 'Le Camp de la Neuvième', monde: 'cauchemar2', groupe: 'armee', amb: 'desert', x: 80, y: 230 },
+  arm_desert:     { nom: 'Le Désert de Verre Rouge', monde: 'cauchemar2', groupe: 'armee', amb: 'desert', x: 170, y: 160 },
+  arm_oasis:      { nom: "L'Oasis Impossible", monde: 'cauchemar2', groupe: 'armee', amb: 'desert', x: 250, y: 220 },
+  arm_cite:       { nom: 'La Cité Promise', monde: 'cauchemar2', groupe: 'armee', amb: 'desert', x: 320, y: 80 },
+  // Troisième Cauchemar
+  brasier_cachot: { nom: 'Les Cachots Impériaux', monde: 'cauchemar3', groupe: 'brasier', amb: 'interieur', x: 100, y: 230 },
+  brasier_place:  { nom: 'La Place des Bûchers', monde: 'cauchemar3', groupe: 'brasier', amb: 'cendres', x: 200, y: 160 },
+  brasier_palais: { nom: 'Le Palais de Braise', monde: 'cauchemar3', groupe: 'brasier', amb: 'cendres', x: 300, y: 70 },
+  brasier_canaux: { nom: 'Les Canaux de Suie', monde: 'cauchemar3', groupe: 'brasier', amb: 'brume', x: 90, y: 110 },
+  // Quatrième Cauchemar
+  tour_base:      { nom: 'Le Pied de la Tour', monde: 'cauchemar4', groupe: 'tour', amb: 'cendres', x: 200, y: 260 },
+  tour_fer:       { nom: 'Le Niveau du Fer', monde: 'cauchemar4', groupe: 'tour', amb: 'interieur', x: 110, y: 200 },
+  tour_miroirs:   { nom: 'La Galerie des Miroirs', monde: 'cauchemar4', groupe: 'tour', amb: 'temple', x: 290, y: 160 },
+  tour_mendiant:  { nom: 'Le Niveau du Mendiant', monde: 'cauchemar4', groupe: 'tour', amb: 'brume', x: 120, y: 110 },
+  tour_sommet:    { nom: 'Le Sommet des Mille Rois', monde: 'cauchemar4', groupe: 'tour', amb: 'neige', x: 220, y: 50 },
+  // Acte VIII et Cinquième Cauchemar
+  porte_premiere: { nom: 'La Première Porte', monde: 'audela', amb: 'temple', x: 120, y: 200 },
+  au_dela:        { nom: "L'Autre Côté", monde: 'cauchemar5', groupe: 'voix', amb: 'neant', x: 220, y: 140 }
+};

@@ -1,0 +1,226 @@
+# =====================================================================
+# DEUXIÈME CAUCHEMAR B : LA NEUVIÈME LÉGION
+# Désert de verre rouge, soleil qui ne se couche pas, la Reine des Sables.
+# =====================================================================
+
+=== r5_01
+@lieu arm_camp
+@effets decouvre arm_camp ; flag cauchemar2_armee
+@journal La Neuvième Légion | Le Sort t'a jeté{|e} dans une armée perdue.
+Tu ouvres les yeux sous un soleil blanc, une hampe de bois dans les mains. Au bout de la hampe, un étendard en lambeaux claque dans un vent brûlant.
+[[Rôle : Porte-étendard de la Neuvième Légion.]]
+[[Épreuve : mène la Légion jusqu'à la Cité Promise.]]
+Autour de toi, deux mille soldats en armure de bronze marchent dans un désert de verre rouge. Le sol crisse sous les sandales. Le soleil ne se couche jamais. Les hommes ont les lèvres fendues et les yeux brûlés.
+Le général Varro, un vieillard aveugle porté sur un palanquin, dit que la Cité Promise est à sept jours de marche. Il le dit depuis vingt jours.
+?rel:Nephis>=30 / flag:faction_nephis :: À la tête de l'avant-garde, une centurionne aux cheveux argentés se retourne vers l'étendard. Nephis. Elle te reconnaît. Elle hoche la tête, une fois.
+* compatissant | Marcher parmi les soldats et apprendre leurs noms. -> r5_02 ; aff compassion+1 loyaute+1 ; flag noms_soldats
+* rusé | Inspecter les réserves d'eau. -> r5_02 ; aff curiosite+1 survie+1 ; flag compte_eau
+* prudent | Aller voir le général Varro. -> r5_02 ; aff loyaute+2 ; rel Varro+10 inconnu "Le général aveugle de la Neuvième Légion."
+* audacieux | Partir en éclaireur au-delà des dunes. -> r5_02 ; aff curiosite+2 courage+1 ; flag eclaireur_desert ; decouvre arm_desert
+
+=== r5_02
+@lieu arm_camp
+@journal L'eau | Il ne reste presque plus d'eau.
+?flag:compte_eau :: Tu as compté. Il reste de l'eau pour quatre jours. À demi-ration, peut-être six. La Cité est à sept jours, d'après le général. Le calcul est vite fait.
+?flag:noms_soldats :: Tu connais maintenant une centaine de noms. Le plus jeune s'appelle Tavi, il a quinze ans, et il a menti sur son âge pour s'engager.
+?flag:eclaireur_desert :: Au-delà des dunes, tu as vu des traces : de longs sillons dans le verre, comme si quelque chose d'énorme nageait sous la surface.
+?rel:Varro>=10 :: Le général t'a dit : « Je ne vois plus rien, porte-étendard. Mais je sens que tu regardes dans la bonne direction. »
+La nuit, qui n'est pas une nuit puisque le soleil ne se couche pas, tu surprends un groupe de vétérans qui préparent un vol : ils veulent prendre les dernières outres et déserter vers le nord.
+* prudent | Les dénoncer au général. La Légion d'abord. -> r5_03_denonce ; aff loyaute+2
+* compatissant | Leur donner ta propre ration d'eau et les convaincre de rester. -> r5_03_partage ; aff compassion+2 courage+1
+* cruel | Les laisser partir, et prendre ta part du butin. -> r5_03_deserte ; aff survie+2 cruaute+1
+* rusé | Leur proposer un meilleur plan : chercher une source plutôt que de fuir. -> r5_03_source ; aff curiosite+2 ruse+1
+
+=== r5_03_denonce
+@lieu arm_camp
+@journal La justice de la Légion | Les déserteurs ont été punis.
+Le général Varro écoute ton rapport sans bouger. Puis il fait réunir la Légion entière et ordonne que les déserteurs soient fouettés, pas exécutés. « Nous avons besoin de leurs bras », dit-il. « Pas de leur sang. »
+Les vétérans te regardent avec haine. Les jeunes recrues, avec respect. La Légion a choisi son camp, et ce camp, c'est toi.
+* prudent | Continuer. -> ~armee*2>r5_04 ; rel Varro+15 allié "Il a confiance en toi." ; flag legion_disciplinee
+
+=== r5_03_partage
+@lieu arm_camp
+@journal L'eau partagée | Tu as donné ton eau aux déserteurs.
+Tu tends ton outre au plus vieux des déserteurs. Il la regarde comme s'il ne comprenait pas. Puis il boit une gorgée, une seule, et la passe à son voisin.
+« On reste », dit-il finalement. « Pour l'étendard. » Il ne parle pas du bout de tissu en lambeaux. Il parle de toi.
+Tu marches les deux jours suivants avec la langue collée au palais. Ton corps d'Éveillé tient. Celui d'un humain ne tiendrait pas.
+* compatissant | Continuer. -> ~armee*2>r5_04 ; flag veterans_fideles ; rel Veterans+20 allié "Les vétérans de la Neuvième. Ils te suivraient en enfer."
+
+=== r5_03_deserte
+@lieu arm_desert
+@effets decouvre arm_desert
+@journal Le butin | Tu as laissé partir les déserteurs.
+Tu fermes les yeux sur le vol. Les vétérans te laissent une outre pleine en remerciement et disparaissent vers le nord.
+Le lendemain, la Légion découvre qu'il manque un tiers de l'eau. Le général Varro ne dit rien. Il tourne seulement son visage aveugle vers toi, longtemps.
+Trois jours plus tard, vous retrouvez les déserteurs. Ce qu'il en reste. Quelque chose a nagé sous le verre et les a pris par en dessous.
+[[Le Sort a pris note de ton choix.]]
+* cruel | Continuer. -> ~armee*2>r5_04 ; flag eau_volee ; rel Varro-15 rival "Il sait que tu as laissé voler l'eau."
+
+=== r5_03_source
+@lieu arm_oasis
+@effets decouvre arm_oasis
+@journal La source | Tu as trouvé une source sous le verre.
+Tu emmènes les vétérans vers l'est, là où le verre change de couleur. Tu creuses avec ton épée pendant des heures, jusqu'à ce que le verre rouge devienne rose, puis blanc, puis humide.
+Une source. Petite, amère, mais réelle. Les vétérans boivent en riant comme des enfants. Puis ils remplissent toutes les outres et rentrent au camp en héros.
+* rusé | Continuer. -> ~armee*2>r5_04 ; flag source_trouvee ; rel Veterans+15 allié "Les vétérans de la Neuvième. Tu leur as trouvé de l'eau." ; aff curiosite+1
+
+=== r5_04
+@lieu arm_desert
+@effets decouvre arm_desert ; rel Varro+0 mort "Mort dans la tempête de verre, l'étendard à la main."
+@journal La tempête de verre | Le général est tombé.
+Le septième jour, la tempête arrive. Pas une tempête de sable : une tempête de verre. Des milliards d'éclats rouges, tranchants comme des rasoirs, portés par un vent hurlant.
+Et dans la tempête, des choses.
+[[Scarabées de Verre. Monstres Éveillés.]]
+La Légion forme le carré. Les boucliers se lèvent. Les scarabées frappent de tous les côtés à la fois. Au milieu du chaos, le palanquin du général est renversé. Quand tu arrives jusqu'à lui, Varro est en train de mourir.
+« L'étendard », souffle-t-il en cherchant ta main. « Tant qu'il est debout, ils te suivront. Ne le laisse pas tomber. »
+?statut:Veterans=allié :: Les vétérans se serrent autour de toi, boucliers levés. Ils attendent tes ordres.
+Le général meurt. Deux mille soldats se tournent vers toi, ou vers le lieutenant Kassa, le second de Varro, un homme dur et compétent qui te regarde avec méfiance.
+* audacieux | Prendre le commandement de la Légion. -> r5_05_commande ; aff ambition+2 courage+2 ; flag commande_legion
+* prudent | Soutenir le lieutenant Kassa. Il connaît la Légion mieux que toi. -> r5_05_kassa ; aff loyaute+2 ; rel Kassa+15 allié "Le lieutenant de la Neuvième. Tu l'as soutenu."
+* compatissant | Proposer que la Légion choisisse elle-même son chef. -> r5_05_vote ; aff compassion+1 loyaute+1 curiosite+1
+* cruel | Laisser Kassa se faire tuer dans la tempête. Il n'y aura plus de rival. -> r5_05_commande ; aff cruaute+3 ambition+2 ; flag commande_legion ; flag sacrifie ; rel Kassa+0 mort "Tu l'as laissé mourir dans la tempête de verre."
+
+=== r5_05_commande
+@lieu arm_desert
+@journal Le commandement | Tu commandes la Neuvième Légion.
+?flag:sacrifie & statut:Kassa=mort :: Kassa est tombé dans la tempête. Tu aurais pu l'aider. Personne ne l'a vu. Sauf le Sort.
+Tu lèves l'étendard au-dessus de la tempête, aussi haut que tes bras le permettent, et tu cries. Pas des ordres. Juste un cri. Et la Légion, qui allait se disperser, se resserre autour de ce cri comme autour d'un feu.
+La tempête passe. La Légion a perdu trois cents hommes. Elle t'appartient maintenant, corps et âme. C'est terrifiant. C'est enivrant.
+* audacieux | Continuer. -> r5_06 ; rel Legion+20 allié "La Neuvième Légion. Elle te suit."
+
+=== r5_05_kassa
+@lieu arm_desert
+@journal Kassa | Tu as laissé le commandement au lieutenant.
+Kassa prend le commandement sans un mot de remerciement. Il est froid, précis, impitoyable. Il fait marcher la Légion la nuit, s'il y avait une nuit, et la fait dormir à l'ombre des dunes pendant les heures les plus chaudes.
+Il t'appelle un soir sous sa tente. « Tu aurais pu prendre la Légion », dit-il. « Les hommes t'auraient suivi{|e}. Pourquoi tu ne l'as pas fait ? »
+* compatissant | « Parce que tu les ramèneras vivants mieux que moi. » -> r5_06 ; rel Kassa+15 allié "Il te respecte, à sa manière glacée." ; aff loyaute+1
+* rusé | « Parce qu'un étendard vaut mieux qu'une couronne. On ne le tue pas en premier. » -> r5_06 ; rel Kassa+10 allié "Il a ri, une seule fois." ; aff ruse+1
+
+=== r5_05_vote
+@lieu arm_desert
+@si statut:Veterans=allié / flag:legion_disciplinee :: flag commande_legion
+@journal Le vote | La Légion a choisi son chef.
+Tu proposes que la Légion vote. Kassa rit. Les vétérans aussi. Puis, devant ton sérieux, ils cessent de rire.
+On vote à main levée, au milieu du désert, sous un soleil qui ne se couche pas. Deux mille mains. Le résultat est serré.
+?statut:Veterans=allié / flag:legion_disciplinee :: La Légion te choisit. Pas Kassa. Toi. Kassa s'incline sans rancune apparente.
+?!statut:Veterans=allié & !flag:legion_disciplinee :: La Légion choisit Kassa, de peu. Il te nomme son second. C'est la première fois qu'un chef de la Neuvième nomme un second qu'il n'aime pas.
+* compatissant | Continuer. -> r5_06 ; flag vote_legion
+
+=== r5_06
+@lieu arm_oasis
+@effets decouvre arm_oasis
+@journal L'oasis | Une oasis impossible au milieu du verre.
+Le neuvième jour, la Légion aperçoit une oasis. Des palmiers verts, un lac bleu, de l'ombre. Les soldats pleurent de joie. Certains courent déjà.
+?flag:eclaireur_desert :: Tu reconnais les sillons dans le verre autour du lac. Ce n'est pas une oasis. C'est un appât.
+?flag:source_trouvee :: L'eau de ta source était amère et rose. Celle-ci est trop bleue. Trop parfaite. Ça ne te plaît pas.
+* prudent | Interdire à la Légion de boire. Contourner l'oasis. -> r5_07_contourne ; aff survie+2 loyaute+1 ; test flag:commande_legion / rel:Kassa>=10 / statut:Veterans=allié sinon r5_07_piege
+* rusé | Envoyer un seul soldat volontaire goûter l'eau. -> r5_07_piege ; aff ruse+1 cruaute+1 ; flag test_oasis
+* audacieux | Aller voir toi-même au bord du lac, seul{|e}. -> r5_07_eclaireur ; aff courage+2 curiosite+1
+* cruel | Laisser les malades et les blessés boire en premier. S'il y a un piège, ils le déclencheront. -> r5_07_piege ; aff cruaute+3 survie+1 ; flag sacrifie ; flag malades_sacrifies
+
+=== r5_07_contourne
+@lieu arm_desert
+@journal Le contournement | La Légion a contourné l'oasis.
+Ta voix porte. On t'obéit. La Légion contourne l'oasis à bonne distance, les yeux brûlés de désir, les lèvres en sang.
+Au moment où le dernier rang dépasse le lac, l'oasis se referme. Le lac se creuse, les palmiers se recroquevillent comme des doigts, et une gueule de verre gigantesque se referme sur le vide, à l'endroit exact où la Légion se serait trouvée.
+Les soldats te regardent. Dans leurs yeux, il n'y a plus de doute.
+* prudent | Continuer. -> r5_08 ; flag legion_intacte
+
+=== r5_07_piege
+@lieu arm_oasis
+@journal Le piège | L'oasis était une gueule.
+?flag:malades_sacrifies :: Les malades et les blessés boivent les premiers. L'oasis les avale d'un coup, avec le lac, les palmiers et une partie du sable. Deux cents hommes. La Légion recule, horrifiée, et marche en silence. Personne ne te regarde.
+?flag:test_oasis :: Le volontaire s'appelle Tavi. Il a quinze ans. Il s'avance vers le lac en souriant. L'oasis se referme sur lui avant qu'il ait le temps de comprendre.
+?!flag:malades_sacrifies & !flag:test_oasis :: Personne ne t'écoute. Une centaine de soldats courent vers le lac. L'oasis se referme sur eux comme une mâchoire. Les autres reculent juste à temps.
+[[Le Sort a pris note.]]
+* prudent | Continuer. -> r5_08 ; flag pertes_oasis
+
+=== r5_07_eclaireur
+@lieu arm_oasis
+@journal Le cœur du mirage | Tu as découvert la nature de l'oasis.
+Tu t'approches seul{|e}. Plus tu approches, plus le lac est beau. Tu t'arrêtes au bord, et tu regardes dans l'eau.
+Ce n'est pas de l'eau. C'est un œil. Un œil immense, qui te regarde depuis le fond du désert. Et derrière l'œil, tu sens une présence, très loin, au cœur de la Cité Promise : une reine, endormie dans le verre, qui rêve cette oasis pour nourrir ses enfants.
+[[Tu as découvert un secret.]]
+Tu recules lentement. L'œil ne cligne pas.
+* audacieux | Planter l'étendard dans l'œil. -> r5_08 ; aff courage+2 ; test aff:courage>=14 / aff:curiosite>=14 sinon r5_07_piege ; flag oeil_creve ; flag secret_cauchemar2
+* rusé | Mémoriser la direction de la présence et ramener la Légion en arrière. -> r5_08 ; aff curiosite+2 ; flag coeur_reine ; flag secret_cauchemar2 ; flag legion_intacte
+
+=== r5_08
+@lieu arm_cite
+@effets decouvre arm_cite
+@journal La Cité Promise | La Légion atteint enfin la Cité.
+?flag:oeil_creve :: L'oasis hurle quand l'étendard la transperce. Le désert entier tremble. Au loin, dans la Cité Promise, quelque chose s'est réveillé.
+Le douzième jour, la Cité Promise apparaît à l'horizon. Des tours de verre rouge, des dômes, des arches. Une ville magnifique, déserte, vide de tout sauf de chaleur.
+Et au centre de la ville, sur une place immense, un dôme brisé d'où sort, lentement, la chose qui rêvait l'oasis.
+[[La Reine des Sables Rouges. Tyran Corrompu.]]
+Elle ressemble à un scarabée de la taille d'une cathédrale, couverte de verre et de joyaux, avec un visage presque humain, figé dans un sourire de mère.
+?flag:legion_intacte :: La Légion est presque entière derrière toi. Deux mille lances.
+?flag:pertes_oasis :: La Légion est diminuée, épuisée, terrifiée. Mais elle est là.
+L'épreuve est simple : mener la Légion jusqu'à la Cité Promise. Vous y êtes. Il faut juste survivre à ce qui vous y attend.
+* audacieux | Lever l'étendard et lancer la Légion à l'assaut. -> r5_09_assaut ; aff courage+2 loyaute+1 ; si flag:commande_legion ; test flag:legion_intacte / aff:courage>=16 sinon r5_09_assaut_cher
+* rusé | Frapper le cœur de la Reine, que tu as senti dans le mirage. -> r5_09_coeur ; aff ruse+1 courage+2 ; flag exploit_cauchemar2 ; si flag:coeur_reine / flag:oeil_creve
+* compatissant | Faire entrer la Légion dans les tours pendant que tu détournes la Reine. -> r5_09_diversion ; aff compassion+2 courage+2 ; test aff:courage>=14 / aff:survie>=16 sinon r5_mort_reine
+* cruel | Sacrifier une cohorte pour l'occuper et planter l'étendard au sommet de la plus haute tour. -> r5_09_sommet ; aff cruaute+2 ambition+2 ; flag sacrifie
+* prudent | Laisser Kassa mener l'assaut et le soutenir. -> r5_09_kassa ; aff loyaute+2 ; si !flag:commande_legion & !statut:Kassa=mort
+
+=== r5_mort_reine
+@lieu arm_cite
+@special mort
+Tu cours vers la Reine en criant pour attirer son attention. Ça marche. Ça marche beaucoup trop bien.
+Elle se tourne vers toi avec une lenteur maternelle, et sa patte de verre s'abat sur la place. La Légion atteint les tours. Toi, tu n'atteins rien du tout.
+L'étendard tombe dans le sable rouge. Quelqu'un le ramasse, peut-être. Tu ne le sauras jamais.
+[[L'Éveillé{|e} a échoué.]]
+
+=== r5_09_assaut
+@lieu arm_cite
+@journal L'assaut | La Neuvième Légion a abattu la Reine.
+Deux mille lances. Deux mille voix. L'étendard en tête, la Neuvième Légion se jette sur la Reine des Sables comme une vague de bronze sur un rocher de verre.
+Le rocher se brise. Pas d'un coup : éclat par éclat, lance par lance. La Reine chante, et ses enfants surgissent du sable, et la Légion les écrase. Quand la Reine tombe enfin, le soleil qui ne se couchait jamais se couche, lentement, pour la première fois depuis des siècles.
+[[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
+[[Le Deuxième Cauchemar est accompli.]]
+* audacieux | Écouter le Sort. -> a5_ascension ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+
+=== r5_09_assaut_cher
+@lieu arm_cite
+@journal L'assaut sanglant | La Reine est tombée, au prix de la moitié de la Légion.
+La Légion charge. Elle est trop fatiguée, trop diminuée. La Reine fauche des rangs entiers d'un seul geste.
+Tu tiens l'étendard. Tu le tiens pendant que tout s'écroule autour de toi, et parce que tu le tiens, ceux qui restent continuent de se battre. Quand la Reine tombe, il reste moins de mille soldats debout. Ils lèvent leurs lances vers toi en silence.
+[[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
+[[Le Deuxième Cauchemar est accompli.]]
+* prudent | Écouter le Sort. -> a5_ascension ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+
+=== r5_09_coeur
+@lieu arm_cite
+@journal Le cœur de la Reine | Tu as frappé la Reine là où elle rêvait.
+Tu sais où est son cœur. Tu l'as senti à travers le mirage, comme une chaleur sous la peau du désert. Il n'est pas dans son corps. Il est sous la place, enfoui dans le verre, là où elle dort depuis toujours.
+Tu plantes l'étendard dans le sol, exactement au-dessus. Le verre se fend. La Reine hurle, d'un cri de mère qu'on arrache à son rêve, et elle s'effondre sur elle-même comme un château de cartes.
+[[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
+[[Le Deuxième Cauchemar est accompli.]]
+* audacieux | Écouter le Sort. -> a5_ascension ; echo Reine des Sables (fragment) :: Un écho brûlant qui rêve des mirages à ta place.
+
+=== r5_09_diversion
+@lieu arm_cite
+@journal La diversion | Tu as détourné la Reine pour sauver la Légion.
+Tu cours au milieu de la place en hurlant, l'étendard levé comme une torche. La Reine se tourne vers toi. Toute sa masse. Tout son regard.
+Pendant que tu danses entre ses pattes de verre, la Légion s'engouffre dans les tours. Tu tiens une minute. Deux. Cinq. Puis le soleil se couche, pour la première fois, et la Reine, aveuglée par une nuit qu'elle n'a jamais connue, se fige.
+L'épreuve est accomplie : la Légion est dans la Cité. Toute la Légion.
+[[Le Deuxième Cauchemar est accompli.]]
+* compatissant | Écouter le Sort. -> a5_ascension ; flag legion_sauvee
+
+=== r5_09_sommet
+@lieu arm_cite
+@journal Le sommet | Tu as planté l'étendard au sommet de la Cité.
+Tu donnes l'ordre. Une cohorte entière, cinq cents hommes, charge la Reine sans espoir de victoire. Ils le savent. Ils y vont quand même, parce que c'est l'étendard qui l'ordonne.
+Pendant qu'ils meurent, tu gravis la plus haute tour. Au sommet, tu plantes l'étendard dans le verre rouge. La Légion est arrivée à la Cité Promise. L'épreuve est accomplie. En bas, la Reine dévore ce qui reste de la cohorte, et tu ne regardes pas.
+[[Le Deuxième Cauchemar est accompli.]]
+[[Le Sort a pris note de la manière.]]
+* cruel | Écouter le Sort. -> a5_ascension ; div Tu as sacrifié une cohorte entière pour planter l'étendard au sommet de la Cité Promise.
+
+=== r5_09_kassa
+@lieu arm_cite
+@journal Kassa | Kassa a mené l'assaut, et tu l'as couvert.
+Kassa mène l'assaut avec une précision glaciale. Toi, tu couvres son flanc, l'étendard levé, et tu tiens la ligne quand elle menace de céder.
+La Reine tombe. Kassa se retourne vers toi, couvert de sang et de verre, et fait quelque chose que personne ne l'a jamais vu faire : il sourit.
+« La Neuvième est arrivée », dit-il. « Grâce à l'étendard. »
+[[Le Deuxième Cauchemar est accompli.]]
+* prudent | Écouter le Sort. -> a5_ascension ; rel Kassa+20 allié "Il t'a souri à la Cité Promise. Une fois."

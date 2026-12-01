@@ -1,0 +1,289 @@
+# =====================================================================
+# PREMIER CAUCHEMAR A : LE COL DES MILLE LAMES
+# Montagne enneigée, forteresse assiégée, le Seigneur Pâle.
+# =====================================================================
+
+=== col_01
+@lieu col_forteresse
+@acte acte1
+@effets decouvre col_forteresse ; flag cauchemar_col
+@journal Le Col des Mille Lames | Le Sort t'a jeté{|e} dans une forteresse de montagne assiégée par l'hiver.
+Le froid te réveille avant la voix. Un froid qui mord à travers des vêtements qui ne sont pas les tiens, sur un corps qui n'est pas tout à fait le tien non plus : plus maigre, plus marqué, avec un anneau de fer autour de la cheville.
+[[Bienvenue dans ton Premier Cauchemar, candidat.]]
+[[Rôle : Porteur d'eau de la Forteresse du Col.]]
+[[Épreuve : survis jusqu'à la fin du siège.]]
+Autour de toi, une cour pavée de glace, des remparts noirs, des soldats en manteaux de fourrure qui ne te regardent pas. Au-delà des murs, une tempête qui ne s'arrête jamais tout à fait. Et quelque part dans la tempête, quelque chose qui hurle, très loin, d'une voix trop longue pour une gorge de loup.
+Un vieil esclave aux mains déformées pose un seau vide à tes pieds. « Tu as dormi debout, petit{|e}. Ici, ça s'appelle mourir lentement. Remue-toi. »
+* rusé | Examiner ta chaîne et la serrure de l'anneau. Tout se crochète, un jour. -> col_02 ; aff curiosite+1 ruse+1 ; flag serrure
+* compatissant | Demander son nom au vieil homme et le remercier. -> col_02 ; aff compassion+1 loyaute+1 ; flag odo_nom ; rel Odo+15 allié "Vieil esclave de la forteresse. Il en a trop vu."
+* prudent | Prendre le seau et observer les soldats en silence. Qui commande ? Qui frappe ? -> col_02 ; aff survie+2 ; flag observe_garnison
+* audacieux | Repérer qui a du pouvoir dans cette forteresse, et comment s'en approcher. -> col_02 ; aff ambition+2 curiosite+2 ; flag observe_garnison
+
+=== col_02
+@lieu col_forteresse
+@journal Le sergent Hask | La cruauté a un nom dans cette forteresse.
+?flag:odo_nom :: « Odo », t'a dit le vieil homme. « Retiens-le si tu veux. Ici, les noms ne servent pas longtemps. »
+?flag:observe_garnison :: En une heure d'observation, tu as compris l'essentiel : le commandant Vael ne descend jamais dans la cour, et c'est le sergent Hask qui tient les esclaves. Hask porte un couteau à la ceinture et un sourire qui ne sert qu'à lui.
+Tu portes ton premier seau jusqu'aux citernes quand le bruit éclate. Hask a attrapé une gamine par les cheveux. Elle a renversé de l'eau sur ses bottes. Elle a peut-être neuf ans et elle ne pleure même pas, ce qui est pire que tout.
+« Mira », murmure Odo à côté de toi. « Laisse. On ne peut rien. »
+Hask lève le bras. Les autres esclaves regardent leurs pieds. Les soldats regardent ailleurs. Le monde entier a décidé de ne pas voir.
+* audacieux | T'interposer entre Hask et la gamine. -> col_02b ; aff courage+2 compassion+1 ; rel Mira+20 allié "Une enfant esclave que tu as protégée." ; flag mira_amie
+* rusé | Renverser ton seau sur les marches glacées pour faire tomber Hask, et lui voler son couteau dans la confusion. -> col_03 ; aff ruse+2 ; flag couteau ; flag mira_amie ; rel Mira+10 allié "Elle a vu ce que tu as fait."
+* prudent | Écouter Odo. Baisser les yeux. Survivre. -> col_03 ; aff survie+2 ; rel Odo+5
+* cruel | Signaler à Hask que la gamine vole aussi de la nourriture. Il t'en sera reconnaissant. -> col_03 ; aff cruaute+2 ambition+1 ; rel Hask+15 rival "Le sergent des esclaves. Il te trouve utile." ; rel Mira-20 ennemi "Elle sait que tu l'as vendue." ; compte mensonge+1
+
+=== col_02b
+@lieu col_forteresse
+@journal Les coups | Tu as pris des coups à la place d'une enfant.
+Hask ne s'attendait pas à toi. Ça lui prend une seconde. Ensuite, ça lui prend beaucoup plus longtemps, et c'est toi qui paies chaque seconde.
+Quand c'est fini, tu es par terre, la joue contre la glace, avec le goût du fer dans la bouche. Hask crache à côté de ta tête. « Demain, tu porteras double. Et la petite aussi. »
+Le soir, dans le dortoir des esclaves, Odo nettoie ton arcade avec un chiffon et de la neige fondue. Mira dort contre ton flanc, sans rien demander, comme un chat qui aurait choisi son humain.
+« Tu es fou{|lle} », dit Odo. Puis, plus bas : « Écoute. Il y a une histoire que les anciens racontent. Sur le Seigneur Pâle, qui commandait ce fort avant le commandant Vael, et avant son père, et avant le père de son père. On l'a enterré sous la forteresse. Mais l'hiver, dit-on, il se souvient qu'il n'a jamais rendu les clés. »
+* prudent | Demander ce que le Seigneur Pâle veut. -> col_03 ; aff curiosite+1 ; flag legende ; rel Odo+10
+* compatissant | Demander à Odo s'il a déjà vu cet hiver-là. -> col_03 ; aff compassion+1 ; flag legende ; rel Odo+10
+
+=== col_03
+@lieu col_remparts
+@effets decouvre col_remparts
+@journal La première nuit | Les loups de givre ont passé les murs.
+?flag:legende :: « Il veut ce qu'il a toujours voulu, a répondu Odo. Rentrer chez lui. Et chez lui, c'est ici. »
+La nuit tombe d'un coup, comme une lame. Les cors sonnent sur les remparts : trois notes basses, puis une quatrième qui casse en plein milieu.
+Ils arrivent par-dessus le mur nord. Des loups, si l'on veut. Trop grands, trop maigres, avec une fourrure de givre et des yeux en grappe, comme des baies pourries. Sur ta vue, quelque chose s'imprime, des runes que tu comprends sans les avoir apprises.
+[[Loup de Givre. Bête Dormante.]]
+Les soldats se battent sur le chemin de ronde. Dans la cour, il n'y a que les esclaves, les seaux et la panique. Un loup atterrit à dix pas de toi, la gueule fumante.
+?flag:mira_amie :: Mira est juste derrière toi. Elle te tient par la manche.
+* audacieux | Te battre. Tu n'as pas fait tout ce chemin pour mourir en porteur d'eau. -> col_04_combat ; aff courage+2 ; test flag:couteau / aff:courage>=4 sinon col_mort_loups
+* prudent | Plonger dans la citerne. L'eau glacée cache l'odeur. -> col_04_citerne ; aff survie+2
+* compatissant | Entraîner Mira dans la citerne avec toi. -> col_04_citerne ; aff compassion+2 ; flag mira_sauvee ; si flag:mira_amie
+* cruel | Pousser quelqu'un vers le loup pour gagner trois secondes. -> col_04_appat ; aff cruaute+3 survie+1 ; flag sacrifie
+
+=== col_mort_loups
+@lieu col_forteresse
+@special mort
+Tu te jettes sur le loup les mains nues, avec toute la rage d'un corps qui refuse de finir ici.
+C'est beau, le courage. C'est même la plus belle chose que le Sort ait vue cette nuit. Ça ne change rien au fait que la bête pèse trois fois ton poids et que ses mâchoires se referment plus vite que ta volonté.
+Le froid revient. Il ne repart pas.
+[[Le candidat a échoué.]]
+
+=== col_04_combat
+@lieu col_forteresse
+@journal Le premier loup | Tu as tué une Bête Dormante.
+?flag:couteau :: Le couteau de Hask entre sous la mâchoire du loup jusqu'à la garde. Tu sens la chaleur, puis le froid, puis plus rien.
+?!flag:couteau :: Tu ne sais pas comment tu fais. Un seau en fer, une marche verglacée, ton poids entier au bon moment. Le crâne du loup cède avec un bruit de bois mouillé.
+La bête s'effondre. Quelque chose de subtil passe d'elle à toi, comme une braise qui changerait de mains.
+[[Tu as tué une Bête Dormante : Loup de Givre.]]
+[[Tu as reçu un éclat d'âme.]]
+Sur le rempart, une silhouette en manteau gris t'observe. Le commandant Vael lui-même, qui ne descend jamais dans la cour. Il ne dit rien. Il retient ton visage, et tu n'aimes pas la façon dont il le retient.
+* prudent | Continuer. -> ~col>col_05 ; eclat Éclat de Loup de Givre :: Un fragment d'âme arraché à ta première proie. ; flag remarque ; rel Vael+10 inconnu "Le commandant de la forteresse. Il t'a remarqué{|e}."
+
+=== col_04_citerne
+@lieu col_crypte
+@effets decouvre col_crypte
+@journal La citerne | Caché{|e} dans l'eau glacée, tu as entendu quelque chose.
+L'eau te coupe la respiration et le peu de pensées qui te restait. Tu restes sous la surface aussi longtemps que tu peux, puis un peu plus.
+?flag:mira_sauvee :: Mira se colle à toi, les lèvres bleues, les yeux grands ouverts. Elle ne fait pas un bruit. Elle a appris tôt.
+Quand tu remontes respirer, tu remarques ce que personne n'a remarqué : la citerne ne finit pas contre la roche. Au fond, sous l'arche, un vieux conduit descend plus bas, vers les fondations. Et de ce conduit monte un bruit.
+Un bruit de métal sur la pierre. Patient. Régulier. Comme une clé qui tourne dans une serrure très ancienne, quelque part sous tes pieds.
+* prudent | Retenir ce bruit et remonter à l'aube. -> ~col>col_05 ; flag tunnel ; aff survie+1
+* audacieux | Plonger vers le conduit pour voir d'où vient le bruit. -> ~col>col_05 ; flag tunnel ; flag vu_crypte ; aff curiosite+2 courage+1
+
+=== col_04_appat
+@lieu col_forteresse
+@journal Trois secondes | Tu as poussé quelqu'un vers le loup pour survivre.
+?flag:mira_amie :: Ta main trouve une épaule. Petite. Tu sais à qui elle appartient avant même de pousser. Tu pousses quand même.
+?!flag:mira_amie :: Ta main trouve une épaule, n'importe laquelle. Un esclave dont tu ne connaîtras jamais le nom bascule vers la gueule fumante.
+Trois secondes. C'est ce que ça t'achète. Trois secondes pour atteindre l'escalier, la porte, l'ombre. Derrière toi, le bruit continue un moment, puis s'arrête.
+Le matin, Odo te regarde longtemps. Il ne dit rien. Il n'a pas besoin. Dans ses yeux, tu viens de changer de catégorie.
+[[Le Sort a pris note de ton choix.]]
+* prudent | Continuer. -> ~col>col_05 ; rel Odo-25 ennemi "Il sait ce que tu as fait cette nuit-là." ; flag sacrifie
+
+=== col_05
+@lieu col_forteresse
+@journal Le traître de l'intérieur | Quelqu'un a ouvert la poterne de l'intérieur.
+Au matin, on compte les morts dans la cour. Onze esclaves, quatre soldats. Les loups, eux, se sont évaporés avec l'aube, ne laissant que des empreintes et une évidence que personne n'ose dire : la poterne nord a été ouverte de l'intérieur.
+?flag:sacrifie & flag:mira_amie :: Mira n'est pas dans le rang des vivants. Tu ne cherches pas son corps.
+Le commandant Vael descend enfin dans la cour. Grand, pâle, des yeux de quelqu'un qui n'a pas dormi depuis la dernière lune. Il veut un coupable. Hask lui en propose un par heure, choisi parmi les esclaves, pendu au portail jusqu'à ce que le vrai se dénonce.
+Vael hésite. Puis il hoche la tête.
+* prudent | Raconter ce que tu as entendu dans la citerne, devant tout le monde. -> col_06_officiel ; aff loyaute+2 courage+1 ; si flag:tunnel
+* rusé | Accuser les hommes de Hask. Un mensonge bien placé vaut une corde. -> col_06_deserteurs ; aff ruse+2 ; compte mensonge+1
+* prudent | Te taire. Ce n'est pas ton combat. Ce n'est pas ta forteresse. -> col_06_pendaison ; aff survie+2
+* audacieux | Profiter de l'agitation pour descendre seul{|e} vers les fondations. -> col_06_crypte ; aff curiosite+2 courage+1
+
+=== col_06_pendaison
+@lieu col_forteresse
+@effets flag odo_mort ; flag legende ; rel Odo+0 mort "Pendu au portail pour l'exemple."
+@journal Le portail | On a pendu des esclaves pour l'exemple.
+Hask choisit vite. Il choisit ceux qui ne servent plus à rien, ou ceux qui l'ont regardé de travers.
+Il choisit Odo. Le vieil homme ne se débat pas. En passant devant toi, il murmure : « La crypte, petit{|e}. Tout part de la crypte. »
+Le bruit de la corde ne ressemble à rien. Tu l'entendras longtemps.
+Le soir, un soldat déserteur nommé Tibor te coince près des écuries. Il a un visage de renard et une proposition de marchand. « Le commandant va tous nous faire tuer. Moi, je sais qui ouvre la porte. Et je sais ce qu'il veut. On peut négocier avec lui. Il me faut quelqu'un de discret parmi les esclaves. »
+* prudent | Écouter Tibor jusqu'au bout. -> col_07 ; flag offre_tibor ; rel Tibor+5 inconnu "Un déserteur qui négocie avec ce qui hante la tempête."
+* rusé | Écouter, et faire semblant d'accepter. -> col_07 ; flag offre_tibor ; aff ruse+1 ; rel Tibor+10 allié "Il te croit avec lui." ; compte mensonge+1
+
+=== col_06_deserteurs
+@lieu col_forteresse
+@journal Le mensonge | Tu as accusé les hommes de Hask.
+Ton mensonge prend comme le feu dans la paille. Deux soldats de Hask avaient des dettes, l'un d'eux avait la clé de la poterne, et la cour entière a envie de croire que les coupables portent l'uniforme.
+Vael fait enfermer les deux hommes. Hask te regarde comme on regarde une dette à recouvrer. Tu viens de te faire un ennemi qui sait exactement où tu dors.
+Le soir, un autre soldat te coince près des écuries. Tibor, un déserteur au visage de renard. Il sourit. « Joli coup. Faux, mais joli. Moi, je sais qui ouvre vraiment la porte. Et je sais ce qu'il veut. Il me faut quelqu'un qui sait mentir. »
+* prudent | Écouter Tibor jusqu'au bout. -> col_07 ; flag offre_tibor ; rel Hask-20 ennemi "Il sait que tu as menti pour sauver ta peau." ; rel Tibor+10 allié "Un déserteur qui admire les menteurs."
+* rusé | Lui demander ce que tu gagnes, toi. -> col_07 ; flag offre_tibor ; aff ambition+2 ; rel Hask-20 ennemi "Il sait que tu as menti pour sauver ta peau." ; rel Tibor+10 allié "Un déserteur qui admire les menteurs."
+
+=== col_06_officiel
+@lieu col_crypte
+@effets decouvre col_crypte
+@journal La crypte des Commandants | Vael t'a emmené{|e} sous la forteresse.
+Le silence qui suit ton récit est total. Puis Vael fait un geste, et deux soldats t'escortent avec lui vers les fondations, par un escalier que les esclaves n'ont pas le droit d'emprunter.
+La crypte des Commandants est longue, basse, glaciale. Des sarcophages alignés, chacun portant un nom effacé. Le dernier est ouvert. Vide. Le couvercle de pierre a été poussé de l'intérieur, et sur la poussière, des traces de pas mènent vers la poterne.
+Vael parle sans te regarder. « Chaque hiver, depuis toujours, le fort donne quelqu'un au Seigneur Pâle. Un esclave, la nuit la plus longue. En échange, il dort. Cet hiver, mon père est mort avant d'avoir choisi. Le rite n'a pas été fait. »
+Il se tourne enfin vers toi. « Tu es courageux{|se}. Tu n'as pas de famille ici. Tu ferais une offrande convenable. »
+* audacieux | Lui dire qu'un rite qui exige un esclave par an n'a jamais fait dormir personne. -> col_07 ; aff courage+2 curiosite+1 ; flag doute_rite ; rel Vael-5 rival "Il veut t'offrir au Seigneur Pâle."
+* rusé | Accepter, pour gagner du temps et sa confiance. -> col_07 ; aff ruse+2 ; flag offrande_promise ; rel Vael+15 allié "Il compte sur ton sacrifice." ; compte mensonge+1
+* compatissant | Proposer de chercher une autre solution dans les archives de la crypte. -> col_07 ; aff curiosite+2 loyaute+1 ; flag legende ; rel Vael+5 rival "Il t'accorde une nuit pour trouver mieux."
+
+=== col_06_crypte
+@lieu col_crypte
+@effets decouvre col_crypte ; flag vu_crypte
+@journal Seul{|e} sous la forteresse | Tu as trouvé la tombe vide et la lame funéraire.
+Le conduit de la citerne, un escalier de service, une grille rouillée. Tu descends dans les fondations avec le cœur qui cogne contre tes côtes comme un prisonnier contre sa porte.
+La crypte des Commandants est longue et basse. Des sarcophages alignés. Le dernier est ouvert, vide, son couvercle poussé de l'intérieur. Sur la paroi, au-dessus, une fresque presque effacée montre un homme en armure blanche, une épée plantée dans son propre cœur, et des esclaves enchaînés autour de lui qui tiennent l'épée ensemble.
+Pas un sacrifice. Un serment. Ce ne sont pas les esclaves qu'on lui donnait. Ce sont les esclaves qui le tenaient.
+Au pied du sarcophage, à moitié enfouie dans la poussière, une épée courte d'os et d'argent terni attend que quelqu'un la ramasse.
+* audacieux | Prendre l'épée. -> col_07 ; flag lame_funeraire ; flag secret_col ; flag legende ; aff courage+1 curiosite+2 ; souvenir Lame Funéraire :: Une épée courte d'os et d'argent, forgée pour lier un mort à sa tombe.
+* prudent | La laisser. Ce qui appartient aux morts attire les morts. -> col_07 ; flag legende ; aff survie+2
+
+=== col_07
+@lieu col_forteresse
+@journal La dernière nuit approche | Trois camps, une seule nuit.
+Il reste une nuit. La plus longue. Tout le monde le sait sans que personne ne l'ait dit, et la forteresse entière se divise comme une glace qui craque.
+?flag:offrande_promise :: Vael t'a fait porter des vêtements propres. On prépare l'autel dans la crypte. Pour toi.
+?flag:doute_rite :: Vael ne t'a plus adressé la parole. Il a fait doubler la garde de la crypte. Il cherche une autre offrande, et il en trouvera une.
+?flag:offre_tibor :: Tibor t'a tout expliqué : à minuit, ses hommes ouvriront la grande porte au Seigneur Pâle. Le mort a promis de laisser passer ceux qui la lui ouvriront. Les autres resteront avec lui pour l'éternité.
+?!flag:odo_mort & !flag:sacrifie :: Odo réunit les esclaves dans le dortoir. Il connaît le Sentier des Pendus, un passage de contrebandiers qui descend le versant sud. Avec de la chance, et sans les loups, on peut atteindre la vallée avant l'aube.
+?flag:odo_mort & !flag:sacrifie :: Sans Odo, c'est vers toi que les esclaves se tournent. Le vieil homme leur avait parlé du Sentier des Pendus, un passage de contrebandiers sur le versant sud. Personne ne le connaît. Tout le monde est prêt à le tenter.
+?flag:lame_funeraire :: L'épée d'os pèse contre ta hanche. Elle est froide, et pourtant elle te réchauffe.
+Il n'y aura pas de deuxième chance. Le Sort ne t'a jamais promis de deuxième chance.
+* prudent | Rester avec la garnison et défendre les remparts. -> col_08_remparts ; aff loyaute+2 courage+1
+* audacieux | Proposer à Vael de mener les esclaves sur les remparts, sous tes ordres. -> col_08_remparts ; aff ambition+2 loyaute+2 ; rel Vael+10 allié "Il t'a confié les esclaves pour la dernière nuit."
+* cruel | Rejoindre Tibor. Ouvrir la porte. Survivre du bon côté. -> col_08_pacte ; aff ambition+2 cruaute+2 ; si flag:offre_tibor
+* compatissant | Emmener les esclaves par le Sentier des Pendus. -> col_08_sentier ; aff compassion+2 courage+1 ; si !flag:sacrifie
+* audacieux | Prendre la tête des esclaves et leur promettre la liberté, sous ta bannière. -> col_08_sentier ; aff ambition+2 compassion+2 ; si !flag:sacrifie
+* audacieux | Descendre seul{|e} dans la crypte et affronter le Seigneur Pâle là où tout a commencé. -> col_08_crypte ; aff courage+2 curiosite+1 ; si flag:legende
+
+=== col_08_remparts
+@lieu col_remparts
+@journal Sur les remparts | Tu as défendu la forteresse.
+Sur le rempart, le vent arrache les flammes des torches. Les soldats te donnent une lance sans te demander ton nom. La tempête approche comme un mur qui marcherait.
+À minuit, elle s'ouvre en deux. Au milieu de la neige, une silhouette de deux têtes plus grande qu'un homme avance sans laisser de traces. Armure blanche, couronne de givre, une épée brisée à la main. Il ne regarde pas les remparts. Il regarde la porte, comme on regarde sa propre maison.
+[[Le Seigneur Pâle. Tyran Éveillé.]]
+Les runes te brûlent les yeux. Un Tyran. Dans un Premier Cauchemar. Le Sort a un sens de l'humour que tu n'apprécies pas.
+* prudent | Continuer. -> col_10
+
+=== col_08_pacte
+@lieu col_forteresse
+@journal La porte ouverte | Tu as aidé Tibor à ouvrir la porte au mort.
+À minuit, la grande porte grince sur ses gonds gelés. Tibor rit nerveusement. Ses hommes reculent. La tempête entre dans la cour comme une marée blanche.
+Et dans la tempête, il y a lui. Deux têtes de plus qu'un homme, une armure blanche, une couronne de givre, une épée brisée. Il passe la porte sans un regard pour ceux qui l'ont ouverte.
+[[Le Seigneur Pâle. Tyran Éveillé.]]
+Tibor s'avance, les mains ouvertes. « Seigneur ! Nous avons tenu notre parole ! » Le mort tourne la tête, lentement, et le regarde enfin. Ce qui se passe ensuite prend moins d'une seconde, et Tibor ne parle plus jamais.
+Les promesses des morts, apprends-tu, ont exactement la valeur de la peau de ceux qui les croient.
+* prudent | Continuer. -> col_10 ; rel Tibor+0 mort "Il a cru aux promesses d'un mort." ; flag porte_ouverte
+
+=== col_08_sentier
+@lieu col_sentier
+@effets decouvre col_sentier
+@journal Le Sentier des Pendus | Tu as guidé les esclaves hors du fort.
+Vous partez à quinze, en file, chaînes enveloppées de chiffons pour ne pas tinter. Le Sentier des Pendus mérite son nom : des cordes pourries pendent encore aux arbres morts, et certaines ne sont pas vides.
+?flag:mira_sauvee / !flag:sacrifie & flag:mira_amie :: Mira marche juste devant toi, dans tes traces, sans jamais se retourner.
+?!flag:odo_mort :: Odo ferme la marche, une lanterne voilée à la main, en fredonnant une chanson que personne d'autre ne connaît.
+À mi-pente, la tempête se fend derrière vous. Une silhouette immense descend le sentier sans laisser de traces, et la neige s'écarte pour la laisser passer.
+[[Le Seigneur Pâle. Tyran Éveillé.]]
+Il ne poursuit pas la forteresse. Il vous poursuit, vous. Les esclaves. Comme un propriétaire qui rattrape ce qu'on lui a pris.
+* prudent | Continuer. -> col_10 ; flag fuite_sentier
+
+=== col_08_crypte
+@lieu col_crypte
+@journal Face au mort | Tu es descendu{|e} seul{|e} dans la crypte.
+La crypte est plus froide que la tempête. Tu marches entre les sarcophages, et chacun de tes pas résonne comme s'il comptait à rebours.
+Il t'attend devant sa tombe vide. Assis sur le couvercle de pierre, une épée brisée posée en travers des genoux, comme un roi fatigué à la fin d'un très long banquet. Deux têtes de plus qu'un homme. Une couronne de givre. Des yeux qui n'ont plus de couleur.
+[[Le Seigneur Pâle. Tyran Éveillé.]]
+« Un esclave », dit-il, et sa voix fait tomber du givre du plafond. « Ils m'envoient toujours un esclave. Mais toi, tu es venu{|e} seul{|e}. C'est nouveau. »
+* prudent | Continuer. -> col_10 ; flag face_a_face
+
+=== col_10
+@lieu ?
+@journal Le Seigneur Pâle | L'affrontement final du Premier Cauchemar.
+?flag:face_a_face :: Il se lève. La crypte rétrécit autour de lui.
+?flag:fuite_sentier :: Derrière toi, les esclaves se figent. Ils attendent que quelqu'un fasse quelque chose. Ce quelqu'un, visiblement, c'est toi.
+?flag:porte_ouverte :: La cour est déjà rouge. Les soldats de Vael se jettent sur le mort et se brisent sur lui comme des vagues sur une falaise.
+?!flag:face_a_face & !flag:fuite_sentier & !flag:porte_ouverte :: Le mort pose la main sur la grande porte, et le bois gèle jusqu'au cœur, puis éclate. Vael hurle des ordres que personne n'écoute.
+Le Seigneur Pâle avance vers toi. Pas vers les soldats, pas vers le commandant. Vers toi. Comme s'il avait reconnu quelque chose. Peut-être l'anneau à ta cheville. Peut-être autre chose.
+?flag:legende :: Tu repenses à la fresque, à ce que racontait Odo. Les esclaves ne lui étaient pas offerts. Ils le tenaient.
+Tu as quelques secondes pour décider comment ce Cauchemar va finir.
+* audacieux | Planter la Lame Funéraire dans son cœur, comme sur la fresque. -> col_11_lame ; aff courage+2 ; flag exploit ; si flag:lame_funeraire
+* rusé | Le ramener à sa tombe avec les chaînes des esclaves, comme le serment d'origine. -> col_11_serment ; aff ruse+1 loyaute+2 ; si flag:legende & !flag:porte_ouverte
+* cruel | Lui offrir quelqu'un d'autre. Hask, Vael, n'importe qui. Le rite exige une offrande. -> col_11_offrande ; aff cruaute+3 survie+1 ; flag sacrifie
+* audacieux | L'attaquer de front avec tout ce que tu as. -> col_11_force ; aff courage+3 ; test aff:courage>=9 sinon col_mort_seigneur
+* prudent | Fuir et survivre jusqu'à l'aube. L'épreuve, c'est de survivre, pas de gagner. -> col_11_aube ; aff survie+3 ; test aff:survie>=8 sinon col_mort_froid
+
+=== col_mort_seigneur
+@lieu ?
+@special mort
+Tu frappes. Il ne pare même pas. Ta lance se brise contre son armure comme un mensonge contre la vérité.
+L'épée brisée descend une seule fois. Ce n'est pas douloureux. C'est froid, d'un froid si complet qu'il n'y a plus de place pour rien d'autre, ni la peur, ni le regret, ni toi.
+[[Le candidat a échoué.]]
+
+=== col_mort_froid
+@lieu col_sentier
+@special mort
+Tu cours. La neige t'avale jusqu'aux genoux, puis jusqu'à la taille. Derrière toi, il ne court pas. Il n'en a pas besoin.
+Tu trouves une crevasse, tu t'y glisses, tu attends l'aube. Elle vient, d'ailleurs. Elle se lève, belle et rose, sur un corps qui a cessé de trembler depuis longtemps.
+[[Le candidat a échoué.]]
+
+=== col_11_lame
+@lieu ?
+@journal La Lame Funéraire | Tu as rendu le Seigneur Pâle à sa tombe.
+La Lame Funéraire chante en sortant de ta ceinture. Un son aigu, ancien, comme une cloche qui reconnaît sa tour.
+Tu ne vises pas l'armure. Tu vises la fissure, juste sous la couronne de givre, là où la fresque montrait l'épée. Le Seigneur Pâle te voit venir. Il pourrait t'arrêter. Il ne le fait pas.
+La lame entre. Le mort pousse un soupir qui dure des siècles. « Enfin », dit-il, ou peut-être que c'est le vent. Puis il se défait en neige, et la neige retombe, et la tempête s'arrête net, comme un orchestre dont on a coupé la musique.
+[[Tu as vaincu un Tyran Éveillé : le Seigneur Pâle.]]
+[[Le Premier Cauchemar est accompli.]]
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; echo Seigneur Pâle (fragment) :: Un écho glacé du Tyran, encore trop faible pour être invoqué, qui grandira avec toi. ; cauchemar+1
+
+=== col_11_serment
+@lieu ?
+@journal Le serment des chaînes | Les esclaves ont renoué le serment ancien.
+Tu ne cries pas « à l'attaque ». Tu cries le contraire. « Les chaînes ! Tenez-le ! »
+?flag:fuite_sentier :: Les esclaves comprennent avant toi. Quinze chaînes s'enroulent autour du mort, quinze paires de mains qui ne lâchent pas.
+?!flag:fuite_sentier :: Les esclaves accourent du dortoir, chaînes à la main. Même certains soldats lâchent leurs armes pour tirer avec eux.
+Le Seigneur Pâle s'arrête. Il regarde les chaînes, puis les mains, puis toi. Et tu vois dans ses yeux sans couleur quelque chose qui ressemble à du soulagement. On le ramène vers la crypte, pas à pas, et il se laisse ramener. Le couvercle de pierre retombe. La tempête s'éteint.
+[[Le serment est restauré. Le Premier Cauchemar est accompli.]]
+* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; souvenir Chaîne du Serment :: Un maillon de fer froid. Tant que tu le portes, ceux qui marchent à tes côtés tiennent un peu plus longtemps.
+
+=== col_11_offrande
+@lieu ?
+@journal L'offrande | Tu as offert quelqu'un au mort pour qu'il se rendorme.
+Hask est le plus proche. Tu ne réfléchis pas, ce qui est un mensonge : tu réfléchis très vite. Un croc-en-jambe, une poussée, et le sergent tombe à genoux devant le mort, les yeux écarquillés.
+« Le rite », dis-tu. « Il est fait. »
+Le Seigneur Pâle regarde l'offrande. Il te regarde. Et il incline la tête, lentement, avec la courtoisie terrible des choses qui ont l'éternité devant elles. Il prend Hask et retourne vers la crypte. La tempête se calme. Dans la cour, personne ne te regarde en face.
+[[Le rite a été accompli. Le Premier Cauchemar est accompli.]]
+[[Le Sort a pris note de la manière.]]
+* cruel | Écouter ce que le Sort a encore à dire. -> a1_aspect ; rel Hask+0 mort "Tu l'as offert au Seigneur Pâle." ; cauchemar+1
+
+=== col_11_force
+@lieu ?
+@journal Le combat | Tu as affronté un Tyran de face, et tu as survécu.
+Tu n'as aucune chance. Tu le sais. Tu y vas quand même, parce que le reste n'est plus une option.
+Le premier coup te frôle et t'arrache un morceau d'épaule. Le deuxième passe là où tu étais une demi-seconde plus tôt. Au troisième, tu es déjà sous sa garde, contre son armure glacée, et tu enfonces ce que tu as dans la seule fissure que tu vois.
+Ce n'est pas assez pour le tuer. C'est assez pour qu'il recule. Et à cet instant précis, l'aube se lève sur le col. Le Seigneur Pâle lève les yeux vers le ciel, comme surpris, puis se défait en neige.
+[[Tu as survécu au siège. Le Premier Cauchemar est accompli.]]
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag exploit
+
+=== col_11_aube
+@lieu col_sentier
+@journal Jusqu'à l'aube | Tu as survécu en fuyant jusqu'au lever du jour.
+Tu cours, tu te caches, tu changes de direction, tu marches dans le lit gelé d'un torrent pour effacer tes traces. Derrière toi, la tempête cherche. Elle te frôle deux fois.
+?flag:fuite_sentier :: Tu entends des cris derrière toi. Tu ne te retournes pas. Tu te détestes un peu pour ça, et tu continues.
+Quand l'aube se lève enfin, tu es seul{|e} sur un rocher au-dessus de la vallée, les doigts noirs de froid, vivant{|e}. Le siège est fini. Tu ne l'as pas gagné. Tu y as survécu, et c'était tout ce qu'on te demandait.
+[[Tu as survécu au siège. Le Premier Cauchemar est accompli.]]
+* prudent | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1

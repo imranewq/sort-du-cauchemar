@@ -1,0 +1,36 @@
+# Réserve « nav » : le Lamentation (Premier Cauchemar)
+
+=== ev_nav_bouteille
+@pool nav
+@lieu nav_pont
+@journal La bouteille | Un message flottait dans la mer sans étoiles.
+Une bouteille cogne contre la coque. Personne ne la remarque à part toi. À l'intérieur, un papier roulé, écrit d'une main tremblante : « Si vous lisez ceci, ne répondez à aucune voix. Même la vôtre. »
+* rusé | Garder le message pour toi. -> @retour ; aff curiosite+2 ; flag connait_chose
+* compatissant | Le montrer à Delia. -> @retour ; aff loyaute+1 ; rel Delia+10 "Tu lui as montré le message de la bouteille." ; flag connait_chose
+* prudent | Rejeter la bouteille à la mer. Certaines choses ne doivent pas être lues. -> @retour ; aff survie+2
+
+=== ev_nav_mousse
+@pool nav
+@lieu nav_cale
+@journal L'autre mousse | Il y avait un autre mousse à bord.
+Dans la cale, tu découvres un garçon qui se cache derrière les tonneaux. Il porte des vêtements de mousse, comme toi. Il dit qu'il était mousse avant toi, qu'il s'est caché quand le capitaine a commencé à « choisir ». Il a peur. Il a faim. Il ne veut pas qu'on sache qu'il existe.
+* compatissant | Lui apporter de la nourriture en secret chaque nuit. -> @retour ; aff compassion+2 loyaute+1 ; flag mousse_cache
+* cruel | Le dénoncer au capitaine. Il prendra peut-être ta place sur la liste. -> @retour ; aff cruaute+3 survie+1 ; flag sacrifie
+* rusé | Lui demander tout ce qu'il a vu depuis sa cachette. -> @retour ; aff curiosite+2 ; flag connait_chose
+* prudent | Faire comme si tu ne l'avais pas vu. -> @retour ; aff survie+1
+
+=== ev_nav_chant
+@pool nav
+@lieu nav_mat
+@journal Le chant sous l'eau | Quelque chose chantait sous le navire.
+Pendant ton quart de nuit, un chant monte de l'eau. Doux. Familier. C'est une berceuse que ta mère chantait, exactement, jusqu'aux fausses notes. Tu sens tes pieds qui avancent tout seuls vers le bastingage.
+* prudent | Te boucher les oreilles et t'attacher au mât. -> @retour ; aff survie+2 ; flag connait_chose
+* audacieux | Chanter plus fort qu'elle, pour couvrir sa voix. -> @retour ; aff courage+2 ; flag defi_chose
+* rusé | Écouter, en restant attaché{|e}, pour comprendre comment elle imite les voix. -> @retour ; aff curiosite+2 ; test aff:curiosite>=5 / aff:survie>=5 sinon nav_mort_chant ; flag connait_chose
+
+=== nav_mort_chant
+@lieu nav_mat
+@special mort
+Tu écoutes. Tu comprends presque. Encore une note, juste une, et tu sauras.
+La corde que tu as nouée n'était pas assez serrée. Tu ne t'en rends compte qu'au moment où l'eau noire se referme au-dessus de ta tête, et la berceuse continue, juste à côté de ton oreille, sans fausse note cette fois.
+[[Le candidat a échoué.]]

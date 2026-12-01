@@ -1,0 +1,145 @@
+# =====================================================================
+# QUATRIÈME CAUCHEMAR A : LA TOUR DES MILLE ROIS
+# Une tour de royaumes morts empilés, le Premier Roi.
+# =====================================================================
+
+=== q7_01
+@lieu tour_base
+@effets decouvre tour_base ; flag cauchemar4
+@journal La Tour des Mille Rois | Ton Quatrième Cauchemar commence.
+[[Saint{|e}. Ton Quatrième Cauchemar commence.]]
+[[Rôle : Héritier{|e} sans Nom.]]
+[[Épreuve : atteins le trône au sommet de la Tour.]]
+Tu te tiens au pied d'une tour si haute que son sommet disparaît au-dessus des nuages. Une tour de pierre noire, faite d'étages empilés, chacun d'un style différent, comme si mille royaumes morts avaient été posés les uns sur les autres.
+Autour de la tour, des milliers d'autres prétendants. Des princes, des généraux, des usurpateurs, en armures de toutes les époques. Tous héritiers. Tous sans nom. Tous veulent le trône. Une seule personne l'atteindra.
+?flag:alliance_finale :: Parmi eux, une silhouette aux cheveux argentés, en armure de prince. Nephis. Le Sort l'a placée dans le même Cauchemar que toi. Votre rendez-vous est déjà commencé.
+La porte de la tour s'ouvre. Les prétendants se ruent à l'intérieur.
+* audacieux | Te jeter dans la mêlée et entrer parmi les premiers. -> q7_02 ; aff courage+2 ambition+1 ; flag entree_force
+* rusé | Attendre que les autres se massacrent dans l'escalier, puis monter. -> q7_02 ; aff ruse+2 survie+1 ; flag entree_ruse
+* compatissant | Aider un prétendant blessé à se relever, et entrer avec lui. -> q7_02 ; aff compassion+2 ; flag entree_allie ; rel Pretendant+15 allié "Un prétendant sans nom que tu as aidé au pied de la Tour."
+* prudent | Chercher une autre entrée : une tour aussi vieille a forcément des failles. -> q7_02 ; aff curiosite+2 ; flag entree_secrete
+
+=== q7_02
+@lieu tour_fer
+@effets decouvre tour_fer
+@journal Le Roi de Fer | Le premier étage gardé.
+?flag:entree_force :: L'escalier est un abattoir. Tu y laisses une partie de ton souffle et beaucoup de sang qui n'est pas le tien.
+?flag:entree_ruse :: Quand tu montes enfin, l'escalier est jonché de prétendants. Ceux qui restent sont les plus forts. Mais ils sont fatigués.
+?flag:entree_allie :: Le prétendant que tu as aidé monte à tes côtés. Il ne parle pas. Il pare un coup qui t'était destiné.
+?flag:entree_secrete :: Tu trouves une fissure dans le mur nord, un ancien conduit de cheminée. Tu montes seul{|e}, dans le noir, sans croiser personne.
+Le premier étage est une salle d'armes immense, sous un plafond de chaînes. Au centre, sur un trône de fer, un roi en armure qui n'a jamais retiré son casque.
+[[Le Roi de Fer. Tyran Maudit.]]
+« Nul ne monte sans m'avoir vaincu », dit-il. « Nul ne m'a jamais vaincu. »
+* audacieux | L'affronter en duel. -> q7_03 ; aff courage+3 ; test aff:courage>=28 / flag:exploit_sommet / flag:exploit_guerre & aff:courage>=22 sinon q7_fer_blesse ; flag fer_vaincu
+* rusé | Remarquer qu'il ne quitte jamais son trône, et passer derrière lui. -> q7_03 ; aff ruse+2 curiosite+1 ; flag fer_contourne
+* compatissant | Lui demander depuis combien de temps il attend que quelqu'un le batte. -> q7_03 ; aff compassion+2 curiosite+1 ; flag fer_libere
+* cruel | Laisser les autres prétendants l'user, puis frapper. -> q7_03 ; aff cruaute+2 survie+1 ; flag fer_vaincu
+
+=== q7_fer_blesse
+@lieu tour_fer
+@journal Le prix du fer | Le Roi de Fer t'a marqué{|e}.
+Le Roi de Fer te frappe une seule fois, et le coup te traverse comme une vérité. Tu tombes. Tu te relèves. Tu tombes encore.
+Au troisième relèvement, il incline la tête. « Têtu{|e} », dit-il. « Ça suffira. » Et il s'écarte, et te laisse monter, comme on laisse passer quelqu'un qu'on respecte trop pour l'achever.
+Tu montes avec une épaule brisée et la certitude que tu n'as pas gagné cet étage. On te l'a donné.
+* prudent | Continuer. -> q7_03 ; flag fer_donne
+
+=== q7_03
+@lieu tour_miroirs
+@effets decouvre tour_miroirs
+@journal La Reine des Miroirs | L'étage où l'on se rencontre soi-même.
+?flag:fer_libere :: Le Roi de Fer a retiré son casque, pour la première fois depuis des siècles. Dessous, un vieil homme fatigué qui t'a remercié{|e} d'avoir posé la question. Puis il s'est levé de son trône et il est parti, simplement, par l'escalier, vers le bas.
+L'étage suivant est une galerie de miroirs. Des milliers. Dans chacun, tu te vois, à un âge différent, dans un lieu différent : les Périphéries, le Col, la Cité Sombre, le Quadrant Sud, la Plaine.
+Au fond de la galerie, une reine de verre. Elle a ton visage.
+[[La Reine des Miroirs. Terreur Maudite.]]
+« Je suis tout ce que tu as fait », dit-elle avec ta voix. « Pour monter, il faut m'accepter. »
+?flag:sacrifie :: Dans les miroirs, tu vois ceux que tu as sacrifiés. Ils te regardent. Ils ne t'accusent pas. Ils attendent.
+?compte:mensonge>=4 :: Dans les miroirs, tu entends tous tes mensonges, en même temps, comme un chœur.
+* compatissant | Accepter tout ce que tu as fait, le bon et le pire. -> q7_04 ; aff compassion+1 loyaute+1 curiosite+1 ; test !flag:sacrifie / aff:compassion>=24 / aff:loyaute>=24 sinon q7_miroir_lutte ; flag miroir_accepte
+* audacieux | Briser les miroirs, tous. -> q7_04 ; aff courage+2 ; flag miroir_brise
+* rusé | Regarder seulement les miroirs où tu ne te reconnais pas. -> q7_04 ; aff curiosite+3 ; flag miroir_inconnu
+* cruel | Dire à la Reine que tu ne regrettes rien. -> q7_04 ; aff cruaute+2 ambition+1 ; flag miroir_refus
+
+=== q7_miroir_lutte
+@lieu tour_miroirs
+@journal La lutte | Tu as dû te battre contre toi-même.
+Tu essaies d'accepter. Tu n'y arrives pas. Les visages de ceux que tu as sacrifiés sont trop nets, trop proches.
+La Reine des Miroirs sort de son cadre, et c'est toi qui sors avec elle. Vous vous battez, toi contre toi, pendant un temps qui n'a pas de durée. Quand tu te relèves, tu ne sais plus très bien lequel des deux a gagné.
+Tu montes quand même. Une part de toi est restée dans un miroir.
+* prudent | Continuer. -> q7_04 ; flag part_perdue
+
+=== q7_04
+@lieu tour_mendiant
+@effets decouvre tour_mendiant
+@journal Le Roi Mendiant | L'avant-dernier étage.
+?flag:miroir_inconnu :: Dans un miroir, tu as vu une version de toi que tu ne connais pas : un{|e} Souverain{|e} assis{|e} sur un trône de ruines, au milieu d'un monde vide. Tu as détourné les yeux.
+?flag:miroir_brise :: Les éclats des miroirs t'ont suivi{|e} dans l'escalier. Ils murmurent encore.
+L'avant-dernier étage est vide, sauf pour un vieil homme en haillons, assis contre le mur, une écuelle à la main. Il porte une couronne de paille.
+« Le Roi Mendiant », dit-il en souriant. « Le seul qui n'a jamais rien gardé. » Il tend son écuelle. « Donne-moi quelque chose. N'importe quoi. Ce que tu donnes, tu ne l'emporteras pas plus haut. »
+* compatissant | Lui donner ton Souvenir le plus précieux. -> q7_05 ; aff compassion+3 ; flag don_souvenir
+* prudent | Lui donner un éclat d'âme, sans valeur. -> q7_05 ; aff survie+1 ; flag don_eclat
+* audacieux | Lui donner ton nom. -> q7_05 ; aff courage+2 curiosite+2 ; flag don_nom
+* cruel | Ne rien lui donner, et passer. -> q7_05 ; aff cruaute+1 ambition+2 ; flag don_refus
+
+=== q7_05
+@lieu tour_sommet
+@effets decouvre tour_sommet
+@journal Le sommet | Le trône des Mille Rois.
+?flag:don_nom :: Le Roi Mendiant a pris ton nom. Tu ne t'en souviens plus. Ce n'est pas douloureux. C'est léger. Tu montes plus vite, sans lui.
+?flag:don_refus :: Le Roi Mendiant t'a regardé{|e} passer sans rien dire. Son sourire était triste.
+Au sommet de la tour, au-dessus des nuages, sous un ciel noir piqué d'étoiles mortes, un trône. Simple. En pierre. Vide.
+Et devant le trône, son gardien : le premier de tous les rois, celui qui a construit la tour avec les royaumes qu'il avait dévorés. Il n'a plus de forme humaine. Il est fait de couronnes fondues ensemble.
+[[Le Premier Roi. Titan Maudit.]]
+?flag:alliance_finale :: Nephis arrive en même temps que toi par l'autre escalier, couverte de sang, les yeux brûlants. Il n'y a qu'un trône. Vous êtes deux.
+* audacieux | L'affronter avec tout ce que tu es. -> q7_06_combat ; aff courage+3 ; test aff:courage>=30 / flag:exploit_sommet & aff:courage>=24 / flag:alliance_finale & aff:courage>=24 sinon q7_mort
+* compatissant | Céder le trône à Nephis, et l'aider à vaincre le Premier Roi. -> q7_06_ceder ; aff loyaute+3 compassion+2 ; si flag:alliance_finale
+* rusé | Briser le trône lui-même. Sans trône, il n'y a plus de roi à garder. -> q7_06_briser ; aff curiosite+3 ruse+1 ; si flag:miroir_inconnu / flag:don_nom / flag:fer_libere
+* cruel | T'asseoir sur le trône avant de l'affronter. -> q7_06_trone ; aff ambition+4 cruaute+1 ; test aff:ambition>=24 / flag:don_refus sinon q7_mort
+* prudent | Attendre qu'il frappe le premier, et apprendre de chacun de ses gestes. -> q7_06_combat ; aff survie+2 curiosite+1 ; test aff:survie>=28 / aff:curiosite>=28 sinon q7_mort
+
+=== q7_mort
+@lieu tour_sommet
+@special mort
+Le Premier Roi lève une main faite de couronnes, et la tour entière se penche vers toi.
+Tu as été Saint{|e}. Tu as survécu à des Tyrans, des Terreurs, des guerres. Au sommet de la Tour des Mille Rois, tu deviens une couronne de plus, fondue dans les autres, qui attendra le prochain prétendant.
+[[Le Saint a péri.]]
+
+=== q7_06_combat
+@lieu tour_sommet
+@journal La chute du Premier Roi | Tu as vaincu le Premier Roi.
+Le combat n'a pas de témoins. Il n'a pas de durée. Il a seulement une fin.
+Ton Aspect brûle au-delà de son rang. Tu le sens se fendre, comme une coquille, et quelque chose de plus grand pousse à l'intérieur. {capa}, au rang de Saint{|e}, n'est plus qu'un souvenir de ce que tu es en train de devenir.
+Le Premier Roi tombe. Ses couronnes roulent sur la pierre et s'éteignent une à une.
+[[Tu as vaincu un Titan Maudit : le Premier Roi.]]
+[[Le Quatrième Cauchemar est accompli.]]
+* audacieux | T'approcher du trône. -> a7_supreme ; flag exploit_cauchemar4
+
+=== q7_06_ceder
+@lieu tour_sommet
+@journal Le trône cédé | Tu as laissé le trône à Nephis.
+Tu te places entre le Premier Roi et Nephis. « Monte », dis-tu. Elle te regarde, une seconde. Puis elle monte.
+Vous vous battez ensemble, elle avec sa flamme blanche, toi avec tout ce que tu es, et le Premier Roi tombe sous vos deux lames. Nephis s'assoit sur le trône. Elle ferme les yeux.
+Le Sort parle. Mais il ne parle pas seulement à elle.
+[[Tu as cédé le trône. Le Sort a pris note de la manière.]]
+[[Le Quatrième Cauchemar est accompli, pour vous deux.]]
+* compatissant | Écouter le Sort. -> a7_supreme ; flag trone_cede ; rel Nephis+25 allié "Tu lui as cédé le trône au sommet de la Tour des Mille Rois."
+
+=== q7_06_briser
+@lieu tour_sommet
+@journal Le trône brisé | Tu as brisé le trône des Mille Rois.
+Tu ne regardes pas le Premier Roi. Tu regardes le trône. Simple. En pierre. Vide. C'est lui qui fait les rois. C'est lui qui les garde ici, prisonniers, pour l'éternité.
+Tu le frappes. Une fois. La pierre se fend. Le Premier Roi hurle, et sa forme se défait en mille couronnes qui s'envolent comme des oiseaux libérés.
+La tour se met à trembler. Étage par étage, les royaumes morts s'effondrent dans le vide, et avec eux, tous les rois qui attendaient.
+[[Tu as brisé la Tour des Mille Rois.]]
+[[Le Quatrième Cauchemar est accompli. Le Sort ne s'y attendait pas.]]
+* rusé | Écouter le Sort. -> a7_supreme ; flag trone_brise ; flag exploit_cauchemar4 ; flag secret_cauchemar4
+
+=== q7_06_trone
+@lieu tour_sommet
+@journal Le trône pris | Tu t'es assis{|e} sur le trône des Mille Rois.
+Tu t'assois. La pierre est froide. Elle te reconnaît.
+Le Premier Roi s'arrête. Il ne peut pas attaquer celui qui est assis sur le trône. Il n'a jamais pu. Il s'incline, lentement, toutes ses couronnes cliquetant ensemble. Puis il se fond dans le trône, et le trône se fond en toi.
+Tu sens mille royaumes morts entrer dans ton âme. Mille rois, mille ambitions, mille peurs. Tu les portes. Tu les porteras toujours.
+[[Tu as pris le trône des Mille Rois.]]
+[[Le Quatrième Cauchemar est accompli.]]
+[[Le Sort a pris note de ton appétit.]]
+* cruel | Écouter le Sort. -> a7_supreme ; flag trone_pris

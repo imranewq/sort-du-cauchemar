@@ -1,0 +1,334 @@
+#!/usr/bin/env node
+/* =====================================================================
+   npm run valider
+   1. Vérifie les cibles, réserves, lieux, jetons, effets, conditions.
+   2. Vérifie que toutes les scènes sont accessibles et qu'il n'y a aucune impasse.
+   3. Simule N parties au hasard (20 000 par défaut) et affiche les statistiques.
+   4. Vérifie que chaque fin et chaque Aspect peut être obtenu (recherche ciblée).
+   Options : --parties N   --graine N   --detail
+   ===================================================================== */
+import { chargerHistoire } from './charger.js';
+import { donnees } from '../donnees/index.js';
+import { creerMoteur } from '../src/moteur/moteur.js';
+import { nouvelEtat, copier } from '../src/moteur/etat.js';
+import { atomesCond, evalCond } from '../src/moteur/conditions.js';
+import { compilerEffet } from '../src/moteur/effets.js';
+import { jetonsDe } from '../src/moteur/texte.js';
+import { ACTES, JETONS, DEPARTS, ORIGINES, GENRES, AFFINITES } from '../src/moteur/constantes.js';
+
+const args = process.argv.slice(2);
+const opt = (nom, def) => { const i = args.indexOf('--' + nom); return i >= 0 ? +args[i + 1] : def; };
+const NB_PARTIES = opt('parties', 20000);
+const GRAINE = opt('graine', 1234);
+const DETAIL = args.includes('--detail');
+
+/* Générateur pseudo-aléatoire reproductible */
+function mulberry32(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+const ROUGE = s => '\x1b[31m' + s + '\x1b[0m', JAUNE = s => '\x1b[33m' + s + '\x1b[0m', VERT = s => '\x1b[32m' + s + '\x1b[0m', GRAS = s => '\x1b[1m' + s + '\x1b[0m';
+const erreurs = [], avertissements = [];
+const err = (msg, ou) => erreurs.push((ou ? ou + ' : ' : '') + msg);
+const avert = (msg, ou) => avertissements.push((ou ? ou + ' : ' : '') + msg);
+const pct = (n, t) => (t ? (100 * n / t).toFixed(1) : '0.0') + ' %';
+const titre = t => console.log('\n' + GRAS('━━ ' + t + ' ' + '━'.repeat(Math.max(0, 60 - t.length))));
+
+const t0 = Date.now();
+const histoire = chargerHistoire();
+const { scenes, pools } = histoire;
+const ids = Object.keys(scenes);
+const ou = sc => sc.fichier + ':' + sc.ligne + ' [' + sc.id + ']';
+
+/* =====================================================================
+   1. VÉRIFICATIONS DE STRUCTURE
+   ===================================================================== */
+for (const e of histoire.erreurs) err(e.msg, e.fichier + ':' + e.ligne + (e.scene ? ' [' + e.scene + ']' : ''));
+
+const tags = new Set(Object.values(donnees.aspects).flatMap(a => (a.tags || '').split(' ').filter(Boolean)));
+const flagsLus = new Map(), flagsPoses = new Set();
+const lire = (f, sc) => { if (!flagsLus.has(f)) flagsLus.set(f, sc.id); };
+
+function verifCible(c, sc, quoi) {
+  if (!c) { err(quoi + ' vide', ou(sc)); return; }
+  if (c === '@retour') return;
+  const m = c.match(/^~(\w+)(?:\*(\d+))?>(.+)$/);
+  if (m) {
+    if (!pools[m[1]]) err('réserve inconnue « ' + m[1] + ' »', ou(sc));
+    if (!scenes[m[3]]) err('suite inconnue « ' + m[3] + ' » après la réserve', ou(sc));
+    return;
+  }
+  if (!scenes[c]) err(quoi + ' inconnue « ' + c + ' »', ou(sc));
+}
+function verifTexte(t, sc) {
+  for (const j of jetonsDe(t)) if (!JETONS.includes(j)) err('jeton inconnu « {' + j + '} »', ou(sc));
+  const ouv = (t.match(/\{/g) || []).length, fer = (t.match(/\}/g) || []).length;
+  if (ouv !== fer) err('accolades déséquilibrées', ou(sc));
+}
+function verifCondRefs(cond, sc) {
+  for (const a of atomesCond(cond)) {
+    if (a.type === 'flag') lire(a.v, sc);
+    if (a.type === 'cauchemar') lire('cauchemar_' + a.v, sc);
+    if (a.type === 'aspect' && !donnees.aspects[a.v]) err('Aspect inconnu « ' + a.v + ' »', ou(sc));
+    if (a.type === 'atag' && !tags.has(a.v)) err('étiquette d’Aspect inconnue « ' + a.v + ' »', ou(sc));
+  }
+}
+function verifEffets(liste, sc) {
+  for (const e of liste) {
+    const f = compilerEffet(e);
+    if (f.type === 'flag' && !f.retirer) flagsPoses.add(f.nom);
+    if ((f.type === 'decouvre' || f.type === 'lieu') && !donnees.lieux[f.lieu]) err('lieu inconnu « ' + f.lieu + ' »', ou(sc));
+    if (f.type === 'rel' && f.note) verifTexte(f.note, sc);
+    if (f.type === 'div') verifTexte(f.texte, sc);
+  }
+}
+
+for (const sc of Object.values(scenes)) {
+  if (sc.lieu && sc.lieu !== '?' && !donnees.lieux[sc.lieu]) err('lieu inconnu « ' + sc.lieu + ' »', ou(sc));
+  if (sc.acte && !ACTES[sc.acte]) err('acte inconnu « ' + sc.acte + ' »', ou(sc));
+  if (!sc.lieu) avert('scène sans @lieu', ou(sc));
+  if (!sc.journal && sc.special !== 'mort') avert('scène sans @journal', ou(sc));
+  if (sc.suite) verifCible(sc.suite, sc, 'suite');
+  verifEffets(sc.effets, sc);
+  sc.si.forEach(x => { verifCondRefs(x.cond, sc); verifEffets(x.effets, sc); });
+  verifCondRefs(sc.condPool, sc);
+  if (sc.journal) { verifTexte(sc.journal.titre, sc); verifTexte(sc.journal.resume, sc); }
+  if (sc.specialArg) verifTexte(sc.specialArg, sc);
+  for (const p of sc.paras) { verifTexte(p.texte, sc); verifCondRefs(p.cond, sc); }
+  for (const c of sc.choix) {
+    verifCible(c.cible, sc, 'cible');
+    if (c.test) verifCible(c.sinon, sc, 'cible « sinon »');
+    verifTexte(c.texte, sc);
+    verifCondRefs(c.si, sc); verifCondRefs(c.test, sc);
+    verifEffets(c.effets, sc); verifEffets(c.effetsOk, sc);
+    // Un flag de réussite posé AVANT le test s'applique aussi en cas d'échec.
+    if (c.test) for (const e of c.effets) { const f = compilerEffet(e); if (f.type === 'flag' && /^(exploit|secret)/.test(f.nom)) avert('flag « ' + f.nom + ' » posé avant le test : il s’appliquera même en cas d’échec', ou(sc)); }
+  }
+  const terminal = sc.special === 'mort' || sc.special === 'fin';
+  if (terminal && sc.choix.length) avert('scène de ' + sc.special + ' avec des choix (ignorés)', ou(sc));
+  if ((sc.special === 'jalon' || sc.special === 'fin_acte') && !sc.suite) err('@special ' + sc.special + ' sans @suite', ou(sc));
+  if (!terminal && !sc.suite && !sc.choix.length) err('impasse : aucun choix et aucune @suite', ou(sc));
+  if (sc.pool && !sc.choix.length) err('événement sans choix', ou(sc));
+}
+for (const [f, sc] of flagsLus) if (!flagsPoses.has(f)) avert('flag « ' + f + ' » lu mais jamais posé', ou(scenes[sc]));
+
+/* Règle de cohérence : quand plusieurs choix mènent à la même scène et que
+   cette scène raconte ce qui s'est passé (paragraphes ?flag:…), chaque choix
+   doit laisser une trace différente (un flag ou une relation qui lui est propre). */
+for (const sc of Object.values(scenes)) {
+  const parCible = {};
+  for (const c of sc.choix) if (scenes[c.cible]) (parCible[c.cible] = parCible[c.cible] || []).push(c);
+  for (const [cible, liste] of Object.entries(parCible)) {
+    if (liste.length < 2) continue;
+    // Flags que la scène suivante raconte (paragraphes ?flag:…)
+    const racontes = new Set(scenes[cible].paras.flatMap(p => atomesCond(p.cond).filter(a => a.type === 'flag').map(a => a.v)));
+    if (!racontes.size) continue;
+    const trace = c => c.effets.concat(c.effetsOk).map(compilerEffet).filter(f => f.type === 'flag' && !f.retirer && racontes.has(f.nom)).map(f => f.nom).sort().join('|');
+    const vues = new Map();
+    for (const c of liste) {
+      const t = trace(c);
+      // Deux choix différents qui posent EXACTEMENT les mêmes flags racontés :
+      // la scène suivante racontera la même chose pour les deux.
+      if (t && vues.has(t)) avert('deux choix vers « ' + cible + ' » posent le même flag raconté (' + t + ') : « ' + vues.get(t).texte.slice(0, 40) + '… » / « ' + c.texte.slice(0, 40) + '… ». Vérifier que la suite convient aux deux.', ou(sc));
+      vues.set(t, c);
+    }
+  }
+}
+
+/* =====================================================================
+   2. ACCESSIBILITÉ ET IMPASSES (graphe statique)
+   ===================================================================== */
+// Contexte de réserve : quelle réserve un « @retour » referme-t-il ?
+const retoursDePool = {};
+for (const sc of Object.values(scenes)) for (const c of [...sc.choix.map(x => x.cible), sc.suite]) {
+  const m = c && c.match(/^~(\w+)(?:\*\d+)?>(.+)$/);
+  if (m) (retoursDePool[m[1]] = retoursDePool[m[1]] || new Set()).add(m[2]);
+}
+const contexte = {};
+for (const [p, liste] of Object.entries(pools)) {
+  const pile = [...liste];
+  while (pile.length) {
+    const id = pile.pop(); if (contexte[id]) continue; contexte[id] = p;
+    for (const c of scenes[id].choix) for (const t of [c.cible, c.sinon]) if (t && scenes[t] && !scenes[t].pool) pile.push(t);
+  }
+}
+function successeurs(id) {
+  const sc = scenes[id], res = new Set();
+  const ajouter = c => {
+    if (!c) return;
+    if (c === '@retour') {
+      const p = contexte[id];
+      for (const e of pools[p] || []) res.add(e);
+      for (const r of retoursDePool[p] || []) res.add(r);
+      return;
+    }
+    const m = c.match(/^~(\w+)(?:\*\d+)?>(.+)$/);
+    if (m) { for (const e of pools[m[1]] || []) res.add(e); res.add(m[2]); return; }
+    if (scenes[c]) res.add(c);
+  };
+  for (const c of sc.choix) { ajouter(c.cible); ajouter(c.sinon); }
+  ajouter(sc.suite);
+  return [...res];
+}
+const SUCC = Object.fromEntries(ids.map(id => [id, successeurs(id)]));
+const departs = Object.values(DEPARTS);
+const accessibles = new Set();
+{ const pile = [...departs]; while (pile.length) { const id = pile.pop(); if (accessibles.has(id) || !scenes[id]) continue; accessibles.add(id); pile.push(...SUCC[id]); } }
+const inaccessibles = ids.filter(id => !accessibles.has(id));
+inaccessibles.forEach(id => err('scène inaccessible', ou(scenes[id])));
+
+// Scènes qui ne peuvent mener à aucune issue (fin ou mort)
+const PRED = Object.fromEntries(ids.map(id => [id, []]));
+for (const id of ids) for (const s2 of SUCC[id]) PRED[s2].push(id);
+const versIssue = new Set();
+{ const pile = ids.filter(id => scenes[id].special === 'fin' || scenes[id].special === 'mort'); while (pile.length) { const id = pile.pop(); if (versIssue.has(id)) continue; versIssue.add(id); pile.push(...PRED[id]); } }
+ids.filter(id => accessibles.has(id) && !versIssue.has(id)).forEach(id => err('impasse : aucune fin ni mort atteignable depuis cette scène', ou(scenes[id])));
+
+/* =====================================================================
+   3. SIMULATION
+   ===================================================================== */
+const FINS = ids.filter(id => scenes[id].special === 'fin');
+const JALONS = ids.filter(id => scenes[id].special === 'jalon');
+const rng = mulberry32(GRAINE);
+const moteur = creerMoteur(histoire, donnees, { rng });
+const origines = Object.keys(ORIGINES), genres = Object.keys(GENRES);
+
+function nouvellePartie() {
+  const s = nouvelEtat();
+  s.identite = { nom: 'Test', genre: genres[Math.floor(rng() * genres.length)], age: 16, origine: origines[Math.floor(rng() * origines.length)] };
+  return s;
+}
+
+/* Joue une partie. politique(s, sc, visibles) → choix. reprise : nombre de
+   morts autorisées (on revient avant le choix fatal et on en essaie un autre). */
+function jouer(politique, { reprise = 0, arret = null } = {}) {
+  const s = nouvellePartie();
+  const stat = { morts: [], incidents: [], introuvables: [] };
+  let r = moteur.entrer(s, DEPARTS[s.identite.origine], null, { sansTexte: true });
+  let morts = 0, pas = 0, avant = null, interdits = null;
+  while (pas++ < 3000) {
+    if (r.type === 'introuvable') { stat.introuvables.push(r.id); return { s, fin: null, stat }; }
+    if (arret && arret(s, r)) return { s, fin: 'arret', stat };
+    if (r.type === 'mort') {
+      stat.morts.push(r.id);
+      if (morts++ >= reprise || !avant) return { s, fin: 'mort', mort: r.id, stat };
+      Object.assign(s, copier(avant.etat)); interdits = avant.interdits; interdits.add(avant.choix);
+      r = { type: null, id: s.scene };
+      continue;
+    }
+    if (r.type === 'fin') return { s, fin: r.id, stat };
+    const sc = scenes[s.scene];
+    if (r.type === 'jalon' || r.type === 'fin_acte') { r = moteur.entrer(s, sc.suite, null, { sansTexte: true }); interdits = null; continue; }
+    let vis = moteur.choixVisibles(s, sc);
+    if (!vis.length) { stat.incidents.push(sc.id); r = moteur.entrer(s, moteur.suiteParDefaut(sc), null, { sansTexte: true }); continue; }
+    if (interdits && interdits.size) { const v2 = vis.filter(c => !interdits.has(c)); if (v2.length) vis = v2; }
+    const c = politique(s, sc, vis);
+    if (reprise) avant = { etat: copier(s), choix: c, interdits: interdits && s.scene === avant?.etat.scene ? interdits : new Set() };
+    interdits = null;
+    r = moteur.choisir(s, c, { sansTexte: true });
+  }
+  stat.incidents.push('boucle infinie ?');
+  return { s, fin: null, stat };
+}
+const auHasard = (s, sc, vis) => vis[Math.floor(rng() * vis.length)];
+
+titre('Simulation de ' + NB_PARTIES + ' parties au hasard');
+const S = { fins: {}, morts: {}, aspects: {}, defauts: {}, natures: {}, premiers: {}, longueurs: [], evenements: [], vus: new Set(), incidents: {}, introuvables: {}, jalons: {} };
+let nbFins = 0, nbMorts = 0, nbAutres = 0, avecAspect = 0;
+for (let i = 0; i < NB_PARTIES; i++) {
+  const { s, fin, mort, stat } = jouer(auHasard);
+  if (fin === 'mort') { nbMorts++; S.morts[mort] = (S.morts[mort] || 0) + 1; }
+  else if (fin) { nbFins++; S.fins[fin] = (S.fins[fin] || 0) + 1; S.longueurs.push(s.nbScenes); }
+  else nbAutres++;
+  if (s.aspect) { avecAspect++; S.aspects[s.aspect.id] = (S.aspects[s.aspect.id] || 0) + 1; S.defauts[s.defaut] = (S.defauts[s.defaut] || 0) + 1; S.natures[s.aspect.nature] = (S.natures[s.aspect.nature] || 0) + 1; }
+  for (const k of Object.keys(s.flags)) if (/^cauchemar_/.test(k)) S.premiers[k] = (S.premiers[k] || 0) + 1;
+  for (const j of JALONS) if (s.vus.includes(j)) S.jalons[j] = (S.jalons[j] || 0) + 1;
+  S.evenements.push(s.evenements || 0);
+  s.vus.forEach(v => S.vus.add(v));
+  stat.incidents.forEach(x => (S.incidents[x] = (S.incidents[x] || 0) + 1));
+  stat.introuvables.forEach(x => (S.introuvables[x] = (S.introuvables[x] || 0) + 1));
+}
+const tri = o => Object.entries(o).sort((a, b) => b[1] - a[1]);
+const stats = l => { if (!l.length) return 'aucune'; const t = l.slice().sort((a, b) => a - b); const moy = t.reduce((a, b) => a + b, 0) / t.length; return 'min ' + t[0] + ' · médiane ' + t[t.length >> 1] + ' · moyenne ' + moy.toFixed(1) + ' · max ' + t[t.length - 1]; };
+
+console.log('Parties terminées par une fin : ' + nbFins + ' (' + pct(nbFins, NB_PARTIES) + ') · par une mort : ' + nbMorts + ' (' + pct(nbMorts, NB_PARTIES) + ')' + (nbAutres ? ROUGE(' · bloquées : ' + nbAutres) : ''));
+console.log('\nRépartition des fins (' + FINS.length + ' fins écrites) :');
+for (const f of FINS.slice().sort((a, b) => (S.fins[b] || 0) - (S.fins[a] || 0))) console.log('  ' + (S.fins[f] ? '' : JAUNE('✗ ')) + (scenes[f].specialArg.padEnd(36)) + String(S.fins[f] || 0).padStart(6) + '  ' + pct(S.fins[f] || 0, nbFins));
+console.log('\nJalons franchis (ne comptent pas comme fins) :');
+for (const j of JALONS) console.log('  ' + scenes[j].specialArg.padEnd(36) + String(S.jalons[j] || 0).padStart(6) + '  ' + pct(S.jalons[j] || 0, NB_PARTIES));
+console.log('\nMorts les plus fréquentes :');
+tri(S.morts).slice(0, DETAIL ? 99 : 10).forEach(([k, v]) => console.log('  ' + k.padEnd(36) + String(v).padStart(6) + '  ' + pct(v, nbMorts)));
+console.log('\nPremier Cauchemar :');
+tri(S.premiers).filter(([k]) => /^cauchemar_(col|nav)/.test(k)).forEach(([k, v]) => console.log('  ' + k.replace('cauchemar_', '').padEnd(36) + String(v).padStart(6) + '  ' + pct(v, NB_PARTIES)));
+console.log('\nAspects obtenus (' + Object.keys(S.aspects).length + ' / ' + Object.keys(donnees.aspects).length + ', sur ' + avecAspect + ' parties) :');
+console.log('  ' + tri(S.aspects).map(([k, v]) => k + ' ' + pct(v, avecAspect)).join(' · '));
+console.log('\nDéfauts obtenus :');
+console.log('  ' + tri(S.defauts).map(([k, v]) => k + ' ' + pct(v, avecAspect)).join(' · '));
+console.log('Natures : ' + tri(S.natures).map(([k, v]) => k + ' ' + pct(v, avecAspect)).join(' · '));
+console.log('\nLongueur des parties terminées (scènes) : ' + stats(S.longueurs));
+console.log('Événements tirés par partie : ' + stats(S.evenements));
+const jamais = ids.filter(id => !S.vus.has(id));
+console.log('Scènes jamais visitées par la simulation : ' + jamais.length + (jamais.length && DETAIL ? ' → ' + jamais.join(', ') : ''));
+for (const [k, v] of tri(S.incidents)) err('aucun choix visible (' + v + ' fois)', '[' + k + ']');
+for (const [k, v] of tri(S.introuvables)) err('scène introuvable pendant la simulation (' + v + ' fois)', '[' + k + ']');
+
+/* =====================================================================
+   4. RECHERCHE CIBLÉE : chaque fin et chaque Aspect peut-il être obtenu ?
+   ===================================================================== */
+titre('Recherche ciblée des fins et des Aspects');
+function versCible(cible) {
+  const ok = new Set(); const pile = [cible];
+  while (pile.length) { const id = pile.pop(); if (ok.has(id)) continue; ok.add(id); pile.push(...PRED[id]); }
+  return ok;
+}
+const ciblesChoix = (s, c) => {
+  const t = []; for (const x of [c.cible, c.sinon]) {
+    if (!x) continue;
+    if (x === '@retour') { t.push(...(pools[s.pool] || []), s.retour); continue; }
+    const m = x.match(/^~(\w+)(?:\*\d+)?>(.+)$/);
+    if (m) t.push(...(pools[m[1]] || []), m[2]); else t.push(x);
+  }
+  return t.filter(Boolean);
+};
+
+const finsManquantes = [];
+for (const f of FINS) {
+  if (S.fins[f]) continue;
+  const ok = versCible(f);
+  const politique = (s, sc, vis) => {
+    const bons = vis.filter(c => ciblesChoix(s, c).some(t => ok.has(t)));
+    const l = bons.length ? bons : vis; return l[Math.floor(rng() * l.length)];
+  };
+  let trouve = false;
+  for (let k = 0; k < 4000 && !trouve; k++) if (jouer(politique, { reprise: 30 }).fin === f) trouve = true;
+  console.log('  ' + (trouve ? VERT('✓') : ROUGE('✗')) + ' fin « ' + scenes[f].specialArg + ' » ' + (trouve ? 'atteinte par une suite de choix ciblée' : 'introuvable'));
+  if (!trouve) { finsManquantes.push(f); err('fin impossible à atteindre', ou(scenes[f])); }
+}
+if (!finsManquantes.length) console.log('  ' + VERT('✓') + ' Toutes les fins (' + FINS.length + ') sont atteignables.');
+
+const aspectsManquants = [];
+for (const a of Object.values(donnees.aspects)) {
+  if (S.aspects[a.id]) continue;
+  const [x, y] = a.paires[0].split('+');
+  const gain = c => c.effets.concat(c.effetsOk).map(compilerEffet).filter(f => f.type === 'aff').reduce((t, f) => t + (f.deltas[x] || 0) + (f.deltas[y] || 0) - 0.3 * Object.entries(f.deltas).filter(([k]) => k !== x && k !== y).reduce((u, [, v]) => u + Math.max(0, v), 0), 0);
+  const politique = (s, sc, vis) => { if (rng() < 0.2) return vis[Math.floor(rng() * vis.length)]; let m = vis[0]; for (const c of vis) if (gain(c) > gain(m)) m = c; return m; };
+  let trouve = false;
+  for (let k = 0; k < 3000 && !trouve; k++) { const { s } = jouer(politique, { reprise: 30, arret: s => !!s.aspect }); if (s.aspect && s.aspect.id === a.id) trouve = true; }
+  console.log('  ' + (trouve ? VERT('✓') : ROUGE('✗')) + ' Aspect « ' + a.nom + ' »');
+  if (!trouve) { aspectsManquants.push(a.id); err('Aspect impossible à obtenir « ' + a.id + ' »'); }
+}
+if (!aspectsManquants.length) console.log('  ' + VERT('✓') + ' Tous les Aspects (' + Object.keys(donnees.aspects).length + ') peuvent être obtenus.');
+
+/* =====================================================================
+   BILAN
+   ===================================================================== */
+titre('Bilan');
+console.log('Scènes : ' + ids.length + ' · Réserves : ' + Object.keys(pools).length + ' (' + Object.values(pools).reduce((a, l) => a + l.length, 0) + ' événements) · Fins : ' + FINS.length + ' · Jalons : ' + JALONS.length + ' · Aspects : ' + Object.keys(donnees.aspects).length + ' · Défauts : ' + Object.keys(donnees.defauts).length);
+if (avertissements.length) {
+  console.log(JAUNE(avertissements.length + ' avertissement(s)') + (DETAIL ? ' :' : ' (--detail pour tout voir)'));
+  avertissements.slice(0, DETAIL ? 9999 : 8).forEach(a => console.log('  ' + JAUNE('!') + ' ' + a));
+}
+if (erreurs.length) {
+  console.log(ROUGE(erreurs.length + ' erreur(s) :'));
+  erreurs.forEach(e => console.log('  ' + ROUGE('✗') + ' ' + e));
+} else console.log(VERT('Aucune erreur.'));
+console.log('Durée : ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
+process.exit(erreurs.length ? 1 : 0);

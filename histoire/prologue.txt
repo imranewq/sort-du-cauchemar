@@ -1,0 +1,160 @@
+# =====================================================================
+# PROLOGUE — La vie d'avant
+# (repris du prototype ; sera réécrit et enrichi à l'étape 2)
+# =====================================================================
+
+=== p_debut_peripherie
+@lieu peripherie
+@acte prologue
+@journal Les Périphéries | Une journée ordinaire, donc mauvaise.
+La pluie des Périphéries n'est pas de l'eau. C'est un mélange tiède de suie, de produits chimiques et de mauvaises nouvelles, et elle tombe sur toi depuis que tu es né{|e}.
+Ce matin, la file devant le centre de distribution s'étire sur trois rues. Devant toi, un gamin d'une dizaine d'années serre sa carte de rationnement comme une relique. Derrière toi, deux types trop larges pour leur blouson parlent un peu trop fort de « se servir directement ».
+Tu as faim. Tu as toujours faim. C'est le seul héritage que les Périphéries distribuent généreusement.
+* prudent | Garder la tête basse et attendre ton tour. -> p_voix ; aff survie+2
+* compatissant | Souffler au gamin de filer avant que ça tourne mal. -> p_voix ; aff compassion+2 courage+1 ; flag gamin_sauve
+* rusé | Profiter de la bagarre qui s'annonce pour remonter la file. -> p_voix ; aff ruse+2 ambition+1
+* cruel | Prendre la carte du gamin. Il apprendra plus vite que toi. -> p_voix ; aff cruaute+2 survie+1 ; flag carte_volee
+
+=== p_debut_ville
+@lieu ville
+@acte prologue
+@journal Les quartiers centraux | Un appartement trop petit, un avenir trop étroit.
+Ton appartement fait vingt-deux mètres carrés et ta mère les appelle « notre chance ». Elle part avant l'aube, ton père rentre après minuit. Entre les deux, il y a toi, une table pliante et l'écran du salon qui ne s'éteint jamais.
+Ce matin, l'écran montre un Éveillé en armure blanche qui sourit devant une Porte refermée. Le présentateur parle de héros. Le bandeau, en bas, compte les morts de la nuit en plus petit.
+Au lycée, l'examen d'orientation commence dans une heure. Ton voisin de table t'a proposé les réponses contre la moitié de tes rations du mois.
+* prudent | Refuser et réviser une dernière fois. -> p_voix ; aff survie+1 loyaute+1
+* rusé | Accepter, puis trouver un moyen de ne jamais payer. -> p_voix ; aff ruse+2 ; compte mensonge+1
+* audacieux | Le dénoncer au surveillant. Les règles sont les règles. -> p_voix ; aff ambition+2 cruaute+1
+* compatissant | Lui demander pourquoi il a besoin de rations à ce point. -> p_voix ; aff compassion+2 curiosite+1
+
+=== p_debut_orphelinat
+@lieu orphelinat
+@acte prologue
+@journal L'Orphelinat n° 9 | Des dortoirs gris et des règles plus grises encore.
+À l'Orphelinat d'État n° 9, la cloche sonne à cinq heures et la matrone Vera compte les lits comme on compte des pièces. Il en manque toujours un ou deux. Personne ne pose de questions.
+Ce matin, Dax et sa bande réclament « la taxe » au petit Tomas : son unique paire de chaussettes sèches. Tomas te regarde. Tout le monde te regarde, en fait, parce que tu es l'aîn{é|ée} du dortoir et que c'est à toi de décider si l'hiver sera supportable.
+* audacieux | T'interposer. Dax a besoin d'une leçon. -> p_voix ; aff courage+2 compassion+1 ; rel Dax-10 ennemi "Le petit tyran du dortoir."
+* rusé | Proposer à Dax un meilleur marché, qui t'arrange surtout toi. -> p_voix ; aff ruse+2 ambition+1
+* prudent | Ne pas t'en mêler. Survivre, c'est choisir ses combats. -> p_voix ; aff survie+2
+* cruel | Rejoindre Dax. Mieux vaut percevoir la taxe que la payer. -> p_voix ; aff cruaute+2 ambition+1 ; rel Dax+10 allié "Un associé, faute de mieux."
+
+=== p_debut_vassal
+@lieu quartier_haut
+@acte prologue
+@journal Les Hauts-Quartiers | Le confort, et le poids des attentes.
+Ta famille sert un Clan Héritier depuis trois générations. Cela vous donne une maison chauffée, des repas réguliers et le droit de baisser les yeux quand un membre du Clan passe dans le couloir.
+Aujourd'hui, c'est l'héritier cadet qui passe. Il a ton âge, des yeux de verre et une cruauté qui s'ennuie. Il renverse ton plateau, pour voir. Puis il attend, pour voir encore.
+Tes parents t'ont appris une règle : ne jamais donner au Clan une raison de se souvenir de ton nom.
+* prudent | Ramasser en silence et t'excuser. -> p_voix ; aff survie+1 loyaute+2
+* audacieux | Le regarder dans les yeux sans ramasser. -> p_voix ; aff courage+2 ambition+1 ; rel Héritier-15 ennemi "L'héritier cadet du Clan servi par ta famille."
+* rusé | Sourire, ramasser, et retenir chaque détail de lui. Un jour. -> p_voix ; aff ruse+2 ambition+1
+* compatissant | Lui demander, très bas, ce qui ne va pas chez lui. -> p_voix ; aff compassion+1 curiosite+2
+
+=== p_voix
+@lieu ?
+@journal La première voix | Quelque chose t'a parlé au bord du sommeil.
+La journée se termine comme elles se terminent toutes : mal, mais pas encore assez mal pour être mémorable.
+?flag:gamin_sauve :: Tu repenses au gamin de la file. Il a couru. Tu ne sauras jamais s'il a couru assez vite.
+?flag:carte_volee :: La carte volée pèse dans ta poche. Les rations avaient un goût de rien. Tu t'attendais à pire. C'est peut-être ça, le pire.
+Cette nuit-là, au moment précis où tu glisses dans le sommeil, quelqu'un parle. Pas dans la pièce. Pas dans ta tête non plus. Quelque part entre les deux, dans un endroit dont tu ignorais l'existence.
+[[Un candidat a été trouvé.]]
+Tu te redresses, trempé{|e} de sueur. Il n'y a personne. Ton cœur cogne. Et quand tu essaies de te rallonger, le sommeil revient trop vite, trop lourd, comme une marée qui aurait faim.
+Le lendemain matin, la fièvre est là. Et tu connais, comme tout le monde, les premiers signes du Sort du Cauchemar.
+* prudent | Aller te déclarer au poste de police. C'est la loi, et c'est peut-être ta seule chance. -> p_police ; aff loyaute+1 survie+1
+* rusé | Te cacher. Il paraît que certains résistent au sommeil plusieurs jours. -> p_cache ; aff ruse+1 survie+1
+* compatissant | Dire adieu à quelqu'un, d'abord. Une seule personne. -> p_adieu ; aff compassion+2
+* audacieux | Chercher à comprendre ce qu'est cette voix avant qu'elle ne t'emporte. -> p_archives ; aff curiosite+2 courage+1
+
+=== p_archives
+@lieu ville
+@journal Les archives publiques | Tu as cherché à comprendre le Sort.
+Le terminal public de la bibliothèque municipale sent la poussière chaude et le désespoir étudiant. Tu tapes les bons mots, puis les mauvais, puis ceux qui déclenchent un avertissement officiel.
+Ce que tu apprends tient en peu de lignes. Le Sort choisit surtout des adolescents. Il les plonge dans un Premier Cauchemar, un fragment d'un monde mort où chacun doit jouer un rôle. Ceux qui en reviennent reçoivent un Aspect. Les autres ne reviennent pas, et parfois ce qui revient à leur place n'est plus vraiment eux.
+Une ligne attire ton œil, dans un vieux forum effacé à moitié : « Le Sort ne ment pas. Mais il ne dit jamais tout. Écoutez ce qu'il ne dit pas. »
+Ta vision se brouille. La fièvre monte. Il est temps.
+* prudent | Aller au poste de police avant de t'effondrer dans la rue. -> p_police ; aff survie+1 ; flag savoir_sort
+* audacieux | Noter tout ce que tu peux, puis y aller. Chaque information compte. -> p_police ; aff curiosite+2 ambition+1 ; flag savoir_sort
+* audacieux | Chercher qui sont les Éveillés les plus puissants, et comment ils ont commencé. -> p_police ; aff ambition+2 curiosite+2 ; flag savoir_sort
+
+=== p_cache
+@lieu ?
+@journal Caché | Tu as tenté de fuir le sommeil.
+Tu tiens deux jours. Café de synthèse, eau glacée, ongles enfoncés dans les paumes. Le monde devient une suite d'images mal découpées. Parfois, tu clignes des yeux et il s'est écoulé une heure.
+La voix revient dès que tes paupières tombent. Elle ne menace pas. Elle constate.
+[[Le candidat retarde l'inévitable. C'est noté.]]
+Au troisième matin, tu entends des sirènes dans la rue. Un immeuble plus loin, quelqu'un s'est endormi sans être déclaré. Ce qui s'est réveillé à sa place a éventré deux voisins avant que les Éveillés du gouvernement n'arrivent.
+Voilà pourquoi la loi existe. Voilà aussi pourquoi tu as peur.
+* prudent | Te rendre. Tu ne veux pas devenir la chose dans l'immeuble d'à côté. -> p_police_tard ; aff loyaute+1 survie+1
+* audacieux | Fuir hors des murs de la ville. Là-bas, au moins, tu ne mettras personne en danger. -> p_mort_murs ; aff courage+1 survie-2
+* rusé | Te rendre, mais à tes conditions : en échange de quelque chose. -> p_police_tard ; aff ruse+1 ambition+1 ; flag marchande
+
+=== p_mort_murs
+@lieu peripherie
+@special mort
+Les murs de la ville sont plus hauts de près. Tu trouves une brèche que les contrebandiers utilisent, et tu passes de l'autre côté au crépuscule, fiévreux, fier, libre.
+Dehors, le monde ne ressemble à rien de ce que montrent les écrans. Il est silencieux. Il est grand. Il est rempli de choses qui ont faim.
+Tu t'endors contre un rocher, à trois kilomètres des murs. Tu ne vas jamais jusqu'au Premier Cauchemar. Ce qui rôde dans les terres mortes te trouve bien avant.
+[[Le candidat a été perdu.]]
+
+=== p_adieu
+@lieu ?
+@journal Un adieu | Tu as dit au revoir à quelqu'un.
+?orig:peripherie :: Tu vas trouver la vieille Nan, qui vend des bouillons tièdes sous l'auvent du marché. Elle t'a nourri{|e} plus de fois qu'elle ne l'admettra jamais.
+?orig:ville :: Tu attends ta mère à la sortie de l'usine. Elle comprend avant que tu ouvres la bouche. Elle a vu tes yeux.
+?orig:orphelinat :: Tu réveilles Tomas, le plus petit du dortoir. Tu lui donnes ta couverture, ta cachette de biscuits et l'adresse du seul adulte fiable que tu connaisses.
+?orig:vassal :: Tu frappes à la porte de tes parents. Ils te serrent contre eux, puis ta mère te demande, très bas, de ne jamais dire au Clan à quel point tu as peur.
+Il n'y a pas de bonne façon de dire adieu à quelqu'un quand on a seize ans et une fièvre de cheval. Tu fais de ton mieux. C'est maladroit et c'est vrai, et c'est peut-être la dernière chose vraie que tu feras dans ce monde.
+« Reviens », te dit-on. Ce n'est pas une prière. C'est un ordre.
+* compatissant | Promettre de revenir. -> p_police ; aff loyaute+2 ; flag promesse_maison
+* prudent | Ne rien promettre. Tu ne veux pas mentir. -> p_police ; aff survie+1 curiosite+1
+* rusé | Promettre, en sachant que tu n'as aucune idée de ce que tu dis. -> p_police ; aff ruse+1 ; compte mensonge+1 ; flag promesse_maison
+* audacieux | Promettre de revenir plus fort{|e}, Éveillé{|e}, et de tout changer pour vous. -> p_police ; aff ambition+2 loyaute+2 compassion+1 ; flag promesse_maison
+
+=== p_police
+@lieu poste_police
+@journal Le poste de police | Tu t'es déclaré{|e} infecté{|e}. Un garçon des Périphéries était là aussi.
+Le poste de police du secteur Est sent le café brûlé et la peur des autres. Un agent fatigué prend ta déclaration sans te regarder, tape trois lignes, puis appuie sur un bouton rouge que tu préférerais ne pas avoir vu.
+Sur le banc d'attente, il y a déjà quelqu'un. Un garçon maigre, à peu près ton âge, les cheveux noirs collés par la pluie, des vêtements qui ont connu des jours meilleurs et d'autres propriétaires. Il a les mêmes cernes que toi. Il regarde la pièce comme on regarde un terrain miné.
+Quand tu t'assois, il te jauge en une seconde : tes chaussures, tes mains, tes yeux. Puis il détourne le regard, comme s'il avait déjà rangé ton dossier.
+« Toi aussi ? » demande-t-il sans conviction. « Félicitations. On a gagné à la loterie. »
+* compatissant | Lui demander son nom et s'il a quelqu'un à prévenir. -> p_sunny ; aff compassion+1 ; flag s_nom ; rel Sunny+10 inconnu "Un garçon des Périphéries, infecté le même jour que toi."
+* rusé | Répondre par une blague encore plus sinistre que la sienne. -> p_sunny ; aff ruse+1 ; flag s_blague ; rel Sunny+15 inconnu "Il a apprécié ta blague. Enfin, presque."
+* prudent | Hocher la tête et garder tes distances. Lui non plus ne veut pas d'amis. -> p_sunny ; aff survie+1 ; flag s_distance ; rel Sunny+5 inconnu "Un garçon méfiant, comme toi."
+* cruel | Lui faire comprendre que tu n'es pas du même monde que lui. -> p_sunny ; aff cruaute+1 ambition+1 ; flag s_mepris ; rel Sunny-15 inconnu "Il t'a regardé{|e} comme un problème à surveiller."
+
+=== p_police_tard
+@lieu poste_police
+@journal Arrêté{|e} | La police t'a trouvé{|e}. Un garçon des Périphéries attendait déjà.
+Ils ne sont pas tendres avec ceux qui se rendent tard. Une agente te plaque contre le comptoir, te scanne la pupille, puis soupire comme si tu lui avais personnellement gâché sa semaine.
+?flag:marchande :: Tu essaies de négocier. Elle t'écoute jusqu'au bout, puis note quelque chose dans ton dossier. « Ça, dit-elle, ça va te suivre. » Tu ne sais pas si c'est une menace ou un compliment.
+On te pousse sur un banc. À l'autre bout, un garçon maigre aux cheveux noirs mouillés lève les yeux. Il a les mêmes cernes que toi, et l'expression de quelqu'un qui a calculé toutes les issues de la pièce avant de s'asseoir.
+« Deux jours ? » demande-t-il en regardant tes mains qui tremblent. « Pas mal. Moi, je suis venu directement. Je suis lâche, mais ponctuel. »
+* compatissant | Lui demander son nom. -> p_sunny ; aff compassion+1 ; flag s_nom_tard ; rel Sunny+10 inconnu "Un garçon des Périphéries, infecté le même jour que toi."
+* rusé | Lui répondre que la ponctualité ne l'aidera pas beaucoup là où on va. -> p_sunny ; aff ruse+1 ; flag s_repartie ; rel Sunny+15 inconnu "Il a apprécié ta répartie. Enfin, presque."
+* prudent | Ne rien dire. Tu n'as plus la force de parler. -> p_sunny ; aff survie+1 ; flag s_silence ; rel Sunny+5 inconnu "Un garçon méfiant, comme toi."
+
+=== p_sunny
+@lieu poste_police
+@journal Sunny | Un garçon des Périphéries, infecté le même jour que toi.
+?flag:s_nom :: « Sunny », dit-il finalement. Il hésite une demi-seconde, comme si le nom lui-même devait passer un contrôle de sécurité. « Et non, je n'ai personne à prévenir. C'est plus simple comme ça. »
+?flag:s_nom_tard :: « Sunny », dit-il. Il hésite une demi-seconde, comme si le nom lui-même devait passer un contrôle de sécurité. « Ne t'habitue pas trop. »
+?flag:s_blague :: Tu lui réponds qu'au moins, cette loterie-là, tout le monde finit par la gagner. Il te fixe une seconde, puis un coin de sa bouche se soulève malgré lui. « Pas mal », dit-il. « Glauque. Mais pas mal. » Plus tard, quand un agent l'appelle, tu apprends son nom : Sunny.
+?flag:s_repartie :: Tu lui fais remarquer que là où on va, personne ne vérifiera les horaires. Il ricane, un vrai petit rire, bref et surpris. « Touché », dit-il. Plus tard, un agent l'appelle : Sunny. Il lève la main sans enthousiasme.
+?flag:s_distance / flag:s_silence :: Vous ne vous parlez pas. Tu entends son nom plus tard, quand un agent l'appelle : Sunny. Ça lui va mal, et il a l'air de le savoir.
+?flag:s_mepris :: Tu lui fais sentir, d'un regard et de quelques mots, que vous ne venez pas du même monde. Il encaisse sans broncher, comme quelqu'un qui a l'habitude. « Bien sûr », dit-il. « Le Sort, lui, ne fait pas la différence. » Plus tard, tu entends un agent l'appeler : Sunny.
+Vous attendez ensemble, à un mètre l'un de l'autre, dans le silence le plus honnête que tu aies partagé depuis longtemps. À un moment, tu lui demandes s'il a peur. Il ouvre la bouche, la referme, puis répond d'une façon bizarrement tordue, comme s'il contournait la question au lieu de la sauter.
+« Disons que je serais très surpris de ne pas avoir peur. »
+Plus tard, des agents en gris viennent vous chercher. On vous emmène dans des camions séparés. Le Centre de confinement des Dormeurs vous attend, avec ses lits blancs et ses portes qui ne s'ouvrent que de l'extérieur.
+* prudent | Continuer. -> p_centre
+* rusé | Retenir la façon étrange dont il a répondu. Ce garçon ne dit pas les choses comme les autres. -> p_centre ; aff curiosite+1 ; flag soupcon_sunny
+
+=== p_centre
+@lieu centre_sommeil
+@journal Le Centre de confinement | La dernière nuit avant le Premier Cauchemar.
+Le Centre est propre, blanc et silencieux, comme un hôpital qui aurait renoncé à guérir qui que ce soit. On t'attache au lit avec des sangles « pour ta sécurité ». On ne précise pas laquelle.
+Une médecin aux yeux fatigués t'explique ce que tu sais déjà. Tu vas dormir. Le Sort va t'emmener dans ton Premier Cauchemar. Si tu meurs là-bas, ton corps mourra ici. Si tu survis, tu te réveilleras avec un Aspect et tu seras envoyé{|e} à l'Académie de l'Éveil.
+« Un conseil ? » dit-elle en réglant la perfusion. « Pensez à quelque chose de solide en vous endormant. Ceux qui reviennent disent que ça aide. »
+?flag:promesse_maison :: Tu penses à ta promesse. Revenir. C'est solide, une promesse. Enfin, tu l'espères.
+Tes paupières sont lourdes comme des portes de coffre. Une dernière image te traverse l'esprit avant le noir.
+* audacieux | Une montagne sous la neige. Quelque chose de dur, de froid, qui ne plie pas. -> col_01 ; aff courage+1
+* prudent | La mer, la nuit. Quelque chose d'immense qui t'emporte sans te demander ton avis. -> nav_01 ; aff curiosite+1

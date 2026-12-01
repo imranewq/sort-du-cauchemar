@@ -1,0 +1,374 @@
+# =====================================================================
+# ACTE IV — LE MONDE ÉVEILLÉ : LES CLANS, LA PORTE, LE QUADRANT SUD
+# =====================================================================
+
+=== a4_retour
+@lieu hopital
+@acte acte4
+@effets decouvre hopital
+@journal Le retour | Tu es revenu{|e} dans le monde éveillé, Éveillé{|e}.
+Trois jours. C'est le temps qu'il faut pour que les médecins arrêtent de te regarder comme une anomalie statistique, et pour que les journalistes commencent à camper devant l'hôpital.
+?flag:fin_ensemble :: Un groupe entier revenu du Rivage Oublié. Les chaînes d'info ne parlent que de ça. Sur les écrans, on voit en boucle une photo floue de Nephis, prise à la sortie de la Porte, le regard tourné vers l'objectif comme vers une cible.
+?flag:fin_prix :: Les écrans parlent de « survivants du Rivage Oublié ». Ils ne donnent pas les noms de ceux qui ne sont pas revenus. Tu les connais, toi.
+?flag:fin_traitre :: Les écrans parlent d'un{|e} survivant{|e} isolé{|e}, revenu{|e} seul{|e} du Rivage Oublié. Un miracle, disent-ils. Tu évites de regarder ton reflet quand le mot passe.
+?flag:fin_veilleur :: La phrase est toujours là, dans ta tête, dans une langue que personne ne parle. Tu l'as écrite sur le mur de ta chambre avec un stylo d'infirmière. Quelqu'un l'a effacée pendant ton sommeil.
+L'inspectrice Varga entre sans frapper, avec la même tablette et les mêmes cernes. « Félicitations, Éveillé{|e}. Vous avez maintenant de la valeur. » Elle pose une pile d'enveloppes sur ta table de chevet. « Des offres. Elles vont arriver par dizaines. Ne signez rien avant d'avoir dormi. »
+* rusé | Ouvrir les enveloppes tout de suite. -> a4_offres ; aff ambition+1 curiosite+1
+* compatissant | Demander à Varga des nouvelles des autres survivants. -> a4_offres ; aff loyaute+2 ; flag nouvelles_autres
+* prudent | Demander à rentrer chez toi d'abord. -> a4_maison ; aff loyaute+1 compassion+1
+
+=== a4_maison
+@lieu ?
+@si orig:peripherie :: lieu peripherie
+@si orig:ville :: lieu ville
+@si orig:orphelinat :: lieu orphelinat
+@si orig:vassal :: lieu quartier_haut
+@journal La maison | Tu es rentré{|e} chez toi, Éveillé{|e}.
+?orig:peripherie :: Les Périphéries n'ont pas changé. La pluie non plus. Mais les gens s'écartent sur ton passage, et la vieille Nan, sous son auvent, te sert un bouillon sans te faire payer, les mains tremblantes.
+?orig:ville :: L'appartement fait toujours vingt-deux mètres carrés. Ta mère pleure, ton père ne dit rien et serre ton épaule trop fort, trop longtemps. Sur l'écran du salon, tu passes aux informations.
+?orig:orphelinat :: À l'Orphelinat n° 9, Tomas a grandi de deux centimètres et perdu une dent. Les autres te regardent comme on regarde une légende qui aurait mangé à la même cantine qu'eux.
+?orig:vassal :: Tes parents s'inclinent devant toi. Pas devant le Clan qu'ils servent : devant toi. Tu ne sais pas quoi faire de tes mains.
+?flag:promesse_maison :: Tu avais promis de revenir. Tu es revenu{|e}. C'est la première promesse que le Sort t'a laissé tenir.
+Le soir même, une voiture noire t'attend en bas. Puis une autre. Puis une troisième. Les Clans ont commencé à se battre pour toi, et ils ne se battent jamais à mains nues.
+* prudent | Écouter ce qu'ils ont à proposer. -> a4_offres ; flag maison_visitee ; aff loyaute+1
+
+=== a4_offres
+@lieu ville
+@journal Les offres | Les puissances du monde éveillé veulent t'acheter.
+?flag:nouvelles_autres & statut:Cassie=mort :: Varga t'a donné les nouvelles sans adoucir quoi que ce soit. Nephis est sortie de l'hôpital le premier jour, sans attendre l'autorisation. Sunny a disparu dans les Périphéries avant qu'on puisse l'interroger. Pour Cassie, il n'y avait rien à donner.
+?flag:nouvelles_autres & !statut:Cassie=mort :: Varga t'a donné les nouvelles sans adoucir quoi que ce soit. Nephis est sortie de l'hôpital le premier jour, sans attendre l'autorisation, avec Cassie à son bras. Sunny a disparu dans les Périphéries avant qu'on puisse l'interroger.
+Les offres tiennent en quatre noms.
+Le Clan Valor, l'un des Grands Clans, une puissance de chevaliers et de citadelles, qui te propose une place dans ses rangs, une armure, et un serment à vie.
+Le Clan Song, l'autre Grand Clan, plus discret, plus riche, qui ne te propose rien d'aussi vulgaire qu'un serment : seulement un appartement, un salaire, et « des amis ».
+Le gouvernement, par la voix de Varga, qui cherche des Éveillés pour fermer les Portes qui s'ouvrent dans les villes. Peu d'argent, beaucoup de morts, aucune gloire.
+Et Nephis, qui ne propose rien. Elle t'a seulement fait passer un mot : « Je retourne là-bas. Si tu veux venir, tu sais où me trouver. »
+* audacieux | Le Clan Valor. L'armure, le serment, la guerre. -> a4_valor ; aff courage+1 ambition+1 ; flag faction_valor
+* rusé | Le Clan Song. L'influence, l'argent, les amis. -> a4_song ; aff ambition+1 ruse+1 ; flag faction_song
+* compatissant | Le gouvernement. Quelqu'un doit fermer les Portes. -> a4_gouv ; aff compassion+1 loyaute+1 ; flag faction_gouv
+* prudent | Nephis. Ni maître, ni Clan. -> a4_nephis ; aff loyaute+1 curiosite+1 ; flag faction_nephis ; si !flag:fin_traitre
+
+=== a4_valor
+@lieu siege_valor
+@effets decouvre siege_valor
+@journal Le Clan Valor | Tu as frappé à la porte des chevaliers.
+Le siège du Clan Valor dans le monde éveillé ressemble à une forteresse qu'on aurait posée au milieu de la ville sans demander l'avis de personne. Des chevaliers en armure claire montent la garde. Ils ne te regardent pas. Ils te mesurent.
+Un Maître de Valor, une femme aux cheveux gris coupés court nommée Dame Ilse, t'accueille dans une salle d'armes plus grande que le Château Lumineux. « Le Clan ne prend pas des recrues », dit-elle. « Il prend des serments. Avant le serment, il y a l'épreuve. »
+L'épreuve, c'est un duel contre un chevalier de Valor de ton rang. Devant le Clan. Sans Souvenirs.
+* audacieux | Accepter le duel tel quel. -> a4_valor_duel ; aff courage+2 ; test aff:courage>=14 / flag:exploit_reves sinon a4_valor_defaite
+* rusé | Accepter, en préparant une surprise avec ta Capacité. -> a4_valor_duel ; aff ruse+2 ; flag valor_ruse
+* prudent | Demander d'abord ce que le serment exige exactement. -> a4_valor_serment ; aff curiosite+1 survie+1
+
+=== a4_valor_defaite
+@lieu siege_valor
+@journal Défaite chez Valor | Tu as perdu le duel, mais pas le respect.
+Le chevalier de Valor te bat proprement, en sept échanges, sans jamais te blesser plus que nécessaire. Quand tu te relèves, la salle ne rit pas. Ici, on ne rit pas des perdants qui se relèvent.
+Dame Ilse t'aide à te remettre debout. « Tu as tenu sept échanges contre quelqu'un qui s'entraîne depuis l'âge de cinq ans », dit-elle. « Le Clan sait compter. Il veut toujours ton serment. Mais il le veut maintenant, avant que tu ne changes d'avis. »
+* prudent | Demander ce que le serment exige exactement. -> a4_valor_serment ; aff survie+1
+
+=== a4_valor_duel
+@lieu siege_valor
+@journal Le duel de Valor | Tu as battu un chevalier de Valor devant son Clan.
+?flag:valor_ruse :: Le chevalier attend un duel classique. Tu lui sers {capa}. Pendant une seconde, son épée hésite. Une seconde, c'est tout ce que tu demandais.
+?!flag:valor_ruse :: Tu encaisses, tu rends, tu encaisses encore. Ce n'est pas élégant. C'est obstiné. Et l'obstination, au bout du douzième échange, finit par trouver une faille.
+Le chevalier tombe à genoux. Le silence dans la salle d'armes est d'une qualité rare. Puis Dame Ilse frappe une fois dans ses mains, et la salle entière l'imite, un seul coup, comme un tambour.
+« Bien », dit-elle. « Maintenant, le serment. »
+* prudent | Demander ce que le serment exige exactement. -> a4_valor_serment ; rel Ilse+15 allié "Un Maître du Clan Valor. Elle respecte ceux qui tiennent debout." ; flag valor_respect
+
+=== a4_valor_serment
+@lieu siege_valor
+@journal Le serment de Valor | Ce que le Clan exige.
+Dame Ilse ne ment pas. Elle t'explique tout, d'une voix plate. Le serment de Valor est à vie. Tu obéis au Clan avant ta famille, avant tes amis, avant toi-même. En échange, le Clan te protège, t'arme, et ne t'abandonne jamais.
+« Il y a autre chose », ajoute-t-elle. « Le Clan sait que tu es revenu{|e} du Rivage Oublié avec Étoile Changeante. Le Clan s'intéresse beaucoup à elle. Tu nous diras ce que tu sais. »
+?flag:faction_valor & rel:Nephis>=20 :: Tu penses à Nephis, à la Flèche, au « merci » qu'elle a prononcé devant la Porte. Valor veut que tu la vendes, poliment.
+* audacieux | Prêter serment. Une famille de fer vaut mieux que pas de famille. -> a4_porte ; aff loyaute+2 ambition+1 ; flag serment_valor ; rel Ilse+10 allié "Ta supérieure dans le Clan Valor."
+* rusé | Prêter serment, mais garder pour toi tout ce qui concerne Nephis. -> a4_porte ; aff ruse+2 loyaute+1 ; flag serment_valor ; flag protege_nephis ; compte mensonge+1
+* compatissant | Refuser. Tu ne vendras pas Nephis. -> a4_porte ; aff loyaute+2 courage+1 ; flag refus_valor ; rel Ilse-10 rival "Elle a pris ton refus comme une insulte au Clan."
+
+=== a4_song
+@lieu residence_song
+@effets decouvre residence_song
+@journal Le Clan Song | Tu as accepté l'hospitalité de Song.
+La résidence du Clan Song n'a pas de murs de forteresse. Elle n'en a pas besoin. Elle a des jardins d'hiver sous verre, des domestiques qui anticipent tes gestes, et un silence si coûteux qu'on n'ose pas le rompre.
+Un homme mince en costume gris, qui se présente comme le Sénéchal Orel, te sert lui-même le thé. « Le Clan Song n'achète pas les gens », dit-il avec un sourire de porcelaine. « Il les aide à devenir ce qu'ils sont déjà. Votre Aspect, {aspect}, mérite des moyens. Nous en avons. »
+Dans ta tasse, le thé est parfait. Dans ta tête, une petite voix demande ce que coûte un thé parfait.
+* rusé | Accepter tout ce qu'ils offrent, et chercher ce qu'ils attendent en échange. -> a4_song_prix ; aff ruse+2 curiosite+1 ; rel Orel+10 inconnu "Le Sénéchal du Clan Song. Il sourit trop bien."
+* audacieux | Lui demander franchement ce qu'il veut. -> a4_song_prix ; aff courage+1 curiosite+1 ; rel Orel+5 inconnu "Le Sénéchal du Clan Song. Ta franchise l'a amusé."
+* cruel | Accepter et faire comprendre que tu sais te rendre indispensable, quel qu'en soit le prix pour les autres. -> a4_song_prix ; aff ambition+2 cruaute+1 ; rel Orel+15 allié "Le Sénéchal du Clan Song. Il voit en toi un outil prometteur."
+
+=== a4_song_prix
+@lieu residence_song
+@journal Le prix de Song | Ce que le Clan Song attend vraiment.
+Le Sénéchal Orel pose sa tasse. « Le Clan a des amis partout. Mais il manque d'amis dans un endroit précis : autour de certaines personnes revenues du Rivage Oublié. »
+?!statut:Cassie=mort :: « La jeune voyante, par exemple. Cassie. Un don comme le sien ne devrait pas rester entre les mains d'une Héritière sans Clan. Vous pourriez l'aider à comprendre où est son intérêt. »
+?statut:Cassie=mort :: « Étoile Changeante, par exemple. Une Héritière sans Clan, avec une telle réputation, c'est une flamme qui pourrait brûler beaucoup de choses. Nous aimerions savoir ce qu'elle prépare. »
+Il ne demande rien de précis. Il ne menace pas. Il remplit simplement ta tasse, et attend.
+* rusé | Accepter, et jouer double jeu : donner à Song des miettes sans importance. -> a4_porte ; aff ruse+3 ; flag agent_song ; flag double_song ; compte mensonge+1
+* cruel | Accepter pour de vrai. Le monde éveillé appartient à ceux qui choisissent le bon camp. -> a4_porte ; aff ambition+2 cruaute+2 ; flag agent_song ; div Tu as accepté d'espionner tes anciens compagnons pour le Clan Song.
+* audacieux | Refuser poliment et partir. Même un thé parfait ne vaut pas ça. -> a4_porte ; aff loyaute+2 courage+1 ; flag refus_song ; rel Orel-10 rival "Il n'a pas apprécié ton refus. Il sourit toujours."
+
+=== a4_gouv
+@lieu qg_gouv
+@effets decouvre qg_gouv
+@journal Les Éveillés du gouvernement | Tu as rejoint ceux qui ferment les Portes.
+Le quartier général des Éveillés du gouvernement est un bâtiment de béton sans fenêtres, avec une cafétéria qui sent le désinfectant et un mur couvert de photos. Des visages. Beaucoup de visages. Varga ne te dit pas ce que ce mur signifie. Elle n'a pas besoin.
+« Ici, on ne te donnera ni armure ni thé », dit-elle. « On te donnera une radio, une carte, et l'adresse d'une Porte qui vient de s'ouvrir. Et on comptera sur toi pour qu'il y ait moins de photos sur ce mur. »
+On t'affecte à une équipe de quatre Éveillés, dirigée par un ancien des Périphéries nommé Brok, qui a perdu deux doigts et aucun de ses hommes depuis trois ans.
+* compatissant | Demander à Brok comment il a gardé tout le monde en vie. -> a4_porte ; aff loyaute+1 compassion+1 ; rel Brok+15 allié "Chef de ton équipe gouvernementale. Il n'a perdu personne depuis trois ans."
+* audacieux | Demander la mission la plus dangereuse. -> a4_porte ; aff courage+2 ambition+1 ; rel Brok+5 rival "Il trouve que tu cours trop vite vers la mort." ; flag mission_dangereuse
+* prudent | Étudier tous les rapports de Portes des dernières années. -> a4_porte ; aff curiosite+2 survie+1 ; rel Brok+10 allié "Il a apprécié que tu fasses tes devoirs." ; flag etude_portes
+
+=== a4_nephis
+@lieu ville
+@journal Avec Nephis | Tu as choisi de suivre Étoile Changeante.
+Nephis t'attend sur le toit d'un immeuble des quartiers centraux, là où le vent est trop fort pour les micros des journalistes.
+?!statut:Cassie=mort :: Cassie est assise sur le rebord, les pieds dans le vide, le visage tourné vers une ville qu'elle ne voit pas. Elle sourit en t'entendant arriver.
+?statut:Sunny=allié :: Sunny est là aussi, adossé à une cheminée, et fait semblant de ne pas être là. Il fait ça très bien.
+« Les Clans vont venir », dit Nephis sans préambule. « Ils viennent déjà. Ils veulent ce que j'ai, ce que je suis, ce que je pourrais devenir. Je ne leur donnerai rien. » Elle se tourne vers toi. « Je retourne dans le Royaume des Rêves. Je deviendrai plus forte qu'eux. Ensuite, j'irai leur demander des comptes. »
+Elle ne dit pas lesquels. Elle ne dit jamais tout.
+* audacieux | « Je viens. Quoi qu'il en coûte. » -> a4_porte ; aff loyaute+2 courage+1 ; rel Nephis+20 allié "Tu as choisi de la suivre dans le monde éveillé aussi." ; flag serment_nephis
+* rusé | « Je viens. Mais je veux savoir à qui tu demanderas des comptes. » -> a4_porte ; aff curiosite+2 ; rel Nephis+10 allié "Elle t'a dit une partie de la vérité. Une partie." ; flag secret_nephis
+* compatissant | « Je viens. Mais on ne laisse personne derrière. » -> a4_porte ; aff compassion+2 loyaute+1 ; rel Nephis+10 allié ; rel Cassie+10
+
+=== a4_porte
+@lieu porte_peripherie
+@effets decouvre porte_peripherie
+@journal La Porte des Périphéries | Une Porte s'est ouverte en pleine ville.
+Les sirènes commencent à trois heures du matin. Toutes en même temps, partout, comme si la ville entière se mettait à hurler.
+Une Porte s'est ouverte dans les Périphéries. Pas une petite : une déchirure de dix mètres de haut au milieu d'un marché, d'où sortent des choses qui n'ont jamais eu besoin d'apprendre à marcher dans notre monde. Les écrans parlent d'une Porte de rang Déchu. Les gens qui y vivent ne parlent plus du tout.
+?flag:faction_valor :: Le Clan Valor envoie ses chevaliers en formation serrée. Dame Ilse te place au deuxième rang. « Tiens la ligne. Le Clan regarde. »
+?flag:faction_song :: Le Clan Song n'envoie personne. Le Sénéchal t'appelle : « Restez en dehors de ça. Les Périphéries ne sont pas notre priorité. » Tu raccroches. Tu es déjà dans la rue.
+?flag:faction_gouv :: Brok te jette un gilet pare-balles qui ne servira à rien et une radio qui servira à tout. « On évacue d'abord. On tue ensuite. On meurt en dernier. »
+?flag:faction_nephis :: Nephis est déjà partie. Tu la retrouves sur un toit, au-dessus du marché, une épée d'argent à la main. Elle ne t'a pas attendu{|e}. Elle savait que tu viendrais.
+?orig:peripherie :: C'est ton marché. Ta rue. Le stand de Nan est quelque part sous les débris.
+Au milieu du chaos, une ombre maigre se faufile entre les créatures, et elles ne semblent pas la voir. Sunny, évidemment. Il évacue un groupe d'enfants par une ruelle, sans un bruit, comme s'il avait fait ça toute sa vie.
+[[Une créature sort de la Porte. Démon Déchu.]]
+* compatissant | Aider Sunny à évacuer les civils. Les monstres attendront. -> a4_porte_civils ; aff compassion+2 loyaute+1 ; rel Sunny+10 "Vous avez évacué des enfants ensemble pendant l'attaque de la Porte."
+* audacieux | Affronter le Démon avant qu'il n'atteigne les immeubles. -> a4_porte_demon ; aff courage+2 ; test aff:courage>=14 / flag:exploit_reves / aff:survie>=16 sinon a4_porte_blesse
+* rusé | Trouver le cœur de la Porte et chercher comment la refermer. -> a4_porte_coeur ; aff curiosite+2 ruse+1
+* cruel | Obéir à ta faction, même si elle te demande de laisser des gens derrière. -> a4_porte_ordre ; aff ambition+2 cruaute+1 ; si flag:faction_valor / flag:faction_song
+
+=== a4_porte_civils
+@lieu porte_peripherie
+@journal Les civils | Tu as sauvé des vies plutôt que de chercher la gloire.
+Sunny te voit arriver et ne pose pas de question. Il te désigne un immeuble : « Troisième étage. Une famille. Elle refuse de sortir. Moi, ils ne m'écoutent pas. Toi, tu as l'air honnête. C'est un défaut utile. »
+Vous passez la nuit à courir d'un immeuble à l'autre, à descendre des vieillards dans des escaliers effondrés, à porter des enfants à travers des rues où les choses rôdent. Personne ne filmera ça. Personne n'écrira ton nom dans les journaux.
+?orig:peripherie :: Au petit matin, tu retrouves la vieille Nan, couverte de poussière, vivante. Elle ne dit rien. Elle te prend juste la main.
+Au matin, la Porte se referme d'elle-même, épuisée. Le bilan est terrible. Il aurait été pire. Tu le sais parce que tu as compté ceux que tu as sortis.
+* prudent | Continuer. -> a4_apres_porte ; flag civils_sauves ; eclat Éclats de la Porte :: Des fragments d'âme arrachés aux créatures abattues pendant l'évacuation.
+
+=== a4_porte_blesse
+@lieu porte_peripherie
+@journal Blessé{|e} | Le Démon t'a laissé{|e} pour mort{|e}.
+Le Démon est plus rapide que tout ce que tu as affronté sur le Rivage. Il te fauche d'un revers, et le monde devient une suite d'images floues : le ciel, une vitrine, le goût du sang.
+Tu ne meurs pas. Quelqu'un te traîne à l'abri. Tu reconnais, à travers le brouillard, une silhouette maigre et des cheveux noirs.
+« Tu me dois une deuxième vie », dit Sunny. « Je commence à tenir une comptabilité. »
+Tu passes la fin de la nuit sur un brancard, à écouter les sirènes. La Porte finit par se refermer. Le bilan est lourd.
+* prudent | Continuer. -> a4_apres_porte ; rel Sunny+10 "Il t'a sauvé la vie pendant l'attaque de la Porte." ; flag blesse_porte
+
+=== a4_porte_demon
+@lieu porte_peripherie
+@journal Le Démon de la Porte | Tu as abattu un Démon Déchu en pleine ville.
+Tu te places entre le Démon et la rue. Il te regarde comme on regarde un insecte qui aurait décidé de se battre.
+Le combat dure une éternité de quarante secondes. Ton Aspect, {aspect}, te répond comme jamais, et {capa} fait ce qu'aucun manuel de l'Académie n'avait prévu. Au dernier coup, le Démon s'effondre sur les pavés du marché.
+[[Tu as tué un Démon Déchu.]]
+[[Tu as reçu des éclats d'âme.]]
+Quand tu te retournes, des dizaines de téléphones sont braqués sur toi. Le lendemain, ton visage est sur tous les écrans de la ville.
+* audacieux | Continuer. -> a4_apres_porte ; flag heros_public ; flag exploit_monde ; eclat Éclats du Démon de la Porte :: Des fragments d'âme brûlants, arrachés à un Démon Déchu.
+
+=== a4_porte_coeur
+@lieu porte_peripherie
+@journal Le cœur de la Porte | Tu as compris comment fonctionne une Porte.
+Tu contournes les combats et tu t'approches de la déchirure. De près, elle ressemble moins à une porte qu'à une blessure : des bords frémissants, une lumière qui coule comme du sang.
+?flag:etude_portes :: Les rapports que tu as lus disaient tous la même chose : une Porte s'affaiblit quand ce qui la maintient ouverte, de l'autre côté, est tué ou effrayé.
+?flag:fin_veilleur :: La phrase dans ta tête se met à vibrer. Tu ne la comprends toujours pas. Mais la Porte, elle, semble la comprendre, et elle frémit quand tu la murmures.
+Au fond de la lumière, tu distingues une forme immense, enchaînée, qui pousse de l'autre côté. Elle n'essaie pas d'entrer. Elle essaie de fuir quelque chose de pire encore.
+* audacieux | Plonger ton bras dans la Porte et frapper la forme. -> a4_apres_porte ; aff courage+2 curiosite+1 ; test aff:courage>=12 / aff:curiosite>=14 sinon a4_porte_blesse ; flag porte_fermee ; flag exploit_monde
+* rusé | Laisser la Porte et rapporter ce que tu as vu. Quelqu'un doit savoir. -> a4_apres_porte ; aff curiosite+2 survie+1 ; flag secret_porte
+
+=== a4_porte_ordre
+@lieu porte_peripherie
+@journal L'ordre | Tu as obéi, et des gens sont restés derrière.
+?flag:faction_valor :: Dame Ilse donne l'ordre de tenir la ligne autour du quartier commercial. Le quartier commercial appartient en partie au Clan. Les immeubles d'habitation, derrière, n'ont pas de propriétaire important.
+?flag:faction_song :: Le Sénéchal te demande de récupérer un coffre dans une boutique du marché, une boutique qui appartient discrètement au Clan Song. Le coffre passe avant les gens. C'est lui qui le dit, pas toi.
+Tu obéis. Tu fais bien ton travail. Ta faction est satisfaite de toi.
+Derrière toi, dans les immeubles que personne n'a défendus, la nuit se passe exactement comme tu l'imagines.
+[[Le Sort a pris note de ton choix.]]
+* cruel | Continuer. -> a4_apres_porte ; flag ordre_obei ; div Tu as laissé des civils des Périphéries sans défense sur ordre de ta faction.
+
+=== a4_apres_porte
+@lieu ville
+@journal Après la Porte | La ville compte ses morts. Le monde, lui, a d'autres soucis.
+Une semaine plus tard, la Porte des Périphéries n'est plus qu'un trou de béton cerné de barrières. La ville passe à autre chose. Elle passe toujours à autre chose.
+?flag:heros_public :: Ton visage a fait le tour des écrans. Des inconnus te reconnaissent dans la rue. Certains te remercient. D'autres te demandent un autographe. Une petite fille te demande si tu as eu peur. Tu lui dis la vérité.
+?flag:ordre_obei :: Personne ne te reproche rien. C'est peut-être le pire.
+?flag:secret_porte :: Ton rapport sur la forme enchaînée remonte très haut. Puis il disparaît. Varga te convoque, te regarde longtemps, et te dit seulement : « Vous n'avez rien vu. Pour votre sécurité. »
+Puis les nouvelles arrivent du Sud.
+En Antarctique, dans le Quadrant Sud, les Portes s'ouvrent les unes après les autres. Des villes entières tombent en quelques jours. Le gouvernement annonce l'évacuation de millions de civils vers le Nord, et réquisitionne tous les Éveillés disponibles. Les Grands Clans envoient leurs armées. Ce n'est plus une crise. C'est une guerre.
+?flag:faction_nephis :: Nephis lit la nouvelle sans un mot. Puis elle range son épée dans son fourreau, lentement. « Le Royaume des Rêves attendra », dit-elle. « Ces gens-là n'attendront pas. »
+* audacieux | Partir pour le Quadrant Sud. -> ~eveil*2>a4_sud_arrivee ; aff courage+1
+
+=== a4_sud_arrivee
+@lieu sud_port
+@effets decouvre sud_port
+@journal Le Quadrant Sud | Tu es arrivé{|e} en Antarctique.
+Le navire de transport te dépose dans un port de glace et de grues rouillées, sous un ciel blanc qui ne connaît pas la nuit à cette saison. Le vent coupe comme une lame. La neige n'est pas blanche : elle est grise de cendres, et parfois rose.
+Le port est une fourmilière. Des milliers de civils attendent les navires d'évacuation, entassés dans des hangars, emmitouflés dans des couvertures militaires. Des Éveillés de tous les Clans passent entre eux sans les voir.
+?flag:faction_valor :: Les chevaliers de Valor tiennent le secteur Est du port, impeccables, glacés. Dame Ilse te confie une escouade de six Éveillés. Ton premier commandement.
+?flag:faction_song :: Le Clan Song a installé un quartier général chauffé dans l'ancien bâtiment de la capitainerie. Le Sénéchal y est arrivé avant toi. Il a déjà un sourire pour l'occasion.
+?flag:faction_gouv :: Brok te retrouve sur le quai, une cigarette éteinte entre deux doigts qui lui restent. « Bienvenue en enfer », dit-il. « Il fait juste un peu plus froid que prévu. »
+?flag:faction_nephis :: Nephis n'appartient à aucune armée. Elle va trouver le commandant du port et lui propose ses services, sans grade, sans solde. Il accepte en trente secondes. Personne ne refuse Étoile Changeante.
+Au-delà du port, une route traverse le glacier vers l'intérieur des terres : la Route des Glaces, par laquelle arrivent encore les convois de réfugiés. Chaque jour, il en arrive moins.
+* audacieux | Te porter volontaire pour escorter les convois sur la Route des Glaces. -> a4_sud_route ; aff courage+2 compassion+1
+* prudent | Tenir le port et organiser l'embarquement des civils. -> a4_sud_port ; aff loyaute+1 compassion+1
+* rusé | Rejoindre les éclaireurs pour comprendre d'où viennent les Portes. -> a4_sud_eclaireur ; aff curiosite+2
+
+=== a4_sud_route
+@lieu sud_route
+@effets decouvre sud_route
+@journal La Route des Glaces | Tu as escorté un convoi de réfugiés.
+La Route des Glaces est une cicatrice droite à travers le glacier, jalonnée de véhicules abandonnés. Ton convoi compte trente camions, deux mille civils, et onze Éveillés pour les protéger.
+La première attaque vient le deuxième jour : des créatures de glace qui jaillissent de la neige comme des poissons d'un lac.
+[[Rôdeur des Glaces. Monstre Éveillé.]]
+Tu te bats. Tout le monde se bat. Le convoi passe. Le troisième jour, le moteur du dernier camion lâche. À l'intérieur, quarante personnes. Derrière, la tempête approche, et dans la tempête, quelque chose de beaucoup plus gros.
+* compatissant | Rester avec le dernier camion et le défendre jusqu'à ce qu'on le répare. -> a4_sud_dernier_camion ; aff compassion+2 courage+2 ; test aff:courage>=12 / aff:compassion>=14 / flag:exploit_monde sinon a4_sud_perte
+* prudent | Transférer les quarante personnes dans les autres camions, déjà surchargés. -> ~sud>a4_sud_falaise ; aff survie+1 loyaute+1 ; flag transfert
+* cruel | Abandonner le camion. Le convoi entier compte plus que quarante personnes. -> ~sud>a4_sud_falaise ; aff survie+2 cruaute+2 ; flag camion_abandonne ; div Tu as abandonné quarante réfugiés sur la Route des Glaces.
+
+=== a4_sud_port
+@lieu sud_port
+@journal Le port | Tu as tenu le port et organisé l'embarquement.
+Tu passes une semaine à faire ce que personne ne veut faire : des listes. Qui embarque, qui attend, qui passe en premier. Les enfants, les blessés, les vieillards. Les gens te supplient, t'insultent, t'offrent de l'argent.
+?flag:faction_song :: Le Sénéchal te fait parvenir une liste de « priorités » : des familles qui, comme par hasard, ont toutes des liens avec le Clan Song.
+?flag:faction_valor :: Dame Ilse t'ordonne de faire passer en priorité les familles des vassaux de Valor.
+?flag:faction_gouv / flag:faction_nephis :: Personne ne te donne de liste. Personne ne t'aide non plus. Tu décides seul{|e}, et chaque décision pèse.
+Le septième jour, un navire de moins arrive. Il reste six cents places et deux mille personnes sur le quai.
+* compatissant | Suivre ta propre liste : les plus vulnérables d'abord, sans exception. -> ~sud>a4_sud_falaise ; aff compassion+2 loyaute+1 ; flag liste_juste
+* cruel | Suivre la liste de ta faction. Les ordres sont les ordres. -> ~sud>a4_sud_falaise ; aff ambition+2 cruaute+1 ; flag liste_faction ; si flag:faction_valor / flag:faction_song
+* rusé | Truquer les listes pour satisfaire ta faction sur le papier, tout en faisant passer les plus faibles. -> ~sud>a4_sud_falaise ; aff ruse+3 compassion+1 ; flag liste_truquee ; compte mensonge+1
+
+=== a4_sud_eclaireur
+@lieu sud_route
+@effets decouvre sud_route
+@journal Les éclaireurs | Tu es allé{|e} voir d'où viennent les Portes.
+Les éclaireurs sont une poignée d'Éveillés silencieux qui partent vers l'intérieur des terres quand tout le monde fuit vers la côte. On t'accepte parce que tu sais te taire, et parce qu'il en meurt un par semaine.
+Ce que tu vois au cœur du Quadrant Sud ne figure dans aucun rapport officiel. Les Portes ne s'ouvrent pas au hasard. Elles s'ouvrent en ligne, l'une après l'autre, comme les maillons d'une chaîne qu'on tirerait depuis l'autre côté.
+?flag:secret_porte / flag:fin_veilleur :: Et dans la lumière de l'une d'elles, tu revois la forme enchaînée des Périphéries. Ou une autre exactement pareille. Elle ne pousse pas pour entrer. Elle fuit.
+Au retour, ton groupe tombe sur une créature qui garde un col entre deux glaciers.
+[[Gardien Givré. Tyran Corrompu.]]
+Un Tyran. Corrompu. Trois rangs au-dessus de tout ce qu'un Éveillé devrait affronter.
+* prudent | Contourner le col, même si cela prend des jours. -> ~sud>a4_sud_falaise ; aff survie+2 ; flag rapport_chaine
+* audacieux | L'attirer pour que les autres passent. -> ~sud>a4_sud_falaise ; aff courage+3 loyaute+1 ; test aff:courage>=15 / aff:survie>=15 / flag:exploit_monde sinon a4_sud_mort_tyran ; flag rapport_chaine
+
+=== a4_sud_mort_tyran
+@lieu sud_route
+@special mort
+Tu l'attires. C'est le plan, et le plan marche : les autres passent.
+Toi, tu ne passes pas. Le Gardien Givré te rattrape au bord d'une crevasse, et la dernière chose que tu sens, c'est un froid qui n'a rien à voir avec la neige.
+Les éclaireurs rapporteront ton nom. Il finira sur un mur, quelque part, avec beaucoup d'autres.
+[[L'Éveillé{|e} a péri.]]
+
+=== a4_sud_perte
+@lieu sud_route
+@journal Le dernier camion | Tu n'as pas pu sauver tout le monde.
+Tu tiens. Longtemps. Plus longtemps que tu ne l'aurais cru possible. Mais la chose dans la tempête est plus grande que ta volonté, et le camion n'est pas réparé à temps.
+Tu sauves ceux que tu peux porter. Une dizaine. Les autres, tu les entends encore quand tu fermes les yeux.
+Le convoi atteint le port. Personne ne te reproche rien. Ils ont vu ce que tu as essayé de faire.
+* prudent | Continuer. -> ~sud>a4_sud_falaise ; flag mort_convoi ; div Trente réfugiés sont morts sur la Route des Glaces malgré tes efforts.
+
+=== a4_sud_dernier_camion
+@lieu sud_route
+@journal Quarante vies | Tu as défendu le dernier camion jusqu'au bout.
+Tu restes. Avec toi, deux Éveillés qui ont décidé que tu étais soit héroïque soit stupide, et qu'ils voulaient voir lequel.
+La tempête arrive. La chose dans la tempête aussi : un serpent de glace long comme le convoi entier. Tu ne le tues pas. Tu n'as pas besoin de le tuer. Tu le retiens, coup après coup, pendant les vingt minutes qu'il faut au mécanicien pour faire repartir le moteur.
+Quand le camion redémarre, tu sautes à l'arrière, et quarante visages te regardent comme on regarde un miracle qui saigne.
+* audacieux | Continuer. -> ~sud>a4_sud_falaise ; flag camion_sauve ; flag exploit_monde ; echo Rôdeur des Glaces :: Un écho de glace vive, rapide et silencieux sur la neige.
+
+=== a4_sud_falaise
+@lieu sud_falaise
+@effets decouvre sud_falaise
+@journal La Falaise du Dernier Convoi | La dernière nuit du Quadrant Sud.
+La dernière nuit de l'évacuation, tout le monde se retrouve au même endroit : la Falaise du Dernier Convoi, un promontoire au-dessus du port, où les derniers civils attendent le dernier navire.
+Et la Porte s'ouvre sous la falaise.
+Elle est immense. Plus grande que tout ce que tu as vu. Ce qui en sort n'a pas de forme qu'on puisse décrire avec des mots humains, seulement avec des chiffres : des centaines de créatures, et au milieu d'elles, quelque chose de si grand que la falaise tremble à chacun de ses pas.
+[[Le Colosse de la Banquise. Titan Déchu.]]
+?flag:faction_nephis / rel:Nephis>=30 :: Nephis se place au bord de la falaise. Sa lame s'enflamme de blanc. Elle ne regarde pas le Titan. Elle regarde les civils derrière elle.
+?rel:Sunny>=20 :: Sunny apparaît à côté de toi, sorti d'une ombre qui n'existait pas une seconde avant. « Pour info », dit-il, « je trouve ça très mauvais. »
+Le dernier navire est à quai. Il faut tenir une heure pour que tout le monde embarque.
+* audacieux | Tenir la ligne au bord de la falaise. Une heure. Pas une minute de moins. -> a4_sud_ligne ; aff courage+2 loyaute+2 ; test aff:courage>=16 / aff:loyaute>=16 / flag:exploit_monde sinon a4_sud_ligne_cher
+* rusé | Utiliser ce que tu sais des Portes pour en ralentir la sortie. -> a4_sud_ruse ; aff curiosite+2 ruse+1 ; si flag:rapport_chaine / flag:secret_porte / flag:porte_fermee
+* compatissant | Courir faire embarquer les derniers civils, un par un. -> a4_sud_embarquement ; aff compassion+3
+* cruel | Monter dans le navire en premier. Quelqu'un doit survivre pour raconter. -> a4_sud_fuite ; aff survie+3 cruaute+2 ; flag fuite_sud
+
+=== a4_sud_ligne
+@lieu sud_falaise
+@effets vrainom auto
+@journal La ligne tenue | Tu as tenu la falaise pendant une heure.
+Une heure. Soixante minutes. Trois mille six cents secondes, dont tu sens chacune passer sur ta peau.
+Tu tiens. Ton Aspect brûle en toi comme une fièvre. {capa} répond encore et encore, au-delà de ce que tu croyais possible, jusqu'à ce que tu ne saches plus où tu t'arrêtes et où il commence. Autour de toi, des Éveillés tombent et d'autres prennent leur place.
+Quand la corne du navire sonne enfin, tu recules pas à pas jusqu'à la passerelle, et le Titan, au pied de la falaise, lève vers toi une tête grande comme un immeuble. Il te regarde. Il se souviendra de toi. Toi aussi.
+Et dans le vacarme, la voix du Sort, que tu n'avais plus entendue depuis la Porte de la Flèche.
+[[Tes actes ont été remarqués.]]
+[[Le Sort t'accorde ton Vrai Nom : {vrainom}.]]
+* audacieux | Continuer. -> a4_fin ; flag ligne_tenue
+
+=== a4_sud_ligne_cher
+@lieu sud_falaise
+@si flag:faction_gouv & statut:Brok=allié :: flag brok_tombe ; rel Brok+0 mort "Mort en comblant la brèche sur la Falaise du Dernier Convoi." ; div Brok est mort sur la Falaise du Dernier Convoi.
+@journal La ligne brisée | La ligne a cédé, mais le navire est parti.
+Tu tiens quarante minutes. Puis une créature passe ta garde, puis une autre, et la ligne se brise comme de la glace sous un pied trop lourd.
+?flag:brok_tombe :: C'est Brok qui comble la brèche. Il le fait sans un mot, avec ses huit doigts et son vieux fusil, et il ne revient pas.
+?!flag:brok_tombe :: Ce sont deux Éveillés que tu ne connaissais pas qui comblent la brèche. Ils ne reviennent pas. Tu apprendras leurs noms plus tard, et tu ne les oublieras plus.
+Le navire part. Presque tout le monde est à bord. Presque.
+* prudent | Continuer. -> a4_fin ; flag ligne_brisee ; flag mort_compagnon_sud
+
+=== a4_sud_ruse
+@lieu sud_falaise
+@effets vrainom auto
+@journal La Porte ralentie | Tu as utilisé ce que tu savais des Portes.
+Tu as vu les Portes s'ouvrir en chaîne. Tu as vu la forme enchaînée qui fuit. Tu sais ce que personne d'autre ici ne sait : la Porte ne se nourrit pas de ce qui sort. Elle se nourrit de ce qui pousse.
+Tu descends seul{|e} le long de la falaise, jusqu'au bord de la déchirure, et tu fais la seule chose qui te vient à l'esprit : tu frappes la lumière elle-même, là où elle frémit.
+La Porte vacille. Les créatures qui en sortent ralentissent, hésitent, se retournent. Le Titan s'arrête à mi-pas, comme quelqu'un qui aurait oublié pourquoi il était venu.
+Ça dure vingt minutes. Ça suffit.
+[[Tu as compris quelque chose que peu ont compris.]]
+[[Le Sort t'accorde ton Vrai Nom : {vrainom}.]]
+* rusé | Continuer. -> a4_fin ; flag porte_ralentie ; flag exploit_monde
+
+=== a4_sud_embarquement
+@lieu sud_port
+@journal Le dernier embarquement | Tu as fait monter les derniers civils.
+Pendant que les autres se battent au bord de la falaise, toi, tu cours. Tu portes une vieille femme, puis deux enfants, puis un homme qui a perdu une jambe et sa volonté. Tu fouilles les hangars, les tentes, les véhicules, en criant pour que plus personne ne reste caché.
+?flag:liste_juste / flag:liste_truquee :: Ceux qui sont sur ta liste te reconnaissent. Ils t'aident à trouver les autres.
+Quand la corne du navire sonne, il ne reste personne sur le quai. Personne. Tu as vérifié deux fois.
+Tu embarques en tout dernier{|e|·e}, après le dernier enfant. Derrière toi, la falaise s'effondre dans la mer.
+* compatissant | Continuer. -> a4_fin ; flag embarquement_total
+
+=== a4_sud_fuite
+@lieu sud_port
+@journal La fuite | Tu as embarqué parmi les premiers.
+Tu montes dans le navire pendant que les autres tiennent la ligne. Tu as tes raisons. Elles sont très bonnes. Tu te les répètes pendant tout le trajet.
+Le navire part avec plusieurs centaines de places vides. Les gens qui devaient les occuper sont restés sur le quai, parce que ceux qui devaient les faire embarquer étaient trop occupés à survivre.
+Tu es vivant{|e}. Tu le seras longtemps, peut-être. C'est ce que tu voulais.
+[[Le Sort a pris note de ton choix.]]
+* cruel | Continuer. -> a4_fin ; div Tu as fui la Falaise du Dernier Convoi pendant que d'autres tenaient la ligne.
+
+=== a4_fin
+@lieu ville
+@journal L'appel | Le Sort t'appelle pour ton Deuxième Cauchemar.
+Le Quadrant Sud est perdu. Des millions de personnes ont été évacuées. Des centaines de milliers ne l'ont pas été. Les chaînes d'information parlent de victoire, parce qu'il faut bien parler de quelque chose.
+?flag:ligne_tenue / flag:porte_ralentie :: Ton Vrai Nom circule dans les couloirs des Clans, à voix basse. Les Maîtres te regardent autrement. Certains avec respect. Certains avec calcul.
+?flag:fuite_sud :: Personne ne sait vraiment ce que tu as fait sur la falaise. Tu le sais, toi. Le Sort aussi.
+?flag:serment_valor :: Dame Ilse te convoque. Le Clan Valor est satisfait de toi. Le Clan Valor a des projets pour toi.
+?flag:agent_song :: Le Sénéchal Orel t'envoie une bouteille de vin très ancien et une carte : « Le Clan se souvient de ses amis. »
+?flag:faction_nephis :: Nephis passe te voir un soir, sans prévenir. « Je vais affronter mon Deuxième Cauchemar », dit-elle. « Bientôt. Toi aussi, je pense. Tu le sens, non ? »
+Tu le sens. Depuis la falaise, quelque chose a changé dans ta poitrine. Ton Aspect est plein, comme un vase au bord de déborder. Il ne grandira plus sans une nouvelle épreuve.
+Cette nuit-là, au moment où tu t'endors, la voix revient. Pas lointaine. Pas murmurée. Tout près.
+[[Éveillé{|e}. Tu es prêt{|e}.]]
+[[Ton Deuxième Cauchemar t'attend.]]
+* audacieux | Fermer les yeux. -> a4_fin_acte
+
+=== a4_fin_acte
+@lieu ville
+@special fin_acte 4
+@suite a5_debut
+@journal Fin de l'Acte IV | Le Deuxième Cauchemar approche.
+Le monde éveillé s'efface. Pas comme pour le Premier Cauchemar, dans la peur et la fièvre. Cette fois, tu sais ce qui t'attend. Cette fois, tu y vas les yeux ouverts.

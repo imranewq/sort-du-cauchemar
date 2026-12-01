@@ -1,0 +1,69 @@
+# =====================================================================
+# ACTE V — LE DEUXIÈME CAUCHEMAR (le héros devient Maître, Ascendant)
+# Entrée, Ascension et retour. Les Cauchemars sont dans cauchemars/2_*.txt
+# =====================================================================
+
+=== a5_debut
+@lieu ville
+@acte acte5
+@journal Le Deuxième Cauchemar | Le Sort t'emporte une deuxième fois.
+La chute est plus longue que la première fois. Plus lente, aussi. Tu as le temps de voir des fragments de mondes morts défiler autour de toi : des villes englouties, des forêts de pierre, des cieux sans couleur.
+[[Éveillé{|e}. Ton Deuxième Cauchemar va commencer.]]
+[[Un Deuxième Cauchemar est plus cruel que le premier. Il te connaît mieux.]]
+Deux images se détachent du chaos, plus nettes que les autres, comme si le Sort te laissait, pour une fois, une forme de choix.
+Un palais doré, où des centaines de courtisans sourient en silence autour d'un trône vide.
+Une armée en marche dans un désert de verre rouge, sous un soleil qui ne se couche jamais.
+* rusé | Le palais doré. -> c5_01 ; aff ruse+1
+* audacieux | L'armée dans le désert. -> r5_01 ; aff courage+1
+* prudent | Fermer les yeux et laisser le Sort choisir. -> c5_01 ; test top:ruse / top:loyaute / top:curiosite / top:compassion sinon r5_01
+
+=== a5_ascension
+@lieu ?
+@effets rang maitre ; cauchemar+1
+@journal L'Ascension | Tu es devenu{|e} Maître.
+Le Cauchemar se défait autour de toi. Pas en lignes de lumière, cette fois : en flammes blanches, qui ne brûlent pas mais qui traversent tout, ta peau, tes os, ton âme.
+[[Éveillé{|e}. Ton Deuxième Cauchemar est accompli.]]
+[[Tu as Ascendu. Tu es désormais un{|e} Maître{|sse}.]]
+[[Ton Aspect s'élève avec toi : {aspect}, rang Ascendant.]]
+[[Capacité Ascendante reçue : {capa}.]]
+{capa_desc}
+[[Ton Défaut, lui, demeure : {defaut}.]]
+?flag:exploit_cauchemar2 :: [[Tes actes dans ce Cauchemar ont été remarqués.]]
+?flag:secret_cauchemar2 :: [[Tu as vu ce qui était caché. Le Sort s'en souviendra.]]
+?flag:sacrifie :: [[Le prix que tu as fait payer aux autres a été remarqué aussi.]]
+Tu sens ton âme changer de forme. Plus dense. Plus vaste. Comme une maison à qui l'on aurait ajouté un étage en une seule nuit.
+* audacieux | Te réveiller. -> a5_retour
+
+=== a5_retour
+@lieu ville
+@journal Le retour du Maître | Le monde éveillé ne te regarde plus de la même façon.
+Tu te réveilles dans une chambre que tu ne connais pas, entouré{|e} de gens que tu ne connais pas, qui se lèvent tous quand tu ouvres les yeux.
+Un Maître. Dans le monde éveillé, les Maîtres sont des généraux, des seigneurs, des légendes. Il y en a quelques milliers pour des milliards d'humains. Tu en fais partie, maintenant.
+?flag:faction_valor :: Dame Ilse est là, en armure d'apparat. Elle s'incline devant toi. Pas profondément. Mais elle s'incline. « Le Clan Valor a des projets pour toi », dit-elle. « Des projets à ta mesure. »
+?flag:faction_song :: Le Sénéchal Orel a fait livrer des fleurs blanches dans ta chambre. Beaucoup de fleurs. La carte dit simplement : « Félicitations. Nous en reparlerons. »
+?flag:faction_gouv :: Varga est assise au pied de ton lit, une tablette sur les genoux. « Maître », dit-elle avec un demi-sourire. « Ça vous va mal. Ça vous ira mieux dans un an. »
+?flag:faction_nephis :: Nephis est à la fenêtre. Elle aussi a Ascendu, tu le sens immédiatement : une chaleur blanche dans l'air de la pièce. « On a avancé », dit-elle. « Pas encore assez. »
+Les nouvelles tombent pendant ta convalescence, et elles sont mauvaises. Les Grands Clans Valor et Song se regardent en chiens de faïence depuis la chute du Quadrant Sud. Les Domaines qu'ils tiennent dans le Royaume des Rêves se touchent presque. Des escarmouches éclatent. Les Saints des deux Clans ne se saluent plus.
+Tout le monde le sait sans le dire : une guerre se prépare. Une vraie.
+* audacieux | Te préparer à la guerre, quel que soit ton camp. -> a5_fin ; aff courage+1 ambition+1
+* compatissant | Chercher un moyen d'empêcher la guerre. -> a5_fin ; aff compassion+2 ; flag cherche_paix
+* rusé | Observer qui profitera de la guerre, et comment. -> a5_fin ; aff curiosite+1 ruse+1 ; flag observe_guerre
+* prudent | Rendre visite à Sunny. Il voit toujours les choses avant les autres. -> a5_sunny ; aff loyaute+1
+
+=== a5_sunny
+@lieu peripherie
+@journal Sunny | Sunny t'a parlé de la guerre qui vient.
+Sunny vit maintenant dans une maison immense et presque vide, à la limite des Périphéries. Il a Ascendu, lui aussi. Il ne te l'a pas dit. Tu le sens à la façon dont les ombres de la pièce se tournent vers lui quand il bouge.
+« La guerre ? » Il hausse les épaules. « Elle aura lieu. Les Souverains ne savent pas faire autre chose. La seule question, c'est qui sera debout à la fin. » Il te regarde, et pour une fois, il n'y a pas de sarcasme dans ses yeux. « Essaie d'en faire partie. »
+?flag:secret_sunny :: Il ajoute, très bas : « Et si on te pose des questions sur moi, ne réponds pas. Tu sais pourquoi. »
+* compatissant | Lui proposer de traverser la guerre ensemble. -> a5_fin ; aff loyaute+2 ; rel Sunny+20 allié "Vous avez décidé de traverser la guerre ensemble." ; flag pacte_sunny
+* rusé | Lui demander de quel côté il sera. -> a5_fin ; aff curiosite+1 ; rel Sunny+10 "Il a répondu : « Du mien. Comme toujours. »"
+
+=== a5_fin
+@lieu ville
+@special fin_acte 5
+@suite a6_debut
+@journal Fin de l'Acte V | Maître, à l'aube d'une guerre.
+Quelques semaines plus tard, le premier coup est porté. Personne ne sait vraiment qui l'a porté. Ça n'a plus aucune importance.
+Dans le Royaume des Rêves, sur une plaine immense jonchée d'ossements de dieux morts, les armées des Grands Clans Valor et Song se font face.
+La guerre des Domaines a commencé.

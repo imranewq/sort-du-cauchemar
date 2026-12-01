@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05060a">
+  <meta name="description" content="Fan-game narratif à choix, en français, dans l'univers de Shadow Slave.">
+  <title>Le Sort du Cauchemar</title>
+  <link rel="icon" href="/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icone-192.png">
+</head>
+<body>
+<canvas id="fond" aria-hidden="true"></canvas>
+
+<!-- ============ ÉCRAN TITRE ============ -->
+<div id="ecranTitre" class="ecran">
+  <h2>D'APRÈS L'UNIVERS DE « SHADOW SLAVE »</h2>
+  <h1>LE SORT DU CAUCHEMAR</h1>
+  <p class="sous">Tu es infecté(e) le même hiver que Sunny. Le Sort ne fait pas de favoris. Il prend, il teste, il tue. Parfois, il récompense.</p>
+  <p class="compteur-fins" id="tCompteur"></p>
+  <button class="btn" id="tNouvelle">Nouvelle partie</button>
+  <button class="btn" id="tContinuer">Continuer</button>
+  <button class="btn" id="tCharger">Charger</button>
+  <button class="btn" id="tFins">Fins découvertes</button>
+  <button class="btn" id="tParam">Paramètres</button>
+  <button class="btn" id="tCredits">Crédits</button>
+  <p class="note" style="max-width:560px">Jeu de fan non officiel, sans but commercial. Histoire entièrement écrite à l'avance : tes choix décident du chemin. Textes originaux ; seuls les noms et les concepts viennent de l'œuvre de Guiltythree.</p>
+</div>
+
+<!-- ============ ÉCRAN DE JEU ============ -->
+<div id="jeu" class="cache">
+  <nav id="barre" class="ui" aria-label="Menu du jeu">
+    <span class="titre">LE SORT DU CAUCHEMAR</span>
+    <span class="info" id="bInfo"></span>
+    <button class="ico" id="bPerso" title="Personnage"><span class="i">◈</span><span>Perso</span></button>
+    <button class="ico" id="bCarte" title="Carte"><span class="i">⌖</span><span>Carte</span></button>
+    <button class="ico" id="bJournal" title="Journal"><span class="i">☰</span><span>Journal</span></button>
+    <button class="ico" id="bSauv" title="Sauvegardes"><span class="i">⛁</span><span>Sauver</span></button>
+    <button class="ico" id="bParam" title="Paramètres"><span class="i">⚙</span><span>Réglages</span></button>
+    <button class="ico" id="bMenu" title="Écran titre"><span class="i">⌂</span><span>Menu</span></button>
+  </nav>
+  <div id="corps">
+    <main id="scene">
+      <div id="sceneInner">
+        <div id="lieuTitre" class="ui"></div>
+        <div id="texte" title="Toucher pour afficher tout le texte"></div>
+        <div id="indice" class="ui"></div>
+        <div id="pagination" class="ui"></div>
+        <div id="choix"></div>
+      </div>
+    </main>
+    <aside id="cote" class="ui">
+      <div id="onglets">
+        <button data-o="perso" class="actif">Personnage</button>
+        <button data-o="carte">Carte</button>
+        <button data-o="journal">Journal</button>
+        <button id="fermerCote" title="Fermer le panneau" aria-label="Fermer le panneau">✕</button>
+      </div>
+      <div id="contenuCote"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- ============ ÉCRAN DE MORT ============ -->
+<div id="ecranMort" class="ecran cache">
+  <h1>TU ES MORT</h1>
+  <div class="mortTexte" id="mortTexte"></div>
+  <div class="rangee">
+    <button class="btn" id="mAuto">Revenir avant ce choix</button>
+    <button class="btn" id="mCharger">Charger une sauvegarde</button>
+    <button class="btn" id="mMenu">Écran titre</button>
+  </div>
+</div>
+
+<!-- ============ ÉCRAN DE FIN / BILAN ============ -->
+<div id="ecranFin" class="ecran cache">
+  <h2 id="finSur"></h2>
+  <h1 id="finTitre"></h1>
+  <div class="recap ui" id="finRecap"></div>
+  <div class="rangee" id="finBoutons"></div>
+</div>
+
+<div id="modale" class="modale cache ui"><div class="boite" id="boite" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="cache ui" role="status"></div>
+<input type="file" id="fichierImport" accept=".json,application/json" class="cache">
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

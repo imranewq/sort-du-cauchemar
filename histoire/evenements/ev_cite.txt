@@ -1,0 +1,55 @@
+# Réserve « cite » : la Cité Sombre (Acte III)
+
+=== ev_cite_marche
+@pool cite
+@lieu cite_sombre
+@journal Le marché des ruines | Un marché noir de Souvenirs, au cœur de la Cité Sombre.
+Dans une ancienne halle effondrée, les Dormeurs ont organisé un marché clandestin. On y échange des Souvenirs, des éclats d'âme, des rations, des informations. Un marchand édenté te propose un objet enveloppé dans un chiffon : « Un Souvenir trouvé sur un mort. Je ne sais pas ce qu'il fait. C'est ça qui est excitant. »
+* rusé | Marchander jusqu'à l'obtenir pour presque rien. -> @retour ; aff ruse+2 ; souvenir Clé Sans Serrure :: Un Souvenir étrange, une clé qui ouvre parfois des portes qui n'en sont pas.
+* prudent | Refuser. Un Souvenir de mort porte souvent la malchance de son propriétaire. -> @retour ; aff survie+2
+* cruel | Le lui prendre de force. Il n'y a pas de police dans la Cité Sombre. -> @retour ; aff cruaute+2 ; souvenir Clé Sans Serrure :: Un Souvenir étrange, une clé qui ouvre parfois des portes qui n'en sont pas. ; rel Harus-5
+* compatissant | Lui échanger contre ta ration de la semaine. -> @retour ; aff compassion+1 survie-1 ; souvenir Clé Sans Serrure :: Un Souvenir étrange, une clé qui ouvre parfois des portes qui n'en sont pas.
+
+=== ev_cite_effie_chasse
+@pool cite
+@lieu cite_sombre
+@journal La grande chasse | Effie t'a entraîné{|e} dans une chasse insensée.
+Effie surgit à l'aube avec un sourire beaucoup trop large. « J'ai trouvé une bête énorme, dans les égouts. Énorme. On la mange pendant une semaine si on la tue. » Elle te tend une lance. « Tu viens ? »
+* audacieux | Y aller. Une semaine de viande, c'est une semaine de vie. -> ev_cite_bete ; aff courage+2 ; rel Effie+10 "Vous êtes partis chasser ensemble dans les égouts."
+* prudent | Lui demander d'abord ce que « énorme » veut dire exactement. -> @retour ; aff survie+1 ; rel Effie+5 "Elle a ri de ta prudence. Puis elle y est allée seule, et elle est revenue."
+* rusé | Proposer de tendre un piège plutôt que de l'affronter. -> ev_cite_bete ; aff ruse+2 ; flag piege_egout ; rel Effie+10 "Elle a adoré ton piège."
+
+=== ev_cite_bete
+@lieu cite_sombre
+@journal La bête des égouts | Une chose énorme vivait sous la Cité Sombre.
+« Énorme » était un euphémisme. La chose qui dort dans les égouts est une limace à carapace grande comme un wagon, avec une rangée de dents sur toute la longueur.
+[[Dévoreur des Égouts. Monstre Éveillé.]]
+?flag:piege_egout :: Ton piège la coince dans un conduit trop étroit. Effie frappe comme un bûcheron. Ça prend une heure. Ça marche.
+?!flag:piege_egout :: Effie charge en riant. Tu charges derrière elle, parce qu'à ce stade il est trop tard pour réfléchir.
+* audacieux | Frapper jusqu'à ce qu'elle cesse de bouger. -> @retour ; aff courage+1 ; test flag:piege_egout / aff:courage>=10 sinon ev_cite_bete_blesse ; echo Dévoreur des Égouts :: Un écho massif et lent, qui encaisse les coups à ta place. ; rel Effie+10 allié
+
+=== ev_cite_bete_blesse
+@lieu cite_sombre
+@journal Blessé{|e} dans les égouts | La bête t'a blessé{|e}.
+La chose te balaie d'un coup de queue. Tu te réveilles sur l'épaule d'Effie, qui te ramène au temple en chantant une chanson de taverne absolument obscène. La bête est morte. Effie l'a finie seule. Tu as trois côtes fêlées.
+« La prochaine fois », dit-elle, « tu restes derrière moi. » Ce n'est pas un reproche. C'est une promesse.
+* prudent | Continuer. -> @retour ; rel Effie+10 allié "Elle t'a ramené{|e} sur son dos après la chasse."
+
+=== ev_cite_enfant
+@pool cite
+@lieu cite_sombre
+@journal L'enfant des ruines | Une enfant vit seule dans les ruines.
+Dans une maison effondrée, tu trouves une fille d'une douzaine d'années, une Dormeuse arrivée seule, qui survit en mangeant des insectes. Elle a un Aspect qui lui permet de se rendre presque invisible, et un regard qui a vu trop de choses.
+* compatissant | La ramener avec toi et veiller sur elle. -> @retour ; aff compassion+2 loyaute+1 ; rel Lin+20 allié "Une enfant des ruines que tu as recueillie." ; flag enfant_recueillie
+* rusé | Lui apprendre à espionner le Château pour toi. -> @retour ; aff ruse+2 ambition+1 ; rel Lin+10 allié "Une enfant des ruines qui espionne pour toi." ; flag info_chateau
+* prudent | Lui donner à manger, puis repartir. Tu ne peux pas sauver tout le monde. -> @retour ; aff survie+1 compassion+1
+
+=== ev_cite_kai_chanson
+@pool cite
+@lieu chateau
+@journal La chanson de Kai | Kai a chanté pour toi seul{|e}.
+Une nuit, Kai te trouve sur un toit, incapable de dormir. Il s'assoit à côté de toi et, sans rien demander, chante très doucement une chanson du monde éveillé, une vieille chanson que tout le monde connaît et que personne n'ose chanter ici.
+Quand il a fini, il dit : « Il faut bien que quelqu'un se souvienne qu'il existe autre chose que ça. »
+* compatissant | Lui demander de t'apprendre la chanson. -> @retour ; aff compassion+1 loyaute+1 ; rel Kai+15 allié "Il t'a appris une chanson du monde éveillé, sur un toit de la Cité Sombre."
+* rusé | Lui demander pourquoi il reste au Château s'il déteste Gunlaug. -> @retour ; aff curiosite+2 ; rel Kai+10 "Il t'a avoué qu'il reste pour nourrir ceux du dehors." ; flag info_chateau
+* prudent | L'écouter en silence jusqu'à l'aube. -> @retour ; aff survie+1 ; rel Kai+10

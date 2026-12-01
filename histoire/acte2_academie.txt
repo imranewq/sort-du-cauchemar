@@ -1,0 +1,209 @@
+# =====================================================================
+# ACTE II — L'ACADÉMIE DE L'ÉVEIL
+# =====================================================================
+
+=== a2_reveil
+@lieu centre_sommeil
+@acte acte2
+@effets decouvre centre_sommeil
+@journal L'enregistrement | Le gouvernement a enregistré ton Aspect.
+L'inspectrice qui vient t'interroger s'appelle Varga. Elle a une tablette, un stylet, et le regard de quelqu'un qui a vu trop de Dormeurs pour s'attacher au suivant.
+« Aspect ? Défaut ? Capacité Dormante ? » Elle n'a même pas levé les yeux. « Prenez votre temps. Enfin, pas trop. »
+Tu sais ce qu'on raconte : les Dormeurs au Défaut dangereux sont surveillés, parfois écartés. Ceux à l'Aspect précieux sont courtisés par les Clans. Ce que tu dis maintenant te suivra jusqu'au bout.
+?atag:equipe :: Ton {aspect} est le genre d'Aspect qu'on veut dans une équipe. C'est aussi le genre qu'on met en première ligne.
+?atag:inquietant :: Ton {aspect} est le genre d'Aspect qui inquiète les inspecteurs. Tu le vois rien qu'en imaginant sa tête.
+* prudent | Tout dire. L'Aspect, le Défaut, la Capacité. La vérité te protégera. -> a2_transfert ; aff loyaute+2 ; flag aspect_declare
+* rusé | Mentir sur ton Défaut. Personne n'a besoin de connaître ta faiblesse. -> a2_transfert ; aff ruse+2 survie+1 ; compte mensonge+1 ; flag defaut_cache
+* rusé | Présenter ton Aspect comme bien plus faible qu'il ne l'est. On sous-estime les faibles. -> a2_transfert ; aff ruse+2 ; compte mensonge+1 ; flag aspect_cache
+* audacieux | Exagérer tes pouvoirs pour attirer l'attention des Clans. -> a2_transfert ; aff ambition+3 ; compte mensonge+1 ; flag aspect_gonfle
+
+=== a2_transfert
+@lieu ville
+@journal Le convoi | En route pour l'Académie.
+Le convoi traverse la ville au petit matin, sous une neige sale. Tu es assis{|e} dans un camion blindé avec cinq autres survivants. Personne ne parle. Tout le monde regarde les mains des autres, comme si l'Aspect se voyait sur les doigts.
+En face de toi, il y a le garçon maigre aux cheveux noirs.
+?rel:Sunny>=10 :: Sunny. Il te reconnaît, évidemment. Il a l'air presque soulagé de voir un visage connu, puis agacé d'être soulagé.
+?rel:Sunny<10 & rel:Sunny>-10 :: Le garçon du poste de police. Sunny, si tu te souviens bien. Il te reconnaît et fait semblant que non.
+?rel:Sunny<=-10 :: Le garçon du poste de police. Sunny. Il te reconnaît, et son regard se durcit d'un cran.
+« Alors », dit-il à voix basse quand le camion passe un nid-de-poule, « c'était comment, ton Cauchemar ? Le mien était… instructif. »
+* compatissant | Lui raconter la vérité, même les parties honteuses. -> a2_arrivee ; aff compassion+1 loyaute+1 ; rel Sunny+15 "Vous avez parlé de vos Cauchemars dans le convoi."
+* rusé | Lui retourner la question. Il a l'air d'avoir beaucoup de choses à cacher. -> a2_arrivee ; aff ruse+1 curiosite+1 ; rel Sunny+5 ; flag soupcon_sunny
+* prudent | Répondre « long ». C'est vrai, et c'est tout ce qu'il saura. -> a2_arrivee ; aff survie+1 ; rel Sunny+5
+* audacieux | Lui demander, droit dans les yeux, quel est son Aspect. -> a2_arrivee ; aff courage+1 curiosite+1 ; flag question_sunny
+
+=== a2_arrivee
+@lieu academie
+@effets decouvre academie ; decouvre aca_cour
+@journal L'Académie de l'Éveil | Tu es arrivé{|e} parmi les Dormeurs.
+?flag:question_sunny :: Sunny te dévisage longtemps. Puis il sourit, sans joie. « Quelque chose de très ordinaire », dit-il. Il le dit d'une façon étrangement précise, comme quelqu'un qui marche sur une poutre. Ce n'est pas un mensonge. Ce n'est pas tout à fait une réponse non plus.
+L'Académie de l'Éveil ressemble à une forteresse qui aurait essayé de se déguiser en université. Murs épais, tours de guet, et au milieu, des pelouses enneigées où des adolescents en uniformes neufs font semblant de ne pas avoir peur.
+La hiérarchie saute aux yeux. D'un côté, les Héritiers des Clans, élevés pour ce jour, avec leurs Souvenirs de famille et leurs postures de duellistes. De l'autre, tous les autres. Vous.
+Dans la cour, un groupe d'Héritiers a déjà trouvé sa cible : Sunny, qui a eu le malheur de marcher sur l'ombre de l'un d'eux. Un grand blond le pousse. Un autre ricane. Un peu plus loin, un jeune homme aux traits fins et au sourire facile regarde la scène sans intervenir, comme un metteur en scène qui jugerait une répétition. On l'appelle Caster.
+Et derrière lui, seule, une fille aux cheveux argentés traverse la cour sans regarder personne. Tout le monde s'écarte. Les murmures la suivent comme une traîne : Étoile Changeante. Nephis, de la lignée de la Flamme Immortelle.
+* audacieux | T'interposer entre Sunny et les Héritiers. -> a2_cantine ; aff courage+2 compassion+1 ; rel Sunny+15 "Tu l'as défendu dans la cour." ; rel Caster-5 rival "Il t'a vu{|e} défier ses amis." ; flag defendu_sunny
+* rusé | Aller saluer Caster. C'est lui qui tient les ficelles ici. -> a2_cantine ; aff ambition+2 ruse+1 ; rel Caster+15 inconnu "Un Héritier charismatique qui tient les ficelles."
+* prudent | Ne pas t'en mêler. Observer qui fait quoi, et qui craint qui. -> a2_cantine ; aff survie+1 curiosite+1
+* cruel | Rire avec les Héritiers. Il faut choisir son camp tôt. -> a2_cantine ; aff cruaute+2 ambition+1 ; rel Sunny-20 ennemi "Tu as ri pendant qu'on le humiliait." ; rel Caster+5 inconnu "Il a noté que tu choisis le côté des forts."
+
+=== a2_cantine
+@lieu academie
+@journal La cantine | Choisir une table, c'est choisir un camp.
+?flag:defendu_sunny :: Le grand blond t'a laissé un bleu sur la pommette et Sunny ne t'a pas remercié{|e}. Il t'a juste regardé{|e} comme on regarde une énigme dangereuse. Ce qui, venant de lui, ressemble à un compliment.
+À midi, la cantine est un champ de bataille silencieux. Chaque table est un territoire.
+À la grande table du centre, Caster tient sa cour, entouré d'Héritiers et de quelques Dormeurs ordinaires triés sur le volet. Dans un coin, Nephis mange seule, droite comme une lame, sans que personne n'ose s'asseoir à moins de trois chaises. Près de la fenêtre, une fille aveugle aux cheveux blonds tâtonne pour trouver son verre ; deux places autour d'elle restent obstinément vides. Et au fond, dos au mur, Sunny mange vite, comme quelqu'un à qui on a souvent repris son assiette.
+Tu as un plateau. Tu as un choix.
+* rusé | La table de Caster. -> a2_table_caster ; aff ambition+2
+* audacieux | La table de Nephis. -> a2_table_nephis ; aff courage+2
+* compatissant | La table de la fille aveugle. -> a2_table_cassie ; aff compassion+2
+* prudent | Le fond de la salle, avec Sunny. -> a2_table_sunny ; aff survie+1 loyaute+1
+
+=== a2_table_caster
+@lieu academie
+@journal La table de Caster | Tu as mangé avec les Héritiers.
+Caster te fait de la place avec un geste élégant, comme s'il t'attendait. Il connaît déjà ton nom. Il connaît sans doute aussi ton Aspect, ce qui veut dire que quelqu'un, au centre, parle beaucoup.
+« Le Royaume des Rêves ne pardonne pas aux solitaires », dit-il en coupant sa viande en morceaux parfaitement égaux. « Les Clans, eux, savent survivre. Ceux qui s'en rendent utiles survivent avec eux. »
+Autour de lui, les Héritiers rient aux bons moments. Tu remarques qu'ils le regardent tous avant de rire.
+?flag:aspect_gonfle :: « On dit que ton Aspect est remarquable », ajoute-t-il, et tu te demandes s'il te croit ou s'il fait semblant pour voir jusqu'où tu iras.
+* rusé | Jouer le jeu. Rire au bon moment. -> a2_cours ; aff ruse+1 ambition+1 ; rel Caster+15 allié "Il voit en toi un élément utile."
+* audacieux | Lui demander ce qu'il fait des gens qui cessent d'être utiles. -> a2_cours ; aff courage+1 curiosite+1 ; rel Caster+5 rival "Il a souri à ta question, mais pas avec les yeux."
+
+=== a2_table_nephis
+@lieu academie
+@journal La table de Nephis | Tu t'es assis{|e} face à Étoile Changeante.
+Tu poses ton plateau en face d'elle. Le silence qui tombe sur la cantine est si complet qu'on entend la neige toucher les vitres.
+Nephis lève les yeux. Gris. Pas froids, exactement. Concentrés, comme si elle évaluait la distance entre toi et sa fourchette, et ce qu'il faudrait pour la franchir.
+« Pourquoi ? » demande-t-elle. Un seul mot. Elle n'en gaspille pas.
+* audacieux | « Parce que tout le monde a peur de toi, et que je voulais savoir pourquoi. » -> a2_cours ; aff courage+1 curiosite+1 ; rel Nephis+15 inconnu "Elle a toléré ta présence. C'est rare."
+* rusé | « Parce que c'est la seule table où personne ne me demandera rien. » -> a2_cours ; aff ruse+1 ; rel Nephis+10 inconnu "Elle a apprécié ton silence."
+* compatissant | « Parce que manger seule tous les jours, c'est long. » -> a2_cours ; aff compassion+1 ; rel Nephis+5 inconnu "Elle n'a pas aimé la pitié, mais elle s'en souviendra."
+
+=== a2_table_cassie
+@lieu academie
+@journal La table de Cassie | Tu t'es assis{|e} près de la fille aveugle.
+« Tu peux t'asseoir », dit-elle avant même que ton plateau ne touche la table. « Tu marches comme quelqu'un qui hésite. Ce n'est pas un reproche. »
+Elle s'appelle Cassie. Elle a une voix douce, un sourire timide, et une façon de tourner la tête vers les choses une demi-seconde avant qu'elles n'arrivent. Quand un garçon renverse un verre trois tables plus loin, elle a déjà soulevé sa propre assiette.
+« Les autres pensent qu'aveugle, ça veut dire inutile », dit-elle sans amertume. « Dans le Royaume des Rêves, je serai un poids. Ils ont sans doute raison. » Elle marque une pause. « Sans doute. »
+* compatissant | Lui dire qu'elle ne sera pas seule là-bas. -> a2_cours ; aff compassion+2 loyaute+1 ; rel Cassie+20 allié "Une jeune fille aveugle qui voit plus qu'elle ne le dit."
+* rusé | Lui demander comment elle savait, pour le verre. -> a2_cours ; aff curiosite+2 ; rel Cassie+10 inconnu "Elle a esquivé ta question avec un sourire." ; flag soupcon_cassie
+
+=== a2_table_sunny
+@lieu academie
+@journal La table de Sunny | Tu as mangé avec le garçon des Périphéries.
+Sunny lève les yeux, constate ta présence, et la juge négligeable. Puis il recalcule, visiblement.
+?flag:defendu_sunny :: « Tu sais que ce matin, c'était idiot ? » dit-il. « Ils ne t'oublieront pas. » Il marque une pause. « Moi non plus, remarque. »
+?!flag:defendu_sunny :: « Il y a des tables vides », dit-il. « Plein. C'est un concept intéressant, les tables vides. »
+Tu manges. Il mange plus vite. Au bout d'un moment, sans te regarder, il pousse vers toi la moitié de son pain. Puis il fait comme s'il ne s'était rien passé, ce qui est sans doute sa spécialité.
+* prudent | Accepter le pain sans commentaire. Tu as compris le code. -> a2_cours ; aff loyaute+1 survie+1 ; rel Sunny+15 allié "Il t'a donné la moitié de son pain. Chez lui, c'est un serment."
+* rusé | Lui demander pourquoi il évite toujours les questions directes. -> a2_cours ; aff curiosite+2 ; rel Sunny+5 ; flag soupcon_sunny
+
+=== a2_cours
+@lieu aca_arene
+@effets decouvre aca_arene ; decouvre aca_bibli
+@journal Les cours | Il faut choisir comment se préparer.
+Les cours commencent dès le lendemain. L'instructeur principal, un Maître borgne nommé Garrow, ouvre la première séance en posant un crâne de la taille d'un fauteuil sur le bureau.
+« Bête Déchue. Un spécimen moyen. » Il tapote l'os. « Dans le Royaume des Rêves, il y en a des milliers. La plupart d'entre vous mourront avant d'en voir une. Les autres mourront après. Mon travail est d'augmenter un peu la durée entre les deux. »
+Il y a trois cours avancés, et pas assez de temps pour les suivre tous avant le solstice : le combat, la survie, le savoir.
+* audacieux | Le combat. Tu veux savoir te battre. -> a2_duel ; aff courage+2
+* prudent | La survie. Tu veux savoir durer. -> a2_survie ; aff survie+2
+* rusé | Le savoir. Tu veux savoir ce qui t'attend. -> a2_bibli ; aff curiosite+2
+
+=== a2_duel
+@lieu aca_arene
+@journal La salle d'armes | Un duel contre un Héritier.
+La salle d'armes sent la sueur et l'orgueil. On t'appaire avec un Héritier nommé Rhyse, un garçon trapu qui manie l'épée depuis qu'il sait marcher, et qui te sourit comme on sourit à un repas.
+Garrow observe, les bras croisés. Au fond de la salle, Nephis s'entraîne seule contre un mannequin qui ne survivra pas à la semaine. Elle s'arrête pour regarder.
+Rhyse attaque. Il est rapide, propre, académique. Tu n'as aucune chance de le battre à son jeu. Il va falloir jouer au tien.
+* audacieux | Encaisser et rendre coup pour coup. -> a2_nephis ; aff courage+2 ; flag duel_frontal ; test aff:courage>=8 sinon a2_duel_perdu ; flag duel_gagne ; rel Nephis+10 "Elle t'a vu{|e} battre un Héritier."
+* rusé | Utiliser ta Capacité Dormante d'une façon qu'il n'a pas prévue. -> a2_nephis ; aff ruse+2 ; flag duel_gagne ; flag capa_maitrisee ; rel Nephis+10 "Elle a remarqué ta façon de te battre."
+* cruel | Viser là où ça fait mal, longtemps. Qu'on se souvienne de toi. -> a2_nephis ; aff cruaute+2 ambition+1 ; flag duel_cruel ; flag duel_gagne ; rel Rhyse-30 ennemi "Un Héritier que tu as humilié et blessé." ; rel Caster-5 rival
+
+=== a2_duel_perdu
+@lieu aca_arene
+@effets flag !duel_frontal
+@journal Défaite | Rhyse t'a battu{|e}.
+Tu tiens deux échanges. Au troisième, la lame d'entraînement de Rhyse te frappe la tempe et la salle bascule.
+Quand tu reprends tes esprits, Garrow est penché sur toi. « Bon cœur, mauvaise garde. Ça se corrige. Le cœur, non. » Il t'aide à te relever. Au fond de la salle, Nephis a recommencé à frapper son mannequin, mais tu as le sentiment, absurde, qu'elle a vu exactement l'erreur que tu as faite.
+* prudent | Continuer. -> a2_nephis ; aff survie+1 ; rel Garrow+10 allié "L'instructeur borgne. Il croit en toi, à sa manière."
+
+=== a2_survie
+@lieu aca_cour
+@journal Le cours de survie | Apprendre à durer.
+Le cours de survie se passe dehors, dans la neige, la nuit. On y apprend à reconnaître les plantes du Royaume des Rêves qui tuent lentement et celles qui tuent vite, à dormir par tranches de vingt minutes, à manger des choses dont on ne veut pas connaître le nom.
+Sunny est le meilleur élève de la classe. Il ne dit jamais rien, ne se plaint jamais, et mange tout. L'instructrice le félicite une fois ; il a l'air plus inquiet que flatté.
+Au troisième soir, pendant un exercice de nuit, vous vous retrouvez tous les deux dans la même tranchée gelée, à guetter des cibles qui ne viennent pas.
+* compatissant | Lui demander où il a appris tout ça. -> a2_nephis ; aff compassion+1 ; rel Sunny+10 "Il t'a parlé des Périphéries, un peu."
+* rusé | Lui demander, d'une façon bien précise, s'il a déjà menti à l'inspectrice. -> a2_nephis ; aff ruse+1 curiosite+2 ; flag soupcon_sunny ; flag piege_sunny
+* prudent | Rester en silence avec lui jusqu'à l'aube. Le silence, il connaît. -> a2_nephis ; aff survie+1 loyaute+1 ; rel Sunny+10 "Une nuit de silence partagé dans la neige."
+
+=== a2_bibli
+@lieu aca_bibli
+@journal La Bibliothèque des Cauchemars | Tu as appris ce qui attend les Dormeurs.
+La bibliothèque de l'Académie est un caveau de béton plein d'archives sur le Royaume des Rêves. La plupart des livres ont été écrits par des gens morts peu après.
+Tu y apprends l'essentiel. Le Sort déposera chaque Dormeur à un endroit au hasard du Royaume des Rêves. Certains endroits sont pires que d'autres. Le pire de tous, peut-être, est une région que les rares survivants appellent le Rivage Oublié : un labyrinthe de corail au bord d'une mer noire qui monte chaque nuit. Au centre, une cité en ruine. Et au-dessus de la cité, une tour rouge qui abriterait une Porte vers le monde éveillé.
+Dans un fauteuil, près des écouteurs de la section audio, la fille aveugle de la cantine écoute le même chapitre. Elle tourne la tête vers toi au moment exact où tu arrives à la page qui parle de la tour.
+* rusé | Lui demander pourquoi elle écoute justement ce chapitre-là. -> a2_nephis ; aff curiosite+1 ; flag savoir_rivage ; rel Cassie+10 "Elle écoutait le même chapitre que toi sur le Rivage Oublié." ; flag soupcon_cassie
+* prudent | Recopier tout ce que tu peux sur le Rivage Oublié. -> a2_nephis ; aff survie+1 curiosite+1 ; flag savoir_rivage
+
+=== a2_nephis
+@lieu aca_cour
+@journal Étoile Changeante | Nephis s'entraîne seule, la nuit.
+?flag:duel_frontal & flag:duel_gagne :: Tu as pris trois coups pour en rendre un. Le dernier a suffi : Rhyse a fini à genoux, plus surpris que blessé. Garrow a hoché la tête une seule fois.
+?flag:capa_maitrisee :: Rhyse s'attendait à un duel d'escrime. Tu lui as servi {capa}. Il n'a jamais compris ce qui l'avait mis au tapis, et toute la salle en a parlé jusqu'au soir.
+?flag:duel_cruel :: Tu as gagné. Lentement. Rhyse a quitté la salle d'armes en boitant, et personne n'a ri. Garrow ne t'a rien dit. Ça ressemblait à un avertissement.
+?flag:piege_sunny :: Sunny ouvre la bouche, la referme. Il te regarde avec une méfiance toute neuve. « Question intéressante », dit-il. Et il ne répond pas. Tu as l'impression très nette qu'il ne pouvait pas répondre. Pas qu'il ne voulait pas : qu'il ne pouvait pas.
+Une nuit, incapable de dormir, tu sors dans la cour. La neige tombe en silence. Et au milieu de la cour, il y a Nephis, seule, une épée d'entraînement à la main, qui répète le même mouvement depuis on ne sait combien d'heures.
+Elle ne s'arrête pas quand tu approches. Elle ne s'arrête jamais, dit-on.
+« Tu sais ce qu'on dit de moi ? » demande-t-elle sans te regarder. « Que je suis l'héritière d'une lignée finie. Que mon Clan est mort et que je suis ce qu'il en reste. » Un coup, parfait. « Ils ont raison. Je compte en faire quelque chose quand même. »
+* audacieux | Prendre une épée et lui demander de t'apprendre. -> ~aca*2>a2_cohorte ; aff courage+2 loyaute+1 ; rel Nephis+15 "Elle t'a entraîné{|e} une nuit entière sans dire un mot." ; flag entraine_nephis
+* compatissant | Lui demander ce qu'elle compte en faire. -> ~aca*2>a2_cohorte ; aff curiosite+1 compassion+1 ; rel Nephis+10 "Elle t'a dit qu'elle voulait aller très loin. Plus loin que tous les autres."
+* prudent | La laisser seule. Certaines personnes ont besoin de leur nuit. -> ~aca*2>a2_cohorte ; aff survie+1 ; rel Nephis+5
+
+=== a2_cohorte
+@lieu aca_cour
+@journal La cohorte | Tu as choisi tes alliés pour le Royaume des Rêves.
+Le solstice approche. Dans l'Académie, tout le monde forme des groupes. Ils savent tous que le Sort ne les déposera pas forcément au même endroit. Ils le font quand même, parce qu'il faut bien croire en quelque chose.
+?rel:Caster>=10 :: Caster vient te trouver. « Le Château, là-bas, est tenu par des gens organisés. Si nous arrivons au même endroit, je veux t'avoir avec moi. Et si tu y arrives avant moi, tu sauras qui servir. »
+?rel:Nephis>=10 :: Nephis ne propose rien. Elle te dit seulement, en passant : « Si tu me trouves là-bas, je ne te chasserai pas. » Venant d'elle, c'est presque une déclaration.
+?rel:Cassie>=10 :: Cassie te demande, très bas, si tu accepterais de la retrouver là-bas, si c'est possible. Elle ne te demande pas de la protéger. Elle n'en a pas besoin : c'est écrit dans chaque mot qu'elle ne dit pas.
+?rel:Sunny>=15 :: Sunny ne demande rien. Mais il s'arrange pour être toujours à portée de voix. Chez lui, c'est probablement la même chose.
+* rusé | Rejoindre le cercle de Caster et des Héritiers. -> a2_incident ; aff ambition+2 ; flag cohorte_caster ; rel Caster+15 allié "Tu as rejoint son cercle."
+* audacieux | Te ranger aux côtés de Nephis. -> a2_incident ; aff courage+1 loyaute+2 ; flag cohorte_nephis ; rel Nephis+15 allié "Tu as choisi de la suivre."
+* compatissant | Promettre à Cassie de la retrouver et de veiller sur elle. -> a2_incident ; aff compassion+2 loyaute+1 ; flag cohorte_cassie ; rel Cassie+20 allié "Tu lui as promis de la retrouver."
+* prudent | Faire équipe avec Sunny. Les rejetés survivent mieux ensemble. -> a2_incident ; aff survie+1 loyaute+2 ; flag cohorte_sunny ; rel Sunny+20 allié "Vous avez fait équipe, à votre manière."
+* cruel | Ne t'allier à personne. Les alliés sont des poids. -> a2_incident ; aff survie+2 cruaute+1 ; flag cohorte_seul ; compte solitude+2
+
+=== a2_incident
+@lieu aca_bibli
+@journal La vision | Cassie a vu quelque chose à ton sujet.
+Trois jours avant le solstice, Cassie te trouve. Pas par hasard : elle marche droit vers toi à travers la bibliothèque, sans canne, sans hésiter, comme si un fil la tirait.
+« Je dois te dire quelque chose », dit-elle, et sa voix tremble pour la première fois. « Je vois des choses, parfois. Je ne choisis pas lesquelles. »
+« Je t'ai vu{|e} sur une plage noire. Il y avait une tour rouge au-dessus de toi, et une porte en haut de la tour. Et il y avait deux mains. L'une lâchait l'autre. Je ne sais pas laquelle était la tienne. »
+?flag:cohorte_caster :: Le soir même, Caster te prend à part. Il a entendu parler des « visions » de la fille aveugle. Il veut savoir ce qu'elle t'a dit. Exactement.
+* compatissant | Garder sa vision pour toi et la rassurer. -> a2_solstice ; aff compassion+1 loyaute+2 ; rel Cassie+10 ; flag vision_gardee
+* audacieux | En parler à Nephis. Elle doit savoir. -> a2_solstice ; aff loyaute+1 ; rel Nephis+10 ; flag vision_nephis
+* rusé | Tout répéter à Caster. Une information, ça se monnaie. -> a2_solstice ; aff ambition+2 ruse+1 ; rel Caster+15 ; rel Cassie-10 ; flag vision_caster ; si flag:cohorte_caster
+* prudent | Lui demander de te dire si elle te voit mourir. -> a2_solstice ; aff curiosite+2 ; flag vision_detail
+
+=== a2_solstice
+@lieu aca_dortoirs
+@effets decouvre aca_dortoirs
+@journal Le solstice | Le Sort emporte les Dormeurs vers le Royaume des Rêves.
+?flag:vision_detail :: Cassie avait longtemps hésité. « Je ne t'ai pas vu{|e} mourir », avait-elle fini par dire. « Je ne t'ai pas vu{|e} vivre non plus. Je t'ai vu{|e} choisir. »
+La nuit du solstice, l'Académie entière se tait. On a éteint les lumières de bonne heure, comme pour une fête à l'envers.
+Dans le dortoir, chacun fait ses adieux à sa manière.
+?flag:cohorte_nephis :: Nephis passe devant ta porte, s'arrête une seconde, dit « À tout à l'heure », et repart. Ce n'est pas un espoir. C'est un ordre qu'elle se donne à elle-même.
+?flag:cohorte_cassie :: Cassie te tend la main dans le noir. Tu la prends. Elle serre fort, une fois, puis lâche.
+?flag:cohorte_sunny :: Sunny, dans le lit voisin, fixe le plafond. « Si on se retrouve là-bas », dit-il, « je ne te devrai rien. Et toi non plus. » Un silence. « Mais on se retrouvera. »
+?flag:cohorte_caster :: Caster passe dans le couloir et te fait un petit signe, élégant, confiant, comme si tout ceci n'était qu'une formalité administrative.
+?flag:cohorte_seul :: Personne ne vient te voir. C'est ce que tu voulais. Ça ressemble pourtant beaucoup à ce que tu ne voulais pas.
+Tu fermes les yeux. Le sommeil vient tout de suite, cette fois, sans lutte. Et dans le noir, la voix.
+[[Dormeur. Le solstice est venu.]]
+[[Prépare-toi à entrer dans le Royaume des Rêves.]]
+* audacieux | Te laisser emporter. -> a2_fin
+
+=== a2_fin
+@lieu aca_dortoirs
+@special fin_acte 2
+@suite a3_arrivee
+@journal Le départ | Fin de l'Acte II.
+Le dortoir disparaît. Les lits disparaissent. Les murs, la neige, la ville, le monde. Il ne reste que la chute, longue, silencieuse, et la certitude que ce qui t'attend en bas ne ressemble à rien de ce que tu as appris.

@@ -1,0 +1,52 @@
+# Réserve « aca » : l'Académie de l'Éveil (Acte II)
+
+=== ev_aca_vol
+@pool aca
+@lieu aca_dortoirs
+@journal Le vol au dortoir | Quelqu'un a volé un Souvenir dans le dortoir.
+Un Souvenir de famille a disparu de la malle d'un Héritier. Une broche ancienne, qui protège du feu. L'Héritier accuse les Dormeurs ordinaires. Les surveillants fouillent tout le monde. Toi, tu sais qui l'a prise : un autre Héritier, son propre cousin, qui l'a cachée dans le lit d'un garçon des Périphéries.
+* audacieux | Dire la vérité devant tout le monde. -> @retour ; aff courage+2 loyaute+1 ; rel Caster-5 "Il n'aime pas qu'on mette les Héritiers dans l'embarras."
+* rusé | Prévenir discrètement le garçon accusé pour qu'il déplace la broche. -> @retour ; aff ruse+2 compassion+1
+* cruel | Faire chanter le cousin. Ton silence a un prix. -> @retour ; aff ambition+2 cruaute+1 ; compte mensonge+1 ; souvenir Broche Ignifuge :: Une broche de famille volée, qui protège un peu du feu.
+* prudent | Te taire. Ce n'est pas ta guerre. -> @retour ; aff survie+1
+
+=== ev_aca_lettre
+@pool aca
+@lieu aca_dortoirs
+@journal La lettre | Une lettre est arrivée de chez toi.
+Une lettre arrive, tamponnée par la censure de l'Académie, avec la moitié des lignes noircies.
+?orig:peripherie :: C'est la vieille Nan. Elle a fait écrire la lettre par quelqu'un, parce qu'elle ne sait pas écrire. Elle te dit de manger. C'est tout. C'est assez.
+?orig:ville :: C'est ta mère. Elle a écrit trois pages. Il en reste une demi. Elle termine par « ton père dit qu'il est fier, même s'il ne le dira pas ».
+?orig:orphelinat :: C'est Tomas, avec une écriture d'enfant. Il te raconte que Dax ne fait plus la loi. Il ne dit pas pourquoi. Tu devines que c'est un peu grâce à toi.
+?orig:vassal :: C'est ton père. Il te rappelle, très poliment, que le Clan attend beaucoup de toi. Il n'écrit pas qu'il t'aime. Il ne l'a jamais écrit.
+* compatissant | Répondre longuement, en racontant tout ce que la censure laissera passer. -> @retour ; aff loyaute+2 compassion+1 ; flag promesse_maison
+* prudent | Garder la lettre contre toi la nuit, sans répondre. -> @retour ; aff survie+1 loyaute+1
+* rusé | Répondre avec un code, pour savoir si la censure lit vraiment tout. -> @retour ; aff ruse+1 curiosite+2
+
+=== ev_aca_garrow
+@pool aca
+@lieu aca_arene
+@journal La leçon de Garrow | L'instructeur borgne t'a gardé{|e} après le cours.
+Garrow te retient après le cours, le seul œil plissé. « Tu sais pourquoi je n'ai qu'un œil ? Parce que j'ai regardé là où il ne fallait pas, une fois, dans le Royaume des Rêves. Je ne te dirai pas quoi. » Il te tend une dague d'entraînement. « Je vais t'apprendre un seul geste. Un seul. Celui qui m'a sauvé la vie. »
+* audacieux | Accepter et t'entraîner jusqu'à l'épuisement. -> @retour ; aff courage+2 ; rel Garrow+15 allié "L'instructeur borgne. Il t'a appris le geste qui lui a sauvé la vie." ; flag geste_garrow
+* rusé | Lui demander plutôt ce qu'il a vu, ce jour-là. -> @retour ; aff curiosite+2 ; rel Garrow+5 "Il n'a pas répondu à ta question sur son œil."
+* prudent | Remercier, et demander pourquoi toi. -> @retour ; aff loyaute+1 ; rel Garrow+10 allié "Il te trouve « assez têtu pour survivre »."
+
+=== ev_aca_radio
+@pool aca
+@lieu aca_cour
+@journal La radio clandestine | Des Dormeurs écoutent en secret les nouvelles du monde.
+La nuit, dans un local de chauffage, une dizaine de Dormeurs se rassemblent autour d'une radio bricolée pour écouter les nouvelles interdites : les Portes, les Clans, les Éveillés qui ne reviennent pas. Le garçon qui a bricolé la radio te demande de faire le guet.
+* compatissant | Faire le guet. Ils ont le droit de savoir. -> @retour ; aff loyaute+1 compassion+1 ; flag radio
+* rusé | Écouter avec eux et retenir tout ce qui concerne le Rivage Oublié. -> @retour ; aff curiosite+2 ; flag savoir_rivage
+* cruel | Les dénoncer aux surveillants contre une faveur. -> @retour ; aff ambition+2 cruaute+2 ; compte mensonge+1
+* prudent | Refuser. Si on les attrape, tu ne veux pas être là. -> @retour ; aff survie+2
+
+=== ev_aca_heritier
+@pool aca
+@lieu aca_cour
+@journal L'Héritier qui doute | Un Héritier t'a avoué sa peur.
+Un soir, un Héritier que tu connais à peine, un grand garçon aux manières parfaites, s'assoit à côté de toi dans la cour enneigée. Sans prévenir, il te dit qu'il a peur. Que son Clan attend de lui qu'il revienne avec gloire. Qu'il ne sait même pas tenir une épée sans trembler quand personne ne le regarde.
+* compatissant | Lui dire que tout le monde a peur, Héritiers compris. -> @retour ; aff compassion+2 ; rel Lior+15 allié "Un Héritier qui t'a avoué sa peur."
+* rusé | Retenir tout ce qu'il dit. Un Héritier qui doute, c'est une information précieuse. -> @retour ; aff ruse+2 ambition+1
+* audacieux | Lui proposer de t'entraîner avec lui, en secret. -> @retour ; aff courage+1 loyaute+1 ; rel Lior+10 allié "Vous vous êtes entraînés en secret."

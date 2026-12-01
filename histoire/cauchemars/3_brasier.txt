@@ -1,0 +1,127 @@
+# =====================================================================
+# TROISIÈME CAUCHEMAR A : LA VILLE QUI BRÛLE CHAQUE NUIT
+# Boucle temporelle, cendres, la Reine-Bûcher.
+# =====================================================================
+
+=== t6_01
+@lieu brasier_cachot
+@effets decouvre brasier_cachot ; flag cauchemar3
+@journal Le Troisième Cauchemar | La Ville qui Brûle Chaque Nuit.
+Le Sort ne t'emporte pas pendant ton sommeil, cette fois. Il t'emporte en plein jour, au milieu d'une phrase, comme une main qui t'attrape par le col.
+[[Maître. Ton Troisième Cauchemar commence.]]
+[[Rôle : Prisonnier condamné de la Cité Impériale.]]
+[[Épreuve : brise la boucle.]]
+Tu te réveilles enchaîné{|e} dans un cachot humide, sous une cité qui sent la fumée. Par la lucarne, tu vois le ciel rouge du crépuscule. Un garde passe et te crache dessus. « À l'aube, la corde. Si tu vis jusqu'à l'aube. »
+Dans la cellule d'en face, un vieil homme aux yeux brillants te regarde avec une drôle d'expression. « Tu es nouveau », dit-il. « Moi, je me souviens. Ça fait trois cent douze fois. Ce soir, la ville va brûler. Demain matin, elle sera neuve. Et nous serons encore là. »
+* rusé | Lui demander tout ce dont il se souvient. -> t6_02 ; aff curiosite+2 ; rel Aurel+15 allié "Le vieux prisonnier qui se souvient de chaque nuit." ; flag memoire_aurel
+* audacieux | Briser tes chaînes avec ton Aspect, tout de suite. -> t6_02 ; aff courage+2 ; flag evasion_force
+* prudent | Attendre le feu et observer comment il commence. -> t6_02 ; aff survie+2 ; flag observe_feu
+* compatissant | Demander au vieil homme son nom, et comment il tient encore. -> t6_02 ; aff compassion+2 ; rel Aurel+20 allié "Aurel, prisonnier depuis trois cent douze nuits. Il t'a souri." ; flag memoire_aurel
+
+=== t6_02
+@lieu brasier_place
+@effets decouvre brasier_place
+@journal La première nuit | La ville brûle.
+?flag:evasion_force :: Les chaînes cèdent sous {capa}. Le garde n'a même pas le temps de crier. Tu remontes l'escalier quatre à quatre, et tu débouches dans la ville au moment exact où le feu commence.
+?flag:memoire_aurel :: Aurel parle toute l'heure qui reste. Le feu commence au Palais de Braise. Une femme l'allume, chaque soir. Personne ne l'a jamais vue de près. Personne ne s'est jamais approché assez sans mourir.
+?flag:observe_feu :: Tu observes par la lucarne. Le feu ne commence pas au hasard. Il part du Palais de Braise, sur la colline, et descend dans les rues comme une rivière, toujours par le même chemin.
+Le feu se répand. Les gens hurlent, courent, brûlent. Et pourtant, certains d'entre eux, tu le remarques, ne courent pas. Ils restent immobiles et regardent le feu venir, comme s'ils l'attendaient.
+* audacieux | Courir vers le Palais de Braise, à contre-courant du feu. -> t6_03 ; aff courage+2 ; test aff:courage>=18 / flag:observe_feu sinon t6_mort_feu ; flag palais_vu
+* compatissant | Sauver autant de gens que possible, même s'ils renaîtront demain. -> t6_03 ; aff compassion+3 ; flag sauve_brasier
+* rusé | Suivre ceux qui ne fuient pas. Pourquoi attendent-ils le feu ? -> t6_03 ; aff curiosite+3 ; flag suivi_immobiles
+* prudent | Te cacher dans les canaux et survivre à cette première nuit. -> t6_03 ; aff survie+2 ; decouvre brasier_canaux
+
+=== t6_mort_feu
+@lieu brasier_place
+@special mort
+Tu cours à contre-courant d'une rivière de feu. Tu es Maître. Le feu n'est qu'un feu.
+Ce n'est pas qu'un feu. C'est une Capacité, celle de quelque chose qui a bien plus de rang que toi, et elle te traverse comme si tu n'étais qu'une feuille de papier.
+Le matin, la ville renaît, neuve et propre. Toi, tu ne renais pas.
+[[Le Maître a péri.]]
+
+=== t6_03
+@lieu ?
+@journal La boucle | Tu as compris la nature de la boucle.
+Le matin revient. La ville est neuve. Les murs noircis sont blancs, les morts sont vivants, et toi, tu te réveilles enchaîné{|e} dans ton cachot, avec le souvenir de tout.
+?flag:suivi_immobiles :: Ceux qui ne fuyaient pas sont des citoyens qui ont compris : la Reine-Bûcher brûle la ville parce qu'elle refuse qu'elle meure. Il y a des siècles, une armée allait la prendre. Elle a préféré la brûler elle-même, avec tout le monde dedans. Et chaque soir, elle recommence, pour que personne ne puisse jamais la lui prendre.
+?flag:palais_vu :: Tu as vu le Palais de Braise. Au sommet, une femme couronnée de flammes, qui pleurait en allumant le feu.
+?flag:sauve_brasier :: Tu as sauvé une famille entière. Ce matin, ils sont vivants, comme tout le monde. Mais eux, tu le vois à leurs yeux, se souviennent de toi.
+Il faut briser la boucle. Pour ça, il faut que la ville meure vraiment, une fois, ou que la Reine accepte de la laisser mourir.
+* prudent | Passer plusieurs nuits à préparer ton plan. -> ~brasier>t6_04 ; aff survie+1 curiosite+1
+* audacieux | Y aller dès ce soir. -> t6_04 ; aff courage+2
+
+=== t6_04
+@lieu brasier_palais
+@effets decouvre brasier_palais
+@journal La Reine-Bûcher | Le cœur du Troisième Cauchemar.
+Le Palais de Braise est fait de pierres rouges qui ne refroidissent jamais. Au sommet, sur une terrasse ouverte au-dessus de la ville, une femme en robe de cendres tient une torche. Elle ne t'attaque pas. Elle te regarde arriver avec une infinie fatigue.
+[[La Reine-Bûcher. Diable Déchu.]]
+« Tu viens me prendre ma ville », dit-elle. « Comme les autres. Ils voulaient tous me la prendre. Je ne la donnerai à personne. Je préfère qu'elle brûle. »
+Derrière elle, le soleil se couche. Dans quelques instants, elle allumera le feu.
+?flag:memoire_aurel :: Aurel t'a dit son nom, celui d'avant. Elle s'appelait Ysmé. Personne ne l'a prononcé depuis des siècles.
+* compatissant | Lui dire que la ville peut mourir, et qu'elle peut la laisser partir. Prononcer son ancien nom. -> t6_05_paix ; aff compassion+3 curiosite+1 ; si flag:memoire_aurel ; flag exploit_cauchemar3
+* audacieux | L'affronter avant qu'elle n'allume le feu. -> t6_05_combat ; aff courage+3 ; test aff:courage>=22 / flag:exploit_cauchemar2 & aff:courage>=16 sinon t6_mort_reine
+* rusé | Éteindre la torche avec l'eau des canaux, avant qu'elle ne touche le palais. -> t6_05_eau ; aff ruse+2 curiosite+1 ; si flag:observe_feu / flag:sauve_brasier ; test aff:ruse>=16 / aff:curiosite>=18 sinon t6_mort_reine
+* cruel | Allumer le feu toi-même, et la jeter dedans. -> t6_05_flamme ; aff cruaute+3 ambition+1
+* prudent | Laisser la ville brûler une dernière fois, et tuer la Reine pendant qu'elle pleure. -> t6_05_combat ; aff survie+2 cruaute+1 ; test aff:survie>=18 / aff:cruaute>=14 sinon t6_mort_reine
+
+=== t6_mort_reine
+@lieu brasier_palais
+@special mort
+La Reine-Bûcher te regarde venir. Elle ne bouge pas. Elle abaisse simplement sa torche.
+Le feu qui jaillit n'est pas celui de la ville. C'est le sien, celui qu'elle garde depuis des siècles au fond de sa poitrine. Il te consume en un instant, toi, ton Aspect, ton nom.
+Le matin, la ville renaît. Pour la trois cent treizième fois.
+[[Le Maître a péri.]]
+
+=== t6_05_paix
+@lieu brasier_palais
+@journal Ysmé | Tu as convaincu la Reine de laisser mourir sa ville.
+« Ysmé », dis-tu.
+La torche tremble. La Reine te regarde comme si tu venais de la frapper. Personne n'a prononcé ce nom depuis que le premier feu a pris.
+Tu lui parles longtemps. De la ville qui a le droit de mourir. Des gens qui ont le droit de finir. D'elle, qui a le droit de se reposer. Elle pleure. Elle pleure sans flammes, pour la première fois.
+Puis elle pose la torche sur la pierre, et elle s'assoit, et la nuit tombe sans incendie. Au matin, la ville ne renaît pas. Elle est vieille, poussiéreuse, vide. Morte. Libre.
+[[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
+* compatissant | Écouter le Sort. -> t6_saint ; echo Ysmé (fragment) :: Un écho de cendres douces, qui garde la chaleur sans jamais brûler.
+
+=== t6_05_combat
+@lieu brasier_palais
+@journal Le combat de braise | Tu as abattu la Reine-Bûcher.
+Le combat embrase la terrasse. La Reine se bat comme une forêt en feu, et chaque coup que tu portes s'enfonce dans une chaleur qui te dévore les mains.
+{capa} te répond. Ton Aspect se tend, s'étire, se dépasse. Au moment où la torche s'abaisse vers la ville, ton coup atteint la Reine au cœur. Elle tombe à genoux. La torche roule sur la pierre et s'éteint.
+« Enfin », murmure-t-elle. Et elle se défait en cendres froides.
+[[Tu as vaincu un Diable Déchu : la Reine-Bûcher.]]
+[[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
+* audacieux | Écouter le Sort. -> t6_saint ; souvenir Torche Éteinte :: Une torche froide qui peut, une fois par jour, allumer un feu qu'aucune eau n'éteint.
+
+=== t6_05_eau
+@lieu brasier_palais
+@journal L'eau des canaux | Tu as éteint le feu avant qu'il ne prenne.
+Tu as passé des nuits entières dans les canaux. Tu sais où ils passent sous le palais. Tu as ouvert les vannes avant de monter.
+Au moment où la Reine abaisse la torche, l'eau jaillit des fontaines de la terrasse, des gouttières, des fissures. La torche s'éteint dans un sifflement. La Reine regarde sa main vide, incrédule.
+Sans le feu, elle n'est plus rien qu'une femme fatiguée. La nuit passe. Le feu ne vient pas. Au matin, la ville ne renaît pas, parce qu'elle n'est jamais morte. La boucle n'a plus de raison d'être.
+[[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
+* rusé | Écouter le Sort. -> t6_saint ; flag exploit_cauchemar3
+
+=== t6_05_flamme
+@lieu brasier_palais
+@journal La flamme volée | Tu as brûlé la Reine dans son propre feu.
+Tu lui arraches la torche. Tu l'abaisses toi-même. Le feu jaillit, comme chaque soir, mais cette fois c'est toi qui le tiens, et tu le diriges vers elle.
+La Reine-Bûcher brûle dans son propre feu. La ville brûle avec elle, une dernière fois, entièrement, sans personne pour la faire renaître. Au matin, il ne reste que des cendres et toi, debout au milieu, la torche à la main.
+[[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
+[[Le Sort a pris note de la manière.]]
+* cruel | Écouter le Sort. -> t6_saint ; souvenir Torche de la Reine-Bûcher :: Une torche qui brûle encore. Ce qu'elle allume ne s'éteint qu'en mourant. ; div Tu as brûlé la Cité Impériale et tous ses habitants pour briser la boucle.
+
+=== t6_saint
+@lieu ?
+@effets rang saint ; cauchemar+1
+@journal La Transcendance | Tu es devenu{|e} Saint{|e}.
+Le Cauchemar se retire, et quelque chose en toi ne se retire pas avec lui.
+[[Maître. Ton Troisième Cauchemar est accompli.]]
+[[Tu as Transcendé. Tu es désormais un{|e} Saint{|e}.]]
+[[Ton Aspect se transcende avec toi : {aspect}, rang Transcendant.]]
+[[Capacité Transcendante reçue : {capa}.]]
+{capa_desc}
+[[Ton Défaut, lui, demeure : {defaut}.]]
+Tu te réveilles sur la Plaine des Dieux Morts, au milieu de la bataille. Autour de toi, les combattants s'écartent sans comprendre pourquoi. Un Saint. Tu sens ta propre présence comme on sent la chaleur d'un feu : elle déforme l'air autour de toi.
+Il y a peut-être deux cents Saints dans tout le monde éveillé. Tu en fais partie.
+* audacieux | Te relever. -> a6_bataille
