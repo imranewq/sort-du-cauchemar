@@ -22,7 +22,9 @@ export const AMB = {
   academie:   { h: '#050913', b: '#1d2a40', part: 'neige', n: 60, ville: true, drone: { f: 50, cut: 450, bruit: 0.03 } },
   pluie:      { h: '#04060a', b: '#151b22', part: 'pluie', n: 210, ruines: true, drone: { f: 45, cut: 300, bruit: 0.06 } },
   ossuaire:   { h: '#020304', b: '#0b1012', part: 'brume', n: 34, drone: { f: 34, cut: 190, bruit: 0.025 } },
-  falaise:    { h: '#06080c', b: '#232a33', part: 'brume', n: 44, montagnes: true, drone: { f: 62, cut: 520, bruit: 0.05 } }
+  falaise:    { h: '#06080c', b: '#232a33', part: 'brume', n: 44, montagnes: true, drone: { f: 62, cut: 520, bruit: 0.05 } },
+  mine:       { h: '#030302', b: '#15130f', part: 'poussiere', n: 95, drone: { f: 37, cut: 170, bruit: 0.045 } },
+  lac_sel:    { h: '#020405', b: '#0c1418', part: 'brume', n: 24, vagues: true, drone: { f: 31, cut: 150, bruit: 0.05 } }
 };
 
 const cv = document.getElementById('fond');

@@ -54,7 +54,7 @@ Nephis t'attend au sommet d'un os de dieu, au-dessus de la plaine encore fumante
 @journal Le marché | Un Souverain t'a reçu{|e} en secret.
 ?flag:camp_valor / flag:faction_valor :: C'est le Souverain de Valor qui accepte de te recevoir, dans une salle d'armes vide, à minuit. Tu ne vois pas son visage : seulement une armure, et une présence si lourde que tes genoux plient.
 ?!flag:camp_valor & !flag:faction_valor :: C'est la Souveraine de Song qui accepte de te recevoir, dans un jardin de racines au cœur de son Domaine. Tu ne vois pas son visage : seulement un trône vivant, et une présence qui te fait oublier ton propre nom.
-« Tu es dangereux{|se} », dit la présence. « Les dangereux ont deux destins : servir ou disparaître. Lequel veux-tu ? »
+« Tu es dangereu{x|se} », dit la présence. « Les dangereux ont deux destins : servir ou disparaître. Lequel veux-tu ? »
 * cruel | Servir, et grimper. Un jour, tu prendras sa place. -> ~sommet*2>a7_assassin ; aff ambition+3 cruaute+1 ; flag pacte_souverain
 * rusé | Servir en apparence, et préparer sa chute. -> ~sommet*2>a7_assassin ; aff ruse+3 ; flag pacte_souverain ; flag double_souverain ; compte mensonge+1
 * audacieux | « Ni l'un ni l'autre. » -> ~sommet*2>a7_assassin ; aff courage+3 ; flag defi_souverain

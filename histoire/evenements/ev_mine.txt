@@ -1,0 +1,148 @@
+# =====================================================================
+# RÉSERVE « mine » : entre deux postes, dans le noir
+# 8 tirés par partie (3 + 3 + 2). Ambiance : soif, noir, sel, chant.
+# =====================================================================
+
+=== ev_mine_goutte
+@pool mine
+@lieu mine_galerie
+@journal La goutte | De l'eau qui ne goûtait pas le sel.
+Dans une galerie abandonnée, en allant chercher des blocs, tu sens quelque chose tomber sur ta nuque. Une goutte. Puis une autre. Tu lèves la main dans le noir et tu la tends, paume ouverte, sous l'endroit d'où elles tombent.
+Tu lèches ta paume. L'eau n'a pas le goût du sel. Elle a le goût de la pierre, de la terre, de quelque chose de vivant.
+Une goutte toutes les dix respirations. Pas de quoi boire. De quoi savoir.
+Derrière toi, dans la galerie principale, la rangée chante. On va remarquer que ta note manque.
+* audacieux | Rester, compter les gouttes, et tâter le plafond pour savoir d'où elle vient. -> @retour ; aff curiosite+2 courage+1 ; flag mine_sait_source ; flag ev_mine_goutte_suivie
+* compatissant | Revenir chercher Jory, ou quelqu'un, pour qu'il boive aussi. -> @retour ; aff compassion+2 ; flag ev_mine_goutte_partagee
+* prudent | Boire trois gouttes, et rejoindre la rangée avant qu'on te cherche. -> @retour ; aff survie+2
+
+=== ev_mine_rat
+@pool mine
+@lieu mine_galerie
+@journal Le rat blanc | Il voyait mieux que toi dans le noir.
+Quelque chose te frôle la main. Petit, chaud, rapide. Un rat. Tu l'attrapes par réflexe, et il se débat dans ton poing, avec des griffes minuscules et un cœur qui bat comme un tambour.
+Il est aveugle, comme vous tous. Né dans la mine, sans doute. Son poil est poisseux de sel. Il ne mord pas. Il attend.
+Tu as faim. Il y a de la viande, dans ta main. Pas beaucoup. Assez.
+Ou tu pourrais le lâcher, et l'écouter partir. Les rats savent toujours où il y a de l'eau, et où il y a de l'air.
+* cruel | Le manger. Cru, dans le noir, sans y penser. -> @retour ; aff survie+2 cruaute+1 ; compte cruaute+1
+* rusé | Lui attacher un fil de ta chemise à la patte, et le suivre quand il se sauve. -> @retour ; aff ruse+2 curiosite+1 ; flag ev_mine_rat_suivi ; flag mine_sait_source
+* compatissant | Le garder contre toi, dans ta chemise. Il a chaud. Toi aussi, un peu. -> @retour ; aff compassion+2 ; flag ev_mine_rat_garde ; echo Rat des galeries (fragment) :: L'écho d'un petit rat blanc et aveugle. Il trouve toujours l'air et l'eau, et il te montre le chemin.
+
+=== ev_mine_silence
+@pool mine
+@lieu mine_galerie
+@journal L'homme qui ne chantait plus | Le sel lui montait aux genoux.
+Pendant une pause, tu trébuches sur quelqu'un. Un homme, assis contre le mur, les jambes allongées. Tu t'excuses. Il ne répond pas.
+Tu le touches. Ses jambes sont froides, dures, blanches jusqu'aux genoux. Le sel monte. Il est vivant : son cœur bat sous ta main. Mais il ne chante plus. Il a décidé, tu le comprends, de ne plus chanter.
+Il respire lentement. Il attend que ça monte.
+« Laisse », souffle-t-il. Sa voix est un grattement. « J'ai fini. »
+* compatissant | Chanter pour lui, ta note, puis la sienne, jusqu'à ce qu'il chante avec toi. -> @retour ; aff compassion+2 loyaute+1 ; flag ev_mine_homme_sauve ; compte epargne+1
+* audacieux | Le secouer, le gifler, le relever de force. Personne ne finit tant que tu es là. -> @retour ; aff courage+2 ; flag ev_mine_homme_releve
+* prudent | Le laisser. C'est son choix. Il a le droit. -> @retour ; aff survie+1 ; compte solitude+1
+
+=== ev_mine_garde
+@pool mine
+@lieu mine_puits
+@journal Le garde qui avait soif d'autre chose | Fenn proposait de l'eau.
+Au bord du puits, un jeune garde fait sa ronde. Il s'appelle Fenn, il a ton âge, peut-être, et il a l'air aussi perdu que toi. Il porte une gourde à la ceinture. Pleine. Tu l'entends clapoter à chaque pas.
+Il s'arrête devant toi. Il chuchote. « J'ai de l'eau. Une gourde par jour, si tu veux. » Il hésite. « Il me faut des noms. Ceux qui parlent de révolte. Le porion paie. Moi, je partage. »
+Il te tend la gourde. Tu sens son poids. Tu sens ta langue collée à ton palais.
+* cruel | Prendre la gourde, et lui donner un nom. -> @retour ; aff cruaute+2 survie+2 ; compte trahison+1 ; flag ev_mine_mouchard ; rel Fenn+10 allié "Un jeune garde. Tu lui vends des noms contre de l'eau."
+* rusé | Prendre la gourde, et lui donner un faux nom, celui d'un Figé. -> @retour ; aff ruse+2 survie+1 ; compte mensonge+1 ; flag ev_mine_faux_nom ; rel Fenn+5 "Un jeune garde. Il t'achète des noms, des faux."
+* audacieux | Lui demander pourquoi il est garde, s'il a soif d'autre chose que d'eau. -> @retour ; aff courage+1 compassion+1 ; flag ev_mine_fenn_doute ; rel Fenn+5 "Un jeune garde. Il n'a pas su te répondre."
+* prudent | Refuser, et retourner au travail. -> @retour ; aff survie+1 loyaute+1
+
+=== ev_mine_lanterne
+@pool mine
+@lieu mine_galerie
+@journal La lanterne volée | La lumière montrait des visages.
+Quelqu'un a volé une lanterne au porion. Elle passe de main en main dans la cage, allumée, et pour la première fois depuis des jours, vous vous voyez. Des visages creusés, blancs de sel, des yeux qui pleurent de lumière.
+La lanterne arrive dans tes mains. Tu la lèves vers le mur. Le mur est plein de visages. Des Figés, des dizaines, pris dans le sel à toutes les hauteurs, les uns contre les autres. Certains ont les yeux ouverts. Certains sourient.
+Le porion crie, au loin. Il cherche sa lanterne.
+* audacieux | Garder la lanterne, et l'emporter dans une galerie vide pour la cacher. Elle servira. -> @retour ; aff courage+1 ruse+1 ; flag ev_mine_lanterne_cachee ; souvenir Lanterne du porion :: Une lanterne de mineur, cabossée, avec un fond d'huile. Elle ne s'éteint pas dans les courants d'air.
+* compatissant | La tenir encore un moment, pour que chacun puisse voir le visage des autres. -> @retour ; aff compassion+2 ; flag ev_mine_visages
+* prudent | L'éteindre, et la rouler vers la grille. Qu'il la retrouve, et qu'il ne cherche plus. -> @retour ; aff survie+2
+
+=== ev_mine_eau_vol
+@pool mine
+@lieu mine_cage
+@combat
+@journal L'outre volée | Le Grand Mathurin a pris l'eau de la rangée.
+Dans la cage, un bruit de lutte. Puis un rire gras. Le Grand Mathurin, un esclave énorme qui a gardé de la chair sur les os on ne sait comment, a arraché l'outre d'eau de la rangée. Il boit. À longues gorgées. Toute la rangée l'entend boire, dans le noir, et personne ne bouge.
+Il a un pic à la main. Il a tué un homme, l'année dernière, pour une ration de pain.
+L'outre se vide. Dans trois gorgées, il n'y aura plus rien pour personne.
+* audacieux | Lui sauter dessus et lui arracher l'outre. -> ev_mine_eau_fin ; aff courage+2 ; compte affront+1 ; flag ev_mine_mathurin_attaque ; test aff:courage>=6 / aff:cruaute>=6 sinon ev_mine_eau_blesse
+* rusé | Lui chuchoter que le porion arrive, avec la lanterne. Qu'il lâche l'outre avant d'être pris. -> ev_mine_eau_fin ; aff ruse+2 ; compte mensonge+1 ; flag ev_mine_mathurin_ruse ; test aff:ruse>=6 sinon ev_mine_eau_blesse
+* compatissant | Commencer le chant. Que toute la rangée chante, très fort, jusqu'à ce qu'il ait honte. -> ev_mine_eau_fin ; aff loyaute+2 compassion+1 ; flag ev_mine_mathurin_chant ; test aff:loyaute>=5 / aff:compassion>=9 sinon ev_mine_eau_blesse
+* prudent | Ne rien faire. Il a un pic. -> @retour ; aff survie+1 ; compte recul+1 ; compte peur+1
+
+=== ev_mine_eau_fin
+@lieu mine_cage
+@journal L'eau rendue | La rangée a bu.
+?flag:ev_mine_mathurin_attaque :: Tu fonces dans le noir, guidé{|e} par le bruit de sa gorge. Ton épaule le frappe au ventre. L'outre tombe. Il lève son pic, et trois mains, sorties du noir, le lui arrachent. Il recule, contre la grille, en soufflant.
+?flag:ev_mine_mathurin_ruse :: « Le porion », souffles-tu. « Avec la lanterne. Il compte les outres. » Mathurin lâche l'outre comme si elle brûlait. Il retourne dans son coin. Quand la lumière ne vient pas, il comprend, et il gronde. Mais l'outre est déjà ailleurs.
+?flag:ev_mine_mathurin_chant :: Tu chantes. Fort. La rangée reprend. Le chant monte autour de Mathurin, de partout, quarante voix qui le cernent dans le noir. Il arrête de boire. Il repose l'outre. Il ne dit rien, mais il ne boit plus.
+L'outre fait le tour. Trois gorgées chacun, comptées en chantant. Il en reste pour toute la rangée. À peine.
+* prudent | Boire tes trois gorgées. -> @retour ; aff survie+1 loyaute+1 ; flag ev_mine_eau_rendue
+
+=== ev_mine_eau_blesse
+@lieu mine_cage
+@journal Le pic de Mathurin | Il t'a frappé{|e}.
+@effets blessure pic_epaule Coup de pic à l'épaule :: Le pic de Mathurin t'a ouvert l'épaule. Le sel y entre à chaque bloc que tu portes, et ça brûle comme le premier jour.
+Il t'entend venir. Le pic part dans le noir, à l'aveugle, et il te trouve. Une douleur énorme dans l'épaule. Tu tombes sur le sel. Le sel entre dans la plaie.
+Mathurin finit l'outre. Il la jette vide sur toi. Puis il retourne dans son coin, sans un mot.
+La rangée n'a pas bu, ce poste. Personne ne te le reproche. Quelqu'un, dans le noir, presse un chiffon contre ton épaule et chante ta note à ta place.
+* prudent | Serrer les dents. -> @retour ; aff survie+2
+
+=== ev_mine_berceuse
+@pool mine
+@lieu mine_cage
+@journal La berceuse | Un enfant est né dans la mine.
+Au fond de la cage, une femme chante une berceuse. Pas le chant des mineurs : une vraie berceuse, douce, avec des paroles, sur un oiseau qui rentre au nid. Dans ses bras, quelque chose de minuscule gémit.
+Un enfant. Né dans la mine, il y a trois jours. Il n'a jamais vu la lumière. Il ne la verra peut-être jamais.
+La femme s'appelle Liesse. Elle te sent approcher, et elle tend l'enfant vers toi, dans le noir. « Tiens-le », dit-elle. « J'ai besoin de dormir. Juste un peu. Chante-lui quelque chose. N'importe quoi. Il faut qu'il entende une voix, tout le temps, sinon… »
+Elle ne finit pas. Tout le monde sait.
+* compatissant | Le prendre, et lui chanter la berceuse de l'oiseau jusqu'à ce qu'elle se réveille. -> @retour ; aff compassion+2 loyaute+1 ; flag ev_mine_enfant ; rel Liesse+15 allié "Une mère de la cage. Tu as veillé son enfant."
+* prudent | Le prendre, et lui chanter ta note, seulement ta note, encore et encore. -> @retour ; aff survie+1 compassion+1 ; flag ev_mine_enfant
+* rusé | Refuser. Un enfant qui pleure, c'est le porion, le fouet, et toute la rangée privée d'eau. -> @retour ; aff survie+1 ruse+1 ; compte solitude+1
+
+=== ev_mine_jeton
+@pool mine
+@condpool !flag:mine_regard_hargast & !flag:mine_attend_tirage & !flag:mine_remplace_jory & !flag:mine_defie_orbec & !flag:mine_donne_nom
+@lieu mine_porion
+@journal Les jetons de sel | Le sac de la Dîme était posé sur une table.
+En portant des blocs vers la loge du porion, tu passes devant une table de sel. Dessus, un sac de toile, ouvert. Dedans, des jetons de sel gravés, un par esclave. Les noms de la Dîme, prêts pour le tirage.
+Le porion n'est pas là. Il chante, loin, dans une autre galerie, sa voix rauque de contremaître.
+Tes doigts trouvent ton jeton. Tu reconnais la lettre gravée, celle de ta marque. Tu trouves aussi celui de Jory : un petit jeton, mal gravé, avec un J de travers.
+* rusé | Prendre ton jeton et le cacher. Un nom qui n'est pas dans le sac ne peut pas sortir. -> @retour ; aff ruse+2 survie+1 ; flag ev_mine_jeton_cache
+* compatissant | Prendre celui de Jory. -> @retour ; aff compassion+2 ; flag ev_mine_jeton_jory
+* cruel | Graver ta marque sur un deuxième jeton, celui de quelqu'un d'autre, et cacher le tien. -> @retour ; aff cruaute+2 ruse+1 ; compte trahison+1 ; flag ev_mine_jeton_echange
+* prudent | Ne toucher à rien. Le porion compte tout. -> @retour ; aff survie+1
+
+=== ev_mine_bastien
+@pool mine
+@lieu mine_cage
+@journal Lire le sel | Bastien t'a appris à lire avec les doigts.
+Pendant une pause, Bastien prend ta main et la pose sur le mur. « Ferme les yeux », dit-il. Ils sont déjà fermés. Il rit. « Je sais. C'est pour la tête, pas pour les yeux. »
+Il guide tes doigts sur le sel. Des creux, des bosses, des lignes. Au début, rien. Puis, peu à peu, une forme. Une vague. Un poisson. Une main. « Les Anciens », souffle-t-il. « Ils écrivaient avec leurs mains. Il y en a partout, sous la poussière, pour qui sait toucher. »
+Il guide ta main plus bas. Une ligne qui descend, qui serpente, qui s'arrête contre un trait plus large. « Ça, c'est l'eau qui court. Et ça, c'est un mur. Quelqu'un a mis un mur devant l'eau. »
+* audacieux | Lui demander où mène cette ligne, dans la vraie mine. -> @retour ; aff curiosite+2 ; flag mine_sait_source ; rel Bastien+10 allié "Le vieil aveugle de la cage. Il t'a appris à lire le sel."
+* compatissant | Lui demander de te lire, à son tour : ce que ses doigts savent de ton visage. -> @retour ; aff compassion+2 ; rel Bastien+10 allié "Le vieil aveugle de la cage. Il t'a appris à lire le sel."
+* prudent | Lire le mur jusqu'à la fin de la pause, en silence, pour apprendre. -> @retour ; aff survie+1 curiosite+1 ; flag mine_apprend_chemin
+
+=== ev_mine_fige_parle
+@pool mine
+@lieu mine_galerie
+@journal Le Figé qui chuchotait | Il n'était pas encore tout à fait pris.
+Dans une galerie basse, en posant la main sur le mur, tu sens un visage. Un Figé, comme les autres. Mais celui-là est tiède. Et sa bouche, sous tes doigts, bouge.
+Il chuchote. Un souffle, à peine. « … pas fini… la jambe… dégage-moi… »
+Le sel le recouvre presque entièrement. Il reste une bouche, une narine, un bout de joue. Le reste est dans le mur. Pour le sortir, il faudrait des heures de pic, à côté de la rangée qui chante, et le porion qui compte les blocs.
+* audacieux | Prendre ton pic, et creuser. Maintenant. -> @retour ; aff courage+2 compassion+1 ; flag ev_mine_fige_creuse ; test aff:courage>=5 / aff:compassion>=9 sinon ev_mine_fige_trop_tard
+* compatissant | Rester avec lui, et lui chanter sa note jusqu'à ce que sa bouche se ferme. -> @retour ; aff compassion+2 loyaute+1 ; flag ev_mine_fige_accompagne
+* prudent | Retirer ta main. Il est déjà dans le mur. -> @retour ; aff survie+2 ; compte solitude+1
+
+=== ev_mine_fige_trop_tard
+@lieu mine_galerie
+@journal Trop tard | Le sel l'a pris pendant que tu creusais.
+Tu creuses. Le sel vole. Tu dégages une épaule, un bras, une main qui serre la tienne. Puis le porion arrive, avec sa lanterne et son fouet, et il voit les blocs qui ne sont pas à la pile.
+Le fouet tombe. Une fois, deux fois. Tu lâches le pic. Quand tu le reprends, la main que tu tenais ne serre plus. La bouche ne chuchote plus. Le sel a fini pendant que tu recevais les coups.
+* prudent | Retourner à la rangée. -> @retour ; aff survie+1 ; blessure fouet_bras Bras fouettés :: Deux coups de fouet sur les avant-bras, levés pour protéger ton visage. Le sel y est entré.

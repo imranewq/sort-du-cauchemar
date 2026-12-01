@@ -64,6 +64,13 @@ export const LIEUX = {
   clo_falaise:    { nom: "L'Escalier de la Falaise", monde: 'cauchemar1', groupe: 'cloches', amb: 'falaise', x: 330, y: 260 },
   clo_grottes:    { nom: 'Les Grottes des Battants', monde: 'cauchemar1', groupe: 'cloches', amb: 'ossuaire', x: 330, y: 120 },
   clo_clocher:    { nom: 'Le Clocher de la Cloche Mère', monde: 'cauchemar1', groupe: 'cloches', amb: 'temple', x: 200, y: 60 },
+  // Premier Cauchemar : la Mine des Chanteurs
+  mine_cage:      { nom: 'La Cage des Esclaves', monde: 'cauchemar1', groupe: 'mine', amb: 'mine', x: 90, y: 110 },
+  mine_galerie:   { nom: 'Les Galeries Blanches', monde: 'cauchemar1', groupe: 'mine', amb: 'mine', x: 190, y: 160 },
+  mine_puits:     { nom: 'Le Puits du Treuil', monde: 'cauchemar1', groupe: 'mine', amb: 'mine', x: 200, y: 50 },
+  mine_porion:    { nom: 'La Loge du Porion', monde: 'cauchemar1', groupe: 'mine', amb: 'interieur', x: 300, y: 100 },
+  mine_anciennes: { nom: 'Les Galeries des Anciens', monde: 'cauchemar1', groupe: 'mine', amb: 'mine', x: 80, y: 230 },
+  mine_lac:       { nom: 'Le Lac de Saumure', monde: 'cauchemar1', groupe: 'mine', amb: 'lac_sel', x: 230, y: 270 },
   // Royaume des Rêves
   rivage_oublie:  { nom: 'Le Rivage Oublié', monde: 'reves', amb: 'mer_noire', x: 90, y: 215 },
   labyrinthe:     { nom: 'Le Labyrinthe de Corail', monde: 'reves', amb: 'brume', x: 140, y: 170 },

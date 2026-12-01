@@ -23,7 +23,7 @@ Un soir, sur un toit des Périphéries, Sunny te demande si tu regrettes quelque
 Tu rentres dans ton Domaine et tu fais ce que personne n'avait fait avant toi : tu expliques. À tout le monde. Ce qu'est le Sort, ce qu'est la chaîne, pourquoi les Cauchemars existent.
 La vérité change tout. Les Éveillés ne sont plus des armes. Ce sont des gardiens. Les Dormeurs ne sont plus des victimes. Ce sont des recrues. Ça ne rend pas les Cauchemars moins cruels. Ça leur donne un sens.
 Ton Domaine devient le cœur d'un nouveau monde. Pas un empire. Un refuge qui a grandi.
-Des années plus tard, un{|e} jeune Dormeur{|euse} des Périphéries arrive à ta porte, fiévreux{|se}, terrifié{|e}. Tu lui dis ce que personne ne t'avait dit à son âge : « Tu n'es pas seul{|e}. » Et tu le penses.
+Des années plus tard, un{|e} jeune Dormeur{|euse} des Périphéries arrive à ta porte, fiévreu{x|se}, terrifié{|e}. Tu lui dis ce que personne ne t'avait dit à son âge : « Tu n'es pas seul{|e}. » Et tu le penses.
 
 === e8_empereur
 @lieu concile

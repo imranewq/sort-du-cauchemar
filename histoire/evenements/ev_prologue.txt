@@ -117,7 +117,7 @@ Corso t'attend à la sortie. Quand il voit que tu reviens les mains vides, son v
 @lieu peripherie
 @journal La morsure | La bête t'a mordu{|e} avant que tu passes la grille.
 @effets blessure morsure_mollet Morsure au mollet :: Une morsure profonde, qui brûle et ne saigne presque pas. Ta jambe te porte mal.
-Tu n'as pas été assez rapide{|e}, ou pas assez fort{|e}. Les dents se referment sur ton mollet. La douleur est blanche, totale. Tu frappes au hasard, tu hurles, tu sens la barre rencontrer quelque chose de mou, et la mâchoire te lâche.
+Tu n'as pas été assez rapide, ou pas assez fort{|e}. Les dents se referment sur ton mollet. La douleur est blanche, totale. Tu frappes au hasard, tu hurles, tu sens la barre rencontrer quelque chose de mou, et la mâchoire te lâche.
 Tu te traînes dans le tunnel. Derrière toi, la bête ne suit pas. Elle a trouvé le sac déchiré du contact de Corso, et ce qu'il y avait à côté du sac.
 Corso te regarde sortir en boitant. Il te donne tes trois rations sans un mot, puis il crache par terre. « Fais soigner ça », dit-il. « Les morsures de là-bas, ça pourrit. »
 * prudent | Rentrer en serrant les dents. -> @retour ; aff survie+2

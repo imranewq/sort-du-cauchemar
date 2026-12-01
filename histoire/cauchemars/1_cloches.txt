@@ -161,7 +161,7 @@ La voix du Sort, au réveil, n'a rien dit d'autre. Elle n'avait pas besoin.
 @lieu clo_cellule
 @journal Le froid du couloir | La brume t'a touché{|e}.
 @effets blessure oreille_gelee Oreille gelée :: La brume de l'Écoutant a frôlé ton visage. Ton oreille gauche n'entend plus qu'un sifflement aigu, continu, qui ne s'arrête jamais.
-Tu n'as pas été assez rapide{|e}, ou assez silencieux{|se}. La brume passe sous ta porte. Elle te touche le visage, comme une main mouillée qui chercherait à reconnaître quelqu'un dans le noir.
+Tu n'as pas été assez rapide, ou assez silencieu{x|se}. La brume passe sous ta porte. Elle te touche le visage, comme une main mouillée qui chercherait à reconnaître quelqu'un dans le noir.
 Elle est froide. Pas le froid de l'hiver : le froid d'un endroit où il n'y a jamais rien eu. Ton oreille gauche brûle, puis se tait. Puis un sifflement s'installe dedans, aigu, continu, et le reste du monde devient plus lointain de ce côté-là.
 La brume hésite. Tu n'as pas parlé. Tu n'as fait que respirer, trop fort. Elle cherche encore, longtemps, puis elle se retire, déçue, et va chercher plus loin quelqu'un qui aura moins de chance que toi.
 Au matin, il y a une croix de charbon de plus dans le couloir. Et dans ton oreille gauche, un sifflement qui ne partira pas.

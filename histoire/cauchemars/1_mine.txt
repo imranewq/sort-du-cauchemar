@@ -1,0 +1,772 @@
+# =====================================================================
+# PREMIER CAUCHEMAR E : LA MINE DES CHANTEURS
+# Une mine de sel sans lumière, des esclaves qui chantent pour rester
+# vivants, et le Lac de Saumure qui monte au fond.
+# Rôle : esclave du sel. Épreuve : revoir le jour. Quatre « postes ».
+# Ceux qui se taisent et s'arrêtent sont pris par le sel (les Figés).
+# Réserve d'événements : « mine ».
+# Secret : la source d'eau douce murée par le premier maître (secret_mine).
+# Fin définitive : « Le Pilier de Sel » (le héros reste).
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# PREMIER POSTE
+# ---------------------------------------------------------------------
+
+=== mine_01
+@lieu mine_cage
+@acte acte1
+@effets decouvre mine_cage ; flag cauchemar_mine
+@journal La Mine des Chanteurs | Le Sort t'a jeté{|e} dans une mine de sel, enchaîné{|e}, dans le noir.
+Le noir.
+Pas l'obscurité d'une chambre, où les yeux finissent par trouver une forme. Le noir complet, épais, sans fond, comme si on t'avait cousu les paupières de l'intérieur. Tu ouvres les yeux, tu les fermes : c'est pareil. Tu agites ta main devant ton visage. Rien.
+L'air a un goût. Salé, sec, qui râpe la gorge. Tes lèvres sont craquelées. Ta langue colle à ton palais. Tu as soif comme tu n'as jamais eu soif.
+Et quelque part dans le noir, des gens chantent.
+---
+Un chant lent, grave, à plusieurs voix, qui monte et descend comme une respiration. Pas de paroles, ou des paroles usées jusqu'à n'être plus que des sons. Une voix de femme, devant, mène. D'autres répondent, une à une, de tous les côtés. Chaque voix chante sa note, une fois, puis se tait, comme on répond à l'appel.
+Tu bouges. Un bruit de fer. Ta cheville est prise dans un anneau, et l'anneau est relié à une chaîne, et la chaîne à quelque chose de lourd. Ton corps n'est pas le tien : il est sec, nerveux, couvert de croûtes, avec sur l'épaule une brûlure ancienne en forme de lettre que tes doigts déchiffrent à l'aveugle. Un M. Une marque de propriétaire.
+[[Bienvenue dans ton Premier Cauchemar, candidat.]]
+[[Ton rôle : esclave du sel, dans la Mine des Chanteurs.]]
+[[Ton épreuve : revoir le jour.]]
+---
+Le chant arrive vers toi. La voix de femme s'est tue ; maintenant, quelqu'un à ta gauche chante sa note, puis quelqu'un plus loin, puis le silence. Un silence qui attend. Qui t'attend, toi.
+Une main trouve ton bras dans le noir. Une main d'enfant, maigre, aux ongles cassés. Une voix chuchote, tout près, pressée :
+« Chante. Ta note. N'importe laquelle. Sinon elle croit que t'es mort, et on te laisse. »
+Le silence s'étire. Quelque part, une autre voix, une voix d'homme, plus dure, plus proche d'une lanterne que d'un chant, grogne : « Il en manque un. Le nouveau. »
+Tu sens le sel sous ta paume, partout. Le sol est du sel. Les murs sont du sel. Et dans ce sel, très faiblement, quelque chose de froid semble se tourner vers le silence que tu laisses.
+* audacieux | Chanter ta note, fort, la première qui vient. -> mine_02 ; aff courage+2 ; flag mine_chante_fort
+* prudent | Chanter, doucement, en imitant la note de la voix à ta gauche. -> mine_02 ; aff survie+2 ; flag mine_chante_doux
+* compatissant | Chanter, et serrer la petite main qui t'a prévenu{|e}. -> mine_02 ; aff compassion+2 ; flag mine_main_jory ; rel Jory+10 allié "Un garçon de quatorze ans, esclave du sel. Il t'a appris à chanter ta note."
+* rusé | Ne pas chanter tout de suite, pour écouter qui répond et d'où. -> mine_02 ; aff ruse+2 curiosite+1 ; flag mine_ecoute_noir ; compte peur+1
+
+=== mine_02
+@lieu mine_galerie
+@effets decouvre mine_galerie
+@journal Le poste | Porter le sel, et la soif.
+?flag:mine_chante_fort :: Ta note sort, rauque, cassée par la soif, beaucoup trop forte. Un rire passe dans le noir, quelque part, et quelqu'un reprend ta note en écho, pour la corriger. Le chant continue.
+?flag:mine_chante_doux :: Tu chantes la note de ton voisin, plus bas. Une voix de femme, devant, répète la même note, juste après toi, comme pour dire : vu. Entendu. Vivant{|e}.
+?flag:mine_main_jory :: La petite main serre la tienne en retour, très fort, pendant que tu chantes. Puis elle te lâche, et la voix d'enfant chante sa note à son tour, aiguë, fausse, tremblante.
+?flag:mine_ecoute_noir :: Tu écoutes. Une dizaine de voix devant, une vingtaine derrière. Une lanterne, quelque part, qui grince sur un crochet. Et dans ton silence, très près, le sel qui craque, comme une glace qui se fend. Tu chantes, enfin, la gorge serrée. Le craquement s'arrête.
+Une lumière s'allume, loin, jaune, qui fait mal aux yeux comme un coup. Une lanterne, au bout d'une perche, tenue par un homme massif, en tablier de cuir, un fouet enroulé autour du bras. Le porion.
+Dans sa lumière, tu vois enfin. Une galerie basse, taillée dans un sel gris et blanc qui scintille par endroits comme du sucre. Une trentaine de silhouettes enchaînées deux par deux, maigres, couvertes de croûtes blanches, les yeux plissés. Des pics. Des paniers. Des blocs de sel taillés, empilés le long du mur.
+---
+« Poste ! » crie le porion. Sa voix rebondit sur le sel. « Cent blocs avant l'eau. Les traînards boivent pas. »
+La lanterne repart. Le noir revient. Et le travail commence.
+Tu apprends vite. Le pic contre la paroi, dix coups, vingt, jusqu'à ce qu'un bloc se détache. Le soulever. Le porter, à l'aveugle, en suivant la chaîne de celui qui marche devant toi, jusqu'à la pile, cinquante pas plus loin. Revenir. Recommencer. Et chanter, toutes les cent respirations, ta note, pour dire que tu vis encore.
+Le sel entre partout. Dans les coupures de tes mains, où il brûle. Dans tes yeux. Dans ta bouche, où il assèche ce qui restait de salive.
+---
+Au bout d'un temps qui n'a pas de mesure, l'eau arrive. Une outre de cuir passe de main en main, dans le noir. Chacun a droit à trois gorgées. On compte à voix haute, en chantant : une, deux, trois.
+Devant toi, une femme âgée tousse. Elle boit trois gorgées. Puis une quatrième, en tremblant, très vite.
+Dans le noir, quelqu'un l'a entendue. La voix du porion, loin : « Qui a bu quatre ? »
+Personne ne répond. La femme te tend l'outre. Ses mains tremblent si fort qu'une goutte tombe sur ton poignet.
+* compatissant | Boire une seule gorgée, et dire : « Moi. J'ai bu quatre. » -> mine_03 ; aff compassion+2 courage+1 ; flag mine_couvre_vieille ; compte mensonge+1 ; blessure fouet_dos Dos fouetté :: Trois coups de fouet du porion, en travers des omoplates. Le sel y entre à chaque fois que tu portes un bloc.
+* prudent | Boire tes trois gorgées, et te taire. -> mine_03 ; aff survie+2 ; flag mine_boit_trois
+* cruel | Dire au porion que c'est la vieille. Il y aura plus d'eau pour les autres. -> mine_03 ; aff cruaute+2 survie+1 ; flag mine_denonce_vieille ; compte trahison+1
+* rusé | Boire deux gorgées, et laisser la troisième à la vieille, sans rien dire. -> mine_03 ; aff ruse+1 compassion+1 ; flag mine_partage_eau
+
+=== mine_03
+@lieu mine_galerie
+@journal Nadeje et les Figés | La femme qui mène le chant t'a montré pourquoi on chante.
+?flag:mine_couvre_vieille :: La lanterne revient, le fouet aussi. Trois coups, en travers du dos. Le sel entre dans les plaies. Tu ne cries pas, ou à peine. Quand la lumière repart, quelqu'un, dans le noir, chante ta note à ta place, pour que tu puisses reprendre ton souffle.
+?flag:mine_boit_trois :: Le porion attend. Personne ne parle. Il hausse les épaules, et toute la rangée perd l'eau du prochain poste. La vieille femme pleure sans bruit, à côté de toi, jusqu'au chant suivant.
+?flag:mine_denonce_vieille :: Le porion arrive avec sa lanterne. La vieille femme le regarde, puis te regarde. Il la détache de la chaîne et l'emmène. Personne ne te dit rien. Personne ne chante ta note quand tu oublies la tienne, au poste suivant.
+?flag:mine_partage_eau :: Tu passes l'outre à la vieille, avec une gorgée de reste dedans. Elle la boit. Le porion n'entend rien. Elle te touche la main, dans le noir, et cette main est si sèche qu'on dirait du papier.
+Plus tard, pendant une pause où personne ne parle, la voix de femme qui mène le chant vient s'asseoir à côté de toi. Tu ne la vois pas. Tu sens son épaule contre la tienne, osseuse, et son odeur de sel et de sueur.
+« Nadeje », dit-elle. « Je suis la Voix. Je commence le chant, je le finis, et entre les deux, je compte. Ce poste, j'en ai compté trente et un. Hier, trente-trois. »
+---
+« Où sont les deux autres ? »
+Elle prend ta main et la pose sur le mur. Sous tes doigts, le sel. Puis quelque chose d'autre. Une forme. Un front, un nez, une bouche ouverte. Un visage, pris dans le sel, à moitié sorti de la paroi, lisse et froid comme une statue.
+Tu retires ta main d'un coup. Nadeje la reprend, et la remet, doucement.
+« Les Figés. Le sel prend ceux qui s'arrêtent. Ceux qui se taisent trop longtemps, qui dorment seuls, qui oublient de chanter. Il les recouvre, une couche par heure. Au bout d'un jour, ils sont dans le mur. » Elle te fait toucher une épaule, plus loin, puis une main tendue, puis une autre. « Celle-là, c'était ma sœur. »
+---
+Un garçon s'est glissé de l'autre côté de toi. Tu reconnais sa petite main. « Jory », chuchote-t-il. « Je chante faux. Nadeje dit que c'est pas grave. Le sel, il s'en fiche que ce soit faux. Il veut juste qu'on se taise. »
+Nadeje rit, un petit rire sec. Puis elle redevient sérieuse. « Dans trois postes, c'est la Dîme. Tu sais ce que c'est ? »
+Tu ne sais pas. Jory se serre contre toi.
+* audacieux | Lui demander ce qu'est la Dîme. -> mine_03b ; aff curiosite+2 courage+1 ; flag mine_question_dime
+* compatissant | Poser ta main sur le visage de la sœur de Nadeje, et lui dire son nom, si elle veut te le donner. -> mine_03b ; aff compassion+2 ; flag mine_soeur_nadeje ; rel Nadeje+15 allié "La Voix. Elle mène le chant des esclaves du sel."
+* rusé | Lui demander où mène la galerie, au-delà de la pile de sel. Il y a toujours un ailleurs. -> mine_03b ; aff ruse+2 curiosite+1 ; flag mine_question_sortie
+* prudent | Ne rien demander. Chanter, porter, boire. Survivre au poste suivant. -> mine_03b ; aff survie+2 ; flag mine_baisse_tete
+
+=== mine_03b
+@lieu mine_cage
+@journal La cage | Le vieux Bastien parle des Anciens.
+?flag:mine_question_dime :: « Dix », dit Nadeje. « Tous les ans. Dix d'entre nous descendent au Lac. On les attache, on les fait descendre au bout d'une corde, et on remonte la corde vide. Le maître dit que ça calme le Lac. Le Lac monte quand même. »
+?flag:mine_soeur_nadeje :: Nadeje se tait longtemps. Puis : « Ilka. » Tu le dis, la main sur le visage de pierre. Ilka. Nadeje ne pleure pas. Elle chante sa note, plus bas que d'habitude, et toute la rangée la reprend.
+?flag:mine_question_sortie :: « Le puits », dit Nadeje. « Un seul. Le treuil, en haut, et des gardes. Et le maître, Orbec, qui compte les sacs. » Elle se tait. « Les vieux parlent d'autres galeries. Celles des Anciens. Personne n'y va. Personne n'en revient. »
+?flag:mine_baisse_tete :: Nadeje hoche la tête, tu le sens contre ton épaule. « C'est bien aussi », dit-elle. « Ceux qui posent des questions meurent plus vite. Ceux qui n'en posent pas meurent plus tard. »
+À la fin du poste, on vous fait remonter, enchaînés deux par deux, jusqu'à la cage. Une grotte fermée par une grille de fer, où les esclaves dorment entassés les uns contre les autres. Toujours contre quelqu'un. Jamais seul. Une lanterne pend à l'extérieur de la grille, hors de portée, et sa lumière jaune découpe des barreaux sur les corps.
+On dort à tour de rôle. Ceux qui veillent chantent, très bas, pour ceux qui dorment. Une berceuse sans fin.
+---
+Un vieil homme est assis contre la grille, les yeux blancs. Aveugle. Il n'a pas besoin de lumière : il n'en a jamais eu besoin. Il tâte le sel de la paroi du bout des doigts, comme on lit un livre.
+« Bastien », souffle Jory à ton oreille. « Il est là depuis toujours. Il connaît toutes les galeries. Même celles d'avant. »
+Le vieux tourne la tête vers vous. « Le nouveau », dit-il. Sa voix est douce, usée. « Approche. Que je te lise. »
+Il te touche le visage, longtemps, du bout des doigts. Puis il touche la marque sur ton épaule.
+« Tu n'es pas d'ici », dit-il. Ce n'est pas une question. « Tant mieux. Ceux d'ici ont oublié qu'il y avait un dehors. »
+Il tâte le mur, derrière lui. « Le sel, avant, c'était de l'eau. Une mer. Elle est morte il y a longtemps, et elle a laissé son corps. Elle n'aime pas qu'on lui creuse le cœur. Les Anciens le savaient. Ils avaient une source, en bas, pour lui donner à boire. Le premier maître l'a fait murer. L'eau douce, ça gâche le sel. »
+* audacieux | Lui demander où était la source. -> mine_04 ; aff curiosite+2 ; flag mine_sait_source ; rel Bastien+10 allié "Le vieil aveugle de la cage. Il t'a parlé de la source des Anciens."
+* compatissant | Lui demander depuis combien de temps il n'a pas vu le jour. -> mine_04 ; aff compassion+2 ; flag mine_bastien_jour ; rel Bastien+15 allié "Le vieil aveugle de la cage. Il ne se souvient plus de la couleur du ciel."
+* rusé | Lui demander s'il connaît un chemin vers le puits que les gardes ne surveillent pas. -> mine_04 ; aff ruse+2 survie+1 ; flag mine_chemin_puits ; rel Bastien+5 "Le vieil aveugle de la cage. Il a souri à ta question."
+* prudent | Dormir. Contre Jory, contre le mur, contre n'importe qui, mais pas seul{|e}. -> mine_04 ; aff survie+2 ; flag mine_dort_jory
+
+=== mine_04
+@lieu mine_galerie
+@combat
+@journal L'éboulement | La galerie s'est effondrée sur la rangée.
+?flag:mine_sait_source :: Bastien a posé ta main sur une carte. Pas une carte de papier : une carte gravée dans le sel du mur de la cage, à hauteur de genou, des lignes et des creux que seuls les doigts peuvent lire. « En bas. Derrière le Lac. Un mur plus lisse que les autres. Là. » Tu as suivi la ligne du doigt jusqu'à ce que tu puisses la refaire les yeux fermés.
+?flag:mine_bastien_jour :: « Quarante ans », a dit Bastien. « J'ai oublié le bleu. Je me souviens du chaud. Le soleil, c'est chaud sur les paupières. C'est tout ce qui me reste. »
+?flag:mine_chemin_puits :: « Il y en a un », a dit Bastien. « Par les Anciens. Mais il passe près du Lac. Et au Lac, tout le monde se tait. »
+?flag:mine_dort_jory :: Tu as dormi contre Jory. Il a chanté pour toi pendant ton sommeil, faux, doucement. Tu t'es réveillé{|e} avec sa note dans la tête.
+Au poste suivant, la galerie crie.
+Un craquement, d'abord, au-dessus de vos têtes. Le sel qui se fend. Puis une pluie de grains blancs, fins comme du sable, qui tombe du plafond dans la lumière de la lanterne. Le porion lève les yeux. Il recule. Il recule d'un coup, très vite, avec sa lanterne, et il crie : « Dehors ! »
+Le plafond tombe.
+---
+Un grondement énorme. Le sol saute sous tes pieds. Tu es projeté{|e} contre la paroi. La lanterne s'éteint. Le noir. La poussière de sel, partout, dans ta bouche, dans tes yeux, dans tes poumons. Tu tousses. Tout le monde tousse.
+Puis le silence.
+Personne ne chante.
+Et dans ce silence, tu entends le sel. Il craque, doucement, de partout, comme une glace qui se reforme. Il sent le silence. Il vient.
+Quelque part sous les blocs, une voix d'enfant, étouffée, chante une note fausse. Jory. Il est pris dessous. Plus loin, une autre voix, celle de Nadeje, chante la note du début, pour relancer le chant, pour compter qui reste. Ta chaîne est coincée sous un bloc. Le porion, quelque part, rallume sa lanterne avec des mains qui tremblent.
+* compatissant | Creuser à mains nues vers la voix de Jory, en chantant ta note à chaque bloc. -> mine_04_jory ; aff compassion+2 courage+1 ; flag mine_creuse_jory ; test aff:compassion>=7 / aff:courage>=5 sinon mine_04_main
+* audacieux | Arracher ta chaîne de sous le bloc, de toutes tes forces, pour te dégager. -> mine_04_libre ; aff courage+2 survie+1 ; flag mine_arrache_chaine ; test aff:courage>=4 / aff:survie>=7 sinon mine_04_main
+* prudent | Chanter, chanter fort, et ne pas bouger tant que le chant n'a pas compté tout le monde. -> mine_04_chant ; aff survie+2 loyaute+1 ; flag mine_chante_eboulement
+* rusé | Profiter du noir et de la poussière : la grille de la cage est peut-être ouverte. -> mine_04_libre ; aff ruse+2 survie+1 ; flag mine_fuite_eboulement ; compte recul+1
+* cruel | Te taire. Si le sel prend les autres d'abord, il te laissera peut-être. -> mine_mort_fige ; aff cruaute+2 survie+1
+
+=== mine_04_jory
+@lieu mine_galerie
+@journal Jory sous les blocs | Tu l'as sorti du sel.
+Tu creuses. À l'aveugle, à mains nues, en arrachant les blocs un par un, en chantant ta note à chaque bloc comme on frappe à une porte. Jory répond, chaque fois, de plus en plus près. Faux. Vivant.
+Tes doigts trouvent ses cheveux. Puis son visage, couvert de poussière. Puis ses épaules. Il est coincé sous une poutre de soutènement. Tu la soulèves. Elle pèse comme un monde. Tu la soulèves quand même, assez pour qu'il glisse dehors, comme un poisson, dans tes bras.
+Il tousse. Il pleure. Il chante sa note, et cette fois elle est presque juste.
+---
+Autour de vous, le chant reprend. Nadeje compte. Vingt-sept. Vingt-huit, avec Jory. Il en manque trois.
+Le porion arrive avec sa lanterne rallumée. Il regarde Jory dans tes bras, la poutre, tes mains en sang. Il ne dit rien. Il éclaire seulement le mur à côté de vous, où le sel a déjà commencé à recouvrir une jambe qui dépasse des décombres. Une jambe qui ne bouge plus.
+« Trois de moins », dit-il. « Le maître va pas aimer. » Puis, après un temps, plus bas : « Bon travail, le nouveau. »
+* prudent | Ramener Jory à la cage. -> ~mine*3>mine_05 ; aff loyaute+1 ; flag mine_jory_sauve ; rel Jory+15 allié "Un garçon de quatorze ans. Tu l'as sorti de l'éboulement."
+* audacieux | Demander au porion pourquoi le plafond est tombé. Les murs de sel ne tombent pas tout seuls. -> ~mine*3>mine_05 ; aff curiosite+1 courage+1 ; flag mine_jory_sauve ; flag mine_question_porion ; rel Jory+15 allié "Un garçon de quatorze ans. Tu l'as sorti de l'éboulement." ; rel Hargast+5 "Le porion. Il t'a appelé{|e} « le nouveau »."
+
+=== mine_04_libre
+@lieu mine_galerie
+@journal Libre dans la poussière | Ta chaîne n'est plus coincée.
+?flag:mine_arrache_chaine :: Tu tires. La chaîne crie contre le bloc. Ta cheville crie aussi. Tu tires encore, de toutes tes forces, et l'anneau glisse, arrache la peau, mais passe. Tu es libre de bouger. Pas libre tout court : la chaîne pend toujours à ta cheville.
+?flag:mine_fuite_eboulement :: Tu rampes dans la poussière vers la cage. La grille est restée fermée. Bien sûr. Ici, rien ne s'ouvre tout seul. Tu restes contre les barreaux, haletant{|e}, pendant que derrière toi, le chant reprend sans toi.
+Autour de toi, Nadeje compte. Vingt-huit. Il en manque trois. Puis la voix de Jory, faible, sous les blocs, de plus en plus faible.
+Ce sont les autres qui le sortent. Deux hommes et Nadeje, à mains nues, en chantant. Ils le sortent à temps. Ou presque : sa jambe gauche est restée trop longtemps sous le sel, et elle est blanche jusqu'au genou, froide, raide. Il ne marchera plus bien.
+?flag:mine_fuite_eboulement :: Nadeje passe à côté de toi en portant Jory. Elle ne te regarde pas.
+* prudent | Aider à porter Jory jusqu'à la cage. -> ~mine*3>mine_05 ; aff loyaute+1 ; flag mine_jory_boite
+* rusé | Profiter du désordre pour fouiller les poches du porion, tombé dans la poussière. -> ~mine*3>mine_05 ; aff ruse+2 ; flag mine_jory_boite ; flag mine_fouille_porion ; souvenir Clé de la cage :: Une clé de fer, tiède de la poche du porion. Elle ouvre la grille de la cage, et peut-être autre chose.
+
+=== mine_04_chant
+@lieu mine_galerie
+@journal Le chant dans la poussière | Tu as chanté, et le chant a tenu.
+Tu chantes. Tu ne vois rien, tu ne respires presque pas, la poussière te brûle la gorge, et tu chantes ta note, et encore, et encore, comme on tient une corde.
+Nadeje t'entend. Elle reprend ta note, puis la sienne. Une autre voix répond. Puis une autre. Le chant revient, voix par voix, dans le noir, et le sel qui craquait autour de vous ralentit, hésite, s'arrête.
+Jory chante, sous les blocs. Faux. Vivant. Deux hommes le sortent, guidés par sa voix.
+Quand le porion rallume sa lanterne, le chant tient toute la galerie. Vingt-huit voix. Il en manque trois : trois voix qui ne répondront plus, et que le sel a déjà commencé à prendre.
+Le porion te regarde. Il a vu que c'est toi qui as relancé le chant. Nadeje aussi l'a vu. Elle pose une main sur ton épaule, dans le noir revenu.
+« Tu as une voix qui tient », dit-elle. « C'est rare. »
+* compatissant | Lui demander de t'apprendre à mener le chant. -> ~mine*3>mine_05 ; aff loyaute+2 ; flag mine_jory_sauve ; flag mine_apprend_chant ; rel Nadeje+15 allié "La Voix. Elle t'apprend à mener le chant."
+* prudent | Te taire. Une voix qui tient, ça se remarque. -> ~mine*3>mine_05 ; aff survie+1 ; flag mine_jory_sauve
+
+=== mine_04_main
+@lieu mine_galerie
+@journal La main prise | Le sel t'a pris la main.
+@effets blessure main_sel Main de sel :: Ta main gauche est restée sous un bloc pendant que le sel la recouvrait. Elle est blanche, dure, lente. Tu ne sens plus tes doigts.
+Un bloc bouge sous ta main. Puis un autre. Ta main glisse dans un creux entre deux pierres, et la pierre se referme dessus.
+Tu tires. Elle ne vient pas. Et dans le creux, le sel commence à pousser. Tu le sens. Une croûte froide qui monte sur tes doigts, sur ton poignet, une couche, puis une autre. Le sel aime ce qui ne bouge pas.
+Tu chantes. Tu hurles ta note. Nadeje l'entend. Deux hommes arrivent dans le noir, à tâtons, et soulèvent le bloc à trois. Ta main sort. Elle est blanche jusqu'au poignet, dure comme une pierre, sans sensation.
+?flag:mine_creuse_jory :: Jory, lui, a été sorti par d'autres, à temps. Ou presque : sa jambe gauche est restée trop longtemps sous le sel. Il ne marchera plus bien.
+Nadeje masse ta main entre les siennes, longtemps, en chantant tout bas. Le blanc recule, un peu. Pas tout.
+« Elle reviendra peut-être », dit-elle. « Ou pas. Le sel ne rend jamais tout. »
+* prudent | Continuer. Avec une main. -> ~mine*3>mine_05 ; aff survie+2 ; flag mine_jory_boite
+
+=== mine_mort_fige
+@lieu mine_galerie
+@special mort
+Tu te tais. Tu te fais tout petit{|e} contre la paroi, et tu attends que le sel choisisse quelqu'un d'autre.
+Il ne choisit pas. Il prend ce qui est silencieux. Une couche, sur tes pieds. Une couche, sur tes mains. C'est froid, puis ce n'est plus rien. Tu veux chanter, maintenant. Ta bouche est déjà blanche.
+Au poste suivant, Nadeje compte. Elle compte vingt-sept. Quelqu'un pose la main sur un visage nouveau, dans le mur.
+[[Le candidat a péri.]]
+
+# ---------------------------------------------------------------------
+# DEUXIÈME POSTE : LA DÎME
+# ---------------------------------------------------------------------
+
+=== mine_05
+@lieu mine_puits
+@effets decouvre mine_puits
+@journal Le tirage de la Dîme | Le maître Orbec est descendu tirer les noms.
+?flag:mine_jory_sauve :: Jory ne te lâche plus. Il marche dans ton ombre, dans le noir, en tenant un pan de ta chemise. Quand tu chantes ta note, il chante la sienne juste après, comme un écho.
+?flag:mine_jory_boite :: Jory boite. Sa jambe gauche est blanche jusqu'au genou, raide, et il la traîne derrière lui comme une branche morte. Il chante quand même. Plus fort qu'avant.
+?flag:mine_question_porion :: Le porion t'a répondu, plus tard, à voix basse, en passant : « Ils creusent trop profond. En bas. La Grande Taille. Le maître veut du sel blanc, le plus pur. Il y a de l'eau, en dessous. » Puis il s'est éloigné, comme s'il en avait trop dit.
+?flag:mine_apprend_chant :: Nadeje t'a appris trois choses pendant la pause. Commencer bas. Ne jamais arrêter le premier. Et compter dans sa tête, toujours, même en dormant.
+?flag:mine_fouille_porion :: La clé de la cage est cachée dans l'ourlet de ta chemise. Tu la sens contre ta hanche à chaque pas.
+Au troisième poste, on vous fait monter tous ensemble jusqu'au fond du puits. Une salle ronde, haute, taillée en cheminée dans le sel. Tout en haut, si haut que tu dois renverser la tête, une tache grise. Pâle. Lointaine. Le jour.
+C'est la première fois que tu le vois depuis ton arrivée. Une tache de la taille d'une pièce, au bout d'une cheminée de cent mètres. Autour de toi, des esclaves pleurent en la regardant.
+---
+Une nacelle descend au bout d'une corde. Dedans, deux gardes en cuirasse, des lanternes, et un homme en manteau de fourrure, maigre, poudré, avec un mouchoir parfumé sur le nez. Le maître. Messire Orbec. Il ne pose pas le pied sur le sel. Il reste dans la nacelle, à hauteur d'homme, et il regarde ses esclaves comme on regarde un tas de bois.
+Le porion, Hargast, s'avance avec un sac de toile. Dedans, des jetons de sel gravés d'un nom. Un par esclave.
+« La Dîme », dit Orbec. Sa voix est fine, nasale. « Le Lac monte. Il a faim. Dix. »
+Hargast plonge la main dans le sac. Il tire un jeton. Il lit. « Bastien. »
+Le vieil aveugle hoche la tête, tranquillement, comme s'il s'y attendait depuis quarante ans.
+---
+Un deuxième jeton. Un troisième. Des noms que tu ne connais pas. Des cris étouffés. Le quatrième.
+« Jory. »
+Le garçon se fige contre toi. Sa main serre ta chemise à la déchirer.
+Le cinquième. Le sixième. Le septième. Hargast s'arrête. Il regarde le jeton dans sa main longtemps, trop longtemps. Puis il le lit, et c'est ton nom, ton nom de rôle, celui que la marque sur ton épaule porte.
+Ou peut-être pas. Peut-être qu'il ment, peut-être qu'il lit autre chose. Il te regarde, et dans ses yeux, il y a une question.
+* compatissant | T'avancer, et demander à prendre aussi la place de Jory. Deux jetons pour toi, aucun pour lui. -> mine_06_volontaire ; aff compassion+3 courage+1 ; flag mine_dime ; flag mine_remplace_jory ; rel Jory+20 allié "Un garçon de quatorze ans. Tu as pris sa place dans la Dîme."
+* audacieux | T'avancer, et dire à Orbec, en face, que le Lac monte parce qu'ils creusent trop profond. -> mine_06_volontaire ; aff courage+2 curiosite+1 ; flag mine_dime ; flag mine_defie_orbec ; compte affront+1 ; rel Orbec-20 ennemi "Le maître de la mine. Tu l'as contredit devant ses esclaves."
+* rusé | Soutenir le regard de Hargast, et lui faire comprendre que tu sais quelque chose qu'il voudrait savoir. -> mine_06_porion ; aff ruse+2 ; flag mine_regard_hargast
+* prudent | Baisser la tête, et attendre que le tirage finisse. Ton nom, ou un autre. -> mine_06_revolte ; aff survie+2 ; flag mine_attend_tirage ; compte peur+1
+* cruel | Glisser à Hargast le nom d'un autre esclave, celui qui t'a volé ton eau ce matin. -> mine_06_porion ; aff cruaute+2 survie+1 ; flag mine_donne_nom ; compte trahison+1
+
+=== mine_06_volontaire
+@lieu mine_cage
+@journal Volontaire | Tu fais partie des dix.
+?flag:mine_remplace_jory :: Orbec te regarde par-dessus son mouchoir, amusé. « Un généreux. Comme c'est touchant. Accordé. » Hargast jette le jeton de Jory dans le sac, et sort le tien deux fois. Jory pleure contre ta chemise, sans un son.
+?flag:mine_defie_orbec :: Orbec ne te répond pas. Il fait un signe à Hargast. Hargast jette ton jeton dans le tas des dix. Puis le maître remonte dans sa nacelle, et pendant que la corde l'emporte vers la tache de jour, il dit, sans se retourner : « Celui-là, attachez-le bien. »
+On vous sépare des autres. Les dix de la Dîme dorment dans une alcôve à part, derrière une grille plus petite, pour le dernier poste avant la descente. Il y a Bastien, assis contre le mur, qui tâte le sel. Il y a des inconnus qui prient, qui pleurent, qui ne font rien. Il y a toi.
+---
+Nadeje vient à la grille pendant le sommeil des autres. Elle passe une main entre les barreaux et trouve la tienne.
+« Ils vous attacheront deux par deux, par la taille. Ils vous descendront par le Trou, au bout de la corde, jusqu'à une corniche au-dessus du Lac. Ils remonteront la corde. Après, je ne sais pas. Personne n'est jamais remonté. »
+Bastien, derrière toi, parle tout bas. « Moi, je sais. La corniche longe le Lac jusqu'aux Anciens. Il y a un chemin. Il faut passer près de l'eau. Il faut se taire près de l'eau, mais chanter près des murs. Et il ne faut jamais, jamais toucher la saumure. »
+?flag:mine_sait_source :: Il pose ta main sur sa joue, comme pour s'assurer que tu écoutes. « La source est par là. Si tu la trouves, souviens-toi : un mur plus lisse que les autres. »
+* audacieux | Demander à Nadeje de vous faire passer quelque chose : une lame, une lanterne, n'importe quoi. -> mine_07 ; aff courage+1 ruse+1 ; flag mine_demande_lame ; rel Nadeje+10 allié "La Voix. Elle t'a glissé une lame de sel."
+* compatissant | Promettre à Nadeje de revenir chercher Jory. -> mine_07 ; aff loyaute+2 compassion+1 ; flag mine_promesse_nadeje ; rel Nadeje+10 allié "La Voix. Tu lui as promis de revenir."
+* prudent | Demander à Bastien de t'apprendre le chemin, pas à pas, toute la nuit. -> mine_07 ; aff survie+2 curiosite+1 ; flag mine_apprend_chemin ; rel Bastien+10 allié "Le vieil aveugle. Il t'a appris le chemin des Anciens."
+
+=== mine_06_porion
+@lieu mine_porion
+@effets decouvre mine_porion
+@journal La loge du porion | Hargast t'a fait venir.
+?flag:mine_regard_hargast :: Hargast ne lit pas ton nom. Il lit celui d'une femme, au fond, qui pousse un cri. Après le tirage, quand Orbec est remonté, il te fait signe de le suivre.
+?flag:mine_donne_nom :: Hargast ne lit pas ton nom. Il lit celui que tu lui as soufflé. L'homme qui t'a volé ton eau ce matin te regarde, au moment où on l'emmène, et il comprend. Après le tirage, Hargast te fait signe de le suivre.
+La loge du porion est une cavité creusée à l'écart, avec une vraie lampe à huile, une paillasse, une cruche d'eau pleine. Pleine. Tu la regardes comme on regarde un trésor. Il te la tend. Tu bois. Il te regarde boire, sans rien dire.
+Puis il défait sa chemise. Sur son épaule, une marque brûlée. Un M. La même que la tienne.
+« Vingt ans esclave », dit-il. « Puis porion. Le maître choisit les plus durs pour tenir les autres. On mange. On boit. On tient le fouet. Et chaque année, on tire la Dîme. »
+---
+Il s'assoit lourdement. « Le Lac ne se calme pas avec des esclaves. Je le sais, Orbec le sait. Il monte parce qu'on creuse la Grande Taille. Le sel le plus pur, au fond, juste au-dessus de l'eau. Chaque coup de pic l'approche. La Dîme, c'est pour que les esclaves croient qu'on fait quelque chose. Et pour en avoir dix de moins à nourrir. »
+Il te regarde. « Dans trois postes, le Lac aura rempli les galeries basses. Dans cinq, la mine. Orbec remontera avant. Il coupera la corde du treuil. Nous, on restera en bas, avec le sel. »
+« Pourquoi tu me dis ça ? »
+« Parce que tu n'es pas d'ici. Ça se voit. Tu regardes le haut. Les autres ont oublié qu'il existait. » Il se penche. « Je veux qu'Orbec descende, une fois. Une seule. Et qu'il ne remonte pas. »
+* cruel | Accepter. Tu l'aideras à faire tomber le maître dans le puits. -> mine_07 ; aff cruaute+2 ambition+1 ; flag mine_pacte_hargast ; flag mine_pacte_sans_condition ; rel Hargast+15 allié "Le porion. Vous avez un marché : faire tomber Orbec."
+* audacieux | Accepter, mais à une condition : que la Dîme n'ait pas lieu. -> mine_07 ; aff courage+2 loyaute+1 ; flag mine_pacte_hargast ; flag mine_condition_dime ; rel Hargast+10 allié "Le porion. Il a accepté de saboter la Dîme."
+* rusé | Faire semblant d'accepter, et garder pour toi ce qu'il vient de dire. -> mine_07 ; aff ruse+2 ; flag mine_sait_grande_taille ; compte mensonge+1 ; rel Hargast+5 "Le porion. Il croit que tu es avec lui."
+* compatissant | Lui demander s'il se souvient de son nom, d'avant la marque. -> mine_07 ; aff compassion+2 ; flag mine_nom_hargast ; rel Hargast+10 "Le porion. Il s'appelait Tobie, avant. Il ne l'avait pas dit depuis vingt ans."
+
+=== mine_06_revolte
+@lieu mine_cage
+@journal Le chant de la révolte | Nadeje prépare quelque chose.
+?flag:mine_attend_tirage :: Ton nom n'est pas sorti. Ni le huitième, ni le neuvième, ni le dixième. Tu es encore là. Bastien et Jory, eux, sont dans l'alcôve des dix.
+Dans la cage, après le tirage, personne ne dort. Nadeje marche entre les corps, dans le noir, et elle chante. Pas le chant habituel : un autre, que tu n'as jamais entendu, plus rapide, avec des silences au milieu. Les autres répondent. Pas tous. Ceux qui répondent, répondent juste, au bon moment, dans les silences.
+C'est un code. Tu le comprends au bout de trois tours.
+Nadeje s'assoit à côté de toi. « Pendant la Dîme, il y a deux gardes au bord du Trou, et Hargast. Le maître reste en haut. Quand je chanterai la note la plus basse, celle qu'on ne chante jamais, on tombe sur les gardes. Tous. Avec les pics, avec les chaînes. »
+---
+« Et après ? »
+« Après, on prend la nacelle. Elle descend chercher les gardes, après la Dîme. On la prend, et on monte. » Elle se tait. « Ou on meurt. C'est pareil qu'avant, mais debout. »
+Elle te regarde, ou tu le sens. « Tu chantes juste, et fort. Il me faut quelqu'un près du bord, pour couper la corde des dix au bon moment. Quelqu'un qui n'a pas peur du Trou. »
+* audacieux | Accepter d'être au bord du Trou. -> mine_07 ; aff courage+2 loyaute+2 ; flag mine_revolte ; flag mine_au_bord ; rel Nadeje+15 allié "La Voix. Vous préparez la révolte ensemble." ; compte commande+1
+* compatissant | Accepter, mais lui demander d'abord de faire passer de l'eau à Jory et Bastien. -> mine_07 ; aff compassion+2 loyaute+1 ; flag mine_revolte ; flag mine_eau_dime ; rel Nadeje+10 allié "La Voix. Vous préparez la révolte ensemble."
+* prudent | Refuser. Quarante esclaves contre des gardes armés, c'est quarante morts. -> mine_07 ; aff survie+2 ; flag mine_refuse_revolte ; rel Nadeje-10 "La Voix. Tu as refusé de te battre avec elle." ; compte recul+1
+* cruel | Accepter, et prévenir Hargast. Un révolté dénoncé, ça vaut une place dans la nacelle. -> mine_07 ; aff cruaute+2 ambition+2 ; flag mine_revolte ; flag mine_trahit_nadeje ; compte trahison+1
+
+=== mine_07
+@lieu mine_puits
+@combat
+@journal Le Trou | La Dîme descend vers le Lac.
+?flag:mine_demande_lame :: Nadeje t'a glissé une lame de sel taillée, longue comme une main, coupante comme du verre. Tu l'as cachée dans ta manche.
+?flag:mine_promesse_nadeje :: Tu as promis à Nadeje de revenir. Elle n'a rien répondu. Elle a seulement chanté ta note, la nuit, pour que tu dormes.
+?flag:mine_apprend_chemin :: Toute la nuit, Bastien t'a fait répéter : quarante pas sur la corniche, le mur à gauche, la main sur le sel. Une marche. Le sel lisse. La fourche, prendre à droite, jamais à gauche. Tu le récites dans ta tête comme une prière.
+?flag:mine_condition_dime :: Hargast t'a juré que la corde ne descendrait pas jusqu'au fond. Il n'a pas dit comment. Tu n'es pas sûr{|e} qu'il le sache lui-même.
+?flag:mine_pacte_sans_condition :: Hargast t'a dit : « La Dîme d'abord. Le maître descend toujours voir, après. C'est là. »
+?flag:mine_pacte_hargast :: Hargast t'a placé{|e} près de lui, au bord du Trou. Il ne te regarde pas. Il attend son moment, lui aussi.
+?flag:mine_sait_grande_taille / flag:mine_nom_hargast :: Ce que Hargast t'a dit tourne dans ta tête. La Grande Taille. Le Lac qui monte. La corde qu'on coupera.
+?flag:mine_trahit_nadeje :: Tu as parlé à Hargast. Il a hoché la tête. Les gardes sont quatre, ce matin, et pas deux.
+?flag:mine_refuse_revolte :: Tu es au fond de la salle, loin du bord. Nadeje ne te regarde pas.
+?flag:mine_au_bord :: Tu es au bord du Trou, à côté du pieu où s'enroule la corde, comme Nadeje l'a voulu. Ta main serre une lame de sel qu'elle t'a glissée.
+?flag:mine_eau_dime :: Nadeje a fait passer une outre aux dix de la Dîme, cette nuit. Jory et Bastien ont bu. Ils te cherchent des yeux.
+Le Trou est un puits rond dans le sol de la salle, large comme une charrette, qui s'enfonce dans le noir. Il en monte un air froid, humide, qui sent la saumure et quelque chose de plus profond, comme une cave pleine de poissons morts. Et un bruit. Un clapotis lent, régulier. Le Lac, tout en bas, qui respire.
+Les dix de la Dîme sont attachés deux par deux, par la taille, à une longue corde. Les gardes les poussent vers le bord. Hargast tient la corde, avec deux autres hommes, enroulée autour d'un pieu.
+?flag:mine_dime :: Tu es au bord. Bastien est attaché à toi, à ta gauche, son épaule contre la tienne.
+?!flag:mine_dime & !flag:mine_jory_boite :: Jory est au bord, attaché à Bastien. Il chante sa note sans arrêt, tout bas, pour ne pas avoir peur.
+?!flag:mine_dime & flag:mine_jory_boite :: Jory est au bord, attaché à Bastien. Il tient à peine debout sur sa jambe blanche.
+---
+Les premiers descendent. La corde file. Des cris montent du Trou, puis s'arrêtent. Puis la corde se détend, et Hargast commence à la remonter, vide.
+?flag:mine_revolte :: Et Nadeje, au fond de la salle, ouvre la bouche. Elle chante la note la plus basse. Celle qu'on ne chante jamais.
+?flag:mine_trahit_nadeje :: Les quatre gardes se retournent tous en même temps vers elle. Ils savaient. Ils savaient grâce à toi.
+C'est le moment. Pour quoi que ce soit.
+* audacieux | Couper la corde des dix avec ta lame de sel, et te jeter sur le garde le plus proche. -> mine_07_revolte ; aff courage+2 cruaute+1 ; si flag:mine_demande_lame / flag:mine_au_bord ; flag mine_coupe_corde ; compte affront+1 ; test aff:courage>=7 / aff:cruaute>=6 sinon mine_07_blesse
+* compatissant | Prendre Jory dans tes bras, défaire son nœud, et prendre sa place sur la corde. -> mine_07_descente ; aff compassion+2 courage+1 ; si !flag:mine_dime ; flag mine_dime ; flag mine_echange_jory ; rel Jory+20 allié "Un garçon de quatorze ans. Tu as pris sa place sur la corde."
+* prudent | Descendre en silence, la main sur le mur, comme Bastien te l'a appris. -> mine_07_descente ; aff survie+2 ; si flag:mine_dime ; flag mine_descend_calme
+* rusé | Pousser Hargast vers le Trou pendant qu'il tient la corde. -> mine_07_revolte ; aff ruse+1 cruaute+2 ; si !flag:mine_pacte_hargast ; flag mine_pousse_hargast ; compte meurtre+1 ; test aff:ruse>=6 / aff:cruaute>=6 sinon mine_mort_puits
+* audacieux | Aider Hargast à pousser Orbec dans le Trou, quand il descend dans la nacelle chercher ses gardes. -> mine_07_revolte ; aff cruaute+2 ambition+1 ; si flag:mine_pacte_hargast ; flag mine_orbec_tombe ; compte meurtre+1 ; test aff:cruaute>=5 / aff:courage>=7 sinon mine_07_blesse
+* cruel | Rester en arrière et regarder la corde descendre. Tu n'es pas sur la liste. -> mine_07_regarde ; aff survie+2 cruaute+1 ; si !flag:mine_dime ; flag mine_regarde_dime ; compte recul+1
+
+=== mine_07_descente
+@lieu mine_lac
+@effets decouvre mine_lac
+@journal La corniche | Au bout de la corde, au-dessus du Lac.
+?flag:mine_echange_jory :: Tu défais le nœud de Jory avec tes dents. Il ne comprend pas. Tu le pousses en arrière, vers Nadeje, et tu passes la corde autour de ta propre taille. Hargast voit tout. Il ne dit rien. Il laisse filer.
+?flag:mine_descend_calme :: Tu descends, la main sur le mur du Trou, comme Bastien te l'a appris. Bastien descend à côté de toi, au même rythme, sans peur, en tâtant la paroi.
+La corde file. Le noir se referme au-dessus de vous. Le froid monte. L'odeur aussi : la saumure, épaisse, âcre, qui pique les yeux. Puis tes pieds touchent quelque chose de dur. Une corniche, étroite, taillée dans le sel, le long d'une paroi.
+La corde se détend. Puis elle remonte, vide, et disparaît dans le noir.
+---
+En bas, sous la corniche, il y a le Lac.
+Tu ne le vois pas. Tu le sens. Une immensité noire qui respire, à quelques pas sous tes pieds. Un clapotis lent. Une odeur de mer morte. Et une lueur, très faible, verdâtre, qui monte du fond, comme si quelque chose, tout au fond, avait gardé une lanterne allumée depuis des siècles.
+Dans cette lueur, tu vois les autres. Huit silhouettes collées à la paroi. Et sur la corniche, plus loin, d'autres silhouettes, immobiles, blanches, qui ne respirent pas. Les Dîmes des années précédentes. Figées, debout, face au Lac, comme une procession de statues.
+?flag:mine_echange_jory :: Bastien n'est pas là. Il est resté en haut, avec Jory. Tu es seul{|e} avec huit inconnus et la corde partie.
+?!flag:mine_echange_jory :: Bastien pose la main sur ton épaule. « Quarante pas », souffle-t-il. « Le mur à gauche. Et on se tait. »
+* prudent | Avancer sur la corniche, la main sur le mur, sans un son. -> ~mine*3>mine_08_rive ; aff survie+2 ; flag mine_corniche
+* compatissant | Prendre les huit autres par la main, en chaîne, et les guider. -> ~mine*3>mine_08_rive ; aff compassion+2 loyaute+1 ; flag mine_corniche ; flag mine_guide_dime ; compte commande+1
+
+=== mine_07_revolte
+@lieu mine_puits
+@journal La révolte du Trou | Les esclaves ont pris la salle du puits.
+@si flag:mine_trahit_nadeje :: flag nadeje_morte ; rel Nadeje+0 mort "Tuée par les gardes au début de la révolte. Ils savaient, grâce à toi."
+@si flag:mine_pousse_hargast :: rel Hargast+0 mort "Poussé dans le Trou, de ta main."
+@si flag:mine_orbec_tombe :: rel Orbec+0 mort "Tombé de sa nacelle dans le Trou."
+?flag:mine_coupe_corde :: Ta lame de sel tranche la corde au ras du pieu. Les dix tombent en arrière, sur le sel, attachés entre eux, vivants. Tu te jettes sur le garde le plus proche. Il ne s'attendait pas à ça. Personne ne s'attendait à ça.
+?flag:mine_pousse_hargast :: Tu fonces sur Hargast. Il te voit trop tard. Ses talons glissent sur le bord, il lâche la corde, il bat des bras, et le Trou l'avale sans un cri. La corde des dix glisse, filé, s'arrête : quelqu'un l'a rattrapée. Nadeje.
+?flag:mine_orbec_tombe :: La nacelle descend avec Orbec, venu chercher ses gardes. Elle s'arrête au bord du Trou. Hargast te regarde. Vous bougez ensemble. Le maître dans son manteau de fourrure bascule par-dessus le bord de la nacelle, avec un petit cri aigu, et le Trou le prend comme il a pris tous les autres.
+Et la salle explose.
+Quarante esclaves se jettent sur les gardes, avec des pics, des chaînes, des blocs de sel, avec leurs mains, leurs dents. Les gardes ont des épées. Ils en tuent cinq, six. Puis ils sont submergés.
+---
+Quand c'est fini, il y a des morts sur le sel. Des gardes. Des esclaves. Le chant de Nadeje, qui compte, et qui compte moins qu'avant.
+?flag:mine_trahit_nadeje :: Nadeje n'est pas parmi ceux qui comptent. Elle est tombée la première, quand les quatre gardes se sont retournés vers elle. Quelqu'un d'autre chante sa note, à sa place, faux.
+La nacelle pend au bout de sa corde, vide. Au-dessus, très haut, la tache de jour. Des cris, là-haut. Des visages qui se penchent. Puis la corde de la nacelle se met à bouger. Elle remonte. Quelqu'un, en haut, la remonte.
+Puis elle s'arrête. Et quelqu'un la coupe. La corde tombe en sifflant dans la cheminée, s'enroule sur le sel à vos pieds comme un serpent mort.
+Plus de nacelle. Plus de treuil. Plus de jour.
+* audacieux | Crier à tout le monde : il y a un autre chemin, par les Anciens. -> ~mine*3>mine_08_haut ; aff courage+2 ; flag mine_revolte_faite ; compte commande+1
+* prudent | Ramasser une épée de garde, et compter qui reste. -> ~mine*3>mine_08_haut ; aff survie+1 loyaute+1 ; flag mine_revolte_faite ; souvenir Épée du garde :: Une épée courte de garde, entaillée par le sel. Elle ne rouille pas.
+
+=== mine_07_blesse
+@lieu mine_puits
+@journal L'épée du garde | Tu as payé ta place dans la révolte.
+@effets blessure entaille_epee Entaille d'épée :: Une épée de garde t'a ouvert la cuisse. Le sel est entré dans la plaie. Tu marches en boitant, et chaque pas brûle.
+Tu es trop lent{|e}. Ou le garde trop rapide. Son épée te traverse la cuisse, entre, ressort. Tu tombes sur le sel, et le sel entre dans la plaie, et la douleur est blanche, totale, comme une lumière.
+Autour de toi, la révolte éclate quand même. Les esclaves tombent sur les gardes. Le garde qui t'a frappé{|e} disparaît sous une vague de corps et de chaînes. Tu restes au sol, la main sur ta cuisse, à regarder les pieds courir autour de ta tête.
+Quand c'est fini, Nadeje te relève. Ou quelqu'un d'autre. Tu tiens debout, à peine. La nacelle est remontée. La corde a été coupée, en haut. Elle est tombée en sifflant dans la cheminée.
+Plus de treuil. Plus de jour. Juste le sel, le Trou, et le Lac qui respire en bas.
+* prudent | Serrer ta cuisse avec ta chemise, et continuer. -> ~mine*3>mine_08_haut ; aff survie+2 ; flag mine_revolte_faite
+
+=== mine_07_regarde
+@lieu mine_puits
+@journal Ceux qui sont descendus | Tu as regardé la Dîme partir.
+@effets flag jory_descendu ; rel Jory-10 "Un garçon de quatorze ans. Tu l'as regardé descendre dans le Trou."
+Tu restes au fond de la salle. Tu regardes. La corde descend. Les dix disparaissent, deux par deux, dans le Trou.
+?!flag:mine_jory_boite :: Jory descend le dernier, attaché à Bastien. Il chante sa note jusqu'au bout. Tu l'entends longtemps, de plus en plus loin, de plus en plus faible, et puis tu ne l'entends plus.
+?flag:mine_jory_boite :: Jory descend le dernier, attaché à Bastien, en traînant sa jambe blanche. Il ne chante pas. Il te regarde, jusqu'à ce que le noir le prenne.
+?flag:mine_revolte :: Nadeje chante la note la plus basse. Personne ne répond. Personne n'est au bord. Les gardes la prennent par les bras, et elle descend avec la Dîme, onzième, sans être attachée.
+La corde remonte, vide. Orbec remonte dans sa nacelle. Hargast enroule la corde. Le chant reprend, avec moins de voix.
+Tu as revu le jour, un instant, tout en haut de la cheminée. Une tache grise. Tu ne la reverras peut-être jamais.
+* prudent | Continuer. -> ~mine*3>mine_08_haut ; aff survie+1 ; compte solitude+1 ; flag mine_dime_partie
+* cruel | Te dire que la Dîme, c'est la règle, et que les règles te gardent en vie. -> ~mine*3>mine_08_haut ; aff cruaute+2 ; flag mine_dime_partie ; flag mine_endurci
+
+=== mine_mort_puits
+@lieu mine_puits
+@special mort
+Hargast te voit venir. Il a vingt ans de mine dans les bras. Il lâche la corde d'une main, t'attrape par le col de l'autre, et te fait pivoter, simplement, comme on fait passer un sac par-dessus un bord.
+Tu tombes dans le Trou. Longtemps. Tu n'entends pas le Lac te recevoir. Il ne fait pas de bruit quand il prend.
+[[Le candidat a péri.]]
+
+# ---------------------------------------------------------------------
+# TROISIÈME POSTE : LA CORNICHE, LES ANCIENS, LA CHEMINÉE
+# ---------------------------------------------------------------------
+
+=== mine_08_rive
+@lieu mine_lac
+@combat
+@journal Les quarante pas | La corniche au-dessus du Lac, parmi les Figés.
+?flag:mine_guide_dime :: Les huit te suivent, en chaîne, chaque main dans la main suivante. Personne ne parle. Chacun respire au rythme de l'autre.
+Quarante pas. Le mur à gauche. La main sur le sel.
+La corniche est étroite, glissante, couverte d'une croûte humide qui crisse sous les pieds. À droite, le vide, puis le Lac, dont la lueur verte monte et descend avec sa respiration. Tu comptes tes pas. Un. Deux. Dix.
+Au quinzième pas, tu croises le premier Figé. Une femme, debout, tournée vers l'eau, les bras le long du corps, blanche de la tête aux pieds, la bouche ouverte. Au seizième, un homme. Au dix-septième, deux enfants, la main dans la main. Ils sont des dizaines, alignés sur la corniche. Toutes les Dîmes des années passées.
+Tu dois te glisser entre eux et le mur. Ils sont froids. Ils sentent la mer.
+---
+Au vingtième pas, le Lac bouge.
+Ce n'est pas une vague. C'est autre chose. La surface noire se soulève, lentement, comme un drap sous lequel quelqu'un se redresse. Une forme monte. Pas une tête, pas un corps : une colonne de saumure noire, épaisse, luisante, qui se penche vers la corniche, vers vous. Là où elle passe, l'air devient sec et piquant. Là où elle touche le sel, le sel grandit, en aiguilles blanches.
+[[La Saumure. Démon Dormant.]]
+Elle ne voit pas. Elle n'entend pas, peut-être. Elle sent ce qui est chaud, ce qui est humide, ce qui vit.
+?!flag:mine_echange_jory :: Bastien, derrière toi, souffle : « Près de l'eau, on se tait. Près des murs, on chante. »
+* prudent | Te coller au mur, chanter ta note tout bas contre le sel, et avancer. -> mine_09_anciennes ; aff survie+2 ; flag mine_passe_mur ; test aff:survie>=8 / flag:mine_apprend_chemin sinon mine_08_brulure
+* rusé | Te cacher derrière un Figé, immobile, comme eux. Elle ne prend pas ce qu'elle a déjà pris. -> mine_09_anciennes ; aff ruse+2 ; flag mine_cache_fige ; test aff:ruse>=6 / aff:curiosite>=8 sinon mine_08_brulure
+* audacieux | Courir. Vingt pas, c'est rien. -> mine_09_anciennes ; aff courage+2 ; flag mine_court_corniche ; compte affront+1 ; test aff:courage>=7 sinon mine_08_brulure ; bloque blessure:entaille_epee / blessure:fouet_dos :: Avec ta blessure, tu ne courrais pas cinq pas sur ce sel mouillé.
+* compatissant | Pousser les huit devant toi, et rester le dernier, entre eux et l'eau. -> mine_08_brulure ; aff compassion+2 courage+1 ; si flag:mine_guide_dime ; flag mine_dernier_corniche
+* cruel | Pousser l'inconnu derrière toi vers l'eau. Pendant qu'elle le prend, tu passes. -> mine_09_anciennes ; aff cruaute+3 survie+1 ; flag mine_pousse_inconnu ; flag sacrifie ; compte meurtre+1
+
+=== mine_08_brulure
+@lieu mine_lac
+@journal La brûlure de la Saumure | Elle t'a touché{|e}.
+@effets blessure brulure_saumure Brûlure de saumure :: La saumure t'a léché le bras et le flanc. La peau a blanchi, craquelé, comme un sol au soleil. Elle saigne quand tu bouges, et le sang sèche en cristaux.
+?flag:mine_dernier_corniche :: Tu restes le dernier. Les huit passent devant toi, un par un, en se tenant par la main. Le dernier passe. Puis la colonne noire se penche, et tu es seul{|e} entre elle et le mur.
+?!flag:mine_dernier_corniche :: Tu n'es pas assez rapide, ou pas assez silencieu{x|se}, ou pas assez immobile. La colonne noire se penche sur toi.
+Elle te touche. Le bras. Le flanc. C'est froid, d'abord, puis ça brûle, comme si on te frottait la peau avec du sel et du feu en même temps. Tu sens l'eau quitter ta peau, aspirée. Tu sens le sel pousser à la place, en croûte, en aiguilles.
+Tu cries. Tu ne peux pas t'en empêcher.
+Et le cri, contre le mur, résonne dans la pierre, et le sel du mur vibre, et la Saumure recule, d'un coup, comme si le son l'avait piquée. Elle n'aime pas la voix. Elle n'aime pas ce qui chante contre le sel.
+Tu chantes, alors. Ta note. Fort, cassé, en larmes, contre le mur, et tu avances, et la colonne noire te suit à distance, sans oser revenir.
+Au bout des quarante pas, une ouverture dans la paroi. Tu t'y jettes.
+* prudent | Avancer dans le noir. -> mine_09_anciennes ; aff survie+1 courage+1 ; flag mine_sait_voix_saumure
+
+=== mine_08_haut
+@lieu mine_galerie
+@journal La mine se noie | La saumure monte dans les galeries basses.
+?flag:mine_revolte_faite :: Les gardes sont morts ou enchaînés à leur tour. Les esclaves ont des épées, des lanternes, de l'eau. Ils ont tout, sauf une sortie.
+?flag:mine_dime_partie :: La Dîme est partie. Le chant reprend, avec moins de voix. Et le Lac n'est pas calmé : on l'entend, maintenant, jusque dans la cage.
+?flag:nadeje_morte :: Il n'y a plus de Voix. Personne ne sait commencer le chant. Il commence n'importe comment, plusieurs fois, et s'arrête.
+Au poste suivant, la saumure arrive dans les galeries basses.
+D'abord une odeur. Puis un bruit, un clapotis lent, dans le noir, au bout de la Grande Taille. Puis une flaque noire, qui avance sur le sel. Là où elle passe, le sel pousse en aiguilles blanches, hautes comme un doigt, comme une main, coupantes comme du verre.
+Les esclaves reculent. Elle avance. Lentement, sans s'arrêter, d'une galerie à l'autre, comme une marée qui ne redescendrait jamais.
+---
+?!flag:nadeje_morte :: Nadeje compte. « Trente-quatre. » Puis elle se tourne vers toi. « On a peut-être deux postes. Peut-être moins. »
+?flag:nadeje_morte :: Quelqu'un compte, à la place de Nadeje, et se trompe, et recommence.
+Hargast, s'il est encore là, s'assoit sur un bloc et rit, un rire sans joie. « La Grande Taille. Je l'avais dit. »
+Il y a deux idées dans la cage. Descendre vers les Anciens, par la galerie que le vieux Bastien connaissait, pour trouver un autre chemin, ou la source dont il parlait. Ou monter. Il y a une vieille cheminée d'aération, au bout de la galerie nord, bouchée depuis cinquante ans. Si on creuse assez vite, peut-être.
+* audacieux | Descendre vers les Anciens, chercher Jory, Bastien et la source. -> mine_09_anciennes ; aff courage+2 compassion+1 ; flag mine_descend_anciens
+* rusé | Monter par la cheminée. Creuser vers le haut, toi devant. -> mine_09_cheminee ; aff ambition+2 survie+1 ; flag mine_monte_cheminee
+* compatissant | Organiser tout le monde : les forts creusent la cheminée, les autres chantent pour tenir le sel à distance. -> mine_09_cheminee ; aff loyaute+2 compassion+1 ; flag mine_monte_cheminee ; flag mine_organise ; compte commande+1
+* prudent | Te réfugier dans la plus haute galerie, et attendre. Peut-être que la saumure s'arrêtera. -> mine_10 ; aff survie+2 ; flag mine_attend_haut ; compte peur+1
+
+=== mine_09_anciennes
+@lieu mine_anciennes
+@effets decouvre mine_anciennes
+@journal Les galeries des Anciens | Les murs racontent une mer morte.
+?flag:mine_passe_mur :: Tu as chanté contre le sel, tout bas, pendant les vingt derniers pas. La colonne noire s'est penchée sur toi, a hésité, et s'est retirée. Le mur chantait avec toi. Tu l'as senti vibrer sous ta main.
+?flag:mine_cache_fige :: Tu es resté{|e} immobile derrière une femme de sel, longtemps, si longtemps que tu as senti la croûte commencer à monter sur tes pieds. La Saumure est passée. Tu as arraché tes pieds au sel, et tu as couru.
+?flag:mine_court_corniche :: Tu as couru. Le sel a craqué sous tes pieds, la colonne noire s'est jetée derrière toi, et tu as plongé dans l'ouverture au moment où elle frappait la paroi.
+?flag:mine_pousse_inconnu :: Tu l'as poussé. Il n'a pas crié. La Saumure l'a pris, l'a enveloppé, et quand elle l'a reposé sur la corniche, il était blanc, debout, tourné vers l'eau. Tu es passé{|e}.
+?flag:mine_descend_anciens :: Tu es descendu{|e} par le chemin de Bastien, celui que les esclaves de la cage appellent « la galerie des morts ». Le sel est plus vieux ici, plus gris, et il y a des marques sur les murs.
+Les galeries des Anciens sont plus basses, plus étroites, plus rondes, creusées à la main et pas au pic. Sur les murs, partout, des dessins gravés dans le sel. Tu ne les vois pas : tu les sens, du bout des doigts, comme Bastien. Des vagues. Des poissons. Des bateaux. Une mer.
+Et des mains. Des centaines d'empreintes de mains, pressées dans le sel quand il était encore mou, à hauteur d'homme, tout le long de la galerie. Comme une foule qui se serait appuyée au mur pour écouter.
+---
+?!flag:mine_echange_jory & flag:mine_dime :: Bastien marche devant toi, sans hésiter. Il pose ses mains dans les empreintes, une par une, en passant. « Les Anciens », dit-il. « Ils chantaient au Lac. Ils ne lui creusaient pas le cœur. Ils lui donnaient à boire. »
+?!flag:mine_dime & !flag:jory_descendu :: Au bout de la galerie, une voix chante une note fausse. Tu la reconnais. Jory. Il est là, assis contre le mur, avec Bastien, et une poignée de survivants de la Dîme. Ils ont trouvé le chemin. Ils t'attendaient, peut-être, sans le savoir.
+?flag:jory_descendu :: Au bout de la galerie, tu trouves Bastien, assis contre le mur, avec une poignée de survivants de la Dîme. Jory n'est pas avec eux. « Sur la corniche », dit Bastien, très doucement. « Il s'est arrêté pour reprendre son souffle. Il ne s'est pas relevé. »
+Plus loin, la galerie se termine en cul-de-sac. Un mur de sel, comme les autres. Sauf qu'il est lisse. Trop lisse. Sous tes doigts, aucune marque de pic, aucune empreinte : un mur fait par des mains qui ne voulaient pas qu'on le remarque.
+Et derrière, très loin, très faible, un bruit. Pas le clapotis lent du Lac. Un ruissellement. Clair. Vif. De l'eau qui court.
+* audacieux | Frapper le mur lisse avec ton pic, ou tes poings, ou n'importe quoi. -> mine_10 ; aff courage+2 curiosite+1 ; si flag:mine_sait_source / flag:mine_apprend_chemin / flag:mine_dime ; flag source_trouvee ; flag secret_mine ; flag mine_frappe_mur
+* compatissant | Poser ta main dans une empreinte des Anciens, et chanter ta note contre le mur. -> mine_10 ; aff compassion+2 curiosite+1 ; flag source_trouvee ; flag secret_mine ; flag mine_chante_mur
+* prudent | Mémoriser le mur, et repartir chercher des outils et des bras. -> mine_10 ; aff survie+2 ; flag source_trouvee ; flag secret_mine ; flag mine_retour_outils
+* rusé | Laisser le mur. Une source derrière un mur, c'est une histoire de vieux. Chercher une vraie sortie. -> mine_10 ; aff ruse+1 survie+1 ; flag mine_ignore_source
+
+=== mine_09_cheminee
+@lieu mine_galerie
+@journal La cheminée | Creuser vers le jour.
+?flag:mine_organise :: Tu fais deux groupes. Les plus forts, au pic, dans la cheminée. Les autres, en cercle autour, à chanter. Nadeje mène, si elle est là ; sinon, c'est toi. Le chant tient la saumure à distance, au bout de la galerie, comme un chien qu'on garde à la porte.
+?!flag:mine_organise :: Tu passes devant. Personne ne t'en empêche. Personne d'autre ne veut.
+La vieille cheminée d'aération est un boyau vertical, étroit, bouché par des éboulis et du sel durci. On creuse vers le haut, à genoux, à plat ventre, la tête en arrière, le sel qui tombe dans les yeux et la bouche. Un bloc. Un autre. On fait passer les gravats de main en main, vers le bas.
+Ça monte. Lentement. Une longueur d'homme. Deux. Cinq.
+---
+À la sixième longueur, ton pic passe à travers quelque chose. Un trou. Et par le trou, un filet d'air qui n'a pas le goût du sel.
+Un air froid. Humide. Qui sent l'herbe. La terre. La pluie.
+Et une lueur. Grise. Faible. Le jour, tout là-haut, au bout d'une fissure si étroite qu'un chat n'y passerait pas.
+Derrière toi, en bas, le chant faiblit. Quelqu'un crie. La saumure a profité du moment où tout le monde s'est tourné vers le haut, vers l'air. Elle est entrée dans la galerie.
+* audacieux | Continuer à creuser, coûte que coûte. Le jour est là. -> mine_10 ; aff ambition+2 courage+1 ; flag mine_creuse_jour ; flag mine_fissure_jour ; test aff:courage>=9 / aff:ambition>=6 sinon mine_09_eboulis
+* compatissant | Redescendre aider ceux d'en bas. Le jour attendra. -> mine_10 ; aff compassion+2 loyaute+1 ; flag mine_fissure_jour ; flag mine_redescend
+* rusé | Élargir assez le trou pour toi seul{|e}, et passer. Ceux d'en bas savent chanter. -> mine_09_eboulis ; aff survie+2 cruaute+1 ; flag mine_seul_cheminee ; compte recul+1
+
+=== mine_09_eboulis
+@lieu mine_galerie
+@journal L'éboulis de la cheminée | La cheminée s'est refermée sur toi.
+@effets blessure crane_fendu Crâne entaillé :: Un bloc de sel t'est tombé sur la tête dans la cheminée. Le sang colle tes cheveux. Le monde tangue quand tu te lèves trop vite.
+Tu frappes trop fort, ou au mauvais endroit. La cheminée craque au-dessus de toi. Un bloc se détache, puis cent. Le jour disparaît. Quelque chose de lourd te frappe le crâne, et le noir devient plus noir encore.
+Tu te réveilles en bas, sur le sel, tiré{|e} par les pieds par des mains que tu ne vois pas. La cheminée est bouchée, plus qu'avant. Des tonnes de sel entre toi et le jour.
+?flag:mine_seul_cheminee :: Les mains qui t'ont tiré{|e} de là sont celles de ceux que tu laissais en bas. Ils ne te disent rien. Ils n'ont pas besoin.
+Le sang coule dans ton œil. Il sèche en cristaux.
+Au bout de la galerie, la saumure avance.
+* prudent | Te relever, et rejoindre le chant. -> mine_10 ; aff survie+1 ; flag mine_fissure_jour
+
+=== mine_10
+@lieu mine_galerie
+@combat
+@journal La Saumure se lève | Elle est entrée dans la mine.
+?flag:mine_frappe_mur :: Tu as frappé le mur lisse jusqu'à ce que tes mains saignent. Il a tenu. Mais il a sonné creux. Il y a de l'eau, derrière. Beaucoup d'eau.
+?flag:mine_chante_mur :: Tu as chanté contre le mur lisse, la main dans l'empreinte d'un Ancien. Et le mur t'a répondu : un ruissellement plus fort, juste derrière, comme une rivière qui se retourne dans son sommeil.
+?flag:mine_retour_outils :: Tu as gravé le chemin dans ta mémoire, pas à pas, pour y revenir.
+?flag:mine_ignore_source :: Tu as tourné le dos au mur lisse. Derrière toi, l'eau a continué à couler, pour personne.
+?flag:mine_creuse_jour :: Tu as creusé jusqu'à ce que la fissure soit assez large pour passer un bras. Le jour est là. Tu l'as touché. Tes doigts sont froids de pluie.
+?flag:mine_redescend :: Tu es redescendu{|e}. Tu as laissé le jour derrière toi, au bout d'une fissure. Tu ne sais pas encore si c'est la chose la plus courageuse ou la plus stupide que tu aies faite.
+?flag:mine_attend_haut :: Tu t'es réfugié{|e} dans la plus haute galerie, avec ceux qui avaient peur. Vous avez attendu. Elle est venue quand même.
+Elle arrive par toutes les galeries à la fois.
+Ce n'est plus une flaque. C'est une vague. Une vague noire, épaisse, lente, haute comme un homme, qui roule dans les galeries en écrasant les lanternes, en recouvrant les Figés, en faisant pousser derrière elle une forêt d'aiguilles blanches. Elle a un bruit, maintenant : un sifflement, comme du sel qu'on verse sur une plaie. Et une odeur de mer morte qui te soulève l'estomac.
+Là où elle touche les vivants, elle boit. L'eau de leur corps, d'un coup. Ils deviennent blancs. Ils deviennent légers. Ils deviennent du sel.
+---
+Autour de toi, les esclaves crient, courent, se cognent dans le noir. Le chant s'est arrêté. Quelqu'un hurle le nom d'un autre, encore et encore.
+?blessure:brulure_saumure / flag:mine_sait_voix_saumure :: Tu te souviens de la corniche. Elle n'aime pas la voix. Elle n'aime pas ce qui chante contre le sel.
+La vague tourne le coin de la galerie. Elle vient vers toi.
+* audacieux | Chanter, de toutes tes forces, contre le mur, et faire chanter tout le monde avec toi. -> mine_10_chant ; aff courage+2 loyaute+2 ; flag mine_chant_vague ; test aff:courage>=9 / aff:loyaute>=8 / flag:mine_apprend_chant / flag:mine_sait_voix_saumure sinon mine_10_blesse ; compte commande+1 ; bloque blessure:crane_fendu :: Ta tête tourne trop. Ta voix ne porte plus.
+* rusé | Faire tomber les poutres de soutènement derrière vous, pour boucher la galerie. -> mine_10_eboule ; aff ruse+2 ambition+1 ; flag mine_poutres ; test aff:ruse>=9 / aff:survie>=12 sinon mine_10_blesse ; bloque blessure:main_sel :: Avec une main de sel, tu ne tireras jamais une poutre.
+* compatissant | Hisser les plus faibles sur les tas de blocs, au-dessus de la vague, un par un. -> mine_10_blesse ; aff compassion+3 ; flag mine_hisse_faibles
+* prudent | Monter toi-même sur les blocs les plus hauts, et ne plus bouger. -> mine_10_eboule ; aff survie+2 ; flag mine_monte_blocs ; compte recul+1 ; test aff:survie>=12 sinon mine_mort_saumure
+* cruel | Courir sans t'arrêter, en écartant ceux qui sont devant toi. -> mine_10_eboule ; aff cruaute+2 survie+1 ; flag mine_court_vague ; compte cruaute+1 ; test aff:survie>=10 / aff:cruaute>=8 sinon mine_mort_saumure
+
+=== mine_10_chant
+@lieu mine_galerie
+@journal Le chant contre la vague | Toute la mine a chanté.
+Tu poses tes deux mains à plat contre le sel du mur, et tu chantes.
+Pas ta note. Le chant. Le chant entier, celui que Nadeje mène depuis des années, celui que tu as appris dans le noir, avec ses montées, ses descentes, ses silences. Tu le chantes fort, faux peut-être, la gorge déchirée par la soif.
+Une voix te répond. Puis deux. Puis dix. Les esclaves, contre les murs, les mains à plat, chantent avec toi. Et le sel, sous vos mains, se met à vibrer. Toute la galerie vibre. Les aiguilles blanches tremblent. Les Figés, dans les murs, résonnent comme des cloches.
+La vague arrive. Elle se dresse. Et elle s'arrête.
+---
+Elle reste là, haute comme un homme, à trois pas, sifflante, noire, tremblante. Elle n'avance plus. Elle n'aime pas la voix. Elle n'aime pas ce qui chante contre le sel. Les Anciens le savaient. Ils chantaient au Lac.
+Vous chantez jusqu'à ne plus avoir de voix. Elle recule, lentement, galerie par galerie, et redescend vers le fond. Pas vaincue. Repoussée. Elle reviendra.
+Quand le silence revient, Nadeje, ou quelqu'un d'autre, compte. Vingt-deux. Il y en a moins qu'avant. Il y en a plus que vous ne l'espériez.
+* audacieux | Dire à tout le monde ce que tu as compris : il faut descendre au Lac, et chanter là-bas. -> mine_11 ; aff courage+1 loyaute+1 ; flag mine_sait_voix_saumure ; flag mine_chef_chant
+* prudent | Te laisser tomber contre le mur, et dormir, enfin, entouré{|e} des autres. -> mine_11 ; aff survie+2 ; flag mine_sait_voix_saumure
+
+=== mine_10_eboule
+@lieu mine_galerie
+@journal Ce qui reste | Tu as survécu à la vague.
+?flag:mine_poutres :: Tu arraches la cale d'une poutre de soutènement, puis d'une autre. Le plafond gémit, puis s'effondre derrière vous, dans un fracas qui fait trembler toute la mine. La vague frappe l'éboulis de l'autre côté. Elle s'infiltre entre les blocs, en filets noirs, lentement. Mais elle ne passe plus.
+?flag:mine_monte_blocs :: Tu grimpes sur la plus haute pile de blocs, au fond de la galerie. Tu te recroquevilles. La vague passe en dessous de toi, en sifflant, à un doigt de tes pieds. Elle recouvre tout. Puis elle redescend, en laissant une forêt d'aiguilles blanches et des silhouettes blanches qui étaient des gens.
+?flag:mine_court_vague :: Tu cours. Tu écartes, tu pousses, tu passes. Derrière toi, des cris. Puis plus de cris. Tu ne te retournes pas.
+Quand c'est fini, vous êtes moins nombreux. Beaucoup moins. Ceux qui restent sont serrés dans la dernière galerie haute, sans lanterne, sans eau, au milieu des aiguilles de sel. Personne ne chante. Ou si peu.
+Le sel craque autour de vous. Il sent le silence.
+* prudent | Chanter ta note, pour relancer le chant. -> mine_11 ; aff survie+1 loyaute+1 ; flag mine_relance
+* cruel | Ne rien dire. Garder ta voix pour toi. -> mine_11 ; aff survie+1 cruaute+1 ; compte solitude+1 ; flag mine_endurci
+
+=== mine_10_blesse
+@lieu mine_galerie
+@journal La vague t'a pris les jambes | Tu es resté{|e} debout, à moitié.
+@effets blessure jambes_sel Jambes de sel :: La vague t'a pris jusqu'aux genoux. Tes jambes sont blanches, raides, comme si tu portais des bottes de pierre. Tu marches, lentement, en traînant.
+?flag:mine_hisse_faibles :: Tu hisses une vieille femme sur les blocs. Puis un enfant. Puis un homme blessé. Au quatrième, la vague arrive.
+?!flag:mine_hisse_faibles :: Ce n'est pas assez. Le chant, les poutres, ta voix : la vague passe quand même.
+Elle te prend jusqu'aux genoux. Le froid, d'abord. Puis la brûlure. Puis plus rien : tes jambes cessent d'être tes jambes. Elles deviennent lourdes, raides, blanches. Tu sens le sel monter vers tes hanches.
+Des mains t'attrapent par les bras et te hissent sur les blocs, au-dessus de la vague. Celles que tu as hissées avant, peut-être. Ou d'autres. Ils te tiennent, ils te frottent les jambes, ils chantent contre ta peau. Le sel s'arrête aux genoux.
+La vague redescend. Elle laisse derrière elle des silhouettes blanches, debout, dans la galerie. Tu restes allongé{|e} sur les blocs, avec des jambes de pierre, et le cœur qui bat encore.
+* prudent | Te remettre debout, d'une façon ou d'une autre. -> mine_11 ; aff survie+2 courage+1
+
+=== mine_mort_saumure
+@lieu mine_galerie
+@special mort
+La vague te rattrape. Elle ne te frappe pas. Elle t'enveloppe, doucement, comme une couverture froide, et elle boit.
+Tu sens l'eau quitter ton corps, d'un coup. Tes larmes, ta salive, ton sang. Tu deviens léger, si léger. Tu deviens blanc.
+Quand la vague redescend, il reste dans la galerie une silhouette de plus, debout, la bouche ouverte sur un chant qui n'est jamais sorti.
+[[Le candidat a péri.]]
+
+=== mine_11
+@lieu mine_galerie
+@journal Le dernier poste | Ceux qui restent ont décidé.
+?flag:mine_chef_chant :: Ils t'ont écouté{|e}. Personne ne veut descendre au Lac. Tout le monde sait qu'il le faut.
+?flag:mine_fissure_jour :: Quelqu'un parle de la cheminée, de la fissure, de l'air qui sent l'herbe. Elle est bouchée maintenant, ou trop étroite, ou trop haute. Mais elle existe. Le jour existe.
+?flag:source_trouvee :: Toi, tu penses au mur lisse, dans les galeries des Anciens. À l'eau qui court derrière.
+?flag:nadeje_morte :: Il n'y a plus de Voix. Quelqu'un te regarde. Puis un autre. Ils attendent que tu commences.
+Vous êtes une vingtaine, peut-être moins. Serrés dans la dernière galerie haute, dans le noir, au milieu des aiguilles de sel et des silhouettes blanches qui étaient vos voisins. Pas d'eau. Pas de lumière. Le sel craque tout autour, impatient.
+La saumure est redescendue au Lac. Elle remontera au prochain poste. Plus haut. Jusqu'ici.
+---
+Hargast, ou ce qu'il en reste, s'il est là, parle le premier, d'une voix rauque. « Il n'y a plus de treuil. Plus de maître. Plus de jour. Il y a le Lac. »
+?!flag:jory_descendu & !flag:mine_dime :: Jory, contre toi, a les lèvres fendues de soif. Il chante sa note, tout bas, sans arrêt, comme une prière.
+?!flag:mine_echange_jory & flag:mine_dime :: Bastien, contre le mur, tâte le sel. « Le cœur de la mer est en bas », dit-il. « On ne remonte pas d'une mer. On la calme, ou elle nous noie. »
+Tout le monde te regarde, dans le noir. Tu le sens.
+* audacieux | Descendre au Lac. Maintenant, avant qu'elle remonte. -> ~mine*2>mine_12 ; aff courage+2 ; flag mine_descend_lac
+* compatissant | Descendre, mais avec tout le monde, en chantant. Personne ne reste seul. -> ~mine*2>mine_12 ; aff compassion+1 loyaute+2 ; flag mine_descend_lac ; flag mine_descend_tous ; compte commande+1
+* rusé | Descendre seul{|e} par les Anciens, vers la source. Les autres feraient trop de bruit. -> ~mine*2>mine_12 ; aff ruse+2 ; si flag:source_trouvee ; flag mine_descend_lac ; flag mine_descend_seul
+
+# ---------------------------------------------------------------------
+# QUATRIÈME POSTE : LE CŒUR DE LA MER MORTE
+# ---------------------------------------------------------------------
+
+=== mine_12
+@lieu mine_lac
+@journal La Grande Taille | Au bord du Lac, au cœur de la mer morte.
+?flag:mine_descend_tous :: Vous descendez tous ensemble, en chaîne, chacun la main sur l'épaule de celui de devant, en chantant. Le chant vous précède dans les galeries comme une lanterne.
+?flag:mine_descend_seul :: Tu descends seul{|e}, par le chemin de Bastien, la main sur le mur. Derrière toi, très loin, le chant des autres s'éloigne. Puis tu ne l'entends plus.
+?flag:mine_descend_lac & !flag:mine_descend_tous & !flag:mine_descend_seul :: Tu descends le premier, ou la première. Les autres suivent, à quelques pas, sans un mot.
+La Grande Taille est la dernière galerie creusée par les esclaves d'Orbec. Une salle immense, aux murs d'un sel si pur qu'il est presque transparent, comme de la glace. Il brille. Pour la première fois depuis ton arrivée, tu vois sans lanterne : une lueur verte monte d'en bas et traverse les murs, et tout scintille, chaque cristal, chaque arête, chaque visage figé dans la paroi.
+C'est beau. C'est la chose la plus belle que tu aies vue dans ce Cauchemar, et c'est un tombeau.
+---
+Au bout de la salle, le sol s'arrête. En dessous, le Lac.
+Il remplit une caverne si grande que tu n'en vois pas le fond. Une eau noire, épaisse, immobile, qui respire. Et au milieu, une île. Une île de cristaux, hauts comme des arbres, plantés dans la saumure comme les doigts d'une main ouverte. Au cœur de l'île, quelque chose bat. Une masse de sel vert, translucide, grosse comme une maison, qui s'éclaire et s'éteint, lentement, au rythme d'un cœur.
+Le cœur de la mer morte.
+Autour de l'île, à la surface, des formes affleurent. Des têtes. Des épaules. Des mains tendues. Toutes les Dîmes, toutes les années, debout dans la saumure jusqu'à la poitrine, blanches, tournées vers le cœur, comme des fidèles autour d'un autel.
+---
+De la salle jusqu'à l'île, une chaussée de sel émerge à peine de la surface, étroite, glissante, à moitié noyée. Les Anciens l'ont construite, peut-être. Ou la saumure l'a fait pousser, pour qu'on vienne à elle.
+?flag:source_trouvee :: Sur ta gauche, au ras de l'eau, il y a une ouverture dans la paroi. Une galerie basse. Tu reconnais le sel gris des Anciens. Le mur lisse est par là, à vingt pas, derrière la saumure qui affleure.
+?flag:mine_fissure_jour :: Tu te souviens de l'air qui sentait l'herbe, en haut de la cheminée. Si loin, maintenant.
+Le cœur bat. À chaque battement, la saumure monte d'un doigt.
+* audacieux | Marcher sur la chaussée, droit vers le cœur. -> mine_13 ; aff courage+2 ; flag mine_vers_coeur
+* compatissant | Prendre la galerie des Anciens, vers le mur lisse et l'eau douce. -> mine_13 ; aff compassion+1 curiosite+2 ; si flag:source_trouvee ; flag mine_vers_source
+* rusé | Examiner les poutres de la Grande Taille. Le plafond tient sur trois piliers. Trois. -> mine_13 ; aff ruse+2 ambition+1 ; flag mine_vers_poutres
+* prudent | Chercher, le long de la paroi, un chemin qui remonte. Il y a peut-être une issue que le Lac ne garde pas. -> mine_13 ; aff survie+2 ; flag mine_vers_fuite ; compte recul+1
+
+=== mine_13
+@lieu mine_lac
+@combat
+@journal La chaussée de sel | Les Figés du Lac se sont tournés vers toi.
+?flag:mine_vers_coeur :: La chaussée craque sous tes pieds. La saumure lèche tes chevilles à chaque pas. Elle brûle.
+?flag:mine_vers_source :: La galerie des Anciens est noyée jusqu'aux genoux. La saumure y est plus calme, plus froide. Tu avances, la main sur les empreintes des Anciens.
+?flag:mine_vers_poutres :: Tu grimpes le long de la paroi jusqu'au premier pilier. Une poutre de chêne noir, énorme, cerclée de fer, plantée dans le sel. Elle porte le plafond de la Grande Taille, et des centaines de tonnes de sel au-dessus.
+?flag:mine_vers_fuite :: Tu longes la paroi, cherchant une fissure, un boyau, n'importe quoi qui monte.
+Le cœur bat plus fort. Il t'a senti{|e}.
+Autour de l'île, les Figés bougent. Pas beaucoup. Ils tournent la tête, lentement, avec un bruit de sel qui se fend. Ils se tournent vers toi. Ils ne sont pas vivants. Ils sont à elle, comme le sel, comme l'eau. Et la saumure, entre eux, se soulève, et forme des bras.
+Des bras noirs, épais, qui sortent de l'eau, et qui cherchent.
+?flag:mine_descend_tous :: Derrière toi, les autres chantent. Le chant tient les bras à distance, un peu. Il ne tiendra pas longtemps.
+* prudent | Avancer en chantant contre le mur, comme sur la corniche. -> mine_14 ; aff survie+2 ; flag mine_traverse_chant ; test aff:survie>=12 / flag:mine_sait_voix_saumure / flag:mine_descend_tous sinon mine_13_bras
+* audacieux | Courir, sauter de Figé en Figé, au-dessus des bras. -> mine_14 ; aff courage+2 ; flag mine_traverse_saut ; compte affront+1 ; test aff:courage>=11 sinon mine_13_bras ; bloque blessure:jambes_sel / blessure:entaille_epee :: Avec ces jambes-là, tu ne sauteras pas.
+* rusé | Briser un Figé et le jeter dans l'eau, loin, pour que les bras s'y précipitent. -> mine_14 ; aff ruse+2 cruaute+1 ; flag mine_traverse_leurre ; test aff:ruse>=10 / aff:curiosite>=12 sinon mine_13_bras
+* compatissant | Avancer lentement, en touchant le front de chaque Figé, en lui chantant sa note. -> mine_14 ; aff compassion+3 ; flag mine_traverse_figes ; test aff:compassion>=14 / flag:mine_apprend_chant sinon mine_13_bras
+
+=== mine_13_bras
+@lieu mine_lac
+@journal Les bras de la Saumure | Elle t'a attrapé{|e}, et elle t'a lâché{|e}.
+@effets blessure saumure_poumons Sel dans les poumons :: La Saumure t'a tiré{|e} sous la surface. Tu tousses du sel. Chaque respiration racle, comme du sable dans la gorge.
+Un bras noir t'attrape à la taille. Il te tire. Tu tombes dans la saumure, et elle se referme sur toi.
+C'est épais comme du miel, et ça brûle comme le feu. Tes yeux. Ta bouche. Ton nez. Tu ne vois rien, tu ne respires plus, et tu sens l'eau quitter ton corps, aspirée, comme une bouche qui boit.
+Tu cries, sous la saumure. Un cri sans air, plein de sel.
+Et elle te lâche. D'un coup. Comme si ton cri l'avait brûlée, elle aussi.
+Tu remontes. Tu craches. Tu t'accroches à quelque chose de froid et de dur : un Figé, debout dans le Lac, qui te tient sans le vouloir, comme une bouée de pierre. Tu restes accroché{|e} à lui, à tousser du sel, jusqu'à ce que tes poumons acceptent de nouveau l'air.
+Puis tu avances. Plus lentement. Avec une main sur sa tête blanche, comme pour le remercier.
+* prudent | Continuer. -> mine_14 ; aff survie+2 ; flag mine_sait_voix_saumure
+
+=== mine_14
+@lieu mine_lac
+@combat
+@journal Le cœur de la mer morte | Ce qui veut redevenir une mer.
+?flag:mine_traverse_chant :: Tu chantes contre la paroi, puis contre les Figés, puis contre ta propre peau. Les bras hésitent, reculent, reviennent, reculent encore. Tu passes.
+?flag:mine_traverse_saut :: Tu sautes. Une épaule blanche, une tête, une main tendue. Les bras jaillissent de l'eau derrière tes talons. Tu ne t'arrêtes pas. Tu passes.
+?flag:mine_traverse_leurre :: Le Figé que tu brises tombe dans l'eau avec un bruit énorme. Les bras se jettent dessus, des dizaines, comme des poissons sur du pain. Tu passes pendant qu'ils le dévorent.
+?flag:mine_traverse_figes :: Tu touches chaque front, et tu chantes. Une note par Figé. Et chaque Figé que tu touches cesse de bouger, et ses yeux de sel se ferment, comme si quelqu'un, dedans, s'endormait enfin. Les bras te laissent passer entre eux, par respect, ou par habitude.
+Tu es arrivé{|e}.
+?flag:mine_vers_coeur / flag:mine_vers_fuite :: Sur l'île. Entre les cristaux hauts comme des arbres. Devant le cœur, qui bat, vert, énorme, et dont la lumière te traverse comme si tu étais de verre.
+?flag:mine_vers_source :: Devant le mur lisse. De l'autre côté, l'eau douce chante, plus fort que jamais. Derrière toi, à travers la galerie noyée, le cœur bat, et sa lueur verte éclaire le mur.
+?flag:mine_vers_poutres :: Au pied du troisième pilier, celui qui porte le centre de la Grande Taille, juste au-dessus du Lac et de l'île. Tu vois le cœur battre, en dessous, à travers l'eau.
+---
+La saumure se lève.
+Pas une vague. Une forme. Elle monte du Lac, autour du cœur, et elle prend une forme qui ressemble à une femme, ou à une mer, ou aux deux : une silhouette haute comme la caverne, faite d'eau noire et de sel, avec des cristaux à la place des os et le cœur vert battant dans sa poitrine. Elle n'a pas de visage. Elle a une bouche. Une bouche immense, qui boit.
+Elle ne parle pas. Elle n'a jamais parlé. Mais tu comprends ce qu'elle veut, comme on comprend la soif. Elle était une mer. On l'a laissée mourir, on l'a creusée, on lui a pris son sel et on lui a refusé l'eau. Elle veut tout boire. Tout ce qui vit. Jusqu'à redevenir une mer.
+[[La Saumure. Démon Dormant.]]
+?flag:mine_descend_tous :: Derrière toi, le chant des esclaves tremble, mais il tient.
+* compatissant | Briser le mur lisse et rendre à la mer morte l'eau douce que le premier maître lui a volée. -> mine_15_source ; aff compassion+2 courage+2 ; si flag:mine_vers_source ; compte epargne+1 ; test aff:courage>=10 / aff:compassion>=13 / flag:mine_chante_mur / flag:mine_frappe_mur sinon mine_mort_lac ; flag exploit ; bloque blessure:main_sel & blessure:jambes_sel :: Avec des mains et des jambes de sel, tu n'as plus de quoi frapper ce mur.
+* rusé | Faire sauter la cale du troisième pilier, et laisser la Grande Taille s'effondrer sur le cœur. -> mine_15_effondrement ; aff ruse+2 ambition+2 ; si flag:mine_vers_poutres ; test aff:ruse>=10 / aff:ambition>=8 sinon mine_mort_lac ; flag exploit
+* audacieux | Planter ton épée ou ton pic dans le cœur vert, de toutes tes forces. -> mine_15_coeur ; aff courage+3 ; si flag:mine_vers_coeur / flag:mine_vers_fuite ; compte affront+1 ; test aff:courage>=12 / flag:mine_traverse_figes & aff:courage>=9 sinon mine_mort_lac ; flag exploit ; bloque blessure:main_sel / blessure:saumure_poumons :: Ton corps n'a plus la force d'enfoncer quoi que ce soit dans ce cristal.
+* compatissant | Chanter, avec tous ceux qui sont venus, le chant entier, jusqu'à ce qu'elle se rendorme. -> mine_15_chant ; aff loyaute+3 compassion+1 ; si flag:mine_descend_tous / flag:mine_chef_chant ; compte epargne+1 ; test aff:loyaute>=8 / aff:compassion>=13 / flag:mine_apprend_chant sinon mine_mort_lac
+* cruel | Pousser vers elle ceux qui t'ont suivi{|e}. Pendant qu'elle boit, tu remontes. -> mine_15_dime ; aff cruaute+3 survie+2 ; si flag:mine_descend_tous / flag:mine_descend_lac ; flag sacrifie ; compte meurtre+1
+* prudent | Te tenir au milieu de la galerie, les bras écartés, et laisser le sel te prendre. Qu'il fasse de toi un pilier entre elle et les autres. -> mine_fin_pilier ; aff loyaute+2 compassion+2
+* prudent | Fuir. Par la cheminée, par la fissure, par n'importe où. Revoir le jour, seul{|e} s'il le faut. -> mine_15_jour ; aff survie+3 ; si flag:mine_fissure_jour / flag:mine_vers_fuite ; compte recul+1 ; test aff:survie>=13 / aff:ruse>=11 sinon mine_mort_lac
+
+# ---------------------------------------------------------------------
+# ISSUES
+# ---------------------------------------------------------------------
+
+=== mine_15_source
+@lieu mine_anciennes
+@journal L'eau douce | Tu as rendu sa source à la mer morte.
+Tu frappes le mur lisse. Avec ton pic, avec une épée, avec tes poings, avec ce qui te reste. Une fois. Dix fois. Le sel se fend. Un filet d'eau sort de la fente, clair, froid, et coule sur ta main.
+De l'eau douce. Elle a le goût de la pluie. Tu en pleurerais.
+Tu frappes encore. La fente s'élargit. Le filet devient un jet. Le jet devient un torrent. Le mur cède d'un coup, et une rivière entière jaillit des galeries des Anciens, froide, vive, rugissante, et se jette dans le Lac.
+---
+La Saumure hurle. Pour la première fois, elle a une voix : le cri de toute une mer qui reçoit enfin à boire. L'eau douce se mêle à la saumure noire, la dilue, la refroidit. La forme géante tremble, se défait, s'affaisse. Les cristaux de ses os fondent. Le cœur vert, dans sa poitrine, bat plus lentement, plus lentement, puis s'éteint, apaisé, comme une lanterne qu'on souffle à l'aube.
+Autour de l'île, les Figés fondent. Doucement. Le sel qui les recouvrait coule en filets blancs dans l'eau douce, et en dessous, il n'y a plus rien, ou presque : des os, propres, qui s'enfoncent lentement. Libres.
+---
+L'eau monte. Pas la saumure : l'eau douce, claire, qui remplit le Lac et remonte les galeries. Tu nages, tu te laisses porter. Elle t'emmène là d'où elle vient : par la galerie des Anciens, puis par un boyau que personne ne connaissait, en pente, vers le haut, toujours vers le haut, le long du lit de la source.
+?flag:mine_descend_tous :: Les autres nagent avec toi. Tu entends leurs voix, derrière, qui chantent en crachant l'eau.
+Et au bout, une lumière.
+Tu sors de la terre par une fente, au flanc d'une colline, dans une herbe mouillée, sous un ciel gris qui pleut. C'est le jour. C'est la pluie. C'est la chose la plus belle du monde.
+[[Tu as revu le jour.]]
+[[Épreuve accomplie.]]
+[[Tu as découvert ce que la mine avait muré.]]
+* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag mine_fin_source ; souvenir Gourde des Anciens :: Une petite gourde de sel taillé, toujours pleine d'une eau douce et froide. Elle ne se vide jamais tout à fait.
+
+=== mine_15_effondrement
+@lieu mine_lac
+@journal La Grande Taille | Tu as fait tomber la mine sur le cœur de la mer.
+Tu arraches la cale du troisième pilier. Le chêne noir gémit. Le fer qui le cercle éclate. Puis le pilier se plie, comme un genou, et tout le plafond de la Grande Taille, ce sel pur et transparent qu'Orbec voulait tant, se met à tomber.
+Il tombe sur l'île. Sur les cristaux. Sur le cœur. Des centaines de tonnes de sel blanc qui s'écrasent dans le Lac, dans un bruit si énorme que tu ne l'entends pas : tu le sens, dans ta poitrine, dans tes dents, dans le sol qui se soulève.
+---
+Tu cours. Tu cours le long de la paroi pendant que la caverne s'effondre derrière toi. La poussière de sel te brûle les yeux. Un bloc te frôle. Un autre.
+Quand le silence revient, il n'y a plus de Lac. Il y a une montagne de sel blanc, là où était l'eau. Le cœur est dessous. Il ne bat plus. Ou s'il bat, c'est si loin, si profond, sous tant de sel, que personne ne l'entendra avant mille ans.
+La saumure ne monte plus.
+?flag:mine_descend_tous :: Tu retrouves les autres dans la galerie haute. Il en manque. L'effondrement a pris ceux qui étaient trop près. Tu ne leur avais pas dit. Tu n'avais pas eu le temps.
+---
+Il vous faut deux postes de plus pour rouvrir la vieille cheminée d'aération. Vingt mains, à genoux, à tour de rôle, en chantant. Et un matin, ou un soir, ou un moment quelconque, la fissure s'élargit, et un ciel gris apparaît au bout. De la pluie tombe dans la cheminée, sur vos visages levés.
+[[Tu as abattu un Démon Dormant : la Saumure.]]
+[[Tu as revu le jour.]]
+[[Épreuve accomplie.]]
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag mine_fin_effondrement ; eclat Éclats de la Saumure :: Des fragments d'âme verts et translucides, salés sur la langue, lourds comme une mer.
+
+=== mine_15_coeur
+@lieu mine_lac
+@journal Le cœur de la mer morte | Tu as frappé le cœur, et il s'est brisé.
+Tu cours vers le cœur, entre les cristaux. La Saumure se penche sur toi, sa bouche immense ouverte. Tu ne la regardes pas. Tu regardes le cœur vert, qui bat, qui t'éblouit.
+Tu frappes.
+Le fer entre dans le sel vert comme dans de la glace. Une fêlure part de la blessure, file à travers le cœur, se divise, se multiplie, et le cœur éclate de l'intérieur dans une gerbe de lumière verte qui illumine toute la caverne, chaque Figé, chaque cristal, chaque visage.
+---
+La Saumure s'effondre. Elle ne hurle pas. Elle retombe dans le Lac, simplement, comme une vague qui s'écrase, et elle redevient de l'eau. Noire, épaisse, morte. Une mer morte, vraiment morte cette fois.
+Les Figés ne fondent pas. Ils restent debout, tournés vers l'île vide. Mais ils ne bougent plus. Ils ne bougeront plus jamais.
+Tu restes à genoux sur l'île, au milieu des éclats verts qui s'éteignent un par un. Tes mains saignent, coupées par le cristal. Le sang tombe dans la saumure et ne se mélange pas.
+Il faudra des postes et des postes pour rouvrir la cheminée. Mais vous les avez, maintenant. Le Lac ne monte plus. Un jour, au bout de la fissure, la pluie tombera sur ton visage.
+[[Tu as abattu un Démon Dormant : la Saumure.]]
+[[Épreuve accomplie : tu reverras le jour.]]
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag mine_fin_coeur ; souvenir Éclat du Cœur Vert :: Un cristal vert gros comme un pouce. Tenu en main, il assèche toute eau empoisonnée autour de toi.
+
+=== mine_15_chant
+@lieu mine_lac
+@journal Le chant des Anciens | Toute la mine a chanté la mer morte jusqu'au sommeil.
+Tu chantes. Ceux qui sont venus avec toi chantent. Vous vous tenez au bord de l'eau, les mains à plat sur le sel des parois, et vous chantez le chant entier, celui qui monte et qui descend, celui que les Anciens chantaient ici avant que le premier maître fasse murer la source.
+La Saumure s'arrête. Elle écoute. Le sel vibre sous vos mains, dans les murs, dans les Figés, dans l'île. Toute la caverne vibre avec vous, comme une cloche immense.
+Elle recule. Elle se tasse. Elle redescend dans le Lac, lentement, comme quelqu'un qui se recouche après un mauvais rêve. Le cœur vert bat plus lentement. Puis il se voile, comme un œil qui se ferme.
+---
+Vous chantez longtemps. Toute une nuit, peut-être. Quand vous vous arrêtez, la voix brisée, la saumure est redescendue d'une hauteur d'homme. Le cœur dort. Il ne mourra pas. Il dormira, tant qu'on chantera pour lui.
+?!flag:nadeje_morte :: Nadeje pose une main sur ton épaule. « Il faudra revenir », dit-elle, d'une voix qu'elle n'a plus. « Chaque année. Comme les Anciens. Pas pour lui donner dix des nôtres. Pour lui chanter. »
+?flag:nadeje_morte :: Quelqu'un dit qu'il faudra revenir chaque année, comme les Anciens. Pas pour la Dîme. Pour chanter. Tout le monde est d'accord, dans le noir.
+Vous remontez. Vous rouvrez la vieille cheminée en deux postes, en chantant. Et au bout, la pluie.
+[[La Saumure s'est rendormie.]]
+[[Tu as revu le jour.]]
+[[Épreuve accomplie.]]
+* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag mine_fin_chant ; echo Chœur des Galeries (fragment) :: L'écho de vingt voix d'esclaves qui chantent dans le noir. Tant qu'il chante, le sel ne te prend pas.
+
+=== mine_15_dime
+@lieu mine_lac
+@journal La dernière Dîme | Tu l'as nourrie, et tu es remonté{|e}.
+Tu te retournes vers ceux qui t'ont suivi{|e}. Ils te regardent. Ils ont confiance. Ils t'ont suivi{|e} jusqu'ici parce que tu leur as dit que c'était le seul chemin.
+Tu pousses le premier. Il tombe dans la saumure. Les bras noirs se referment sur lui. Il ne crie même pas : il ne comprend pas. Tu pousses le deuxième. La Saumure boit. Elle boit, et elle se tasse, et elle s'alourdit, comme une bête repue, et elle oublie de te regarder.
+Tu cours. Le long de la paroi, vers la Grande Taille, vers les galeries hautes, vers la cheminée. Derrière toi, des cris, enfin. Des noms. Le tien, peut-être.
+---
+Tu creuses la cheminée seul{|e}. Deux postes, trois. Seul{|e}, en chantant ta propre note pour que le sel ne te prenne pas, et chaque fois que tu chantes, tu entends l'écho des autres dans le noir, en bas, qui ne chantent plus.
+Un jour, la fissure s'ouvre. La pluie tombe sur ton visage.
+Tu as revu le jour. C'était ton épreuve. Tu l'as accomplie.
+[[Tu as revu le jour.]]
+[[Épreuve accomplie.]]
+[[Le Sort a compté ceux que tu as donnés. Il n'oublie pas.]]
+* cruel | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag mine_fin_dime
+
+=== mine_15_jour
+@lieu mine_galerie
+@journal Le jour, seul{|e} | Tu es remonté{|e}, et la mine s'est noyée derrière toi.
+Tu fuis. Tu tournes le dos au Lac, à l'île, aux bras noirs, à ceux qui t'ont suivi{|e}. Tu cours dans les galeries, vers le haut, toujours vers le haut, vers la cheminée, vers la fissure, vers l'air qui sent l'herbe.
+Derrière toi, la Saumure monte. Galerie après galerie. Elle te poursuit, sans se presser. Elle sait que la mine est à elle.
+Tu creuses. Tu creuses avec tes ongles, avec ta tête, avec ce qui te reste. Le sel tombe dans tes yeux. Tu entends, très loin en dessous, des voix qui chantent, puis qui ne chantent plus.
+---
+La fissure s'ouvre. Assez pour une épaule. Assez pour un corps maigre. Tu passes, en arrachant ta peau sur le sel, et tu roules dans une herbe mouillée, sous un ciel gris, sous la pluie.
+Tu restes allongé{|e} sur le dos, les yeux ouverts, la bouche ouverte, à boire la pluie.
+Sous la colline, très loin, une mer morte remonte lentement vers la surface, et elle boit tout ce qu'elle trouve en chemin.
+[[Tu as revu le jour.]]
+[[Épreuve accomplie.]]
+* prudent | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag mine_fin_jour ; compte solitude+1
+
+=== mine_fin_pilier
+@lieu mine_lac
+@special fin Le Pilier de Sel
+@journal Le Pilier de Sel | Tu as laissé le sel te prendre, pour tenir la mine debout.
+Tu t'arrêtes. Au milieu de la galerie, entre le Lac et les autres. Tu écartes les bras. Tu poses tes paumes à plat contre les deux parois. Et tu te tais.
+Le sel sent le silence. Il vient.
+Il monte sur tes pieds, une couche, puis une autre. Il est froid, puis il n'est plus rien. Il monte sur tes jambes, sur tes hanches, sur ta poitrine. Il te prend, et il prend les parois avec toi, et il fait de vous un seul bloc, un seul mur, un pilier blanc en travers de la galerie.
+La Saumure arrive. Elle frappe le pilier. Elle frappe encore. Le pilier tient.
+---
+Derrière toi, de l'autre côté, ceux qui t'ont suivi{|e} chantent. Ils chantent pour toi, longtemps, jusqu'à ce que ta bouche soit blanche. Puis ils remontent. Ils rouvrent la cheminée, en chantant. Ils voient le jour.
+[[Candidat. Ton épreuve n'est pas accomplie.]]
+[[Tu n'as pas revu le jour.]]
+[[Réveille-toi.]]
+Tu ne te réveilles pas. Tu es du sel. Le sel ne se réveille pas.
+---
+Les années passent dans la mine fermée. Personne n'y descend plus. Ou si : une fois par an, une poignée d'anciens esclaves, devenus vieux, descendent par la cheminée avec des lanternes. Ils viennent jusqu'au pilier blanc, au fond de la galerie, et ils posent leurs mains dessus, à plat, et ils chantent.
+?!flag:jory_descendu :: Le plus jeune boite. Il chante faux. Il chante plus fort que les autres.
+Dans le monde éveillé, dans un Centre de confinement aux lits blancs, un corps de seize ans devient lentement très léger, très pâle, et cesse de respirer sans que personne comprenne pourquoi sa peau a ce goût de sel.
+Au fond d'une mine qui n'a jamais existé, un pilier blanc tient la mer morte à distance. Il ne sent rien. Il entend, une fois par an, des voix qui chantent sa note.
+
+=== mine_mort_lac
+@lieu mine_lac
+@special mort
+Ce n'est pas assez. Ta force, ta voix, ton cœur : ce n'est pas assez pour une mer.
+Elle se penche sur toi, sa bouche immense ouverte, et elle boit. Tes larmes. Ta salive. Ton sang. Toute l'eau de ton corps, d'un seul coup, comme on vide une coupe.
+Tu deviens blanc{|he}. Tu deviens lég{er|ère}. Tu deviens du sel, debout dans la saumure, tourné{|e} vers le cœur, au milieu des autres.
+[[Le candidat a péri.]]

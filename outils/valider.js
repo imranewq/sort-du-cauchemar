@@ -71,6 +71,11 @@ function verifCible(c, sc, quoi) {
 }
 function verifTexte(t, sc) {
   for (const j of jetonsDe(t)) if (!JETONS.includes(j)) err('jeton inconnu « {' + j + '} »', ou(sc));
+  // Accords mal formés : « fier{|ère} » donne « fierère » (il faut « fi{er|ère} »).
+  for (const m of String(t).matchAll(/([A-Za-zÀ-ÿ]*)\{([^{}|]*)\|([^{}|]*)(?:\|[^{}]*)?\}/g)) {
+    const masc = m[1] + m[2], suf = m[3];
+    if (!m[2] && ((masc.endsWith('x') && suf.startsWith('se')) || (masc.endsWith('er') && suf.startsWith('ère')) || (masc.endsWith('e') && suf === 'e'))) err('accord mal formé « ' + m[0] + ' » (féminin : « ' + m[1] + suf + ' »)', ou(sc));
+  }
   const ouv = (t.match(/\{/g) || []).length, fer = (t.match(/\}/g) || []).length;
   if (ouv !== fer) err('accolades déséquilibrées', ou(sc));
 }

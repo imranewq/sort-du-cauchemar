@@ -453,7 +453,7 @@ A('roc', 'courage+survie', '', 'Roc Inébranlable',
   ['La Montagne', "Tu ne bouges plus. Rien ne te fait bouger. Même un Titan s'arrête devant toi."],
   ['Le Socle Sacré', "Le monde peut s'appuyer sur toi. Tu tiens une Porte fermée par ta seule présence."]);
 A('fauve', 'courage+survie', '', 'Fauve Acculé',
-  "Plus on te pousse dans un coin, plus tu deviens dangereux{|se}.",
+  "Plus on te pousse dans un coin, plus tu deviens dangereu{x|se}.",
   ['Coin Mortel', "Blessé{|e} ou acculé{|e}, tu deviens plus rapide et plus fort{|e}."],
   ['Rugissement', "Un cri qui étourdit les créatures proches."],
   ['Dernier Bond', "Au bord de la mort, tu peux porter un coup d'une violence inouïe."],

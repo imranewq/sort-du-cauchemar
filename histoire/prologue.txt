@@ -310,7 +310,7 @@ Les Éveillés du gouvernement arrivent quatre minutes plus tard. C'est trois mi
 === p_mort_murs
 @lieu peripherie
 @special mort
-Les murs de la ville sont plus hauts de près. Tu trouves une brèche que les contrebandiers utilisent, et tu passes de l'autre côté au crépuscule, fiévreux{|se}, fier{|ère}, libre.
+Les murs de la ville sont plus hauts de près. Tu trouves une brèche que les contrebandiers utilisent, et tu passes de l'autre côté au crépuscule, fiévreu{x|se}, fi{er|ère}, libre.
 Dehors, le monde ne ressemble à rien de ce que montrent les écrans. Il est silencieux. Il est grand. Il est rempli de choses qui ont faim.
 Tu t'endors contre un rocher, à trois kilomètres des murs. Tu ne vas jamais jusqu'au Premier Cauchemar. Ce qui rôde dans les terres mortes te trouve bien avant.
 [[Le candidat a été perdu.]]

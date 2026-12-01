@@ -312,7 +312,7 @@ Il frappe comme une avalanche. Chaque coup de hache fend la pierre là où tu é
 ?flag:harus_capa :: Tu fais appel à {capa}. Ton Aspect répond, mais une demi-seconde trop tard, comme une main qui hésite.
 ?flag:harus_attente :: Harus a vu ce geste mille fois.
 ?flag:harus_garde :: Ton Aspect reçoit le premier coup. Le deuxième passe à travers, comme si le premier avait servi à mesurer ta force.
-?flag:harus_ombre / flag:harus_lu :: Tu as été rapide{|e}. Harus a été plus patient.
+?flag:harus_ombre / flag:harus_lu :: Tu as été rapide. Harus a été plus patient.
 ?flag:harus_capa :: Harus a déjà affronté des Dormeurs qui comptaient sur leur Aspect. Il ne regarde jamais leurs mains : il regarde leurs yeux, et les tiens t'ont trahi{|e}. Il a laissé l'ouverture exprès, comme on laisse une porte entrouverte à un animal qu'on veut attraper. Le manche de la hache te cueille sous le menton.
 Tu tombes sur les pavés de la cour, et le dernier son que tu entends, au loin, c'est la voix de Kai qui chante, très haut, au-dessus du vacarme.
 [[Le Dormeur a péri.]]

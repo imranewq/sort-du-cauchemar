@@ -136,7 +136,7 @@ Le soir, un autre soldat te coince près des écuries. Tibor, un déserteur au v
 Le silence qui suit ton récit est total. Puis Vael fait un geste, et deux soldats t'escortent avec lui vers les fondations, par un escalier que les esclaves n'ont pas le droit d'emprunter.
 La crypte des Commandants est longue, basse, glaciale. Des sarcophages alignés, chacun portant un nom effacé. Le dernier est ouvert. Vide. Le couvercle de pierre a été poussé de l'intérieur, et sur la poussière, des traces de pas mènent vers la poterne.
 Vael parle sans te regarder. « Chaque hiver, depuis toujours, le fort donne quelqu'un au Seigneur Pâle. Un esclave, la nuit la plus longue. En échange, il dort. Cet hiver, mon père est mort avant d'avoir choisi. Le rite n'a pas été fait. »
-Il se tourne enfin vers toi. « Tu es courageux{|se}. Tu n'as pas de famille ici. Tu ferais une offrande convenable. »
+Il se tourne enfin vers toi. « Tu es courageu{x|se}. Tu n'as pas de famille ici. Tu ferais une offrande convenable. »
 * audacieux | Lui dire qu'un rite qui exige un esclave par an n'a jamais fait dormir personne. -> col_07 ; aff courage+2 curiosite+1 ; flag doute_rite ; rel Vael-5 rival "Il veut t'offrir au Seigneur Pâle."
 * rusé | Accepter, pour gagner du temps et sa confiance. -> col_07 ; aff ruse+2 ; flag offrande_promise ; rel Vael+15 allié "Il compte sur ton sacrifice." ; compte mensonge+1
 * compatissant | Proposer de chercher une autre solution dans les archives de la crypte. -> col_07 ; aff curiosite+2 loyaute+1 ; flag legende ; rel Vael+5 rival "Il t'accorde une nuit pour trouver mieux."
