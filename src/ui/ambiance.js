@@ -19,7 +19,9 @@ export const AMB = {
   ruines:     { h: '#06060a', b: '#1c1a22', part: 'cendres', n: 60, ruines: true, drone: { f: 43, cut: 300, bruit: 0.03 } },
   temple:     { h: '#05040a', b: '#1b1630', part: 'poussiere', n: 70, lune: true, drone: { f: 62, cut: 420, bruit: 0.015 } },
   brume:      { h: '#040506', b: '#13171b', part: 'brume', n: 30, drone: { f: 40, cut: 260, bruit: 0.04 } },
-  academie:   { h: '#050913', b: '#1d2a40', part: 'neige', n: 60, ville: true, drone: { f: 50, cut: 450, bruit: 0.03 } }
+  academie:   { h: '#050913', b: '#1d2a40', part: 'neige', n: 60, ville: true, drone: { f: 50, cut: 450, bruit: 0.03 } },
+  pluie:      { h: '#04060a', b: '#151b22', part: 'pluie', n: 210, ruines: true, drone: { f: 45, cut: 300, bruit: 0.06 } },
+  ossuaire:   { h: '#020304', b: '#0b1012', part: 'brume', n: 34, drone: { f: 34, cut: 190, bruit: 0.025 } }
 };
 
 const cv = document.getElementById('fond');

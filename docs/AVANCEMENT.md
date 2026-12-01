@@ -6,13 +6,13 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 367 (Prologue en version longue, le reste du prototype) | environ 1 200 à 1 300, en version longue |
-| Cauchemars | 7 (2 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
-| Fins (définitives) | 10 | environ 50 |
+| Scènes écrites | 428 (Prologue et Vaudrenne en version longue, le reste du prototype) | environ 1 200 à 1 300, en version longue |
+| Cauchemars | 8 (3 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
+| Fins (définitives) | 11 | environ 50 |
 | Jalons | 4 | — |
-| Aspects | 102 (93 obtenables, 9 en attente de leur Cauchemar) | environ 100 |
+| Aspects | 102 (96 obtenables, 6 en attente de leur Cauchemar) | environ 100 |
 | Défauts | 31 (29 obtenables, 2 liés au Col et au Lamentation) | environ 30 |
-| Événements tirés au hasard | 58 (13 réserves) | au moins 150 |
+| Événements tirés au hasard | 69 (14 réserves) | au moins 150 |
 | Longueur d'une partie terminée | médiane 120 scènes | 150 à 250 |
 
 ## Étape 1 : terminée
@@ -89,8 +89,8 @@ Ordre de travail conseillé. Pousser après chaque point.
 5. [ ] **5 Premiers Cauchemars** en version longue, de 28 à 35 scènes par partie chacun, avec leur réserve d'événements, leurs morts, au moins un secret (nature rare ou divine) et **une fin définitive** (le héros reste dans le Cauchemar) :
    - Col des Mille Lames : à réécrire (`histoire/cauchemars/1_col.txt`) ;
    - Lamentation : à réécrire (`1_lamentation.txt`) ;
-   - Quarantaine de Vaudrenne : nouveau (`1_vaudrenne.txt`) ; ville sous la pluie, peste grise, rôle de fossoyeur ;
+   - [x] **Quarantaine de Vaudrenne** (`1_vaudrenne.txt`, réserve `ev_vaudrenne.txt`) : écrit. 27 à 32 scènes par partie (médiane 28, environ 7 900 mots), 4 jours, 11 événements, 7 morts, 6 issues (le nom d'Aubin rendu = secret `secret_vau` ; le feu ; le clou ; Ancel prend sa place ; l'offrande d'Odile ; l'aube et la ville brûlée) et la fin définitive « Le Dernier Fossoyeur ». Combats : le premier Muet, les Tanneries, la poterne, l'ossuaire, le Gisant ; blessures qui pèsent ensuite (morsure qui devient bras gris, carreau, eau dans les poumons…). Les 3 Aspects de Vaudrenne ont leurs flags.
    - Monastère des Cloches Muettes : nouveau (`1_cloches.txt`) ; temple en ruine sur une falaise, rôle de novice ;
    - Mine des Chanteurs : nouveau (`1_mine.txt`) ; souterrain, esclaves du sel, voix dans le noir.
-6. [ ] **Acte I** : réécrire `a1_aspect` et `a1_reveil` pour les 5 Cauchemars, ajouter les lieux dans `donnees/lieux.js` et les ambiances dans `src/ui/ambiance.js` si besoin.
+6. [ ] **Acte I** (commencé : `a1_reveil` soigne les blessures du Cauchemar et les raconte) : réécrire `a1_aspect` et `a1_reveil` pour les 5 Cauchemars, ajouter les lieux dans `donnees/lieux.js` et les ambiances dans `src/ui/ambiance.js` si besoin.
 7. [ ] Lancer `npm run valider` et `npm run test:e2e`, mettre à jour ce fichier, puis faire un commit et pousser.

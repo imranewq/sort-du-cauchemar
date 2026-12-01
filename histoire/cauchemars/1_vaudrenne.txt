@@ -1,0 +1,809 @@
+# =====================================================================
+# PREMIER CAUCHEMAR C : LA QUARANTAINE DE VAUDRENNE
+# Une ville fermée sous la pluie, la Grise, les Muets, le saint noyé.
+# Rôle : apprenti{|e} fossoyeur. Épreuve : que Vaudrenne enterre son
+# dernier mort. Quatre jours. Réserve d'événements : « vaudrenne ».
+# Secret : le vrai nom du saint, dans le registre d'Ancel (secret_vau).
+# Fin définitive : « Le Dernier Fossoyeur » (le héros reste).
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# PREMIER JOUR
+# ---------------------------------------------------------------------
+
+=== vau_01
+@lieu vau_fosse
+@acte acte1
+@effets decouvre vau_fosse ; flag cauchemar_vaudrenne
+@journal La Quarantaine de Vaudrenne | Le Sort t'a jeté{|e} dans une ville fermée, sous la pluie, parmi les morts.
+La pluie te réveille. Une pluie froide, régulière, qui tombe sur ton visage depuis longtemps, on dirait, parce que tes cils sont collés et que tes lèvres ont le goût de la terre.
+Tu es couché{|e} sur quelque chose de dur et de mou à la fois. Tu tournes la tête. Une main grise est posée à côté de ta joue, ouverte, les ongles noirs. Elle ne t'appartient pas. Elle n'appartient plus à personne.
+Tu es dans une charrette. Une charrette pleine de morts.
+---
+Tu te redresses d'un coup, et ton corps te répond mal. Ce n'est pas le tien. Il est plus maigre, plus dur, avec des mains larges et calleuses, des ampoules anciennes au creux des paumes, et une odeur de terre mouillée incrustée dans la peau. Tu portes une blouse de toile grossière, un tablier de cuir, des sabots.
+[[Bienvenue dans ton Premier Cauchemar, candidat.]]
+[[Ton rôle : apprenti{|e} fossoyeur de la ville de Vaudrenne.]]
+[[Ton épreuve : que Vaudrenne enterre son dernier mort.]]
+La voix se tait. La pluie, non.
+---
+Autour de la charrette, une ville de pierre grise s'étage sur une colline. Des toits pointus d'ardoise, des gouttières en forme de bêtes qui vomissent l'eau dans les ruelles, des volets fermés partout, cloués parfois, avec une croix tracée à la chaux. En haut de la colline, une cathédrale énorme et noire mange le ciel. Et tout autour de la ville, sur les remparts, des feux de garde et des silhouettes armées, tournées vers l'intérieur.
+Pas vers l'extérieur. Vers l'intérieur. Vers toi.
+Un homme marche à côté de la charrette, la main sur la bride d'un cheval aussi maigre que lui. Il est vieux, voûté, un bandeau de cuir sur l'œil gauche, une pelle sur l'épaule comme un soldat porte son arme. Il ne te regarde pas.
+« T'as dormi sur le père Joris », dit-il. « Il t'en voudra pas. Il en veut plus à personne, maintenant. »
+---
+Il arrête le cheval devant une grille rouillée. Derrière, un champ de boue retournée, hérissé de croix de bois. Au fond, une tranchée longue comme une rue, à moitié remplie d'eau brune. Des corps y sont déjà alignés, enveloppés de toile, et la pluie fait des petits cratères sur les linceuls.
+« La Fosse Saint-Gilles », dit le vieux. « Trente places hier. Quarante aujourd'hui. Demain, on verra. » Il te tend une deuxième pelle. « Je m'appelle Ancel. Je suis le fossoyeur. Toi, t'es ce qui me reste comme apprenti{|e}, depuis que les deux autres sont dans la charrette avec le père Joris. »
+Il te regarde enfin, de son œil unique, gris pâle, fatigué jusqu'au fond.
+« Une règle, une seule, pour aujourd'hui : ceux qui ont les yeux fermés, tu les enterres. Ceux qui ont les yeux ouverts, tu les touches pas. Tu viens me chercher. »
+* prudent | Prendre la pelle sans rien dire, et commencer à décharger. -> vau_02 ; aff survie+2 ; flag vau_obeit
+* audacieux | Lui demander ce qui arrive à ceux qui ont les yeux ouverts. -> vau_02 ; aff curiosite+2 courage+1 ; flag vau_question_yeux
+* compatissant | Fermer d'abord les yeux de la main grise, à côté de toi, avant de descendre. -> vau_02 ; aff compassion+2 ; flag vau_main_fermee ; compte peur+1
+* rusé | Regarder les remparts, compter les gardes, chercher une sortie. -> vau_02 ; aff ruse+1 survie+1 ; flag vau_compte_gardes
+
+=== vau_02
+@lieu vau_fosse
+@journal La fosse commune | Ta première journée de fossoyeur.
+?flag:vau_obeit :: Tu prends la pelle. Elle est lourde, usée, et le manche épouse ta main comme s'il l'avait attendue. Ancel hoche la tête une seule fois. Chez lui, c'est un compliment.
+?flag:vau_question_yeux :: « Ils se lèvent », dit Ancel, sans s'arrêter. « La nuit. Ils marchent. Ils disent rien. On les appelle les Muets. » Il crache dans la boue. « Si t'en vois un, tu cours pas. Ça les attire. »
+?flag:vau_main_fermee :: Tu poses deux doigts sur les paupières de la main grise. Non : de l'homme à qui elle appartient, un vieillard au visage de cendre. Les paupières sont froides et raides. Elles résistent, puis cèdent. Ancel t'a regardé{|e} faire. Il ne dit rien, mais il ne te quitte plus des yeux pendant une heure.
+?flag:vau_compte_gardes :: Douze feux sur la portion de rempart que tu vois. Deux hommes par feu. Des arbalètes. Et sur la grande porte, des planches clouées en croix, et un écriteau que tu n'arrives pas à lire d'ici. Ancel suit ton regard. « Personne sort », dit-il. « Ça fait onze jours. Le dernier qui a essayé, il est là. » Il montre la tranchée du menton.
+Vous travaillez jusqu'à midi sans parler. Décharger. Porter. Aligner. Recouvrir de chaux vive, qui fume sous la pluie avec une odeur qui te brûle le nez. Puis recouvrir de terre. Les corps sont légers, étrangement légers, comme si la maladie leur avait mangé l'intérieur avant de partir.
+---
+Ils ont tous la même peau. Grise. Pas pâle, pas bleue : grise comme de la pierre, comme de la cendre, comme le ciel de Vaudrenne. Sur certains, le gris s'arrête au cou, ou au bras, en une ligne nette, comme si quelqu'un les avait trempés dans la peinture. Sur les autres, il a tout pris.
+« La Grise », dit Ancel quand il te voit regarder. « Ça commence par les doigts. Ça monte. Quand ça touche la bouche, t'arrêtes de parler. Quand ça touche les yeux, t'es mort. » Il tasse la terre avec le plat de sa pelle. « Le Prévôt dit que ça vient des tanneurs. Le curé dit que ça vient du péché. Moi, je dis que ça vient de la pluie, et que la pluie s'arrête pas depuis onze jours. »
+Vers le milieu de l'après-midi, vous arrivez au dernier corps de la charrette. Une femme jeune, un fichu bleu sur les cheveux. Le gris ne lui a pris que les mains.
+Ses yeux sont ouverts.
+Ils te regardent. Ce n'est pas possible, et pourtant ils te regardent : pas comme des yeux morts qui fixent le vide, mais comme des yeux qui attendent quelque chose.
+* prudent | Reculer et appeler Ancel, comme il l'a dit. -> vau_03 ; aff survie+1 loyaute+1 ; flag vau_appel_ancel
+* audacieux | La recouvrir de chaux toi-même, vite, avant qu'elle bouge. -> vau_03 ; aff courage+2 cruaute+1 ; flag vau_chaux_femme ; compte cruaute+1
+* compatissant | Lui parler doucement, lui dire qu'elle peut dormir maintenant. -> vau_03 ; aff compassion+2 curiosite+1 ; flag vau_parle_morte
+* rusé | Fouiller ses poches avant que quelqu'un d'autre le fasse. Elle n'en a plus besoin. -> vau_03 ; aff ruse+1 survie+1 ; flag vau_poches ; souvenir Médaille de la Fosse :: Une médaille d'étain gravée d'un saint qui tient une pelle. Elle est froide, toujours, même au fond d'une poche.
+
+=== vau_03
+@lieu vau_rues
+@effets decouvre vau_rues
+@journal Elsa | Une petite pleureuse est venue réclamer sa mère.
+?flag:vau_appel_ancel :: Ancel arrive en boitant. Il regarde la femme longtemps, puis il lui enfonce, sans brutalité, un clou de fer entre les deux yeux. Les yeux se ferment. « Voilà », dit-il. « Comme ça, elle se lèvera pas. » Tu as envie de vomir. Tu ne vomis pas.
+?flag:vau_chaux_femme :: Tu jettes la chaux. La femme ne crie pas. Elle ne bouge pas. Mais pendant une seconde, sous la chaux qui fume, ses lèvres grises ont formé un mot, et tu n'as pas pu lire lequel. Ancel arrive en courant, trop tard. Il te regarde, puis la fosse, et il ne dit rien.
+?flag:vau_parle_morte :: Tu lui parles. Tu lui dis qu'elle peut dormir. Tu ne sais pas pourquoi tu le fais. Lentement, très lentement, ses paupières grises descendent, et elle ferme les yeux toute seule. Ancel, derrière toi, a enlevé son bonnet. « Ça, je l'avais jamais vu », souffle-t-il.
+?flag:vau_poches :: Dans la poche de son tablier, il y a une médaille d'étain froide comme de la glace, et un morceau de pain moisi. Tu gardes la médaille. Ancel arrive, voit ce que tu tiens, et soupire. Puis il enfonce, sans brutalité, un clou de fer entre les deux yeux de la femme. Les yeux se ferment.
+Quelqu'un crie de l'autre côté de la grille. Une petite fille, dix ou onze ans, trempée jusqu'aux os, dans une robe noire trop grande pour elle. Elle a un voile de deuil roulé autour du cou, et elle s'accroche aux barreaux.
+« C'est ma mère ! Le fichu bleu ! C'est ma mère ! »
+---
+Ancel ferme les yeux une seconde, comme quelqu'un qui reçoit un coup prévu. « Elsa », dit-il. « La petite de la boulangère. » Puis, plus bas, pour toi seul{|e} : « Elle est pleureuse. Les riches la paient pour pleurer à leurs enterrements. Elle pleure bien. Elle a de l'entraînement, maintenant. »
+Elsa te regarde à travers la grille. Elle a des yeux noirs immenses, et dans ces yeux, il n'y a pas de larmes. Les larmes, elle les vend. Pour sa mère à elle, il ne lui en reste pas.
+« Vous l'avez mise où ? » demande-t-elle. « Je veux qu'elle ait une croix. Avec son nom. Margot. Margot Fenel. Je peux payer. » Elle sort de sa manche trois pièces de cuivre, tout ce qu'elle a. « Je peux payer. »
+Derrière elle, dans la rue, une patrouille de soldats passe en frappant les portes marquées de croix. L'un d'eux s'arrête, regarde Elsa, regarde ses mains. Il cherche le gris au bout de ses doigts.
+* compatissant | Graver toi-même le nom de sa mère sur une croix, et refuser son argent. -> vau_03b ; aff compassion+2 loyaute+1 ; flag vau_croix_margot ; rel Elsa+20 allié "Une petite pleureuse. Tu as gravé le nom de sa mère."
+* rusé | Prendre ses pièces et lui promettre une croix. Ancel ne verra rien. -> vau_03b ; aff ruse+1 ambition+1 ; flag vau_pieces_elsa ; compte mensonge+1 ; rel Elsa+5 "Une petite pleureuse. Elle t'a payé{|e} pour une croix."
+* audacieux | Te placer entre elle et le soldat qui la regarde. -> vau_03b ; aff courage+2 ; flag vau_soldat_elsa ; rel Elsa+10 allié "Une petite pleureuse. Tu t'es mis{|e} entre elle et un soldat." ; rel Brunel-5 rival "Un soldat du cordon, aux yeux froids."
+* prudent | Lui dire de rentrer chez elle avant que les soldats la remarquent. -> vau_03b ; aff survie+1 compassion+1 ; flag vau_renvoie_elsa ; rel Elsa+5 "Une petite pleureuse. Tu l'as renvoyée chez elle."
+
+=== vau_03b
+@lieu vau_fosse
+@journal La cabane du fossoyeur | Ancel t'a appris les règles de la nuit.
+?flag:vau_croix_margot :: Tu tailles la croix dans une planche de cercueil, et tu graves MARGOT FENEL avec la pointe d'un clou, lettre par lettre. Elsa te regarde faire sans un mot. Quand tu as fini, elle hoche la tête, très sérieuse, et elle s'en va en gardant ses trois pièces. Ancel, lui, a tout vu. « T'es un{|e} drôle d'apprenti{|e} », dit-il.
+?flag:vau_pieces_elsa :: Les trois pièces sont tièdes de sa main. Elle s'en va en se retournant deux fois. Tu sais déjà que tu ne graveras pas de croix. Tu sais aussi qu'elle reviendra vérifier.
+?flag:vau_soldat_elsa :: Tu te plantes devant la grille, la pelle à la main. Le soldat te regarde longtemps. Un homme jeune, rasé de près, avec des yeux qui ne clignent pas. « Brunel », dit-il, comme on se présente avant un duel. « Je me souviendrai de toi, fossoyeur. » Il repart. Elsa aussi, en courant.
+?flag:vau_renvoie_elsa :: Elle ne discute pas. Elle a l'habitude qu'on la renvoie. Elle repart dans la pluie, toute petite dans sa robe trop grande, et les soldats la laissent passer.
+Le soir, Ancel t'emmène dans sa cabane, au bout du cimetière. Une seule pièce, un poêle qui fume, deux paillasses, et partout, accrochés aux murs, des outils : pelles, pioches, cordes, lanternes, et des dizaines de clous de fer, rangés par taille comme des couverts.
+Il fait chauffer une soupe de navets qui a le goût de la pluie. Il boit, beaucoup, une eau-de-vie qui sent la poire pourrie. Et, à mesure qu'il boit, il parle.
+---
+« Trois règles », dit-il en levant trois doigts déformés. « Une : la nuit, on ferme la porte et on la rouvre pas, même si c'est ta mère qui frappe. Surtout si c'est ta mère qui frappe. Deux : on touche jamais la peau grise à mains nues. Trois. » Il hésite. « Trois, on descend jamais sous la cathédrale. Jamais. »
+« Pourquoi ? » demandes-tu.
+Il regarde le feu. Son œil unique brille d'une façon étrange. « Parce que c'est là qu'il dort. »
+Il ne dit pas qui. Il se ressert à boire, et cette fois sa main tremble. Sous la manche de sa blouse, quand elle remonte, tu vois quelque chose qu'il cache mal : le bout de ses doigts, à la main gauche, est gris.
+Dehors, la pluie redouble. Et, très loin, quelque part dans la ville, une cloche se met à sonner toute seule.
+* audacieux | Lui demander qui dort sous la cathédrale. -> vau_04 ; aff curiosite+2 courage+1 ; flag vau_qui_dort
+* compatissant | Lui montrer que tu as vu ses doigts, et lui demander depuis quand. -> vau_04 ; aff compassion+2 ; flag vau_doigts_ancel ; rel Ancel+15 allié "Le vieux fossoyeur. Tu sais qu'il est malade."
+* rusé | Faire semblant de dormir, et le regarder quand il pense être seul. -> vau_04 ; aff ruse+2 ; flag vau_espionne_ancel
+* prudent | Manger, te taire, et dormir tant que tu peux. -> vau_04 ; aff survie+2 ; flag vau_dort
+
+=== vau_04
+@lieu vau_fosse
+@combat
+@journal La première nuit | Un Muet est entré dans le cimetière.
+?flag:vau_qui_dort :: « Le saint », a fini par dire Ancel, la voix pâteuse. « Saint Gilles. Le patron des fossoyeurs. Il dort sous la cathédrale depuis quatre cents ans. Et l'eau est en train de le réveiller. » Puis il s'est endormi assis, la bouteille contre la poitrine.
+?flag:vau_doigts_ancel :: Ancel a remis sa manche, lentement. « Trois jours », a-t-il dit. « Ça monte vite, chez les vieux. Le jour où ça me touche la bouche, tu me cloues. Promets. » Tu n'as pas promis. Il s'est endormi quand même.
+?flag:vau_espionne_ancel :: Quand il t'a cru{|e} endormi{|e}, Ancel a sorti de sous sa paillasse un gros registre relié de cuir noir, et il l'a ouvert sur ses genoux. Il a passé un doigt gris sur une page très ancienne, longtemps, en remuant les lèvres. Puis il l'a refermé et caché.
+?flag:vau_dort :: Tu as dormi. Mal, et peu. Dans tes rêves, des gens gris te regardaient avec des yeux ouverts.
+Tu te réveilles au milieu de la nuit. Le poêle est éteint. Ancel ronfle. La pluie tombe toujours. Et dehors, dans le cimetière, quelque chose marche.
+---
+Tu colles l'œil à une fente des planches. Une silhouette avance entre les croix, lentement, d'un pas régulier, sans glisser dans la boue. Une femme. Un fichu bleu sur les cheveux.
+?flag:vau_chaux_femme :: Ses mains et son visage sont blancs de chaux, brûlés, et elle marche quand même.
+?flag:vau_appel_ancel / flag:vau_poches :: Il y a un clou de fer planté entre ses yeux. Elle marche quand même.
+?flag:vau_parle_morte :: Ses yeux sont fermés. Elle marche quand même, comme une somnambule, sans rien voir.
+Elle ne va pas vers la cabane. Elle va vers la grille, vers la ville, vers la cathédrale noire en haut de la colline. Puis elle s'arrête. Elle tourne la tête. Elle sent quelque chose : la chaleur de la cabane, ou ta respiration derrière les planches.
+Elle change de direction. Elle vient vers vous.
+Ancel ronfle toujours. La porte n'est fermée que par une barre de bois. Sur le mur, les pelles, les pioches, les clous.
+* audacieux | Prendre la pioche, sortir, et la frapper avant qu'elle atteigne la cabane. -> vau_04_tue ; aff courage+2 cruaute+1 ; test aff:courage>=4 / aff:cruaute>=4 sinon vau_04_mordu ; flag vau_muet_tue ; compte affront+1
+* rusé | Prendre un clou et un marteau, attendre derrière la porte, et frapper quand elle entrera. -> vau_04_tue ; aff ruse+2 ; flag vau_muet_cloue ; test aff:ruse>=4 / aff:survie>=7 sinon vau_04_mordu
+* prudent | Réveiller Ancel, sans un bruit. -> vau_04_ancel ; aff survie+1 loyaute+1 ; flag vau_reveille_ancel
+* compatissant | Sortir sans arme et lui parler, comme dans la fosse. -> vau_04_suivi ; aff compassion+2 courage+1 ; si flag:vau_parle_morte ; flag vau_muet_parle
+* audacieux | Ne pas la combattre : la suivre de loin, pour voir où elle allait. -> vau_04_suivi ; aff curiosite+2 courage+1 ; flag vau_muet_suivi ; test aff:courage>=4 / aff:curiosite>=6 sinon vau_04_mordu
+* cruel | Ouvrir la porte et pousser Ancel dehors, à sa rencontre. Il est déjà malade. -> vau_mort_muet ; aff cruaute+3 survie+1 ; compte cruaute+1
+
+=== vau_04_tue
+@lieu vau_fosse
+@journal Le premier Muet | Tu as abattu une morte qui marchait.
+?flag:vau_muet_tue :: Tu sors dans la pluie. Elle te voit. Elle ne crie pas, elle ne court pas : elle ouvre seulement la bouche, une bouche grise sans langue, et elle avance. Tu frappes. La pioche entre dans son épaule avec un bruit de bois mouillé. Elle ne sent rien. Tu frappes encore, à la tête, et cette fois elle tombe, et elle ne se relève pas.
+?flag:vau_muet_cloue :: Elle pousse la porte. La barre cède. Elle entre, courbée sous le linteau, et pendant une seconde elle te tourne le dos. Le clou entre derrière son oreille. Le marteau l'enfonce. Elle se fige debout, puis s'affaisse comme un vêtement qu'on lâche.
+Ancel est réveillé, assis sur sa paillasse, la bouteille à la main. Il regarde le corps, puis toi.
+« Bien », dit-il. Juste ça. Puis il se lève, prend le corps par les pieds, et le traîne dehors vers la fosse. Tu l'aides. Vous l'enterrez une deuxième fois, sous la pluie, à la lumière d'une lanterne, avec trois clous au lieu d'un.
+Quand c'est fini, il s'appuie sur sa pelle, essoufflé. « Ils vont tous vers la cathédrale », dit-il. « Toutes les nuits. Ceux qui y arrivent, on les revoit jamais. Ceux qui croisent un vivant en route… » Il ne finit pas sa phrase.
+* prudent | Retourner te coucher, la pioche à portée de main. -> ~vaudrenne*3>vau_05 ; aff survie+1 ; flag vau_garde_pioche
+* audacieux | Lui demander ce qu'il y a dans la cathédrale qui les appelle. -> ~vaudrenne*3>vau_05 ; aff curiosite+1 ; flag vau_question_appel
+
+=== vau_04_ancel
+@lieu vau_fosse
+@journal Ancel et le Muet | Le vieux fossoyeur sait ce qu'il fait.
+Tu secoues Ancel. Il ouvre son œil unique, d'un coup, entièrement réveillé, comme s'il n'avait jamais dormi. Il n'a besoin d'aucune explication. Il entend les pas.
+Il se lève sans bruit, prend un clou long comme une main et un maillet. Il ouvre la porte lui-même. La femme au fichu bleu est à trois pas. Elle ouvre sa bouche sans langue.
+Ancel ne recule pas. Il marche vers elle, calmement, et il lui parle, à voix basse, comme on parle à un cheval qui a peur. « Margot. C'est fini, Margot. Allez. Allez, ma belle. » Elle s'arrête. Il lève le maillet. Un seul coup.
+Il la rattrape avant qu'elle tombe, et il la porte jusqu'à la fosse comme on porte une enfant endormie. Tu le suis avec la lanterne. Il l'enterre, seul, et il te fait signe de rester en arrière.
+Après, il revient s'asseoir près du poêle froid. Ses mains tremblent. Les doigts gris de la main gauche tremblent plus que les autres. « J'en ai cloué deux cents », dit-il. « Je les connaissais presque tous. »
+* compatissant | T'asseoir près de lui jusqu'à l'aube. -> ~vaudrenne*3>vau_05 ; aff compassion+2 loyaute+1 ; rel Ancel+15 allié "Le vieux fossoyeur. Tu as veillé avec lui." ; flag vau_veille_ancel
+* audacieux | Lui demander de t'apprendre à le faire. -> ~vaudrenne*3>vau_05 ; aff courage+1 loyaute+1 ; rel Ancel+10 "Le vieux fossoyeur. Il t'apprend le métier." ; flag vau_apprend_clou
+
+=== vau_04_suivi
+@lieu vau_rues
+@journal La procession grise | Tu as suivi une morte jusqu'à la cathédrale.
+?flag:vau_muet_parle :: Tu sors sans arme. Elle s'arrête à deux pas de toi. Tu lui dis son nom, Margot, et que sa fille va bien, et qu'elle a une croix maintenant, ou qu'elle en aura une. Elle penche la tête. Puis elle se détourne de toi, lentement, et reprend sa route vers la cathédrale, comme si tu lui avais rappelé où elle allait.
+?flag:vau_muet_suivi :: Tu attends qu'elle soit tout près de la porte, puis tu jettes une pierre loin sur ta droite. Elle se tourne vers le bruit. Elle hésite. Puis la cathédrale l'appelle plus fort que toi, et elle repart.
+Tu la suis de loin, dans les ruelles inondées. Tu n'es pas seul{|e} à la suivre : d'autres silhouettes sortent des maisons marquées de croix, des caves, des puits même, et rejoignent la même direction. Dix. Trente. Une procession silencieuse qui monte vers la cathédrale sous la pluie, sans un bruit, sans une lumière.
+---
+Devant le grand portail, ils s'arrêtent. Ils ne rentrent pas par la porte. Ils descendent, un par un, par une bouche d'égout sur le côté du parvis, d'où monte un bruit d'eau, et une odeur de pierre noyée.
+Et, de cette bouche, monte aussi autre chose. Un son très bas, à peine audible, comme une respiration énorme, lente, endormie. Le genre de respiration qu'aurait une maison, si elle était vivante.
+Tu restes caché{|e} derrière une fontaine jusqu'à ce que le dernier ait disparu. Quand tu rentres au cimetière, à l'aube, Ancel est debout devant la cabane, sa pelle à la main. Il a compris où tu étais allé{|e}.
+« T'es descendu{|e} ? » demande-t-il. Sa voix tremble.
+* prudent | Lui dire la vérité : tu les as seulement regardés descendre. -> ~vaudrenne*3>vau_05 ; aff loyaute+1 ; flag vau_vu_descente ; rel Ancel+5 "Le vieux fossoyeur. Il a eu peur pour toi."
+* rusé | Lui dire que tu t'étais seulement caché{|e} dans le cimetière. -> ~vaudrenne*3>vau_05 ; aff ruse+1 ; flag vau_vu_descente ; compte mensonge+1
+
+=== vau_04_mordu
+@lieu vau_fosse
+@journal La morsure grise | La morte t'a mordu{|e}.
+@effets blessure morsure_grise Morsure grise :: Des marques de dents sur l'avant-bras, sans presque de sang. Le tour de la plaie a pris une teinte de cendre, et ne la perd pas.
+Elle est plus rapide que tu ne l'avais cru. Ou toi, plus lent{|e}. Ses mains grises se referment sur ton bras, froides comme de la pierre au fond d'un puits, et sa bouche sans langue se plante dans ta chair.
+Ça ne fait presque pas mal. C'est le pire : ça ne fait presque pas mal, et tu sens quelque chose de froid entrer dans ton sang.
+Puis un choc. Un bruit sourd. Elle te lâche et s'effondre, un clou de fer planté derrière l'oreille. Ancel est derrière elle, le maillet à la main, les cheveux collés de pluie.
+Il t'attrape le bras, regarde la plaie à la lumière de la lanterne. Son visage se ferme. Il verse de l'eau-de-vie dessus, beaucoup, et il serre un chiffon autour. « Si ça devient gris autour, tu me le dis. Tout de suite. Pas demain. »
+Autour de la morsure, la peau est déjà un peu plus pâle que le reste. Pas grise. Pas encore.
+* prudent | Promettre de lui dire. -> ~vaudrenne*3>vau_05 ; aff survie+1 loyaute+1 ; flag vau_promet_morsure
+* rusé | Hocher la tête, et décider en silence de cacher la plaie, quoi qu'il arrive. -> ~vaudrenne*3>vau_05 ; aff ruse+1 survie+1 ; flag vau_cache_morsure ; compte mensonge+1
+
+=== vau_mort_muet
+@lieu vau_fosse
+@special mort
+Tu ouvres la porte. Tu pousses le vieux dehors, encore à moitié endormi. Il trébuche dans la boue, se relève, se retourne vers toi avec une incompréhension totale.
+La morte passe à côté de lui sans le regarder.
+Elle ne le veut pas. Il est déjà à elle, à moitié gris, à moitié froid. Elle veut ce qui est chaud. Ce qui est vivant. Ce qui vient d'ouvrir la porte.
+Le dernier son que tu entends, c'est Ancel qui crie ton nom, qu'il ne connaissait que depuis ce matin.
+[[Le candidat a péri.]]
+
+# ---------------------------------------------------------------------
+# DEUXIÈME JOUR : LA PROCLAMATION ET LES TANNERIES
+# ---------------------------------------------------------------------
+
+=== vau_05
+@lieu vau_rues
+@journal La proclamation | Le Prévôt va brûler le quartier des Tanneries.
+?flag:vau_garde_pioche / flag:vau_question_appel :: Tu as dormi deux heures, la pioche contre la jambe. Au matin, ton dos te fait mal comme celui d'un vieillard, et tes mains ont gardé la forme du manche.
+?flag:vau_veille_ancel :: Vous avez veillé jusqu'à l'aube sans presque parler. À un moment, Ancel a posé sa main valide sur ton épaule, une seconde, puis l'a retirée comme si elle l'avait brûlé.
+?flag:vau_apprend_clou :: À l'aube, il t'a montré : où placer le clou, comment tenir le maillet, comment parler pendant qu'on frappe, pour que ça aille vite. « Le plus dur, c'est pas le geste », a-t-il dit. « C'est de dire leur nom. »
+?flag:vau_vu_descente :: Tu as encore dans les oreilles la respiration énorme qui montait de la bouche d'égout. Elle t'a suivi{|e} jusque dans ton sommeil.
+?blessure:morsure_grise :: Ton bras te lance sous le chiffon. Tu n'as pas regardé la plaie ce matin. Tu n'as pas osé.
+Le matin du deuxième jour, un tambour résonne dans toute la ville. Ancel jure, prend sa pelle, et vous descendez vers la place du Marché, où la foule s'est rassemblée sous la pluie : des centaines de gens trempés, maigres, silencieux, qui se tiennent loin les uns des autres, par peur de se toucher.
+---
+Sur les marches de l'hôtel de ville, entouré de soldats, un homme parle. Grand, sec, vêtu de noir, une chaîne d'argent sur la poitrine, un mouchoir parfumé devant la bouche. Le Prévôt Corvin Malherbe. Il ne lève jamais la voix. Il n'en a pas besoin : chaque soldat du cordon a une arbalète, et elles sont toutes tournées vers la foule.
+« Citoyens de Vaudrenne. La Grise est née au quartier des Tanneries. Les eaux des tanneurs ont empoisonné la ville. Pour que Vaudrenne vive, les Tanneries doivent disparaître. Demain, à l'aube, le quartier sera purifié par le feu. »
+Un murmure traverse la foule. Quelqu'un crie : « Et les gens dedans ? »
+Malherbe replie son mouchoir. « Ceux qui ne sont pas malades ont jusqu'à ce soir pour se présenter à la porte du quartier, où ils seront examinés. Les autres seront purifiés avec le quartier. »
+---
+« Examinés », répète Ancel entre ses dents. « Ça veut dire qu'on leur regarde les doigts. Ceux qui ont un ongle gris, on les renvoie dedans. » Il crache. « Et le feu, il s'arrête pas aux murs. La moitié de la ville est en bois. »
+Tu te souviens de quelque chose. Elsa. La boulangerie Fenel. Tu as vu l'enseigne, hier, en descendant vers la place : un pain doré peint sur une planche, au coin de la rue des Tanneurs.
+Dans la foule, près de la fontaine, une silhouette étrange te regarde. Un long manteau de cuir ciré, un chapeau à larges bords, et sur le visage, un masque en forme de bec d'oiseau, avec deux yeux de verre. Un médecin de peste. Le bec se tourne vers toi, puis vers Ancel, puis vers la cathédrale. Puis il s'éloigne, sans hâte, vers une ruelle.
+« La Bec », murmure Ancel. « Odile Vasse. Seule médecin qui est restée. La seule qui touche les malades. Le Prévôt la déteste. »
+* audacieux | Suivre la médecin au masque de bec. Elle a regardé la cathédrale. -> vau_06_odile ; aff curiosite+2 courage+1 ; flag vau_suit_odile
+* compatissant | Courir aux Tanneries prévenir Elsa et les autres. -> vau_06_tanneurs ; aff compassion+2 courage+1 ; flag vau_court_tanneries
+* prudent | Ramener Ancel à la cabane et lui faire dire ce qu'il sait vraiment. -> vau_06_ancel ; aff loyaute+1 curiosite+1 ; flag vau_confronte_ancel
+* cruel | Proposer ta pelle aux soldats. Après le feu, il faudra des fossoyeurs, et ils paient. -> vau_06_soldats ; aff ambition+2 cruaute+1 ; flag vau_offre_soldats ; flag cordon_tenu
+
+=== vau_06_odile
+@lieu vau_hospice
+@effets decouvre vau_hospice
+@journal L'hospice des Bec | La médecin sait que la Grise ne vient pas des tanneurs.
+Tu suis le bec dans trois ruelles, puis sous un porche, puis dans la cour d'un ancien couvent transformé en hospice. Des paillasses partout, sous les arcades, dans la chapelle, jusque dans l'escalier. Des malades gris à tous les stades, certains qui parlent encore, d'autres qui ne parlent plus, alignés, attachés aux lits par des sangles de cuir.
+Le bec se retourne d'un coup. Une lame fine brille dans sa main gantée.
+« Tu me suis depuis la place, fossoyeur. Pourquoi ? »
+Tu lèves les mains. Elle t'observe longtemps à travers ses yeux de verre. Puis elle range la lame, et elle ôte son masque. Une femme de cinquante ans, le visage creusé, les cheveux coupés court, avec une cicatrice ancienne sur la lèvre. Ses yeux sont rouges de fatigue.
+---
+« Tu as vu le Prévôt », dit-elle. « Il a tort. Ce n'est pas l'eau des tanneurs. J'ai suivi la Grise maison par maison, pendant onze jours. Elle ne part pas des Tanneries. Elle part de la colline. » Elle déroule une carte de la ville sur une table, couverte de petites croix au charbon. Les croix forment une tache. Le centre de la tache n'est pas le quartier des tanneurs.
+C'est la cathédrale.
+« L'eau de pluie s'infiltre sous Saint-Gilles », dit-elle. « Elle traverse quelque chose, en bas. Puis elle redescend par les puits et les égouts, et elle empoisonne ceux qui la boivent. J'ai voulu descendre. L'évêque a fait murer l'entrée de la crypte il y a trois jours. Le Prévôt m'a interdit d'en parler, sous peine de pendaison. »
+Elle te regarde. « Un fossoyeur a les clés des cimetières, et les cimetières ont des passages. Le tien a les clés de l'ossuaire. Tu le savais ? »
+?blessure:morsure_grise :: Puis son regard descend vers ton bras. Elle n'a pas besoin de te demander. Elle défait le chiffon, regarde la morsure, grise sur les bords. « J'ai quelque chose qui la ralentit », dit-elle. « Pas qui la guérit. Qui la ralentit. »
+* compatissant | Accepter son remède et l'aider à soigner les malades jusqu'au soir. -> vau_07 ; aff compassion+2 survie+1 ; flag remede_odile ; flag vau_aide_hospice ; rel Odile+15 allié "La médecin au masque de bec. Tu l'as aidée à l'hospice." ; guerit morsure_grise
+* audacieux | Lui promettre de trouver le passage vers l'ossuaire. -> vau_07 ; aff courage+1 curiosite+2 ; flag vau_promesse_odile ; rel Odile+10 allié "La médecin au masque de bec. Tu lui as promis de trouver le passage."
+* rusé | Lui voler sa carte pendant qu'elle soigne un malade. -> vau_07 ; aff ruse+2 ; flag vau_carte_odile ; rel Odile-10 rival "La médecin au masque de bec. Elle sait que tu as volé sa carte." ; souvenir Carte de la Grise :: La carte d'Odile Vasse, couverte de croix au charbon. Elles convergent toutes vers la cathédrale.
+* cruel | Retourner sur la place et la dénoncer au Prévôt. Il paiera bien. -> vau_07 ; aff cruaute+2 ambition+2 ; flag vau_denonce_odile ; compte trahison+1 ; rel Odile+0 mort "Pendue sur la place du Marché, sur ta dénonciation."
+
+=== vau_06_tanneurs
+@lieu vau_tanneries
+@effets decouvre vau_tanneries
+@journal Les Tanneries | Tu as prévenu ceux qui allaient brûler.
+Le quartier des Tanneries pue. Même sous la pluie, même avec la peur, ça pue la chaux, la pisse, le cuir pourri et la viande. Les maisons sont basses, collées les unes aux autres, avec des cuves énormes dans les cours où trempent des peaux. Des tonneaux d'huile de poisson sont empilés contre les murs, pour assouplir le cuir.
+Le Prévôt a raison sur un point, penses-tu : ce quartier brûlera comme une torche.
+Les tanneurs savent déjà. Ils construisent une barricade de charrettes et de tonneaux à l'entrée de la rue principale, en silence, avec des gestes de gens qui ont décidé de mourir debout. Un homme énorme aux avant-bras teints en brun dirige le travail : Hugues, le maître tanneur. Il voit ta pelle et ton tablier, et il crache par terre.
+« Le fossoyeur. Déjà ? T'es en avance. »
+---
+Tu trouves Elsa dans la boulangerie fermée de sa mère, assise par terre derrière le comptoir, à côté d'un petit garçon de cinq ans qui tousse. Son frère, Paulin. Il a les doigts gris jusqu'à la deuxième phalange.
+?flag:vau_croix_margot :: Elle se lève en te voyant. « Tu as gravé la croix », dit-elle. Ce n'est pas une question. Elle te prend la main, une seconde.
+?flag:vau_pieces_elsa :: Elle te regarde arriver avec méfiance. « Tu as gravé la croix ? » demande-t-elle. Tu ne réponds pas assez vite. Elle détourne les yeux.
+?!flag:vau_croix_margot & !flag:vau_pieces_elsa :: Elle te reconnaît. Elle ne dit rien. Elle serre seulement son frère un peu plus fort.
+« Ils vont regarder ses doigts », dit-elle à voix basse. « À la porte. Ils vont le renvoyer dedans. Et moi, je partirai pas sans lui. »
+Paulin tousse. Dehors, la barricade monte. Tu sais que ce soir, à la porte du quartier, les soldats examineront les mains de tous ceux qui sortent.
+* compatissant | Promettre de revenir à l'aube pour les sortir, Paulin et elle, par un autre chemin. -> vau_07 ; aff compassion+2 loyaute+1 ; flag vau_promet_elsa ; rel Elsa+10 allié "Une petite pleureuse. Tu lui as promis de sauver son frère."
+* rusé | Entourer les doigts de Paulin de chiffons, et apprendre à Elsa à mentir aux soldats. -> vau_07 ; aff ruse+2 compassion+1 ; flag vau_doigts_caches ; compte mensonge+1
+* audacieux | Aider Hugues à renforcer la barricade. Ils ne brûleront pas sans se battre. -> vau_07 ; aff courage+2 loyaute+1 ; flag vau_barricade ; rel Hugues+15 allié "Le maître tanneur. Tu as construit sa barricade avec lui."
+* prudent | Leur conseiller de se présenter à la porte et d'espérer. Il n'y a rien d'autre à faire. -> vau_07 ; aff survie+2 ; flag vau_conseil_porte ; rel Elsa-5 "Une petite pleureuse. Tu lui as dit d'espérer."
+
+=== vau_06_ancel
+@lieu vau_fosse
+@journal Le registre noir | Ancel t'a dit qui dort sous la cathédrale.
+Ancel ne veut pas parler. Il boit, il jure, il te jette sa bouteille vide à la tête et la rate de beaucoup. Puis, quand tu ne bouges pas, quand tu restes debout devant lui sous la pluie qui passe par le toit, il finit par sortir de sous sa paillasse un gros registre relié de cuir noir.
+« Le Livre des Fosses », dit-il. « Tous les morts de Vaudrenne depuis quatre cents ans. Tous les fossoyeurs l'ont tenu. Mon père. Le sien. Moi. »
+Il l'ouvre à la première page. L'encre est brune, presque effacée. Une écriture serrée, maladroite, d'homme qui a appris à écrire tard.
+---
+« Saint Gilles », dit-il. « Le patron des fossoyeurs. Il y a quatre cents ans, il y a eu une première Grise. Les gens mouraient par milliers. Un fossoyeur, un homme de rien, a creusé sous la colline un ossuaire assez grand pour tous. Et quand la Grise a continué, il a fait la seule chose qui restait. Il a pris la maladie en lui. Toute. Comme on boit une eau sale pour qu'elle coule plus dans le puits. »
+Il passe un doigt gris sur la page. « Il est pas mort. Il pouvait pas. Il était trop plein. Alors les autres l'ont couché tout au fond de l'ossuaire, avec ses morts, et ils ont construit la cathédrale par-dessus pour le garder endormi. Puis ils en ont fait un saint, pour pas avoir à dire ce qu'ils avaient fait. »
+« Et la pluie… »
+« Onze jours de pluie. L'ossuaire est inondé. Il se réveille. Et quand il se réveille, il appelle ses morts, et il rend ce qu'il a pris. »
+?flag:vau_espionne_ancel :: Tu reconnais la page. C'est celle sur laquelle il passait le doigt, la nuit dernière.
+* audacieux | Lui demander s'il y a un moyen de le rendormir. -> vau_07 ; aff curiosite+2 courage+1 ; flag vau_sait_saint ; flag vau_rendormir
+* compatissant | Lui demander pourquoi il porte ce poids tout seul depuis onze jours. -> vau_07 ; aff compassion+2 loyaute+1 ; flag vau_sait_saint ; flag vau_confie ; rel Ancel+15 allié "Le vieux fossoyeur. Il t'a confié le secret de Saint-Gilles."
+* rusé | Mémoriser la page pendant qu'il parle. Le nom, tout en haut, est écrit à l'envers. -> vau_07 ; aff ruse+1 curiosite+2 ; flag vau_sait_saint ; flag vau_page_lue
+* prudent | Lui dire qu'il faut prévenir le Prévôt, et laisser les puissants s'en occuper. -> vau_07 ; aff survie+1 loyaute+1 ; flag vau_sait_saint ; flag vau_conseil_prevot ; rel Ancel-10 "Le vieux fossoyeur. Il s'est moqué de ta confiance dans le Prévôt."
+
+=== vau_06_soldats
+@lieu vau_remparts
+@effets decouvre vau_remparts
+@journal Le cordon | Tu as offert ta pelle au Prévôt.
+Les soldats du cordon campent dans les tours des remparts, au-dessus de la ville qu'ils gardent fermée. On t'y fait monter par un escalier étroit, sous la pluie, une arbalète dans le dos. En haut, l'air est plus froid, et on voit tout Vaudrenne : les toits mouillés, la cathédrale, et le quartier des Tanneries, en bas, avec ses cuves fumantes.
+Le capitaine du cordon te regarde à peine. Mais à côté de lui, un soldat jeune, rasé de près, aux yeux qui ne clignent pas, sourit.
+?flag:vau_soldat_elsa :: « Le fossoyeur », dit Brunel. « Je t'avais dit que je me souviendrais de toi. »
+?!flag:vau_soldat_elsa :: « Un fossoyeur qui vient tout seul », dit le soldat. « Brunel. Enchanté. »
+---
+On t'explique le travail. Demain, à l'aube, le feu. Après le feu, des corps, beaucoup, sous les décombres. Il faudra les sortir, les compter, les enterrer vite, avant la nuit, avant qu'ils se lèvent. Trois pièces d'argent par jour, et une ration de soldat. Plus, si tu acceptes de tenir une torche demain matin.
+« Tenir une torche, ça veut dire allumer », précise Brunel, très aimablement. « On manque de bras. Les hommes n'aiment pas ça. Ils ont des familles en bas. »
+Il te tend une torche éteinte, enveloppée de chiffons huilés. Derrière lui, sur la table du capitaine, tu vois une liste. Des noms. Ceux qui se sont présentés à la porte du quartier, et la colonne de ceux qui ont été renvoyés dedans.
+Tu lis : « Paulin Fenel, 5 ans. Renvoyé. » Juste au-dessus : « Elsa Fenel, 11 ans. Refuse de sortir sans son frère. »
+* cruel | Prendre la torche. Ce quartier brûlera avec ou sans toi. -> vau_07 ; aff cruaute+2 ambition+1 ; flag vau_torche ; compte commande+1 ; rel Brunel+10 allié "Un soldat du cordon. Il t'apprécie, et ça ne te rassure pas."
+* rusé | Accepter le travail des corps, refuser la torche, et voler une clé de poterne au passage. -> vau_07 ; aff ruse+2 survie+1 ; flag vau_cle_poterne ; souvenir Clé de poterne :: Une clé de fer froide, pour une petite porte des remparts gardée par un seul homme.
+* audacieux | Arracher la liste et dire au capitaine qu'il brûle des enfants. -> vau_07 ; aff courage+2 compassion+1 ; flag vau_liste_arrachee ; compte affront+1 ; rel Brunel-15 ennemi "Un soldat du cordon. Il attend une occasion." ; blessure crosse Coup de crosse :: Une arcade ouverte, l'œil droit gonflé à moitié fermé. Le capitaine n'a pas aimé ton discours.
+* prudent | Accepter le travail des corps seulement, et ne rien dire. -> vau_07 ; aff survie+2 loyaute+1 ; flag vau_travail_corps
+
+=== vau_07
+@lieu vau_tanneries
+@combat
+@journal L'aube des Tanneries | Le feu, les soldats, et ceux qui étaient dedans.
+?flag:vau_aide_hospice :: Tu as passé la soirée à l'hospice, à tenir des mains grises pendant qu'Odile changeait des pansements. Le remède sentait l'ail et le fer. Ta morsure, s'il y en avait une, a cessé de te brûler.
+?flag:vau_promesse_odile / flag:vau_carte_odile :: Tu as passé la soirée à tourner autour de la cathédrale, à chercher où descendait la bouche d'égout. Tu l'as retrouvée. Pas l'escalier qui va plus bas.
+?flag:vau_denonce_odile :: Le soir, on a pendu Odile Vasse sur la place du Marché. Elle n'a rien dit. Avant qu'on lui passe la corde, elle a remis son masque de bec, et elle a regardé la cathédrale jusqu'au bout. Tu as eu ta pièce d'or. Elle pèse.
+?flag:vau_rendormir :: « Le rendormir ? » a répété Ancel. « On l'a rendormi une fois, avec une cathédrale. On a plus de cathédrale en réserve. » Toute la nuit, tu as pensé au saint, en bas, sous l'eau, qui se réveille.
+?flag:vau_confie :: « Parce que personne d'autre le porterait », a dit Ancel. Puis il a ri, et son rire est devenu une toux. Toute la nuit, tu as entendu cette toux à travers la cabane.
+?flag:vau_page_lue :: Toute la nuit, tu as repassé dans ta tête les lettres à l'envers, en haut de la première page. Tu n'es pas encore sûr{|e} de les avoir bien lues.
+?flag:vau_conseil_prevot :: « Le Prévôt ? » a ricané Ancel. « Le Prévôt veut brûler des tanneurs. Il va pas descendre réveiller un saint. » Toute la nuit, tu as pensé au saint, en bas, sous l'eau, qui se réveille.
+?flag:vau_offre_soldats / flag:vau_travail_corps / flag:vau_cle_poterne / flag:vau_liste_arrachee / flag:vau_torche :: Tu as dormi dans la tour du cordon, sur la paille, entre deux soldats qui ronflaient.
+?flag:vau_court_tanneries :: Tu as quitté les Tanneries à la nuit tombée, avec dans les oreilles la toux de Paulin.
+L'aube se lève à peine, grise sur gris, quand les tambours recommencent. Devant la barricade des Tanneries, une ligne de soldats. Derrière eux, des hommes avec des torches allumées qui grésillent sous la pluie. Et derrière encore, à cheval, le mouchoir devant la bouche, le Prévôt Malherbe.
+---
+La barricade est haute de deux hommes, faite de charrettes, de cuves renversées, de tonneaux d'huile. Derrière, les tanneurs, armés de couteaux à écorcher et de crochets. Hugues est au milieu, torse nu sous la pluie. Quelque part derrière lui, dans la boulangerie, il y a Elsa et Paulin.
+?flag:vau_torche :: Brunel te tend le feu pour allumer ta torche. « Le premier tonneau à gauche », dit-il. « Celui-là prend bien. »
+?flag:vau_barricade :: Tu es derrière la barricade, avec les tanneurs, un crochet de boucher dans la main. Hugues te fait un signe de tête.
+Le Prévôt lève la main. Le capitaine crie un ordre. Les soldats avancent, les torches au bout de longues perches. Les tanneurs se mettent à hurler, tous ensemble, un cri qui fait trembler l'eau des flaques.
+Tu as une seconde, peut-être deux. Après, ce sera le feu.
+* compatissant | Faire sortir Elsa, Paulin et ceux que tu peux par les égouts, sous les pieds des soldats. -> vau_07_sauves ; aff compassion+2 ruse+1 ; si flag:vau_vu_descente / flag:vau_carte_odile / flag:vau_promesse_odile / flag:vau_promet_elsa ; flag vau_egouts ; test aff:ruse>=6 / aff:survie>=9 / aff:compassion>=11 sinon vau_07_brule
+* audacieux | Te jeter sur le porteur de torche le plus proche et lui arracher le feu des mains. -> vau_07_sauves ; aff courage+2 ; flag vau_desarme ; compte affront+1 ; test aff:courage>=7 sinon vau_mort_feu ; blessure brulure_torche Brûlure de torche :: Ta main gauche a saisi la torche par la flamme. Les cloques ont éclaté, la peau a pris une couleur de cuir. ; bloque blessure:crosse :: Ton œil à moitié fermé ne voit pas assez pour attraper le feu au vol.
+* rusé | Pendant le chaos, rouler deux tonneaux d'huile dans une ruelle, pour plus tard. -> vau_07_huile ; aff ruse+2 curiosite+1 ; flag huile_tanneries
+* cruel | Allumer ta torche et la jeter sur le premier tonneau, comme on te l'a dit. -> vau_07_brule ; aff cruaute+3 ; si flag:vau_torche ; flag vau_feu_allume ; compte meurtre+1
+* prudent | Reculer hors de portée et regarder. Tu ne peux rien contre une armée. -> vau_07_brule ; aff survie+2 ; flag vau_regarde_feu ; compte recul+1 ; compte peur+1
+
+=== vau_07_sauves
+@lieu vau_tanneries
+@journal Ceux qui sont sortis | Tu as arraché des gens au feu.
+?flag:vau_egouts :: Tu traverses la barricade par une cuve renversée, tu cours jusqu'à la boulangerie, tu attrapes Paulin dans tes bras et Elsa par la main. La bouche d'égout est au fond de la cour, sous une grille. Derrière vous, d'autres suivent : une vieille femme, deux enfants, un tanneur à la jambe brisée. Vous descendez dans l'eau noire au moment où le premier tonneau explose.
+?flag:vau_desarme :: Tu fonces sur l'homme à la torche. Il est jeune, il a peur, il ne se défend presque pas. Ta main gauche se referme sur le feu lui-même, et tu ne sens rien, pas tout de suite. Tu jettes la torche dans une cuve. Puis une deuxième. Les tanneurs voient le trou dans la ligne, et ils chargent par là, et le monde devient un chaos de cris, de pluie et de fumée.
+Le feu prend quand même. Pas partout. Il prend sur la gauche du quartier, là où les tonneaux étaient empilés, et il dévore trois rues avant que la pluie et les seaux des tanneurs ne le contiennent. Mais la boulangerie Fenel est debout, et la rue principale aussi, et beaucoup de gens sont vivants qui n'auraient pas dû l'être.
+---
+À midi, sous un porche loin des Tanneries, tu comptes ceux qui sont avec toi. Elsa, trempée, noire de suie, qui ne lâche pas la main de son frère. Paulin, qui tousse. D'autres, que tu ne connais pas, qui te regardent comme on regarde quelqu'un qui vient de faire quelque chose d'impossible et d'inutile à la fois.
+« Ils vont nous chercher », dit Elsa. « Le Prévôt. Il a vu. »
+Elle a raison. Sur la place, on placarde déjà des avis. Un fossoyeur recherché. Ton visage n'y est pas, mais ta pelle, ton tablier, ta taille. Brunel, lui, sait exactement qui tu es.
+* compatissant | Les cacher dans la cabane du cimetière. Personne n'aime venir à la Fosse. -> ~vaudrenne*3>vau_08 ; aff compassion+1 loyaute+1 ; flag vau_caches_fosse ; rel Elsa+10 allié "Une petite pleureuse. Tu l'as sortie du feu."
+* rusé | Les conduire à l'hospice d'Odile, et te séparer d'eux pour ne pas les mettre en danger. -> ~vaudrenne*3>vau_08 ; aff ruse+1 survie+1 ; si !flag:vau_denonce_odile ; flag vau_caches_hospice ; rel Elsa+10 allié "Une petite pleureuse. Tu l'as sortie du feu."
+
+=== vau_07_huile
+@lieu vau_tanneries
+@journal L'huile des tanneurs | Tu as volé deux tonneaux pendant que le quartier brûlait.
+@si !flag:vau_promet_elsa & !flag:vau_doigts_caches :: flag elsa_morte ; rel Elsa+0 mort "Morte dans le feu des Tanneries, avec son frère."
+Tout le monde regarde le feu. Personne ne te regarde, toi. Tu fais rouler un tonneau, puis un deuxième, dans une ruelle si étroite que tes épaules frottent les deux murs. Ils sont lourds, ils sentent le poisson pourri, et ils laissent derrière eux une traînée grasse que la pluie efface déjà.
+Derrière toi, le quartier s'embrase. Tu entends les tanneurs crier, puis ne plus crier. Tu entends une petite voix appeler un nom. Ce n'est pas le tien. Tu continues de pousser.
+Tu caches les tonneaux dans une cave effondrée, à mi-chemin de la cathédrale, sous des planches et des gravats. Tu ne sais pas encore exactement pour quoi faire. Tu sais seulement que l'eau réveille le saint, et que l'huile, elle, ne craint pas l'eau.
+Quand tu reviens vers les Tanneries, il ne reste que des murs noirs qui fument sous la pluie. Des soldats sortent des corps. Brunel te voit et te fait signe d'approcher, pour le travail.
+?!flag:vau_promet_elsa & !flag:vau_doigts_caches :: Parmi les corps, il y a une petite fille en robe noire trop grande. Tu ne regardes pas son visage. Tu n'en as pas besoin.
+?flag:vau_promet_elsa / flag:vau_doigts_caches :: Tu cherches parmi les corps une petite fille en robe noire. Tu ne la trouves pas. Tu ne sais pas si c'est une bonne nouvelle.
+* prudent | Faire le travail des corps, en silence. -> ~vaudrenne*3>vau_08 ; aff survie+1 ; flag vau_corps_tanneries
+* audacieux | Refuser, et rentrer à la Fosse. Tu as autre chose à préparer. -> ~vaudrenne*3>vau_08 ; aff ambition+1 courage+1 ; flag vau_prepare
+
+=== vau_07_brule
+@lieu vau_tanneries
+@journal Le feu | Les Tanneries ont brûlé.
+@effets flag elsa_morte ; rel Elsa+0 mort "Morte dans le feu des Tanneries, avec son frère."
+?flag:vau_feu_allume :: Ta torche touche le tonneau. Pendant une seconde, rien. Puis le tonneau se fend dans un souffle, et une langue de feu monte jusqu'au toit de la maison voisine. Brunel te tape sur l'épaule. Les tanneurs crient ton nom, ou ce qu'ils croient être ton nom. Ils te maudissent. Puis ils ne crient plus.
+?flag:vau_regarde_feu :: Tu recules. Tu regardes. Personne ne te le reproche : tout le monde fait pareil, les gens aux fenêtres, les soldats qui ne portent pas de torche, le Prévôt sur son cheval. Tout le monde regarde.
+?flag:vau_egouts :: Tu n'arrives pas jusqu'à la boulangerie. Une charrette en feu s'effondre devant la porte de la cour. Tu essaies de passer. La chaleur te repousse comme une main. Tu restes là, de l'autre côté du feu, jusqu'à ce que quelqu'un te tire en arrière.
+Le feu dévore les Tanneries en une heure. L'huile de poisson brûle d'une flamme noire et grasse que la pluie ne peut pas éteindre. La fumée monte, se mélange aux nuages, et retombe sur toute la ville en une pluie sale qui laisse des traînées noires sur les visages.
+---
+À midi, on te met une pelle dans les mains, et tu sors les corps. C'est ton travail. Tu en sors soixante-trois. Tu les comptes, parce que c'est ce que fait un fossoyeur.
+Dans la boulangerie Fenel, derrière le comptoir, il y a deux petits corps serrés l'un contre l'autre. Le plus petit a encore, sous la suie, les doigts gris jusqu'à la deuxième phalange.
+Tu les enterres côte à côte, à la Fosse. Tu graves leurs noms toi-même. Ancel te regarde faire, sans rien dire.
+Ce soir-là, il pleut plus fort. Et la Grise ne recule pas d'une seule rue.
+* prudent | Continuer. Il n'y a rien d'autre à faire. -> ~vaudrenne*3>vau_08 ; aff survie+1 ; compte solitude+1
+* compatissant | Rester assis{|e} près de leur tombe jusqu'à la nuit. -> ~vaudrenne*3>vau_08 ; aff compassion+1 loyaute+1 ; flag vau_veille_elsa
+* cruel | Te dire que c'était le Sort, et pas toi. Que ce ne sont que des rôles. -> ~vaudrenne*3>vau_08 ; aff cruaute+2 survie+1 ; flag vau_endurci
+
+=== vau_mort_feu
+@lieu vau_tanneries
+@special mort
+L'homme à la torche n'a pas peur. Il fait ce métier depuis onze jours. Il recule d'un pas, abaisse sa perche, et la flamme te frappe en plein visage.
+Tu tombes dans une flaque d'huile. L'huile ne craint pas l'eau. Le feu non plus.
+Les derniers mots que tu entends viennent de la barricade, une voix de petite fille qui crie quelque chose que tu ne comprends plus.
+[[Le candidat a péri.]]
+
+# ---------------------------------------------------------------------
+# TROISIÈME JOUR : ANCEL, LE REGISTRE, LE MUR
+# ---------------------------------------------------------------------
+
+=== vau_08
+@lieu vau_fosse
+@journal Le gris monte | Ancel ne parle presque plus.
+@si blessure:morsure_grise :: flag vau_grise_bras ; blessure bras_gris Bras gris :: La Grise est partie de la morsure. Ton bras est gris jusqu'au coude, froid, lent, comme une branche morte qu'on traîne.
+?flag:vau_caches_fosse :: Elsa, Paulin et les autres dorment dans la cabane, entassés sur les deux paillasses. Ancel n'a rien dit quand tu les as fait entrer. Il a seulement mis plus de navets dans la soupe.
+?flag:vau_caches_hospice :: Odile a pris Elsa et Paulin sans poser de questions. Toi, tu es rentré{|e} à la Fosse par les ruelles, la tête basse, en évitant les patrouilles.
+?flag:vau_veille_elsa :: Tu es resté{|e} près des deux petites tombes jusqu'à la nuit. Au matin, tu as trouvé dessus trois pièces de cuivre. Tu ne sais pas qui les a posées.
+?flag:vau_grise_bras :: Au réveil, tu défais le chiffon de ton bras. La morsure a cessé de saigner depuis longtemps. Mais autour, la peau est grise. Jusqu'au poignet. Jusqu'au coude. Tes doigts bougent mal, comme s'ils appartenaient à quelqu'un d'autre.
+Le troisième matin, Ancel ne se lève pas.
+Il est assis contre le mur de la cabane, la bouteille vide entre les jambes, et il respire par petits coups. Le gris a monté pendant la nuit. Il lui a pris le bras gauche, l'épaule, le cou, et il s'arrête juste sous la mâchoire, en une ligne nette, comme une marée qui hésite avant de recouvrir une plage.
+---
+Il te voit. Il essaie de sourire. Sa bouche obéit encore, à peine.
+« Demain, dit-il. Peut-être ce soir. Quand ça me touche la bouche, je pourrai plus parler. Quand ça me touche les yeux… » Il lève la main droite, la valide, et montre le mur, les clous rangés par taille, le maillet. « Tu sais faire, maintenant. »
+Il tire de sous sa paillasse le registre noir et le pose sur tes genoux. Il pèse lourd, comme une pierre, comme quatre cents ans de morts.
+« Le Livre des Fosses. Le fossoyeur le tient. C'est toi, le fossoyeur, maintenant. » Il tousse. « Dedans, il y a tous les noms. Tous. Même le sien. Même le premier. »
+Il ferme son œil. La pluie tambourine sur le toit. Tu as le livre sur les genoux, le maillet à portée de main, et un vieil homme qui t'a appris à enterrer les gens en trois jours, et qui va mourir.
+* audacieux | Ouvrir le registre à la première page, et chercher le nom du premier fossoyeur. -> vau_08_registre ; aff curiosite+2 courage+1 ; flag vau_ouvre_registre
+* compatissant | Courir chercher Odile. Elle a un remède, elle a dit qu'il ralentissait la Grise. -> vau_08_odile ; aff compassion+2 loyaute+1 ; si !flag:vau_denonce_odile ; flag vau_cherche_odile
+* prudent | Rester près de lui, et l'écouter tant qu'il peut encore parler. -> vau_08_veille ; aff loyaute+2 compassion+1 ; flag vau_ecoute_ancel
+* cruel | Le clouer maintenant, pendant qu'il dort. C'est ce qu'il voulait, et tu n'auras plus à le faire plus tard. -> vau_08_clou ; aff cruaute+2 survie+1 ; flag vau_ancel_cloue ; compte meurtre+1
+
+=== vau_08_registre
+@lieu vau_fosse
+@journal Le premier nom | Tu as trouvé le vrai nom du saint.
+?flag:vau_page_lue :: Tu n'as pas besoin de chercher. Tu as lu cette page dans la cabane, pendant qu'Ancel parlait. Tu l'ouvres quand même, pour être sûr{|e}.
+Les premières pages du Livre des Fosses sont si vieilles que le papier se défait sous les doigts. L'encre brune a pâli jusqu'à ressembler à des traces de thé. Les noms des morts s'alignent en colonnes, des centaines, avec une date et parfois un mot : « Gris. Gris. Gris. Enfant. Gris. »
+Tout en haut de la première page, il n'y a pas de mort. Il y a une phrase, écrite d'une main maladroite, à l'envers, comme dans un miroir. Tu tournes le livre vers la fenêtre. Tu la lis lettre par lettre, en remuant les lèvres, comme Ancel l'autre nuit.
+---
+« Moi, Aubin Lerat, fossoyeur, j'ai enterré tous ceux-là. Quand on m'enterrera, que ce soit sous mon nom, et pas sous un autre. »
+En dessous, d'une autre écriture, plus fine, plus récente de quelques années, quelqu'un a ajouté : « Il n'est pas mort. On l'a couché sous Saint-Gilles. Que Dieu nous pardonne de l'avoir appelé ainsi. »
+Saint Gilles n'a jamais existé. Il y avait un homme, Aubin Lerat, qui a bu la maladie de toute une ville pour qu'elle survive. On l'a enfermé sous une cathédrale, on lui a donné le nom d'un saint, et on l'a oublié. Quatre cents ans dans le noir, à porter les morts des autres, sous un nom qui n'est pas le sien.
+Ancel a rouvert son œil. Il te regarde lire. « Tu l'as trouvé », dit-il. « Moi aussi, il y a trente ans. J'ai jamais osé descendre le lui dire. »
+* compatissant | Lui promettre que tu descendras le lui dire, toi. -> vau_09 ; aff compassion+2 courage+1 ; flag nom_saint ; flag secret_vau ; flag vau_promesse_aubin ; rel Ancel+10 allié "Le vieux fossoyeur. Tu lui as promis de rendre son nom au premier."
+* audacieux | Arracher la page et la garder sur toi. -> vau_09 ; aff courage+1 ambition+1 ; flag nom_saint ; flag secret_vau ; souvenir Page d'Aubin Lerat :: La première page du Livre des Fosses, écrite à l'envers. Un nom que personne n'a prononcé depuis quatre cents ans.
+* prudent | Recopier le nom sur ta main avec un clou, pour ne jamais l'oublier. -> vau_09 ; aff survie+1 curiosite+1 ; flag nom_saint ; flag secret_vau ; blessure nom_grave Nom gravé :: AUBIN, gravé à la pointe d'un clou sur le dos de ta main. Les lettres suintent encore.
+
+=== vau_08_odile
+@lieu vau_hospice
+@journal Le remède | Odile a donné ce qu'elle avait.
+@effets guerit morsure_grise ; guerit bras_gris
+?flag:vau_caches_hospice :: Elsa t'ouvre la porte de l'hospice avant que tu frappes. Elle a les manches retroussées et des pansements plein les bras. Odile l'a mise au travail. Elle a l'air d'aller mieux, de faire quelque chose.
+Odile t'écoute en préparant déjà sa sacoche. Elle remet son masque de bec, ramasse trois fioles d'un liquide jaune qui sent l'ail et le fer, et te suit à la Fosse sous la pluie, d'un pas si rapide que tu as du mal à la suivre.
+Elle s'agenouille devant Ancel, lui ouvre la chemise, regarde la ligne grise sous sa mâchoire. Elle ne dit rien pendant longtemps. Puis elle verse une fiole entière entre ses lèvres. Il tousse, crache, jure, et sa respiration s'apaise un peu.
+« Un jour », dit-elle. « Deux, peut-être. Ça ne le guérira pas. Rien ne le guérira, tant que la source coule. »
+---
+?flag:vau_grise_bras :: Puis elle te prend le bras, ton bras gris, sans gant, à mains nues. Tu sursautes. Elle verse la deuxième fiole sur la morsure, et la frotte, fort, jusqu'à ce que tu cries. Le gris pâlit. Il ne disparaît pas tout à fait, mais il recule, jusqu'au poignet, jusqu'à la plaie. Tes doigts bougent de nouveau.
+« La troisième fiole, c'est la dernière », dit-elle en la posant dans ta main. « Je n'en ai plus. Je n'ai plus de quoi en faire. Garde-la pour quelqu'un qui en a besoin. »
+Elle se relève, et regarde la cathédrale par la porte ouverte. « La crypte est murée. Mais l'eau passe. Si l'eau passe, un corps peut passer. »
+* audacieux | Lui demander de venir avec toi sous la cathédrale. -> vau_09 ; aff courage+1 loyaute+1 ; flag vau_odile_vient ; rel Odile+10 allié "La médecin au masque de bec. Elle descendra avec toi."
+* compatissant | Garder la dernière fiole pour Paulin. -> vau_09 ; aff compassion+2 ; flag fiole_paulin ; souvenir Dernière fiole d'Odile :: Un liquide jaune qui sent l'ail et le fer. Il ralentit la Grise. Il n'en reste qu'une.
+* rusé | Garder la dernière fiole pour toi. On ne sait jamais. -> vau_09 ; aff survie+2 ; flag fiole_gardee ; souvenir Dernière fiole d'Odile :: Un liquide jaune qui sent l'ail et le fer. Il ralentit la Grise. Il n'en reste qu'une.
+
+=== vau_08_veille
+@lieu vau_fosse
+@journal La veille | Ancel t'a raconté sa vie, et donné sa clé.
+Tu restes. Tu lui donnes de l'eau, que tu fais bouillir d'abord, parce qu'Odile a dit que l'eau des puits était malade, ou parce que tu as compris tout seul. Il boit à petites gorgées. Et il parle.
+Il te raconte son père, fossoyeur avant lui, qui l'emmenait dans les tombes ouvertes quand il avait six ans pour lui apprendre à ne pas avoir peur. Sa femme, Jehanne, morte en couches il y a quarante ans, qu'il a enterrée lui-même parce qu'il ne voulait pas que quelqu'un d'autre la touche. Son œil perdu, dans une bagarre de taverne, pour une histoire de dette qu'il ne regrette pas.
+« J'ai enterré six mille personnes », dit-il. « J'ai compté. Six mille cent douze. Avant la Grise. Depuis, j'ai arrêté de compter. »
+---
+Vers midi, il sort de sous sa chemise une clé de fer, grosse comme une main, suspendue à un lacet de cuir. Il te la passe autour du cou, de sa main droite qui tremble.
+« L'ossuaire », dit-il. « La vieille porte, derrière l'autel. Le curé l'a fait murer, mais il y a une autre porte, en bas de l'escalier des fossoyeurs, dans le cimetière des chanoines. Ils ont oublié qu'elle existait. Moi, non. »
+Il te regarde. « Je sais que tu vas descendre. Je l'ai su le premier jour, quand t'as fermé les yeux de Margot. T'es pas comme les autres apprentis. T'es pas d'ici, hein ? »
+Il ne demande pas de réponse. Il sourit, avec la moitié de sa bouche qui sourit encore. « Quand tu le verras, dis-lui que les fossoyeurs l'ont pas oublié. »
+* compatissant | Lui dire la vérité : tu n'es pas d'ici, tu viens d'ailleurs, et tu ne sais pas si tu reviendras. -> vau_09 ; aff compassion+1 loyaute+2 ; flag cle_ossuaire ; flag vau_verite_ancel ; rel Ancel+15 allié "Le vieux fossoyeur. Tu lui as dit la vérité."
+* prudent | Prendre la clé, et lui promettre de transmettre le message. -> vau_09 ; aff loyaute+2 ; flag cle_ossuaire ; flag vau_message_ancel
+* rusé | Prendre la clé, et lui mentir : tu ne descendras pas, tu vas fuir par les remparts. -> vau_09 ; aff ruse+1 survie+1 ; flag cle_ossuaire ; compte mensonge+1 ; flag vau_ment_ancel
+
+=== vau_08_clou
+@lieu vau_fosse
+@journal Le clou | Tu as cloué Ancel avant qu'il se réveille.
+@effets flag cle_ossuaire ; rel Ancel+0 mort "Cloué dans son sommeil, de ta main."
+Tu prends le clou le plus long, celui qu'il garde à part sur une étagère. Tu prends le maillet. Tu t'agenouilles à côté de lui. Il dort, la bouche entrouverte, la respiration sifflante. La ligne grise sous sa mâchoire a monté d'un doigt depuis le matin.
+Tu te souviens de ce qu'il a dit : le plus dur, c'est de dire leur nom.
+Tu ne le dis pas. Tu frappes.
+---
+Il ouvre son œil une seconde, une seule, et il te regarde. Il n'y a pas de reproche dedans. Il y a quelque chose comme du soulagement, ou de la fatigue, ou les deux. Puis l'œil se ferme.
+Tu l'enterres seul, à côté de la tombe de Jehanne, sa femme, dont il t'avait montré la croix le premier jour. Tu creuses plus profond que pour les autres. Ça prend tout l'après-midi. Il pleut sur toi, sur la terre, sur la croix que tu tailles et sur laquelle tu graves ANCEL, parce que tu ne connais pas son autre nom.
+Dans la poche de sa blouse, tu trouves une clé de fer grosse comme une main. Une clé de l'ossuaire. Il la gardait pour toi, sans doute. Ou pour lui, pour le jour où il aurait eu le courage.
+Le soir, tu es seul{|e} dans la cabane, avec le registre, la clé et les clous. Pour la première fois depuis que tu es dans ce Cauchemar, personne ne te dit quoi faire.
+* prudent | Dormir. Demain, tu descendras. -> vau_09 ; aff survie+1 ; compte solitude+1
+* audacieux | Ouvrir le registre, maintenant. Tu as gagné le droit de savoir. -> vau_08_registre ; aff curiosite+2 ; flag vau_ouvre_registre
+
+=== vau_09
+@lieu vau_fosse
+@journal L'offre de Brunel | Un soldat du cordon vend des évasions.
+?flag:vau_odile_vient :: Odile est repartie à l'hospice préparer ce qu'elle appelle « le nécessaire pour un enterrement très profond ». Elle reviendra à la nuit.
+?flag:fiole_paulin :: Tu as la fiole dans ta poche. Tu la sens contre ta jambe à chaque pas, comme une promesse.
+?flag:vau_ancel_cloue :: La cabane est trop grande, sans lui.
+?!flag:vau_ancel_cloue :: Ancel dort. La ligne grise est sous sa lèvre maintenant. Il ne parle plus.
+?!flag:elsa_morte :: En fin d'après-midi, Elsa arrive à la Fosse, en courant sous la pluie. Elle a le visage blanc. « Paulin », dit-elle. « Ça lui a touché la bouche. Il parle plus. » Elle te serre le bras de ses deux mains. « Il y a un soldat. Il dit qu'il peut nous faire sortir. Ce soir. Par une petite porte. Il veut de l'argent. Je n'ai rien. »
+?flag:elsa_morte :: En fin d'après-midi, quelqu'un frappe à la grille du cimetière. Un soldat, jeune, rasé de près, aux yeux qui ne clignent pas.
+Brunel.
+---
+Il entre sans y être invité, s'assoit sur une tombe, sort une pomme de sa poche et la croque.
+« Je vais pas tourner autour », dit-il. « Le Prévôt va brûler la ville. Toute la ville. Après-demain. Il attend juste l'ordre du duc, qui arrivera par pigeon. Il y a une poterne au nord, gardée par moi, cette nuit, de minuit à l'aube. Pour une pièce d'or par tête, j'ouvre. Dehors, il y a la campagne, et la Grise s'arrête aux murs. »
+Il croque encore. « T'as une pièce d'or. Je sais que t'en as eu une. Les nouvelles vont vite, au cordon. »
+?flag:vau_denonce_odile :: Il te fait un clin d'œil. Tu sais de quelle pièce il parle. Tu sens son poids dans ta poche, comme une pierre.
+?flag:vau_cle_poterne :: Tu touches la clé de poterne, dans ta poche. Tu n'as pas besoin de Brunel. Tu as besoin de savoir laquelle des poternes elle ouvre.
+Tu regardes la cathédrale, en haut, noire sous la pluie. Tu regardes la poterne, au nord, que tu devines entre deux tours. Tu te souviens de la voix du Sort : que Vaudrenne enterre son dernier mort. Ça ne veut pas dire « fuis ».
+Mais le Sort ne t'a pas dit non plus ce qu'il y avait dehors.
+* audacieux | Refuser. Cette nuit, tu descends sous la cathédrale. -> vau_11 ; aff courage+2 ; flag vau_refuse_brunel
+* compatissant | Payer pour qu'Elsa et Paulin sortent, eux, et descendre ensuite. -> vau_10_mur ; aff compassion+2 ; si !flag:elsa_morte ; flag vau_paye_elsa
+* rusé | Accepter, pour toi, cette nuit. Tu reviendras peut-être. Peut-être pas. -> vau_10_mur ; aff survie+2 ruse+1 ; flag vau_fuite ; compte recul+1
+* cruel | Le dénoncer au capitaine : un garde qui vend des évasions, ça vaut une prime. -> vau_11 ; aff cruaute+1 ambition+2 ; flag vau_denonce_brunel ; compte trahison+1 ; rel Brunel+0 mort "Pendu pour avoir vendu des évasions, sur ta dénonciation."
+
+=== vau_10_mur
+@lieu vau_remparts
+@combat
+@journal La poterne | Minuit, au pied des remparts.
+À minuit, la poterne est une petite porte basse dans l'épaisseur du rempart nord, au bout d'un couloir qui sent la mousse et l'urine. Brunel est là, seul, une lanterne sourde à la main et son arbalète en bandoulière.
+?flag:vau_paye_elsa :: Elsa porte Paulin sur son dos. Il est gris jusqu'aux yeux, presque. Il ne fait aucun bruit. Elle ne te regarde pas : elle regarde la porte.
+?flag:vau_fuite :: Tu es seul{|e}, avec ta pièce d'or dans la main et rien d'autre.
+Brunel prend l'or, le mord, le range. Puis il ouvre la poterne. Le vent entre. Un vent froid, humide, qui sent l'herbe mouillée et autre chose : rien. Une absence d'odeur, comme un pays qui n'existerait pas tout à fait.
+Dehors, il y a un fossé, un pont de planches, et au-delà, la campagne. Ou ce qui devrait être la campagne. Tu ne vois rien. Pas d'arbre, pas de colline, pas d'horizon : un brouillard gris, parfaitement immobile, qui commence à dix pas du mur.
+---
+Brunel sourit. « La Grise s'arrête aux murs, que j'ai dit. J'ai pas dit ce qui commençait après. »
+Il recule d'un pas, et lève son arbalète. Pas vers le brouillard. Vers toi.
+« Les morts qui sortent, on les retrouve au fossé, d'habitude. Le Prévôt paie aussi pour ceux-là. Une pièce par tête de fuyard. Deux, quand c'est un fossoyeur recherché. »
+Tu comprends en une seconde. Il ne vend pas des évasions. Il vend des cadavres, deux fois.
+* audacieux | Te jeter sur lui avant qu'il tire. -> vau_10_retour ; aff courage+2 cruaute+1 ; flag vau_brunel_tue ; compte affront+1 ; test aff:courage>=9 / aff:cruaute>=6 sinon vau_10_blesse ; compte meurtre+1 ; rel Brunel+0 mort "Tué à la poterne nord, de tes mains." ; bloque blessure:bras_gris :: Ton bras gris ne serait pas assez rapide pour détourner l'arbalète.
+* rusé | Jeter ta lanterne à ses pieds, et refermer la poterne sur lui dans l'obscurité. -> vau_10_retour ; aff ruse+2 ; flag vau_brunel_enferme ; test aff:ruse>=8 / aff:survie>=11 sinon vau_10_blesse
+* prudent | Lever les mains, reculer dans le couloir, et lui laisser l'or. -> vau_10_blesse ; aff survie+1 ; compte recul+1 ; compte peur+1
+* compatissant | Pousser Elsa et Paulin dans le brouillard, et te mettre devant l'arbalète. -> vau_mort_cordon ; aff compassion+2 courage+2 ; si flag:vau_paye_elsa ; flag sacrifice_soi
+* cruel | Courir vers le brouillard. Dehors, n'importe quoi vaut mieux qu'ici. -> vau_mort_brouillard ; aff survie+1 ; compte recul+1
+
+=== vau_10_blesse
+@lieu vau_remparts
+@journal Le carreau | Brunel a tiré.
+@effets blessure carreau Carreau dans l'épaule :: La pointe est ressortie de l'autre côté. Odile, ou n'importe qui, devra la retirer. Le bras pend, et chaque mouvement est un coup de couteau.
+Le carreau te traverse l'épaule avant que tu aies fini ton geste. Le choc te jette contre le mur. Tu ne sens rien, puis tout.
+Brunel recharge, tranquillement, à trois pas. Il prend son temps. Il a l'habitude.
+?flag:vau_paye_elsa :: Et c'est Elsa qui le sauve, ou qui te sauve : elle lâche Paulin, attrape la lanterne, et la lui jette au visage. L'huile s'enflamme. Brunel hurle, recule, tombe dans le fossé. Il ne remonte pas. Elsa reste debout, immobile, la main encore tendue.
+?!flag:vau_paye_elsa :: Une cloche sonne. La cathédrale, en haut, sonne toute seule, à toute volée. Brunel lève la tête, une seconde. Tu as le temps de rouler dans le couloir et de claquer la poterne derrière toi. Un carreau se plante dans le bois, à hauteur de ta tête.
+Tu remontes vers la ville en titubant, la main sur l'épaule, le sang chaud entre les doigts. Derrière toi, le brouillard gris attend, immobile, patient. Il n'a pas besoin de courir. Il sait que tu reviendras, un jour, ou que quelqu'un d'autre viendra.
+* prudent | Rejoindre la Fosse, et serrer la plaie. -> vau_11 ; aff survie+1 ; flag vau_retour_blesse
+* compatissant | Ramener Elsa et Paulin avec toi. -> vau_11 ; aff compassion+1 ; si flag:vau_paye_elsa ; flag vau_retour_elsa ; flag vau_retour_blesse ; rel Elsa+10 allié "Une petite pleureuse. Elle t'a sauvé la vie à la poterne."
+
+=== vau_10_retour
+@lieu vau_remparts
+@journal Le fossé | Brunel ne vendra plus personne.
+?flag:vau_brunel_tue :: Tu fonces dans la lumière de sa lanterne. L'arbalète part, le carreau te frôle la joue. Vous tombez ensemble sur les pavés mouillés du couloir, et tu frappes, avec tout ce qui te reste. Quand tu te relèves, il ne bouge plus. Tu le traînes jusqu'au fossé, sans savoir pourquoi : par habitude, peut-être. Tu es fossoyeur.
+?flag:vau_brunel_enferme :: La lanterne se brise à ses pieds. Dans le noir, tu passes la poterne, tu la claques sur lui, et tu tournes la clé qu'il a laissée dans la serrure. Il est dehors, maintenant. De l'autre côté. Tu l'entends frapper, puis appeler, puis ne plus appeler. Le brouillard s'est refermé sur lui sans un bruit.
+?flag:vau_paye_elsa :: Elsa a tout regardé, Paulin sur le dos. Elle ne pleure pas. Elle ne pleure jamais pour rien.
+Tu restes longtemps devant la poterne fermée. De l'autre côté, il n'y a rien. Le Cauchemar s'arrête aux murs de Vaudrenne. Il n'y a pas de dehors. Il n'y a que la ville, la pluie, les morts, et ce qui dort sous la cathédrale.
+Le Sort ne t'a pas menti. Il ne t'a simplement pas tout dit.
+* audacieux | Remonter vers la cathédrale. Maintenant. -> vau_11 ; aff courage+2 ; flag vau_monte_direct
+* compatissant | Ramener d'abord Elsa et Paulin à l'abri. -> vau_11 ; aff compassion+1 loyaute+1 ; si flag:vau_paye_elsa ; flag vau_retour_elsa ; rel Elsa+10 allié "Une petite pleureuse. Tu l'as ramenée de la poterne."
+
+=== vau_mort_cordon
+@lieu vau_remparts
+@special mort
+Tu pousses Elsa dans le dos. Elle trébuche sur le pont de planches, Paulin dans les bras, et le brouillard les prend, tous les deux, sans un bruit, comme une main qui se referme.
+Il n'y a rien de l'autre côté. Tu le comprends en même temps que le carreau te traverse la poitrine. Tu as poussé deux enfants dans le néant pour les sauver.
+Brunel soupire, en rechargeant. « Deux têtes de perdues », dit-il. « Dommage. »
+[[Le candidat a péri.]]
+
+=== vau_mort_brouillard
+@lieu vau_remparts
+@special mort
+Tu passes la poterne en courant. Le carreau de Brunel te manque. Tu traverses le pont de planches, tu entres dans le brouillard, et tu cours encore.
+Le brouillard n'a pas de sol. Tu le comprends après trois pas, quand tes pieds ne trouvent plus rien. Tu ne tombes pas. Tu cesses seulement d'être quelque part.
+Le Cauchemar s'arrête aux murs de Vaudrenne. Au-delà, il n'y a que ce que le Sort n'a pas pris la peine d'inventer.
+[[Le candidat a quitté l'épreuve. Il n'y a pas de retour.]]
+
+=== vau_11
+@lieu vau_rues
+@journal La nuit des Muets | Tous les morts de Vaudrenne marchent vers la cathédrale.
+?flag:vau_retour_blesse :: Ton épaule saigne à travers le bandage. Tu as serré les dents si fort que ta mâchoire te fait mal.
+?flag:vau_retour_elsa :: Tu as laissé Elsa et Paulin à l'abri. Avant que tu partes, elle t'a dit : « Si tu le vois, en bas, dis-lui que maman a une croix. » Tu ne sais pas de qui elle parle. Peut-être qu'elle, si.
+?flag:vau_denonce_brunel :: On pend Brunel à l'aube, demain. Tu as eu ta prime. Le capitaine t'a regardé{|e} comme on regarde une arme dont on n'est pas sûr qu'elle ne se retournera pas.
+?flag:vau_refuse_brunel :: Brunel est reparti en haussant les épaules. « Comme tu veux, fossoyeur. Je reviendrai te chercher. Avec une charrette. »
+Cette nuit-là, la cloche de la cathédrale sonne à minuit, toute seule, longtemps. Et toute la ville se lève.
+Pas les vivants. Les autres.
+---
+De chaque maison marquée d'une croix, de chaque cave, de chaque puits, ils sortent. Des centaines. Les morts gris de onze jours, les malades qui ont fermé les yeux ce soir, les enterrés de la Fosse, qui sortent de la terre en repoussant la chaux et les planches. Ils ne font aucun bruit. Ils ne se bousculent pas. Ils marchent, tous dans la même direction, à la même vitesse, sous la pluie, vers la cathédrale.
+?!flag:vau_ancel_cloue & !flag:vau_odile_vient :: Dans la procession, tu reconnais une silhouette voûtée, avec un bandeau sur l'œil. Ancel. Il marche comme les autres, gris jusqu'aux yeux. Il ne se retourne pas.
+?flag:vau_odile_vient :: Odile te rejoint au coin d'une rue, masque de bec sur le visage, une sacoche lourde sur l'épaule. « Ancel s'est levé », dit-elle. « Il est avec eux. » Elle ne dit pas qu'elle est désolée. Ses yeux de verre le disent pour elle.
+?flag:elsa_morte :: Et tout près de toi, deux petites silhouettes se tiennent par la main. Une robe noire trop grande. Des doigts gris jusqu'à la deuxième phalange. Elles marchent vers la cathédrale, elles aussi.
+Ils passent à côté de toi sans te voir, ou en faisant semblant. Ce soir, ils ne chassent pas. Ce soir, on les appelle.
+* audacieux | Te mêler à la procession, la tête basse, et entrer avec eux. -> ~vaudrenne*2>vau_12 ; aff courage+2 ; flag vau_entre_procession ; test aff:courage>=10 / aff:survie>=13 sinon vau_11_mordu
+* prudent | Prendre l'escalier des fossoyeurs, avec la clé d'Ancel. -> ~vaudrenne*2>vau_12 ; aff survie+1 ; si flag:cle_ossuaire ; flag vau_entre_cle
+* rusé | Passer par la bouche d'égout, après le dernier d'entre eux. -> ~vaudrenne*2>vau_12 ; aff ruse+2 ; flag vau_entre_egout ; bloque blessure:carreau / blessure:bras_gris :: Avec ton bras, tu ne pourras pas te tenir aux échelons glissants.
+* compatissant | Marcher à côté d'Ancel jusqu'au bout. -> ~vaudrenne*2>vau_12 ; aff compassion+2 loyaute+1 ; si !flag:vau_ancel_cloue & !flag:vau_odile_vient ; flag vau_marche_ancel
+
+=== vau_11_mordu
+@lieu vau_rues
+@journal La morsure de la procession | Un Muet a senti ta chaleur.
+@effets blessure morsure_procession Morsure à la nuque :: Une bouche sans langue s'est refermée sur ta nuque. La plaie est froide, et ce froid descend lentement vers ton épaule.
+Tu baisses la tête. Tu marches à leur rythme. Tu retiens ton souffle. Pendant cent pas, ça marche.
+Puis un vieil homme, juste derrière toi, s'arrête. Il renifle. Il sent la chaleur, le sang, la peur. Sa bouche se referme sur ta nuque, et autour de vous, la procession ralentit, et des dizaines de têtes grises se tournent vers toi.
+Tu frappes en arrière, au hasard, avec le manche de ta pelle. Le vieux tombe. Tu cours. Tu cours sans savoir où, entre les silhouettes qui tendent les mains, et tu te jettes dans une ruelle, puis dans une autre, et tu t'effondres contre un mur, haletant{|e}, la main sur ta nuque.
+Ils ne te suivent pas. La cathédrale les appelle plus fort que toi.
+* prudent | Attendre que la procession soit passée, et prendre la bouche d'égout. -> ~vaudrenne*2>vau_12 ; aff survie+2 ; flag vau_entre_egout
+* audacieux | Remonter vers le parvis, et entrer par la grande porte, après eux. -> ~vaudrenne*2>vau_12 ; aff courage+2 ; flag vau_entre_procession
+
+# ---------------------------------------------------------------------
+# QUATRIÈME NUIT : SOUS LA CATHÉDRALE
+# ---------------------------------------------------------------------
+
+=== vau_12
+@lieu vau_cathedrale
+@effets decouvre vau_cathedrale
+@journal La cathédrale Saint-Gilles | L'évêque priait seul, dans l'eau.
+?flag:vau_entre_procession :: Tu entres au milieu d'eux, par la grande porte, la tête basse. Une main grise frôle la tienne. Personne ne se retourne. À l'intérieur, la procession se sépare en deux files, de part et d'autre de la nef, et descend par un escalier derrière l'autel.
+?flag:vau_entre_cle :: L'escalier des fossoyeurs descend sous le cimetière des chanoines, étroit, glissant, plein de racines. La clé d'Ancel tourne dans une serrure qui n'a pas servi depuis trente ans. La porte s'ouvre sur une crypte, puis sur un autre escalier qui remonte dans la cathédrale, juste derrière l'autel.
+?flag:vau_entre_egout :: Les échelons de fer sont glissants de mousse. Tu descends dans le noir complet, dans une eau qui monte jusqu'aux genoux, puis tu suis le courant, à tâtons, jusqu'à une grille brisée qui donne sur la crypte de la cathédrale.
+?flag:vau_marche_ancel :: Tu marches à côté d'Ancel tout le long de la rue, puis sur le parvis, puis dans la nef. Une fois, une seule, sa main grise cherche la tienne. Tu la prends. Elle est froide comme une pierre au fond d'un puits.
+La cathédrale est inondée. Une eau noire couvre les dalles jusqu'aux chevilles, et les bancs flottent à moitié, renversés. Des centaines de cierges brûlent pourtant, partout, sur l'autel, dans les chapelles, sur les rebords des vitraux. Personne ne les a allumés. Personne ne les éteint.
+---
+?flag:huile_tanneries :: En chemin, tu es passé{|e} par ta cave effondrée, et tu as rempli deux outres de l'huile des tanneurs. Elles pèsent sur tes épaules, grasses et puantes.
+?flag:vau_odile_vient :: Odile marche à côté de toi, le bec tourné vers les cierges. « Personne n'est entré ici depuis trois jours », souffle-t-elle. « Personne de vivant. »
+Devant l'autel, à genoux dans l'eau, un vieil homme prie. Une chasuble brodée d'or, trempée, collée à son dos maigre. Une mitre posée à côté de lui, à moitié noyée. L'évêque. Il ne se retourne pas quand tu approches. Il parle tout seul, très vite, des mots qui se chevauchent.
+« Je l'ai muré. Je l'ai muré. Le Prévôt m'a dit de murer, j'ai muré. Mais l'eau passe. L'eau passe toujours. Et il chante, maintenant, vous l'entendez ? Il chante avec leurs voix. »
+Tu tends l'oreille. Sous tes pieds, très loin, à travers la pierre, quelque chose chante. Une seule note, très basse, faite de centaines de voix. La respiration de la maison.
+L'évêque lève enfin les yeux vers toi. Ils sont rouges, mouillés, terrifiés. « Vous êtes le fossoyeur », dit-il. « On vous attendait. Il vous attendait. »
+* compatissant | Lui demander ce que l'Église savait du saint, et depuis quand. -> vau_12b ; aff curiosite+1 compassion+1 ; flag vau_confession ; souvenir Étole de l'évêque :: Une bande de soie brodée, trempée. L'évêque te l'a donnée « pour l'enterrement ». Elle ne sèche jamais.
+* audacieux | L'ignorer, et descendre. Chaque minute compte. -> vau_12b ; aff courage+2 ; flag vau_ignore_eveque
+* cruel | L'emmener avec toi, de force. S'il faut nourrir ce qui est en bas, ce sera lui, pas toi. -> vau_12b ; aff cruaute+2 survie+1 ; flag vau_eveque_emmene ; compte cruaute+1
+* rusé | Prendre des cierges sur l'autel. En bas, il fera noir. -> vau_12b ; aff ruse+1 survie+1 ; flag vau_cierges
+
+=== vau_12b
+@lieu vau_ossuaire
+@journal L'escalier des fossoyeurs | Les noms gravés, et le vieux à la lanterne.
+L'escalier derrière l'autel descend en spirale, taillé dans la roche de la colline. Les marches sont usées en creux par quatre siècles de pas. Sur les murs, à hauteur d'épaule, des noms sont gravés, des centaines, chacun avec une petite pelle dessinée à côté. Les fossoyeurs de Vaudrenne. Tous ceux qui ont tenu le Livre des Fosses.
+Tout en bas de la liste, la gravure est fraîche, à peine quelques années : ANCEL. Il a gravé son nom lui-même, de son vivant, à la suite des autres.
+Plus bas, l'eau commence. Et sur la dernière marche sèche, quelqu'un est assis.
+Un Muet. Très ancien, plus gris que tous ceux que tu as vus, presque transparent, comme de la cendre qui tiendrait debout par habitude. Il porte un tablier de cuir pourri et tient sur ses genoux une lanterne éteinte. Il ne se tourne pas vers la procession. Il te regarde, toi, ou ton tablier, ou ta pelle.
+Il te barre le passage. Il n'a pas l'air de vouloir te faire de mal. Il a l'air d'attendre qu'on lui rende quelque chose.
+* compatissant | Lui dire que tu es le fossoyeur, maintenant, et que tu vas finir le travail. -> vau_13 ; aff compassion+1 loyaute+1 ; flag vau_vieux_parle
+* rusé | Lui prendre doucement sa lanterne, l'allumer, et la lui rendre. -> vau_13 ; aff ruse+1 curiosite+1 ; flag vau_vieux_lanterne
+* audacieux | Passer à côté de lui sans t'arrêter. -> vau_13 ; aff courage+1 ; flag vau_vieux_ignore ; compte affront+1
+* cruel | Le pousser dans l'eau. Il bloque le chemin. -> vau_13 ; aff cruaute+2 ; flag vau_vieux_pousse ; compte cruaute+1
+
+=== vau_13
+@lieu vau_ossuaire
+@effets decouvre vau_ossuaire
+@combat
+@journal L'ossuaire noyé | Des centaines de morts debout dans l'eau noire.
+?flag:vau_confession :: « On savait », a dit l'évêque. « Chaque évêque le dit au suivant, le jour de son sacre. Qu'il y a un homme en bas. Qu'il porte la Grise pour nous. Qu'il ne faut jamais, jamais, le réveiller. » Il t'a tendu son étole. « Pour l'enterrement. Faites-le bien. »
+?flag:vau_eveque_emmene :: Tu traînes l'évêque par le col dans l'escalier. Il ne résiste pas. Il prie, plus fort, en latin ou dans une langue qui y ressemble.
+?flag:vau_cierges :: Les cierges grésillent dans l'humidité, mais ils tiennent. Leur lumière jaune danse sur la pierre.
+?flag:vau_vieux_parle :: Le vieux t'a écouté{|e}. Puis il s'est levé, lentement, et il s'est écarté, comme on cède sa place au bout d'une journée de travail.
+?flag:vau_vieux_lanterne :: La lanterne s'est allumée. Le vieux l'a regardée brûler, longtemps, puis il s'est levé et il est descendu dans l'eau devant toi, en éclairant le chemin.
+?flag:vau_vieux_ignore :: Tu es passé{|e} à côté de lui. Il n'a pas bougé. Mais tu as senti son regard dans ton dos jusqu'au fond de l'escalier.
+?flag:vau_vieux_pousse :: Il est tombé dans l'eau sans un bruit. Il ne s'est pas relevé. La lanterne a flotté un moment, puis elle a coulé.
+Les dernières marches disparaissent sous une eau noire et immobile.
+L'ossuaire est immense. Une salle voûtée, longue comme la nef de la cathédrale, dont les murs sont faits d'os. Des crânes empilés en rangées parfaites, des fémurs croisés en motifs de fleurs, des colonnes de vertèbres. Quatre cents ans de morts, rangés avec soin par des générations de fossoyeurs.
+L'eau monte jusqu'à la poitrine.
+---
+Dans l'eau, debout, en rangs, il y a les Muets. Tous ceux de la procession, et d'autres, plus anciens, si gris qu'ils semblent faits de la même pierre que les os. Ils se balancent doucement, d'avant en arrière, la bouche ouverte, et c'est d'eux que vient le chant : une seule note, sans langue, sans souffle.
+Ils regardent tous dans la même direction. Vers le fond de la salle, à soixante pas, où une forme énorme repose sur un lit de pierre à moitié immergé. Une forme qui respire.
+Entre toi et elle, l'eau noire, et les Muets, épaule contre épaule.
+?flag:vau_marche_ancel :: Ancel lâche ta main. Il avance dans l'eau, entre les rangs, et il se retourne. Il t'attend.
+Tu as une seule traversée à réussir. Si tu tombes, si tu cries, si tu les touches trop fort, ils se tourneront tous vers toi en même temps.
+* rusé | Marcher en équilibre sur le sommet des murs d'os, au-dessus d'eux. -> vau_14 ; aff ruse+2 ; flag vau_traverse_murs ; test aff:ruse>=9 / aff:survie>=13 sinon vau_13_noye ; bloque blessure:carreau / blessure:bras_gris :: Il faut deux bras pour tenir sur ces murs glissants. Tu n'en as plus qu'un.
+* prudent | Avancer parmi eux, lentement, en te balançant comme eux, la bouche ouverte. -> vau_14 ; aff survie+2 ; flag vau_traverse_muets ; test aff:survie>=12 / aff:compassion>=15 sinon vau_13_noye
+* audacieux | Plonger et nager sous l'eau, entre leurs jambes, sans respirer. -> vau_14 ; aff courage+2 ; flag vau_traverse_nage ; compte affront+1 ; test aff:courage>=11 sinon vau_13_noye ; bloque blessure:morsure_procession / blessure:carreau :: Ta blessure t'arracherait un cri dès la première brasse.
+* compatissant | Suivre Ancel. Il t'attend. -> vau_14 ; aff loyaute+2 compassion+1 ; si flag:vau_marche_ancel ; flag vau_traverse_ancel
+* cruel | Pousser l'évêque devant toi, au milieu d'eux, pour qu'ils se tournent vers lui pendant que tu passes. -> vau_14 ; aff cruaute+3 ; si flag:vau_eveque_emmene ; flag vau_eveque_appat ; flag sacrifie ; compte meurtre+1
+* cruel | Frayer ton chemin de force à coups de pelle. -> vau_mort_noyade ; aff cruaute+1 courage+1 ; compte affront+1
+
+=== vau_13_noye
+@lieu vau_ossuaire
+@journal L'eau noire | Tu as failli te noyer parmi les morts.
+@effets blessure eau_noire Eau dans les poumons :: Tu as avalé l'eau de l'ossuaire. Elle a un goût de pierre et de cendre. Tu tousses gris, et chaque respiration siffle.
+?flag:vau_traverse_murs :: Un crâne roule sous ton pied. Tu tombes. L'eau noire se referme sur toi.
+?flag:vau_traverse_muets :: Tu te balances, tu chantes sans voix, tu avances. Et ton cœur cogne, trop fort, trop vivant. Le Muet le plus proche l'entend. Il se tourne. Sa main se referme sur ta tête et l'enfonce sous l'eau.
+?flag:vau_traverse_nage :: Il fait plus noir sous l'eau que tu ne l'imaginais. Tu te cognes à une jambe, à une autre. Ton souffle te lâche à mi-chemin. Tu remontes au mauvais endroit, au milieu d'eux, et des mains te replongent.
+Tu te débats dans le noir. Des mains te tiennent, te poussent, te tirent. L'eau entre dans ta bouche, dans ton nez, dans ta poitrine. Elle est froide comme la mort et elle a un goût de cendre.
+Puis, aussi soudainement qu'elles t'ont pris, les mains te lâchent. Elles te portent, plutôt. Elles te font passer de l'une à l'autre, au-dessus des têtes, comme une offrande, vers le fond de la salle.
+On te dépose sur la pierre, à genoux, toussant de l'eau noire. Devant toi, à trois pas, il respire.
+Ils ne t'ont pas tué{|e}. Ils t'ont apporté{|e}.
+* audacieux | Te relever. -> vau_14 ; aff courage+1 ; flag vau_apporte
+
+=== vau_14
+@lieu vau_ossuaire
+@combat
+@journal Le Gisant | Ce qui dort sous Saint-Gilles a ouvert les yeux.
+?flag:vau_traverse_ancel :: Ancel t'a fait traverser comme on traverse une foule à la sortie d'une messe, en tenant ta main, à ton rythme. Les Muets se sont écartés pour lui. Il est devant toi maintenant, au pied du lit de pierre, et il ne bouge plus.
+?flag:vau_eveque_appat :: Derrière toi, les Muets se sont refermés sur l'évêque. Il a prié jusqu'au bout. Tu n'as pas regardé.
+?flag:vau_traverse_murs / flag:vau_traverse_muets / flag:vau_traverse_nage :: Tu arrives au fond de la salle sans qu'aucun d'eux ne se retourne. Ton cœur bat si fort que tu ne comprends pas qu'ils ne l'entendent pas.
+Sur un lit de pierre à moitié noyé, il y a ce qu'on appelle Saint Gilles.
+Il fait trois fois la taille d'un homme, couché sur le dos, les mains croisées sur la poitrine. Autrefois, on l'avait recouvert d'une effigie de marbre, un gisant de saint au visage serein. Le marbre s'est fendu. Par les fentes, on voit ce qu'il y a dessous : une chair grise, lisse, gonflée, qui n'est pas vraiment de la chair, mais de la Grise elle-même, quatre cents ans de maladie accumulée dans un seul corps.
+---
+Il respire. À chaque inspiration, l'eau de l'ossuaire monte d'un doigt. À chaque expiration, une brume grise s'élève de sa bouche, monte vers la voûte, et passe par les fissures de la pierre vers la ville. Vers les puits. Vers les gens.
+[[Le Gisant de Saint-Gilles. Démon Dormant.]]
+Il ouvre les yeux. Ils sont gris, sans pupilles, immenses. Il tourne la tête vers toi, lentement, et la pierre gémit sous lui.
+Il parle. Pas avec sa voix : avec toutes les leurs. Margot, le père Joris, les tanneurs, des centaines de morts que tu ne connais pas, qui parlent ensemble, chacun un mot.
+« Fossoyeur. Tu es venu me prendre ma charge. Ou me la rendre. Ou m'enterrer. Il y a si longtemps que personne n'est venu. »
+---
+?blessure:nombre>=2 :: Tes blessures te brûlent toutes à la fois, comme si elles l'avaient entendu. Tu tiens à peine debout.
+?flag:huile_tanneries :: Les outres d'huile pèsent sur tes épaules.
+?flag:nom_saint :: Le nom est dans ta bouche. Tu le sens, comme une pierre sur la langue.
+Autour de toi, les Muets se sont tus. Ils attendent. Le Gisant attend. Le Sort, quelque part très loin, attend aussi.
+* compatissant | Lui dire son vrai nom. « Aubin. Aubin Lerat. Tu as fini. Je vais t'enterrer. » -> vau_15_repos ; aff compassion+3 loyaute+1 ; si flag:nom_saint ; flag exploit ; compte epargne+1
+* rusé | Verser l'huile des tanneurs sur l'eau autour de lui, et y mettre le feu. -> vau_15_feu ; aff ruse+2 courage+1 ; si flag:huile_tanneries ; test aff:ruse>=9 / aff:courage>=11 sinon vau_mort_gisant ; flag exploit
+* audacieux | Lui planter le plus long clou d'Ancel dans le cœur, à travers le marbre, comme tu l'as appris. -> vau_15_clou ; aff courage+3 ; compte affront+1 ; test aff:courage>=12 / flag:vau_apprend_clou & aff:courage>=8 / flag:vau_muet_tue & aff:courage>=9 sinon vau_mort_gisant ; flag exploit ; bloque blessure:carreau / blessure:bras_gris / blessure:eau_noire :: Ton corps blessé n'aurait jamais la force d'enfoncer un clou à travers le marbre.
+* compatissant | Laisser Ancel faire ce qu'il est venu faire. -> vau_15_ancel ; aff loyaute+2 compassion+1 ; si !flag:vau_ancel_cloue & rel:Ancel>=15
+* cruel | Lui offrir quelqu'un d'autre à remplir. Odile est là, juste derrière toi. -> vau_15_offrande ; aff cruaute+3 survie+1 ; si flag:vau_odile_vient ; flag sacrifie ; flag vau_offre_odile ; compte meurtre+1
+* prudent | Prendre sa charge en toi. Toute la Grise. Comme il l'a fait, lui, il y a quatre cents ans. -> vau_fin_fossoyeur ; aff compassion+2 loyaute+2
+* prudent | Reculer dans l'eau, lentement, et tenir jusqu'à l'aube. -> vau_15_aube ; aff survie+3 ; compte recul+1 ; test aff:survie>=13 / aff:ruse>=10 sinon vau_mort_gisant
+
+# ---------------------------------------------------------------------
+# ISSUES
+# ---------------------------------------------------------------------
+
+=== vau_15_repos
+@lieu vau_ossuaire
+@journal Aubin Lerat | Tu as rendu son nom au premier fossoyeur, et tu l'as enterré.
+Tu dis son nom.
+Pendant une seconde, rien. Puis toutes les voix qui parlent par sa bouche se taisent en même temps, et il ne reste qu'une voix, une seule, rauque, maladroite, la voix d'un homme qui n'a pas parlé depuis quatre cents ans.
+« Aubin », répète-t-il. « Oui. C'était ça. »
+Il ferme les yeux. Il ne respire plus la brume grise. Il pleure, à la place : des larmes grises qui coulent sur le marbre fendu, et à mesure qu'elles coulent, son corps immense se défait, se tasse, redevient petit. Un homme. Un vieil homme maigre, aux mains larges et calleuses, avec des ampoules anciennes au creux des paumes. Les mêmes mains que les tiennes, dans ce corps qui n'est pas le tien.
+---
+Autour de vous, les Muets s'allongent dans l'eau, un par un, doucement, comme des gens qui se couchent après une longue journée. Le chant s'arrête. L'eau cesse de monter.
+Tu l'enterres. Pas dans l'eau : tu le portes, il ne pèse rien, jusqu'à une niche vide dans le mur d'os, tout près de son lit de pierre. Tu le couches dedans. Tu n'as pas de terre, alors tu prends un crâne, puis un autre, et tu le recouvres de ses morts à lui, ceux qu'il a enterrés, qui le gardent maintenant.
+?flag:vau_confession :: Tu poses sur lui l'étole de l'évêque. Elle sèche, d'un coup, sous tes doigts.
+?flag:vau_traverse_ancel / flag:vau_marche_ancel :: Ancel s'allonge le dernier, au pied de la niche, comme un chien au pied de son maître. Tu fermes son œil unique. Il était déjà fermé.
+Avec la pointe d'un clou, sur l'os du front d'un crâne, tu graves : AUBIN LERAT, FOSSOYEUR.
+Quand tu remontes l'escalier, à l'aube, la cathédrale est silencieuse. Les cierges se sont éteints. Et dehors, pour la première fois depuis quinze jours, il ne pleut plus.
+[[Le dernier mort de Vaudrenne a été enterré sous son nom.]]
+[[Épreuve accomplie.]]
+[[Tu as découvert ce que la ville avait oublié.]]
+* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag vau_fin_repos ; souvenir Pelle d'Aubin :: Une pelle de fossoyeur au manche usé, qui ne se brise jamais. Les morts qu'elle enterre ne se relèvent pas.
+
+=== vau_15_feu
+@lieu vau_ossuaire
+@journal Le feu sur l'eau | Tu as brûlé ce qui dormait sous Saint-Gilles.
+L'huile se répand sur l'eau noire en une nappe grasse, irisée, qui glisse vers le lit de pierre et entoure le Gisant. Il la regarde venir. Il ne bouge pas. Peut-être qu'il ne comprend pas. Peut-être qu'il comprend trop bien.
+?flag:vau_cierges :: Tu jettes un cierge.
+?!flag:vau_cierges :: Tu frottes ton briquet de fossoyeur, trois fois, avant que l'étincelle prenne.
+Le feu court sur l'eau comme une bête affamée. Il monte le long du marbre fendu, entre dans les fissures, trouve la chair grise. Le Gisant hurle, avec toutes ses voix à la fois, un cri si fort que des crânes tombent des murs et roulent dans l'eau.
+---
+Les Muets brûlent aussi. Ils ne crient pas. Ils s'effondrent dans l'eau en flammes, les uns après les autres, et le chant s'éteint avec eux.
+?!flag:vau_ancel_cloue :: Parmi eux, une silhouette voûtée, avec un bandeau sur l'œil, s'effondre la dernière.
+La fumée monte vers la voûte, passe par les fissures, et dans la cathédrale au-dessus, les vieilles boiseries prennent feu à leur tour. Tu remontes l'escalier en courant, les poumons pleins de fumée grasse, et tu sors sur le parvis au moment où le toit de la nef s'effondre.
+Toute la nuit, la cathédrale brûle, comme une torche au-dessus de Vaudrenne. Au matin, il n'en reste que des murs noirs. Et la pluie s'est arrêtée.
+La Grise ne reviendra pas. Il n'y a plus rien en bas pour la porter. Il n'y a plus rien en bas du tout.
+[[Le Gisant de Saint-Gilles a été détruit.]]
+[[Épreuve accomplie.]]
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag vau_fin_feu ; eclat Éclats du Gisant :: Des fragments d'âme gris et lourds, encore tièdes du feu, qui sentent la pierre mouillée.
+
+=== vau_15_clou
+@lieu vau_ossuaire
+@journal Le clou | Tu as cloué le cœur de ce qui dormait sous la cathédrale.
+Tu grimpes sur le lit de pierre. Le marbre est glissant d'eau et de quelque chose de plus épais. Le Gisant te suit des yeux, sans bouger. Il ne croit pas que tu puisses lui faire du mal. Personne n'a jamais pu.
+Tu poses la pointe du clou sur le marbre, à l'endroit où, sur les gisants des églises, on sculpte les mains croisées sur le cœur. Tu lèves le maillet.
+« Le plus dur, c'est de dire leur nom », a dit Ancel.
+?flag:nom_saint :: Tu le dis. « Aubin. » Et tu frappes.
+?!flag:nom_saint :: Tu ne connais pas son nom. Tu dis celui d'Ancel, à la place. Et tu frappes.
+---
+Le marbre se fend. Le clou entre. Tu frappes encore, et encore, avec tout ton poids, et la chair grise cède sous le fer avec un bruit de terre qu'on retourne. Le Gisant ouvre la bouche. Toutes les voix hurlent. Puis toutes se taisent.
+Il cesse de respirer.
+Les Muets tombent dans l'eau, d'un seul coup, comme des marionnettes dont on a coupé les fils. Le chant s'arrête. La brume grise qui montait vers la voûte retombe en pluie fine et se dissout dans l'eau noire.
+Tu restes longtemps assis{|e} sur le marbre, le maillet à la main, à regarder le clou planté. Ton bras te fait mal jusqu'à l'épaule. Ton cœur aussi, d'une façon que tu ne t'expliques pas.
+[[Tu as abattu un Démon Dormant : le Gisant de Saint-Gilles.]]
+[[Épreuve accomplie.]]
+* audacieux | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag vau_fin_clou ; souvenir Clou d'Ancel :: Un clou de fer long comme une main. Ce qu'il transperce cesse de se relever.
+
+=== vau_15_ancel
+@lieu vau_ossuaire
+@journal Ancel | Le vieux fossoyeur a pris la place du premier.
+Ancel monte sur le lit de pierre. Il n'en a plus la force, et il y arrive quand même. Il s'agenouille à côté de l'énorme visage gris. Il ne peut plus parler, la Grise lui a pris la bouche. Mais il pose sa main valide sur le marbre fendu, à plat, comme on la pose sur l'épaule d'un camarade de travail à la fin d'une journée trop longue.
+Le Gisant le regarde. Et quelque chose passe entre eux, que tu ne comprends pas : un fossoyeur et un autre, à quatre cents ans de distance.
+Puis la Grise quitte le grand corps. Elle coule hors de lui comme l'eau d'une outre percée, en filets épais, et elle entre dans Ancel, par sa main, par son bras, par sa poitrine. Il tremble. Il ne lâche pas.
+---
+Le géant se défait, se tasse, redevient un homme maigre aux mains calleuses, qui s'endort pour de bon, avec un soupir. Ancel, lui, devient gris jusqu'aux cheveux. Puis il s'allonge à côté du premier fossoyeur, sur le lit de pierre, et il ferme son œil.
+Il ne respire pas la brume. Il ne respire plus du tout. Il porte, simplement. Il a toujours su porter.
+Tu les enterres tous les deux, côte à côte, dans le mur d'os. Tu graves leurs noms. Le sien, tu le connais à peine : ANCEL, FOSSOYEUR. C'est peut-être tout ce qu'il aurait voulu.
+Les Muets se couchent dans l'eau. Le chant s'arrête. Quand tu remontes, à l'aube, il ne pleut plus.
+?!flag:elsa_morte :: Sur le parvis, Elsa t'attend. Elle voit ton visage. Elle comprend. Pour la première fois depuis que tu la connais, elle pleure pour rien, gratuitement, à grands sanglots d'enfant.
+[[Le dernier mort de Vaudrenne a été enterré.]]
+[[Épreuve accomplie.]]
+* compatissant | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag vau_fin_ancel ; echo Ancel le Fossoyeur (fragment) :: L'écho d'un vieil homme voûté, une pelle sur l'épaule. Il ne parle pas. Il creuse où tu le lui demandes.
+
+=== vau_15_offrande
+@lieu vau_ossuaire
+@journal L'offrande | Tu as donné Odile au Gisant.
+Tu te retournes. Odile est là, juste derrière toi, sa sacoche à la main, le bec levé vers le géant. Elle te regarde. Elle comprend avant que tu bouges. Elle a toujours compris avant les autres.
+Elle ne recule pas. Elle ôte son masque, lentement, et elle te regarde avec son vrai visage, creusé, fatigué, avec la vieille cicatrice sur la lèvre.
+« Tu crois que ça s'arrêtera ? » demande-t-elle. « Ça ne s'arrête jamais. Ça change seulement de porteur. »
+Tu la pousses.
+---
+Le Gisant l'attrape. Il ne la mange pas. Il la serre contre sa poitrine, presque tendrement, et la Grise coule de lui vers elle, épaisse, lourde, interminable. Elle ne crie pas. Elle devient grise, puis plus grise que lui, puis elle cesse de bouger. Lui se défait, se tasse, s'endort. Elle, elle reste couchée sur la pierre, les yeux grands ouverts, et elle respire la brume à sa place.
+Elle portera. Pendant combien de temps ? Cinquante ans ? Quatre cents ? Jusqu'à la prochaine pluie qui ne s'arrêtera pas ?
+Les Muets se couchent. Le chant s'arrête. Dehors, à l'aube, la pluie se calme. Pas tout à fait. Une petite bruine, fine, qui ne cesse jamais vraiment.
+[[Le Gisant de Saint-Gilles s'est rendormi.]]
+[[Épreuve accomplie.]]
+[[Le Sort a noté le prix.]]
+* cruel | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag vau_fin_offrande ; rel Odile+0 mort "Offerte au Gisant de Saint-Gilles. Elle porte la Grise à sa place."
+
+=== vau_15_aube
+@lieu vau_cathedrale
+@journal L'aube et le feu | Tu as survécu, et la ville a brûlé.
+Tu recules. Un pas. Un autre. Le Gisant ne te suit pas. Il n'a pas besoin de te suivre : ses Muets se tournent vers toi, lentement, l'un après l'autre, et tu dois tenir toute la nuit dans l'eau noire, de pilier en pilier, de niche en niche, à te cacher derrière des murs de crânes pendant que des mains grises fouillent l'eau à quelques pas de toi.
+Tu tiens. Tu ne sais pas comment. À l'aube, tu remontes l'escalier, à quatre pattes, couvert{|e} de boue grise, et tu sors sur le parvis.
+La ville brûle.
+---
+Le pigeon du duc est arrivé dans la nuit. Le Prévôt n'a pas attendu le matin. Les soldats du cordon ont mis le feu aux quatre coins de Vaudrenne en même temps, et maintenant les flammes montent de partout, des Tanneries, de la place du Marché, des rues des boulangers. La pluie les gêne à peine. La moitié de la ville est en bois.
+Les soldats sur les remparts regardent brûler ce qu'ils ont gardé fermé pendant quatorze jours.
+Tu restes sur le parvis, devant la cathédrale de pierre qui ne brûle pas, et sous laquelle quelque chose respire encore, plus lentement, presque content. Vaudrenne enterre son dernier mort, ce matin.
+C'est elle-même.
+[[Vaudrenne a été purifiée.]]
+[[Épreuve accomplie.]]
+[[Le candidat a survécu. C'est tout ce qu'il a fait.]]
+* prudent | Écouter ce que le Sort a encore à dire. -> a1_aspect ; cauchemar+1 ; flag vau_fin_aube ; compte solitude+1
+
+=== vau_fin_fossoyeur
+@lieu vau_ossuaire
+@special fin Le Dernier Fossoyeur
+@journal Le Dernier Fossoyeur | Tu as pris la Grise en toi, et tu es resté{|e} sous Saint-Gilles.
+Tu montes sur le lit de pierre. Tu poses tes deux mains, à plat, sur le marbre fendu, sur la chair grise. Elle est froide comme la terre au fond d'une fosse.
+« Donne-la-moi », dis-tu. « Repose-toi. »
+Le Gisant te regarde longtemps, de ses yeux immenses et gris. Puis il fait ce que personne n'a fait pour lui depuis quatre cents ans : il accepte.
+La Grise entre en toi. Ce n'est pas douloureux. C'est lourd. C'est le poids de chaque mort de Vaudrenne, de chaque toux, de chaque fièvre, de chaque mère qui a cherché sa fille dans la charrette. Tu le portes. Tu as des mains de fossoyeur. Tu sais porter.
+---
+Le géant se défait et s'endort. Toi, tu t'allonges à sa place, sur le lit de pierre, les mains croisées sur la poitrine.
+[[Candidat. Ton épreuve n'est pas accomplie.]]
+[[Le dernier mort de Vaudrenne n'est pas enterré. Il est couché.]]
+[[Réveille-toi.]]
+Tu ne te réveilles pas. Tu as fait un choix que le Sort n'avait pas prévu, et il ne sait pas quoi en faire. Alors il te laisse là.
+---
+La pluie s'arrête au-dessus de Vaudrenne. La ville se relève, lentement. On reconstruit les Tanneries. On rouvre les portes. Le Prévôt meurt de vieillesse, un jour, détesté.
+?!flag:elsa_morte :: Elsa grandit. Elle devient fossoyeuse, la première femme de la ville à tenir le Livre des Fosses. Chaque année, le jour où la pluie s'est arrêtée, elle descend l'escalier des fossoyeurs, seule, avec une bougie, et elle te parle. Tu ne réponds pas. Tu écoutes.
+?flag:elsa_morte :: Une autre fossoyeuse tient le Livre des Fosses, après Ancel. Chaque année, le jour où la pluie s'est arrêtée, elle descend l'escalier, seule, avec une bougie, et elle lit des noms à voix haute. Tu écoutes.
+Les siècles passent au-dessus de toi. Dans le monde éveillé, dans un Centre de confinement aux lits blancs, un corps de seize ans respire encore quelques jours, puis s'arrête. Personne ne comprend pourquoi le moniteur n'a jamais montré de douleur.
+Sous la cathédrale de Vaudrenne, un gisant sans nom porte la maladie d'une ville qui n'a jamais existé. Il n'a pas peur. Il n'a plus de Sort. Il a un poids, et il le porte bien.
+
+=== vau_mort_noyade
+@lieu vau_ossuaire
+@special mort
+Ta pelle frappe une tête grise. Le bruit résonne sous la voûte comme une cloche.
+Ils se tournent tous en même temps. Tous. Des centaines de visages gris, des centaines de bouches ouvertes, et le chant s'arrête net.
+Ils ne te frappent pas. Ils te prennent, simplement, de toutes leurs mains, et ils t'emmènent sous l'eau, et ils t'y gardent, doucement, très longtemps, en se balançant d'avant en arrière.
+Le chant reprend. Il y a une voix de plus.
+[[Le candidat a péri.]]
+
+=== vau_mort_gisant
+@lieu vau_ossuaire
+@special mort
+Le Gisant n'a pas besoin de se lever. Il souffle, une seule fois, vers toi.
+La brume grise entre dans ta bouche, dans ton nez, dans tes yeux. Tu ne sens rien. Tu regardes tes mains devenir grises, en quelques secondes, des ongles jusqu'aux poignets, jusqu'aux coudes. Tu essaies de parler. Ta bouche ne répond plus.
+Tu te tournes vers le fond de la salle, comme les autres. Tu ouvres la bouche, comme les autres. Et tu chantes, avec eux, une seule note, sans langue, pour toujours.
+[[Le candidat a péri.]]

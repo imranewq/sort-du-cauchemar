@@ -1,0 +1,152 @@
+# =====================================================================
+# RÉSERVE « vaudrenne » : la ville fermée, entre deux corvées
+# 6 tirés par partie (2 + 3 + 1). Ambiance : pluie, peur, faim.
+# =====================================================================
+
+=== ev_vau_frere
+@pool vaudrenne
+@lieu vau_rues
+@journal Le Frère Gris | Un prêcheur voulait une coupable.
+Sur la place des Halles, un homme en robe de bure grise, pieds nus, les cheveux rasés en couronne, hurle sous la pluie. Le Frère Gris, l'appellent-ils. Personne ne sait de quel couvent il vient. Il a les ongles noirs, et pas gris : il le montre à tout le monde, comme une preuve.
+« La Grise est un jugement ! Il y a une sorcière parmi nous ! Une femme qui touche les malades et qui ne tombe pas malade ! »
+La foule gronde. Au milieu d'elle, une vieille femme, une herboriste qui vend des tisanes sur le marché, essaie de reculer. On la retient par les bras. Quelqu'un ramasse une pierre.
+Personne ne te regarde. Tu as une pelle à la main et un tablier de fossoyeur : tu fais partie du décor, comme la pluie.
+* audacieux | Monter sur la margelle de la fontaine et crier que tu as enterré trois prêtres cette semaine, gris comme les autres. -> @retour ; aff courage+2 compassion+1 ; flag ev_vau_herboriste_sauvee ; rel Prêcheur-10 ennemi "Le Frère Gris, un prêcheur fou. Tu l'as ridiculisé devant la foule."
+* rusé | Glisser au Frère Gris qu'il a une tache grise derrière l'oreille. Le faire fuir. -> @retour ; aff ruse+2 ; flag ev_vau_herboriste_sauvee ; compte mensonge+1
+* prudent | Passer ton chemin. La foule a déjà choisi. -> @retour ; aff survie+2 ; compte peur+1 ; flag ev_vau_herboriste_lapidee
+
+=== ev_vau_rats
+@pool vaudrenne
+@lieu vau_rues
+@journal Les rats | Ils fuient la colline.
+À la tombée du jour, dans une ruelle qui descend de la cathédrale, tu entends un bruit de pluie qui n'est pas de la pluie. Des milliers de petites griffes sur les pavés.
+Les rats. Des centaines, des milliers, une rivière brune et grouillante qui dévale la ruelle, passe sur tes sabots, entre tes jambes, sans te mordre, sans même te voir. Ils fuient. Tous dans le même sens : loin de la colline, loin de la cathédrale, vers les remparts.
+Ils ne fuient pas l'eau. Ils fuient ce qu'il y a sous l'eau.
+Un rat, plus lent que les autres, s'arrête à tes pieds. Il est gris. Pas brun : gris comme les morts de la Fosse. Il te regarde, puis il fait demi-tour, seul, et remonte la ruelle vers la cathédrale.
+* audacieux | Suivre le rat gris. -> @retour ; aff curiosite+2 courage+1 ; flag ev_vau_rat_suivi
+* prudent | Noter d'où ils fuient, et ne plus jamais boire l'eau des puits de la colline. -> @retour ; aff survie+2 curiosite+1 ; flag ev_vau_eau_colline
+* cruel | Écraser le rat gris sous ton sabot. -> @retour ; aff cruaute+1 ; compte cruaute+1
+
+=== ev_vau_puits
+@pool vaudrenne
+@lieu vau_rues
+@journal Le puits | Une mère tirait de l'eau pour ses enfants.
+Au puits de la rue des Chaudronniers, une femme tire un seau. Elle a trois enfants accrochés à ses jupes, et elle remplit une cruche avec des gestes rapides, en regardant derrière elle, comme on vole.
+L'eau est trouble. Elle a une odeur de pierre et, à peine, de cendre.
+?flag:vau_suit_odile / flag:ev_vau_eau_colline :: Tu sais d'où vient cette eau. Tu sais ce qu'elle porte.
+« On a plus rien à boire », dit-elle quand elle te voit. « Les tonneaux du Prévôt, c'est pour les soldats. » Elle te défie du regard. « Tu vas me dénoncer, fossoyeur ? »
+* compatissant | Lui dire de faire bouillir l'eau, longtemps, et de ne jamais la boire froide. -> @retour ; aff compassion+2 curiosite+1 ; flag ev_vau_eau_bouillie
+* rusé | Lui échanger ta ration d'eau propre contre ses trois pièces. -> @retour ; aff ruse+1 ambition+1 ; flag ev_vau_eau_vendue
+* prudent | Ne rien dire. Ce n'est pas ton puits, ni tes enfants. -> @retour ; aff survie+1 ; compte solitude+1
+
+=== ev_vau_pleureuse
+@pool vaudrenne
+@condpool !flag:elsa_morte
+@lieu vau_rues
+@journal La pleureuse | Elsa pleurait pour un riche.
+Un enterrement de riche, dans la rue des Orfèvres. Un cercueil de chêne, et pas une toile, porté par quatre valets. Derrière, une veuve voilée, et derrière elle, payée à l'heure, une petite pleureuse en robe noire trop grande.
+Elsa.
+Elle pleure magnifiquement. De vrais sanglots, des larmes qui coulent sur ses joues avec la pluie, des gémissements qui font frissonner les passants. La veuve, elle, ne pleure pas du tout. Elle compte quelque chose sur ses doigts gantés.
+Quand le cortège passe devant toi, Elsa te voit. Ses larmes s'arrêtent net, comme un robinet qu'on ferme. Elle te fait un petit signe de tête. Puis elle reprend, plus fort qu'avant.
+Après, au coin de la rue, elle te rejoint en comptant ses pièces. « Deux sous », dit-elle. « Les riches pleurent pas. Ils paient. »
+* compatissant | Lui demander si elle arrive encore à pleurer pour elle-même. -> @retour ; aff compassion+2 ; rel Elsa+10 "Une petite pleureuse. Tu lui as demandé si elle pleurait pour elle." ; flag ev_vau_larmes
+* rusé | Lui proposer de partager le travail : tu enterres, elle pleure, et vous demandez double. -> @retour ; aff ruse+1 ambition+1 ; rel Elsa+5 "Une petite pleureuse. Vous avez fait affaire." ; flag ev_vau_associes
+* prudent | Lui donner ta part de pain, sans rien dire. -> @retour ; aff compassion+1 survie+1 ; rel Elsa+5 "Une petite pleureuse. Tu lui as donné ton pain."
+
+=== ev_vau_pillards
+@pool vaudrenne
+@lieu vau_rues
+@combat
+@journal Les pillards | Trois hommes vidaient une maison marquée.
+Une maison marquée d'une croix de chaux, porte enfoncée. À l'intérieur, des bruits de meubles qu'on renverse. Trois hommes sortent avec des sacs : de l'argenterie, des draps, un manteau de fourrure. L'un d'eux te voit. Il a un couteau de boucher et les doigts gris jusqu'à l'ongle.
+« Le fossoyeur », dit-il. « Tu viens chercher les morts ? Ils sont en haut. On a pris le reste. » Il s'approche. « Ta pelle. Elle est belle, ta pelle. »
+Les deux autres posent leurs sacs. Ils t'encerclent sans se presser. Ils n'ont plus rien à perdre : la Grise leur a déjà tout pris.
+* audacieux | Frapper le premier avec le plat de ta pelle, avant qu'il lève son couteau. -> ev_vau_pillards_fin ; aff courage+2 ; test aff:courage>=6 / aff:survie>=9 sinon ev_vau_pillards_blesse ; flag ev_vau_pillard_frappe
+* rusé | Leur dire qu'une patrouille arrive, et qu'elle pend les pillards sur place. -> ev_vau_pillards_fin ; aff ruse+2 ; compte mensonge+1 ; test aff:ruse>=6 sinon ev_vau_pillards_blesse ; flag ev_vau_pillard_ruse
+* prudent | Leur laisser la pelle, et reculer. -> ev_vau_pillards_blesse ; aff survie+1 ; compte recul+1 ; compte peur+1
+* cruel | Viser la gorge avec le tranchant de la pelle. -> ev_vau_pillards_fin ; aff cruaute+2 courage+1 ; test aff:cruaute>=4 / aff:courage>=8 sinon ev_vau_mort_pillards ; flag ev_vau_pillard_tue ; compte meurtre+1
+
+=== ev_vau_pillards_fin
+@lieu vau_rues
+@journal Les pillards en fuite | Tu as gardé ta pelle.
+?flag:ev_vau_pillard_frappe :: Le plat de la pelle sonne contre son crâne comme une cloche. Il tombe à genoux. Les deux autres reculent, ramassent leurs sacs et s'enfuient dans la pluie, sans le relever.
+?flag:ev_vau_pillard_ruse :: « Une patrouille », dis-tu, tranquillement. « Avec Brunel. Tu connais Brunel ? » Ils connaissent Brunel. Ils partent en courant, en laissant un sac.
+?flag:ev_vau_pillard_tue :: Le tranchant de la pelle trouve sa gorge. Il ne crie pas. Il tombe, et la pluie lave son sang presque aussitôt. Les deux autres te regardent comme on regarde une bête, et s'enfuient.
+Tu montes à l'étage, puisque c'est ton travail. Une famille, quatre personnes, grises, alignées sur le lit, les mains croisées. Quelqu'un les a préparées avant de mourir. Elles ont toutes les yeux fermés.
+* prudent | Les descendre une par une jusqu'à ta charrette. -> @retour ; aff survie+1 loyaute+1 ; flag ev_vau_famille_enterree
+* compatissant | Fermer la maison et leur laisser leur lit, cette nuit encore. -> @retour ; aff compassion+2
+
+=== ev_vau_pillards_blesse
+@lieu vau_rues
+@journal Le couteau du pillard | Ils t'ont laissé{|e} dans la boue.
+@effets blessure entaille_flanc Entaille au flanc :: Un coup de couteau de boucher, peu profond, mais long. La plaie tire à chaque fois que tu soulèves une pelletée.
+Le couteau part avant que tu aies fini ton geste. Une brûlure le long de ton flanc. Tu tombes dans la boue. Un pied te frappe à la tête, un autre au ventre. Ils prennent ta pelle, ta ration, tes sabots.
+Ils ne t'achèvent pas. Ce n'est pas de la pitié. C'est que tu ne vaux pas la peine.
+Tu rentres à la Fosse pieds nus, la main sur le flanc. Ancel te regarde arriver. Il ne dit rien. Il te donne une autre pelle, plus vieille, et un vieux chiffon propre.
+* prudent | Recoudre la plaie toi-même, à l'aiguille. -> @retour ; aff survie+2
+* cruel | Retenir leurs visages. Le Cauchemar est petit. -> @retour ; aff cruaute+1 ; compte cruaute+1
+
+=== ev_vau_mort_pillards
+@lieu vau_rues
+@special mort
+Tu vises la gorge. Le pillard a déjà vu ce geste. Il a été boucher avant la Grise. Il se baisse, et son couteau entre là où tu ne l'attendais pas, sous les côtes, en remontant.
+Ils te laissent sur le pavé, sous la pluie, devant la maison marquée. Demain matin, quelqu'un te mettra dans une charrette. Ancel, peut-être.
+[[Le candidat a péri.]]
+
+=== ev_vau_bec
+@pool vaudrenne
+@condpool !flag:vau_denonce_odile
+@lieu vau_rues
+@journal La Bec, la nuit | Odile prélevait de l'eau aux fontaines.
+Tard dans la nuit, en rentrant à la Fosse, tu vois une silhouette penchée sur la fontaine du Pilori. Un long manteau ciré, un chapeau, un masque en bec d'oiseau. La Bec remplit de petites fioles de verre avec l'eau de la fontaine, les bouche avec de la cire, et les range dans une sacoche.
+Elle t'entend. Le bec se tourne vers toi. « Fossoyeur », dit-elle, d'une voix étouffée par le cuir. « Tu tombes bien. Tiens la lanterne. »
+Tu tiens la lanterne. Elle remplit encore quatre fioles. L'une d'elles, sous la lumière, n'est pas transparente : il y a dedans un filament gris, qui bouge. Qui nage.
+« Celle-là vient du puits de la colline », dit-elle. « Plus on monte, plus il y en a. »
+* audacieux | Lui demander ce que c'est. -> @retour ; aff curiosite+2 ; flag ev_vau_filament ; rel Odile+5 "La médecin au masque de bec. Elle t'a montré ce qui nage dans l'eau."
+* compatissant | Lui proposer de l'aider la nuit prochaine aussi. -> @retour ; aff compassion+1 loyaute+1 ; rel Odile+10 allié "La médecin au masque de bec. Vous travaillez la nuit ensemble."
+* rusé | Lui demander combien le Prévôt paierait pour savoir ce qu'elle fait. -> @retour ; aff ruse+1 ambition+1 ; rel Odile-10 rival "La médecin au masque de bec. Elle se méfie de toi."
+
+=== ev_vau_porte
+@pool vaudrenne
+@lieu vau_rues
+@journal L'enfant à la porte | Un petit Muet frappait chez sa mère.
+Dans la rue des Tisserands, un enfant frappe à une porte. Un petit garçon de six ou sept ans, en chemise de nuit. Il frappe doucement, régulièrement, du plat de la main. Il ne dit rien.
+Il est gris jusqu'aux cheveux. Ses yeux sont ouverts.
+Derrière la porte, une femme pleure. « Jehan, c'est toi ? Jehan, mon chéri ? » Tu entends le verrou bouger. Puis s'arrêter. Puis bouger encore.
+La règle d'Ancel te revient : la nuit, on n'ouvre pas, même si c'est ta mère qui frappe. Surtout si c'est ta mère.
+* audacieux | Prendre l'enfant dans tes bras, l'emmener à la Fosse, et dire à la mère que ce n'était pas lui. -> @retour ; aff courage+1 compassion+1 ; compte mensonge+1 ; flag ev_vau_jehan_emmene
+* compatissant | Crier à la mère de ne pas ouvrir, et rester devant la porte jusqu'à l'aube. -> @retour ; aff compassion+2 loyaute+1 ; flag ev_vau_porte_gardee
+* prudent | Passer ton chemin. Tu entends le verrou s'ouvrir derrière toi. -> @retour ; aff survie+2 ; compte peur+1 ; compte solitude+1
+
+=== ev_vau_deserteur
+@pool vaudrenne
+@lieu vau_fosse
+@journal Le déserteur | Un soldat du cordon voulait disparaître.
+Un garçon d'à peine dix-sept ans t'attend dans la cabane, assis sur la paillasse d'Ancel, en chemise, trempé. À ses pieds, un uniforme du cordon roulé en boule et une arbalète.
+« Je m'appelle Mathis », dit-il très vite. « Ma mère est dans les Tanneries. Je veux plus monter sur le rempart. Je veux plus tirer sur les gens qui sortent. Enterre l'uniforme. S'il te plaît. Personne fouille les tombes. »
+Il te tend l'arbalète aussi. Ses mains tremblent.
+* compatissant | Enterrer l'uniforme et l'arbalète dans une tombe fraîche, sous un mort. -> @retour ; aff compassion+2 ruse+1 ; flag ev_vau_deserteur_cache ; rel Mathis+15 allié "Un soldat déserteur. Tu as enterré son uniforme."
+* cruel | Le dénoncer au cordon. Les déserteurs, c'est une prime. -> @retour ; aff cruaute+2 ambition+1 ; compte trahison+1 ; flag cordon_tenu ; rel Mathis+0 mort "Un soldat déserteur, pendu sur ta dénonciation."
+* rusé | Garder l'arbalète pour toi, et lui dire de se débrouiller. -> @retour ; aff ruse+1 survie+1 ; souvenir Arbalète du cordon :: Une arbalète de soldat, lourde, avec six carreaux. Elle ne rate jamais à moins de vingt pas.
+
+=== ev_vau_cloche
+@pool vaudrenne
+@lieu vau_cathedrale
+@journal Le sacristain | Il avait entendu chanter sous la crypte.
+Au pied de la colline, un vieil homme en soutane noire est assis sur une borne, sous la pluie, sans chapeau. Le sacristain de la cathédrale. Il a les yeux d'un homme qui n'a pas dormi depuis une semaine.
+« Je sonne plus », dit-il quand tu passes. « La cloche sonne toute seule. À minuit. Depuis que monseigneur a fait murer la crypte. » Il rit, d'un petit rire mouillé. « Et avant de murer, on a entendu. Les maçons aussi. Ça chantait. En bas. Avec la voix de ma femme. Elle est morte il y a six ans. »
+Il te prend la manche. « Vous êtes fossoyeur. Vous savez ce qu'il y a en bas, vous. Dites-moi. »
+* compatissant | Lui dire que tu ne sais pas, mais que tu vas le découvrir. -> @retour ; aff compassion+1 courage+1 ; flag ev_vau_sacristain
+* audacieux | Lui demander par où les maçons sont entrés, avant de murer. -> @retour ; aff curiosite+2 ; flag ev_vau_passage_crypte
+* prudent | Te dégager doucement, et rentrer. Il y a des questions qu'il vaut mieux ne pas poser à voix haute. -> @retour ; aff survie+1 ; compte peur+1
+
+=== ev_vau_chien
+@pool vaudrenne
+@lieu vau_rues
+@journal Le chien gris | Il gardait la porte de son maître.
+Devant une maison marquée d'une croix, un chien. Un grand chien de berger, couché en travers du seuil, la tête sur les pattes. Il gronde quand tu approches avec ta charrette.
+Il est gris. Pas tout entier : les pattes, le museau. La Grise prend les bêtes aussi, apparemment. Il ne s'est pas levé depuis des jours, à en juger par la boue sous lui. Il garde.
+À l'intérieur, son maître attend que tu viennes le chercher.
+* compatissant | Lui parler, longtemps, jusqu'à ce qu'il te laisse passer, et l'emmener avec le corps. -> @retour ; aff compassion+2 ; flag ev_vau_chien_suit ; echo Chien de berger gris (fragment) :: L'écho d'un grand chien qui garde les seuils. Il ne laisse passer personne sans ta permission.
+* cruel | L'abattre d'un coup de pelle. Il est malade, de toute façon. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1
+* prudent | Laisser le corps là. Une maison de plus pour les flammes du Prévôt. -> @retour ; aff survie+1

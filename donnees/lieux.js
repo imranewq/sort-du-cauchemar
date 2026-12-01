@@ -11,7 +11,8 @@ export const MONDES = {
 
 /* Nom affiché de chaque Cauchemar (groupe) sur la carte */
 export const CAUCHEMARS = {
-  col: 'Le Col des Mille Lames', nav: 'Le Lamentation',
+  col: 'Le Col des Mille Lames', nav: 'Le Lamentation', vaudrenne: 'La Quarantaine de Vaudrenne',
+  cloches: 'Le Monastère des Cloches Muettes', mine: 'La Mine des Chanteurs',
   cour: 'La Cour du Roi Sans Visage', armee: 'La Neuvième Légion',
   brasier: 'La Ville qui Brûle Chaque Nuit', tour: 'La Tour des Mille Rois', voix: 'La Voix du Sort'
 };
@@ -47,6 +48,14 @@ export const LIEUX = {
   nav_cabine:     { nom: 'La Cabine du Capitaine', monde: 'cauchemar1', groupe: 'nav', amb: 'interieur', x: 290, y: 120 },
   nav_mat:        { nom: 'Le Nid-de-Pie', monde: 'cauchemar1', groupe: 'nav', amb: 'mer_noire', x: 200, y: 50 },
   nav_epave:      { nom: "L'Épave Jumelle", monde: 'cauchemar1', groupe: 'nav', amb: 'brume', x: 70, y: 180 },
+  // Premier Cauchemar : la Quarantaine de Vaudrenne
+  vau_fosse:      { nom: 'La Fosse Saint-Gilles', monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'pluie', x: 90, y: 200 },
+  vau_rues:       { nom: 'Les Rues de Vaudrenne', monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'pluie', x: 200, y: 160 },
+  vau_tanneries:  { nom: 'Le Quartier des Tanneries', monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'pluie', x: 300, y: 230 },
+  vau_hospice:    { nom: "L'Hospice des Bec", monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'interieur', x: 135, y: 110 },
+  vau_remparts:   { nom: 'Le Cordon des Remparts', monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'pluie', x: 330, y: 80 },
+  vau_cathedrale: { nom: 'La Cathédrale Saint-Gilles', monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'temple', x: 220, y: 70 },
+  vau_ossuaire:   { nom: "L'Ossuaire Noyé", monde: 'cauchemar1', groupe: 'vaudrenne', amb: 'ossuaire', x: 220, y: 270 },
   // Royaume des Rêves
   rivage_oublie:  { nom: 'Le Rivage Oublié', monde: 'reves', amb: 'mer_noire', x: 90, y: 215 },
   labyrinthe:     { nom: 'Le Labyrinthe de Corail', monde: 'reves', amb: 'brume', x: 140, y: 170 },
