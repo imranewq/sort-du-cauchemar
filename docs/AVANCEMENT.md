@@ -51,10 +51,29 @@ Chiffres tirés de `npm run valider`.
 - **Morts** : 59 % des parties jouées au hasard finissent par une mort (avec reprise, le joueur continue). Le ton voulu est plus brutal, donc c'est cohérent.
 - 13 avertissements de cohérence (deux choix posent le même flag raconté) sont à reprendre lors des réécritures.
 
-## Prochaine étape : étape 2
+## Prochaine étape : étape 2 (rien n'est commencé)
 
-- [ ] Système de score pour l'attribution des Aspects, et environ 100 Aspects (au moins 2 par paire d'affinités, plus des Aspects d'exploit, de secret, de sacrifice, de trahison, d'alliance et de Cauchemar).
-- [ ] Environ 30 Défauts avec leurs règles d'attribution.
-- [ ] Prologue réécrit en version longue, avec un choix du Premier Cauchemar orienté puis tiré au sort.
-- [ ] 5 Premiers Cauchemars en version longue : Col et Lamentation réécrits, Vaudrenne, Cloches Muettes et Mine des Chanteurs nouveaux. Chacun avec sa fin définitive.
-- [ ] Réserves d'événements du Prologue et de chaque Premier Cauchemar.
+Ordre de travail conseillé. Pousser après chaque point.
+
+1. [ ] **Attribution de l'Aspect par score** (`src/moteur/aspect.js`).
+   - Chaque Aspect reçoit un champ `poids`, par exemple `{ aff: { courage: 2, compassion: 2 }, flags: { secret_col: 8, sacrifie: -10 }, cauchemar: 'col' }`.
+   - Le score combine les affinités, les flags et les compteurs. On prend le meilleur, avec un tirage entre les Aspects à 5 % du meilleur score.
+   - Garder la nature (ordinaire, rare, divin) selon les exploits et les secrets.
+   - Ajouter au validateur une statistique « deux styles différents donnent-ils des Aspects différents ? ».
+2. [ ] **Environ 100 Aspects.**
+   - Ajouter environ 44 Aspects aux 56 existants (fichier `donnees/aspects/nouveaux.js`) : exploits, secrets, sacrifices, trahisons, alliances, et Aspects propres à un Cauchemar.
+   - Chaque Aspect a ses 6 capacités et ses tags.
+   - Toutes les paires (28) doivent en avoir au moins 2.
+3. [ ] **Environ 30 Défauts** : 18 nouveaux avec des règles d'attribution (compteurs mensonge, sacrifice, solitude, peur, cruauté, trahison…). Corriger « Dette de Sang », qui tombe aujourd'hui dans 63 % des parties.
+4. [ ] **Prologue réécrit** en version longue.
+   - Il comprend les 4 origines, la voix, le poste de police et Sunny, et le Centre de confinement.
+   - Il ajoute une réserve `prologue` d'événements.
+   - L'image avant le sommeil oriente le Premier Cauchemar : une nouvelle scène de tirage écarte certains Cauchemars selon les choix, puis tire au sort.
+5. [ ] **5 Premiers Cauchemars** en version longue, de 28 à 35 scènes par partie chacun, avec leur réserve d'événements, leurs morts, au moins un secret (nature rare ou divine) et **une fin définitive** (le héros reste dans le Cauchemar) :
+   - Col des Mille Lames : à réécrire (`histoire/cauchemars/1_col.txt`) ;
+   - Lamentation : à réécrire (`1_lamentation.txt`) ;
+   - Quarantaine de Vaudrenne : nouveau (`1_vaudrenne.txt`) ; ville sous la pluie, peste grise, rôle de fossoyeur ;
+   - Monastère des Cloches Muettes : nouveau (`1_cloches.txt`) ; temple en ruine sur une falaise, rôle de novice ;
+   - Mine des Chanteurs : nouveau (`1_mine.txt`) ; souterrain, esclaves du sel, voix dans le noir.
+6. [ ] **Acte I** : réécrire `a1_aspect` et `a1_reveil` pour les 5 Cauchemars, ajouter les lieux dans `donnees/lieux.js` et les ambiances dans `src/ui/ambiance.js` si besoin.
+7. [ ] Lancer `npm run valider` et `npm run test:e2e`, mettre à jour ce fichier, puis faire un commit et pousser.

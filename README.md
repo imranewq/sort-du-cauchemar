@@ -44,6 +44,7 @@ npm run test:e2e
 | `src/ui/`, `src/audio/` | interface et sons |
 | `outils/` | validateur, chargement de l'histoire, génération des icônes |
 | `tests/e2e/` | tests Playwright |
+| `CLAUDE.md` | consignes de travail (décisions de l’utilisateur, commandes) |
 | `docs/` | [plan](docs/PLAN.md), [avancement](docs/AVANCEMENT.md), [langage des scènes](docs/DSL.md) |
 | `reference/` | prototype d'origine (voir `reference/LISEZMOI.md`) |
 
