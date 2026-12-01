@@ -10,7 +10,7 @@ Chiffres tirés de `npm run valider`.
 | Cauchemars | 7 (2 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
 | Fins (définitives) | 10 | environ 50 |
 | Jalons | 4 | — |
-| Aspects | 56 | environ 100 |
+| Aspects | 102 (93 obtenables, 9 en attente de leur Cauchemar) | environ 100 |
 | Défauts | 12 | environ 30 |
 | Événements tirés au hasard | 49 (12 réserves) | au moins 150 |
 | Longueur d'une partie terminée | médiane 120 scènes | 150 à 250 |
@@ -61,10 +61,13 @@ Ordre de travail conseillé. Pousser après chaque point.
    - La nature (ordinaire, rare, divin) dépend toujours des exploits, des secrets (`secret_*`) et des sacrifices.
    - Le validateur mesure les styles de jeu (un style par ton) : deux parties de styles différents donnent le même Aspect dans **0,5 %** des cas (19,5 % pour deux parties du même style). Avertissement au-delà de 10 %.
    - Répartition au hasard : 50 Aspects sur 56 obtenus en 2 000 parties, les 56 par recherche ciblée. Les plus rares (bouclier, masque, héraut : 0,1 %) seront rééquilibrés avec les nouveaux Aspects.
-2. [ ] **Environ 100 Aspects.**
-   - Ajouter environ 44 Aspects aux 56 existants (fichier `donnees/aspects/nouveaux.js`) : exploits, secrets, sacrifices, trahisons, alliances, et Aspects propres à un Cauchemar.
-   - Chaque Aspect a ses 6 capacités et ses tags.
-   - Toutes les paires (28) doivent en avoir au moins 2.
+2. [x] **Environ 100 Aspects** : 46 nouveaux dans `donnees/aspects/nouveaux.js`, soit 102 au total.
+   - Exploits (6, `exige: flag:exploit`), secrets (6, `secret_*`), sacrifices (5), trahisons (4), alliances et solitude (10), et 3 Aspects propres à chacun des 5 Premiers Cauchemars (`seulCauchemar`).
+   - Nouvelles étiquettes : `exploit`, `secret`, `sacrifice`, `trahison`.
+   - Chaque paire d'affinités a de 3 à 6 Aspects.
+   - Les 9 Aspects de Vaudrenne, des Cloches et de la Mine sont « en attente » : le validateur ne les cherche pas tant que leur Cauchemar n'est pas écrit. Au point 5, leur ajouter des `flags` propres au Cauchemar.
+   - Le validateur contrôle aussi les poids : affinités, traits, conditions `exige`, flags jamais posés.
+   - Styles : 0,4 % de même Aspect entre deux styles différents, 14,4 % entre deux parties du même style. Tous les Aspects obtenables sont trouvés par la recherche ciblée.
 3. [ ] **Environ 30 Défauts** : 18 nouveaux avec des règles d'attribution (compteurs mensonge, sacrifice, solitude, peur, cruauté, trahison…). Corriger « Dette de Sang », qui tombe aujourd'hui dans 63 % des parties.
 4. [ ] **Prologue réécrit** en version longue.
    - Il comprend les 4 origines, la voix, le poste de police et Sunny, et le Centre de confinement.

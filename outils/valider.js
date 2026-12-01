@@ -11,7 +11,9 @@ import { chargerHistoire } from './charger.js';
 import { donnees } from '../donnees/index.js';
 import { creerMoteur } from '../src/moteur/moteur.js';
 import { nouvelEtat, copier } from '../src/moteur/etat.js';
-import { atomesCond, evalCond } from '../src/moteur/conditions.js';
+import { atomesCond, evalCond, compilerCond } from '../src/moteur/conditions.js';
+import { traitsDe } from '../src/moteur/aspect.js';
+const TRAITS = Object.keys(traitsDe({ relations: {}, compteurs: {}, flags: {}, souvenirs: [] }));
 import { compilerEffet } from '../src/moteur/effets.js';
 import { jetonsDe } from '../src/moteur/texte.js';
 import { ACTES, JETONS, DEPARTS, ORIGINES, GENRES, AFFINITES, TONS } from '../src/moteur/constantes.js';
@@ -107,6 +109,31 @@ for (const sc of Object.values(scenes)) {
   if ((sc.special === 'jalon' || sc.special === 'fin_acte') && !sc.suite) err('@special ' + sc.special + ' sans @suite', ou(sc));
   if (!terminal && !sc.suite && !sc.choix.length) err('impasse : aucun choix et aucune @suite', ou(sc));
   if (sc.pool && !sc.choix.length) err('événement sans choix', ou(sc));
+}
+/* Poids des Aspects : conditions valides, flags existants, Cauchemars écrits */
+const aspectsEnAttente = new Set();
+{
+  const vus = new Set();
+  for (const a of Object.values(donnees.aspects)) {
+    const o = 'Aspect « ' + a.id + ' »';
+    if (vus.has(a.id)) err('identifiant en double', o); vus.add(a.id);
+    for (const r of ['dormeur', 'eveille', 'maitre', 'saint', 'supreme', 'sacre']) if (!a.capa || !Array.isArray(a.capa[r]) || a.capa[r].length !== 2) err('capacité « ' + r + ' » manquante', o);
+    for (const pr of a.paires) for (const k of pr.split('+')) if (!AFFINITES.includes(k)) err('affinité inconnue « ' + k + ' »', o);
+    const p = a.poids;
+    if (!p) { avert('pas de champ poids', o); continue; }
+    for (const k of Object.keys(p.aff || {})) if (!AFFINITES.includes(k)) err('poids : affinité inconnue « ' + k + ' »', o);
+    for (const t of Object.keys(p.traits || {})) if (!TRAITS.includes(t)) err('poids : trait inconnu « ' + t + ' »', o);
+    for (const f of Object.keys(p.flags || {})) if (!flagsPoses.has(f)) avert('poids : flag « ' + f + ' » jamais posé', o);
+    if (p.exige) {
+      const { erreurs: e2 } = compilerCond(p.exige);
+      e2.forEach(m => err('poids.exige : ' + m, o));
+      for (const at of atomesCond(p.exige)) if (at.type === 'flag' && !flagsPoses.has(at.v)) avert('poids.exige : flag « ' + at.v + ' » jamais posé', o);
+    }
+    if (p.cauchemar && !flagsPoses.has('cauchemar_' + p.cauchemar)) {
+      if (p.seulCauchemar) aspectsEnAttente.add(a.id);
+      else avert('poids : Cauchemar « ' + p.cauchemar + ' » pas encore écrit', o);
+    }
+  }
 }
 for (const [f, sc] of flagsLus) if (!flagsPoses.has(f)) avert('flag « ' + f + ' » lu mais jamais posé', ou(scenes[sc]));
 
@@ -308,18 +335,30 @@ const aspectsManquants = [];
 /* Gain d'un choix pour un Aspect : affinités pondérées par ses poids
    (les autres affinités comptent -0,3) et flags qui lui rapportent des points. */
 function gainPour(a) {
+  const p = a.poids || {};
   const w = {};
-  for (const p of a.paires) for (const k of p.split('+')) w[k] = 1;
-  Object.assign(w, (a.poids && a.poids.aff) || {});
-  const fl = (a.poids && a.poids.flags) || {};
+  for (const pr of a.paires) for (const k of pr.split('+')) w[k] = 1;
+  Object.assign(w, p.aff || {});
+  const fl = Object.assign({}, p.flags || {});
+  // Les flags cités par la condition « exige » rapportent aussi des points.
+  if (p.exige) for (const at of atomesCond(p.exige)) if (at.type === 'flag') fl[at.v] = Math.max(fl[at.v] || 0, 3);
+  const tr = p.traits || {}, cp = p.compteurs || {};
   return c => c.effets.concat(c.effetsOk).map(compilerEffet).reduce((t, f) => {
     if (f.type === 'aff') for (const [k, v] of Object.entries(f.deltas)) t += v * (w[k] ?? (v > 0 ? -0.3 : 0));
-    if (f.type === 'flag' && !f.retirer && fl[f.nom]) t += fl[f.nom];
+    if (f.type === 'flag' && !f.retirer) {
+      t += fl[f.nom] || 0;
+      if (f.nom === 'sacrifie') t += 3 * (tr.sacrifice || 0);
+      if (f.nom === 'exploit') t += 3 * (tr.exploit || 0);
+      if (/^secret_/.test(f.nom)) t += 3 * (tr.secret || 0);
+    }
+    if (f.type === 'compte') t += f.delta * ((tr[f.nom] || 0) + (cp[f.nom] || 0));
+    if (f.type === 'rel') t += (f.delta / 10) * ((tr.allies || 0) - (tr.seul || 0));
     return t;
   }, 0);
 }
 for (const a of Object.values(donnees.aspects)) {
   if (S.aspects[a.id]) continue;
+  if (aspectsEnAttente.has(a.id)) { console.log('  ' + JAUNE('…') + ' Aspect « ' + a.nom + ' » en attente du Cauchemar « ' + a.poids.cauchemar + ' »'); continue; }
   const gain = gainPour(a);
   const politique = (s, sc, vis) => { if (rng() < 0.2) return vis[Math.floor(rng() * vis.length)]; let m = vis[0]; for (const c of vis) if (gain(c) > gain(m)) m = c; return m; };
   let trouve = false;
@@ -327,7 +366,8 @@ for (const a of Object.values(donnees.aspects)) {
   console.log('  ' + (trouve ? VERT('✓') : ROUGE('✗')) + ' Aspect « ' + a.nom + ' »');
   if (!trouve) { aspectsManquants.push(a.id); err('Aspect impossible à obtenir « ' + a.id + ' »'); }
 }
-if (!aspectsManquants.length) console.log('  ' + VERT('✓') + ' Tous les Aspects (' + Object.keys(donnees.aspects).length + ') peuvent être obtenus.');
+if (!aspectsManquants.length) console.log('  ' + VERT('✓') + ' Tous les Aspects (' + (Object.keys(donnees.aspects).length - aspectsEnAttente.size) + ') peuvent être obtenus' + (aspectsEnAttente.size ? ', ' + aspectsEnAttente.size + ' en attente de leur Cauchemar.' : '.'));
+if (aspectsEnAttente.size) avert(aspectsEnAttente.size + ' Aspect(s) en attente de leur Cauchemar : ' + [...aspectsEnAttente].join(', '));
 
 /* =====================================================================
    5. STYLES DE JEU : deux styles différents donnent-ils des Aspects différents ?
