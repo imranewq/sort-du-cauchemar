@@ -547,72 +547,228 @@ La deuxième nuit, la mer monte plus vite que prévu. Vous vous en sortez sur un
 Vous arrivez devant la Cité Sombre affamés, épuisés, vivants. Nephis ne dit rien, mais quand vous franchissez la première porte en ruine, elle te tape une fois sur l'épaule. Un seul coup. Comme on valide un compte.
 * prudent | Entrer dans la Cité Sombre. -> a3_cite ; rel Nephis+5 ; rel Cassie+10 "Personne n'est mort par ta main. Elle te l'a fait remarquer." ; flag detour_fait
 
+# ---------------------------------------------------------------------
+# LA CITÉ SOMBRE
+# ---------------------------------------------------------------------
+
 === a3_cite
 @lieu cite_sombre
 @effets decouvre cite_sombre ; decouvre fleche_ecarlate ; decouvre chateau
 @journal La Cité Sombre | Des centaines de Dormeurs vivent dans les ruines.
-La Cité Sombre est immense, noire, morte, et pourtant elle n'est pas vide. Des feux fument entre les ruines. Des silhouettes humaines guettent depuis les fenêtres crevées. Des Dormeurs. Des dizaines. Des centaines peut-être.
-Au sommet d'une colline, au cœur de la cité, se dresse un château intact, éclairé comme pour une fête. Et au-delà, la Flèche Écarlate, si haute que son sommet se perd dans le ciel gris.
-Une fille immense, aux épaules de forgeron et au sourire de pirate, surgit d'un toit et atterrit devant vous avec une lance sur l'épaule et un Charognard entier sur l'autre. « Nouveaux ? » Elle vous détaille avec un plaisir évident. « Moi, c'est Effie. Bienvenue dans la Cité Sombre. Petit conseil : ne montez pas au Château sans savoir ce que vous y vendez. »
-Elle désigne la colline. « Là-haut, c'est Gunlaug qui commande. Les Dormeurs qui vivent au Château mangent tous les jours. Ils paient en obéissance. Ceux qui vivent dehors, comme moi, mangent quand ils chassent. Et ils paient en sang. »
-* prudent | Monter au Château. La sécurité a un prix, et tu sais payer. -> a3_chateau ; aff survie+1 ambition+1
+?flag:centurion_mort_avance :: Vous êtes repartis avant la marée, sans vous retourner, en laissant le Démon en morceaux sur la chaussée. La nuit, vous l'avez passée dans une des tours, au-dessus de l'eau. Personne n'a dormi. Tout le monde a souri, une fois au moins, dans le noir.
+?flag:centurion_heritiers :: Vous avez aligné les Héritiers, fermé leurs yeux, croisé leurs mains sur leurs lances. Ça a pris une heure. La mer est arrivée juste après. Nephis n'a rien dit, mais elle a aidé.
+?flag:centurion_noye :: Le lendemain matin, quand la mer s'est retirée, il ne restait du Centurion que des éclats de nacre dans le couloir bas, éparpillés comme une vaisselle. Sunny en a ramassé un, et l'a mis dans sa poche. Il n'a pas dit pourquoi.
+?flag:rhyse_emmene & !flag:rhyse_appat & !flag:detour_fait :: Rhyse boite jusqu'à la cité sur une béquille de bois, en jurant à chaque pas. Il est vivant. Il ne cesse de te regarder, comme on regarde une dette.
+?flag:mort_compagnon :: Vous marchez en silence. Il y a une place vide dans la file, et tout le monde l'évite.
+La Cité Sombre est immense, noire, morte, et pourtant elle n'est pas vide.
+Vous y entrez par une porte monumentale dont les battants ont disparu depuis des siècles. Derrière, des rues larges comme des fleuves, pavées de dalles noires, bordées de palais effondrés, de temples aux colonnes brisées, de tours qui penchent les unes vers les autres comme des vieillards qui se parlent. Tout est noir : la pierre, la poussière, les traces de suie sur les murs. Comme si la ville entière avait brûlé, un jour, et qu'on avait oublié de la reconstruire.
+---
+Et partout, des traces de vie. Des feux qui fument entre les ruines. Du linge qui sèche sur une corde tendue entre deux colonnes. Des silhouettes humaines qui guettent depuis les fenêtres crevées et disparaissent dès qu'on lève les yeux. Des Dormeurs. Des dizaines. Des centaines, peut-être. Certains sont là depuis des mois. Certains depuis des années. Ils ont des visages maigres et des yeux qui ne clignent pas.
+Au sommet d'une colline, au cœur de la cité, se dresse un château intact. Le seul bâtiment entier de toute la ville. Ses fenêtres sont éclairées, toutes, comme pour une fête, et le soir, sa lumière dorée coule sur les ruines comme du miel. Et au-delà, derrière la colline, la Flèche Écarlate, si haute que son sommet se perd dans le ciel gris.
+---
+Une fille immense, aux épaules de forgeron et au sourire de pirate, surgit d'un toit et atterrit devant vous avec une lance sur l'épaule et la moitié d'un Charognard sur l'autre. Elle a des taches de rousseur, des cheveux châtains noués n'importe comment, et une cicatrice qui lui fend le sourcil.
+« Nouveaux ? » Elle vous détaille avec un plaisir évident, de la tête aux pieds, en s'arrêtant sur l'épée de Nephis. « Moi, c'est Effie. Bienvenue dans la Cité Sombre. Petit conseil : ne montez pas au Château sans savoir ce que vous y vendez. »
+Elle désigne la colline du menton. « Là-haut, c'est Gunlaug qui commande. Les Dormeurs qui vivent au Château mangent tous les jours, dorment au chaud, et ont de l'eau propre. Ils paient en obéissance. Ceux qui vivent dehors, comme moi, mangent quand ils chassent. Et ils paient en sang. » Elle sourit. « Moi, je préfère le sang. Il repousse. »
+?flag:savoir_chateau :: Le château, sur la colline. Ceux qui font payer l'entrée. Tu as entendu ça dans un casque, à l'Académie, de la bouche d'un garçon mort. « Ils disent qu'il faut payer. On n'a rien. »
+* prudent | Monter au Château. La sécurité a un prix, et tu sais payer. -> a3_chateau ; aff survie+1 ambition+1 ; flag choix_chateau
 * audacieux | Rester dehors avec Effie. Mieux vaut chasser que s'agenouiller. -> a3_dehors ; aff courage+1 loyaute+1 ; rel Effie+15 allié "La chasseresse de la Cité Sombre. Elle rit fort et frappe plus fort."
 * rusé | Suivre ce que décidera Nephis, mais garder un pied dans chaque camp. -> a3_chateau ; aff ruse+2 ; flag double_pied ; rel Effie+5 "Elle t'a montré la cité."
+* compatissant | Rester dehors, avec ceux qui n'ont rien. C'est là qu'on aura besoin de toi. -> a3_dehors ; aff compassion+2 ; flag choix_dehors_humbles ; rel Effie+10 "Tu as choisi le dehors, avec les autres."
 
 === a3_chateau
 @lieu chateau
 @effets decouvre chateau
 @journal Le Château Lumineux | Tu as rencontré Gunlaug.
-?flag:double_pied :: Nephis décide de monter au Château, pour voir de près celui qui tient la route de la Flèche. Tu la suis, en gardant en tête le chemin du temple d'Effie.
-Le Château Lumineux mérite son nom. Des centaines de chandelles, des tapisseries anciennes, des Dormeurs propres et nourris qui baissent les yeux quand on passe. Une prison dorée, mais dorée quand même.
-Dans la grande salle, sur un trône de pierre noire, siège Gunlaug. Un homme massif, immobile, le visage caché derrière un heaume doré, la voix calme et lente des gens qui n'ont jamais eu besoin de crier. À sa droite, un colosse bossu aux bras de bûcheron : Harus, celui qui fait respecter ce que Gunlaug décide.
-Dans un coin de la salle, un jeune homme aux cheveux sombres chante pour la cour, d'une voix si belle que même Harus ferme les yeux. On l'appelle Kai. Et parmi les fidèles de Gunlaug, à une place d'honneur, tu reconnais un sourire élégant : Caster.
+?flag:double_pied :: Nephis décide de monter au Château, pour voir de près celui qui tient la route de la Flèche. Tu la suis, en gardant en tête le chemin du temple d'Effie, et la façon dont elle a souri en vous voyant partir.
+?flag:choix_chateau :: Tu montes la colline. Nephis te regarde partir, sans rien dire. Puis, au bout d'un moment, elle te suit. Sunny aussi, en grommelant. Cassie, la main sur son épaule.
+Le Château Lumineux mérite son nom. On y entre par une cour pavée de marbre blanc, où des Dormeurs en tenue propre balaient une poussière qui n'existe pas. Des centaines de chandelles. Des tapisseries anciennes, aux couleurs passées, qui montrent des chevaliers et des rois que personne ne connaît. Une odeur de cire, de pain chaud et d'encens. Des Dormeurs propres et nourris qui baissent les yeux quand on passe.
+Une prison dorée. Mais dorée quand même. Après trois jours de corail et de mer noire, l'odeur du pain te fait presque pleurer.
+?flag:ilse_sauvee :: Dans la cour, une fille en tablier gris porte un seau d'eau. Elle lève les yeux. Elle lâche le seau. Ilse. La fille de l'étang, celle à qui tu as rendu une chaussure perdue. Elle est vivante, ici, dans le Royaume des Rêves. Un garde lui crie de ramasser. Elle ramasse, sans te quitter des yeux.
+---
+Dans la grande salle, sur un trône de pierre noire au fond d'une nef de cathédrale, siège Gunlaug.
+Un homme massif, immobile, vêtu d'une armure dorée sans un éclat de rouille, le visage caché derrière un heaume doré à la visière fermée. Il ne bouge pas. Il ne bouge presque jamais, te dira-t-on plus tard. Sa voix est calme et lente, la voix des gens qui n'ont jamais eu besoin de crier.
+À sa droite, un colosse bossu, aux bras de bûcheron, une hache sur l'épaule : Harus. Celui qui fait respecter ce que Gunlaug décide. Il a un visage tranquille, presque doux, et des mains couvertes de vieilles cicatrices.
+Dans un coin de la salle, un jeune homme aux cheveux sombres et aux traits délicats chante pour la cour, d'une voix si belle que même Harus ferme les yeux. On l'appelle Kai.
+Et parmi les fidèles de Gunlaug, à une place d'honneur, au pied du trône, tu reconnais un sourire élégant : Caster.
 ?flag:cohorte_caster :: Caster t'accueille comme un frère retrouvé. « Je savais que tu viendrais. J'ai parlé de toi à notre seigneur. »
-Gunlaug pose sur toi un regard que tu sens à travers le métal. « Ceux qui vivent sous mon toit me servent. Que sais-tu faire ? »
-* prudent | T'agenouiller et offrir tes services. -> a3_vie_chateau ; aff survie+2 ; rel Gunlaug+10 inconnu "Le seigneur du Château Lumineux. Il tolère ceux qui servent."
-* audacieux | Rester debout. Tu ne t'agenouilles devant personne. -> a3_vie_chateau ; aff courage+2 ambition+1 ; compte affront+1 ; test aff:courage>=8 / aff:ruse>=8 sinon a3_mort_harus_salle ; rel Gunlaug-15 ennemi "Il n'oublie pas ceux qui restent debout." ; rel Harus-15 ennemi "L'exécuteur de Gunlaug. Il t'a dans le collimateur." ; flag defi_gunlaug
+?!flag:cohorte_caster :: Caster te voit. Il incline la tête, avec un sourire d'hôte, comme s'il était chez lui. Il l'est, un peu.
+?flag:rhyse_emmene & !flag:rhyse_appat & !flag:detour_fait :: Rhyse s'incline devant Gunlaug, sur sa béquille. Un Héritier des Lances Rouges. Gunlaug lève un doigt, et on l'emmène vers les cuisines, où il mangera ce soir. Il te jette un regard en passant, que tu n'arrives pas à lire.
+---
+Gunlaug pose sur toi un regard que tu sens à travers le métal, comme une main posée sur ta nuque.
+?nature:rare / nature:divin :: « Tu as quelque chose de rare en toi », dit-il. « Je le sens. Je sens toujours ces choses-là. »
+?dtag:humains :: Autour de toi, les courtisans de Gunlaug s'écartent d'un pas, sans s'en rendre compte. Même Harus plisse les yeux. Ton Défaut fait son œuvre. Gunlaug, lui, ne bouge pas. Il a l'air intéressé.
+« Ceux qui vivent sous mon toit me servent », dit-il. « Ceux qui me servent mangent. Ceux qui ne me servent pas vont dehors, et je ne m'occupe pas d'eux. Que sais-tu faire ? »
+* prudent | T'agenouiller et offrir tes services. -> a3_vie_chateau ; aff survie+2 ; rel Gunlaug+10 inconnu "Le seigneur du Château Lumineux. Il tolère ceux qui servent." ; flag gunlaug_genou
+* audacieux | Rester debout. Tu ne t'agenouilles devant personne. -> a3_vie_chateau ; aff courage+2 ambition+1 ; compte affront+1 ; test aff:courage>=30 / aff:ruse>=25 sinon a3_mort_harus_salle ; rel Gunlaug-15 ennemi "Il n'oublie pas ceux qui restent debout." ; rel Harus-15 ennemi "L'exécuteur de Gunlaug. Il t'a dans le collimateur." ; flag defi_gunlaug
 * rusé | Proposer d'être ses yeux et ses oreilles parmi les Dormeurs du dehors. -> a3_vie_chateau ; aff ruse+2 ambition+2 ; rel Gunlaug+15 allié "Tu es devenu{|e} son informateur." ; flag espion_gunlaug ; compte mensonge+1
 * audacieux | Répondre en lui montrant ton Aspect : {capa}. -> a3_vie_chateau ; aff ambition+2 ; si famille:force / famille:element / famille:garde / famille:mort ; rel Gunlaug+10 inconnu "Il a vu ton Aspect. Il le veut pour lui." ; flag gunlaug_demo
 * rusé | Lui répondre avec les mots que ton Aspect te souffle : {capa}. -> a3_vie_chateau ; aff ruse+1 ambition+1 ; si famille:parole ; rel Gunlaug+10 allié "Tu lui as parlé comme il aime qu'on lui parle." ; flag gunlaug_parole
+* compatissant | Dire que tu sais soigner, porter, veiller. Tout ce qui ne tue personne. -> a3_vie_chateau ; aff compassion+1 survie+1 ; flag gunlaug_humble ; rel Gunlaug+5 inconnu "Il t'a mis{|e} aux cuisines." ; rel Kai+5
 
 === a3_mort_harus_salle
 @lieu chateau
 @special mort
-Tu restes debout. Toute la salle retient son souffle.
-Gunlaug ne fait qu'un geste, à peine un mouvement de doigt. Harus traverse la salle en trois pas. Le premier coup te plie en deux. Le deuxième, tu ne le sens pas.
-On traîne ton corps hors du Château et on le laisse dans les ruines, pour l'exemple. La Cité Sombre comprend le message. Elle le comprend toujours.
+@journal Debout | Tu es resté{|e} debout devant Gunlaug.
+Tu restes debout. Toute la salle retient son souffle. Le chant de Kai s'arrête au milieu d'une note.
+Gunlaug ne dit rien. Il ne fait qu'un geste, à peine un mouvement de doigt, sur l'accoudoir de son trône.
+Harus traverse la salle en trois pas. Il ne se presse pas. Il n'a pas besoin de sa hache. Le premier coup, du plat de la main, te plie en deux, et tu sens quelque chose se rompre sous tes côtes. Le deuxième, sur la nuque, tu ne le sens pas.
+---
+On traîne ton corps hors du Château, par les pieds, à travers la cour de marbre blanc, sous les yeux des Dormeurs qui balaient. On le laisse dans les ruines, au pied de la colline, pour l'exemple, avec une pancarte de bois autour du cou sur laquelle quelqu'un a écrit, d'une écriture soignée : « Debout ».
+La Cité Sombre comprend le message. Elle le comprend toujours.
+?flag:ilse_sauvee :: Le lendemain, quelqu'un a posé sur ton corps un tablier gris, plié, comme une couverture. Personne ne sait qui.
 [[Le Dormeur a péri.]]
 
 === a3_dehors
-@lieu cite_sombre
+@lieu cite_temple
+@effets decouvre cite_temple
 @journal Les Dormeurs du dehors | Tu vis dans les ruines avec Effie.
-Effie vit dans les ruines d'un ancien temple, avec une poignée d'irréductibles qui préfèrent la faim à la génuflexion. Elle chasse tout ce qui bouge, mange tout ce qu'elle chasse, et rit de tout le reste.
-Elle t'apprend les toits de la cité, les créatures qui dorment le jour, celles qui ne dorment jamais. Elle t'apprend aussi à ne pas aller près du Château quand Harus fait sa tournée.
-Un soir, un visiteur se glisse dans le temple : Kai, le chanteur du Château, une capuche sur ses beaux cheveux, un sac de pain sous le bras. Il vient en secret, souvent, nourrir ceux du dehors. « Gunlaug ne le sait pas », dit-il avec un sourire désarmant. « Enfin, je préfère le croire. »
-* compatissant | Aider Kai à distribuer le pain sans rien demander en échange. -> a3_vie_dehors ; aff compassion+2 ; rel Kai+20 allié "Le chanteur du Château, qui nourrit en secret ceux du dehors." ; bloque dtag:faim :: {defaut} : ta faim ne te laisse pas donner ce pain.
-* audacieux | Chasser avec Effie toute la nuit. Tu veux mériter ta place. -> a3_vie_dehors ; aff courage+2 ; rel Effie+15 allié "Vous avez chassé ensemble dans la Cité Sombre." ; echo Rôdeur des Toits :: Un écho souple et silencieux, chasseur de la Cité Sombre.
+?flag:choix_dehors_humbles :: Effie te regarde longuement, puis elle hoche la tête. « D'accord. Toi, je te garde. » Nephis hésite, regarde la colline, regarde Effie. Puis elle te suit, et les autres avec elle.
+Effie vit dans les ruines d'un ancien temple, au bord d'un canal asséché, avec une vingtaine d'irréductibles qui préfèrent la faim à la génuflexion. Le temple n'a plus de toit. Il a encore ses colonnes, et au fond, une statue de déesse sans tête, dont les bras levés servent de séchoir à viande. On dort sur les dalles, autour d'un feu, sous des couvertures cousues de peaux de bêtes.
+Elle chasse tout ce qui bouge, mange tout ce qu'elle chasse, et rit de tout le reste. Elle a un rire énorme, qui résonne entre les colonnes, et qui fait peur aux petites choses qui vivent dans les murs.
+---
+Elle t'apprend les toits de la cité. Les créatures qui dorment le jour, celles qui ne dorment jamais. Les rues où il ne faut pas aller après la tombée de la nuit, et celle, une seule, où il ne faut jamais aller du tout, au nord, autour d'une cathédrale noire dont personne ne parle. Elle t'apprend aussi à ne pas aller près du Château quand Harus fait sa tournée, le premier jour de chaque semaine, pour « collecter » ce que le dehors doit au seigneur.
+« On lui doit quoi ? » demandes-tu.
+« Rien », dit Effie. « Il prend quand même. »
+---
+Un soir, un visiteur se glisse dans le temple, une capuche sur ses beaux cheveux sombres, un sac de pain sous le bras. Kai, le chanteur du Château. Il distribue les miches une à une, aux plus maigres d'abord, en souriant à chacun, en appelant chacun par son prénom. Il vient en secret, souvent, nourrir ceux du dehors avec ce qu'il vole aux cuisines.
+« Gunlaug ne le sait pas », dit-il avec un sourire désarmant. « Enfin, je préfère le croire. »
+?dtag:faim :: L'odeur du pain te prend au ventre comme une main. Ta faim hurle plus fort que tout ce que Kai dit.
+* compatissant | Aider Kai à distribuer le pain sans rien demander en échange. -> a3_vie_dehors ; aff compassion+2 ; rel Kai+20 allié "Le chanteur du Château, qui nourrit en secret ceux du dehors." ; bloque dtag:faim :: {defaut} : ta faim ne te laisse pas donner ce pain. ; flag dehors_pain
+* audacieux | Chasser avec Effie toute la nuit. Tu veux mériter ta place. -> a3_vie_dehors ; aff courage+2 ; rel Effie+15 allié "Vous avez chassé ensemble dans la Cité Sombre." ; echo Rôdeur des Toits :: Un écho souple et silencieux, chasseur de la Cité Sombre. ; flag dehors_chasse
 * rusé | Demander à Kai tout ce qu'il sait du Château et de la Flèche. -> a3_vie_dehors ; aff curiosite+2 ; rel Kai+10 "Il t'a parlé de Gunlaug et de la Flèche." ; flag info_chateau
+* cruel | Prendre une deuxième miche quand Kai a le dos tourné. -> a3_vie_dehors ; aff survie+1 cruaute+1 ; compte mensonge+1 ; flag dehors_vol ; bloque dtag:bluff :: {defaut} : Kai le lirait sur ton visage avant que tu aies mordu dedans.
 
 === a3_vie_chateau
 @lieu chateau
 @journal La vie au Château | Des semaines sous le toit de Gunlaug.
-Les semaines passent. Au Château, on mange tous les jours. On dort au chaud. On apprend vite à ne jamais regarder Harus dans les yeux et à ne jamais demander ce qui arrive à ceux qui disparaissent.
+?flag:gunlaug_genou :: Le marbre était froid sous ton genou. Gunlaug a hoché la tête, une seule fois. On t'a donné une couverture, une écuelle et un travail : porter l'eau, du puits de la cour aux cuisines, trente fois par jour.
+?flag:gunlaug_humble :: On t'a mis{|e} aux cuisines, avec Kai et une dizaine d'autres. Tu épluches, tu portes, tu laves. Kai chante en travaillant, et les autres chantent avec lui, tout bas, pour que la cour n'entende pas.
+Les semaines passent. Au Château, on mange tous les jours : du pain, de la viande de Charognard, parfois des fruits étranges que les chasseurs rapportent des jardins de la cité. On dort au chaud. On se lave. On apprend vite à ne jamais regarder Harus dans les yeux, à ne jamais rester seul{|e} dans les couloirs du deuxième étage après minuit, et à ne jamais demander ce qui arrive à ceux qui disparaissent.
+Il y en a. Un tous les dix jours, à peu près. Un matin, une paillasse est vide. Personne n'en parle.
 ?flag:espion_gunlaug :: Tu rapportes à Gunlaug ce qui se dit dehors. Tu arranges un peu les faits. Il le sait sans doute. Il te garde quand même : un menteur utile vaut mieux qu'un honnête inutile.
-?flag:gunlaug_demo :: Depuis que tu lui as montré ton Aspect, Gunlaug te fait appeler chaque fois qu'un Dormeur refuse d'obéir. Tu deviens, sans l'avoir voulu, une partie de sa menace.
+?flag:gunlaug_demo :: Depuis que tu lui as montré ton Aspect, Gunlaug te fait appeler chaque fois qu'un Dormeur refuse d'obéir. Tu te tiens à côté de Harus, et tu n'as rien à faire : ta présence suffit. Tu deviens, sans l'avoir voulu, une partie de sa menace.
 ?flag:gunlaug_parole :: Gunlaug t'invite parfois à sa table. Il parle peu, écoute beaucoup, et tu as l'impression désagréable qu'il apprend ton Aspect aussi vite que toi.
-?flag:defi_gunlaug :: Harus te fait payer chaque jour ta désobéissance, en corvées, en coups, en humiliations. Kai, le chanteur, te glisse parfois un onguent pour les bleus, sans un mot.
-Tu apprends l'essentiel : Gunlaug contrôle l'unique route sûre vers la Flèche Écarlate. Il n'a aucune intention de la gravir. Un seigneur n'abandonne pas son trône pour redevenir un simple Éveillé parmi d'autres.
-?!statut:Cassie=mort :: Et tu remarques que Gunlaug s'intéresse beaucoup, beaucoup trop, à une certaine fille aveugle qui voit l'avenir.
-* prudent | Continuer. -> ~cite*2>a3_complot ; rel Kai+5 "Le chanteur du Château. Gentil, avec tout le monde."
+?flag:defi_gunlaug :: Harus te fait payer chaque jour ta désobéissance, en corvées, en coups, en humiliations. Il ne frappe jamais fort. Il frappe souvent. Kai, le chanteur, te glisse parfois un onguent pour les bleus, sans un mot.
+---
+Tu apprends l'essentiel : Gunlaug contrôle l'unique route sûre vers la Flèche Écarlate, un escalier qui part de la cour arrière du Château et longe la colline jusqu'au pied de la tour. Il n'a aucune intention de la gravir. Un seigneur n'abandonne pas son trône pour redevenir un simple Éveillé parmi des millions d'autres.
+?!statut:Cassie=mort :: Et tu remarques que Gunlaug s'intéresse beaucoup, beaucoup trop, à une certaine fille aveugle qui voit l'avenir. Il la fait appeler, le soir, pour qu'elle lui dise ce qu'elle voit. Elle revient pâle et ne dit rien.
+?flag:ilse_sauvee :: Ilse travaille à la buanderie. Elle a appris à baisser les yeux mieux que personne. Le soir, parfois, elle vient s'asseoir à côté de toi, sans parler, et elle repart.
+* prudent | Continuer, et faire ce qu'on te demande. -> ~cite*1>a3_dime ; rel Kai+5 "Le chanteur du Château. Gentil, avec tout le monde." ; flag chateau_obeit
+* rusé | Repérer, pendant ces semaines, chaque garde, chaque porte, chaque marche de l'escalier de la Flèche. -> ~cite*1>a3_dime ; aff ruse+1 curiosite+1 ; flag chateau_reperes ; bloque dtag:discretion :: {defaut} : les gardes te remarqueraient à chaque passage.
+* compatissant | Aider Kai, en secret, à faire sortir le pain des cuisines pour le dehors. -> ~cite*1>a3_dime ; aff compassion+2 courage+1 ; flag chateau_pain ; rel Kai+15 allié "Tu l'aides à voler le pain des cuisines pour le dehors."
 
 === a3_vie_dehors
-@lieu cite_sombre
+@lieu cite_temple
 @journal La vie au dehors | Des semaines de chasse et de faim.
-Les semaines passent. Dehors, on mange quand on chasse, et parfois on ne chasse pas. Mais on dort sans craindre qu'Harus enfonce la porte.
-?flag:info_chateau :: Kai t'a tout dit : Gunlaug contrôle l'unique route sûre vers la Flèche Écarlate et n'a aucune intention de la gravir. Un seigneur ne quitte pas son trône pour redevenir un simple Éveillé.
+?flag:dehors_pain :: Vous avez distribué le pain ensemble, jusqu'à la dernière miette. Kai t'a serré la main en partant. Sa main tremblait un peu.
+?flag:dehors_chasse :: Vous avez chassé toute la nuit sur les toits. À l'aube, Effie a ri si fort qu'elle a réveillé tout le temple. Un écho de bête te suit, depuis, souple et silencieux comme une ombre.
+?flag:dehors_vol :: Tu as mangé la deuxième miche dans un coin, vite. Le soir, une petite fille du temple n'a pas eu de pain. Kai a vidé son sac deux fois, sans comprendre.
+Les semaines passent. Dehors, on mange quand on chasse, et parfois on ne chasse pas. Il y a des jours de festin, où Effie rapporte une bête entière et où le temple entier mange jusqu'à vomir. Et il y a des semaines où on mange des racines, des insectes, de la colle de cuir bouillie. On dort sans craindre qu'Harus enfonce la porte, sauf le premier jour de la semaine.
+---
+Tu apprends la cité. Les toits qui tiennent, ceux qui cèdent. La source, au fond d'un ancien bain public, où l'eau est presque douce. Les chiffres, aussi : il y a peut-être trois cents Dormeurs dans la Cité Sombre. Quatre-vingts au Château. Le reste dehors. Il en meurt un ou deux par semaine. Il en arrive moins.
+?flag:info_chateau :: Kai t'a tout dit : Gunlaug contrôle l'unique route sûre vers la Flèche Écarlate, un escalier qui part de la cour arrière du Château. Il n'a aucune intention de la gravir. Un seigneur ne quitte pas son trône pour redevenir un simple Éveillé.
 ?!flag:info_chateau :: Effie te l'a résumé un soir, la bouche pleine : « Gunlaug tient la seule route vers la Flèche. Il n'y montera jamais. Pourquoi est-ce qu'un roi irait se faire Éveillé parmi d'autres, hein ? »
-Nephis, elle, n'a jamais abandonné son idée. Elle passe ses journées à observer la Flèche depuis les toits. Elle compte les gardes. Elle compte les jours.
-* prudent | Continuer. -> ~cite*2>a3_complot ; rel Effie+5
+Nephis, elle, n'a jamais abandonné son idée. Elle passe ses journées à observer la Flèche depuis les toits. Elle compte les gardes. Elle compte les jours. Elle s'entraîne la nuit, seule, au milieu du temple, et parfois Effie se lève et s'entraîne avec elle, en riant, et la nuit se remplit du bruit de leurs lames.
+?!statut:Cassie=mort :: Cassie s'est fait une place. Les enfants du temple viennent s'asseoir autour d'elle, et elle leur raconte des histoires qu'elle n'a jamais lues. Elle ne leur dit jamais ce qu'elle voit.
+* prudent | Continuer, chasser, tenir. -> ~cite*1>a3_famine ; rel Effie+5 ; flag dehors_tient
+* audacieux | T'entraîner chaque nuit avec Nephis et Effie. -> ~cite*1>a3_famine ; aff courage+1 loyaute+1 ; rel Nephis+10 "Vous vous êtes entraînés toutes les nuits, dans le temple." ; rel Effie+5 ; flag dehors_entraine
+* rusé | Observer le Château depuis les toits avec Nephis, et compter avec elle. -> ~cite*1>a3_famine ; aff curiosite+1 ruse+1 ; rel Nephis+5 ; flag chateau_reperes
+
+=== a3_dime
+@lieu chateau
+@journal Le fouet | Harus t'a mis le fouet dans la main.
+?flag:chateau_obeit :: Tu fais ce qu'on te demande. Le seau. Le puits. Les cuisines. La journée est longue, et la nuit est courte, et tu ne penses plus à grand-chose.
+?flag:chateau_reperes :: Tu as tout compté. Quatorze gardes. Trois portes. L'escalier de la Flèche : deux cent douze marches jusqu'au premier palier, et un poste au pied, que Harus visite à l'aube.
+?flag:chateau_pain :: Tu sors le pain par la buanderie, dans les draps sales, deux fois par semaine. Ilse ou une autre fille les emporte au lavoir, dehors. Kai t'a dit que c'était la partie la plus dangereuse. Il a dit ça en souriant.
+Un matin, on rassemble toute la maisonnée dans la cour de marbre blanc. Il fait froid. Le ciel est gris, comme toujours. Gunlaug est sur son balcon, immobile, son heaume doré tourné vers la cour.
+Au milieu de la cour, un garçon est attaché à une colonne, torse nu, les bras liés au-dessus de la tête. Tobin. Quatorze ans, un garçon des cuisines, qui riait aux chansons de Kai. On l'a pris la nuit dernière, au pied de la colline, avec un sac de pain.
+Harus se tient à côté de lui, un fouet de cuir tressé à la main.
+---
+« Le pain du seigneur appartient au seigneur », dit Harus de sa voix douce. « Celui qui le vole, vole le seigneur. Dix coups. » Il se tourne. Il te cherche des yeux dans la foule. Il te trouve. « Toi. Tu es nouveau{|elle}. Tu vas apprendre comment on vit ici. »
+Il te tend le fouet.
+Dans la foule, Kai est blanc comme un drap. Il sait d'où vient ce pain. Toi aussi, peut-être. Tobin, contre sa colonne, tourne la tête vers toi. Il ne pleure pas. Il a l'air de s'excuser.
+?flag:chateau_pain :: Tobin portait ton pain. Le pain que tu sors dans les draps sales. S'il parle, c'est toi qui seras contre la colonne. Il ne parlera pas. Tu le vois dans ses yeux.
+?dtag:frapper :: Ton Défaut se réveille avant même que tu touches le fouet. Tu sais déjà ce que chaque coup te fera, à toi, dans ta propre chair.
+* cruel | Prendre le fouet, et donner les dix coups. Fort. Que Harus n'ait rien à redire. -> ~cite*2>a3_complot ; aff cruaute+3 survie+1 ; compte cruaute+1 ; flag dime_fouette ; rel Harus+15 "Tu as fouetté Tobin sans faiblir." ; rel Kai-20 rival "Tu as fouetté Tobin." ; rel Gunlaug+10
+* rusé | Prendre le fouet, et frapper de façon à faire du bruit sans ouvrir la peau. -> ~cite*2>a3_complot ; aff ruse+2 compassion+1 ; compte cruaute+1 ; flag dime_ruse ; test aff:ruse>=24 / aff:curiosite>=28 sinon a3_dime_vu ; rel Kai+10 "Il a vu ce que tu as fait avec le fouet."
+* audacieux | Refuser. Devant tout le monde. -> a3_dime_refus ; aff courage+3 compassion+1 ; compte affront+1 ; flag dime_refus ; rel Kai+15 allié "Tu as refusé le fouet devant toute la cour."
+* compatissant | Dire que c'est toi qui lui as donné le pain. Prendre sa place contre la colonne. -> a3_dime_refus ; aff compassion+3 courage+1 ; compte mensonge+1 ; flag dime_place ; rel Kai+20 allié "Tu as pris la place de Tobin contre la colonne." ; rel Tobin+20 allié "Le garçon des cuisines. Tu as pris sa place contre la colonne."
+* rusé | Parler à Harus, avec {capa}, jusqu'à ce que dix coups lui semblent une mauvaise idée. -> ~cite*2>a3_complot ; aff ruse+1 loyaute+1 ; si famille:parole / famille:esprit ; flag dime_parole ; rel Harus-5 "Il ne sait pas comment tu l'as convaincu. Il n'aime pas ça."
+* prudent | Prendre le fouet, frapper, et ne pas regarder. -> ~cite*2>a3_complot ; aff survie+2 ; compte cruaute+1 ; flag dime_detourne ; rel Kai-10 "Tu as fouetté Tobin en fermant les yeux."
+
+=== a3_dime_vu
+@lieu chateau
+@journal Le fouet | Harus a vu.
+Tu frappes. Le fouet claque, fort, et Tobin crie, par réflexe. Mais la peau ne s'ouvre pas. Deux coups. Trois.
+Harus lève la main. « Arrête. »
+Il prend le fouet. Il regarde le dos de Tobin, intact, rouge à peine. Il te regarde, toi, avec une expression que tu n'avais pas encore vue chez lui : une tristesse sincère.
+« Tu croyais que je ne verrais pas ? » Il se tourne vers la colonne. « Dix coups pour le pain. Dix de plus pour le mensonge. »
+---
+Il frappe vingt fois. Lentement. Le fouet ouvre la peau dès le premier coup. Au douzième, Tobin ne crie plus. Au vingtième, Harus essuie le fouet sur sa manche, te le rend, et repart sans un mot.
+On détache Tobin. Il ne tient pas debout. Kai le porte jusqu'aux cuisines, et il ne te regarde pas en passant.
+Le soir, Harus te fait appeler. Il te frappe trois fois, au ventre, sans colère, comme on corrige un chien. « La prochaine fois », dit-il, « tu feras ce qu'on te dit, ou ce sera toi. »
+* prudent | Encaisser, et retenir. -> ~cite*2>a3_complot ; aff survie+1 ; flag dime_vu ; blessure coups_harus Ventre tuméfié :: Trois coups de poing de Harus, au ventre, sans colère. Tu pisses du sang pendant trois jours. ; rel Kai-5
+
+=== a3_dime_refus
+@lieu chateau
+@journal La colonne | Tu as payé pour Tobin.
+?flag:dime_refus :: Tu ne prends pas le fouet. Tu le regardes, dans la main tendue de Harus, et tu dis non. À voix haute. La cour entière l'entend. Sur son balcon, Gunlaug ne bouge pas.
+?flag:dime_place :: « C'est moi qui lui ai donné le pain. » Ta voix sort plus fort que tu ne l'aurais cru. Harus te regarde longtemps. Il sait que tu mens. Tout le monde le sait. Il hoche la tête, lentement.
+Harus ne s'énerve pas. Il ne s'énerve jamais. Il détache Tobin, d'un geste, et le pousse vers la foule. Puis il te désigne la colonne.
+On te lie les bras au-dessus de la tête. La pierre est froide contre ta poitrine. Tu entends le fouet se dérouler derrière toi.
+---
+Dix coups. Tu les comptes. Tu crois que tu les comptes. Au quatrième, tu ne comptes plus. Le fouet n'est pas une douleur : c'est une ligne de feu, puis une autre, puis une autre, qui se croisent. Tu entends, très loin, quelqu'un chanter. Kai. Il chante, dans la foule, à voix basse, une chanson du monde éveillé, et toute la cour l'entend, et Harus n'arrête pas de frapper, mais il ne lui dit pas de se taire.
+Quand on te détache, tu tombes. Des mains te rattrapent. Kai. Et derrière lui, Ilse, ou Tobin, ou les deux, tu ne sais plus.
+Sur son balcon, Gunlaug n'a pas bougé. Mais le soir, on vient te dire qu'il veut te voir, demain. Il dit que les gens qui ne se plient pas sont intéressants. Il dit que les choses intéressantes, il les garde.
+* prudent | Survivre à la nuit. -> ~cite*2>a3_complot ; aff survie+1 courage+1 ; flag dime_colonne ; blessure dos_fouet Dos lacéré :: Dix coups de fouet de Harus, en travers du dos. Les plaies s'infectent, et tu ne peux pas porter de poids sur les épaules. ; rel Gunlaug-5 ; rel Effie+5
+
+=== a3_famine
+@lieu cite_temple
+@combat
+@journal Les collecteurs | Harus est venu collecter au temple.
+?flag:dehors_tient :: Tu as chassé, tu as tenu. Ton corps a changé : plus maigre, plus dur. Tu dors d'un œil, comme Sunny.
+?flag:dehors_entraine :: Toutes les nuits, Nephis et Effie t'ont fait tomber sur les dalles du temple. Toutes les nuits, tu t'es relevé{|e}. À la fin, tu tombais moins.
+?flag:chateau_reperes :: Vous avez compté ensemble, Nephis et toi, depuis les toits. Quatorze gardes. Trois portes. Un escalier de deux cent douze marches jusqu'au premier palier.
+C'est le premier jour de la semaine. Celui des collecteurs.
+Ils arrivent au temple à midi, huit hommes du Château, avec des armes de Souvenir et des sacs vides. Harus n'est pas avec eux. C'est un homme mince, au visage grêlé, qui les mène : Vorn, le second de Harus, dont on dit qu'il fait le travail que Harus trouve trop sale.
+Cette semaine, la chasse a été bonne. Effie a tué une bête des égouts, énorme, et la viande sèche sur les bras de la déesse sans tête. C'est assez pour nourrir le temple pendant dix jours. Vorn la regarde. Il sourit.
+« Tout », dit-il. « Le seigneur a faim. »
+---
+Effie se lève. Elle a sa lance à la main. Derrière elle, Nephis se lève aussi, sans un mot, l'épée d'argent le long de la jambe. Les Dormeurs du temple se regroupent dans le fond, autour des enfants. Il y en a vingt. Il y a huit collecteurs armés.
+Vorn regarde Effie, Nephis, toi. Il n'a pas peur. « Si on se bat, vous perdez. Si vous gagnez, Harus vient. Avec quarante. »
+Un des collecteurs, un garçon nerveux, a déjà attrapé une petite fille du temple par le bras, pour la tirer devant lui, comme un bouclier. Elle pleure.
+?blessure:nombre>=1 :: Tes blessures se rappellent à toi. Tu n'es pas en état pour une longue bagarre.
+* audacieux | Te jeter sur le garçon qui tient l'enfant, avant que ça dégénère. -> ~cite*2>a3_complot ; aff courage+2 compassion+1 ; compte affront+1 ; flag famine_charge ; test aff:courage>=32 / flag:dehors_entraine & aff:courage>=28 sinon a3_famine_blesse ; rel Effie+10 "Tu as arraché la petite aux collecteurs."
+* audacieux | Les faire reculer d'un coup avec {capa}. -> ~cite*2>a3_complot ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag famine_capa_force ; rel Effie+10 "Ton Aspect a fait reculer les collecteurs."
+* prudent | Te placer devant les enfants, derrière {capa}, et ne laisser passer personne. -> ~cite*2>a3_complot ; aff loyaute+2 ; si famille:garde / famille:soin ; flag famine_capa_garde
+* rusé | Disparaître avec {capa}, et reparaître dans le dos de Vorn, une lame à sa gorge. -> ~cite*2>a3_complot ; aff ruse+2 courage+1 ; si famille:ombre / famille:mouvement ; flag famine_capa_ombre ; rel Effie+10 "Tu as mis une lame sous la gorge de Vorn."
+* rusé | Parler à Vorn. Lui donner la moitié, et lui faire croire que c'est tout. -> ~cite*2>a3_complot ; aff ruse+2 ; compte mensonge+1 ; flag famine_moitie ; test aff:ruse>=23 / famille:parole / famille:esprit sinon a3_famine_blesse ; bloque dtag:bluff :: {defaut} : Vorn lirait le mensonge sur ton visage.
+* cruel | Tuer Vorn. Tout de suite. Les autres s'en iront. -> ~cite*2>a3_complot ; aff cruaute+2 courage+2 ; compte meurtre+1 ; flag famine_vorn ; test aff:courage>=32 / aff:cruaute>=19 sinon a3_mort_famine ; rel Effie+5 "Tu as tué Vorn dans le temple." ; rel Harus-20 ennemi "Tu as tué son second, Vorn."
+* prudent | Les laisser tout prendre. Une semaine de faim vaut mieux qu'une guerre. -> ~cite*2>a3_complot ; aff survie+2 ; compte recul+1 ; flag famine_cede ; rel Effie-10 "Tu as laissé les collecteurs tout prendre." ; bloque dtag:faim :: {defaut} : ta faim ne te laissera pas voir partir cette viande.
+
+=== a3_famine_blesse
+@lieu cite_temple
+@effets blessure lame_collecteur Bras tailladé :: Un collecteur t'a ouvert le bras d'un coup de lame de Souvenir. La plaie est profonde et la main a du mal à se fermer.
+@journal La bagarre | Le temple s'est battu.
+?flag:famine_charge :: Tu te jettes sur le garçon. Il lâche l'enfant. Mais il a une lame, une lame de Souvenir qui brille d'un éclat bleuâtre, et elle t'ouvre le bras du poignet au coude.
+?flag:famine_moitie :: Vorn compte les morceaux. Puis il lève les yeux vers la déesse sans tête, vers les bras chargés de viande que tu croyais avoir cachés derrière la statue. Il sourit. « Menteur. » Son poing part. Puis une lame.
+Après, tout le monde se bat. Effie rugit. Nephis frappe, précise, sans un mot. Les Dormeurs du temple se jettent sur les collecteurs avec des pierres, des bâtons, des dents. C'est une bagarre sale, sans grâce, dans la poussière.
+---
+Elle dure deux minutes. Quand elle s'arrête, deux collecteurs sont à terre et ne se relèveront pas. Un Dormeur du temple non plus : un vieil homme qui s'est mis devant les enfants. Vorn est parti avec la moitié de la viande et une entaille au visage, en promettant que Harus viendrait.
+Effie te bande le bras avec un morceau de sa propre chemise. Elle ne rit pas, pour une fois. « Il viendra », dit-elle. « Pas cette semaine. Bientôt. »
+* prudent | Aider à enterrer le vieil homme. -> ~cite*2>a3_complot ; aff loyaute+1 compassion+1 ; flag famine_bagarre ; rel Effie+5
+
+=== a3_mort_famine
+@lieu cite_temple
+@special mort
+@journal Vorn | Le second de Harus était plus rapide que toi.
+Tu frappes. Vorn n'est pas là où tu frappes.
+Il a été Dormeur au Château depuis trois ans. Il a vu des dizaines de gens frapper. Il pivote, à peine, et ta lame passe à côté de sa gorge, et la sienne, une dague courte de Souvenir, entre sous ton bras, entre les côtes, jusqu'à la garde.
+Il la tourne. Une fois.
+---
+« Idiot{|e} », dit-il tout près de ton oreille, presque tendrement. Il retire la dague. Tu tombes sur les dalles du temple, à côté du feu.
+Les collecteurs prennent toute la viande. Personne ne les en empêche, après ça. Effie te tient la tête sur ses genoux pendant que tu meurs. Elle ne rit pas. Elle chante, faux, une chanson de taverne absolument obscène, parce que c'est la seule qu'elle connaît en entier.
+[[Le Dormeur a péri.]]
 
 === a3_complot
 @lieu cite_sombre
