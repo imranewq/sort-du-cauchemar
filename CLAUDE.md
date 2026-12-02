@@ -2,7 +2,7 @@
 
 À lire en premier à chaque nouvelle session. Voir ensuite `docs/AVANCEMENT.md` (où on en est), `docs/PLAN.md` (plan validé) et `docs/DSL.md` (langage des scènes).
 
-**Priorité actuelle (demande de l'utilisateur, 2 décembre)** : étape 3, réécrire en version longue l'Acte II (Académie) et l'Acte III (Royaume des Rêves) : faits. Suite : l'Acte IV (voir 3.3). Le plan détaillé est dans `docs/AVANCEMENT.md`, section « Étape 3 en cours ».
+**Priorité actuelle (demande de l'utilisateur, 2 décembre)** : étape 3, réécrire en version longue les Actes II, III et IV : faits. Suite : à confirmer avec l'utilisateur (Actes V à VIII). Le plan détaillé est dans `docs/AVANCEMENT.md`, section « Étape 3 en cours ».
 
 ## Le projet
 

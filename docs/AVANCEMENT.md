@@ -6,14 +6,14 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 657 (Prologue, Acte I, les 5 Premiers Cauchemars, les Actes II et III en version longue ; actes IV à VIII encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
+| Scènes écrites | 685 (Prologue, Acte I, les 5 Premiers Cauchemars, les Actes II, III et IV en version longue ; actes V à VIII encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
 | Cauchemars | 10 (5 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
 | Fins (définitives) | 15 (dont 5 fins définitives de Premier Cauchemar) | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
 | Défauts | 31 (tous obtenables) | environ 30 |
-| Événements tirés au hasard | 117 (17 réserves) | au moins 150 |
-| Longueur d'une partie terminée | médiane 97 scènes, max 182 (60 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31 (événements compris) | 150 à 250 |
+| Événements tirés au hasard | 121 (17 réserves) | au moins 150 |
+| Longueur d'une partie terminée | médiane 97 scènes, max 190 (62 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24 (événements compris) | 150 à 250 |
 
 ## Étape 1 : terminée
 
@@ -131,6 +131,17 @@ Ordre de travail conseillé. Pousser après chaque point.
 - [x] Lieux ajoutés : `rivage_statue`, `corail_vif`, `cite_temple`.
 - [ ] À surveiller : les morts de l'Acte III sont nombreuses au hasard (Rampants et Centurion, environ 5 % des parties chacun) ; c'est voulu (ton brutal, reprise à la mort), mais à revoir si l'utilisateur trouve l'acte trop punitif.
 
-### 3.3 Ensuite
-- [x] Mettre à jour ce fichier et pousser après chaque acte (le conteneur est temporaire).
-- [ ] Puis Acte IV (`acte4_eveil.txt`, réserves `eveil` et `sud`), pour finir l'étape 3.
+### 3.3 Acte IV : le monde éveillé (`histoire/acte4_eveil.txt`, réserves `eveil` et `sud` dans `ev_eveil.txt`) : terminé
+- [x] Réécrit en version longue : 24 scènes par partie (18 du fichier et 6 événements).
+  - **Le retour** : l'hôpital, la maison (selon l'origine et le Défaut), **l'escalier de la Fosse** où les survivants peignent les noms des morts de l'Acte III (selon qui est mort et comment on est revenu), les offres.
+  - **Une épreuve par faction** : le duel contre Ser Aldric chez Valor (combat, puis serment, avec la possibilité de vendre Nephis) ; le dîner du Clan Song (faire parler un traître, refuser ou bluffer) ; la Porte de l'école avec l'équipe de Brok (combat contre les Ricaneurs) ; le tunnel de la ligne quatre avec Nephis (combat contre une Anguille de Rouille).
+  - **La Porte des Périphéries** : le Moissonneur de Suie (combat, 8 choix, mort possible) ; les civils et la tour qui penche (choisir les enfants ou les vieillards, ou tenter les deux) ; le cœur de la Porte (la forme enchaînée qui fuit) ; l'ordre de la faction.
+  - **Le Quadrant Sud** : la Route des Glaces (combat contre les Rôdeurs, puis le dernier camion), le port (les listes, puis la passerelle et la foule), ou les éclaireurs de Sigrun (la chaîne de Portes, le Gardien Givré en combat, mort possible).
+  - **La Falaise du Dernier Convoi** devenue un combat (8 choix, dont 4 par famille et une mort certaine si l'on descend frapper le Colosse) ; Vrai Nom gardé pour la ligne tenue et la Porte ralentie.
+- [x] Réserves : `eveil` 8 événements (interview, Sunny, l'attentat du métro (combat), le dossier de Varga, le bal, la mère d'un Héritier mort (Rhyse ou Lior), Garrow et les nouveaux Dormeurs) ; `sud` 6 événements (le chien, le déserteur, l'aurore, la crevasse (combat), les pillards).
+- [x] Flags gardés : `faction_*`, `serment_valor`, `agent_song`, `celebre`, `exploit_monde`, `rapport_chaine`, `secret_porte`, statut de Brok.
+- [x] Le Maître de Valor « Dame Ilse » devient **Dame Isolde** (Actes IV à VI), pour ne plus partager la relation `Ilse` avec la fille de l'Académie.
+- [x] Entraves utilisées : humains, memoire, loyaute, defi, secret, bluff, frapper, voix, eau, sommeil, portes, malheur, froid, danger, confiance, discretion, faim, runes.
+
+### Ensuite
+- [ ] Étape 4 selon `docs/PLAN.md` : Actes V à VIII et les Cauchemars suivants, en version longue (à confirmer avec l'utilisateur).
