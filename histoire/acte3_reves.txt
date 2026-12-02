@@ -382,79 +382,170 @@ Au-dessus de toi, Nephis hurle ton nom et se penche au bord, la main tendue, tro
 L'eau noire est froide comme une absence. Elle se referme sans un bruit. Dessous, quelque chose de beaucoup plus grand que les Rampants attendait depuis la première nuit, depuis le Chevalier Agenouillé. Sunny l'avait dit. Il attendait que quelqu'un tombe.
 [[Le Dormeur a péri.]]
 
-# --- Suite provisoire : le jour 3 sera écrit au morceau suivant ---
+# ---------------------------------------------------------------------
+# JOUR 3 : LA CHAUSSÉE ET LE CENTURION
+# ---------------------------------------------------------------------
+
 === a3_jour3
 @lieu labyrinthe
-@journal Le troisième jour | Le labyrinthe s'ouvre vers la cité.
-?flag:nuit2_tenir :: Tu as tenu ton bord toute la nuit.
-Au matin, la mer se retire. Vous reprenez la marche vers la cité.
-* prudent | Continuer. -> a3_centurion ; aff survie+1
+@journal La chaussée | Le troisième jour. Un Héritier dans les ruines.
+?flag:nuit2_tenir :: Tu as tenu ton bord toute la nuit. Chaque tête pâle qui dépassait, tu l'as frappée. À l'aube, tu ne sentais plus tes bras, et il y avait au pied de la tour un tas de corps translucides que la mer a repris en se retirant.
+?flag:nuit2_capa_force :: Ton Aspect a balayé la paroi comme un revers de main. Une grappe entière de Rampants est tombée dans l'eau noire avec un bruit de pluie. Ils ne sont pas remontés de ton côté de toute la nuit.
+?flag:nuit2_capa_garde :: Tu as couvert Cassie et ton bord jusqu'à l'aube. Ton bras saigne d'une humeur pâle. Cassie, elle, n'a pas une égratignure. Elle a dormi, à la fin, contre ton dos.
+?flag:nuit2_capa_ombre :: Tu as passé la nuit collé{|e} à la paroi, invisible, à frapper les Rampants dans le dos dès qu'ils te dépassaient. Ils ne t'ont jamais trouvé{|e}. Sunny t'a regardé{|e} faire, avec une expression bizarre, presque jalouse.
+?flag:nuit2_capa_lu :: « Gauche. Trois. Derrière Nephis. » Toute la nuit, tu as annoncé les vagues avant qu'elles arrivent. Personne n'a été touché. Nephis, à l'aube, a dit : « Bien. » Une fois.
+?flag:nuit2_feu :: Le feu de lichen et d'os a pris, d'une flamme bleue qui puait. Les Rampants ont reculé devant elle en sifflant, et ils ont tourné autour de la tour toute la nuit, sans oser monter. Le feu s'est éteint une heure avant l'aube. Une heure, c'était supportable.
+?flag:nuit2_appat :: La chair de Charognard a flotté dans l'eau noire, de l'autre côté de la tour. Les Rampants y sont allés. Ils se sont battus entre eux pour elle. Personne ne t'a demandé d'où elle venait. Sunny, lui, a reniflé l'air, et il t'a regardé{|e} longtemps.
+?flag:nuit2_blesse :: Ton bras suinte toujours. L'odeur de la mer ne le quitte pas.
+?flag:nuit2_saut :: Tu es descendu{|e} sur la paroi, et tu es remonté{|e}. Personne ne sait comment. Nephis t'a regardé{|e} comme on regarde un fou, puis comme on regarde un égal.
+Le troisième jour, le labyrinthe change. Le corail devient plus bas, plus clairsemé, et entre ses racines apparaissent des pavés. De grandes dalles noires, usées, régulières : une route. Une chaussée qui file droit vers l'est, bordée de statues brisées, de colonnes renversées, de bornes gravées de signes que personne ne sait lire.
+Et au bout de la chaussée, la Cité Sombre. Si proche, maintenant, que tu distingues les fenêtres des tours, les arches des ponts, les dômes crevés. Et au-dessus, la Flèche Écarlate, qui monte, monte, jusqu'à se perdre dans le ciel gris.
+« Une journée », dit Sunny. « Si rien ne nous arrête. »
+---
+Quelque chose vous arrête vers midi. Une voix.
+« Hé. Hé ! Par ici ! »
+Dans les ruines d'un poste de garde, au bord de la chaussée, un garçon est assis contre un mur, une jambe tendue devant lui, tordue dans un sens qui n'existe pas. Trapu. Des cheveux roux coupés ras. Des épaules de lutteur, et un visage gris de douleur et de soif. À côté de lui, contre le mur, une lance à la hampe peinte en rouge.
+Rhyse.
+?rel:Rhyse<=-10 :: Il te reconnaît. Il éclate d'un rire qui se casse au milieu. « Toi. Évidemment. De tous les gens de l'Académie, c'est toi. » Il ferme les yeux. « Vas-y. Profites-en. »
+?rel:Rhyse>-10 :: Il te reconnaît. Son visage passe par le soulagement, puis la honte, puis quelque chose d'autre, que tu n'aurais jamais cru voir chez lui : la peur. « Toi », dit-il. « Je ne pensais pas être content de te voir un jour. »
+---
+Il raconte, par morceaux, entre deux gorgées de l'eau que Nephis lui donne sans un mot. Le Sort l'a déposé avec quatre autres Héritiers des Lances Rouges, ses cousins, à une demi-journée d'ici. Ils ont trouvé la chaussée le deuxième jour. Ils l'ont prise, parce que c'était la route la plus droite.
+« Il y a quelque chose sur la chaussée », dit-il. « Un peu plus loin, là où elle passe entre deux tours. Une chose blanche. Elle marche comme un soldat. Elle nous a laissés approcher. Elle a attendu qu'on soit tous les cinq à portée. » Sa voix se brise. « Je suis le seul qui courait assez mal pour qu'elle ne me trouve pas intéressant. »
+Il regarde la mer, à l'ouest. « Elle ne descend pas dans les couloirs bas. Elle est trop grande. Et quand la marée est montée, cette nuit-là, elle s'est éloignée de l'eau. Elle n'aime pas l'eau. »
+?flag:ecoute_cassie / flag:ecoute_nephis :: Cassie serre ta main. Le gardien blanc. Il est là, devant.
+Il te regarde. Pas Nephis : toi. « Emmenez-moi. Je vous donnerai la lance. C'est un Souvenir de mon Premier Cauchemar. Elle perce n'importe quelle carapace. Je ne peux plus la porter, de toute façon. »
+Nephis regarde sa jambe. Puis le ciel. Puis toi. Elle te laisse décider. Tu ne sais pas si c'est de la confiance ou un test.
+* compatissant | Lui faire une attelle avec deux lattes du poste de garde, accepter la lance, et l'emmener. -> a3_centurion ; aff compassion+2 loyaute+1 ; flag rhyse_emmene ; flag rhyse_attelle ; souvenir Lance Rouge :: Une lance à la hampe peinte en rouge, que Rhyse t'a donnée sur la chaussée. Sa pointe perce les carapaces. ; rel Rhyse+25 allié "L'Héritier des Lances Rouges. Tu l'as porté sur la chaussée, la jambe brisée."
+* rusé | Prendre la lance et tout ce qu'il sait, et lui promettre de revenir le chercher. -> a3_centurion ; aff ruse+2 survie+1 ; compte mensonge+1 ; flag rhyse_ment ; souvenir Lance Rouge :: Une lance à la hampe peinte en rouge, Souvenir d'un Héritier des Lances Rouges. Sa pointe perce les carapaces. ; bloque dtag:bluff :: {defaut} : il lirait ton mensonge sur ton visage avant la fin de ta phrase.
+* prudent | Lui laisser de l'eau, ta part de nourriture, et partir. Vous ne pouvez pas le porter. -> a3_centurion ; aff survie+2 compassion+1 ; flag rhyse_laisse ; rel Rhyse-5 "Tu lui as laissé de l'eau, et tu es parti{|e}."
+* cruel | L'achever, proprement, et prendre la lance. Il ne passera pas la nuit, de toute façon. -> a3_centurion ; aff cruaute+3 survie+1 ; compte meurtre+1 ; flag rhyse_tue ; souvenir Lance Rouge :: Une lance à la hampe peinte en rouge, prise sur le corps de l'Héritier que tu as achevé. Sa pointe perce les carapaces. ; rel Rhyse+0 mort "Achevé par toi sur la chaussée du Rivage." ; rel Nephis-15 rival "Elle t'a vu{|e} achever Rhyse." ; rel Cassie-10
+* audacieux | Lui dire de garder sa lance : il en aura besoin. Et le porter quand même. -> a3_centurion ; aff courage+1 compassion+2 ; flag rhyse_emmene ; flag rhyse_garde_lance ; rel Rhyse+35 allié "L'Héritier des Lances Rouges. Tu l'as porté sur la chaussée, et tu lui as laissé sa lance."
 
 === a3_centurion
 @lieu labyrinthe
 @combat
-@journal Le Centurion de Nacre | Un Démon garde le chemin de la cité.
-?flag:eclaireur :: C'est vous qui le trouvez, Sunny et toi, au détour d'un couloir. Vous reculez sans un bruit, ce qui vous sauve la vie.
-?flag:ecoute_cassie :: Cassie s'arrête net, la veille du jour où vous le croisez. « Il y a quelque chose de blanc », dit-elle. « Quelque chose de blanc qui garde la route. »
-Le dernier couloir avant la Cité Sombre est gardé. La chose qui s'y tient fait trois fois la taille d'un homme. Une carapace blanche comme de la nacre, des bras en forme de lances, et une démarche lente, presque cérémonieuse, de soldat à la parade.
+@journal Le Centurion de Nacre | Un Démon garde la chaussée de la cité.
+?flag:rhyse_attelle :: Rhyse t'a mis la Lance Rouge dans les mains, sans cérémonie. « Elle est à toi. Tu la porteras mieux que moi, maintenant. » Puis il a passé son bras sur tes épaules.
+?flag:rhyse_garde_lance :: Rhyse a regardé sa lance, puis toi, longtemps. « Pourquoi ? » Tu n'as pas répondu. Il l'a serrée contre lui comme une béquille, et il a passé son autre bras sur tes épaules.
+?flag:rhyse_emmene :: Rhyse pèse lourd. Vous le portez à deux, à tour de rôle, sa jambe éclissée qui traîne. Il ne se plaint pas. Il serre les dents si fort que tu les entends grincer.
+?flag:rhyse_ment :: Rhyse t'a regardé{|e} partir avec sa lance. Il a dit : « Tu reviendras ? » Tu as dit oui. Il a hoché la tête, comme on fait semblant de croire. Derrière toi, longtemps, tu as entendu qu'il ne criait pas.
+?flag:rhyse_laisse :: Rhyse a regardé l'eau et la nourriture, puis toi. « Merci », a-t-il dit. Ça ressemblait beaucoup à un adieu. Il a gardé sa lance contre lui, comme on garde un chien.
+?flag:rhyse_tue :: Rhyse n'a pas compris tout de suite. Puis il a compris. Il n'a pas eu le temps d'avoir peur. La lance rouge est dans ta main, maintenant. Elle est légère. Elle ne devrait pas l'être. Personne ne te parle depuis.
+?flag:eclaireur :: C'est vous qui le trouvez, Sunny et toi, en éclaireurs, au détour d'une tour. Vous reculez sans un bruit, ce qui vous sauve la vie.
+?flag:ecoute_cassie :: Cassie s'arrête net, à cent pas des deux tours. « Il est là », dit-elle. « Le blanc. Il nous a déjà vus. »
+La chaussée passe entre deux tours effondrées, comme entre les montants d'une porte. Et entre les tours, sur les dalles noires, il y a des corps. Quatre. Des Héritiers, en uniforme de l'Académie, avec des lances peintes en rouge. Ils sont alignés, côte à côte, comme à la parade. Quelqu'un les a rangés.
+Au milieu, la chose qui les a rangés attend.
+---
+Elle fait trois fois la taille d'un homme. Une carapace blanche comme de la nacre, lisse et irisée, faite de plaques qui s'emboîtent comme une armure ancienne. Deux bras longs, terminés non par des mains mais par des lances, fines, effilées, longues comme des épées. Une tête étroite, sans bouche, avec un seul œil noir au milieu, enchâssé comme une pierre. Elle se tient droite, immobile, les lances croisées devant elle. Puis elle fait un pas. Un seul. Une démarche lente, presque cérémonieuse, de soldat à la parade.
 [[Centurion de Nacre. Démon Déchu.]]
 ?dtag:runes :: Les runes du Sort s'allument au-dessus de lui, et ton Défaut les brouille, comme toujours. Tu ne sais pas ce qu'il est. Tu le comprends au visage de Nephis.
-Un Déchu. Deux rangs au-dessus de tout ce que vous avez affronté. Nephis serre la mâchoire. Sunny calcule. Cassie attend.
-* audacieux | L'affronter de front avec Nephis pendant que les autres le harcèlent. -> a3_centurion_front ; aff courage+2 ; compte affront+1 ; flag centurion_charge ; test aff:courage>=10 / flag:chasse_nephis & aff:courage>=7 sinon a3_mort_centurion ; blessure lance_nacre Flanc percé :: La pointe d'un bras-lance de nacre t'a ouvert le flanc. La plaie se referme mal. ; bloque blessure:mandibule / blessure:epuisement :: Ton corps blessé ou épuisé ne te laisserait pas suivre Nephis dans la charge.
+Un Déchu. Deux rangs au-dessus de tout ce que vous avez affronté. Plus haut que le Hurleur de l'étang, plus haut que tout ce que Garrow vous a montré en vrai. Nephis serre la mâchoire. Sunny calcule. Cassie attend. Et derrière vous, à l'ouest, le ciel commence à s'assombrir : la marée viendra dans deux heures.
+?flag:rhyse_emmene :: Rhyse, contre ton épaule, s'est mis à trembler. « C'est lui », chuchote-t-il. « C'est lui. »
+?blessure:nombre>=2 :: Tu comptes tes blessures. Il y en a trop. Ton corps te dit qu'il n'a pas une charge de plus en lui.
+* audacieux | L'affronter de front avec Nephis pendant que les autres le harcèlent. -> a3_centurion_front ; aff courage+2 ; compte affront+1 ; flag centurion_charge ; test aff:courage>=30 / flag:chasse_nephis & aff:courage>=26 / flag:geste_garrow & aff:courage>=27 sinon a3_mort_centurion ; blessure lance_nacre Flanc percé :: La pointe d'un bras-lance de nacre t'a ouvert le flanc. La plaie se referme mal. ; bloque blessure:mandibule / blessure:epuisement / blessure:mandibule_mere / blessure:morsure_mer :: Ton corps blessé ou épuisé ne te laisserait pas suivre Nephis dans la charge.
+* audacieux | Planter la Lance Rouge dans son œil, pendant que Nephis l'occupe. -> a3_centurion_front ; aff courage+2 ; si flag:rhyse_ment / flag:rhyse_tue / flag:rhyse_attelle ; compte affront+1 ; flag centurion_lance ; test aff:courage>=29 / aff:ruse>=23 sinon a3_mort_centurion
 * audacieux | Bloquer ses bras-lances pendant que Nephis frappe : {capa}. -> a3_centurion_front ; aff courage+1 loyaute+1 ; si famille:garde ; compte affront+1 ; flag centurion_garde ; bloque dtag:fuite & blessure:nombre>=1 :: {defaut} : blessé{|e}, ton corps refuse de rester face à lui. ; blessure bras_engourdi Bras engourdi :: Tu as bloqué un coup de Démon. Ton bras gauche ne sent plus rien jusqu'au coude.
-* rusé | L'aveugler et le désorienter avec {capa}. -> a3_centurion_front ; aff ruse+2 ; si famille:esprit / famille:ombre / famille:element ; flag centurion_esprit ; test aff:ruse>=6 / aff:curiosite>=6 sinon a3_mort_centurion
+* audacieux | Briser un de ses bras-lances avec {capa}, quand il frappera Nephis. -> a3_centurion_front ; aff courage+1 ambition+1 ; si famille:force / famille:mort ; compte affront+1 ; flag centurion_force ; blessure eclats_nacre Éclats de nacre :: Le bras-lance a éclaté sous ton Aspect, et des éclats se sont plantés dans ton visage et ton cou.
+* rusé | L'aveugler et le désorienter avec {capa}. -> a3_centurion_front ; aff ruse+2 ; si famille:esprit / famille:ombre / famille:element / famille:mouvement ; flag centurion_esprit ; test aff:ruse>=22 / aff:curiosite>=27 sinon a3_mort_centurion
 * prudent | Observer sa parade : {capa} te montrera la faille entre ses plaques. -> a3_centurion_front ; aff curiosite+2 ; si famille:perception ; flag centurion_faille
+* prudent | Donner le rythme de l'attaque à tous, d'une seule voix, grâce à {capa}. -> a3_centurion_front ; aff loyaute+2 ; si famille:parole / famille:soin ; compte commande+1 ; flag centurion_voix
 * rusé | L'attirer dans un couloir bas juste avant la marée. Que la mer fasse le travail. -> a3_centurion_piege ; aff ruse+2 ; flag piege_maree
-* cruel | Utiliser Cassie comme appât. Elle ne peut pas courir, mais elle peut attirer son attention. -> a3_centurion_appat ; aff cruaute+3 ; flag sacrifie ; si !statut:Cassie=mort
+* cruel | Utiliser Cassie comme appât. Elle ne peut pas courir, mais elle peut attirer son attention. -> a3_centurion_appat ; aff cruaute+3 ; compte cruaute+1 ; flag sacrifie ; si !statut:Cassie=mort
+* cruel | Laisser Rhyse sur la chaussée. Il ne peut pas courir. Le Centurion l'a déjà épargné une fois ; pas deux. -> a3_centurion_rhyse ; aff cruaute+3 survie+1 ; compte cruaute+1 ; compte trahison+1 ; flag sacrifie ; si flag:rhyse_emmene
 * prudent | Faire un long détour par la côte. Trois jours de plus, mais sans combat. -> a3_centurion_detour ; aff survie+2 ; compte recul+1
 
 === a3_mort_centurion
 @lieu labyrinthe
 @special mort
-Tu charges. Nephis charge avec toi, et pendant une seconde magnifique, vous êtes deux lames qui ne reculent pas.
-Le Centurion de Nacre a vu des milliers de charges magnifiques. Son bras-lance te traverse avant que tu n'atteignes sa garde. Tu as le temps de voir Nephis hurler ton nom, et la flamme blanche qui jaillit de ses mains, trop tard.
+@journal Le Centurion de Nacre | Tu as rejoint les Héritiers sur la chaussée.
+?flag:centurion_charge :: Tu charges. Nephis charge avec toi, et pendant une seconde magnifique, vous êtes deux lames qui ne reculent pas.
+?flag:centurion_lance :: Tu cours vers l'œil noir, la Lance Rouge levée. Nephis frappe son flanc pour l'occuper. Tu sautes.
+?flag:centurion_esprit :: Ton Aspect frappe là où une lame ne peut pas aller. Le Centurion s'arrête au milieu d'un geste. Une seconde. Puis il se secoue, comme un chien qui sort de l'eau, et il se tourne vers l'origine de la gêne. Vers toi.
+Le Centurion de Nacre a vu des milliers de charges magnifiques. Il a eu des siècles pour les voir. Son bras-lance te traverse avant que tu n'atteignes sa garde, au ras du sternum, et ressort dans ton dos. Il ne te frappe pas fort. Il n'a pas besoin.
+---
+Il te soulève, au bout de sa lance, à hauteur de son œil, et il te regarde. Il n'y a rien dans ce regard. Pas de haine, pas de faim. Une évaluation.
+Tu as le temps de voir Nephis hurler ton nom, et la flamme blanche qui jaillit enfin de ses mains, trop tard. Tu as le temps de voir Sunny disparaître dans l'ombre d'une tour. Tu as le temps de sentir que ton Aspect, sous ton sternum, s'éteint comme une lampe dont on coupe la mèche.
+Quand ils reviendront, s'ils reviennent, ils te trouveront aligné{|e} avec les Héritiers, sur les dalles noires, à la parade.
 [[Le Dormeur a péri.]]
 
 === a3_centurion_front
 @lieu labyrinthe
 @journal La chute du Centurion | Vous avez abattu un Démon Déchu.
 ?flag:centurion_charge :: Nephis attaque par la gauche, toi par la droite. Le Centurion pare l'une, puis l'autre, avec une élégance de maître d'armes mort depuis des siècles. Sa riposte t'ouvre le flanc. Tu ne sens rien. Pas encore.
+?flag:centurion_lance :: Nephis frappe son flanc. L'œil noir se tourne vers elle. Tu sautes, la Lance Rouge à deux mains, et la pointe entre dans l'œil comme dans une eau noire. Le Centurion se cabre. Il ne voit plus. Il frappe au hasard, et ses lances fendent les dalles à un pas de toi.
 ?flag:centurion_garde :: Les bras-lances s'abattent sur toi, l'un après l'autre. Ton Aspect les reçoit comme un mur reçoit la grêle, mais chaque coup remonte dans tes os. Au troisième, ton bras gauche cesse de répondre. Tu tiens quand même. Nephis est libre de frapper.
+?flag:centurion_force :: Le bras-lance descend vers Nephis. Ton Aspect le frappe à mi-course, et la nacre éclate comme une vitre. Des éclats te criblent le visage. Le Centurion recule d'un pas, un moignon blanc à la place du bras. Pour la première fois depuis des siècles, il recule.
 ?flag:centurion_esprit :: Ton Aspect frappe là où une lame ne peut pas aller. Le Centurion s'arrête au milieu d'un geste, la tête tournée vers une menace qui n'existe pas. Pour une créature qui a passé des siècles à parer, c'est une éternité.
 ?flag:centurion_faille :: Tu le regardes parer trois fois, et à la troisième, ton Aspect te la montre : une plaque, sous l'aisselle droite, qui ne se referme jamais complètement. Tu cries l'endroit à Nephis.
-Puis Sunny fait quelque chose que tu ne comprends pas : il disparaît dans l'ombre d'un mur et réapparaît derrière la créature. Une seconde de distraction. Nephis la prend. Son épée s'illumine d'une flamme blanche et s'enfonce entre deux plaques de nacre.
-Tu frappes au même endroit. Le Démon s'effondre dans un fracas de porcelaine brisée.
+?flag:centurion_voix :: Ta voix porte, et ton Aspect avec elle. « Maintenant. » Et vous frappez ensemble, Nephis, Sunny et toi, de trois côtés à la fois, comme un seul corps. Le Centurion ne sait plus quelle lance parer.
+?flag:rhyse_garde_lance :: Rhyse, assis contre une borne, sa jambe tendue devant lui, lance sa Lance Rouge au moment exact où le Centurion se retourne. Elle s'enfonce dans sa cuisse de nacre. Il chancelle.
+Puis Sunny fait quelque chose que tu ne comprends pas : il disparaît dans l'ombre d'une tour et réapparaît derrière la créature, sans avoir traversé l'espace entre les deux. Une seconde de distraction. Nephis la prend. Son épée s'illumine d'une flamme blanche, aveuglante, qui ne brûle pas mais qui fait mal aux yeux, et elle s'enfonce entre deux plaques de nacre.
+Tu frappes au même endroit, de tout ce qui te reste. Le Démon s'effondre dans un fracas de porcelaine brisée, sur les dalles, à côté des Héritiers qu'il avait rangés.
 [[Vous avez tué un Démon Déchu : Centurion de Nacre.]]
 [[Tu as reçu des éclats d'âme.]]
-* audacieux | Continuer vers la Cité Sombre. -> a3_cite ; eclat Éclats de Centurion :: Des fragments d'une âme ancienne et disciplinée. ; rel Nephis+15 allié "Vous avez abattu un Déchu côte à côte." ; flag exploit_reves
+---
+Quelque chose entre en toi. Une chaleur, d'abord, puis une force, comme si on avait versé dans tes veines un peu de ce que le Centurion avait été : sa patience, sa discipline, ses siècles. Ton Aspect s'étire, grandit d'un cran. Tu le sens plus lourd, plus vrai.
+Nephis se tient au-dessus des débris, la poitrine haletante, l'épée encore brûlante. Elle te regarde. Pour la première fois, elle sourit. Pas beaucoup. Un coin de la bouche. Mais tu l'as vu.
+?flag:rhyse_emmene :: Rhyse, contre sa borne, regarde le Démon mort, puis les corps de ses cousins, alignés. Il pleure, sans bruit, comme les gens qui n'ont pas l'habitude.
+* audacieux | Continuer vers la Cité Sombre, avant la marée. -> a3_cite ; eclat Éclats de Centurion :: Des fragments d'une âme ancienne et disciplinée. ; rel Nephis+15 allié "Vous avez abattu un Déchu côte à côte." ; flag exploit_reves ; flag centurion_mort_avance
+* compatissant | Aligner les Héritiers proprement, et leur fermer les yeux, avant de partir. -> a3_cite ; aff compassion+1 loyaute+1 ; eclat Éclats de Centurion :: Des fragments d'une âme ancienne et disciplinée. ; rel Nephis+15 allié "Vous avez abattu un Déchu côte à côte." ; flag exploit_reves ; flag centurion_heritiers ; rel Rhyse+10
 
 === a3_centurion_piege
 @lieu labyrinthe
 @journal Le piège de la marée | La mer noire a emporté le Centurion.
-Tu passes la journée à préparer le piège, et la soirée à te demander si tu es génial{|e} ou suicidaire.
-Au crépuscule, tu te montres. Le Centurion te poursuit dans un couloir bas, si étroit qu'il doit s'y courber. Tu cours. Il te suit. Derrière vous, la mer noire arrive.
-Tu atteins la corde que Sunny a tendue au dernier moment. Le Centurion, lui, se retourne vers l'eau qui monte, comme s'il comprenait enfin. Puis la mer le recouvre, et quelque chose de bien plus grand que lui, dans l'eau, s'occupe du reste.
+?flag:rhyse_emmene :: Rhyse avait dit : il n'aime pas l'eau. Tu as bâti tout ton plan sur ces quatre mots.
+Tu passes la journée à préparer le piège, et la soirée à te demander si tu es génial{|e} ou suicidaire. Sunny repère le couloir : bas, étroit, en cul-de-sac, du côté de la mer. Nephis tend la corde, faite de toutes vos ceintures et de lanières de cuir prises aux Héritiers morts. Cassie écoute la mer, et elle dit l'heure exacte où l'eau arrivera.
+Au crépuscule, tu te montres sur la chaussée. Tu cries. Tu jettes une pierre sur sa carapace.
+---
+Le Centurion tourne la tête. Il te regarde. Il ne se presse pas. Il descend de la chaussée, d'un pas lent, cérémonieux, et il te suit.
+Tu cours. Il te suit dans le couloir bas, si étroit qu'il doit s'y courber, ses lances raclant les murs. Tu cours. Derrière vous, la mer noire arrive, à pas d'homme, sans un bruit.
+Tu atteins la corde au bout du couloir. Tu grimpes. Sous toi, une lance frappe la paroi à l'endroit exact où était ton pied.
+Le Centurion, lui, se retourne vers l'eau qui monte, comme s'il comprenait enfin. Il essaie de sortir à reculons. Le couloir est trop étroit. La mer le recouvre jusqu'aux genoux, puis jusqu'à la taille, et quelque chose de bien plus grand que lui, dans l'eau, s'occupe du reste. Tu entends la nacre craquer, longtemps, comme une vaisselle qu'on écrase.
 [[Le Centurion de Nacre a été emporté par la mer sombre.]]
-* rusé | Continuer vers la Cité Sombre. -> a3_cite ; rel Sunny+10 "Il a tenu la corde au bon moment." ; rel Nephis+10 "Elle respecte un plan qui fonctionne."
+* rusé | Continuer vers la Cité Sombre. -> a3_cite ; rel Sunny+10 "Il a tenu la corde au bon moment." ; rel Nephis+10 "Elle respecte un plan qui fonctionne." ; flag centurion_noye
 
 === a3_centurion_appat
 @lieu labyrinthe
 @journal L'appât | Tu as utilisé Cassie comme appât.
-Tu présentes le plan avec des mots raisonnables. Nephis refuse. Sunny te regarde comme on regarde un serpent. Cassie, elle, dit oui, très doucement, avant que les autres ne puissent l'en empêcher. « Je savais que quelqu'un le proposerait », dit-elle. « Je ne savais pas que ce serait toi. »
-Le plan fonctionne. Le Centurion fond sur la silhouette immobile au milieu du couloir, et pendant qu'il frappe, vous frappez. Il meurt. Cassie aussi.
+Tu présentes le plan avec des mots raisonnables. Une personne au milieu de la chaussée, immobile. Le Centurion la regardera. Pendant qu'il frappe, trois lames de trois côtés. C'est logique. C'est efficace. C'est la seule façon.
+Nephis refuse. Sunny te regarde comme on regarde un serpent. Cassie, elle, dit oui, très doucement, avant que les autres ne puissent l'en empêcher. « Je savais que quelqu'un le proposerait », dit-elle. « Je ne savais pas que ce serait toi. »
+?flag:ecoute_sang :: Elle sourit. « J'ai vu à qui était le sang. Je ne voulais pas te le dire. »
+---
+Elle marche jusqu'au milieu de la chaussée, entre les deux tours, avec son bâton, en tâtant les dalles. Elle s'arrête à côté des Héritiers morts. Elle se tourne vers le Centurion. Elle attend.
+Le plan fonctionne. Le Centurion fond sur la silhouette immobile, et pendant qu'il frappe, vous frappez. Nephis hurle en frappant, un cri sans mots que tu ne lui connaissais pas. Le Démon meurt.
+Cassie aussi.
 ?!flag:ecoute_cassie :: Elle ne crie pas. Elle avait vu ça aussi, sans doute.
-Nephis ne t'adresse plus la parole. Sunny non plus. Le reste de la route se fait en silence.
+?flag:ecoute_cassie :: Elle ne crie pas. Elle t'avait dit qu'elle te voyait toujours au moment de choisir. Elle savait lequel.
+---
+Nephis s'agenouille près d'elle et ne bouge plus. Longtemps. Puis elle se relève, et elle te regarde, et tu comprends que quelque chose s'est fermé, pour toujours, derrière ses yeux gris.
+Personne ne t'adresse plus la parole. Le reste de la route se fait en silence.
 [[Vous avez tué un Démon Déchu : Centurion de Nacre.]]
 [[Le Sort a pris note de la manière.]]
 * cruel | Continuer vers la Cité Sombre. -> a3_cite ; rel Cassie+0 mort "Sacrifiée comme appât face au Centurion de Nacre." ; rel Nephis-40 ennemi "Elle ne te pardonnera jamais Cassie." ; rel Sunny-30 ennemi "Il ne te tourne plus jamais le dos." ; div Cassie est morte sur le Rivage Oublié, sacrifiée comme appât. ; flag mort_compagnon ; eclat Éclats de Centurion :: Des fragments d'une âme ancienne et disciplinée.
+
+=== a3_centurion_rhyse
+@lieu labyrinthe
+@journal L'appât | Tu as laissé Rhyse sur la chaussée.
+Tu ne demandes pas. Tu poses Rhyse contre une borne, au milieu de la chaussée, à vingt pas du Centurion. Tu lui dis que tu vas chercher de l'eau. Il te croit, une seconde. Puis il voit les autres reculer vers les tours, et il comprend.
+Il ne supplie pas. Il crie ton nom, une fois, avec une haine si pure qu'elle ressemble à de l'admiration. Puis il attrape sa lance, il se met debout sur une jambe, et il attend le Centurion en face, comme un Héritier des Lances Rouges.
+---
+Le Démon le regarde. Il s'avance. Il frappe. Rhyse pare le premier coup, ce qui est impossible. Le deuxième le traverse.
+Pendant qu'il frappe, vous frappez. Nephis, toi, Sunny. Elle frappe en silence, sans la flamme blanche, avec une rage froide. Le Centurion tombe à côté de Rhyse, et des Héritiers qu'il avait rangés.
+[[Vous avez tué un Démon Déchu : Centurion de Nacre.]]
+[[Le Sort a pris note de la manière.]]
+Nephis ne dit rien. Elle aligne Rhyse avec ses cousins, sur les dalles noires. Elle lui ferme les yeux. Puis elle passe devant toi sans te regarder. Cassie ne te tient plus l'épaule. Elle tient celle de Sunny.
+* cruel | Continuer vers la Cité Sombre. -> a3_cite ; rel Rhyse+0 mort "Laissé comme appât au Centurion de Nacre." ; rel Nephis-25 ennemi "Elle t'a vu{|e} laisser Rhyse au Centurion." ; rel Cassie-20 "Elle a entendu Rhyse crier ton nom." ; rel Sunny-10 ; div Rhyse est mort sur la chaussée du Rivage, laissé comme appât. ; flag mort_compagnon ; flag rhyse_appat ; eclat Éclats de Centurion :: Des fragments d'une âme ancienne et disciplinée.
 
 === a3_centurion_detour
 @lieu mer_sombre
 @journal Le détour | Trois jours de plus par la côte.
 Le détour par la côte coûte trois jours, deux nuits sans point haut, et beaucoup de choses que vous préférez ne pas raconter.
-La deuxième nuit, la mer monte plus vite que prévu. Vous vous en sortez sur un rocher à peine assez grand pour quatre. Quelque chose arrache la manche de Sunny. Quelque chose d'autre emporte le sac de vivres.
+La côte est une bande de sable noir, étroite, entre le corail et la mer. Le sable est tiède. Il bouge, parfois, sous les pieds, comme si quelque chose dormait dessous. Vous marchez en file, sans parler, en gardant la mer à main gauche.
+La deuxième nuit, la mer monte plus vite que prévu. Vous vous en sortez sur un rocher à peine assez grand pour quatre, serrés, debout, toute la nuit, pendant que l'eau noire lèche vos chevilles. Quelque chose arrache la manche de Sunny. Quelque chose d'autre emporte le sac de vivres.
+?flag:rhyse_emmene :: Le rocher est assez grand pour quatre. Vous êtes cinq. Rhyse le dit avant tout le monde. Il dit : « Je sais nager. » Il ne sait pas nager avec une jambe brisée. Au matin, il n'est plus là, et personne ne l'a entendu partir. Sa lance est restée sur le rocher.
+---
 Vous arrivez devant la Cité Sombre affamés, épuisés, vivants. Nephis ne dit rien, mais quand vous franchissez la première porte en ruine, elle te tape une fois sur l'épaule. Un seul coup. Comme on valide un compte.
-* prudent | Entrer dans la Cité Sombre. -> a3_cite ; rel Nephis+5 ; rel Cassie+10 "Personne n'est mort. Elle te l'a fait remarquer."
+* prudent | Entrer dans la Cité Sombre. -> a3_cite ; rel Nephis+5 ; rel Cassie+10 "Personne n'est mort par ta main. Elle te l'a fait remarquer." ; flag detour_fait
 
 === a3_cite
 @lieu cite_sombre
