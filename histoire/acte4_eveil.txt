@@ -622,109 +622,304 @@ Le gouvernement annonce l'évacuation de millions de civils vers le Nord, et ré
 * compatissant | Passer une dernière soirée avec les tiens avant de partir. -> ~eveil*2>a4_sud_arrivee ; aff loyaute+1 compassion+1 ; flag sud_adieux
 * prudent | Partir, parce qu'on ne te laisse pas le choix. -> ~eveil*2>a4_sud_arrivee ; aff survie+1 ; flag sud_requis
 
+# ---------------------------------------------------------------------
+# 3. LE QUADRANT SUD
+# ---------------------------------------------------------------------
+
 === a4_sud_arrivee
 @lieu sud_port
 @effets decouvre sud_port
 @journal Le Quadrant Sud | Tu es arrivé{|e} en Antarctique.
-Le navire de transport te dépose dans un port de glace et de grues rouillées, sous un ciel blanc qui ne connaît pas la nuit à cette saison. Le vent coupe comme une lame. La neige n'est pas blanche : elle est grise de cendres, et parfois rose.
-Le port est une fourmilière. Des milliers de civils attendent les navires d'évacuation, entassés dans des hangars, emmitouflés dans des couvertures militaires. Des Éveillés de tous les Clans passent entre eux sans les voir.
-?flag:faction_valor :: Les chevaliers de Valor tiennent le secteur Est du port, impeccables, glacés. Dame Isolde te confie une escouade de six Éveillés. Ton premier commandement.
-?flag:faction_song :: Le Clan Song a installé un quartier général chauffé dans l'ancien bâtiment de la capitainerie. Le Sénéchal y est arrivé avant toi. Il a déjà un sourire pour l'occasion.
-?flag:faction_gouv :: Brok te retrouve sur le quai, une cigarette éteinte entre deux doigts qui lui restent. « Bienvenue en enfer », dit-il. « Il fait juste un peu plus froid que prévu. »
+?flag:sud_volontaire :: Tu as pris le premier navire, un vieux transport de troupes qui sentait le gasoil et le vomi. Neuf jours de mer, dans une cale pleine d'Éveillés qui ne se parlaient pas.
+?flag:sud_adieux :: Tu as passé la dernière soirée avec les tiens. On n'a pas parlé du Sud. On a parlé de tout le reste. En partant, tu as laissé la porte ouverte derrière toi, pour ne pas entendre le bruit qu'elle ferait en se fermant.
+?flag:sud_requis :: Une lettre, un tampon, un numéro de quai. On ne t'a pas demandé ton avis. Personne n'a demandé l'avis de personne.
+Le navire de transport te dépose dans un port de glace et de grues rouillées, sous un ciel blanc qui ne connaît pas la nuit à cette saison. Le soleil tourne autour de l'horizon sans jamais se coucher, pâle comme une lampe derrière un drap. Le vent coupe comme une lame. La neige n'est pas blanche : elle est grise de cendres, et parfois rose.
+?dtag:froid :: Le froid entre en toi dès la passerelle. Ton Défaut le reconnaît comme un vieil ennemi. Tes doigts ralentissent. Tes pensées aussi. Tu sais déjà que ce pays-là te tuera plus sûrement que ses monstres.
+---
+Le port est une fourmilière. Des milliers de civils attendent les navires d'évacuation, entassés dans des hangars, emmitouflés dans des couvertures militaires grises. Des familles assises sur leurs valises. Des enfants qui ne pleurent plus. Des vieux qui regardent la mer. Une file d'attente de trois kilomètres serpente entre les conteneurs, jusqu'à un guichet où un seul fonctionnaire distribue des tickets numérotés.
+Des Éveillés de tous les Clans passent entre eux sans les voir.
+?flag:faction_valor :: Les chevaliers de Valor tiennent le secteur Est du port, impeccables, glacés, leurs armures claires couvertes de givre. Dame Isolde te confie une escouade de six Éveillés. Ton premier commandement. « Ramène-les », dit-elle. « Tous. Le Clan compte. »
+?flag:faction_song :: Le Clan Song a installé un quartier général chauffé dans l'ancien bâtiment de la capitainerie, avec des tapis, des radiateurs et un buffet. Le Sénéchal y est arrivé avant toi. Il a déjà un sourire pour l'occasion.
+?flag:faction_gouv :: Brok te retrouve sur le quai, une cigarette éteinte entre deux doigts qui lui restent. « Bienvenue en enfer », dit-il. « Il fait juste un peu plus froid que prévu. » Maud tricote un bonnet. Pim prend des photos. Jarre regarde l'horizon et ne dit rien.
 ?flag:faction_nephis :: Nephis n'appartient à aucune armée. Elle va trouver le commandant du port et lui propose ses services, sans grade, sans solde. Il accepte en trente secondes. Personne ne refuse Étoile Changeante.
-Au-delà du port, une route traverse le glacier vers l'intérieur des terres : la Route des Glaces, par laquelle arrivent encore les convois de réfugiés. Chaque jour, il en arrive moins.
-* audacieux | Te porter volontaire pour escorter les convois sur la Route des Glaces. -> a4_sud_route ; aff courage+2 compassion+1
-* prudent | Tenir le port et organiser l'embarquement des civils. -> a4_sud_port ; aff loyaute+1 compassion+1
-* rusé | Rejoindre les éclaireurs pour comprendre d'où viennent les Portes. -> a4_sud_eclaireur ; aff curiosite+2
+Au-delà du port, une route traverse le glacier vers l'intérieur des terres : la Route des Glaces, par laquelle arrivent encore les convois de réfugiés. Chaque jour, il en arrive moins. Hier, un convoi entier n'est pas arrivé du tout.
+On te demande où tu veux servir. On ne te laisse pas beaucoup de temps pour répondre.
+* audacieux | Te porter volontaire pour escorter les convois sur la Route des Glaces. -> a4_sud_route ; aff courage+2 compassion+1 ; flag sud_choix_route
+* prudent | Tenir le port et organiser l'embarquement des civils. -> a4_sud_port ; aff loyaute+1 compassion+1 ; flag sud_choix_port
+* rusé | Rejoindre les éclaireurs pour comprendre d'où viennent les Portes. -> a4_sud_eclaireur ; aff curiosite+2 ; flag sud_choix_eclaireur ; bloque dtag:froid :: {defaut} : là où vont les éclaireurs, ton corps gèlerait avant le premier soir.
+
+# --- La Route des Glaces ---
 
 === a4_sud_route
 @lieu sud_route
-@effets decouvre sud_route
-@journal La Route des Glaces | Tu as escorté un convoi de réfugiés.
-La Route des Glaces est une cicatrice droite à travers le glacier, jalonnée de véhicules abandonnés. Ton convoi compte trente camions, deux mille civils, et onze Éveillés pour les protéger.
-La première attaque vient le deuxième jour : des créatures de glace qui jaillissent de la neige comme des poissons d'un lac.
-[[Rôdeur des Glaces. Monstre Éveillé.]]
-Tu te bats. Tout le monde se bat. Le convoi passe. Le troisième jour, le moteur du dernier camion lâche. À l'intérieur, quarante personnes. Derrière, la tempête approche, et dans la tempête, quelque chose de beaucoup plus gros.
-* compatissant | Rester avec le dernier camion et le défendre jusqu'à ce qu'on le répare. -> a4_sud_dernier_camion ; aff compassion+2 courage+2 ; test aff:courage>=12 / aff:compassion>=14 / flag:exploit_monde sinon a4_sud_perte
-* prudent | Transférer les quarante personnes dans les autres camions, déjà surchargés. -> ~sud>a4_sud_falaise ; aff survie+1 loyaute+1 ; flag transfert
-* cruel | Abandonner le camion. Le convoi entier compte plus que quarante personnes. -> ~sud>a4_sud_falaise ; aff survie+2 cruaute+2 ; flag camion_abandonne ; div Tu as abandonné quarante réfugiés sur la Route des Glaces.
-
-=== a4_sud_port
-@lieu sud_port
-@journal Le port | Tu as tenu le port et organisé l'embarquement.
-Tu passes une semaine à faire ce que personne ne veut faire : des listes. Qui embarque, qui attend, qui passe en premier. Les enfants, les blessés, les vieillards. Les gens te supplient, t'insultent, t'offrent de l'argent.
-?flag:faction_song :: Le Sénéchal te fait parvenir une liste de « priorités » : des familles qui, comme par hasard, ont toutes des liens avec le Clan Song.
-?flag:faction_valor :: Dame Isolde t'ordonne de faire passer en priorité les familles des vassaux de Valor.
-?flag:faction_gouv / flag:faction_nephis :: Personne ne te donne de liste. Personne ne t'aide non plus. Tu décides seul{|e}, et chaque décision pèse.
-Le septième jour, un navire de moins arrive. Il reste six cents places et deux mille personnes sur le quai.
-* compatissant | Suivre ta propre liste : les plus vulnérables d'abord, sans exception. -> ~sud>a4_sud_falaise ; aff compassion+2 loyaute+1 ; flag liste_juste
-* cruel | Suivre la liste de ta faction. Les ordres sont les ordres. -> ~sud>a4_sud_falaise ; aff ambition+2 cruaute+1 ; flag liste_faction ; si flag:faction_valor / flag:faction_song
-* rusé | Truquer les listes pour satisfaire ta faction sur le papier, tout en faisant passer les plus faibles. -> ~sud>a4_sud_falaise ; aff ruse+3 compassion+1 ; flag liste_truquee ; compte mensonge+1
-
-=== a4_sud_eclaireur
-@lieu sud_route
 @combat
 @effets decouvre sud_route
-@journal Les éclaireurs | Tu es allé{|e} voir d'où viennent les Portes.
-Les éclaireurs sont une poignée d'Éveillés silencieux qui partent vers l'intérieur des terres quand tout le monde fuit vers la côte. On t'accepte parce que tu sais te taire, et parce qu'il en meurt un par semaine.
-Ce que tu vois au cœur du Quadrant Sud ne figure dans aucun rapport officiel. Les Portes ne s'ouvrent pas au hasard. Elles s'ouvrent en ligne, l'une après l'autre, comme les maillons d'une chaîne qu'on tirerait depuis l'autre côté.
-?flag:secret_porte / flag:fin_veilleur :: Et dans la lumière de l'une d'elles, tu revois la forme enchaînée des Périphéries. Ou une autre exactement pareille. Elle ne pousse pas pour entrer. Elle fuit.
-Au retour, ton groupe tombe sur une créature qui garde un col entre deux glaciers.
-[[Gardien Givré. Tyran Corrompu.]]
-Un Tyran. Corrompu. Trois rangs au-dessus de tout ce qu'un Éveillé devrait affronter.
-* prudent | Contourner le col, même si cela prend des jours. -> ~sud>a4_sud_falaise ; aff survie+2 ; flag rapport_chaine ; compte recul+1 ; bloque dtag:froid :: {defaut} : des jours de plus dans ce froid te figeraient en route.
-* prudent | Ouvrir un passage à travers le glacier avec {capa}, loin de son regard. -> ~sud>a4_sud_falaise ; aff curiosite+1 survie+1 ; si famille:mouvement / famille:element / famille:perception ; flag rapport_chaine ; flag col_contourne_aspect ; blessure engelures Engelures :: Tes doigts ont gelé dans la glace du passage. Deux ongles sont tombés. ; bloque dtag:froid :: {defaut} : le froid du glacier te ralentirait jusqu'à te figer.
-* rusé | L'attirer vers un faux groupe créé par {capa}, pendant que le vrai passe. -> ~sud>a4_sud_falaise ; aff ruse+2 ; si famille:esprit / famille:ombre ; flag rapport_chaine ; test aff:ruse>=10 / aff:curiosite>=10 sinon a4_sud_eclaireur_blesse
-* audacieux | Tenir le col face à lui avec {capa}, le temps que tout le groupe passe. -> a4_sud_eclaireur_blesse ; aff courage+2 loyaute+2 ; si famille:garde ; compte affront+1 ; flag rapport_chaine ; flag col_tenu
-* audacieux | L'attirer pour que les autres passent. -> ~sud>a4_sud_falaise ; aff courage+3 loyaute+1 ; compte affront+1 ; test aff:courage>=15 / aff:survie>=15 / flag:exploit_monde sinon a4_sud_mort_tyran ; flag rapport_chaine
+@journal La Route des Glaces | Tu as escorté un convoi de réfugiés.
+La Route des Glaces est une cicatrice droite à travers le glacier, une piste de neige tassée balisée de piquets rouges, jalonnée de véhicules abandonnés : des voitures, des bus, un camion de pompiers renversé, une ambulance dont la porte arrière bat au vent. Ton convoi compte trente camions, deux mille civils, et onze Éveillés pour les protéger.
+On roule à vingt à l'heure. On ne dort pas. On mange dans les cabines, des rations froides. Les civils, à l'arrière, sous les bâches, ne font aucun bruit, comme s'ils avaient peur d'être entendus.
+---
+La première attaque vient le deuxième jour, en plein midi, sous le soleil pâle. Des créatures de glace qui jaillissent de la neige comme des poissons d'un lac. Longues, plates, translucides, avec des mâchoires qui s'ouvrent en quatre comme des fleurs, et des dizaines de pattes fines comme des aiguilles. Elles visent les bâches. Elles visent la chaleur.
+[[Rôdeurs des Glaces. Monstres Éveillés.]]
+Un camion se couche sur le flanc. Des gens tombent dans la neige. Les Rôdeurs les entourent.
+?flag:faction_valor :: Ton escouade de six attend tes ordres. Ils ne bougeront pas sans toi.
+?blessure:nombre>=1 :: Tes blessures se raidissent dans le froid. Tu vas devoir te battre avec un corps qui n'a pas fini de guérir.
+* audacieux | Sauter de la cabine et te jeter entre les Rôdeurs et les gens tombés. -> a4_sud_camion ; aff courage+2 compassion+1 ; compte affront+1 ; flag route_saut ; test aff:courage>=40 / aff:compassion>=42 sinon a4_sud_route_blesse
+* audacieux | Les briser contre la glace avec {capa}. -> a4_sud_camion ; aff courage+1 ; si famille:force / famille:element / famille:mort ; flag route_capa_force
+* prudent | Faire un mur de {capa} autour du camion couché. -> a4_sud_camion ; aff loyaute+2 ; si famille:garde / famille:soin ; flag route_capa_garde
+* rusé | Les attirer loin des camions avec {capa}, sur la glace fine du lac. -> a4_sud_camion ; aff ruse+2 ; si famille:ombre / famille:mouvement / famille:esprit ; flag route_capa_leurre
+* prudent | Voir sous la neige avec {capa}, et crier où ils vont jaillir. -> a4_sud_camion ; aff curiosite+1 loyaute+1 ; si famille:perception / famille:parole ; compte commande+1 ; flag route_capa_lu
+* prudent | Ordonner à ton escouade de former un cercle autour des gens tombés. -> a4_sud_camion ; aff loyaute+2 ; si flag:faction_valor ; compte commande+1 ; flag route_escouade ; test aff:loyaute>=31 / aff:courage>=40 sinon a4_sud_route_blesse
+* cruel | Faire redémarrer ton camion, et laisser le camion couché. Le convoi doit avancer. -> a4_sud_camion ; aff survie+2 cruaute+2 ; compte recul+1 ; flag route_laisse ; div Tu as laissé un camion couché aux Rôdeurs des Glaces.
 
-=== a4_sud_mort_tyran
+=== a4_sud_route_blesse
 @lieu sud_route
-@special mort
-Tu l'attires. C'est le plan, et le plan marche : les autres passent.
-Toi, tu ne passes pas. Le Gardien Givré te rattrape au bord d'une crevasse, et la dernière chose que tu sens, c'est un froid qui n'a rien à voir avec la neige.
-Les éclaireurs rapporteront ton nom. Il finira sur un mur, quelque part, avec beaucoup d'autres.
-[[L'Éveillé{|e} a péri.]]
+@effets blessure gel_rodeur Morsure de glace :: Un Rôdeur t'a mordu{|e} au bras. La morsure ne saigne pas : elle gèle. La chair autour est blanche et morte.
+@journal La morsure de glace | Un Rôdeur t'a eu{|e}.
+?flag:route_saut :: Tu sautes. Tu frappes. Un Rôdeur tombe. Le deuxième jaillit de la neige sous tes pieds, et sa mâchoire en fleur se referme sur ton avant-bras.
+?flag:route_escouade :: Tu cries l'ordre. Ton escouade hésite une seconde, une seconde de trop. Le cercle se forme mal, et un Rôdeur passe par le trou, droit sur toi.
+La morsure ne fait pas mal. C'est ça le pire. Elle gèle. Tu vois la peau de ton bras blanchir, devenir transparente, comme du verre dépoli, et le froid remonte vers ton coude.
+Quelqu'un frappe la bête à coups de crosse. Quelqu'un d'autre te frotte le bras avec de la neige, en hurlant que c'est ce qu'il faut faire. Ce n'est pas ce qu'il faut faire. Ça marche quand même, un peu.
+---
+Le convoi repart. On a perdu le camion couché, et huit personnes. Tu es assis{|e} dans une cabine, le bras enveloppé dans une couverture, et une vieille femme te tient la main sans rien dire. Ses mains sont chaudes. Les tiennes ne le sont plus.
+?flag:faction_valor & flag:route_escouade :: Un de tes six ne remonte pas dans le camion. Un garçon de Valor, vingt ans, qui s'appelait Alain. Ton premier commandement. Ton premier mort.
+* prudent | Tenir jusqu'au bout de la route. -> a4_sud_camion ; aff survie+1 ; flag route_blesse
+
+=== a4_sud_camion
+@lieu sud_route
+@journal Le dernier camion | Quarante personnes, et la tempête.
+?flag:route_saut & !flag:route_blesse :: Tu as sauté de la cabine et tu t'es jeté{|e} au milieu. Tu as frappé jusqu'à ce que plus rien ne jaillisse de la neige. Les gens tombés se sont relevés, un par un, et tu les as poussés sous les bâches.
+?flag:route_capa_force :: Ton Aspect a frappé la glace, et la glace s'est fendue sous les Rôdeurs, et ils ont disparu dedans. Le convoi est reparti sans un mort.
+?flag:route_capa_garde :: Ton Aspect a tenu autour du camion couché pendant que les autres Éveillés le redressaient. Les Rôdeurs ont tourné autour, les mâchoires ouvertes, sans jamais passer.
+?flag:route_capa_leurre :: Tu les as attirés sur le lac gelé, au bord de la route. La glace y était fine. Elle a cédé sous eux. Toi, tu étais déjà de l'autre côté.
+?flag:route_capa_lu :: « Trois mètres à gauche ! Sous le bus ! Maintenant ! » Tu as crié tout le combat. Les Éveillés ont frappé là où tu disais. Pas un Rôdeur n'a atteint les bâches.
+?flag:route_escouade & !flag:route_blesse :: Ton escouade a formé le cercle, épaule contre épaule, lances dehors, exactement comme tu l'avais dit. Six chevaliers de Valor, et toi au milieu. Les Rôdeurs se sont brisés dessus. Le soir, au bivouac, ils t'ont appelé{|e} « chef ». Pas par moquerie.
+?flag:route_laisse :: Ton camion est reparti. Dans le rétroviseur, le camion couché, les gens dans la neige, et les Rôdeurs. Tu as regardé la route devant. Toute la journée.
+Le troisième jour, la tempête se lève. Un mur blanc, à l'horizon, qui avance plus vite que le convoi. Le vent hurle à travers les bâches. On ne voit plus le camion de devant.
+Et le moteur du dernier camion lâche.
+---
+À l'intérieur, quarante personnes. Des familles. Un bébé. Le mécanicien du convoi dit qu'il lui faut vingt minutes. Peut-être trente. Le chef du convoi, un capitaine de l'armée au visage gelé, dit que le convoi ne peut pas attendre trente minutes. Il a raison.
+Et dans la tempête, derrière, quelque chose de beaucoup plus gros que les Rôdeurs. Tu ne le vois pas. Tu sens le sol trembler sous la neige, à intervalles réguliers, comme un pas, ou comme une respiration.
+?dtag:froid :: Tu as déjà froid jusqu'aux os. Trente minutes dans cette tempête, et tu ne bougeras plus. Tu le sais.
+* compatissant | Rester avec le dernier camion et le défendre jusqu'à ce qu'on le répare. -> a4_sud_dernier_camion ; aff compassion+2 courage+2 ; flag camion_reste ; test aff:courage>=41 / aff:compassion>=43 / flag:exploit_monde sinon a4_sud_perte ; bloque dtag:froid :: {defaut} : trente minutes dans cette tempête, et tu ne bougerais plus.
+* prudent | Transférer les quarante personnes dans les autres camions, déjà surchargés. -> ~sud*2>a4_sud_falaise ; aff survie+1 loyaute+1 ; flag transfert
+* audacieux | Remorquer le camion avec {capa}, ou le pousser s'il le faut, jusqu'au bout de la tempête. -> a4_sud_dernier_camion ; aff courage+2 loyaute+1 ; si famille:force / famille:mouvement / famille:element ; flag camion_remorque ; blessure epaules_camion Épaules brisées de fatigue :: Tu as tiré un camion dans la tempête pendant une heure. Tes épaules ne se lèvent plus au-dessus de la poitrine.
+* cruel | Abandonner le camion. Le convoi entier compte plus que quarante personnes. -> ~sud*2>a4_sud_falaise ; aff survie+2 cruaute+2 ; flag camion_abandonne ; div Tu as abandonné quarante réfugiés sur la Route des Glaces.
 
 === a4_sud_perte
 @lieu sud_route
+@effets blessure doigts_geles Doigts gelés :: Deux doigts de ta main gauche ont gelé dans la tempête. On les a coupés au port. Ta main ne se ferme plus tout à fait.
 @journal Le dernier camion | Tu n'as pas pu sauver tout le monde.
-Tu tiens. Longtemps. Plus longtemps que tu ne l'aurais cru possible. Mais la chose dans la tempête est plus grande que ta volonté, et le camion n'est pas réparé à temps.
-Tu sauves ceux que tu peux porter. Une dizaine. Les autres, tu les entends encore quand tu fermes les yeux.
-Le convoi atteint le port. Personne ne te reproche rien. Ils ont vu ce que tu as essayé de faire.
-* prudent | Continuer. -> ~sud>a4_sud_falaise ; flag mort_convoi ; div Trente réfugiés sont morts sur la Route des Glaces malgré tes efforts.
+Tu tiens. Longtemps. Plus longtemps que tu ne l'aurais cru possible. La chose de la tempête sort du blanc : un serpent de glace, long comme le convoi entier, avec une tête de la taille du camion. Tu la frappes, et tu la frappes encore, et elle recule, et elle revient.
+Mais elle est plus grande que ta volonté, et le camion n'est pas réparé à temps. À la vingt-sixième minute, elle passe. Elle prend le camion par l'arrière, comme on prend une proie, et elle l'emporte dans le blanc.
+---
+Tu sauves ceux que tu peux porter. Ceux qui ont sauté. Une dizaine. Un homme avec une petite fille dans les bras. Une adolescente qui te mord la main pour que tu la lâches, parce que sa mère est restée dedans. Tu ne la lâches pas.
+Les autres, tu les entends encore quand tu fermes les yeux.
+Le convoi atteint le port deux jours plus tard. Personne ne te reproche rien. Ils ont vu ce que tu as essayé de faire. L'adolescente ne te regarde pas. Elle ne te regardera jamais.
+* prudent | Continuer. -> ~sud*2>a4_sud_falaise ; flag mort_convoi ; div Trente réfugiés sont morts sur la Route des Glaces malgré tes efforts.
 
 === a4_sud_dernier_camion
 @lieu sud_route
 @journal Quarante vies | Tu as défendu le dernier camion jusqu'au bout.
-Tu restes. Avec toi, deux Éveillés qui ont décidé que tu étais soit héroïque soit stupide, et qu'ils voulaient voir lequel.
-La tempête arrive. La chose dans la tempête aussi : un serpent de glace long comme le convoi entier. Tu ne le tues pas. Tu n'as pas besoin de le tuer. Tu le retiens, coup après coup, pendant les vingt minutes qu'il faut au mécanicien pour faire repartir le moteur.
+?flag:camion_reste :: Tu restes. Avec toi, deux Éveillés qui ont décidé que tu étais soit héroïque soit stupide, et qu'ils voulaient voir lequel. La tempête arrive. La chose dans la tempête aussi : un serpent de glace long comme le convoi entier. Tu ne le tues pas. Tu n'as pas besoin de le tuer. Tu le retiens, coup après coup, dans le blanc, pendant les vingt-trois minutes qu'il faut au mécanicien pour faire repartir le moteur.
+?flag:camion_remorque :: Tu attaches une chaîne au pare-chocs, tu la passes sur ton épaule, et tu tires. Ton Aspect tire avec toi. Un camion de dix tonnes, dans la neige, dans la tempête, à pied. Tu ne sens plus tes épaules au bout de dix minutes. Tu tires une heure. Derrière toi, le serpent de glace suit, et il hésite, parce qu'il n'a jamais vu ça.
 Quand le camion redémarre, tu sautes à l'arrière, et quarante visages te regardent comme on regarde un miracle qui saigne.
-* audacieux | Continuer. -> ~sud>a4_sud_falaise ; flag camion_sauve ; flag exploit_monde ; echo Rôdeur des Glaces :: Un écho de glace vive, rapide et silencieux sur la neige.
+Une femme te tend son bébé, sans un mot, pour que tu le tiennes pendant qu'elle soigne ton bras. Il dort. Il ne sait rien. Tu le tiens jusqu'au port.
+* audacieux | Continuer. -> ~sud*2>a4_sud_falaise ; flag camion_sauve ; flag exploit_monde ; echo Rôdeur des Glaces :: Un écho de glace vive, rapide et silencieux sur la neige.
+
+# --- Le port ---
+
+=== a4_sud_port
+@lieu sud_port
+@journal Le port | Tu as tenu le port et organisé l'embarquement.
+Tu passes une semaine à faire ce que personne ne veut faire : des listes.
+Qui embarque, qui attend, qui passe en premier. On t'a donné un bureau dans un conteneur, une table, une lampe, une liste des navires attendus et trois piles de fiches. Les enfants. Les blessés. Les vieillards. Le reste. Le reste, c'est la plus grosse pile.
+Les gens te supplient. Ils t'insultent. Ils t'offrent de l'argent, des bijoux, leur fille, leur fils. Une femme se met à genoux devant ton bureau et refuse de se relever. Un homme sort un couteau, et le pose sur la table, et te regarde, et repart sans l'avoir repris.
+---
+?flag:faction_song :: Le Sénéchal te fait parvenir une liste de « priorités » : quarante familles qui, comme par hasard, ont toutes des liens avec le Clan Song. Des actionnaires, des cousins, des vassaux. Il ne demande rien. Il te fait savoir qu'il sait que tu as reçu la liste.
+?flag:faction_valor :: Dame Isolde t'ordonne de faire passer en priorité les familles des vassaux de Valor. « Le Clan protège les siens. Les autres ont leurs propres Clans. » Les autres n'en ont pas.
+?flag:faction_gouv / flag:faction_nephis :: Personne ne te donne de liste. Personne ne t'aide non plus. Tu décides seul{|e}, et chaque décision pèse.
+Le septième jour, un navire de moins arrive. Il a heurté un iceberg, ou autre chose. Il reste six cents places et deux mille personnes sur le quai.
+?dtag:confiance :: Personne ne te croit quand tu dis qu'il n'y a plus de place. Ton Défaut fait son œuvre : ils te soupçonnent, tous, de vendre les tickets. La foule grossit devant ton conteneur.
+* compatissant | Suivre ta propre liste : les plus vulnérables d'abord, sans exception. -> a4_sud_passerelle ; aff compassion+2 loyaute+1 ; flag liste_juste
+* cruel | Suivre la liste de ta faction. Les ordres sont les ordres. -> a4_sud_passerelle ; aff ambition+2 cruaute+1 ; flag liste_faction ; si flag:faction_valor / flag:faction_song
+* rusé | Truquer les listes pour satisfaire ta faction sur le papier, tout en faisant passer les plus faibles. -> a4_sud_passerelle ; aff ruse+3 compassion+1 ; flag liste_truquee ; compte mensonge+1 ; bloque dtag:bluff :: {defaut} : le premier officier qui relira la liste lira aussi ton visage.
+* prudent | Tirer au sort. Personne ne pourra dire que tu as choisi. -> a4_sud_passerelle ; aff survie+1 ; flag liste_hasard
+
+=== a4_sud_passerelle
+@lieu sud_port
+@combat
+@journal La passerelle | La foule a chargé.
+?flag:liste_juste :: Tu as fait passer les enfants, les blessés, les vieillards. Le reste attend. Le reste, c'est mille quatre cents personnes qui ont compris qu'elles ne monteraient pas.
+?flag:liste_faction :: Tu as fait passer les familles de ta faction. Des gens en manteaux chauds, avec des valises. Le quai les a regardés passer. Le quai a compris.
+?flag:liste_truquee :: Ta liste dit une chose. Tes ordres en disent une autre. Les officiers n'ont pas encore compris. Le quai, si : il voit passer les plus faibles, et il voit qu'il reste dehors.
+?flag:liste_hasard :: Tu as tiré les numéros dans un casque. Une mère est montée sans ses enfants. Un vieil homme a donné son ticket à un inconnu. Le quai regarde le casque avec haine.
+Au moment où on retire la passerelle, la foule charge.
+Ce n'est pas une émeute. C'est une vague. Deux mille personnes qui se jettent vers le navire en même temps, sur un quai verglacé. Les premiers rangs sont poussés par les derniers. Des gens tombent à l'eau, entre la coque et le quai, dans l'eau à moins deux degrés. Des gens sont piétinés. Sur le pont, un officier sort son arme et tire en l'air. Puis il baisse son arme.
+---
+Tu es entre la foule et la passerelle. Au milieu. Un enfant est tombé à tes pieds, et la foule va lui passer dessus.
+L'officier, au-dessus de toi, vise la foule. Il va tirer.
+?dtag:humains :: La foule te voit. Elle recule devant toi, d'un coup, comme devant un monstre. Ton Défaut, pour une fois, fait la place.
+* audacieux | Monter sur la rambarde et arracher son arme à l'officier. -> a4_sud_embarque ; aff courage+2 compassion+1 ; compte affront+1 ; flag passerelle_arme ; test aff:courage>=40 / aff:loyaute>=32 sinon a4_sud_passerelle_blesse
+* audacieux | Arrêter la vague, physiquement, avec {capa}. -> a4_sud_embarque ; aff courage+1 loyaute+1 ; si famille:garde / famille:force / famille:element ; flag passerelle_mur
+* prudent | Parler à la foule. Une voix qui porte, avec {capa}, qui dit que d'autres navires viendront. -> a4_sud_embarque ; aff loyaute+2 ; si famille:parole / famille:esprit ; compte commande+1 ; flag passerelle_voix ; bloque dtag:voix :: {defaut} : ta voix s'éteindrait dans le vent du port.
+* compatissant | Ramasser l'enfant, le serrer contre toi, et encaisser la vague sur ton dos. -> a4_sud_passerelle_blesse ; aff compassion+3 ; flag passerelle_enfant
+* rusé | Sortir les gens tombés à l'eau avec {capa}, avant qu'ils gèlent. -> a4_sud_embarque ; aff compassion+1 ruse+1 ; si famille:mouvement / famille:ombre / famille:soin / famille:perception ; flag passerelle_eau ; bloque dtag:eau / dtag:froid :: {defaut} : cette eau noire et glacée te figerait avant le premier.
+* cruel | Laisser l'officier tirer. Le navire doit partir. -> a4_sud_embarque ; aff cruaute+2 survie+1 ; flag passerelle_tir ; div Sur le quai du Sud, tu as laissé un officier tirer sur la foule.
+
+=== a4_sud_passerelle_blesse
+@lieu sud_port
+@effets blessure pietine Côtes enfoncées :: La foule t'est passée dessus. Trois côtes enfoncées, un poumon qui siffle quand tu respires fort.
+@journal La vague | La foule t'est passée dessus.
+?flag:passerelle_arme :: Tu montes sur la rambarde. L'officier se retourne, surpris, et son coude te frappe au visage. Tu tombes. Dans la foule.
+?flag:passerelle_enfant :: Tu ramasses l'enfant. Tu le serres contre toi. Tu te recroquevilles autour de lui.
+La vague te passe dessus. Des centaines de pieds. Des genoux, des talons, des valises. Tu ne sais pas combien de temps. Tu entends tes côtes. Tu entends des gens hurler, et d'autres qui ne hurlent plus. Tu ne lâches pas ce que tu tiens.
+---
+Quand la vague reflue, le navire est parti. Le quai est jonché de chaussures, de sacs, de gens qui ne se relèvent pas. Des soldats arrivent, trop tard, avec des couvertures.
+?flag:passerelle_enfant :: L'enfant, sous toi, est vivant. Il pleure. Il a un bleu sur le front. Il appelle sa mère, qui est sur le navire, ou dans l'eau, ou sous une des couvertures. Tu ne le sauras pas. Un soldat le prend. Il te regarde partir, par-dessus l'épaule du soldat.
+?flag:passerelle_arme :: L'officier a tiré. Quatre fois. Tu as entendu les quatre.
+On compte dix-neuf morts sur le quai. Personne ne sait combien dans l'eau.
+* prudent | Te relever, et retourner à tes listes. Il y aura un autre navire. -> ~sud*2>a4_sud_falaise ; aff survie+1 loyaute+1 ; flag passerelle_blesse
+
+=== a4_sud_embarque
+@lieu sud_port
+@journal Le navire est parti | Le port respire.
+?flag:passerelle_arme :: Tu montes sur la rambarde et tu arraches l'arme à l'officier avant qu'il tire. Il te regarde, stupéfait. Tu jettes l'arme à l'eau. La foule, en bas, s'arrête, une seconde, pour regarder. Une seconde suffit à ralentir la vague.
+?flag:passerelle_mur :: Ton Aspect se dresse entre la foule et la passerelle comme une digue. La vague s'écrase dessus, et ralentit, et s'arrête. Les gens se regardent, haletants, comme s'ils se réveillaient. Personne n'est piétiné.
+?flag:passerelle_voix :: Ta voix couvre le port. Elle dit que d'autres navires viendront. Elle dit les noms des navires. Tu ne sais pas si c'est vrai. La foule t'écoute. La vague ralentit, puis s'arrête.
+?flag:passerelle_eau :: Tu sors les gens de l'eau un par un, avant qu'ils gèlent. Six. Sept. Le huitième ne bouge plus quand tu l'allonges sur le quai. Tu le frottes quand même, longtemps.
+?flag:passerelle_tir :: L'officier tire. Une fois. La foule s'arrête net. Une femme est allongée sur le quai, au premier rang. Le navire part. Personne ne te regarde. Personne ne regarde l'officier non plus.
+Le navire part, avec ses six cents places. Le quai se vide lentement, dans un silence qui ressemble à une veillée.
+Le soir, dans ton conteneur, tu refais les listes pour le navire suivant. Il n'y en aura peut-être pas d'autre. Tu les refais quand même.
+* prudent | Continuer. -> ~sud*2>a4_sud_falaise ; aff loyaute+1 ; flag port_tenu
+
+# --- Les éclaireurs ---
+
+=== a4_sud_eclaireur
+@lieu sud_route
+@effets decouvre sud_route
+@journal Les éclaireurs | Tu es allé{|e} voir d'où viennent les Portes.
+Les éclaireurs sont une poignée d'Éveillés silencieux qui partent vers l'intérieur des terres quand tout le monde fuit vers la côte. On t'accepte parce que tu sais te taire, et parce qu'il en meurt un par semaine.
+Leur cheffe s'appelle Sigrun. Une femme sans âge, au visage tanné par le vent, qui parle à ses chiens plus qu'aux gens. Elle te regarde une fois, de la tête aux pieds, et te jette une combinaison blanche. « Tu fais ce que je dis. Tu ne fais pas de bruit. Tu ne fais pas de feu. Si tu tombes, on ne revient pas. »
+---
+Vous partez à six, en traîneaux, vers le cœur du Quadrant Sud. Des jours de blanc. Des nuits sans nuit. Des villes vides, intactes, avec du linge qui gèle sur les fils et des assiettes sur les tables, où il n'y a plus personne. Pas de corps. Personne. Comme si tout le monde était parti en même temps, au milieu du repas.
+Ce que tu vois au cœur du Quadrant Sud ne figure dans aucun rapport officiel. Les Portes ne s'ouvrent pas au hasard. Tu les vois du haut d'une crête, à l'horizon : une ligne de lumières rouges, régulières, comme des feux de balisage. Elles s'ouvrent en ligne, l'une après l'autre, du sud vers le nord, comme les maillons d'une chaîne qu'on tirerait depuis l'autre côté.
+?flag:secret_porte / flag:fin_veilleur / flag:porte_fermee :: Et dans la lumière de l'une d'elles, tu revois la forme enchaînée des Périphéries. Ou une autre exactement pareille. Elle ne pousse pas pour entrer. Elle fuit.
+Sigrun regarde la ligne longtemps, avec des jumelles. Puis elle les range. « Personne ne nous croira », dit-elle. « On va le dire quand même. »
+* prudent | Tout noter : les positions, les heures, l'ordre d'ouverture. -> a4_sud_col ; aff curiosite+2 survie+1 ; flag rapport_chaine ; flag eclaireur_notes
+* audacieux | Proposer de descendre voir la Porte la plus proche. -> a4_sud_col ; aff courage+2 curiosite+1 ; flag rapport_chaine ; flag eclaireur_descend ; rel Sigrun+5 "La cheffe des éclaireurs. Elle a dit non, puis elle t'a regardé{|e} autrement."
+* compatissant | Demander à Sigrun ce qu'elle a vu, elle, dans ces villes vides. -> a4_sud_col ; aff compassion+1 curiosite+1 ; flag rapport_chaine ; flag eclaireur_sigrun ; rel Sigrun+10 allié "La cheffe des éclaireurs. Elle t'a parlé des villes vides."
+
+=== a4_sud_col
+@lieu sud_route
+@combat
+@journal Le Gardien Givré | Un Tyran garde le col du retour.
+?flag:eclaireur_notes :: Tu as rempli un carnet entier. Des chiffres, des heures, des croquis. Sigrun l'a feuilleté, et elle a hoché la tête. « Celui-là, on le rapporte. Même si on ne rapporte rien d'autre. »
+?flag:eclaireur_descend :: Sigrun a dit non. Puis elle a dit : « Pas cette fois. » Tu as compris que c'était un compliment.
+?flag:eclaireur_sigrun :: « Ce que j'ai vu ? » Sigrun a regardé ses chiens. « Une ville de vingt mille habitants. Les lits faits. Les chaussures devant les portes. Et dans chaque maison, la fenêtre ouverte. Toutes. Vers le sud. » Elle n'a rien ajouté.
+Au retour, ton groupe tombe sur une créature qui garde un col entre deux glaciers. Le seul passage vers la côte à moins de dix jours.
+Elle est assise dans le col comme un roi sur un trône. Haute comme une église. Un corps de glace bleue, translucide, à travers lequel on voit, prisonniers, des choses : des oiseaux, un phoque, un homme en combinaison orange, figés au milieu d'un geste. Une tête d'ours, sans yeux, avec des cornes de stalactites. Quand elle respire, le col entier se couvre de givre.
+[[Gardien Givré. Tyran Corrompu.]]
+Un Tyran. Corrompu. Trois rangs au-dessus de tout ce qu'un Éveillé devrait affronter.
+Sigrun s'arrête. Ses chiens se couchent dans la neige, les oreilles en arrière. Elle te regarde. Elle regarde les autres. Elle fait le calcul que tout le monde fait.
+?dtag:danger :: La tête sans yeux se tourne vers vous. Vers toi. Ton Défaut l'a appelée avant que tu aies fait un pas.
+* prudent | Contourner le col, même si cela prend des jours. -> ~sud*2>a4_sud_falaise ; aff survie+2 ; flag rapport_chaine ; compte recul+1 ; flag col_contourne ; bloque dtag:froid :: {defaut} : des jours de plus dans ce froid te figeraient en route.
+* prudent | Ouvrir un passage à travers le glacier avec {capa}, loin de son regard. -> ~sud*2>a4_sud_falaise ; aff curiosite+1 survie+1 ; si famille:mouvement / famille:element / famille:perception ; flag rapport_chaine ; flag col_contourne_aspect ; blessure engelures Engelures :: Tes doigts ont gelé dans la glace du passage. Deux ongles sont tombés. ; bloque dtag:froid :: {defaut} : le froid du glacier te ralentirait jusqu'à te figer.
+* rusé | L'attirer vers un faux groupe créé par {capa}, pendant que le vrai passe. -> ~sud*2>a4_sud_falaise ; aff ruse+2 ; si famille:esprit / famille:ombre ; flag rapport_chaine ; flag col_leurre ; test aff:ruse>=27 / aff:curiosite>=30 sinon a4_sud_eclaireur_blesse
+* audacieux | Tenir le col face à lui avec {capa}, le temps que tout le groupe passe. -> a4_sud_eclaireur_blesse ; aff courage+2 loyaute+2 ; si famille:garde / famille:soin ; compte affront+1 ; flag rapport_chaine ; flag col_tenu
+* audacieux | Lui briser une corne avec {capa}, pour qu'il te poursuive, toi, et que les autres passent. -> ~sud*2>a4_sud_falaise ; aff courage+2 ; si famille:force / famille:mort / famille:parole ; compte affront+1 ; flag rapport_chaine ; flag col_corne ; test aff:courage>=40 / flag:exploit_monde sinon a4_sud_eclaireur_blesse
+* audacieux | L'attirer pour que les autres passent. -> ~sud*2>a4_sud_falaise ; aff courage+3 loyaute+1 ; compte affront+1 ; flag col_appat ; test aff:courage>=42 / aff:survie>=52 / flag:exploit_monde sinon a4_sud_mort_tyran ; flag rapport_chaine
+* cruel | Envoyer les chiens de Sigrun en avant, pour l'occuper. -> ~sud*2>a4_sud_falaise ; aff cruaute+2 ruse+1 ; compte cruaute+1 ; flag rapport_chaine ; flag col_chiens ; rel Sigrun-30 ennemi "Tu as sacrifié ses chiens au Gardien Givré."
+
+=== a4_sud_eclaireur_blesse
+@lieu sud_route
+@journal Le souffle du Gardien | Le Tyran t'a touché{|e}, mais le groupe est passé.
+@effets blessure souffle_givre Souffle du Gardien :: Le côté gauche de ton visage et ton épaule sont brûlés par le froid. La peau ne sent plus rien, et elle craque quand tu souris.
+?flag:col_tenu :: Tu te plantes au milieu du col. Ton Aspect se dresse entre le Tyran et les éclaireurs, et le Gardien Givré frappe ce mur une fois, deux fois, trois fois, avec une patience de montagne. Derrière toi, les pas du groupe s'éloignent sur la glace.
+?flag:col_leurre :: Ton illusion tient dix secondes. Le Gardien n'est pas stupide : il se retourne vers la vraie chaleur, la vraie vie, et il te trouve, toi.
+?flag:col_corne :: Ton Aspect frappe la corne. Elle se fend, à peine. Le Gardien tourne la tête vers toi, lentement, et il n'a pas l'air en colère. Il a l'air intéressé.
+Puis il souffle. Un souffle blanc, qui ne ressemble pas à du vent mais à de la mort qui aurait décidé de prendre son temps. Tu te jettes sur le côté. La moitié de ton corps n'y arrive pas tout à fait.
+Quand tu rouvres les yeux, tu es de l'autre côté du col, sur le dos, et Sigrun te tire par le col de ton manteau sur la neige, comme un sac. « Tous passés », dit-elle. « À cause de toi, ou grâce à toi. Je n'ai pas encore décidé. »
+Ta joue gauche ne sent plus rien. Quand tu la touches, elle craque comme du givre. Dans le corps du Gardien, derrière toi, à travers la glace, tu crois voir une nouvelle silhouette figée. Une combinaison blanche. Un des six. Tu ne sais pas lequel. Tu ne demandes pas.
+* prudent | Te relever et suivre le groupe. -> ~sud*2>a4_sud_falaise ; aff survie+1 ; flag col_blesse
+* audacieux | Te relever et prendre la tête de la colonne, pour montrer que tu tiens encore debout. -> ~sud*2>a4_sud_falaise ; aff courage+1 ambition+1 ; compte commande+1 ; flag col_blesse ; flag col_tete
+
+=== a4_sud_mort_tyran
+@lieu sud_route
+@special mort
+@journal Le Gardien Givré | Tu es resté{|e} dans le col.
+Tu l'attires. Tu cries, tu cours, tu frappes la glace de son pied avec ta lame. C'est le plan, et le plan marche : la tête sans yeux se tourne vers toi, et derrière lui, les autres passent, un par un, avec les chiens.
+Toi, tu ne passes pas. Le Gardien Givré te rattrape au bord d'une crevasse. Il ne te frappe pas. Il souffle.
+---
+Le froid n'a rien à voir avec la neige. Il entre par la peau, puis par les os, puis par quelque chose de plus profond que les os. Tu ne sens pas la douleur. Tu sens le silence. Tes pensées ralentissent, une à une, comme des pas dans la neige profonde.
+La dernière chose que tu vois, c'est ta propre main, devant ton visage, qui devient transparente.
+Le Gardien te prendra dans son corps, avec les oiseaux, le phoque et l'homme en combinaison orange. Les éclaireurs rapporteront ton nom. Il finira sur un mur, quelque part, avec beaucoup d'autres.
+[[L'Éveillé{|e} a péri.]]
+
+# ---------------------------------------------------------------------
+# LA FALAISE DU DERNIER CONVOI
+# ---------------------------------------------------------------------
 
 === a4_sud_falaise
 @lieu sud_falaise
+@combat
 @effets decouvre sud_falaise
 @journal La Falaise du Dernier Convoi | La dernière nuit du Quadrant Sud.
-La dernière nuit de l'évacuation, tout le monde se retrouve au même endroit : la Falaise du Dernier Convoi, un promontoire au-dessus du port, où les derniers civils attendent le dernier navire.
+?flag:transfert :: Les quarante du dernier camion sont arrivés au port, entassés dans les autres camions, debout, à se tenir les uns aux autres. Une vieille femme est morte de froid en route, debout, sans que personne s'en aperçoive avant l'arrivée.
+?flag:camion_abandonne :: Tu as vu, au port, les listes des convois. Quarante noms barrés d'un trait rouge, avec une seule mention : « Route des Glaces, troisième jour. » Tu les as lus. Tu ne sais pas pourquoi.
+?flag:col_contourne / flag:col_contourne_aspect :: Le contournement a pris six jours. Vous êtes arrivés au port à moitié gelés, les chiens portés sur les traîneaux. Sigrun a remis ton carnet à un général qui ne l'a pas ouvert.
+?flag:col_chiens :: Les chiens de Sigrun ont couru vers le Gardien en aboyant. Il les a pris dans son corps, un par un. Sigrun ne t'a plus adressé la parole de tout le voyage.
+?flag:col_appat :: Tu l'as attiré, et tu as couru plus vite que tu n'avais jamais couru, sur la glace, au bord des crevasses. Il t'a suivi{|e} jusqu'au bout du col, puis il s'est arrêté, comme si une limite invisible l'empêchait d'aller plus loin. Tu t'es retourné{|e}. Il te regardait. Tu as eu l'impression qu'il souriait.
+?flag:col_corne & !flag:col_blesse :: Ta corne de stalactite pend à ta ceinture. Il t'a poursuivi{|e} jusqu'au bout du col, puis il s'est assis, et il t'a laissé{|e} partir, comme on salue un adversaire.
+La dernière nuit de l'évacuation, tout le monde se retrouve au même endroit : la Falaise du Dernier Convoi, un promontoire de roche noire au-dessus du port, où les derniers civils attendent le dernier navire. Ils sont quatre mille. Le navire en prend trois mille. Il faut une heure pour les faire monter.
+Le soleil, pour la première fois depuis des semaines, descend sous l'horizon. Le ciel devient violet. La neige devient bleue.
 Et la Porte s'ouvre sous la falaise.
-Elle est immense. Plus grande que tout ce que tu as vu. Ce qui en sort n'a pas de forme qu'on puisse décrire avec des mots humains, seulement avec des chiffres : des centaines de créatures, et au milieu d'elles, quelque chose de si grand que la falaise tremble à chacun de ses pas.
+---
+Elle est immense. Plus grande que tout ce que tu as vu. Plus grande que la Flèche Écarlate, couchée. Une déchirure horizontale, au ras de la banquise, qui s'ouvre comme un œil. Ce qui en sort n'a pas de forme qu'on puisse décrire avec des mots humains, seulement avec des chiffres : des centaines de créatures, Rôdeurs, Ricaneurs, choses sans nom, et au milieu d'elles, quelque chose de si grand que la falaise tremble à chacun de ses pas.
+Il est fait de banquise. De glace bleue et de neige sale, de rochers pris dans la glace, de carcasses de navires. Il a la forme d'un homme, vaguement, comme un enfant dessine un homme. Sa tête touche les nuages bas. Il ne regarde pas les Éveillés. Il regarde le navire.
 [[Le Colosse de la Banquise. Titan Déchu.]]
-?flag:faction_nephis / rel:Nephis>=30 :: Nephis se place au bord de la falaise. Sa lame s'enflamme de blanc. Elle ne regarde pas le Titan. Elle regarde les civils derrière elle.
+?dtag:runes :: Les runes s'allument au-dessus de lui, et pour une fois, ton Défaut te rend service : tu ne sais pas exactement à quel point c'est désespéré.
+?flag:faction_nephis / rel:Nephis>=30 :: Nephis se place au bord de la falaise. Sa lame s'enflamme de blanc, plus fort que tu ne l'as jamais vue, si fort que la neige fond autour d'elle. Elle ne regarde pas le Titan. Elle regarde les civils derrière elle.
 ?rel:Sunny>=20 :: Sunny apparaît à côté de toi, sorti d'une ombre qui n'existait pas une seconde avant. « Pour info », dit-il, « je trouve ça très mauvais. »
+?flag:faction_gouv :: Brok vérifie son vieux fusil. Maud range son tricot dans sa poche, soigneusement. Pim ne prend plus de photos. Jarre allume sa cigarette, enfin, la première depuis le début. « On évacue d'abord », dit Brok. « On tue ensuite. »
+?flag:faction_valor :: Les chevaliers de Valor forment une ligne au bord de la falaise. Dame Isolde est au centre. Elle te fait signe de prendre ta place, à sa droite.
 Le dernier navire est à quai. Il faut tenir une heure pour que tout le monde embarque.
-* audacieux | Tenir la ligne au bord de la falaise. Une heure. Pas une minute de moins. -> a4_sud_ligne ; aff courage+2 loyaute+2 ; test aff:courage>=16 / aff:loyaute>=16 / flag:exploit_monde sinon a4_sud_ligne_cher
+?blessure:nombre>=2 :: Ton corps est une liste de blessures. Le froid les réveille toutes. Tu n'as pas une heure en toi. Tu n'as peut-être pas dix minutes.
+* audacieux | Tenir la ligne au bord de la falaise. Une heure. Pas une minute de moins. -> a4_sud_ligne ; aff courage+2 loyaute+2 ; compte affront+1 ; flag falaise_ligne ; test aff:courage>=42 / aff:loyaute>=33 / flag:exploit_monde sinon a4_sud_ligne_cher
+* audacieux | Frapper les créatures qui escaladent la falaise avec {capa}, encore et encore, jusqu'à ce qu'il n'en reste plus. -> a4_sud_ligne ; aff courage+2 ; si famille:force / famille:element / famille:mort ; flag falaise_force ; test aff:courage>=41 / flag:exploit_monde / flag:exploit_reves sinon a4_sud_ligne_cher
+* prudent | Faire de {capa} un rempart au sommet du sentier, là où tout passe. -> a4_sud_ligne ; aff loyaute+2 ; si famille:garde / famille:soin ; flag falaise_rempart ; test aff:loyaute>=34 / flag:exploit_monde / flag:exploit_reves sinon a4_sud_ligne_cher
 * rusé | Utiliser ce que tu sais des Portes pour en ralentir la sortie. -> a4_sud_ruse ; aff curiosite+2 ruse+1 ; si flag:rapport_chaine / flag:secret_porte / flag:porte_fermee
+* prudent | Diriger la défense : dire à chacun où frapper, grâce à {capa}. -> a4_sud_ligne ; aff loyaute+1 curiosite+1 ; si famille:perception / famille:esprit / famille:parole / famille:ombre / famille:mouvement ; compte commande+1 ; flag falaise_commande ; test aff:curiosite>=33 / aff:loyaute>=34 / flag:exploit_monde sinon a4_sud_ligne_cher
 * compatissant | Courir faire embarquer les derniers civils, un par un. -> a4_sud_embarquement ; aff compassion+3
-* cruel | Monter dans le navire en premier. Quelqu'un doit survivre pour raconter. -> a4_sud_fuite ; aff survie+3 cruaute+2 ; flag fuite_sud
+* cruel | Monter dans le navire en premier. Quelqu'un doit survivre pour raconter. -> a4_sud_fuite ; aff survie+3 cruaute+2 ; compte recul+1 ; flag fuite_sud
+* audacieux | Descendre sur la banquise et frapper le Colosse lui-même. -> a4_mort_falaise ; aff courage+3 ambition+2 ; compte affront+1 ; flag falaise_colosse
+
+=== a4_mort_falaise
+@lieu sud_falaise
+@special mort
+@journal Le Colosse | Tu es descendu{|e} sur la banquise.
+Tu descends le sentier de la falaise en courant, à contre-courant, à travers les créatures qui montent. Tu frappes, tu passes, tu frappes. Tu arrives sur la banquise. Le Colosse est devant toi, si grand qu'il n'a plus de forme : un mur de glace bleue qui monte jusqu'au ciel.
+Tu frappes son pied. Ton Aspect donne tout ce qu'il a. Un morceau de glace, gros comme une voiture, se détache de sa cheville.
+Il ne s'en aperçoit pas.
+---
+Il fait un pas. Un seul. Tu es dessous.
+Sur la falaise, ceux qui regardaient ne voient qu'un pied de glace qui se pose sur la banquise, et la banquise qui se fend en étoile, et l'eau noire qui monte dans les fissures. Puis le pied se relève, et il n'y a rien dessous. Plus rien.
+?flag:faction_nephis :: Nephis a vu. Elle n'a pas crié. Sa lame a brûlé plus fort.
+On ne retrouvera pas ton corps. On gravera ton nom quelque part, avec un point d'interrogation, parce que personne ne saura dire exactement ce que tu croyais faire.
+[[L'Éveillé{|e} a péri.]]
 
 === a4_sud_ligne
 @lieu sud_falaise
 @effets vrainom auto
 @journal La ligne tenue | Tu as tenu la falaise pendant une heure.
+?flag:falaise_ligne :: Tu prends ta place dans la ligne, au bord de la falaise, entre deux Éveillés dont tu ne connais pas le nom. Les créatures escaladent la roche noire par centaines. Vous les faites tomber. Elles remontent.
+?flag:falaise_force :: Ton Aspect frappe la paroi de la falaise, encore et encore. Des grappes entières de créatures tombent dans la mer. Chaque coup te coûte quelque chose, au fond de la poitrine. Tu frappes quand même.
+?flag:falaise_rempart :: Ton Aspect se dresse au sommet du sentier, là où tout passe, comme une porte fermée. Les créatures s'écrasent dessus. Tu sens chacune d'elles, comme une main qui frappe à ta propre poitrine.
+?flag:falaise_commande :: « Gauche. Trois. Le sentier. Derrière le rocher. » Tu vois tout, et tu le dis, et les autres frappent là où tu dis. La ligne tient parce que tu la tiens, de la voix.
 Une heure. Soixante minutes. Trois mille six cents secondes, dont tu sens chacune passer sur ta peau.
-Tu tiens. Ton Aspect brûle en toi comme une fièvre. {capa} répond encore et encore, au-delà de ce que tu croyais possible, jusqu'à ce que tu ne saches plus où tu t'arrêtes et où il commence. Autour de toi, des Éveillés tombent et d'autres prennent leur place.
-Quand la corne du navire sonne enfin, tu recules pas à pas jusqu'à la passerelle, et le Titan, au pied de la falaise, lève vers toi une tête grande comme un immeuble. Il te regarde. Il se souviendra de toi. Toi aussi.
+Tu tiens. Ton Aspect brûle en toi comme une fièvre. {capa} répond encore et encore, au-delà de ce que tu croyais possible, jusqu'à ce que tu ne saches plus où tu t'arrêtes et où il commence. Autour de toi, des Éveillés tombent et d'autres prennent leur place. Tu ne regardes pas qui.
+---
+Quand la corne du navire sonne enfin, tu recules pas à pas jusqu'à la passerelle, avec les derniers. Le Colosse, au pied de la falaise, lève vers toi une tête grande comme un immeuble. Il te regarde. Il n'a pas d'yeux. Il te regarde quand même. Il se souviendra de toi. Toi aussi.
+Le navire s'éloigne. La falaise, derrière vous, s'effondre dans la mer, lentement, comme un gâteau qu'on coupe.
 Et dans le vacarme, la voix du Sort, que tu n'avais plus entendue depuis la Porte de la Flèche.
 [[Tes actes ont été remarqués.]]
 [[Le Sort t'accorde ton Vrai Nom : {vrainom}.]]
@@ -733,21 +928,27 @@ Et dans le vacarme, la voix du Sort, que tu n'avais plus entendue depuis la Port
 === a4_sud_ligne_cher
 @lieu sud_falaise
 @si flag:faction_gouv & statut:Brok=allié :: flag brok_tombe ; rel Brok+0 mort "Mort en comblant la brèche sur la Falaise du Dernier Convoi." ; div Brok est mort sur la Falaise du Dernier Convoi.
+@effets blessure falaise Brèche de la falaise :: Une créature est passée ta garde sur la falaise. Elle t'a ouvert la cuisse jusqu'à l'os avant que quelqu'un la tue.
 @journal La ligne brisée | La ligne a cédé, mais le navire est parti.
-Tu tiens quarante minutes. Puis une créature passe ta garde, puis une autre, et la ligne se brise comme de la glace sous un pied trop lourd.
-?flag:brok_tombe :: C'est Brok qui comble la brèche. Il le fait sans un mot, avec ses huit doigts et son vieux fusil, et il ne revient pas.
-?!flag:brok_tombe :: Ce sont deux Éveillés que tu ne connaissais pas qui comblent la brèche. Ils ne reviennent pas. Tu apprendras leurs noms plus tard, et tu ne les oublieras plus.
+Tu tiens quarante minutes. Puis une créature passe ta garde, puis une autre, et la ligne se brise comme de la glace sous un pied trop lourd. Une griffe t'ouvre la cuisse. Tu tombes à genoux.
+?flag:brok_tombe :: C'est Brok qui comble la brèche. Il le fait sans un mot, avec ses huit doigts et son vieux fusil, en passant devant toi. Il te tape l'épaule en passant, une fois. Il ne revient pas. Maud le cherche toute la nuit, sur le pont du navire, en criant son nom. Pim pleure. Jarre ne dit rien, et il fume, et ses mains tremblent.
+?!flag:brok_tombe :: Ce sont deux Éveillés que tu ne connaissais pas qui comblent la brèche. Un homme et une femme, d'un petit Clan du Nord, qui se tiennent par la main en sautant dans la mêlée. Ils ne reviennent pas. Tu apprendras leurs noms plus tard, et tu ne les oublieras plus.
 Le navire part. Presque tout le monde est à bord. Presque.
+Sur le pont, quelqu'un te bande la cuisse. Tu regardes la falaise s'effondrer dans la mer, et tu comptes, sans le vouloir, les silhouettes qui étaient encore dessus.
 * prudent | Continuer. -> a4_fin ; flag ligne_brisee ; flag mort_compagnon_sud
 
 === a4_sud_ruse
 @lieu sud_falaise
 @effets vrainom auto
 @journal La Porte ralentie | Tu as utilisé ce que tu savais des Portes.
-Tu as vu les Portes s'ouvrir en chaîne. Tu as vu la forme enchaînée qui fuit. Tu sais ce que personne d'autre ici ne sait : la Porte ne se nourrit pas de ce qui sort. Elle se nourrit de ce qui pousse.
-Tu descends seul{|e} le long de la falaise, jusqu'au bord de la déchirure, et tu fais la seule chose qui te vient à l'esprit : tu frappes la lumière elle-même, là où elle frémit.
-La Porte vacille. Les créatures qui en sortent ralentissent, hésitent, se retournent. Le Titan s'arrête à mi-pas, comme quelqu'un qui aurait oublié pourquoi il était venu.
-Ça dure vingt minutes. Ça suffit.
+Tu as vu les Portes s'ouvrir en chaîne, du haut d'une crête. Tu as vu la forme enchaînée qui fuit. Tu sais ce que personne d'autre ici ne sait : la Porte ne se nourrit pas de ce qui sort. Elle se nourrit de ce qui pousse, de l'autre côté.
+Tu descends seul{|e} le long de la falaise, par un ravin que personne ne surveille, jusqu'au bord de la déchirure. De près, elle est chaude. Elle respire. Elle ressemble à la Porte des Périphéries comme une sœur aînée.
+?flag:porte_fermee :: Ton bras se souvient. La main énorme, de l'autre côté, qui avait serré la tienne. Tu tends le bras vers la lumière. Quelque chose, au fond, tend le sien.
+Tu fais la seule chose qui te vient à l'esprit : tu frappes la lumière elle-même, là où elle frémit, là où ce qui pousse appuie le plus fort.
+---
+La Porte vacille. Les créatures qui en sortent ralentissent, hésitent, se retournent, comme des gens qui entendent leur nom crié de très loin. Le Titan s'arrête à mi-pas, un pied levé au-dessus de la banquise, comme quelqu'un qui aurait oublié pourquoi il était venu.
+Ça dure vingt minutes. Tes bras brûlent. La lumière te brûle la peau du visage. Ça suffit.
+Quand la corne du navire sonne, tu remontes le ravin en courant. Derrière toi, le Titan repose son pied, et la banquise se fend.
 [[Tu as compris quelque chose que peu ont compris.]]
 [[Le Sort t'accorde ton Vrai Nom : {vrainom}.]]
 * rusé | Continuer. -> a4_fin ; flag porte_ralentie ; flag exploit_monde
@@ -756,51 +957,54 @@ La Porte vacille. Les créatures qui en sortent ralentissent, hésitent, se reto
 @lieu sud_port
 @journal Le dernier embarquement | Tu as fait monter les derniers civils.
 Pendant que les autres se battent au bord de la falaise, toi, tu cours. Tu portes une vieille femme, puis deux enfants, puis un homme qui a perdu une jambe et sa volonté. Tu fouilles les hangars, les tentes, les véhicules, en criant pour que plus personne ne reste caché.
-?flag:liste_juste / flag:liste_truquee :: Ceux qui sont sur ta liste te reconnaissent. Ils t'aident à trouver les autres.
-Quand la corne du navire sonne, il ne reste personne sur le quai. Personne. Tu as vérifié deux fois.
-Tu embarques en tout dernier{|e|·e}, après le dernier enfant. Derrière toi, la falaise s'effondre dans la mer.
+Tu trouves une famille dans un conteneur, qui n'a pas osé sortir. Un vieil homme qui dort, seul, dans un camion. Une adolescente qui refuse de partir sans son chien. Tu prends le chien.
+?flag:liste_juste / flag:liste_truquee :: Ceux qui sont sur ta liste te reconnaissent. Ils t'aident à trouver les autres. Ils connaissent les cachettes : ils s'y sont cachés eux-mêmes.
+?flag:liste_faction :: Personne ne t'aide. Le quai se souvient de ta liste.
+---
+Quand la corne du navire sonne, il ne reste personne sur le quai. Personne. Tu as vérifié deux fois. Tu vérifies une troisième, en courant dans les hangars vides, sous les cris de l'équipage qui retire la passerelle.
+Tu embarques en tout derni{er|ère|er·ère}, d'un saut, au-dessus de l'eau noire, et des mains t'attrapent et te hissent sur le pont. Derrière toi, la falaise s'effondre dans la mer.
 * compatissant | Continuer. -> a4_fin ; flag embarquement_total
 
 === a4_sud_fuite
 @lieu sud_port
 @journal La fuite | Tu as embarqué parmi les premiers.
 Tu montes dans le navire pendant que les autres tiennent la ligne. Tu as tes raisons. Elles sont très bonnes. Tu te les répètes pendant tout le trajet.
-Le navire part avec plusieurs centaines de places vides. Les gens qui devaient les occuper sont restés sur le quai, parce que ceux qui devaient les faire embarquer étaient trop occupés à survivre.
+On te donne une cabine, parce que tu es Éveillé{|e}. Une vraie cabine, avec un hublot et une couchette. Par le hublot, tu vois la falaise, et les lumières des combats, et la silhouette énorme qui monte vers elles.
+---
+Le navire part avec plusieurs centaines de places vides. Les gens qui devaient les occuper sont restés sur le quai, parce que ceux qui devaient les faire embarquer étaient trop occupés à survivre, ou à fuir.
 Tu es vivant{|e}. Tu le seras longtemps, peut-être. C'est ce que tu voulais.
 [[Le Sort a pris note de ton choix.]]
 * cruel | Continuer. -> a4_fin ; div Tu as fui la Falaise du Dernier Convoi pendant que d'autres tenaient la ligne.
 
+# ---------------------------------------------------------------------
+# FIN DE L'ACTE IV
+# ---------------------------------------------------------------------
+
 === a4_fin
 @lieu ville
 @journal L'appel | Le Sort t'appelle pour ton Deuxième Cauchemar.
-Le Quadrant Sud est perdu. Des millions de personnes ont été évacuées. Des centaines de milliers ne l'ont pas été. Les chaînes d'information parlent de victoire, parce qu'il faut bien parler de quelque chose.
+Le Quadrant Sud est perdu. Des millions de personnes ont été évacuées. Des centaines de milliers ne l'ont pas été. Les chaînes d'information parlent de victoire, parce qu'il faut bien parler de quelque chose. On remet des médailles. On fait des minutes de silence, à heure fixe, dans les écoles.
+Tu rentres dans une ville qui n'a pas changé, et tu as changé. Tu sursautes aux klaxons. Tu comptes les sorties des pièces où tu entres. Tu manges vite.
 ?flag:ligne_tenue / flag:porte_ralentie :: Ton Vrai Nom circule dans les couloirs des Clans, à voix basse. Les Maîtres te regardent autrement. Certains avec respect. Certains avec calcul.
+?flag:embarquement_total :: Une association de réfugiés du Sud t'envoie une lettre signée de trois mille noms. Tu ne la lis pas en entier. Tu la gardes.
 ?flag:fuite_sud :: Personne ne sait vraiment ce que tu as fait sur la falaise. Tu le sais, toi. Le Sort aussi.
+?flag:brok_tombe :: Maud t'envoie un bonnet qu'elle a tricoté. Il n'y a pas de mot avec. Il n'y en a pas besoin.
 ?flag:serment_valor :: Dame Isolde te convoque. Le Clan Valor est satisfait de toi. Le Clan Valor a des projets pour toi.
 ?flag:agent_song :: Le Sénéchal Orel t'envoie une bouteille de vin très ancien et une carte : « Le Clan se souvient de ses amis. »
+?flag:faction_gouv & !flag:brok_tombe :: Brok te paie une bière dans un bar des Périphéries où personne ne vous reconnaît. Il lève son verre. Il ne dit rien. Il trinque avec la photo du mur, dans sa tête.
 ?flag:faction_nephis :: Nephis passe te voir un soir, sans prévenir. « Je vais affronter mon Deuxième Cauchemar », dit-elle. « Bientôt. Toi aussi, je pense. Tu le sens, non ? »
-Tu le sens. Depuis la falaise, quelque chose a changé dans ta poitrine. Ton Aspect est plein, comme un vase au bord de déborder. Il ne grandira plus sans une nouvelle épreuve.
+---
+Tu le sens. Depuis la falaise, quelque chose a changé dans ta poitrine. Ton Aspect est plein, comme un vase au bord de déborder. Il ne grandira plus sans une nouvelle épreuve. Tu le sens peser, la nuit, comme une marée qui attend.
 Cette nuit-là, au moment où tu t'endors, la voix revient. Pas lointaine. Pas murmurée. Tout près.
 [[Éveillé{|e}. Tu es prêt{|e}.]]
 [[Ton Deuxième Cauchemar t'attend.]]
-* audacieux | Fermer les yeux. -> a4_fin_acte
+* audacieux | Fermer les yeux, et y aller. -> a4_fin_acte ; flag appel_accepte
+* prudent | Fermer les yeux, en serrant quelque chose dans ta main : un objet de ce monde-ci, pour ne pas l'oublier. -> a4_fin_acte ; flag appel_objet
 
 === a4_fin_acte
 @lieu ville
 @special fin_acte 4
 @suite a5_debut
 @journal Fin de l'Acte IV | Le Deuxième Cauchemar approche.
+?flag:appel_objet :: Ta main se referme sur l'objet. Tu ne sais déjà plus ce que c'est.
 Le monde éveillé s'efface. Pas comme pour le Premier Cauchemar, dans la peur et la fièvre. Cette fois, tu sais ce qui t'attend. Cette fois, tu y vas les yeux ouverts.
-
-=== a4_sud_eclaireur_blesse
-@lieu sud_route
-@journal Le souffle du Gardien | Le Tyran t'a touché{|e}, mais le groupe est passé.
-@effets blessure souffle_givre Souffle du Gardien :: Le côté gauche de ton visage et ton épaule sont brûlés par le froid. La peau ne sent plus rien, et elle craque quand tu souris.
-?flag:col_tenu :: Tu te plantes au milieu du col. Ton Aspect se dresse entre le Tyran et les éclaireurs, et le Gardien Givré frappe ce mur une fois, deux fois, trois fois, avec une patience de montagne. Derrière toi, les pas du groupe s'éloignent sur la glace.
-?!flag:col_tenu :: Ton illusion tient dix secondes. Le Gardien n'est pas stupide : il se retourne vers la vraie chaleur, la vraie vie, et il te trouve, toi.
-Puis il souffle. Un souffle blanc, qui ne ressemble pas à du vent mais à de la mort qui aurait décidé de prendre son temps. Tu te jettes sur le côté. La moitié de ton corps n'y arrive pas tout à fait.
-Quand tu rouvres les yeux, tu es de l'autre côté du col, sur le dos, et la cheffe des éclaireurs te tire par le col de ton manteau. « Tous passés », dit-elle. « À cause de toi, ou grâce à toi. Je n'ai pas encore décidé. »
-Ta joue gauche ne sent plus rien. Quand tu la touches, elle craque comme du givre.
-* prudent | Te relever et suivre le groupe. -> ~sud>a4_sud_falaise ; aff survie+1
-* audacieux | Te relever et prendre la tête de la colonne, pour montrer que tu tiens encore debout. -> ~sud>a4_sud_falaise ; aff courage+1 ambition+1 ; compte commande+1
-
