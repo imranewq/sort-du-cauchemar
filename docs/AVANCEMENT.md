@@ -101,6 +101,27 @@ Ordre de travail conseillé. Pousser après chaque point.
    - la recherche ciblée du validateur choisit l'image avant le sommeil qui mène au bon Cauchemar, vise un Aspect porteur de l'étiquette pour les Défauts liés à l'Aspect, et insiste jusqu'à 12 000 essais pour les Aspects rares ;
    - styles : 0,5 % de même Aspect entre deux styles différents ; aucun Défaut au-dessus de 18 % des parties au hasard.
 
-## Prochaine étape : étape 3 (Actes II à IV)
+## Prochaine étape : étape 3, en commençant par les Actes II et III
 
-Réécrire en version longue l'Académie (Acte II), le Royaume des Rêves (Acte III) et le retour au monde éveillé (Acte IV), avec combats par familles d'Aspect, entraves de Défaut et blessures dans chaque grand combat (voir CLAUDE.md, règle 7). Reprendre au passage les avertissements de cohérence hérités du prototype (Cour, Brasier, Acte III).
+**Demande de l'utilisateur (2 décembre)** : réécrire jusqu'à l'Acte III inclus, pour avoir au plus vite une version jouable en version longue du Prologue à la fin de l'Acte III. Rien n'est encore commencé pour l'étape 3. L'Acte IV et la suite restent en texte du prototype pour l'instant (ils fonctionnent déjà).
+
+### 3.1 Acte II : l'Académie de l'Éveil (`histoire/acte2_academie.txt`, réserve `histoire/evenements/ev_aca.txt`)
+- [ ] État actuel : 18 scènes du prototype (`a2_reveil` … `a2_fin`) et 5 événements, en texte court.
+- [ ] Objectif : 20 à 25 scènes par partie, événements compris (environ 15 scènes propres et 8 à 10 événements tirés). Réserve portée à 11 ou 12 événements, dont au moins un combat.
+- [ ] Ordre : lire le fichier, garder la trame (l'inspectrice Varga, le transfert, l'arrivée, Sunny, Nephis, Cassie, Caster, le duel contre Rhyse, Garrow, le choix de la cohorte, l'incident, la fin d'acte), puis réécrire en scènes longues, sur plusieurs semaines d'Académie.
+- [ ] À **garder** (lus dans l'Acte III ou plus loin) :
+  - les flags `capa_maitrisee`, `cohorte_cassie`, `cohorte_caster`, `cohorte_nephis`, `cohorte_seul`, `cohorte_sunny`, `savoir_rivage`, `soupcon_sunny`, `promesse_maison` (ev_aca) ;
+  - les relations Sunny, Nephis, Cassie, Caster, Rhyse (seuils lus plus loin : `rel:Sunny>=30`, `rel:Nephis>=30`…).
+- [ ] L'Académie est le premier acte **après** l'Aspect : chaque combat (le duel, les entraînements, l'incident) doit proposer des choix `si famille:…` avec `{capa}`, des blessures, et les marqueurs de Défaut (voir CLAUDE.md, règle 7). C'est aussi le bon endroit pour que le joueur découvre son Défaut en situation (entraînement, examen médical, cours sur les runes…).
+- [ ] Les seuils des `test` du prototype sont devenus trop faciles : à l'arrivée à l'Académie, la médiane des affinités est d'environ 13 en courage, 14 en compassion et 18 en survie (voir `npm run analyse -- affinites a2_reveil`). Régler les seuils avec cet outil.
+
+### 3.2 Acte III : le Royaume des Rêves (`histoire/acte3_reves.txt`, réserve `histoire/evenements/ev_cite.txt`)
+- [ ] État actuel : 41 scènes du prototype (`a3_arrivee` … `a3_fin_veilleur`) et 4 événements (réserve `cite`). Les combats ont déjà leurs choix d'Aspect et leurs blessures (passe de l'étape 2), à garder et enrichir.
+- [ ] Objectif : 30 à 40 scènes par partie. Réserve portée à 11 ou 12 événements (Rivage Oublié, Labyrinthe, Cité Sombre).
+- [ ] À **garder** (lus plus loin) : `exploit_reves`, `fin_ensemble`, `fin_prix`, `fin_traitre`, `fin_veilleur`, `nature_divine`, `sacrifie`, `secret_sunny`, `trahi`, `info_chateau` (ev_cite), et les relations Sunny, Nephis, Cassie, Kai, Effie, Brok.
+- [ ] Garder les fins et jalons existants : jalons « Ceux qui sont revenus », « Le prix du passage », « Seul{|e} de l'autre côté », « Celui qui a entendu » (avec `@suite a4_retour`), et les fins « Le Seigneur du Château Lumineux » et « Celui qui a tenu la porte ».
+- [ ] Les avertissements de cohérence hérités du prototype sont à régler ici (`a3_cache`, `a3_mer`…, voir `npm run valider -- --parties 2000 --detail`) : chaque choix vers une même scène doit poser son propre flag raconté.
+
+### 3.3 Ensuite
+- [ ] Mettre à jour ce fichier et pousser après chaque acte (le conteneur est temporaire).
+- [ ] Puis Acte IV (`acte4_eveil.txt`, réserves `eveil` et `sud`), pour finir l'étape 3.

@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "valider": "node outils/valider.js",
     "valider:rapide": "node outils/valider.js --parties 2000",
+    "analyse": "node outils/analyse.js",
     "test:e2e": "playwright test --trace off",
     "icones": "node outils/icones.js"
   },

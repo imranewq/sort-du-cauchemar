@@ -2,6 +2,8 @@
 
 À lire en premier à chaque nouvelle session. Voir ensuite `docs/AVANCEMENT.md` (où on en est), `docs/PLAN.md` (plan validé) et `docs/DSL.md` (langage des scènes).
 
+**Priorité actuelle (demande de l'utilisateur, 2 décembre)** : étape 3, réécrire en version longue l'Acte II (Académie) puis l'Acte III (Royaume des Rêves), pour avoir une version jouable en version longue jusqu'à la fin de l'Acte III. Le plan détaillé est dans `docs/AVANCEMENT.md`, section « Prochaine étape ».
+
 ## Le projet
 
 Fan-game narratif à choix, **en français**, dans l'univers de *Shadow Slave* (Guiltythree), pour l'usage personnel de l'utilisateur.
@@ -68,14 +70,48 @@ npm run build
 npm run test:e2e
 ```
 
+```bash
+npm run analyse -- longueur 1_mine
+```
+
+```bash
+npm run analyse -- affinites a2_reveil
+```
+
+```bash
+npm run analyse -- aspect etendard
+```
+
 - `npm run valider` vérifie la structure, simule 20 000 parties et cherche chaque fin et chaque Aspect.
 - `npm run valider -- --parties 2000 --detail` est la version rapide, avec tous les avertissements.
 - `npm run test:e2e` lance Playwright 1.63.0 : une partie complète sur PC et une sur téléphone. Les navigateurs sont dans `/opt/pw-browsers`.
+- `npm run analyse -- longueur <motif>` : scènes jouées par partie dans les fichiers dont le nom contient `<motif>` (événements tirés comptés à part), mots, et issues. Sert à vérifier la longueur d'un acte ou d'un Cauchemar.
+- `npm run analyse -- affinites <scène>` : quartiles des affinités en arrivant à une scène. Sert à régler les seuils des `test`.
+- `npm run analyse -- aspect <id>` : qui gagne quand on vise cet Aspect, et le meilleur écart de score. Sert à rééquilibrer un Aspect « impossible à obtenir ».
 
 Commits :
 - auteur `imranewq <imranewq@users.noreply.github.com>` ;
 - terminer le message par les lignes `Co-Authored-By` et `Claude-Session` données par le système ;
 - pousser avec `git -c push.negotiate=true push origin main`. L'avertissement « push negotiation failed » n'est pas une erreur.
+
+## Méthode d'écriture d'un acte ou d'un Cauchemar (apprise à l'étape 2)
+
+1. Lire l'ancien texte, relever les flags et relations lus ailleurs (les garder), noter les fins et jalons.
+2. Écrire par morceaux (un jour, ou un tiers de l'acte à la fois), en ajoutant au fichier, puis valider.
+3. Structure qui marche : 4 « jours », chacun avec une grande scène d'ouverture, 3 ou 4 branches courantes, un combat (`@combat`) avec ses issues (réussite, blessure, mort), et une réserve d'événements tirée entre les jours (`~reserve*3>suite`). Le boss a 5 à 7 issues dont un secret (`secret_*`, nature rare) et, pour un Cauchemar, une fin définitive.
+4. Régler les seuils des `test` avec `npm run analyse -- affinites <scène>` : le seuil doit se situer vers la médiane ou le 3e quartile des affinités à ce moment-là, sinon il ne filtre rien.
+5. Vérifier la longueur avec `npm run analyse -- longueur <fichier>`, puis `npm run valider -- --parties 3000 --detail` (régler tous les avertissements de ses propres scènes), puis `npm run valider` complet sur 2 ou 3 graines (`--graine N`). Les validations rapides (3 000 parties) peuvent signaler à tort des Aspects rares : seul le résultat complet compte.
+6. Si un Aspect ou Défaut devient « impossible à obtenir » : `npm run analyse -- aspect <id>`, puis lui ajouter des `flags` tirés des nouvelles scènes qui lui correspondent (par exemple les choix de commandement pour l'Étendard Vivant). Ne pas toucher à `ECHELLE` (`src/moteur/aspect.js`) sans raison.
+7. Ajouter les nouveaux lieux dans `donnees/lieux.js` (et une ambiance dans `src/ui/ambiance.js` si besoin), et les flags des Aspects propres à un Cauchemar dans leurs `poids`.
+
+## Pièges connus
+
+- Accords : `fier{|ère}` donne « fierère ». Écrire `fi{er|ère}`, `dangereu{x|se}`, `lég{er|ère}`, et ne jamais accorder un mot invariable (`rapide`, pas `rapide{|e}`). Le validateur signale ces erreurs.
+- Un choix ne peut avoir qu'un seul `si` : combiner avec `&` et des parenthèses.
+- Les flags de réussite (`exploit`, `secret_*`) se placent **après** le `test`.
+- Les conditions `?flag:` d'une scène sont évaluées à l'affichage, **après** ses `@effets` et `@si` : pour raconter un flag qu'on pose dans la même scène, poser un flag dédié et le tester.
+- Toute scène de mort doit rester atteignable (sinon erreur « scène inaccessible »).
+- Les chiffres des avertissements et des statistiques : les recopier de `npm run valider`, ne pas les deviner.
 
 ## Où mettre quoi
 
@@ -89,5 +125,5 @@ Commits :
 | Interface | `src/ui/` |
 | Sons générés | `src/audio/son.js` |
 | Ambiances animées | `src/ui/ambiance.js` (table `AMB`) |
-| Validateur | `outils/valider.js` |
+| Validateur | `outils/valider.js` ; outils de diagnostic : `outils/analyse.js` |
 | Tests navigateur | `tests/e2e/` |
