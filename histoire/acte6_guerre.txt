@@ -25,18 +25,18 @@ Tu es Maître. Tu ne peux plus te contenter de survivre. Ton choix pèsera.
 @lieu domaine_valor
 @effets decouvre domaine_valor
 @journal Sous la bannière de Valor | Tu combats pour le Clan Valor.
-Le Domaine de Valor est un réseau de citadelles reliées par des routes pavées d'os blancs. Partout, l'ordre, la discipline, les armures polies. Dame Ilse, devenue Sainte depuis la chute du Quadrant Sud, t'accueille au sommet d'un crâne-forteresse.
+Le Domaine de Valor est un réseau de citadelles reliées par des routes pavées d'os blancs. Partout, l'ordre, la discipline, les armures polies. Dame Isolde, devenue Sainte depuis la chute du Quadrant Sud, t'accueille au sommet d'un crâne-forteresse.
 Ta première mission arrive dès le lendemain. Une citadelle de Dormeurs sans Clan, sur la frontière, a laissé passer des éclaireurs de Song. Le Clan ordonne de la « neutraliser ». Le mot est choisi avec soin.
 * prudent | Obéir, mais neutraliser au sens le plus doux : désarmer, pas tuer. -> v6_02 ; aff loyaute+1 compassion+1 ; flag valor_doux
 * cruel | Obéir à la lettre. Le Clan a ses raisons. -> v6_02 ; aff loyaute+2 cruaute+2 ; flag valor_brutal ; div Tu as rasé une citadelle de Dormeurs sans Clan sur ordre de Valor.
 * compatissant | Prévenir la citadelle en secret pour qu'elle évacue. -> v6_02 ; aff compassion+2 ruse+1 ; flag valor_trahison_douce ; compte mensonge+1
-* audacieux | Refuser l'ordre devant Dame Ilse. -> v6_02 ; aff courage+2 ; flag valor_refus ; rel Ilse-15 rival "Elle t'a vu{|e} refuser un ordre du Clan."
+* audacieux | Refuser l'ordre devant Dame Isolde. -> v6_02 ; aff courage+2 ; flag valor_refus ; rel Isolde-15 rival "Elle t'a vu{|e} refuser un ordre du Clan."
 
 === v6_02
 @lieu plaine_dieux
 @journal Le champion de Song | Un champion de Song t'a défié{|e}.
 ?flag:valor_refus :: Ton refus a fait le tour du Domaine. Certains chevaliers ne te saluent plus. D'autres te saluent plus bas qu'avant.
-Au troisième jour de bataille, un champion de Song s'avance seul entre les deux armées. Un Maître, comme toi, au visage couvert d'un voile de soie, armé d'une lance d'os. Il défie le meilleur de Valor. Dame Ilse te désigne.
+Au troisième jour de bataille, un champion de Song s'avance seul entre les deux armées. Un Maître, comme toi, au visage couvert d'un voile de soie, armé d'une lance d'os. Il défie le meilleur de Valor. Dame Isolde te désigne.
 Le duel dure longtemps. Au bout du compte, ton adversaire est à genoux, désarmé, ta lame sur sa gorge. Les deux armées retiennent leur souffle.
 * cruel | L'achever. C'est la guerre. -> v6_03 ; aff cruaute+2 courage+1 ; flag champion_tue ; eclat Éclats du Champion de Song :: Des fragments d'âme d'un Maître, soyeux et froids.
 * compatissant | L'épargner devant les deux armées. -> v6_03 ; aff compassion+2 ; flag champion_epargne
@@ -49,11 +49,11 @@ Le duel dure longtemps. Au bout du compte, ton adversaire est à genoux, désarm
 ?flag:champion_visage :: Sous le voile, un garçon à peine plus vieux que toi, des Périphéries, comme beaucoup. Il te regarde sans peur. « On est les mêmes », dit-il. « Ils nous font juste porter des couleurs différentes. »
 ?flag:champion_prisonnier :: Le prisonnier parle. Il raconte que Song n'a pas commencé la guerre. Que personne ne sait qui l'a commencée. Que les deux Souverains semblent presque soulagés qu'elle ait lieu.
 ?flag:champion_tue :: Le Domaine de Valor t'acclame comme un héros. Tu as du sang sur les mains et des fleurs dans les bras.
-Dame Ilse te convoque. « Tu vas bientôt affronter ton Troisième Cauchemar », dit-elle. « Tu le sens, comme moi je l'ai senti. Si tu en reviens Saint{|e}, le Clan Valor veut ton serment éternel au Souverain. Pas à moi. À lui. » Elle hésite. « Ceux qui le prêtent ne sont plus tout à fait les mêmes après. »
+Dame Isolde te convoque. « Tu vas bientôt affronter ton Troisième Cauchemar », dit-elle. « Tu le sens, comme moi je l'ai senti. Si tu en reviens Saint{|e}, le Clan Valor veut ton serment éternel au Souverain. Pas à moi. À lui. » Elle hésite. « Ceux qui le prêtent ne sont plus tout à fait les mêmes après. »
 * prudent | Promettre de prêter serment au Souverain. -> ~guerre*2>t6_01 ; aff loyaute+2 ; flag valor_loyal
 * rusé | Promettre, sans intention de tenir. -> ~guerre*2>t6_01 ; aff ruse+2 ; compte mensonge+1 ; flag valor_feinte
-* audacieux | Lui demander ce qu'elle entend par « plus tout à fait les mêmes ». -> ~guerre*2>t6_01 ; aff curiosite+2 ; flag doute_souverains ; rel Ilse+10 "Elle t'a avoué que le serment l'avait changée."
-* compatissant | Refuser. Tu ne donneras ton âme à personne. -> ~guerre*2>t6_01 ; aff courage+1 loyaute-1 ; flag valor_rupture ; rel Ilse-10 rival
+* audacieux | Lui demander ce qu'elle entend par « plus tout à fait les mêmes ». -> ~guerre*2>t6_01 ; aff curiosite+2 ; flag doute_souverains ; rel Isolde+10 "Elle t'a avoué que le serment l'avait changée."
+* compatissant | Refuser. Tu ne donneras ton âme à personne. -> ~guerre*2>t6_01 ; aff courage+1 loyaute-1 ; flag valor_rupture ; rel Isolde-10 rival
 
 # ---------- Voie de Song ----------
 
@@ -202,7 +202,7 @@ Un émissaire arrive à tes portes. Ni de Valor, ni de Song. Il porte une armure
 @lieu plaine_dieux
 @journal La bataille des Os | La bataille décisive de la guerre des Domaines.
 La bataille décisive a commencé pendant ton Cauchemar. Les deux armées se sont jetées l'une sur l'autre au centre de la plaine, et des milliers d'Éveillés meurent entre les côtes des dieux morts.
-?flag:camp_valor :: Les chevaliers de Valor te voient revenir et poussent un cri. Dame Ilse lève son épée vers toi.
+?flag:camp_valor :: Les chevaliers de Valor te voient revenir et poussent un cri. Dame Isolde lève son épée vers toi.
 ?flag:camp_song :: Les Éveillés de Song s'écartent devant toi, avec respect et méfiance. Le Sénéchal te fait signe depuis une litière.
 ?flag:camp_nephis :: Nephis combat seule au centre de la plaine, entre les deux armées, une flamme blanche dans chaque main. Elle t'attendait.
 ?flag:camp_libres :: La Citadelle des Sans-Clan brûle. Les deux Clans ont fini par s'en prendre à elle. Corvin tient la porte avec trois hommes.

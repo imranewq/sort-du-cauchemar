@@ -39,7 +39,7 @@ Tu sens ton âme changer de forme. Plus dense. Plus vaste. Comme une maison à q
 @journal Le retour du Maître | Le monde éveillé ne te regarde plus de la même façon.
 Tu te réveilles dans une chambre que tu ne connais pas, entouré{|e} de gens que tu ne connais pas, qui se lèvent tous quand tu ouvres les yeux.
 Un Maître. Dans le monde éveillé, les Maîtres sont des généraux, des seigneurs, des légendes. Il y en a quelques milliers pour des milliards d'humains. Tu en fais partie, maintenant.
-?flag:faction_valor :: Dame Ilse est là, en armure d'apparat. Elle s'incline devant toi. Pas profondément. Mais elle s'incline. « Le Clan Valor a des projets pour toi », dit-elle. « Des projets à ta mesure. »
+?flag:faction_valor :: Dame Isolde est là, en armure d'apparat. Elle s'incline devant toi. Pas profondément. Mais elle s'incline. « Le Clan Valor a des projets pour toi », dit-elle. « Des projets à ta mesure. »
 ?flag:faction_song :: Le Sénéchal Orel a fait livrer des fleurs blanches dans ta chambre. Beaucoup de fleurs. La carte dit simplement : « Félicitations. Nous en reparlerons. »
 ?flag:faction_gouv :: Varga est assise au pied de ton lit, une tablette sur les genoux. « Maître », dit-elle avec un demi-sourire. « Ça vous va mal. Ça vous ira mieux dans un an. »
 ?flag:faction_nephis :: Nephis est à la fenêtre. Elle aussi a Ascendu, tu le sens immédiatement : une chaleur blanche dans l'air de la pièce. « On a avancé », dit-elle. « Pas encore assez. »
