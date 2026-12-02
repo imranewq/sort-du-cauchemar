@@ -422,85 +422,205 @@ Les semaines passent. Tous les soirs, le tunnel. Tous les soirs, les lames. Tu n
 ?!statut:Cassie=mort :: Cassie vient presque tous les soirs. Elle s'assoit au bout du quai et elle dit « gauche » ou « attention » une demi-seconde avant les coups de Nephis. Au début, ça t'aide. Ensuite, Nephis lui demande de se taire, et tu apprends à l'entendre toi-même.
 * prudent | Continuer. -> ~eveil*2>a4_porte ; aff loyaute+1 ; flag metro_semaines
 
-# --- Suite provisoire (morceau 2) ---
+# ---------------------------------------------------------------------
+# 2. LA PORTE DES PÉRIPHÉRIES
+# ---------------------------------------------------------------------
 
 === a4_porte
 @lieu porte_peripherie
 @effets decouvre porte_peripherie
 @journal La Porte des Périphéries | Une Porte s'est ouverte en pleine ville.
 Les sirènes commencent à trois heures du matin. Toutes en même temps, partout, comme si la ville entière se mettait à hurler.
-Une Porte s'est ouverte dans les Périphéries. Pas une petite : une déchirure de dix mètres de haut au milieu d'un marché, d'où sortent des choses qui n'ont jamais eu besoin d'apprendre à marcher dans notre monde. Les écrans parlent d'une Porte de rang Déchu. Les gens qui y vivent ne parlent plus du tout.
-?flag:faction_valor :: Le Clan Valor envoie ses chevaliers en formation serrée. Dame Isolde te place au deuxième rang. « Tiens la ligne. Le Clan regarde. »
-?flag:faction_song :: Le Clan Song n'envoie personne. Le Sénéchal t'appelle : « Restez en dehors de ça. Les Périphéries ne sont pas notre priorité. » Tu raccroches. Tu es déjà dans la rue.
-?flag:faction_gouv :: Brok te jette un gilet pare-balles qui ne servira à rien et une radio qui servira à tout. « On évacue d'abord. On tue ensuite. On meurt en dernier. »
+Tu es debout avant d'être réveillé{|e}. Ton corps se souvient de la marée noire et de l'étang de l'Académie. Sur l'écran de ton téléphone, une seule ligne, en rouge : « Porte de rang Déchu. Secteur Périphéries Est. Tous les Éveillés disponibles. »
+Une Porte s'est ouverte dans les Périphéries. Pas une petite : une déchirure de dix mètres de haut au milieu du marché couvert, sous l'ancienne halle de tôle, à l'heure où les marchands installent leurs étals. D'où sortent des choses qui n'ont jamais eu besoin d'apprendre à marcher dans notre monde.
+---
+Quand tu arrives, le marché brûle. La tôle de la halle s'est effondrée d'un côté. Des étals renversés, des fruits écrasés, des flaques d'huile qui flambent. L'odeur : le plastique, la viande grillée, et en dessous, l'odeur florale et écœurante de la mer noire. Tu la reconnais. Tu ne l'oublieras jamais.
+Des gens courent dans tous les sens, en pyjama, pieds nus, avec des enfants dans les bras. D'autres ne courent plus. Les écrans parlent d'une Porte de rang Déchu. Les gens qui vivent ici ne parlent plus du tout.
+?flag:faction_valor :: Le Clan Valor arrive en formation serrée, en armures claires, dans un silence de procession. Dame Isolde te place au deuxième rang. « Tiens la ligne. Le Clan regarde. » La ligne avance vers le quartier commercial, à l'ouest. Les tours d'habitation sont à l'est.
+?flag:faction_song :: Le Clan Song n'envoie personne. Le Sénéchal t'appelle sur une ligne privée : « Restez en dehors de ça. Les Périphéries ne sont pas notre priorité. Il y a cependant une petite chose que vous pourriez récupérer pour nous, dans le marché. » Tu es déjà dans la rue.
+?flag:faction_gouv :: Brok te jette un gilet pare-balles qui ne servira à rien et une radio qui servira à tout. « On évacue d'abord. On tue ensuite. On meurt en dernier. » Maud tricote dans la camionnette jusqu'à la dernière seconde, puis range ses aiguilles et sort une hache.
 ?flag:faction_nephis :: Nephis est déjà partie. Tu la retrouves sur un toit, au-dessus du marché, une épée d'argent à la main. Elle ne t'a pas attendu{|e}. Elle savait que tu viendrais.
-?orig:peripherie :: C'est ton marché. Ta rue. Le stand de Nan est quelque part sous les débris.
-Au milieu du chaos, une ombre maigre se faufile entre les créatures, et elles ne semblent pas la voir. Sunny, évidemment. Il évacue un groupe d'enfants par une ruelle, sans un bruit, comme s'il avait fait ça toute sa vie.
-[[Une créature sort de la Porte. Démon Déchu.]]
-* compatissant | Aider Sunny à évacuer les civils. Les monstres attendront. -> a4_porte_civils ; aff compassion+2 loyaute+1 ; rel Sunny+10 "Vous avez évacué des enfants ensemble pendant l'attaque de la Porte." ; bloque dtag:humains :: {defaut} : les civils fuient devant toi autant que devant les monstres.
-* audacieux | Affronter le Démon avant qu'il n'atteigne les immeubles. -> a4_porte_demon ; aff courage+2 ; test aff:courage>=14 / flag:exploit_reves / aff:survie>=16 sinon a4_porte_blesse
-* rusé | Trouver le cœur de la Porte et chercher comment la refermer. -> a4_porte_coeur ; aff curiosite+2 ruse+1
+?orig:peripherie :: C'est ton marché. Ta rue. Le stand de Nan est quelque part sous la tôle effondrée. Tu ne la vois pas.
+---
+Au milieu du chaos, une ombre maigre se faufile entre les créatures, et elles ne semblent pas la voir. Sunny, évidemment. Il évacue un groupe d'enfants par une ruelle, sans un bruit, comme s'il avait fait ça toute sa vie. Il l'a sans doute fait toute sa vie.
+Puis la Porte frémit, et quelque chose de plus grand sort.
+Il est haut comme deux hommes. Maigre, voûté, enveloppé d'une sorte de manteau de suie qui fume en permanence. Ses bras sont trop longs, et au bout, au lieu de mains, il a des faux de verre noir, courbes, qui sifflent quand il les bouge. Il n'a pas de visage, seulement une fente horizontale d'où sort une fumée grise. Il ne court pas. Il marche vers les tours d'habitation, à l'est, avec une patience de faucheur.
+[[Moissonneur de Suie. Démon Déchu.]]
+Partout où il passe, les gens s'effondrent. Pas blessés : endormis, d'un coup, au milieu d'un pas, comme si la fumée leur volait la volonté de rester debout.
+* compatissant | Aider Sunny à évacuer les civils. Les monstres attendront. -> a4_porte_civils ; aff compassion+2 loyaute+1 ; rel Sunny+10 "Vous avez évacué des enfants ensemble pendant l'attaque de la Porte." ; flag porte_civils_choix ; bloque dtag:humains :: {defaut} : les civils fuient devant toi autant que devant les monstres.
+* audacieux | Affronter le Moissonneur avant qu'il atteigne les tours. -> a4_porte_demon ; aff courage+2 ; compte affront+1 ; flag porte_demon_choix
+* rusé | Trouver le cœur de la Porte et chercher comment la refermer. -> a4_porte_coeur ; aff curiosite+2 ruse+1 ; bloque dtag:portes :: {defaut} : si tu t'approches de cette Porte, tu n'en reviendras pas.
+* prudent | Suivre la radio de Brok : évacuer par secteurs, méthodiquement, rue après rue. -> a4_porte_civils ; aff loyaute+2 survie+1 ; si flag:faction_gouv ; flag porte_protocole ; rel Brok+10 "Tu as suivi son plan pendant la nuit de la Porte."
 * cruel | Obéir à ta faction, même si elle te demande de laisser des gens derrière. -> a4_porte_ordre ; aff ambition+2 cruaute+1 ; si flag:faction_valor / flag:faction_song
+
+=== a4_porte_demon
+@lieu porte_peripherie
+@combat
+@journal Le Moissonneur de Suie | Tu t'es placé{|e} entre le Démon et les tours.
+Tu cours. Tu le dépasses, par une rue parallèle, et tu te places entre lui et la première tour d'habitation. Derrière toi, une porte d'immeuble, et dans le hall, des gens en pyjama qui hésitent à sortir. Devant toi, le Moissonneur.
+Il s'arrête. Il te regarde, ou il tourne vers toi la fente qui lui sert de visage. La fumée qui en sort s'épaissit, s'étire vers toi, et tu sens l'envie de dormir te monter dans les jambes, lourde, douce, comme une couverture qu'on pose sur toi.
+?dtag:sommeil :: Ton Défaut te vole déjà tes nuits. Pour une fois, c'est une arme : ton corps ne sait plus dormir, même quand on le lui ordonne. La fumée glisse sur toi.
+?flag:faction_nephis :: Sur le toit d'en face, Nephis te voit. Elle saute. Elle sera là dans dix secondes.
+?flag:faction_valor :: Derrière toi, la ligne de Valor est restée à l'ouest. Dame Isolde t'a vu{|e} quitter le rang. Tu l'entends crier ton nom, une fois, comme un ordre.
+---
+Il lève une faux. Le verre noir siffle. Il frappe en diagonale, très vite, beaucoup plus vite que sa démarche ne le laissait croire. La lame passe à un doigt de ta gorge et coupe un lampadaire en deux derrière toi. Le lampadaire tombe dans la rue avec un fracas de cloche.
+Des téléphones, aux fenêtres de la tour, sont déjà braqués sur toi.
+?blessure:nombre>=1 :: Tes blessures pèsent. Tu sais que tu n'auras pas droit à un long combat.
+* audacieux | Entrer sous ses faux, au corps à corps, là où elles sont trop longues pour frapper. -> a4_porte_demon_fin ; aff courage+2 ; flag demon_dessous ; test aff:courage>=43 / flag:exploit_reves & aff:courage>=38 / flag:geste_garrow & aff:courage>=39 sinon a4_mort_porte ; bloque blessure:morsure_anguille / blessure:clavicule / blessure:griffes_ricaneur :: Ta blessure toute fraîche te ralentit trop pour entrer sous ses faux.
+* audacieux | Briser ses faux de verre avec {capa}. -> a4_porte_demon_fin ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag demon_force ; blessure eclats_suie Éclats de verre noir :: Les faux du Démon ont éclaté sous ton Aspect. Des éclats de verre noir sont restés dans tes bras, et ils brûlent comme de la glace.
+* prudent | Tenir la porte de l'immeuble derrière {capa}, et laisser venir les autres Éveillés. -> a4_porte_demon_fin ; aff loyaute+2 ; si famille:garde / famille:soin ; flag demon_garde
+* rusé | Disparaître dans sa propre fumée avec {capa}, et frapper la fente de son visage. -> a4_porte_demon_fin ; aff ruse+2 courage+1 ; si famille:ombre / famille:mouvement ; flag demon_ombre ; test aff:ruse>=26 / aff:survie>=46 sinon a4_porte_blesse
+* prudent | Voir avec {capa} d'où vient la fumée, et quel souffle la nourrit. -> a4_porte_demon_fin ; aff curiosite+2 ; si famille:perception / famille:esprit ; flag demon_lu
+* audacieux | Crier aux gens de la tour de fermer leurs fenêtres et de se mouiller le visage, de toute ta voix et de tout ton Aspect. -> a4_porte_demon_fin ; aff loyaute+1 compassion+1 ; si famille:parole ; compte commande+1 ; flag demon_voix ; bloque dtag:voix :: {defaut} : ta voix s'éteindrait avant le troisième étage.
+* rusé | Couper la conduite de gaz de la rue, et l'attirer dessus. -> a4_porte_demon_fin ; aff ruse+2 cruaute+1 ; flag demon_gaz ; test aff:ruse>=26 / aff:curiosite>=28 sinon a4_porte_blesse
+* prudent | Reculer jusqu'à la tour, en le gardant en vue, et attendre les autres. -> a4_porte_blesse ; aff survie+2 ; compte recul+1 ; flag demon_recul
+
+=== a4_mort_porte
+@lieu porte_peripherie
+@special mort
+@journal Le Moissonneur | La suie t'a pris{|e}.
+Tu entres sous ses faux. C'est le bon endroit. C'est le seul endroit. Pendant une seconde, tu es contre lui, dans son manteau de suie, et ta lame frappe, et frappe encore.
+Puis la fumée entre dans ta bouche.
+Elle est douce. Elle est tiède. Elle a le goût du sommeil après une très longue journée. Tes bras ralentissent. Ta lame pèse. Tu penses, très clairement : il faut que je reste debout. Et tu t'allonges dans la rue, au milieu des débris, comme dans un lit.
+---
+La faux descend. Tu ne la sens pas. Tu dors déjà.
+Sur les écrans du lendemain, on verra une vidéo tremblée, filmée depuis le sixième étage : une silhouette minuscule face à quelque chose d'immense, qui tient quatre secondes, puis qui s'allonge. On floutera la fin. On donnera ton nom.
+?orig:peripherie :: La vieille Nan reconnaîtra ta silhouette sur l'écran. Elle éteindra la télévision. Elle ne la rallumera plus.
+[[L'Éveillé{|e} a péri.]]
+
+=== a4_porte_blesse
+@lieu porte_peripherie
+@effets blessure fauche Fauché{|e} :: Une faux de verre noir t'a ouvert du flanc jusqu'à la hanche. Les points tirent, et la fumée du Démon t'a laissé un sommeil lourd qui ne te quitte pas.
+@journal Blessé{|e} | Le Démon t'a laissé{|e} pour mort{|e}.
+?flag:demon_ombre :: Tu disparais dans la fumée. Elle ne te cache pas. Elle te reconnaît. Elle est à lui.
+?flag:demon_gaz :: La conduite cède. Le gaz siffle. Le Démon ne vient pas dessus. Il s'arrête, juste avant, comme s'il sentait l'odeur, et c'est vers toi qu'il se tourne.
+?flag:demon_recul :: Tu recules. Tu le gardes en vue. Il n'a pas besoin de toi : il passe à côté, vers la tour, et en passant, presque distraitement, il te fauche.
+?flag:coeur_parle :: Tu lui parles. Elle t'écoute, peut-être. Puis ce qui est derrière elle la pousse, et elle te traverse comme une vague, et tu es projeté{|e} de l'autre côté de la rue.
+?flag:coeur_bras :: Tu plonges le bras dans la lumière. Elle est froide. Elle est pleine. Quelque chose, de l'autre côté, te prend la main et serre, et te repousse, si fort que tu traverses la rue.
+Le Démon est plus rapide que tout ce que tu as affronté sur le Rivage. Il te fauche d'un revers, et le monde devient une suite d'images floues : le ciel orange, une vitrine qui éclate, le goût du sang, le bitume contre ta joue.
+Tu ne meurs pas. Quelqu'un te traîne à l'abri, sous un porche, par les épaules. Tu reconnais, à travers le brouillard, une silhouette maigre et des cheveux noirs.
+« Tu me dois une deuxième vie », dit Sunny. « Je commence à tenir une comptabilité. »
+?!flag:dette_sunny :: « Enfin. Une première. Je note. »
+---
+Tu passes la fin de la nuit sur un brancard, dans un gymnase transformé en hôpital, à écouter les sirènes et les gens qui appellent des noms. Le Moissonneur est abattu à l'aube par trois Maîtres de Valor, au pied de la quatrième tour. Il a eu le temps d'en atteindre trois.
+La Porte finit par se refermer d'elle-même, épuisée. Le bilan est lourd.
+* prudent | Continuer. -> a4_apres_porte ; rel Sunny+10 "Il t'a sauvé la vie pendant l'attaque de la Porte." ; flag blesse_porte
+
+=== a4_porte_demon_fin
+@lieu porte_peripherie
+@journal Le Démon de la Porte | Tu as abattu un Démon Déchu en pleine ville.
+?flag:demon_dessous :: Tu entres sous ses faux. Elles sifflent au-dessus de toi, derrière toi, trop longues pour te toucher. Tu frappes dans le manteau de suie, à l'aveugle, là où il devrait y avoir un ventre. Il y en a un. Tu retiens ton souffle pendant tout le combat, pour ne pas respirer la fumée. Quarante secondes. Tu ne savais pas que tu pouvais.
+?flag:demon_force :: Ton Aspect frappe la première faux. Le verre noir éclate comme une vitre. La deuxième. Le Démon recule, les bras terminés par des moignons de verre, et sa fumée vacille. Tes bras saignent d'éclats noirs. Tu frappes encore.
+?flag:demon_garde :: Tu tiens la porte. Le Démon frappe ton Aspect, une fois, deux fois, dix fois. La fumée glisse dessus sans entrer. Derrière toi, dans le hall, les gens attendent, serrés. Au bout de quatre minutes, la cavalerie arrive : des Éveillés de toutes les factions, qui l'encerclent et le mettent à terre.
+?flag:demon_ombre :: Tu disparais dans sa fumée comme dans ta propre ombre. Il cherche. Il fauche l'air. Ta lame entre dans la fente de son visage, d'en bas, jusqu'à la garde. La fumée s'éteint d'un coup, comme une bougie.
+?flag:demon_lu :: Ton Aspect voit la fumée : elle ne vient pas de lui. Elle vient de la Porte, par un fil fin, presque invisible, qui le relie à la déchirure. Tu le coupes. Le Démon chancelle, comme un pantin dont on a lâché un fil.
+?flag:demon_voix :: Ta voix monte, plus haut que les sirènes. Les fenêtres se ferment, étage après étage. La fumée bute contre les vitres. Le Démon s'arrête, désorienté, sans personne à endormir. Les Éveillés qui arrivent le trouvent immobile au milieu de la rue, et l'abattent.
+?flag:demon_gaz :: La conduite de gaz cède. Tu l'attires dessus, en courant. Il te suit. L'étincelle vient d'un câble tombé. La rue entière s'embrase. Le Démon brûle, longtemps, en silence. Deux voitures aussi. Et une boutique de tissus, au rez-de-chaussée, dont la propriétaire te regarde depuis le trottoir, en robe de chambre.
+?flag:faction_nephis :: Nephis arrive à la fin, sa lame blanche à la main. Elle n'a rien à faire. Elle te regarde, et elle hoche la tête.
+Au dernier coup, le Démon s'effondre sur les pavés de la rue, et le manteau de suie se défait en fumée, et dessous, il n'y a presque rien : un squelette de verre noir, fragile, qui se brise en tombant.
+[[Tu as tué un Démon Déchu : Moissonneur de Suie.]]
+[[Tu as reçu des éclats d'âme.]]
+---
+Quand tu te retournes, des dizaines de téléphones sont braqués sur toi, aux fenêtres de la tour. Quelqu'un applaudit. Puis d'autres. Puis tout l'immeuble, fenêtre après fenêtre, en pyjama, à quatre heures du matin.
+Le lendemain, ton visage est sur tous les écrans de la ville. On t'appelle « l'Éveillé{|e} des Périphéries ». On passe la vidéo au ralenti. On compte les secondes.
+?flag:faction_valor :: Dame Isolde te convoque le soir même. « Tu as quitté le rang », dit-elle. Puis, plus bas : « Le Clan te pardonne. Cette fois. Il aime les images. »
+* audacieux | Continuer. -> a4_apres_porte ; flag heros_public ; flag exploit_monde ; eclat Éclats du Démon de la Porte :: Des fragments d'âme brûlants, arrachés à un Démon Déchu.
 
 === a4_porte_civils
 @lieu porte_peripherie
 @journal Les civils | Tu as sauvé des vies plutôt que de chercher la gloire.
-Sunny te voit arriver et ne pose pas de question. Il te désigne un immeuble : « Troisième étage. Une famille. Elle refuse de sortir. Moi, ils ne m'écoutent pas. Toi, tu as l'air honnête. C'est un défaut utile. »
-Vous passez la nuit à courir d'un immeuble à l'autre, à descendre des vieillards dans des escaliers effondrés, à porter des enfants à travers des rues où les choses rôdent. Personne ne filmera ça. Personne n'écrira ton nom dans les journaux.
-?orig:peripherie :: Au petit matin, tu retrouves la vieille Nan, couverte de poussière, vivante. Elle ne dit rien. Elle te prend juste la main.
-Au matin, la Porte se referme d'elle-même, épuisée. Le bilan est terrible. Il aurait été pire. Tu le sais parce que tu as compté ceux que tu as sortis.
+?flag:porte_protocole :: Brok parle dans ta radio toute la nuit, d'une voix plate. « Secteur trois. Rue des Tanneurs. Une vieille, au deuxième. Après, le secteur quatre. » Tu fais ce qu'il dit. Il a toujours raison.
+?flag:porte_civils_choix :: Sunny te voit arriver et ne pose pas de question. Il te désigne un immeuble : « Troisième étage. Une famille. Elle refuse de sortir. Moi, ils ne m'écoutent pas. Toi, tu as l'air honnête. C'est un défaut utile. »
+Vous passez la nuit à courir d'un immeuble à l'autre. À descendre des vieillards dans des escaliers effondrés, sur ton dos, une marche à la fois. À porter des enfants endormis par la fumée à travers des rues où les choses rôdent. À défoncer des portes. À mentir aux gens pour qu'ils sortent. À hurler sur ceux qui veulent prendre leur télévision.
+Personne ne filmera ça. Personne n'écrira ton nom dans les journaux.
+---
+À cinq heures du matin, la tour de la rue des Fondeurs commence à pencher. La Porte a mangé ses fondations. Elle va tomber. Dans quelques minutes, ou dans une heure. Personne ne sait.
+Il reste deux appartements avec des gens dedans. Au troisième étage, côté est : une mère et trois enfants, coincés derrière une porte bloquée par un mur effondré. Au rez-de-chaussée, côté ouest : une maison de retraite clandestine, onze vieillards dans des lits, et une aide-soignante seule qui refuse de partir sans eux.
+Sunny regarde les deux portes. Il te regarde. « Je ne peux faire qu'un côté », dit-il. « Toi aussi. »
+?orig:peripherie :: Et à la fenêtre du rez-de-chaussée, parmi les vieillards, il y a un visage que tu connais. La vieille Nan. Elle a perdu son stand. Elle s'est réfugiée ici. Elle te voit. Elle te fait un petit signe du menton, comme autrefois, qui veut dire « pas maintenant », ou peut-être « vas-y ».
+?dtag:malheur :: Ton Défaut te souffle ce que tu sais déjà : ceux qui restent près de toi meurent. Tu ne sais pas si tu dois aller vers eux, ou t'en éloigner.
+* compatissant | Monter au troisième. La mère et les enfants. Sunny prendra les vieillards. -> a4_porte_civils_fin ; aff compassion+2 courage+1 ; flag civils_enfants
+* prudent | Le rez-de-chaussée. Onze vies contre quatre. Sunny montera. -> a4_porte_civils_fin ; aff survie+1 loyaute+1 ; flag civils_vieux
+* audacieux | Les deux. Toi au troisième, puis en bas. Tu iras plus vite que la tour. -> a4_porte_civils_fin ; aff courage+3 ; compte affront+1 ; flag civils_deux ; test aff:courage>=37 / aff:survie>=48 sinon a4_porte_civils_effondre
+* audacieux | Soutenir la tour avec {capa}, le temps que Sunny vide les deux appartements. -> a4_porte_civils_fin ; aff courage+2 loyaute+1 ; si famille:garde / famille:force / famille:element ; flag civils_tour ; blessure dos_tour Dos tordu :: Tu as tenu une tour sur ton Aspect pendant six minutes. Quelque chose s'est déplacé dans ton dos, et ne se remet pas en place.
+
+=== a4_porte_civils_effondre
+@lieu porte_peripherie
+@effets blessure decombres Jambe écrasée :: Un pan de mur est tombé sur ta jambe au troisième étage. Tibia fêlé. Tu boites, et tu ne cours plus.
+@journal La tour | Elle n'a pas attendu.
+Tu montes au troisième. Tu dégages le mur à mains nues. Tu fais sortir la mère, les trois enfants, tu les pousses vers l'escalier. Tu redescends.
+La tour n'attend pas.
+Au deuxième étage, l'escalier se plie sous toi. Un pan de mur tombe sur ta jambe. Tu entends l'os. Tu entends le reste de l'immeuble au-dessus de toi, qui craque, qui gémit, qui choisit.
+---
+Ce sont les pompiers qui te sortent, une heure plus tard, des décombres. Tu étais dans une poche d'air, sous une dalle, avec le bras d'un vieil homme dans le tien. Il ne bougeait plus depuis longtemps.
+Sunny a sorti six des onze. La mère et les trois enfants sont vivants. L'aide-soignante n'a pas voulu partir. Elle est restée.
+?orig:peripherie :: Nan était parmi les six. Elle est assise sur un trottoir, une couverture sur les épaules. Elle te regarde passer sur ta civière. Elle ne dit rien. Elle te prend juste la main, une seconde.
+* prudent | Continuer. -> a4_apres_porte ; flag civils_sauves ; flag civils_effondre ; div La tour de la rue des Fondeurs s'est effondrée sur cinq vieillards et leur aide-soignante.
+
+=== a4_porte_civils_fin
+@lieu porte_peripherie
+@journal La tour de la rue des Fondeurs | Tu as choisi un côté.
+?flag:civils_enfants :: Tu montes. Tu dégages le mur à mains nues, pierre par pierre, avec la tour qui gémit autour de toi. La mère passe la première, puis les trois enfants, que tu portes deux par deux dans l'escalier. Vous sortez dans la rue. La tour tombe dix minutes plus tard. Sunny a sorti sept des onze vieillards. Il ne dit pas lesquels il a laissés. Il ne le dira jamais.
+?flag:civils_vieux :: Tu entres au rez-de-chaussée. Tu portes les lits, les gens, les uns après les autres, avec l'aide-soignante qui pleure en courant. Onze. Tous. Quand tu sors le dernier, tu lèves les yeux vers le troisième étage. Sunny est à la fenêtre, avec deux enfants dans les bras. Seulement deux. La tour tombe. Il saute.
+?flag:civils_tour :: Ton Aspect se plante dans le sol, et dans la tour, et tu tiens. Six minutes. Tu sens chaque étage peser sur toi, comme une main énorme posée sur ton dos. Sunny entre, sort, entre, sort. Quand il crie « Fini ! », tu lâches. La tour tombe dans un nuage de poussière blanche. Tout le monde est dehors.
+?flag:civils_deux :: Tu montes au troisième, tu sors la mère et les enfants. Tu redescends, en sautant les marches, au moment où l'escalier se plie. Tu sors les vieillards avec Sunny, deux par deux. Le dernier, c'est l'aide-soignante, que tu portes de force. La tour tombe derrière vous. Personne n'est resté. Personne.
+?orig:peripherie & !flag:civils_enfants :: Nan sort sur ses jambes, avec une canne. Elle passe devant toi sans s'arrêter. Puis elle s'arrête. Elle te tapote la joue, deux fois, comme à un enfant. « Tu manges ? » dit-elle.
+?orig:peripherie & flag:civils_enfants :: Nan n'était pas parmi les sept. Tu la cherches toute la matinée, parmi les couvertures, sur les trottoirs. Tu ne la trouves pas.
+Au matin, la Porte se referme d'elle-même, épuisée. Le bilan est terrible. Il aurait été pire. Tu le sais parce que tu as compté ceux que tu as sortis. Tu les comptes encore, le soir, avant de dormir.
 * prudent | Continuer. -> a4_apres_porte ; flag civils_sauves ; eclat Éclats de la Porte :: Des fragments d'âme arrachés aux créatures abattues pendant l'évacuation.
-
-=== a4_porte_blesse
-@lieu porte_peripherie
-@journal Blessé{|e} | Le Démon t'a laissé{|e} pour mort{|e}.
-Le Démon est plus rapide que tout ce que tu as affronté sur le Rivage. Il te fauche d'un revers, et le monde devient une suite d'images floues : le ciel, une vitrine, le goût du sang.
-Tu ne meurs pas. Quelqu'un te traîne à l'abri. Tu reconnais, à travers le brouillard, une silhouette maigre et des cheveux noirs.
-« Tu me dois une deuxième vie », dit Sunny. « Je commence à tenir une comptabilité. »
-Tu passes la fin de la nuit sur un brancard, à écouter les sirènes. La Porte finit par se refermer. Le bilan est lourd.
-* prudent | Continuer. -> a4_apres_porte ; rel Sunny+10 "Il t'a sauvé la vie pendant l'attaque de la Porte." ; flag blesse_porte
-
-=== a4_porte_demon
-@lieu porte_peripherie
-@journal Le Démon de la Porte | Tu as abattu un Démon Déchu en pleine ville.
-Tu te places entre le Démon et la rue. Il te regarde comme on regarde un insecte qui aurait décidé de se battre.
-Le combat dure une éternité de quarante secondes. Ton Aspect, {aspect}, te répond comme jamais, et {capa} fait ce qu'aucun manuel de l'Académie n'avait prévu. Au dernier coup, le Démon s'effondre sur les pavés du marché.
-[[Tu as tué un Démon Déchu.]]
-[[Tu as reçu des éclats d'âme.]]
-Quand tu te retournes, des dizaines de téléphones sont braqués sur toi. Le lendemain, ton visage est sur tous les écrans de la ville.
-* audacieux | Continuer. -> a4_apres_porte ; flag heros_public ; flag exploit_monde ; eclat Éclats du Démon de la Porte :: Des fragments d'âme brûlants, arrachés à un Démon Déchu.
 
 === a4_porte_coeur
 @lieu porte_peripherie
 @journal Le cœur de la Porte | Tu as compris comment fonctionne une Porte.
-Tu contournes les combats et tu t'approches de la déchirure. De près, elle ressemble moins à une porte qu'à une blessure : des bords frémissants, une lumière qui coule comme du sang.
-?flag:etude_portes :: Les rapports que tu as lus disaient tous la même chose : une Porte s'affaiblit quand ce qui la maintient ouverte, de l'autre côté, est tué ou effrayé.
+Tu contournes les combats, de toit en toit, de ruelle en ruelle, et tu t'approches de la déchirure par l'arrière de la halle. Personne ne va par là. Personne ne va jamais vers une Porte.
+De près, elle ressemble moins à une porte qu'à une blessure : des bords frémissants, rouges et noirs, qui palpitent comme une chair, et une lumière qui coule de l'intérieur, épaisse, lente, comme du sang. Elle fait un bruit, aussi : une respiration, profonde, laborieuse, comme quelqu'un qui porte un poids trop lourd.
+?flag:etude_portes :: Les trois cents rapports que tu as lus disaient tous la même chose, à leur manière : une Porte s'affaiblit quand ce qui la maintient ouverte, de l'autre côté, est tué ou effrayé.
+?flag:savoir_portes :: Tu te souviens de Hesse, à l'Académie : les Portes s'ouvrent là où le Cauchemar est le plus proche.
 ?flag:fin_veilleur :: La phrase dans ta tête se met à vibrer. Tu ne la comprends toujours pas. Mais la Porte, elle, semble la comprendre, et elle frémit quand tu la murmures.
-Au fond de la lumière, tu distingues une forme immense, enchaînée, qui pousse de l'autre côté. Elle n'essaie pas d'entrer. Elle essaie de fuir quelque chose de pire encore.
-* audacieux | Plonger ton bras dans la Porte et frapper la forme. -> a4_apres_porte ; aff courage+2 curiosite+1 ; test aff:courage>=12 / aff:curiosite>=14 sinon a4_porte_blesse ; flag porte_fermee ; flag exploit_monde ; compte affront+1
-* rusé | Laisser la Porte et rapporter ce que tu as vu. Quelqu'un doit savoir. -> a4_apres_porte ; aff curiosite+2 survie+1 ; flag secret_porte ; bloque dtag:portes :: {defaut} : la Porte t'appelle. Tu n'arrives pas à lui tourner le dos.
+---
+Au fond de la lumière, tu distingues une forme immense. Elle est enchaînée. Des chaînes de lumière blanche, épaisses comme des troncs, qui partent dans toutes les directions et se perdent dans le flou. Elle pousse, de l'autre côté, contre la déchirure. C'est elle qui l'ouvre.
+Mais elle n'essaie pas d'entrer. Tu le vois à la façon dont elle se tient, dont elle regarde derrière elle. Elle essaie de fuir. Elle fuit quelque chose de pire encore, quelque chose qui est derrière elle, dans le noir, et que tu ne vois pas.
+Elle tourne la tête vers toi. Elle n'a pas de visage. Elle te voit quand même.
+* audacieux | Plonger ton bras dans la Porte et frapper la forme. -> a4_apres_porte ; aff courage+2 curiosite+1 ; compte affront+1 ; flag coeur_bras ; test aff:courage>=36 / aff:curiosite>=30 sinon a4_porte_blesse ; flag porte_fermee ; flag exploit_monde
+* rusé | Laisser la Porte et rapporter ce que tu as vu. Quelqu'un doit savoir. -> a4_apres_porte ; aff curiosite+2 survie+1 ; flag secret_porte
+* compatissant | Lui parler. Lui dire que tu as vu ce qu'elle fuit. Qu'elle peut rester de l'autre côté. -> a4_apres_porte ; aff compassion+2 curiosite+1 ; flag coeur_parle ; test aff:compassion>=38 / flag:fin_veilleur sinon a4_porte_blesse ; flag secret_porte ; flag porte_fermee
 
 === a4_porte_ordre
 @lieu porte_peripherie
 @journal L'ordre | Tu as obéi, et des gens sont restés derrière.
-?flag:faction_valor :: Dame Isolde donne l'ordre de tenir la ligne autour du quartier commercial. Le quartier commercial appartient en partie au Clan. Les immeubles d'habitation, derrière, n'ont pas de propriétaire important.
-?flag:faction_song :: Le Sénéchal te demande de récupérer un coffre dans une boutique du marché, une boutique qui appartient discrètement au Clan Song. Le coffre passe avant les gens. C'est lui qui le dit, pas toi.
+?flag:faction_valor :: Dame Isolde donne l'ordre de tenir la ligne autour du quartier commercial. Le quartier commercial appartient en partie au Clan : des entrepôts, une banque, un garage de véhicules blindés. Les tours d'habitation, derrière, à l'est, n'ont pas de propriétaire important.
+?flag:faction_song :: Le Sénéchal te demande de récupérer un coffre dans une boutique d'antiquités du marché, une boutique qui appartient discrètement au Clan Song. Un petit coffre, en bois noir, qu'il ne faut pas ouvrir. Le coffre passe avant les gens. C'est lui qui le dit, pas toi.
 Tu obéis. Tu fais bien ton travail. Ta faction est satisfaite de toi.
+Tu entends tout, pendant que tu obéis. Les sirènes. Les cris, à l'est. Le bruit du Moissonneur qui avance, tour après tour, sans se presser. Une femme, à une fenêtre, qui crie un prénom d'enfant, et le répète, et le répète.
+---
 Derrière toi, dans les immeubles que personne n'a défendus, la nuit se passe exactement comme tu l'imagines.
+À l'aube, quand tout est fini, tu passes devant les tours de l'est en rentrant. Les pompiers sortent des corps endormis, alignés sur le trottoir, sous des draps. Beaucoup ne se réveilleront pas. La fumée du Démon ne les a pas tués. Elle leur a juste pris l'envie de rester.
+?flag:faction_song :: Le coffre est dans ton sac. Il est lourd. Le Sénéchal t'envoie un message : « Parfait. » Un seul mot.
 [[Le Sort a pris note de ton choix.]]
 * cruel | Continuer. -> a4_apres_porte ; flag ordre_obei ; div Tu as laissé des civils des Périphéries sans défense sur ordre de ta faction.
 
 === a4_apres_porte
 @lieu ville
 @journal Après la Porte | La ville compte ses morts. Le monde, lui, a d'autres soucis.
-Une semaine plus tard, la Porte des Périphéries n'est plus qu'un trou de béton cerné de barrières. La ville passe à autre chose. Elle passe toujours à autre chose.
-?flag:heros_public :: Ton visage a fait le tour des écrans. Des inconnus te reconnaissent dans la rue. Certains te remercient. D'autres te demandent un autographe. Une petite fille te demande si tu as eu peur. Tu lui dis la vérité.
+Une semaine plus tard, la Porte des Périphéries n'est plus qu'un trou de béton cerné de barrières, au milieu d'un marché qui n'existe plus. Quelqu'un a planté des fleurs en plastique dans le grillage. Quatre cent douze morts. Mille deux cents personnes qui dorment encore, dans des hôpitaux, et dont les médecins disent, prudemment, qu'elles se réveilleront peut-être.
+La ville passe à autre chose. Elle passe toujours à autre chose.
+?flag:heros_public :: Ton visage a fait le tour des écrans. Des inconnus te reconnaissent dans la rue. Certains te remercient. D'autres te demandent un autographe, ou une photo, ou de l'argent. Une petite fille te demande si tu as eu peur. Tu lui dis la vérité. Sa mère l'éloigne.
+?flag:civils_sauves :: Une lettre arrive au siège, adressée à « l'Éveillé{|e} qui est monté{|e} au troisième », ou « qui a porté les vieux », selon. Une écriture d'enfant. Un dessin. Tu le gardes.
 ?flag:ordre_obei :: Personne ne te reproche rien. C'est peut-être le pire.
-?flag:secret_porte :: Ton rapport sur la forme enchaînée remonte très haut. Puis il disparaît. Varga te convoque, te regarde longtemps, et te dit seulement : « Vous n'avez rien vu. Pour votre sécurité. »
+?flag:secret_porte :: Ton rapport sur la forme enchaînée remonte très haut. Puis il disparaît. Varga te convoque, te regarde longtemps, et te dit seulement : « Vous n'avez rien vu. Pour votre sécurité. » Puis, en te raccompagnant : « Moi non plus, je n'ai rien vu. Deux fois, déjà. »
+?flag:porte_fermee :: Les rapports officiels disent que la Porte s'est refermée d'elle-même. Tu sais que non. Ton bras s'en souvient, la nuit : un froid qui ne part pas, et une main énorme qui a serré la tienne, de l'autre côté, avant de te lâcher.
+?flag:blesse_porte :: Tu sors de l'hôpital avec des points de suture du flanc à la hanche, et un sommeil lourd qui te prend en plein jour, sans prévenir, comme si un peu de la fumée était restée en toi.
+---
 Puis les nouvelles arrivent du Sud.
-En Antarctique, dans le Quadrant Sud, les Portes s'ouvrent les unes après les autres. Des villes entières tombent en quelques jours. Le gouvernement annonce l'évacuation de millions de civils vers le Nord, et réquisitionne tous les Éveillés disponibles. Les Grands Clans envoient leurs armées. Ce n'est plus une crise. C'est une guerre.
+D'abord une ligne, en bas des écrans, entre la météo et le sport. Puis des images. Puis plus que ça. En Antarctique, dans le Quadrant Sud, les Portes s'ouvrent les unes après les autres. Pas une. Des dizaines. Des villes entières tombent en quelques jours : des noms que tu ne connaissais pas, et que tout le monde connaît maintenant.
+Le gouvernement annonce l'évacuation de millions de civils vers le Nord, et réquisitionne tous les Éveillés disponibles. Les Grands Clans envoient leurs armées. Ce n'est plus une crise. C'est une guerre.
 ?flag:faction_nephis :: Nephis lit la nouvelle sans un mot. Puis elle range son épée dans son fourreau, lentement. « Le Royaume des Rêves attendra », dit-elle. « Ces gens-là n'attendront pas. »
-* audacieux | Partir pour le Quadrant Sud. -> ~eveil*2>a4_sud_arrivee ; aff courage+1
+?flag:faction_valor :: Dame Isolde rassemble le Clan dans la cour du siège. « Valor part au Sud », dit-elle. « Tout Valor. » Le tambour frappe une fois.
+?flag:faction_song :: Le Sénéchal Orel te convoque. « Le Sud est une catastrophe », dit-il. « Les catastrophes sont pleines d'occasions. Vous partez demain. »
+?flag:faction_gouv :: Brok colle sur le mur de la cafétéria une carte du Quadrant Sud. Il ne dit rien. Il la regarde longtemps. Puis il dit : « Bon. » Et il va faire son sac.
+* audacieux | Partir pour le Quadrant Sud, dès le premier navire. -> ~eveil*2>a4_sud_arrivee ; aff courage+1 ; flag sud_volontaire
+* compatissant | Passer une dernière soirée avec les tiens avant de partir. -> ~eveil*2>a4_sud_arrivee ; aff loyaute+1 compassion+1 ; flag sud_adieux
+* prudent | Partir, parce qu'on ne te laisse pas le choix. -> ~eveil*2>a4_sud_arrivee ; aff survie+1 ; flag sud_requis
 
 === a4_sud_arrivee
 @lieu sud_port
