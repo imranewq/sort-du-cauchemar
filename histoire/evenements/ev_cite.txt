@@ -109,7 +109,7 @@ Le garde s'appelle Brann. Tu le connais de vue : un Dormeur du Château depuis d
 @journal Brann | Le garde n'a pas aimé ta visite.
 Tu trouves Brann au pied de l'escalier de la Flèche, à son poste. Tu lui parles. Il écoute, poliment, en hochant la tête. Puis il sort son épée, la retourne, et te frappe au visage avec le pommeau, d'un geste court, efficace, que tu ne vois pas venir.
 Tu te retrouves par terre, la bouche pleine de sang, une dent en moins.
-« Ici », dit Brann, « on ne protège personne. On sert. » Il remet son épée au fourreau. « Va te coucher, nouveau{|elle}. »
+« Ici », dit Brann, « on ne protège personne. On sert. » Il remet son épée au fourreau. « Va te coucher, nouv{eau|elle}. »
 Le lendemain, Ilse a un bleu de plus. Elle ne te regarde pas. Elle sait que c'est à cause de toi.
 * prudent | Retenir son visage. -> @retour ; aff survie+1 ; flag ilse_echec ; rel Ilse-5 ; rel Brann-20 ennemi "Le garde de l'escalier de la Flèche. Il t'a cassé une dent."
 

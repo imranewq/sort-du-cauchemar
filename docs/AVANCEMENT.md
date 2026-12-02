@@ -6,14 +6,14 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 625 (Prologue, Acte I, les 5 Premiers Cauchemars et l'Acte II en version longue ; actes III à VIII encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
+| Scènes écrites | 657 (Prologue, Acte I, les 5 Premiers Cauchemars, les Actes II et III en version longue ; actes IV à VIII encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
 | Cauchemars | 10 (5 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
 | Fins (définitives) | 15 (dont 5 fins définitives de Premier Cauchemar) | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
 | Défauts | 31 (tous obtenables) | environ 30 |
-| Événements tirés au hasard | 108 (16 réserves) | au moins 150 |
-| Longueur d'une partie terminée | médiane 76 scènes (beaucoup de fins précoces), max 158 ; chaque Premier Cauchemar : 27 à 33 scènes avec ses événements | 150 à 250 |
+| Événements tirés au hasard | 117 (17 réserves) | au moins 150 |
+| Longueur d'une partie terminée | médiane 97 scènes, max 182 (60 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31 (événements compris) | 150 à 250 |
 
 ## Étape 1 : terminée
 
@@ -101,9 +101,9 @@ Ordre de travail conseillé. Pousser après chaque point.
    - la recherche ciblée du validateur choisit l'image avant le sommeil qui mène au bon Cauchemar, vise un Aspect porteur de l'étiquette pour les Défauts liés à l'Aspect, et insiste jusqu'à 12 000 essais pour les Aspects rares ;
    - styles : 0,5 % de même Aspect entre deux styles différents ; aucun Défaut au-dessus de 18 % des parties au hasard.
 
-## Prochaine étape : étape 3, en commençant par les Actes II et III
+## Étape 3 en cours : Actes II et III terminés
 
-**Demande de l'utilisateur (2 décembre)** : réécrire jusqu'à l'Acte III inclus, pour avoir au plus vite une version jouable en version longue du Prologue à la fin de l'Acte III. Rien n'est encore commencé pour l'étape 3. L'Acte IV et la suite restent en texte du prototype pour l'instant (ils fonctionnent déjà).
+**Demande de l'utilisateur (2 décembre)** : réécrire jusqu'à l'Acte III inclus, pour avoir au plus vite une version jouable en version longue du Prologue à la fin de l'Acte III. Les Actes II et III sont réécrits (version jouable en version longue du Prologue à la fin de l'Acte III). L'Acte IV et la suite restent en texte du prototype pour l'instant (ils fonctionnent déjà).
 
 ### 3.1 Acte II : l'Académie de l'Éveil (`histoire/acte2_academie.txt`, réserve `histoire/evenements/ev_aca.txt`) : terminé
 - [x] Réécrit en version longue sur 4 semaines : 24 scènes par partie (18 du fichier et 6 événements tirés en trois fois), environ 11 700 mots.
@@ -117,13 +117,20 @@ Ordre de travail conseillé. Pousser après chaque point.
 - [x] Seuils réglés avec `npm run analyse -- affinites` ; morts dans l'acte : environ 8 % des parties (Porte 5 %, Fosse 3 %).
 - [x] Lieux ajoutés : `aca_examen`, `aca_fosse`, `aca_terrain`.
 
-### 3.2 Acte III : le Royaume des Rêves (`histoire/acte3_reves.txt`, réserve `histoire/evenements/ev_cite.txt`)
-- [ ] État actuel : 41 scènes du prototype (`a3_arrivee` … `a3_fin_veilleur`) et 4 événements (réserve `cite`). Les combats ont déjà leurs choix d'Aspect et leurs blessures (passe de l'étape 2), à garder et enrichir.
-- [ ] Objectif : 30 à 40 scènes par partie. Réserve portée à 11 ou 12 événements (Rivage Oublié, Labyrinthe, Cité Sombre).
-- [ ] À **garder** (lus plus loin) : `exploit_reves`, `fin_ensemble`, `fin_prix`, `fin_traitre`, `fin_veilleur`, `nature_divine`, `sacrifie`, `secret_sunny`, `trahi`, `info_chateau` (ev_cite), et les relations Sunny, Nephis, Cassie, Kai, Effie, Brok.
-- [ ] Garder les fins et jalons existants : jalons « Ceux qui sont revenus », « Le prix du passage », « Seul{|e} de l'autre côté », « Celui qui a entendu » (avec `@suite a4_retour`), et les fins « Le Seigneur du Château Lumineux » et « Celui qui a tenu la porte ».
-- [ ] Les avertissements de cohérence hérités du prototype sont à régler ici (`a3_cache`, `a3_mer`…, voir `npm run valider -- --parties 2000 --detail`) : chaque choix vers une même scène doit poser son propre flag raconté.
+### 3.2 Acte III : le Royaume des Rêves (`histoire/acte3_reves.txt`, réserves `ev_rivage.txt` et `ev_cite.txt`) : terminé
+- [x] Réécrit en version longue : 31 scènes par partie (23 du fichier et 7 à 8 événements), environ 11 700 mots.
+  - **Le Rivage, jour 1** : l'arrivée, le Charognard (caché ou au combat, 7 choix dont 4 par famille), la rencontre au Chevalier Agenouillé, la marée (combat d'escalade, Cassie à porter, chute possible), la nuit sur la statue.
+  - **Jour 2** : la marche, l'épée de Lior trouvée sur un squelette (lien avec l'Acte II), trois rôles (chasse avec Nephis et sa mère ; éclaireur avec Sunny et le mur de Mara, lien avec la bande 4471 ; écoute avec Cassie et sa vision du gardien blanc), puis **la nuit des Rampants** (combat, 9 choix, mort possible).
+  - **Jour 3** : la chaussée, **Rhyse** retrouvé la jambe brisée (l'emmener, mentir et prendre sa lance, le laisser, l'achever) ; **le Centurion de Nacre** (12 choix : de front, Lance Rouge, 5 par famille, piège de la marée, Cassie ou Rhyse en appât, détour).
+  - **La Cité Sombre** : Effie, le Château (6 réponses à Gunlaug, mort si on reste debout sans le courage) ou le temple du dehors ; les semaines ; **le fouet** au Château (Tobin, 6 choix, prendre sa place) ou **les collecteurs** au temple (combat contre Vorn, mort possible).
+  - **Le complot et la veille** (avec qui passer la dernière nuit), **la nuit de l'ascension** (Rhyse, Ilse, Kai et les gens du Château changent de camp selon les choix passés) ; Harus (10 choix, dont le geste de Garrow, et l'épargner), Gunlaug (combat contre son emprise, mort possible), Caster (l'épargner, le laisser à Nephis, le tuer), la trahison ; le trône (le refuser, l'ouvrir à tous, le prendre) ; **la Flèche Écarlate** devenue un combat (7 choix dont 3 par famille).
+- [x] Fins et jalons gardés : « Ceux qui sont revenus », « Le prix du passage », « Seul{|e} de l'autre côté », « Celui qui a entendu » (désormais ouvert aux secrets des 5 Premiers Cauchemars), « Le Seigneur du Château Lumineux » (passé de 31 % à environ 10 % des fins au hasard), « Celui qui a tenu la porte ».
+- [x] Réserves : `rivage` (nouvelle, 7 événements : l'épave, le coquillage qui chante, le Dormeur dans le corail vif, les Crabes-Lames (combat), le reflet des compagnons du Premier Cauchemar, les œufs de Charognard) et `cite` (7 événements : le marché, la grande chasse et la bête des égouts (combat), Lin, la chanson de Kai, Ilse et le garde Brann (si on l'a sauvée à l'Académie), le pendu, la cathédrale noire avec Sunny).
+- [x] Flags gardés : `exploit_reves`, `fin_*`, `nature_divine`, `sacrifie`, `secret_sunny`, `trahi`, `info_chateau`, relations Sunny, Nephis, Cassie, Kai, Effie. Avertissements de cohérence `a3_cache` et `a3_mer` réglés.
+- [x] Entraves : runes, danger, peur, eau, faim, discretion, bluff, voix, sommeil, seul, portes, tuer, frapper, secret, souvenirs.
+- [x] Lieux ajoutés : `rivage_statue`, `corail_vif`, `cite_temple`.
+- [ ] À surveiller : les morts de l'Acte III sont nombreuses au hasard (Rampants et Centurion, environ 5 % des parties chacun) ; c'est voulu (ton brutal, reprise à la mort), mais à revoir si l'utilisateur trouve l'acte trop punitif.
 
 ### 3.3 Ensuite
-- [ ] Mettre à jour ce fichier et pousser après chaque acte (le conteneur est temporaire).
+- [x] Mettre à jour ce fichier et pousser après chaque acte (le conteneur est temporaire).
 - [ ] Puis Acte IV (`acte4_eveil.txt`, réserves `eveil` et `sud`), pour finir l'étape 3.

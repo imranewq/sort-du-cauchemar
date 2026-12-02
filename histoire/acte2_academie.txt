@@ -256,7 +256,7 @@ Derrière elle, dans le couloir, Varga passe, son gobelet à la main. Elle s'arr
 @effets decouvre aca_dortoirs
 @journal Le tableau | Les résultats de l'examen sont affichés.
 ?flag:examen_record :: Tu as tout donné. Le mannequin d'acier a cédé avant toi : une plaque s'est arrachée, un capteur a éclaté, et derrière la vitre, quelqu'un a applaudi, une fois, avant de se reprendre. Hesse a dit seulement : « Noté. »
-?flag:examen_contrecoup :: Tes mains tremblent encore quand tu montes l'escalier du dortoir. Tu les caches dans tes poches. Quelqu'un, dans le couloir, chuchote « c'est celui{|le} qui s'est effondré{|e} ».
+?flag:examen_contrecoup :: Tes mains tremblent encore quand tu montes l'escalier du dortoir. Tu les caches dans tes poches. Quelqu'un, dans le couloir, chuchote « c'est cel{ui|le} qui s'est effondré{|e} ».
 ?flag:examen_retenu :: Tu as donné juste assez. Sur l'écran, ta courbe s'est arrêtée bien en dessous de ce que tu sentais en toi. Hesse a froncé les sourcils, longtemps, puis elle a écrit : « Moyen. » Ce mot te protège. Il te pèse aussi un peu.
 ?flag:examen_question :: Hesse a coupé l'interphone et elle est entrée dans la salle. Elle s'est assise sur le sol capitonné, à côté de toi. « Votre Défaut ne vous tuera pas », a-t-elle dit. « C'est le moment où vous l'oublierez qui vous tuera. Là-bas, il choisira toujours le pire moment. Apprenez à le sentir venir. » Puis elle est repartie.
 ?flag:capa_maitrisee :: Tu n'as pas forcé. Tu as écouté. Ton Aspect a des pentes, des recoins, des façons de tourner que personne ne t'a apprises. À la fin de l'examen, tu sais une chose que le mannequin n'a pas mesurée : ce qu'il fait quand on ne le pousse pas, et comment il peut surprendre.
@@ -300,7 +300,7 @@ Il parle pendant deux heures, sans notes. Des rangs des Créatures du Cauchemar,
 @combat
 @journal La salle d'armes | Un duel contre Rhyse.
 La salle d'armes sent la sueur, la sciure et l'orgueil. Un ancien hangar aux poutres noircies, un parquet rayé par des générations de lames d'entraînement, des râteliers, des mannequins de paille aux ventres recousus. Pendant six jours, Garrow vous fait frapper le vide jusqu'à ce que vos épaules hurlent. Le septième jour, il vous apparie.
-?flag:defendu_sunny :: Rhyse lève la main avant que Garrow ait choisi. « Celui{|le}-là. » Garrow le regarde, te regarde, et hausse les épaules. « D'accord. » Tu sais exactement pourquoi Rhyse t'a choisi{|e}. Toute la salle le sait.
+?flag:defendu_sunny :: Rhyse lève la main avant que Garrow ait choisi. « Cel{ui|le}-là. » Garrow le regarde, te regarde, et hausse les épaules. « D'accord. » Tu sais exactement pourquoi Rhyse t'a choisi{|e}. Toute la salle le sait.
 ?flag:rit_sunny :: On t'apparie avec Rhyse. Il te fait un clin d'œil, comme dans la cour. « Rien de personnel. » Il a l'air sincère. C'est presque pire.
 ?!flag:defendu_sunny & !flag:rit_sunny :: On t'apparie avec Rhyse, l'Héritier des Lances Rouges, un garçon trapu qui manie l'épée depuis qu'il sait marcher, et qui te sourit comme on sourit à un repas.
 Il fait tourner son épée d'entraînement, une lame d'acier émoussé qui pèse aussi lourd qu'une vraie. Il a le poignet souple, les pieds légers malgré sa carrure. Il est rapide, propre, académique. Il a passé dix ans à apprendre ce que tu as appris en six jours.
