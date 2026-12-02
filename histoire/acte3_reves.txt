@@ -1,8 +1,24 @@
 # =====================================================================
 # ACTE III — LE ROYAUME DES RÊVES : LE RIVAGE OUBLIÉ ET LA CITÉ SOMBRE
-# Les anciennes « fins » qui continuent sont devenues des jalons
-# (@special jalon) : elles ne comptent plus parmi les fins.
+# (version longue)
+#  Le Rivage : trois jours dans le labyrinthe de corail.
+#   Jour 1 : l'arrivée, le Charognard, les trois Dormeurs, la marée, la
+#            nuit sur le Chevalier Agenouillé.
+#   Jour 2 : la marche, les rôles (chasse, éclaireur, écoute), la nuit des
+#            Rampants (combat).
+#   Jour 3 : le corail vif, le Centurion de Nacre (boss du Rivage).
+#  La Cité Sombre : le Château ou le dehors, les semaines, le complot, la
+#  nuit de l'ascension, la Flèche Écarlate et la Porte.
+# Réserves : « rivage » (Rivage, labyrinthe) et « cite » (Cité Sombre).
+# Les anciennes « fins » qui continuent sont des jalons (@special jalon).
+# Flags lus plus loin (à garder) : exploit_reves, fin_*, nature_divine,
+# sacrifie, secret_sunny, trahi, info_chateau ; relations Sunny, Nephis,
+# Cassie, Kai, Effie (statuts lus plus loin).
 # =====================================================================
+
+# ---------------------------------------------------------------------
+# JOUR 1 : L'ARRIVÉE
+# ---------------------------------------------------------------------
 
 === a3_arrivee
 @lieu rivage_oublie
@@ -10,125 +26,369 @@
 @effets decouvre rivage_oublie
 @journal Le Rivage Oublié | Le Sort t'a déposé{|e} dans un labyrinthe de corail.
 Tu atterris sur de la pierre humide, face contre le sol, avec la sensation d'avoir été recraché{|e} par quelque chose qui ne t'a pas trouvé{|e} à son goût.
+Pendant un long moment, tu ne bouges pas. Ta joue est collée à une surface rugueuse, froide, poreuse, qui sent la vase et le sel. Ton cœur bat dans tes oreilles. Ton corps est le tien, cette fois : tes mains, tes cicatrices, ton souffle. Pas celui d'un esclave ou d'un inconnu. Le tien. Et c'est presque pire, parce que s'il meurt ici, c'est toi qui mourras.
 [[Dormeur. Tu es entré{|e} dans le Royaume des Rêves.]]
 [[Tu es seul{|e}. Survis.]]
-Le ciel est gris, uniforme, sans soleil. L'air sent le sel, la vase et une odeur plus douce, presque florale, qui te met mal à l'aise sans que tu saches pourquoi. Autour de toi, des murailles de corail rouge et noir s'élèvent à hauteur de maison, tordues comme des racines, formant des couloirs qui partent dans toutes les directions.
-?flag:savoir_rivage :: Tu reconnais tout. Les murs de corail, l'odeur, le ciel. Le Rivage Oublié. Le pire endroit possible. Évidemment.
-Quelque part, assez loin, quelque chose se bat. Un cri humain. Un claquement de carapace.
-* rusé | Escalader le mur de corail le plus haut pour comprendre où tu es. -> a3_vue ; aff curiosite+2 survie+1
-* audacieux | Courir vers les bruits de combat. -> a3_combat ; aff courage+2 compassion+1
-* prudent | Rester immobile et écouter. Ce qui court meurt en premier. -> a3_cache ; aff survie+2
+---
+Tu te redresses. Le ciel est gris, uniforme, sans soleil, comme un couvercle posé sur le monde. Pas un nuage, pas une ombre. La lumière vient de partout et de nulle part.
+L'air sent le sel, la vase, et une odeur plus douce, presque florale, qui te met mal à l'aise sans que tu saches pourquoi. Autour de toi, des murailles de corail rouge et noir s'élèvent à hauteur de maison, tordues comme des racines, percées de trous où siffle le vent. Elles forment des couloirs qui partent dans toutes les directions, se croisent, se divisent, se perdent. Le sol est couvert d'une flaque d'eau noire qui ne bouge pas, et de petits os blancs.
+Tu as sur toi tes vêtements de l'Académie, déchirés, trempés. Rien d'autre. Pas d'arme. Pas d'eau. Et, quelque part sous ton sternum, ton Aspect, qui se déplie lentement, comme un animal qui se réveille dans un endroit inconnu et renifle l'air.
+?flag:savoir_rivage :: Tu reconnais tout. Les murs de corail, l'odeur, le ciel. Tu as lu ces mots, recopiés de la main d'un mort. Le Rivage Oublié. Le pire endroit possible. Évidemment.
+?flag:nuit_bandes :: Et tu reconnais le bruit. Ce clapotis lointain, à l'ouest, comme une respiration. Tu l'as entendu quatorze fois, dans un casque, à travers la voix de Dormeurs qui mouraient. La mer.
+?flag:vision_detail / flag:vision_gardee / flag:vision_nephis :: Une plage noire. Une tour rouge. Cassie avait raison. Tu cherches la tour des yeux, et tu ne la vois pas, et tu ne sais pas si c'est un soulagement.
+---
+Quelque part, assez loin, quelque chose se bat. Un cri humain, bref. Un claquement de carapace contre la pierre, sec, comme un couvercle qu'on rabat. Un autre cri. Puis rien.
+Le silence qui suit est pire que le bruit. Dans le silence, tu entends le corail. Il craque doucement, comme du bois qui travaille, et dans les trous des murs, de petites choses bougent et se retirent dès que tu les regardes.
+Tu as appris à l'Académie que les premières heures décident de tout. Ceux qui courent meurent. Ceux qui restent meurent aussi, un peu plus tard. Garrow disait : « Choisissez votre façon de mourir. Puis évitez-la. »
+* rusé | Escalader le mur de corail le plus haut pour comprendre où tu es. -> a3_vue ; aff curiosite+2 survie+1 ; flag arrivee_mur
+* audacieux | Courir vers les bruits de combat. Quelqu'un est vivant là-bas. -> a3_combat ; aff courage+2 compassion+1 ; flag arrivee_court
+* prudent | Rester immobile et écouter. Ce qui court meurt en premier. -> a3_cache ; aff survie+2 ; flag arrivee_ecoute
+* prudent | Laisser {capa} sentir le labyrinthe autour de toi avant de faire un pas. -> a3_vue ; aff curiosite+1 survie+1 ; si famille:perception / famille:esprit / famille:mouvement ; flag arrivee_capa
 
 === a3_vue
 @lieu labyrinthe
 @effets decouvre labyrinthe ; decouvre cite_sombre ; decouvre fleche_ecarlate ; decouvre mer_sombre
 @journal La vue d'en haut | Tu as vu la Cité Sombre et la Flèche Écarlate.
-Le corail t'écorche les mains jusqu'au sang. En haut, le vent te gifle, et tu oublies la douleur.
-Le labyrinthe s'étend dans toutes les directions jusqu'à l'horizon, rouge et noir, comme une plaie qui ne cicatrise pas. À l'ouest, une ligne sombre : la mer. Au centre, loin, très loin, les ruines d'une cité immense, noire comme du charbon. Et au-dessus de la cité, une tour fine, écarlate, qui perce le ciel gris comme une aiguille dans un tissu.
-Plus près, à quelques centaines de pas, il y a une statue colossale d'un chevalier agenouillé, à moitié enfouie dans le corail. Et à ses pieds, trois petites silhouettes humaines.
-Une créature à carapace rampe vers elles.
-* audacieux | Descendre en courant pour les aider. -> a3_combat ; aff courage+1 compassion+1
-* prudent | Descendre prudemment, en gardant la créature à l'œil. -> a3_rencontre ; aff survie+1 ; flag arrive_apres
+?flag:arrivee_mur :: Le corail t'écorche les mains jusqu'au sang. Il est plus coupant qu'il n'en a l'air, plein d'arêtes fines comme du verre. Tu montes quand même. En haut, le vent te gifle, et tu oublies la douleur.
+?flag:arrivee_capa :: Ton Aspect se déploie autour de toi comme une toile. Les couloirs, les angles morts, les choses qui dorment dans les trous. Il te montre un chemin vers un point haut, un pilier de corail plus solide que les autres. Tu y montes sans te couper une seule fois.
+Le labyrinthe s'étend dans toutes les directions jusqu'à l'horizon, rouge et noir, comme une plaie qui ne cicatrise pas. Des milliers de couloirs. Des millions, peut-être. À l'ouest, une ligne sombre, plate, immobile : la mer. Au centre, loin, très loin, les ruines d'une cité immense, noire comme du charbon, avec des tours effondrées et des dômes crevés. Et au-dessus de la cité, une tour fine, écarlate, qui perce le ciel gris comme une aiguille dans un tissu.
+---
+La Flèche. Même d'ici, elle te fait mal aux yeux. Elle est trop haute pour avoir été construite. Elle a l'air d'avoir poussé.
+Plus près, à quelques centaines de pas, il y a une statue colossale. Un chevalier de pierre, agenouillé, à moitié enfoui dans le corail, haut comme un immeuble de six étages. Sa tête est penchée, comme en prière, ou en deuil. Une épée de pierre est plantée devant lui, et ses mains sont posées sur le pommeau.
+À ses pieds, trois petites silhouettes humaines. L'une d'elles se bat. Une créature grise, à carapace, rampe vers elle, et les deux autres ne bougent pas, ou ne peuvent pas.
+* audacieux | Descendre en courant pour les aider. -> a3_combat ; aff courage+1 compassion+1 ; flag vue_court
+* prudent | Descendre prudemment, en gardant la créature à l'œil. -> a3_rencontre ; aff survie+1 ; flag vue_prudent
+* rusé | Mémoriser la route vers la cité avant de descendre. Tu ne remonteras peut-être jamais aussi haut. -> a3_rencontre ; aff curiosite+1 ruse+1 ; flag vue_route
 
 === a3_cache
 @lieu labyrinthe
 @combat
 @effets decouvre labyrinthe
 @journal Le Charognard | Une créature est passée tout près de toi.
-Tu t'aplatis contre le corail. Le bruit de combat cesse. Puis un autre bruit approche : un raclement, des pattes nombreuses sur la pierre, un souffle humide.
-Elle passe au bout du couloir. Grande comme un cheval, couverte d'une carapace grise et luisante, des mandibules qui claquent dans le vide.
+Tu t'aplatis contre le corail, dans l'angle d'un couloir, là où l'ombre est la plus épaisse. Tu ralentis ta respiration comme Adlen l'a appris. Le bruit de combat cesse. Le silence dure. Puis un autre bruit approche : un raclement, des pattes nombreuses sur la pierre, un souffle humide, régulier, comme un soufflet de forge.
+Elle passe au bout du couloir. Grande comme un cheval, couverte d'une carapace grise et luisante où s'accrochent des algues mortes. Six pattes articulées, qui se posent avec une précision d'insecte. Des mandibules longues comme des avant-bras, qui claquent dans le vide, à intervalles réguliers, comme une horloge.
 [[Charognard à Carapace. Bête Dormante.]]
-Elle s'arrête. Elle renifle. Elle tourne lentement vers toi une tête sans yeux.
-* prudent | Ne pas bouger. Ne pas respirer. -> a3_rencontre ; aff survie+2 ; test aff:survie>=10 / aff:ruse>=8 sinon a3_mort_charognard ; flag arrive_apres
-* rusé | Lancer un éclat de corail dans l'autre couloir pour la détourner. -> a3_rencontre ; aff ruse+2 ; flag arrive_apres
-* audacieux | Attaquer la première. Elle ne s'y attend pas. -> a3_combat ; aff courage+2 ; flag charognard_charge ; blessure mandibule Morsure de mandibule :: Une mandibule t'a entaillé la cuisse avant que tu touches la bête. Tu boites.
+?dtag:runes :: Les runes du Sort s'allument au-dessus d'elle, et se brouillent aussitôt sous tes yeux. Ton Défaut est venu avec toi. Évidemment.
+---
+Elle a du sang sur les mandibules. Du sang rouge. Du sang humain.
+Elle s'arrête. Elle renifle. Elle tourne lentement vers toi une tête sans yeux, lisse comme un casque, percée seulement de deux fentes qui palpitent.
+?dtag:danger :: Elle ne te sent pas. Tu le sais. Et pourtant elle se tourne vers toi, comme si quelqu'un l'avait appelée par ton nom. Ton Défaut.
+?dtag:peur :: Ton corps se fige d'un coup, et pour une fois, ça pourrait te sauver. Ou te tuer : tes mains tremblent contre le corail, et le corail craque.
+Elle fait un pas vers toi. Puis un autre. Les mandibules s'ouvrent.
+* prudent | Ne pas bouger. Ne pas respirer. Être une pierre. -> a3_rencontre ; aff survie+2 ; flag cache_immobile ; test aff:survie>=33 / aff:ruse>=18 sinon a3_mort_charognard
+* rusé | Lancer un éclat de corail dans l'autre couloir pour la détourner. -> a3_rencontre ; aff ruse+2 ; flag cache_eclat ; bloque dtag:danger :: {defaut} : elle ne regarderait que toi, quoi que tu lances.
+* audacieux | Attaquer la première. Elle ne s'y attend pas. -> a3_combat ; aff courage+2 ; compte affront+1 ; flag charognard_charge ; blessure mandibule Morsure de mandibule :: Une mandibule t'a entaillé la cuisse avant que tu touches la bête. Tu boites.
 * audacieux | Frapper avec {capa} avant qu'elle charge. -> a3_combat ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag charognard_capa
 * rusé | Te fondre dans le corail grâce à {capa}, et la laisser passer. -> a3_rencontre ; aff ruse+1 survie+1 ; si famille:ombre / famille:mouvement ; flag charognard_ombre
 * prudent | Laisser {capa} te dire où elle va tourner, et te placer ailleurs. -> a3_rencontre ; aff curiosite+1 survie+1 ; si famille:perception / famille:esprit ; flag charognard_lu
+* prudent | Tenir l'angle derrière {capa}, et attendre qu'elle se lasse. -> a3_rencontre ; aff loyaute+1 survie+1 ; si famille:garde / famille:soin / famille:parole ; flag charognard_garde ; blessure carapace_choc Bras meurtri :: La carapace a heurté ton Aspect, puis ton bras. Il est noir du coude à l'épaule.
 
 === a3_mort_charognard
 @lieu labyrinthe
 @special mort
-Tu retiens ton souffle. Tu ne bouges pas. Tu fais tout comme on te l'a appris à l'Académie.
-Le Charognard n'a pas d'yeux. Il n'a jamais eu besoin d'yeux. Il entend ton cœur, qui bat si fort qu'il pourrait réveiller la cité morte au centre du labyrinthe.
+@journal Le Charognard | Le Royaume des Rêves ne t'a gardé{|e} que quelques heures.
+Tu retiens ton souffle. Tu ne bouges pas. Tu fais tout comme on te l'a appris à l'Académie, dans la tranchée gelée, la nuit.
+Le Charognard n'a pas d'yeux. Il n'a jamais eu besoin d'yeux. Il entend ton cœur, qui bat si fort qu'il pourrait réveiller la cité morte au centre du labyrinthe. Il l'entend depuis le bout du couloir. Il l'entendait depuis le début.
+Il ne se presse pas. Il n'a jamais eu besoin de se presser.
+---
+Les mandibules se referment sur ton épaule et sur ta hanche en même temps. Le corail, contre ton dos, se teinte de rouge vif. Tu entends, très loin, un cri humain, peut-être un Dormeur qui a entendu le tien.
+Personne n'inscrira ton nom sur un mur de l'escalier. Personne ne lira une lettre. Ton corps, dans un lit du Centre, cessera simplement de respirer un matin, et une infirmière tirera le drap.
 Le Royaume des Rêves ne t'aura gardé{|e} que quelques heures.
 [[Le Dormeur a péri.]]
 
 === a3_combat
-@lieu labyrinthe
-@effets decouvre labyrinthe
-@journal Le premier combat | Tu as aidé un Dormeur contre un Charognard.
-Tu débouches au pied d'une statue colossale de chevalier agenouillé. Un Charognard à Carapace, grand comme un cheval, harcèle un garçon maigre aux cheveux noirs qui se bat avec une épée trop longue pour lui et une hargne trop grande pour sa taille.
+@lieu rivage_statue
+@combat
+@effets decouvre labyrinthe ; decouvre rivage_statue
+@journal Le premier combat | Tu as aidé Sunny contre un Charognard.
+?flag:charognard_charge :: Elle t'a vu{|e} venir. Ses mandibules se referment sur ta cuisse et la lâchent aussitôt, parce que tu frappes déjà, à mains nues, avec une pierre, avec n'importe quoi. Elle recule en sifflant, et tu la poursuis jusqu'au pied de la statue.
+?flag:charognard_capa :: Ton Aspect répond avant ta peur. {capa} : la bête recule d'un pas, sonnée, et se détourne de toi vers le bruit d'un autre combat, au pied de la statue. Tu la suis.
+?flag:arrivee_court / flag:vue_court :: Tu cours à travers les couloirs, en te cognant, en te coupant, guidé{|e} par les cris. Tu débouches au pied d'une statue colossale de chevalier agenouillé.
+Un Charognard à Carapace, grand comme un cheval, harcèle un garçon maigre aux cheveux noirs qui se bat avec une épée trop longue pour lui et une hargne trop grande pour sa taille. Il recule pas à pas contre le genou de pierre. Sa manche est déchirée. Il saigne au bras.
 [[Charognard à Carapace. Bête Dormante.]]
 Sunny. Évidemment que c'est Sunny.
-?flag:charognard_charge :: Elle t'a vu{|e} venir quand même. Ses mandibules se referment sur ta cuisse et la lâchent aussitôt, parce que tu frappes déjà.
-?flag:charognard_capa :: Ton Aspect répond avant ta peur. {capa} : la bête recule d'un pas, sonnée, et tu as le temps de choisir où frapper.
-Tu frappes la créature au flanc, là où la carapace s'articule. Elle se retourne vers toi, et c'est tout ce dont Sunny avait besoin : son épée s'enfonce sous la mâchoire de la bête. Elle s'effondre.
+?flag:fosse_pousse :: Il te voit. Il se souvient de la Fosse. Pendant une demi-seconde, tu lis dans ses yeux la question : vas-tu le pousser encore ?
+---
+Plus haut, sur la cuisse de la statue, une fille aux cheveux argentés se bat contre une deuxième créature, plus petite, avec une épée d'argent qui laisse des traînées de lumière. Nephis. Derrière elle, recroquevillée contre la pierre, une silhouette blonde, les mains sur les oreilles. Cassie.
+Le Charognard de Sunny lève ses mandibules. Sunny n'a plus de place pour reculer.
+?blessure:mandibule :: Ta cuisse saigne. Tu boites. Tu as une seconde de retard sur tout.
+* audacieux | Frapper la bête au flanc, là où la carapace s'articule, pour qu'elle se retourne vers toi. -> a3_rencontre ; aff courage+2 ; flag combat_flanc ; test aff:courage>=24 / aff:survie>=33 sinon a3_combat_blesse ; rel Sunny+15 "Vous avez tué ensemble votre premier Charognard." ; echo Charognard à Carapace :: Un écho fidèle et un peu stupide, qui se bat pour toi tant qu'on ne lui demande pas de réfléchir.
+* audacieux | La frapper de tout ton Aspect : {capa}. -> a3_rencontre ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag combat_capa_force ; rel Sunny+15 "Vous avez tué ensemble votre premier Charognard." ; echo Charognard à Carapace :: Un écho fidèle et un peu stupide, qui se bat pour toi tant qu'on ne lui demande pas de réfléchir.
+* rusé | Passer sous elle avec {capa}, et lui trancher une patte par en dessous. -> a3_rencontre ; aff ruse+1 courage+1 ; si famille:ombre / famille:mouvement ; flag combat_capa_ombre ; rel Sunny+15 "Vous avez tué ensemble votre premier Charognard."
+* prudent | Crier à Sunny où elle va frapper, grâce à {capa}. -> a3_rencontre ; aff curiosite+1 loyaute+1 ; si famille:perception / famille:esprit / famille:parole ; flag combat_capa_lu ; rel Sunny+15 "Tu lui as crié où la bête allait frapper. Il a écouté."
+* prudent | Te placer entre lui et les mandibules, derrière {capa}. -> a3_rencontre ; aff loyaute+2 ; si famille:garde / famille:soin ; flag combat_capa_garde ; rel Sunny+20 "Tu t'es mis{|e} entre lui et le Charognard." ; blessure carapace_choc Bras meurtri :: Les mandibules ont heurté ton Aspect, puis ton bras. Il est noir du coude à l'épaule.
+* cruel | Attendre qu'elle ait fini avec lui. Elle sera plus facile à tuer quand elle mangera. -> a3_rencontre ; aff cruaute+2 survie+1 ; compte cruaute+1 ; flag combat_attend ; rel Sunny-25 ennemi "Tu as attendu que le Charognard le morde."
+
+=== a3_combat_blesse
+@lieu rivage_statue
+@effets blessure mandibule Morsure de mandibule :: Une mandibule t'a entaillé la cuisse. Tu boites.
+@journal La morsure | Le Charognard t'a mordu{|e}.
+Tu frappes au flanc. La carapace ne s'articule pas là où tu croyais. Ta main glisse sur la nacre grise, et la bête se retourne, plus vite que ce que son poids permettait, et ses mandibules se referment sur ta cuisse.
+Tu hurles. Elle te soulève, à moitié, et te secoue, et le monde devient une bouillie rouge et grise. Puis elle te lâche d'un coup, parce qu'une épée trop longue vient de lui entrer sous la mâchoire, jusqu'à la garde.
+Sunny. Il appuie de tout son poids. La bête s'effondre sur le côté, en raclant le corail de ses six pattes, longtemps, avant de comprendre qu'elle est morte.
 [[Tu as participé à la mort d'une Bête Dormante.]]
-Sunny te regarde, essoufflé, couvert de sang gris. « Toi », dit-il. « Bien sûr. » Il essuie sa lame. « J'avais la situation en main. » Il ne l'avait pas. Il le sait. Il ne l'a pas dit comme un mensonge, d'ailleurs : plutôt comme un espoir.
-* prudent | Continuer. -> a3_rencontre ; rel Sunny+15 "Vous avez tué ensemble votre premier Charognard." ; echo Charognard à Carapace :: Un écho fidèle et un peu stupide, qui se bat pour toi tant qu'on ne lui demande pas de réfléchir.
+---
+Sunny te regarde, essoufflé, couvert de sang gris. Puis il regarde ta jambe. « Toi », dit-il. « Bien sûr. » Il essuie sa lame. « J'avais la situation en main. »
+Il ne l'avait pas. Il le sait. Il ne l'a pas dit comme un mensonge, d'ailleurs : plutôt comme un espoir.
+* prudent | Serrer ta jambe avec un morceau de ta manche, et te relever. -> a3_rencontre ; aff survie+1 ; flag combat_mordu ; rel Sunny+10 "Il a tué le Charognard qui te mordait."
 
 === a3_rencontre
-@lieu labyrinthe
+@lieu rivage_statue
+@effets decouvre rivage_statue
 @journal Trois Dormeurs | Tu as rejoint Sunny, Nephis et Cassie.
-?flag:arrive_apres :: Quand tu arrives au pied de la statue, la créature est morte et un garçon maigre essuie sa lame. Sunny. Évidemment.
-?flag:charognard_ombre :: Le corail t'a gardé{|e} contre lui comme une mère. La bête est passée à un bras de toi sans rien sentir. Quand tu arrives au pied de la statue, elle est morte, et un garçon maigre essuie sa lame. Sunny. Évidemment.
-?flag:charognard_lu :: Ton Aspect t'a montré sa route avant qu'elle la prenne. Tu étais déjà dans le couloir d'à côté quand elle a tourné. Quand tu arrives au pied de la statue, elle est morte, et un garçon maigre essuie sa lame. Sunny. Évidemment.
-Ils sont trois au pied de la statue du chevalier. Sunny, le souffle court. Cassie, assise contre le genou de pierre, les mains serrées sur sa canne. Et Nephis, debout, une épée d'argent à la main que tu ne lui as jamais vue à l'Académie, qui te regarde approcher sans baisser sa garde d'un millimètre.
+?flag:combat_flanc :: Tu frappes la bête au flanc, là où la carapace s'articule, et elle se retourne vers toi. C'est tout ce dont Sunny avait besoin : son épée s'enfonce sous la mâchoire. Elle s'effondre. Sunny te regarde, couvert de sang gris. « Toi. Bien sûr. J'avais la situation en main. » Il ne l'avait pas.
+?flag:combat_capa_force :: Ton Aspect frappe la carapace comme un marteau. Elle se fend en étoile. La bête titube, et Sunny n'a plus qu'à finir. Il te regarde ensuite, longtemps, comme on regarde une arme qu'on n'avait pas vue sur la table.
+?flag:combat_capa_ombre :: Tu passes sous elle comme une ombre sous une porte. Une patte cède. Elle s'effondre sur le côté, et l'épée de Sunny trouve la gorge. « Pas mal », dit-il. Venant de lui, c'est une ovation.
+?flag:combat_capa_lu :: « Gauche ! Maintenant, recule ! » Sunny obéit sans réfléchir, et les mandibules se referment sur du vide, deux fois, trois fois. À la quatrième, il plante son épée. Il te regarde, essoufflé. « Comment tu savais ? »
+?flag:combat_capa_garde :: Les mandibules frappent ton Aspect au lieu de sa gorge. Le choc remonte dans ton bras jusqu'à l'épaule. Derrière toi, Sunny frappe, une fois, deux fois. La bête tombe. Il te regarde comme on regarde un mur qui s'est mis à marcher.
+?flag:combat_attend :: Tu attends. La bête mord Sunny à l'épaule, et pendant qu'elle le tient, tu frappes. Elle meurt. Sunny se relève, l'épaule en sang, et il te regarde sans rien dire. Il a parfaitement compris ce que tu as fait. Il comprend toujours tout.
+?flag:combat_mordu :: Tu boites jusqu'au pied de la statue, une main sur ta cuisse, en laissant une traînée rouge sur le corail.
+?flag:cache_immobile :: Tu es resté{|e} une pierre. La bête a reniflé à un pas de ton visage, puis elle est repartie, vers d'autres bruits. Tu as attendu encore longtemps, avant de suivre ses traces jusqu'au pied d'une statue colossale.
+?flag:cache_eclat :: L'éclat de corail a sonné dans le couloir d'à côté. La bête a tourné la tête, puis le corps, et elle est partie au trot. Tu as suivi ses traces, de loin, jusqu'au pied d'une statue colossale.
+?flag:charognard_ombre :: Le corail t'a gardé{|e} contre lui comme une mère. La bête est passée à un bras de toi sans rien sentir. Tu l'as suivie, de loin, jusqu'au pied d'une statue colossale.
+?flag:charognard_lu :: Ton Aspect t'a montré sa route avant qu'elle la prenne. Tu étais déjà dans le couloir d'à côté quand elle a tourné. Tu l'as suivie, de loin, jusqu'au pied d'une statue colossale.
+?flag:charognard_garde :: Elle a frappé ton Aspect trois fois. À la troisième, ton bras a crié, mais tu n'as pas reculé. Elle s'est lassée, et elle est partie vers d'autres bruits. Tu l'as suivie, de loin, en tenant ton bras.
+?flag:vue_prudent / flag:vue_route :: Tu descends le mur, prudemment, et tu marches vers la statue, en gardant la créature dans l'angle de ton œil.
+?flag:cache_immobile / flag:cache_eclat / flag:charognard_ombre / flag:charognard_lu / flag:charognard_garde / flag:vue_prudent / flag:vue_route :: Quand tu arrives au pied de la statue, la créature est morte et un garçon maigre essuie sa lame. Sunny. Évidemment.
+---
+Ils sont trois au pied du Chevalier Agenouillé. Sunny, le souffle court, couvert de sang gris. Cassie, assise contre le genou de pierre, les mains serrées sur un bâton qu'elle a trouvé quelque part, le visage tourné vers toi avant même que tu aies fait un bruit. Et Nephis, debout, une épée d'argent à la main que tu ne lui as jamais vue à l'Académie, une lame fine, ancienne, qui luit d'une lumière à elle. Elle te regarde approcher sans baisser sa garde d'un millimètre.
+« Un Souvenir », dit-elle, en suivant ton regard. « Mon Premier Cauchemar. » Elle ne dit rien d'autre.
 ?flag:cohorte_nephis :: Ses yeux s'adoucissent d'un degré. « Tu es venu{|e} », dit-elle, comme si tu avais eu le choix.
 ?flag:cohorte_cassie :: Cassie tourne la tête vers toi avant que tu aies parlé. Elle sourit. « Tu as tenu parole. »
 ?flag:cohorte_sunny :: Sunny lève les yeux au ciel. « Évidemment. Il fallait que ce soit toi. » Il a l'air presque content.
 ?flag:cohorte_caster :: Nephis connaît ton allégeance à Caster. Ça se voit à la façon dont elle se place entre toi et Cassie.
 ?flag:cohorte_seul :: Personne ne t'attendait. Personne ne te le reproche. Ce n'est pas tout à fait la même chose qu'être le bienvenu.
-« La nuit tombe vite, ici », dit Nephis. « Il nous faut un point haut. La statue. Maintenant. »
-* prudent | Suivre son plan sans discuter. -> a3_mer ; aff loyaute+2 ; rel Nephis+10 allié "Tu as suivi son commandement."
-* audacieux | Proposer ton propre plan. Tu ne suivras pas quelqu'un juste parce qu'il parle fort. -> a3_mer ; aff ambition+2 courage+1 ; rel Nephis+5 rival "Vous vous êtes affrontés sur le commandement."
-* rusé | Demander à Sunny ce qu'il en pense, pour voir qui suit qui dans ce groupe. -> a3_mer ; aff ruse+1 curiosite+1 ; rel Sunny+5
+?flag:porte_cassie :: « Encore toi », dit Cassie doucement. « Tu as l'habitude de venir me chercher. »
+?flag:vision_caster :: Cassie ne tourne pas la tête vers toi. Elle sait que tu es là. Elle sait aussi ce que tu as fait de sa vision.
+---
+Les quatre de l'Académie. Sur des milliers de lieues de corail, le Sort vous a jetés au même endroit, à quelques centaines de pas les uns des autres. Personne ne dit que c'est une chance. Personne ne dit le contraire non plus.
+Nephis regarde le ciel, puis l'ouest, où la ligne sombre de la mer semble plus proche qu'il y a une heure.
+« La nuit tombe vite, ici », dit-elle. « Et à la nuit, la mer monte. Il nous faut un point haut. La statue. Maintenant. »
+?flag:savoir_rivage :: Elle a raison. Tu le sais. Tu as lu : « Mer. Monte la nuit. »
+* prudent | Suivre son plan sans discuter. -> a3_mer ; aff loyaute+2 ; rel Nephis+10 allié "Tu as suivi son commandement." ; flag rencontre_suit
+* audacieux | Proposer ton propre plan. Tu ne suivras pas quelqu'un juste parce qu'il parle fort. -> a3_mer ; aff ambition+2 courage+1 ; rel Nephis+5 rival "Vous vous êtes affrontés sur le commandement." ; flag rencontre_conteste
+* rusé | Demander à Sunny ce qu'il en pense, pour voir qui suit qui dans ce groupe. -> a3_mer ; aff ruse+1 curiosite+1 ; rel Sunny+5 ; flag rencontre_sunny
+* compatissant | T'agenouiller d'abord près de Cassie, et lui dire ton nom. -> a3_mer ; aff compassion+2 ; rel Cassie+10 "Tu t'es agenouillé{|e} près d'elle en arrivant." ; flag rencontre_cassie
 
 === a3_mer
-@lieu labyrinthe
+@lieu rivage_statue
+@combat
 @effets decouvre mer_sombre
 @journal La marée noire | La mer sombre monte chaque nuit.
-La nuit ne tombe pas : elle monte. Par l'ouest, une ligne noire avance entre les murs de corail, lisse comme de l'huile, silencieuse comme un mensonge. La mer. Elle remplit le labyrinthe couloir après couloir, et dans l'eau noire, des formes bougent.
-Vous escaladez la statue. Elle est haute, glissante, et Cassie ne voit pas les prises. L'eau monte plus vite que vous.
-Sunny est déjà au-dessus, à tendre une main. Nephis assure le bas, l'épée tournée vers l'eau. Cassie, entre les deux, cherche une prise qui n'existe pas.
-* compatissant | Porter Cassie sur ton dos jusqu'en haut. -> a3_nuit ; aff compassion+2 courage+1 ; test aff:courage>=6 / aff:compassion>=8 sinon a3_chute ; rel Cassie+15 allié "Tu l'as portée sur la statue quand la mer montait."
-* rusé | Grimper en premier et assurer une corde pour tout le monde. -> a3_nuit ; aff ruse+1 loyaute+1 ; rel Nephis+10 "Ta corde a sauvé le groupe."
-* prudent | Grimper vite pour ta propre vie. Chacun son mur. -> a3_nuit ; aff survie+2 ; flag abandon_cassie ; rel Cassie-10 "Tu as grimpé sans l'attendre." ; rel Nephis-10
-* cruel | Grimper en t'aidant de l'épaule de Cassie. Elle te ralentit de toute façon. -> a3_nuit ; aff cruaute+3 survie+1 ; flag abandon_cassie ; rel Cassie-25 ennemi "Tu t'es servi{|e} d'elle pour grimper." ; rel Nephis-25 ennemi "Elle t'a vu{|e} faire."
+?flag:rencontre_conteste :: Ton plan était bon. Celui de Nephis aussi. Vous perdez trois minutes à le constater. Trois minutes de trop.
+?flag:rencontre_sunny :: Sunny hausse les épaules. « Elle a raison. Elle a souvent raison. C'est agaçant. » Tout le monde suit Nephis. Toi aussi.
+La nuit ne tombe pas : elle monte. Par l'ouest, une ligne noire avance entre les murs de corail, lisse comme de l'huile, silencieuse comme un mensonge. La mer. Elle remplit le labyrinthe couloir après couloir, sans vague, sans écume, à la vitesse d'un homme qui marche. Et dans l'eau noire, des formes bougent : des dos, des nageoires, des choses longues qui ondulent sous la surface sans jamais la percer.
+L'odeur florale devient écœurante. C'est la mer qui sent comme ça.
+---
+Vous escaladez la statue. Le genou, d'abord, puis la cuisse, puis la ceinture de pierre du chevalier, sculptée de motifs usés. Elle est haute, glissante, couverte d'algues sèches qui partent sous les doigts. Et Cassie ne voit pas les prises.
+L'eau monte plus vite que vous. Elle lèche déjà le pied de la statue. Puis le genou.
+Sunny est déjà au-dessus, à plat ventre sur le rebord de la ceinture, à tendre une main. Nephis assure le bas, l'épée tournée vers l'eau, et quelque chose dans l'eau tourne autour d'elle. Cassie, entre les deux, cherche une prise qui n'existe pas. Ses doigts glissent. Elle ne crie pas.
+?dtag:eau :: L'eau noire monte vers tes pieds, et ton corps se fige d'un coup, comme dans la salle d'examen. Tes doigts se crispent sur la pierre. Tu ne peux plus monter. Tu ne peux plus rien.
+Sous la surface, juste sous Cassie, une forme pâle s'élève lentement.
+?blessure:mandibule :: Ta cuisse mordue tremble à chaque prise. Tu ne porteras pas de poids longtemps.
+* compatissant | Porter Cassie sur ton dos jusqu'en haut. -> a3_nuit ; aff compassion+2 courage+1 ; flag mer_porte ; test aff:courage>=26 / aff:compassion>=28 sinon a3_chute ; rel Cassie+15 allié "Tu l'as portée sur la statue quand la mer montait." ; bloque blessure:mandibule / dtag:eau :: Tu ne pourrais pas la porter : ton corps ne monterait pas avec ce poids.
+* rusé | Grimper en premier et assurer une corde, faite de vos ceintures, pour tout le monde. -> a3_nuit ; aff ruse+1 loyaute+1 ; flag mer_corde ; rel Nephis+10 "Ta corde a sauvé le groupe."
+* prudent | Grimper vite pour ta propre vie. Chacun son mur. -> a3_nuit ; aff survie+2 ; flag abandon_cassie ; flag mer_seul ; rel Cassie-10 "Tu as grimpé sans l'attendre." ; rel Nephis-10
+* cruel | Grimper en t'aidant de l'épaule de Cassie. Elle te ralentit de toute façon. -> a3_nuit ; aff cruaute+3 survie+1 ; compte cruaute+1 ; flag abandon_cassie ; flag mer_epaule ; rel Cassie-25 ennemi "Tu t'es servi{|e} d'elle pour grimper." ; rel Nephis-25 ennemi "Elle t'a vu{|e} faire."
+* audacieux | Frapper la forme pâle avec {capa} avant qu'elle atteigne Cassie. -> a3_nuit ; aff courage+2 ; si famille:force / famille:element / famille:mort ; flag mer_frappe ; rel Cassie+10 "Tu as frappé la chose sous l'eau." ; rel Nephis+5 ; bloque dtag:eau :: {defaut} : l'eau noire te paralyse. Tu ne peux pas t'en approcher.
+* prudent | Hisser Cassie de prise en prise, en lui disant où poser chaque main grâce à {capa}. -> a3_nuit ; aff loyaute+1 compassion+1 ; si famille:perception / famille:parole / famille:esprit / famille:mouvement ; flag mer_guide ; rel Cassie+15 allié "Tu lui as dit où poser chaque main, sur la statue."
+* prudent | Te placer sous elle, derrière {capa}, et la pousser vers le haut pendant que l'eau monte. -> a3_nuit ; aff courage+1 loyaute+1 ; si famille:garde / famille:soin / famille:ombre ; flag mer_pousse ; rel Cassie+10 "Tu l'as poussée vers le haut, sur la statue." ; blessure froid_mer Jambes gelées :: L'eau noire t'a pris jusqu'aux hanches. Elle est froide comme une tombe, et le froid ne repart pas.
 
 === a3_chute
-@lieu labyrinthe
+@lieu rivage_statue
+@effets blessure morsure_mer Jambe entaillée :: Quelque chose, sous l'eau noire, t'a ouvert le mollet. La plaie est propre, nette, comme faite au rasoir, et elle ne veut pas se refermer.
 @journal La chute | Tu es tombé{|e} dans la mer noire.
-Tu portes Cassie sur trois mètres. Le quatrième est de trop. Ta prise cède.
-Vous tombez ensemble. Ce qui sauve Cassie, c'est Nephis, qui la rattrape au vol par le col. Ce qui te sauve, toi, c'est une main maigre qui se referme sur ton poignet au dernier moment.
-Sunny. Il te hisse, les dents serrées, et tu sens, sous la surface de l'eau noire, quelque chose qui t'a frôlé la jambe et qui a décidé, pour cette fois, d'attendre.
+Tu portes Cassie sur trois mètres. Ses bras serrent ton cou. Son souffle est court contre ton oreille. Le quatrième mètre est de trop. Ta prise cède.
+Vous tombez ensemble. Ce qui sauve Cassie, c'est Nephis, qui la rattrape au vol par le col et la plaque contre la pierre, d'un bras, comme un sac. Ce qui te sauve, toi, c'est une main maigre qui se referme sur ton poignet au dernier moment, quand l'eau noire t'a déjà pris jusqu'à la taille.
+---
+L'eau est froide. Pas froide comme l'eau : froide comme une absence. Et elle est pleine. Quelque chose te frôle la jambe, long, lisse, et une douleur nette t'ouvre le mollet, comme une lame de rasoir.
+Sunny te hisse, les dents serrées, les veines saillantes au cou, et tu sens, sous la surface, la chose qui t'a goûté{|e} et qui a décidé, pour cette fois, d'attendre.
 « Tu me dois une vie », dit Sunny en haut, à bout de souffle. « Je note. »
 * prudent | Continuer. -> a3_nuit ; rel Sunny+10 "Il t'a sorti{|e} de l'eau noire. Tu lui dois une vie." ; rel Cassie+10 ; flag dette_sunny
 
 === a3_nuit
-@lieu labyrinthe
+@lieu rivage_statue
 @si dtag:sommeil :: blessure epuisement Épuisement :: Ton Défaut ne t'a pas laissé dormir. Tes gestes ont une demi-seconde de retard.
 @journal La nuit sur la statue | Une nuit au-dessus de la mer noire.
-?dtag:sommeil :: Toi, tu ne dors pas du tout. Ton Défaut s'en charge. Au matin, tes mains tremblent et le monde a des bords flous.
-Vous passez la nuit sur l'épaule de pierre du chevalier, serrés autour d'un feu minuscule fait de lichen sec. En bas, la mer noire clapote contre la statue. Parfois, quelque chose d'énorme passe dessous, et l'eau se gonfle sans un bruit.
-Personne ne dort vraiment. Nephis veille, l'épée sur les genoux. Cassie fredonne, très bas. Sunny est assis à l'écart, là où la lumière du feu ne porte pas, et tu remarques une chose étrange : dans l'ombre, il voit. Il suit des yeux des choses que tu ne vois pas.
+?flag:mer_porte :: Tu arrives en haut avec Cassie sur le dos, les bras en feu. Tu la poses sur la pierre. Elle ne dit rien. Elle garde sa main sur ton épaule, longtemps, comme pour vérifier que tu es bien là.
+?flag:mer_corde :: Ta corde de ceintures tient. Cassie monte la première, puis Nephis, à reculons, l'épée toujours tournée vers l'eau. La forme pâle frappe la statue juste sous ses pieds, une seconde trop tard.
+?flag:mer_seul :: Tu montes vite, sans te retourner. En haut, tu entends Nephis hisser Cassie, seule, en jurant entre ses dents. Personne ne te dit rien. C'est pire.
+?flag:mer_epaule :: Ton pied s'est posé sur l'épaule de Cassie, et elle a glissé de deux mètres. Nephis l'a rattrapée. Elle a levé les yeux vers toi, une seule fois.
+?flag:mer_frappe :: Ton Aspect a frappé l'eau noire comme un poing. La forme pâle a reculé, en se tordant, et l'eau s'est mise à bouillonner, rouge, puis noire à nouveau. Cassie est montée pendant ce temps. Personne ne sait ce que tu as touché. Mieux vaut ne pas savoir.
+?flag:mer_guide :: « Main droite, plus haut. Un creux. Là. Pied gauche, sur la tête de lion. » Cassie a suivi ta voix, prise après prise, sans hésiter une seule fois, comme si elle voyait par tes yeux.
+?flag:mer_pousse :: Tu as poussé Cassie vers le haut, de toutes tes forces, pendant que l'eau noire te montait jusqu'aux hanches. Le froid t'a mordu les jambes jusqu'à l'os. Sunny t'a hissé{|e} le dernier.
+Vous passez la nuit sur l'épaule de pierre du chevalier, à trente mètres au-dessus de la mer, serrés autour d'un feu minuscule fait de lichen sec que Sunny a ramassé on ne sait quand. En bas, la mer noire clapote contre la statue. Parfois, quelque chose d'énorme passe dessous, et l'eau se gonfle sans un bruit, comme une respiration.
+---
+Personne ne dort vraiment. Nephis veille, l'épée sur les genoux, les yeux fixés sur l'eau. Cassie fredonne, très bas, une chanson sans paroles. Sunny est assis à l'écart, là où la lumière du feu ne porte pas, et tu remarques une chose étrange : dans l'ombre, il voit. Il suit des yeux des choses que tu ne vois pas, en bas, dans l'eau noire, et une fois, il pose la main sur le bras de Nephis pour lui montrer une direction, et elle hoche la tête.
 ?flag:abandon_cassie :: Personne ne t'adresse la parole. Le feu est petit, et tu es assis{|e} du côté le plus froid.
-* rusé | Poser à Sunny une question piège sur son Aspect. Une question à laquelle on ne peut répondre qu'en mentant ou en se taisant. -> a3_jours ; aff ruse+2 curiosite+1 ; flag secret_sunny ; si flag:soupcon_sunny
-* compatissant | Demander à Nephis ce qu'elle compte faire, vraiment. -> a3_jours ; aff curiosite+1 loyaute+1 ; rel Nephis+10 "Elle t'a parlé de la tour rouge et de la Porte." ; flag plan_nephis
-* compatissant | Rester près de Cassie et lui raconter le ciel, qu'elle ne voit pas. -> a3_jours ; aff compassion+2 ; rel Cassie+15 "Tu lui as décrit le ciel gris du Royaume des Rêves."
-* prudent | Monter la garde avec Nephis sans un mot. -> a3_jours ; aff loyaute+1 survie+1 ; rel Nephis+10
+?dtag:sommeil :: Toi, tu ne dors pas du tout. Ton Défaut s'en charge. Au matin, tes mains tremblent et le monde a des bords flous.
+Vous mangez la seule chose que vous avez : rien. Vous buvez la seule chose que vous avez : l'eau de pluie restée dans un creux de la pierre, saumâtre, tiède, qui a le goût du lichen. Cassie en boit une gorgée et la recrache. Puis elle en boit une autre, et la garde.
+Vers le milieu de la nuit, Nephis parle, sans quitter l'eau des yeux. « Demain, on marche vers la cité. On trouve à manger en route ou on ne mange pas. On ne se sépare pas. Ceux qui ne suivent pas restent. » Elle ne regarde personne en particulier. Elle n'a pas besoin.
+* rusé | Poser à Sunny une question piège sur son Aspect. Une question à laquelle on ne peut répondre qu'en mentant ou en se taisant. -> ~rivage*2>a3_jour2 ; aff ruse+2 curiosite+1 ; flag secret_sunny ; si flag:soupcon_sunny
+* compatissant | Demander à Nephis ce qu'elle compte faire, vraiment. -> ~rivage*2>a3_jour2 ; aff curiosite+1 loyaute+1 ; rel Nephis+10 "Elle t'a parlé de la tour rouge et de la Porte." ; flag plan_nephis
+* compatissant | Rester près de Cassie et lui raconter le ciel, qu'elle ne voit pas. -> ~rivage*2>a3_jour2 ; aff compassion+2 ; rel Cassie+15 "Tu lui as décrit le ciel gris du Royaume des Rêves." ; flag nuit_ciel_cassie
+* prudent | Monter la garde avec Nephis sans un mot. -> ~rivage*2>a3_jour2 ; aff loyaute+1 survie+1 ; rel Nephis+10 ; flag nuit_garde_nephis
+* audacieux | T'asseoir dans l'ombre, à côté de Sunny, et regarder l'eau avec lui. -> ~rivage*2>a3_jour2 ; aff courage+1 curiosite+1 ; rel Sunny+10 "Vous avez regardé la mer noire ensemble, la première nuit." ; flag nuit_ombre_sunny
 
-=== a3_jours
-@lieu rivage_oublie
-@journal Les jours du Rivage | Survivre, jour après jour.
+# ---------------------------------------------------------------------
+# JOUR 2 : LA MARCHE
+# ---------------------------------------------------------------------
+
+=== a3_jour2
+@lieu labyrinthe
+@journal La marche | Le deuxième jour dans le labyrinthe.
 ?flag:secret_sunny :: Sunny te fixe longtemps après ta question. Il ne répond pas. Puis il dit, très bas : « Tu es plus malin{|e} que tu n'en as l'air. Ce n'est pas un compliment. » Il a compris que tu as compris : il ne peut pas mentir. Il ne te le pardonnera peut-être jamais. Ou peut-être que si, justement.
 ?flag:plan_nephis :: Nephis t'a dit, sans détour, ce qu'elle veut : traverser le labyrinthe, atteindre la Cité Sombre, gravir la Flèche Écarlate et passer la Porte qui s'y trouve. « Les autres attendront qu'on vienne les chercher. Personne ne viendra. »
-Les jours suivants se ressemblent. Le matin, la mer se retire. Vous avancez dans le labyrinthe vers la cité. Le soir, vous cherchez un point haut avant la marée. Vous mangez la chair des Charognards, qui a le goût d'un crabe qui aurait mal vécu.
-Tu commences à sentir ton Aspect pour de vrai. {capa} n'est plus un mot dans la bouche du Sort : c'est une chose que ton corps sait faire.
-* audacieux | Chasser avec Nephis. Apprendre de la meilleure. -> a3_centurion ; aff courage+1 ; rel Nephis+10 "Vous avez chassé ensemble sur le Rivage." ; flag chasse_nephis
-* rusé | Partir en éclaireur avec Sunny. Il voit dans le noir ; toi, tu sais regarder. -> a3_centurion ; aff curiosite+1 ruse+1 ; rel Sunny+10 "Vous avez exploré le labyrinthe ensemble." ; flag eclaireur
-* compatissant | Rester avec Cassie et apprendre à écouter ses visions. -> a3_centurion ; aff compassion+1 curiosite+1 ; rel Cassie+10 "Elle t'a appris à écouter ce qu'elle voit." ; flag ecoute_cassie
+?flag:nuit_ciel_cassie :: Tu lui as raconté le ciel. Gris, sans soleil, sans étoiles. Elle a ri, doucement. « Alors je ne rate rien. » Puis elle s'est endormie contre ton bras, la seule à dormir cette nuit-là.
+?flag:nuit_garde_nephis :: Vous avez veillé ensemble jusqu'à l'aube. Pas un mot. À un moment, une forme a jailli de l'eau vers la statue, et vos deux lames se sont levées en même temps. Elle est retombée. Nephis a hoché la tête.
+?flag:nuit_ombre_sunny :: Tu t'es assis{|e} dans l'ombre, à côté de lui. Il n'a rien dit. Au bout d'une heure, il a murmuré : « La grande, en bas. Elle tourne autour de nous depuis le début. Elle attend que quelqu'un tombe. » Tu n'as pas demandé comment il le savait.
+Au matin, la mer s'est retirée. Pas d'un coup : elle s'est enfoncée dans le sol, dans le corail, comme de l'eau dans une éponge, en laissant derrière elle des flaques noires, des algues, et des choses mortes. Beaucoup de choses mortes. Des poissons sans yeux. Une créature à tentacules, de la taille d'un chien, qui se dessèche au soleil absent. Et, au pied de la statue, un bras humain, seul, coupé net à l'épaule, avec une manche d'uniforme de l'Académie.
+Personne ne dit rien. Cassie demande ce que c'est. Personne ne répond. Elle comprend.
+---
+Vous marchez vers l'est, vers la cité, toute la journée. Le labyrinthe ne veut pas qu'on le traverse. Les couloirs tournent, reviennent sur eux-mêmes, s'arrêtent sur des murs. Nephis marque les croisements avec la pointe de son épée. Sunny marche devant, et il choisit toujours le bon couloir, sans hésiter, comme s'il savait. Cassie marche au milieu, une main sur ton épaule ou celle de Nephis.
+La faim arrive vers midi. Une faim d'abord sourde, puis aiguë, qui te tord le ventre et te met des étoiles devant les yeux. Vous n'avez rien mangé depuis l'Académie. Depuis un autre monde.
+?dtag:faim :: Pour toi, c'est pire. Ton Défaut transforme la faim en une bête vivante qui te ronge de l'intérieur. À midi, tu ne penses plus qu'à ça. Tu regardes les autres, et tu te surprends à les regarder comme de la nourriture.
+?flag:bibli_copie :: Tu te souviens de la carte recopiée. « Corail : ne pas toucher le rouge vif. » Les murs, par endroits, sont d'un rouge plus vif, presque lumineux, et rien ne pousse autour.
+---
+En fin d'après-midi, au détour d'un couloir, vous trouvez un mort.
+Un squelette, adossé au corail, les jambes allongées, comme quelqu'un qui s'est assis pour se reposer. La chair a disparu. Les vêtements aussi, presque. Il reste un ceinturon de cuir, et à ce ceinturon, une épée courte au fourreau gravé.
+Nephis s'accroupit. Elle tire l'épée. La lame est belle, ancienne, gravée de runes, sans une tache de rouille.
+?rel:Lior>=5 / flag:lior_info / flag:lior_brise :: Tu la reconnais. Tu l'as vue trembler dans une main, sur un banc de la cour enneigée. Lior. Le Clan des Saules. Il est arrivé ici il y a deux jours, comme vous, et il n'a pas passé la première nuit. Son grand-père était un héros. Sa mère a fait broder un manteau.
+?!rel:Lior>=5 & !flag:lior_info & !flag:lior_brise :: Un Héritier. Un Souvenir de famille. Il était à l'Académie avec vous, sans doute. Il est arrivé ici il y a deux jours, comme vous, et il n'a pas passé la première nuit.
+Nephis te tend l'épée, poignée en avant, sans un mot.
+Il faut décider comment vous allez traverser ce labyrinthe. Nephis veut chasser, parce que sans viande, vous ne tiendrez pas trois jours. Sunny veut partir en éclaireur, seul, devant. Cassie dit qu'elle entend quelque chose, loin, vers l'est, et qu'elle voudrait qu'on l'écoute.
+* audacieux | Chasser avec Nephis. Apprendre de la meilleure. -> a3_chasse ; aff courage+1 ; rel Nephis+10 "Vous avez chassé ensemble sur le Rivage." ; flag chasse_nephis ; flag epee_lior
+* rusé | Partir en éclaireur avec Sunny. Il voit dans le noir ; toi, tu sais regarder. -> a3_eclaire ; aff curiosite+1 ruse+1 ; rel Sunny+10 "Vous avez exploré le labyrinthe ensemble." ; flag eclaireur ; flag epee_lior ; bloque flag:fosse_pousse / flag:combat_attend :: Sunny ne partira jamais seul avec toi.
+* compatissant | Rester avec Cassie et apprendre à écouter ce qu'elle voit. -> a3_ecoute ; aff compassion+1 curiosite+1 ; rel Cassie+10 "Elle t'a appris à écouter ce qu'elle voit." ; flag ecoute_cassie ; flag epee_lior
+* prudent | Refuser l'épée. Elle est à lui. L'enterrer avec lui, sous le corail, puis suivre Nephis. -> a3_chasse ; aff loyaute+2 compassion+1 ; flag chasse_nephis ; flag lior_enterre ; rel Nephis+5 "Tu as enterré un mort que personne ne connaissait."
+
+=== a3_chasse
+@lieu labyrinthe
+@journal La chasse | Nephis t'a appris à chasser sur le Rivage.
+?flag:epee_lior :: L'épée de l'Héritier pend à ta ceinture. Elle est légère, bien équilibrée, et elle tire un peu vers la gauche, comme si elle cherchait encore la main de son ancien propriétaire.
+?flag:lior_enterre :: Vous l'avez recouvert de corail brisé, à mains nues, Nephis et toi. Elle n'a rien dit. Elle a posé l'épée sur la poitrine du squelette, et quand vous êtes reparti{|e}s, elle s'est retournée une seule fois.
+Nephis chasse comme elle mange : avec méthode, sans plaisir. Elle repère les traces des Charognards dans la vase, à des endroits où tu ne vois rien. Elle sait reconnaître une trace fraîche d'une trace de la veille au nombre de petits crabes qui s'y sont installés. Elle te fait marcher derrière elle, exactement dans ses pas, en silence.
+« Ils chassent à la marée basse », dit-elle. « Ils mangent ce que la mer laisse. Quand ils mangent, ils n'entendent rien. C'est le seul moment. »
+---
+Vous trouvez un Charognard plus petit que celui de la veille, penché sur la carcasse de la créature à tentacules. Nephis te fait signe : toi à gauche, elle à droite. Elle compte sur ses doigts. Trois. Deux. Un.
+Le combat dure dix secondes. Elle frappe à la jonction de la tête et de la carapace. Tu frappes aux pattes. La bête s'effondre. Nephis découpe la carapace avec une précision de boucher, et en dessous, il y a une chair blanche, ferme, qui sent la mer.
+Vous mangez cru, accroupis dans la vase. Ça a le goût d'un crabe qui aurait mal vécu. C'est la meilleure chose que tu aies jamais mangée.
+---
+Ensuite, assise sur la carapace vide, en essuyant sa lame, Nephis parle. C'est la première fois qu'elle parle sans qu'on lui ait demandé.
+« Ma mère est entrée dans le Royaume des Rêves quand j'avais six ans. Avec tout le Clan. Ils allaient conquérir une citadelle. Personne n'est revenu. » Elle essuie la lame, encore, alors qu'elle est propre. « On m'a dit qu'ils étaient morts. On ne m'a jamais dit comment. On ne m'a jamais dit qui. »
+Elle range l'épée. « Quand je serai assez haut, je le saurai. »
+* compatissant | Lui dire que tu l'aideras à le savoir. -> a3_nuit2 ; aff loyaute+2 compassion+1 ; rel Nephis+15 "Elle t'a parlé de sa mère. Tu lui as promis de l'aider." ; flag chasse_promesse
+* rusé | Lui demander ce qu'elle fera, quand elle saura. -> a3_nuit2 ; aff curiosite+2 ; rel Nephis+5 ; flag chasse_question
+* prudent | Ne rien dire. Manger. Elle n'a pas parlé pour qu'on lui réponde. -> a3_nuit2 ; aff survie+1 loyaute+1 ; rel Nephis+10 "Tu l'as écoutée sans rien dire. Elle t'en est reconnaissante." ; flag chasse_silence
+* rusé | Garder un morceau de chair pour toi, en réserve, sans le dire aux autres. -> a3_nuit2 ; aff survie+2 ruse+1 ; compte mensonge+1 ; flag chasse_reserve
+
+=== a3_eclaire
+@lieu corail_vif
+@effets decouvre corail_vif
+@journal L'éclaireur | Avec Sunny, tu as trouvé ce qui reste d'un autre groupe.
+?flag:epee_lior :: L'épée de l'Héritier pend à ta ceinture. Sunny la regarde de temps en temps, sans rien dire, comme on regarde un objet qui porte malheur.
+Sunny marche vite, léger, sans bruit, et il ne se retourne jamais pour voir si tu suis. Il choisit les couloirs sans hésiter. Une fois, il s'arrête net, te plaque contre le mur d'une main, et une ombre passe au-dessus de vous, sur le haut du corail, quelque chose de long et d'ailé qui ne vous voit pas. Il attend une minute entière avant de repartir.
+« Comment tu fais ? » demandes-tu.
+« Je regarde », dit-il. C'est vrai. Ce n'est pas tout.
+---
+Vers l'est, le corail change. Il devient plus rouge, plus vif, presque lumineux, et rien ne pousse autour : pas d'algue, pas de lichen, pas de crabe. Le sol est propre. Trop propre. Sunny ralentit.
+Au milieu d'un carrefour de corail rouge vif, il y a ce qui reste d'un groupe de Dormeurs. Quatre. Peut-être cinq. Il est difficile de compter. Le corail les a recouverts, lentement, comme du lierre, et ils sont devenus une partie du mur : des formes humaines, des bras tendus, des visages, des bouches ouvertes, rouges et poreuses, figées dans le geste de se débattre.
+Ils ont touché le corail vif. Le corail vif les a gardés.
+---
+Sur le mur, à hauteur de main, quelqu'un a gravé des lettres avec une pointe de pierre, avant d'être pris. Un prénom.
+MARA.
+?flag:nom_4471 / flag:bande_volee / flag:nuit_bandes / flag:savoir_chateau :: Tu connais ce nom. Tu l'as entendu dans un casque, dans le confessionnal de l'Académie. « Mara dit qu'il faut aller vers la tour. » La voix d'un garçon de quinze ans, Dormeur 4471, qui marchait vers la Flèche depuis six jours. Il y a des années. Ils ne sont jamais arrivés. Ils sont ici, dans le mur.
+Sunny regarde les formes rouges longtemps. Puis il dit, d'une voix que tu ne lui connaissais pas : « Il ne faut pas que Cassie passe par ici. Elle toucherait les murs. »
+* compatissant | Graver leurs noms à côté du sien, ceux que tu connais : Mara, Elio. Et un signe pour les autres. -> a3_nuit2 ; aff compassion+2 loyaute+1 ; flag mara_grave ; rel Sunny+5
+* prudent | Marquer le carrefour avec des pierres, pour que personne d'autre n'y vienne. -> a3_nuit2 ; aff survie+1 loyaute+1 ; flag corail_marque ; rel Sunny+10 "Vous avez marqué le corail vif pour protéger les autres."
+* rusé | Profiter du silence pour demander à Sunny, très bas, ce qu'il voit vraiment dans le noir. -> a3_nuit2 ; aff curiosite+2 ; flag eclaire_question ; flag soupcon_sunny ; rel Sunny-5
+* cruel | Fouiller ce qu'on peut atteindre sans toucher le rouge. Les morts n'ont plus besoin de rien. -> a3_nuit2 ; aff survie+1 cruaute+1 ; flag mara_fouille ; souvenir Gourde de Mara :: Une gourde de cuir à moitié prise dans le corail vif, arrachée à un mur de morts. Elle garde l'eau fraîche.
+
+=== a3_ecoute
+@lieu labyrinthe
+@journal L'écoute | Cassie t'a appris à écouter ce qu'elle voit.
+?flag:epee_lior :: L'épée de l'Héritier pend à ta ceinture. Cassie a touché la poignée, du bout des doigts, et elle a retiré sa main très vite.
+Cassie marche lentement, une main sur ton épaule, l'autre tendue devant elle, les doigts écartés, comme si elle sentait l'air. Elle tourne la tête vers des choses que tu ne vois pas : un mur, un trou, une flaque. Elle a toujours raison sur ce qu'il y a dedans.
+« Je ne vois pas, tu sais », dit-elle soudain. « Pas comme tu crois. Je ne vois pas les murs. Je vois ce qui va arriver dans les murs. Des morceaux. Comme des photos qu'on aurait déchirées et jetées en l'air. Je les attrape, parfois. Pas toujours. »
+---
+Vous vous arrêtez dans une petite clairière de corail, pendant que les autres chassent et explorent. Cassie s'assoit, les jambes croisées, et elle te demande de t'asseoir en face d'elle, de fermer les yeux, et de lui décrire ce que tu entends.
+Tu entends le vent dans les trous du corail. Des crabes. Ton cœur. Elle dit : « Encore. »
+Tu entends, très loin, un bruit régulier, comme des pas lourds. Toc. Toc. Toc. Elle sourit. « Oui. Celui-là. »
+---
+Elle te prend les mains. Les siennes sont froides.
+« Il y a quelque chose de blanc », dit-elle. « Quelque chose de blanc qui garde la route. Il marche comme un soldat. Il n'a jamais perdu. » Elle serre tes mains plus fort. « Dans deux jours, on le rencontre. Je vois du sang sur le blanc. Je ne vois pas à qui il est. »
+Elle lâche tes mains. Elle a l'air épuisée, comme après une course.
+« Et toi », dit-elle, plus bas. « Toi, je te vois toujours au moment de choisir. Jamais après. C'est fatigant, tu sais. »
+* compatissant | Lui demander si elle voit sa propre mort. -> a3_nuit2 ; aff compassion+1 curiosite+1 ; flag ecoute_mort ; rel Cassie+10 "Elle t'a dit qu'elle ne se voyait jamais. Qu'elle trouvait ça reposant."
+* rusé | Lui demander de regarder encore, pour savoir à qui est le sang. -> a3_nuit2 ; aff curiosite+2 ; flag ecoute_sang ; rel Cassie+5
+* prudent | Lui dire de se reposer, et monter la garde pendant qu'elle dort. -> a3_nuit2 ; aff loyaute+1 survie+1 ; flag ecoute_garde ; rel Cassie+10 "Tu as monté la garde pendant qu'elle dormait."
+* audacieux | Aller tout de suite prévenir Nephis : il y a un gardien blanc sur la route. -> a3_nuit2 ; aff loyaute+1 courage+1 ; flag ecoute_nephis ; rel Nephis+5 "Tu l'as prévenue du gardien blanc."
+
+=== a3_nuit2
+@lieu labyrinthe
+@combat
+@journal La nuit des Rampants | Des choses sont sorties de la mer.
+?flag:chasse_promesse :: Nephis n'a rien répondu. Mais en rentrant, elle a marché à côté de toi, et non devant.
+?flag:chasse_question :: « Quand je saurai ? » Elle a réfléchi. « Je ferai ce qu'il faut. » Tu n'as pas osé demander ce qu'il faudrait.
+?flag:chasse_silence :: Vous avez mangé en silence. Elle t'a tendu le meilleur morceau, celui de la jonction, sans un mot.
+?flag:chasse_reserve :: Le morceau de chair caché sous ta chemise colle à ta peau. Il sent. Tu espères que personne ne le sent.
+?flag:mara_grave :: Tu as gravé les noms. Ta main tremblait, à quelques centimètres du rouge vif. Sunny a tenu ton poignet pour qu'elle ne glisse pas.
+?flag:corail_marque :: Vous avez fermé le carrefour avec des blocs de corail mort, en travers du couloir. Sunny a dessiné dessus, avec de la vase, un crâne grossier. « Ça, tout le monde comprend. »
+?flag:eclaire_question :: « Ce que je vois dans le noir ? » Sunny a eu un rire bref. « Le noir. » Puis il a changé de sujet. Il ne t'a plus adressé la parole jusqu'au soir.
+?flag:mara_fouille :: Tu as arraché la gourde au corail sans toucher le rouge. Il a fallu tirer fort. Quelque chose a craqué, dans le mur, qui n'était pas du corail. Sunny a détourné les yeux.
+?flag:ecoute_mort :: « Je ne me vois jamais », a dit Cassie. « Je trouve ça reposant. » Elle a souri. Tu n'as pas réussi à sourire avec elle.
+?flag:ecoute_sang :: Cassie a cherché. Longtemps. Puis elle a saigné du nez, brusquement, à grosses gouttes, et elle s'est évanouie dans tes bras. Quand elle s'est réveillée, elle ne se souvenait plus de rien.
+?flag:ecoute_garde :: Elle a dormi deux heures, la tête sur ton genou. Personne ne l'a dérangée.
+?flag:ecoute_nephis :: Nephis a écouté, a regardé Cassie, puis toi. « Un gardien blanc. » Elle a hoché la tête. « On verra bien ce qui saigne. »
+Le soir, il n'y a pas de statue. Vous trouvez à la place une tour de corail plus haute que les autres, creuse, comme une cheminée, dont le sommet forme une plateforme étroite, à vingt mètres du sol. Vous y grimpez juste avant la marée. Vous n'êtes pas les premiers : il y a des os sur la plateforme, et des marques de griffes sur les parois.
+La mer monte. Elle remplit le labyrinthe. Elle arrive au pied de la tour, puis à mi-hauteur. Puis elle s'arrête.
+---
+Et les Rampants sortent de l'eau.
+Ce sont des choses pâles, de la taille d'un enfant, à la peau lisse et translucide, à travers laquelle on voit des organes sombres. Des bras trop longs, terminés par des doigts palmés aux griffes recourbées. Pas de visage : une bouche ronde, au milieu de la tête, bordée de petites dents en anneau. Ils grimpent la tour par dizaines, collés à la paroi, avec un bruit mouillé de ventouses.
+[[Rampants de la Marée. Bêtes Dormantes.]]
+Nephis se place au bord, l'épée levée. Sunny de l'autre côté. Cassie au centre, accroupie. Toi, il te reste un bord. Le premier Rampant passe la tête au-dessus de la plateforme, et sa bouche ronde s'ouvre sur toi.
+?blessure:nombre>=1 :: Tes blessures se réveillent. Tu n'es pas en état pour une longue nuit.
+* audacieux | Tenir ton bord, frapper chaque tête qui dépasse, toute la nuit s'il le faut. -> ~rivage*2>a3_jour3 ; aff courage+2 ; flag nuit2_tenir ; test aff:courage>=27 / aff:survie>=35 / flag:epee_lior & aff:courage>=24 sinon a3_nuit2_blesse
+* audacieux | Balayer la paroi avec {capa} et faire tomber une grappe entière. -> ~rivage*2>a3_jour3 ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag nuit2_capa_force
+* prudent | Couvrir Cassie et ton bord à la fois derrière {capa}. -> ~rivage*2>a3_jour3 ; aff loyaute+2 ; si famille:garde / famille:soin ; flag nuit2_capa_garde ; rel Cassie+10 "Tu l'as couverte toute la nuit des Rampants." ; blessure griffes_rampant Avant-bras griffé :: Les griffes recourbées d'un Rampant ont labouré ton bras. La plaie suinte une humeur pâle.
+* rusé | Disparaître contre la paroi avec {capa}, et frapper les Rampants dans le dos, un par un, dès qu'ils passent. -> ~rivage*2>a3_jour3 ; aff ruse+2 ; si famille:ombre / famille:mouvement ; flag nuit2_capa_ombre
+* prudent | Voir avec {capa} où ils montent, et le dire aux autres avant chaque vague. -> ~rivage*2>a3_jour3 ; aff curiosite+1 loyaute+1 ; si famille:perception / famille:esprit / famille:parole ; compte commande+1 ; flag nuit2_capa_lu
+* rusé | Allumer le lichen et les os en feu au bord de la plateforme. Ces choses sortent de l'eau ; elles n'aiment peut-être pas le feu. -> ~rivage*2>a3_jour3 ; aff ruse+2 curiosite+1 ; flag nuit2_feu ; test aff:ruse>=20 / aff:curiosite>=25 sinon a3_nuit2_blesse
+* cruel | Pousser la chair de Charognard cachée dans l'eau, de l'autre côté. Ils iront manger là-bas, et pas toi. -> ~rivage*2>a3_jour3 ; aff cruaute+1 ruse+1 survie+1 ; si flag:chasse_reserve ; flag nuit2_appat
+* prudent | Reculer au centre, contre Cassie, et laisser les autres tenir les bords. -> a3_nuit2_blesse ; aff survie+2 ; compte recul+1 ; flag nuit2_recul
+* audacieux | Sauter sur la paroi et descendre les frapper là où ils grimpent, avant qu'ils arrivent en haut. -> ~rivage*2>a3_jour3 ; aff courage+3 ; compte affront+1 ; flag nuit2_saut ; test aff:courage>=31 sinon a3_mort_rampants
+
+=== a3_nuit2_blesse
+@lieu labyrinthe
+@effets blessure griffes_rampant Avant-bras griffé :: Les griffes recourbées d'un Rampant ont labouré ton bras. La plaie suinte une humeur pâle et ne se referme pas.
+@journal Les griffes | Un Rampant t'a eu{|e}.
+?flag:nuit2_recul :: Tu recules au centre. Ton bord reste vide. Pendant une seconde, rien ne se passe. Puis trois têtes pâles le franchissent en même temps, et l'une d'elles se jette sur toi, parce que tu es le plus proche.
+?!flag:nuit2_recul :: Tu tiens. Une tête. Deux. Cinq. Au sixième, ta main glisse sur la paroi mouillée, et le Rampant franchit le bord.
+Il te saute dessus. Il est léger, froid, gluant, et ses griffes s'enfoncent dans ton avant-bras, et sa bouche ronde cherche ton visage. Tu le repousses à deux mains. Ses petites dents en anneau se referment sur ta manche, puis sur ta peau.
+---
+Une épée d'argent le traverse de part en part. Nephis. Elle le jette par-dessus le bord d'un geste du poignet, et se retourne déjà vers le suivant.
+Le reste de la nuit est une seule longue minute. Les Rampants montent. Vous les faites tomber. Ils remontent. Ta main saigne. Ton bras brûle. Cassie, au centre, dit « gauche » ou « derrière toi » d'une voix tranquille, et elle a toujours raison.
+À l'aube, la mer redescend, et les Rampants avec elle, comme s'ils n'avaient jamais existé. Il reste sur la plateforme des taches pâles, et ton bras, qui suinte une humeur claire, et qui pue la mer.
+* prudent | Laver la plaie avec l'eau de pluie, et serrer les dents. -> ~rivage*2>a3_jour3 ; aff survie+1 ; flag nuit2_blesse
+
+=== a3_mort_rampants
+@lieu labyrinthe
+@special mort
+@journal Les Rampants | Tu es descendu{|e} vers eux.
+Tu sautes. Tes doigts trouvent la paroi, tes pieds aussi. Tu frappes le premier Rampant à la tête, et il tombe, et le deuxième aussi. Pendant dix secondes, tu es magnifique.
+Puis la paroi est pleine de bras. Ils ne te frappent pas. Ils t'attrapent. Des dizaines de doigts palmés, froids, qui se referment sur tes chevilles, tes poignets, ta ceinture. Ils ne te mordent même pas. Ils te tirent, lentement, vers l'eau noire, tous ensemble, comme on tire un filet.
+---
+Au-dessus de toi, Nephis hurle ton nom et se penche au bord, la main tendue, trop loin. Sunny la retient par la ceinture.
+L'eau noire est froide comme une absence. Elle se referme sans un bruit. Dessous, quelque chose de beaucoup plus grand que les Rampants attendait depuis la première nuit, depuis le Chevalier Agenouillé. Sunny l'avait dit. Il attendait que quelqu'un tombe.
+[[Le Dormeur a péri.]]
+
+# --- Suite provisoire : le jour 3 sera écrit au morceau suivant ---
+=== a3_jour3
+@lieu labyrinthe
+@journal Le troisième jour | Le labyrinthe s'ouvre vers la cité.
+?flag:nuit2_tenir :: Tu as tenu ton bord toute la nuit.
+Au matin, la mer se retire. Vous reprenez la marche vers la cité.
+* prudent | Continuer. -> a3_centurion ; aff survie+1
 
 === a3_centurion
 @lieu labyrinthe

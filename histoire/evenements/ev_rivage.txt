@@ -1,0 +1,153 @@
+# =====================================================================
+# Réserve « rivage » : le Rivage Oublié et le labyrinthe de corail
+# (Acte III). Tirée après la première et la deuxième nuit.
+# Combat : les Crabes-Lames.
+# =====================================================================
+
+=== ev_riv_epave
+@pool rivage
+@lieu labyrinthe
+@journal L'épave | Un navire échoué au milieu du corail.
+Au milieu du labyrinthe, à des lieues de la mer, il y a un navire. Un vrai, en bois noir, haut comme une maison, couché sur le flanc, la coque prise dans le corail comme une mouche dans l'ambre. Son mât s'est brisé contre un mur. Sa figure de proue, une femme aux bras levés, a perdu son visage.
+La mer l'a porté jusqu'ici, une nuit, il y a très longtemps, et l'a oublié au matin.
+Sunny tourne autour, prudemment. Par un trou de la coque, on devine l'intérieur : des tonneaux, des caisses, des cordages pourris. Peut-être de l'eau douce. Peut-être de la nourriture qui ne serait pas tout à fait pourrie. Peut-être autre chose : l'intérieur sent la vase et le musc, et quelque chose y respire, très lentement, à intervalles réguliers.
+---
+Cassie pose la main sur la coque. « Il y a quelqu'un qui dort », dit-elle. « Il dort depuis longtemps. Il n'aime pas qu'on le réveille. »
+Nephis regarde le trou, puis le ciel, puis toi. La marée viendra dans six heures. Vous n'avez pas bu depuis la veille.
+* audacieux | Entrer, sans bruit, et chercher l'eau. -> @retour ; aff courage+2 ; flag epave_entree ; test aff:courage>=26 / aff:survie>=34 sinon ev_riv_epave_reveil ; souvenir Outre du Navire :: Une outre de cuir trouvée dans une épave échouée au milieu du corail. L'eau y reste douce.
+* rusé | Entrer par le pont, de l'autre côté, loin de la respiration. -> @retour ; aff ruse+2 curiosite+1 ; flag epave_pont ; bloque dtag:discretion :: {defaut} : ce qui dort là-dedans t'entendrait marcher sur le pont.
+* prudent | Ne pas entrer. On ne réveille pas ce qui dort. -> @retour ; aff survie+2 ; flag epave_laissee
+* cruel | Envoyer quelqu'un d'autre. Le plus léger. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1 ; flag epave_envoye ; rel Sunny-10 "Tu as voulu l'envoyer dans l'épave à ta place. Il y est allé. Il est revenu."
+
+=== ev_riv_epave_reveil
+@lieu labyrinthe
+@effets blessure tentacule Brûlure de tentacule :: Une marque rouge en spirale autour de ta cheville, là où quelque chose t'a saisi{|e}. Elle brûle comme de l'acide quand tu marches.
+@journal Le dormeur de l'épave | Tu as réveillé ce qui dormait.
+Tu poses le pied sur une planche, et la planche cède. Le bruit n'est pas fort. Il suffit.
+La respiration s'arrête.
+Puis quelque chose bouge dans le noir de la cale, quelque chose de mou et d'énorme, et un tentacule pâle, épais comme ta cuisse, s'enroule autour de ta cheville. Il serre. La peau brûle, comme sous un acide. Il tire.
+Tu t'accroches au bord du trou. Des mains t'attrapent les poignets : Nephis, Sunny. Ils tirent de leur côté. Le tentacule tire du sien. Pendant une longue seconde, tu es une corde. Puis l'épée d'argent tranche, et le tentacule se rétracte dans le noir, et tu tombes en arrière dans la vase, avec ce qui reste de lui toujours enroulé autour de ta cheville, qui se tortille encore.
+* prudent | Arracher le morceau, et repartir sans eau. -> @retour ; aff survie+1 ; flag epave_reveil
+
+=== ev_riv_chant
+@pool rivage
+@lieu mer_sombre
+@journal Le coquillage qui chante | Une voix sortait d'un coquillage géant.
+Au bord d'une flaque laissée par la marée, il y a un coquillage. Grand comme une baignoire, nacré, en spirale. Et il chante.
+Pas une mélodie : une voix. Une voix humaine, une voix de femme, douce, qui chante une berceuse dans une langue que tu ne connais pas et que tu comprends quand même. Elle chante qu'il fait chaud à l'intérieur. Qu'on peut s'y reposer. Qu'on peut y dormir longtemps, sans avoir faim, sans avoir peur. Qu'il suffit d'entrer.
+---
+Cassie s'est arrêtée. Elle a lâché ton épaule. Elle sourit, d'un sourire que tu ne lui connais pas, tranquille, heureux. Elle fait un pas vers le coquillage.
+Sunny ne bouge pas. Il a les yeux fermés et les poings serrés, et ses lèvres bougent : il compte, à voix basse, pour ne pas écouter. Nephis a planté son épée dans le sol et elle s'y tient à deux mains, comme dans une tempête.
+?dtag:voix :: Ta propre voix ne porte pas. Mais celle-là porte trop bien. Elle entre en toi par toutes les portes.
+?dtag:sommeil :: Dormir. Dormir longtemps, sans rêve, sans que ton Défaut vienne te voler tes nuits. C'est la chose la plus tentante qu'on t'ait jamais offerte.
+* compatissant | Prendre Cassie dans tes bras, lui boucher les oreilles et la tirer en arrière. -> @retour ; aff compassion+2 loyaute+1 ; flag chant_cassie ; rel Cassie+15 "Tu l'as arrachée au coquillage qui chantait." ; test aff:compassion>=28 / aff:loyaute>=18 sinon ev_riv_chant_pris
+* audacieux | Briser le coquillage, à coups de pierre, jusqu'à ce qu'il se taise. -> @retour ; aff courage+2 cruaute+1 ; flag chant_brise ; test aff:courage>=26 sinon ev_riv_chant_pris
+* rusé | Chanter plus fort que lui. N'importe quoi, faux, n'importe comment. -> @retour ; aff ruse+2 ; flag chant_couvert ; bloque dtag:voix :: {defaut} : ta voix s'éteindrait avant de couvrir la sienne.
+* prudent | Faire comme Sunny : fermer les yeux, compter, et attendre que les autres s'en sortent. -> @retour ; aff survie+2 ; compte recul+1 ; flag chant_compte ; rel Cassie-5 "Elle a failli entrer dans le coquillage. Tu comptais."
+
+=== ev_riv_chant_pris
+@lieu mer_sombre
+@effets blessure sel_poumons Poumons brûlés :: Tu as respiré l'eau du coquillage. Elle t'a brûlé les poumons : tu tousses du sel et tu manques de souffle à l'effort.
+@journal Dans la nacre | Le coquillage t'a pris{|e}.
+Tu avances. Pour l'attraper, elle. Pour le briser, lui. Tu ne sais plus. Tu es tout près, et la voix est partout, et elle a raison : il fait chaud, à l'intérieur. Tu le vois. Une lumière rose, douce, comme un ventre.
+Tu y entres jusqu'à la taille. L'intérieur est mou et tiède et ça se referme.
+L'eau entre dans ta bouche, salée, sucrée, épaisse. Tu ne te débats pas. Pourquoi te débattre ?
+---
+C'est Sunny qui te sort. Les yeux toujours fermés, en comptant toujours, il t'attrape par la ceinture et tire, de tout son poids, jusqu'à ce que la nacre te lâche avec un bruit de succion. Tu tombes dans la vase, et tu vomis de l'eau de mer, longtemps, jusqu'à ce que tes poumons brûlent.
+Nephis a frappé le coquillage avec son épée, une seule fois. Il s'est fendu. La voix s'est tue au milieu d'un mot. À l'intérieur, il y a des os, beaucoup d'os, et des uniformes de l'Académie.
+* prudent | Tousser, cracher, et te relever. -> @retour ; aff survie+1 ; flag chant_pris ; rel Sunny+5 "Il t'a tiré{|e} hors du coquillage, les yeux fermés."
+
+=== ev_riv_mourant
+@pool rivage
+@lieu corail_vif
+@journal Le Dormeur dans le corail | Un garçon pris par le corail vif.
+Vous l'entendez avant de le voir : quelqu'un gémit, derrière un mur. Un garçon de ton âge, en uniforme de l'Académie, assis contre un pan de corail rouge vif. Ses jambes ont disparu dans le mur jusqu'aux genoux. Pas coupées : prises. Le corail a poussé autour, et dedans, et il monte, lentement, comme une marée qui ne redescend pas.
+Il vous voit. Il pleure. Il te reconnaît peut-être, ou il fait semblant, parce que n'importe quel visage vaut mieux que pas de visage.
+« Il monte », dit-il. « Une heure, à peu près, pour un doigt. Ça fait deux jours. Ça ne fait plus mal, maintenant. C'est ça le pire. Ça ne fait plus mal. »
+---
+Nephis s'accroupit, regarde le corail, regarde les jambes. Elle se relève. Elle ne dit rien, et son silence dit tout. On ne peut pas le sortir. On pourrait couper. Il n'y a rien pour couper proprement, rien pour arrêter le sang, et la marée vient dans trois heures.
+Le garçon a compris aussi. Il te regarde, toi. « S'il vous plaît. Avant que ça arrive au cœur. Je ne veux pas être dans le mur. »
+* compatissant | Faire ce qu'il demande. Vite. Proprement. Rester avec lui jusqu'au bout. -> @retour ; aff compassion+2 courage+1 ; compte meurtre+1 ; flag mourant_delivre ; bloque dtag:tuer :: {defaut} : ta main sait ce que ce geste lui coûterait. Elle refuse.
+* audacieux | Couper. Essayer. Même s'il y a une chance sur dix. -> @retour ; aff courage+2 compassion+1 ; flag mourant_coupe ; test aff:courage>=29 / aff:compassion>=33 sinon ev_riv_mourant_echec ; rel Tavi+15 allié "Un Dormeur que tu as arraché au corail vif. Il lui manque les deux jambes. Il est vivant."
+* prudent | Lui laisser de l'eau, une pierre pour se défendre, et partir. -> @retour ; aff survie+2 ; flag mourant_laisse
+* cruel | Prendre ses chaussures. Il n'en aura plus besoin. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1 ; flag mourant_depouille ; rel Nephis-10 "Elle t'a vu{|e} prendre les chaussures du garçon dans le corail."
+
+=== ev_riv_mourant_echec
+@lieu corail_vif
+@journal Le corail vif | Il n'a pas survécu.
+Tu coupes. Avec l'épée, avec une pierre, avec tout ce que vous avez. Nephis tient ses épaules. Sunny lui met un morceau de cuir entre les dents. Il ne crie pas longtemps : il s'évanouit au premier coup.
+Le corail ne se laisse pas couper. Il saigne, lui aussi, une sève rouge et poisseuse, et sous la sève, les jambes du garçon ne sont plus des jambes. C'est du corail jusqu'à l'os, et au-dessus de l'os, et ça continue.
+Il meurt dans tes bras, sans s'être réveillé. Son corps reste là. Le mur le reprendra cette nuit.
+Tu as les mains rouges jusqu'aux coudes, de son sang et de la sève, et la sève brûle un peu, et ne part pas tout à fait.
+* prudent | Le laisser au mur. Il n'y a rien d'autre à faire. -> @retour ; aff survie+1 ; flag mourant_mort ; compte peur+1
+
+=== ev_riv_crabes
+@pool rivage
+@lieu labyrinthe
+@combat
+@journal Les Crabes-Lames | Une colonie dans un couloir trop étroit.
+Le couloir rétrécit jusqu'à ne plus laisser passer qu'une personne à la fois, de profil. Et il est plein de crabes. Des crabes de la taille d'un chat, aux carapaces noires et brillantes, aux pinces longues et plates comme des lames de couteau. Ils sont des dizaines, entassés sur les parois, immobiles, et ils regardent passer Nephis, la première, sans bouger.
+[[Crabes-Lames. Bêtes Dormantes.]]
+Puis Cassie trébuche, et sa main frôle une carapace.
+Ils bougent tous en même temps. Un bruit de cent ciseaux. Les pinces claquent, tranchent, et dans le couloir étroit, il n'y a nulle part où aller.
+?blessure:nombre>=2 :: Tu as déjà trop de blessures pour un couloir comme celui-là.
+* audacieux | Te jeter devant Cassie et frapper tout ce qui bouge. -> @retour ; aff courage+2 compassion+1 ; flag crabes_front ; blessure pinces Entailles de pinces :: Des dizaines de petites coupures nettes sur les bras et les mollets, qui brûlent au sel.
+* prudent | Pousser Cassie en avant, vers Nephis, et reculer en protégeant ta tête. -> @retour ; aff survie+2 ; flag crabes_recule
+* audacieux | Les écraser contre les parois avec {capa}. -> @retour ; aff courage+1 ; si famille:force / famille:element / famille:mort ; flag crabes_capa_force
+* rusé | Passer entre eux avec {capa} sans en toucher un seul. -> @retour ; aff ruse+1 ; si famille:ombre / famille:mouvement / famille:perception ; flag crabes_capa_ombre
+* prudent | Faire un toit de ton Aspect au-dessus de Cassie et toi : {capa}. -> @retour ; aff loyaute+1 ; si famille:garde / famille:soin / famille:esprit / famille:parole ; flag crabes_capa_garde
+* cruel | Laisser Cassie en arrière. Ils la mangeront pendant que tu passes. -> ev_riv_crabes_cassie ; aff cruaute+3 ; compte cruaute+1 ; flag crabes_cassie
+
+=== ev_riv_crabes_cassie
+@lieu labyrinthe
+@journal Le couloir des crabes | Tu as laissé Cassie derrière toi.
+Tu passes. Tu ne te retournes pas. Derrière toi, Cassie appelle, une fois, ton nom, puis celui de Nephis.
+C'est Nephis qui revient la chercher. Elle traverse le couloir à contre-courant, l'épée en flammes blanches, et les crabes reculent devant la lumière en sifflant. Elle ressort avec Cassie dans les bras, couverte de coupures. Cassie saigne de partout, de petites entailles nettes, mais elle vit.
+Nephis la pose doucement. Puis elle vient vers toi. Elle ne dit rien. Elle te frappe, une seule fois, du plat de son épée, en plein visage. Tu tombes.
+« La prochaine fois », dit-elle, « je te laisse au couloir. »
+* prudent | Te relever. -> @retour ; aff survie+1 ; flag abandon_cassie ; rel Cassie-20 ennemi "Tu l'as laissée aux Crabes-Lames." ; rel Nephis-20 rival "Elle t'a frappé{|e} pour Cassie." ; blessure levre_fendue Lèvre fendue :: Le plat de l'épée de Nephis t'a fendu la lèvre et ébranlé deux dents.
+
+=== ev_riv_reflet
+@pool rivage
+@lieu mer_sombre
+@journal Le reflet | La mer noire t'a montré un visage.
+À marée basse, il reste dans le labyrinthe des flaques noires, parfaitement lisses, comme des miroirs posés par terre. On vous a dit à l'Académie de ne jamais regarder dedans. Personne n'a dit pourquoi.
+Tu as soif. Tu te penches sur une flaque pour voir si l'eau est douce. Ton reflet te regarde. Puis ce n'est plus ton reflet.
+?cauchemar:col :: C'est Mira, la petite muette du Col, dans la neige, qui te regarde. Elle lève la main. Elle te montre quelque chose, derrière toi.
+?cauchemar:nav :: C'est Delia, du Lamentation, les bras couverts de noms tatoués. Il y a un nom de plus, sur son poignet, tout frais. Le tien.
+?cauchemar:vaudrenne :: C'est Elsa, de Vaudrenne, avec ses larmes à vendre. Elle pleure. Elle te tend une larme, dans le creux de sa main.
+?cauchemar:cloches :: C'est frère Tomé, du monastère, qui n'entendait rien. Il pose un doigt sur ses lèvres. Puis il te montre l'eau, et il secoue la tête.
+?cauchemar:mine :: C'est Jory, de la mine, qui chantait faux. Il chante, sans bruit, ta note. Celle qui veut dire que tu es vivant{|e}.
+---
+Ils ne sont pas réels. Tu le sais. Ils sont restés dans un Cauchemar qui n'existe plus. Et pourtant le visage dans l'eau te regarde comme on regarde quelqu'un qu'on a attendu longtemps, et il tend la main vers la surface, de l'autre côté.
+Si tu tends la tienne, vos doigts se toucheront.
+* compatissant | Tendre la main. Juste toucher. Une fois. -> @retour ; aff compassion+2 curiosite+1 ; flag reflet_touche ; blessure main_noire Main gelée :: Tes doigts ont touché l'eau noire. Ils sont restés froids, gris, insensibles, comme ceux d'un mort.
+* prudent | Reculer, et ne plus jamais te pencher sur une flaque. -> @retour ; aff survie+2 ; flag reflet_recule
+* audacieux | Lui parler. Lui dire que tu es désolé{|e}, ou merci, ou les deux. -> @retour ; aff loyaute+2 ; flag reflet_parle
+* rusé | Regarder ce qu'il te montre, et ne rien toucher. -> @retour ; aff curiosite+2 ; flag reflet_regarde ; flag info_rivage
+
+=== ev_riv_faim
+@pool rivage
+@lieu labyrinthe
+@journal Les œufs | Un nid de Charognard, et quatre bouches.
+Sunny revient d'un couloir avec quelque chose dans les bras, enveloppé dans sa veste. Il le pose devant vous avec précaution, comme un trésor. Des œufs. Six œufs gris, gros comme des poings, à la coquille souple comme du cuir.
+« Un nid de Charognard », dit-il. « La mère n'est pas là. Pas encore. »
+Personne n'a mangé depuis un jour et demi. Cassie a les lèvres fendues. Nephis a une démarche plus lente. Toi, tu as des vertiges quand tu te relèves trop vite. Six œufs. Quatre bouches. Et dans le couloir d'où vient Sunny, au loin, un raclement de pattes qui se rapproche.
+---
+Nephis en ouvre un avec la pointe de son épée. L'intérieur est jaune, épais, et il y a dedans quelque chose qui a commencé à devenir un Charognard. Elle le mange quand même, sans une expression. Elle en tend un à Cassie.
+« Il en reste quatre », dit Sunny. « Et la mère arrive. »
+?dtag:faim :: Ta faim hurle. Tu en mangerais six. Tu en mangerais douze. Tu regardes ceux des autres.
+* compatissant | Donner ta part à Cassie. Elle en a plus besoin. -> @retour ; aff compassion+2 ; flag oeufs_donne ; rel Cassie+10 "Tu lui as donné ta part d'œufs." ; bloque dtag:faim :: {defaut} : ta faim ne te laisse pas lâcher cet œuf.
+* prudent | Manger ta part, vite, et emporter les autres. -> @retour ; aff survie+2 ; flag oeufs_emporte
+* rusé | Prendre deux œufs. Personne n'a compté. -> @retour ; aff ruse+1 survie+1 ; compte mensonge+1 ; flag oeufs_vole ; bloque dtag:bluff :: {defaut} : ton visage dirait à Sunny ce que tu as fait.
+* audacieux | Attendre la mère, et la tuer. Une mère Charognard, c'est trois jours de viande. -> @retour ; aff courage+2 ; compte affront+1 ; flag oeufs_mere ; test aff:courage>=26 / flag:chasse_nephis & aff:courage>=22 sinon ev_riv_faim_mere ; rel Nephis+5 "Vous avez tué la mère Charognard ensemble."
+
+=== ev_riv_faim_mere
+@lieu labyrinthe
+@effets blessure mandibule_mere Hanche ouverte :: La mère Charognard t'a ouvert la hanche d'un coup de mandibule. Tu marches de travers.
+@journal La mère | Elle était plus grosse que les autres.
+Elle arrive. Elle est deux fois plus grosse que le Charognard du premier jour. Elle voit la coquille ouverte. Elle voit Nephis avec du jaune sur les lèvres.
+Elle ne siffle pas. Elle charge.
+Tu te mets en travers. Tu frappes. Ta lame glisse sur la carapace, et la mandibule t'attrape à la hanche, te soulève, te jette contre le corail. Le corail entre dans ton dos. Tu entends Nephis, puis Sunny, puis un craquement énorme. Puis rien.
+Quand tu rouvres les yeux, la mère est morte, renversée sur le dos, et Nephis découpe déjà la carapace. Sunny te regarde la hanche, et grimace. « Trois jours de viande », dit-il. « Toi, tu en as pour un mois à boiter. »
+* prudent | Manger. Pour une fois, il y a assez. -> @retour ; aff survie+1 ; flag oeufs_mere_blesse
