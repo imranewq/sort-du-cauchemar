@@ -1,216 +1,740 @@
 # =====================================================================
-# ACTE II — L'ACADÉMIE DE L'ÉVEIL
+# ACTE II — L'ACADÉMIE DE L'ÉVEIL (version longue)
+# Quatre semaines entre le réveil et le solstice d'hiver.
+#  Semaine 1 : Varga, le convoi, la cour, la cantine, l'examen (le Défaut
+#              se montre pour la première fois en situation).
+#  Semaine 2 : les cours de Garrow (combat, survie ou savoir), chacun avec
+#              son épreuve, puis Nephis la nuit.
+#  Semaine 3 : la Porte qui s'ouvre sur le terrain d'exercice (combat, morts).
+#  Semaine 4 : la cohorte, la vision de Cassie, le solstice.
+# Réserve d'événements : « aca » (tirée entre les semaines).
+# Flags lus plus loin (à garder) : capa_maitrisee, cohorte_*, savoir_rivage,
+# soupcon_sunny, promesse_maison (ev_aca).
 # =====================================================================
+
+# ---------------------------------------------------------------------
+# SEMAINE 1 : L'ENREGISTREMENT ET L'ARRIVÉE
+# ---------------------------------------------------------------------
 
 === a2_reveil
 @lieu centre_sommeil
 @acte acte2
 @effets decouvre centre_sommeil
 @journal L'enregistrement | Le gouvernement a enregistré ton Aspect.
-L'inspectrice qui vient t'interroger s'appelle Varga. Elle a une tablette, un stylet, et le regard de quelqu'un qui a vu trop de Dormeurs pour s'attacher au suivant.
-« Aspect ? Défaut ? Capacité Dormante ? » Elle n'a même pas levé les yeux. « Prenez votre temps. Enfin, pas trop. »
-Tu sais ce qu'on raconte : les Dormeurs au Défaut dangereux sont surveillés, parfois écartés. Ceux à l'Aspect précieux sont courtisés par les Clans. Ce que tu dis maintenant te suivra jusqu'au bout.
-?atag:equipe :: Ton {aspect} est le genre d'Aspect qu'on veut dans une équipe. C'est aussi le genre qu'on met en première ligne.
-?atag:inquietant :: Ton {aspect} est le genre d'Aspect qui inquiète les inspecteurs. Tu le vois rien qu'en imaginant sa tête.
-* prudent | Tout dire. L'Aspect, le Défaut, la Capacité. La vérité te protégera. -> a2_transfert ; aff loyaute+2 ; flag aspect_declare
-* rusé | Mentir sur ton Défaut. Personne n'a besoin de connaître ta faiblesse. -> a2_transfert ; aff ruse+2 survie+1 ; compte mensonge+1 ; flag defaut_cache
-* rusé | Présenter ton Aspect comme bien plus faible qu'il ne l'est. On sous-estime les faibles. -> a2_transfert ; aff ruse+2 ; compte mensonge+1 ; flag aspect_cache
-* audacieux | Exagérer tes pouvoirs pour attirer l'attention des Clans. -> a2_transfert ; aff ambition+3 ; compte mensonge+1 ; flag aspect_gonfle
+On te laisse deux jours au Centre. Deux jours de bouillon tiède, de prises de sang et de nuits où tu te réveilles toutes les heures, la main tendue vers quelque chose qui n'est pas là. Les infirmiers ne posent pas de questions. Ils notent tes cauchemars sur une feuille accrochée au pied du lit, comme on note une température.
+Le troisième matin, on t'emmène dans une petite pièce sans fenêtre, avec une table vissée au sol, deux chaises et une caméra dans un coin du plafond. Une lampe grésille. Il fait trop chaud.
+L'inspectrice entre avec une tablette, un stylet et un gobelet de café qui sent le carton brûlé. Une femme d'une quarantaine d'années, cheveux tirés, uniforme gris froissé, des cernes si profonds qu'on dirait du maquillage. Elle s'assoit, boit, grimace.
+« Varga. Bureau des Éveillés, section d'enregistrement. » Elle ne lève pas les yeux. « Félicitations, vous êtes vivant{|e}. Ça fait de vous un dossier. »
+?flag:badge_retenu :: Varga. Le nom du badge, dans la voiture blindée, la nuit où tout a commencé. Elle ne se souvient pas de toi. Toi, tu te souviens d'elle.
+---
+« Aspect ? »
+Tu le dis. {aspect}. Le mot est étrange dans ta bouche, trop grand, comme un manteau emprunté. Elle tape sans réaction.
+« Capacité Dormante ? »
+Tu la décris : {capa}. Tu la sens bouger en toi pendant que tu parles, comme un animal qui entend son nom.
+?nature:divin :: Quand tu prononces la nature de ton Aspect, le stylet de Varga s'arrête. Une seconde, pas plus. Puis il repart. Mais elle a levé les yeux, pour la première fois, et elle t'a regardé{|e} comme on regarde un colis qui pourrait exploser.
+?nature:rare :: Quand tu parles de la nature de ton Aspect, Varga hausse un sourcil. « Rare. » Elle souligne quelque chose deux fois. « Les Clans vont aimer ça. Vous, un peu moins. »
+?atag:equipe :: « Un Aspect de groupe », murmure-t-elle. « On vous voudra partout. Surtout devant. »
+?atag:inquietant :: Elle relit ce qu'elle vient d'écrire, puis jette un coup d'œil à la caméra, comme si elle se demandait qui d'autre lira ce passage.
+---
+« Défaut ? »
+Le mot tombe dans la pièce comme une pierre dans un puits.
+Tu sais ce qu'est le tien : {defaut}. Tu le sais depuis que la voix du Sort te l'a donné, dans le vide blanc. {defaut_desc} Tu ne l'as pas encore vécu. Pas vraiment. C'est encore une phrase, une promesse froide posée quelque part sous tes côtes.
+Varga attend, le stylet levé. « Les Défauts graves sont signalés aux instructeurs. Certains sont signalés plus haut. » Elle boit son café. « Je vous dis ça parce que la loi m'oblige à vous le dire. Je ne vous dis pas ce qu'il faut faire. »
+Tu sais ce qu'on raconte dans les couloirs du Centre. Les Dormeurs au Défaut dangereux sont surveillés, parfois écartés. Ceux à l'Aspect précieux sont courtisés par les Clans, ou achetés. Ce que tu dis dans cette pièce te suivra jusqu'au Royaume des Rêves, et peut-être au-delà.
+La lampe grésille. La caméra ne cligne pas.
+* prudent | Tout dire. L'Aspect, la Capacité, le Défaut, sans rien arranger. -> a2_transfert ; aff loyaute+2 survie+1 ; flag aspect_declare
+* rusé | Mentir sur ton Défaut. Inventer quelque chose d'inoffensif. -> a2_transfert ; aff ruse+2 survie+1 ; compte mensonge+1 ; flag defaut_cache
+* rusé | Présenter ton Aspect comme bien plus faible qu'il ne l'est. On ne vole pas ce qui ne brille pas. -> a2_transfert ; aff ruse+2 ; compte mensonge+1 ; flag aspect_cache
+* audacieux | Gonfler tes pouvoirs. Que les Clans entendent parler de toi dès ce soir. -> a2_transfert ; aff ambition+3 ; compte mensonge+1 ; flag aspect_gonfle
+* audacieux | Demander d'abord qui lira ce dossier, et ce qu'on fait des Dormeurs « écartés ». -> a2_transfert ; aff courage+2 curiosite+1 ; flag varga_question ; rel Varga+5 inconnu "L'inspectrice de l'enregistrement. Tu lui as posé la question qu'on ne pose pas."
 
 === a2_transfert
 @lieu ville
 @journal Le convoi | En route pour l'Académie.
-Le convoi traverse la ville au petit matin, sous une neige sale. Tu es assis{|e} dans un camion blindé avec cinq autres survivants. Personne ne parle. Tout le monde regarde les mains des autres, comme si l'Aspect se voyait sur les doigts.
-En face de toi, il y a le garçon maigre aux cheveux noirs.
+?flag:aspect_declare :: Varga a tout noté sans commentaire. En partant, elle a dit seulement : « Les honnêtes vivent moins longtemps, en général. Mais ils dorment mieux. »
+?flag:defaut_cache :: Varga a noté ton faux Défaut. Elle a tapé lentement, très lentement, comme on laisse à quelqu'un le temps de changer d'avis. Tu n'as pas changé d'avis. Elle n'a rien dit.
+?flag:aspect_cache :: Varga a noté ton Aspect « modeste » d'un air distrait. Au moment où tu sortais, elle a dit, sans lever les yeux : « Les capteurs du Centre mesurent l'activité des âmes pendant le sommeil. Bonne journée. »
+?flag:aspect_gonfle :: Varga t'a écouté{|e} jusqu'au bout. Puis elle a tapé trois mots et dit : « Les Clans liront ça avant ce soir. Ils vous testeront. Tâchez d'être à la hauteur de votre bouche. »
+?flag:varga_question :: Varga a posé son stylet. Elle t'a regardé{|e} longtemps. « Personne ne lit vraiment ces dossiers », a-t-elle dit enfin. « Sauf quand quelqu'un a intérêt à les lire. Répondez aux questions, Dormeur. » Tu as répondu. Elle a écrit quelque chose dans la marge, que tu n'as pas pu lire.
+Le convoi part au petit matin, sous une neige sale qui fond avant de toucher le sol. Un camion blindé, des bancs de métal, une odeur de gasoil et de désinfectant. Cinq autres survivants, des gardes en gris à l'avant. Personne ne parle. Tout le monde regarde les mains des autres, comme si l'Aspect se voyait sur les doigts.
+---
+Par la fente blindée, la ville défile : les tours des quartiers centraux, les écrans géants qui annoncent le solstice, les files d'attente devant les centres de distribution. Personne, dehors, ne sait qui est dans ce camion. Hier encore, tu étais dans une de ces files.
+?flag:transfert_fille :: Sur le banc d'en face, Ilse, la fille au tablier de cantine, te fait un petit signe de la main. Elle a les yeux rouges, mais elle sourit. Elle te chuchote qu'elle a eu un Aspect « pas terrible », qu'elle a peur, et qu'elle est contente que tu sois là. Tout ça en une phrase.
+En face de toi, il y a un garçon maigre aux cheveux noirs, au visage pâle et fermé, qui ressemble à quelqu'un qui dort d'un œil depuis des années.
 ?rel:Sunny>=10 :: Sunny. Il te reconnaît, évidemment. Il a l'air presque soulagé de voir un visage connu, puis agacé d'être soulagé.
 ?rel:Sunny<10 & rel:Sunny>-10 :: Le garçon du poste de police. Sunny, si tu te souviens bien. Il te reconnaît et fait semblant que non.
 ?rel:Sunny<=-10 :: Le garçon du poste de police. Sunny. Il te reconnaît, et son regard se durcit d'un cran.
-« Alors », dit-il à voix basse quand le camion passe un nid-de-poule, « c'était comment, ton Cauchemar ? Le mien était… instructif. »
-* compatissant | Lui raconter la vérité, même les parties honteuses. -> a2_arrivee ; aff compassion+1 loyaute+1 ; rel Sunny+15 "Vous avez parlé de vos Cauchemars dans le convoi."
-* rusé | Lui retourner la question. Il a l'air d'avoir beaucoup de choses à cacher. -> a2_arrivee ; aff ruse+1 curiosite+1 ; rel Sunny+5 ; flag soupcon_sunny
-* prudent | Répondre « long ». C'est vrai, et c'est tout ce qu'il saura. -> a2_arrivee ; aff survie+1 ; rel Sunny+5
+« Alors », dit-il à voix basse quand le camion passe un nid-de-poule et que les gardes jurent, « c'était comment, ton Cauchemar ? » Il marque une pause. « Le mien était… instructif. »
+Il a dit « instructif » comme on dit « mortel ». Sous la manche de sa veste trop grande, tu aperçois une marque sur son poignet, rouge, comme une ancienne brûlure de corde. Il tire sur la manche dès qu'il voit ton regard.
+* compatissant | Lui raconter la vérité, même les moments dont tu as honte. -> a2_arrivee ; aff compassion+1 loyaute+1 ; flag sunny_verite ; rel Sunny+15 "Vous avez parlé de vos Cauchemars dans le convoi."
+* rusé | Lui retourner la question. Il a l'air d'avoir beaucoup de choses à cacher. -> a2_arrivee ; aff ruse+1 curiosite+1 ; rel Sunny+5 ; flag soupcon_sunny ; flag sunny_retourne
+* prudent | Répondre « long ». C'est vrai, et c'est tout ce qu'il saura. -> a2_arrivee ; aff survie+1 ; rel Sunny+5 ; flag sunny_long
 * audacieux | Lui demander, droit dans les yeux, quel est son Aspect. -> a2_arrivee ; aff courage+1 curiosite+1 ; flag question_sunny
 
 === a2_arrivee
 @lieu academie
 @effets decouvre academie ; decouvre aca_cour
 @journal L'Académie de l'Éveil | Tu es arrivé{|e} parmi les Dormeurs.
-?flag:question_sunny :: Sunny te dévisage longtemps. Puis il sourit, sans joie. « Quelque chose de très ordinaire », dit-il. Il le dit d'une façon étrangement précise, comme quelqu'un qui marche sur une poutre. Ce n'est pas un mensonge. Ce n'est pas tout à fait une réponse non plus.
-L'Académie de l'Éveil ressemble à une forteresse qui aurait essayé de se déguiser en université. Murs épais, tours de guet, et au milieu, des pelouses enneigées où des adolescents en uniformes neufs font semblant de ne pas avoir peur.
-La hiérarchie saute aux yeux. D'un côté, les Héritiers des Clans, élevés pour ce jour, avec leurs Souvenirs de famille et leurs postures de duellistes. De l'autre, tous les autres. Vous.
-Dans la cour, un groupe d'Héritiers a déjà trouvé sa cible : Sunny, qui a eu le malheur de marcher sur l'ombre de l'un d'eux. Un grand blond le pousse. Un autre ricane. Un peu plus loin, un jeune homme aux traits fins et au sourire facile regarde la scène sans intervenir, comme un metteur en scène qui jugerait une répétition. On l'appelle Caster.
-Et derrière lui, seule, une fille aux cheveux argentés traverse la cour sans regarder personne. Tout le monde s'écarte. Les murmures la suivent comme une traîne : Étoile Changeante. Nephis, de la lignée de la Flamme Immortelle.
-* audacieux | T'interposer entre Sunny et les Héritiers. -> a2_cantine ; aff courage+2 compassion+1 ; rel Sunny+15 "Tu l'as défendu dans la cour." ; rel Caster-5 rival "Il t'a vu{|e} défier ses amis." ; flag defendu_sunny
-* rusé | Aller saluer Caster. C'est lui qui tient les ficelles ici. -> a2_cantine ; aff ambition+2 ruse+1 ; rel Caster+15 inconnu "Un Héritier charismatique qui tient les ficelles."
-* prudent | Ne pas t'en mêler. Observer qui fait quoi, et qui craint qui. -> a2_cantine ; aff survie+1 curiosite+1
-* cruel | Rire avec les Héritiers. Il faut choisir son camp tôt. -> a2_cantine ; aff cruaute+2 ambition+1 ; rel Sunny-20 ennemi "Tu as ri pendant qu'on le humiliait." ; rel Caster+5 inconnu "Il a noté que tu choisis le côté des forts."
+?flag:sunny_verite :: Tu lui as tout raconté, à voix basse, sous le bruit du moteur. Il a écouté sans t'interrompre. À la fin, il a dit : « D'accord. » Juste ça. Puis, beaucoup plus tard, en regardant ailleurs : « Moi, j'étais esclave. » Il n'a rien ajouté.
+?flag:sunny_retourne :: Sunny a souri, comme un joueur de cartes qui voit qu'on a compté les siennes. « Le mien ? Rien de spécial. J'ai survécu. » Ce n'était pas un mensonge. C'était une porte fermée avec beaucoup de soin.
+?flag:sunny_long :: « Long », a répété Sunny. Il a hoché la tête, lentement. « Oui. C'est le mot. » Vous n'avez plus rien dit jusqu'à l'arrivée, et ce silence-là n'était pas désagréable.
+?flag:question_sunny :: Sunny t'a dévisagé{|e} longtemps. Puis il a souri, sans joie. « Quelque chose de très ordinaire », a-t-il dit. Il l'a dit d'une façon étrangement précise, comme quelqu'un qui marche sur une poutre. Ce n'était pas un mensonge. Ce n'était pas tout à fait une réponse non plus.
+L'Académie de l'Éveil ressemble à une forteresse qui aurait essayé de se déguiser en université. Une enceinte de béton haute de dix mètres, des tours de guet aux angles, des projecteurs, des barbelés tournés vers l'extérieur, et d'autres, plus discrets, tournés vers l'intérieur. Au milieu, des bâtiments de pierre claire, des pelouses enneigées, une horloge qui sonne les quarts d'heure. On dirait une école. Ce n'en est pas une.
+---
+Dans la cour, quelques centaines d'adolescents en uniformes neufs font semblant de ne pas avoir peur. La hiérarchie saute aux yeux. D'un côté, les Héritiers des Clans, élevés pour ce jour, avec leurs Souvenirs de famille à la ceinture, leurs gestes d'escrimeurs et leur façon d'occuper l'espace comme s'il leur appartenait. De l'autre, tous les autres. Vous.
+Un groupe d'Héritiers a déjà trouvé sa cible. Sunny, qui a eu le malheur de passer trop près d'eux, son sac sur l'épaule. Un garçon trapu aux cheveux roux coupés ras, aux épaules de lutteur, le pousse. Sunny tombe dans la neige. Le sac s'ouvre. Ses affaires s'éparpillent : deux chemises, un morceau de pain, un caillou lisse qu'il ramasse plus vite que le reste.
+« Rhyse », dit quelqu'un près de toi. « Clan des Lances Rouges. Il a cassé le bras d'un Dormeur l'année dernière, à l'entraînement. Un accident, paraît-il. »
+---
+Rhyse pose son pied sur le pain. Ses amis rient. Sunny ne dit rien. Il regarde le pied de Rhyse, puis le visage de Rhyse, avec une attention patiente et terrible, comme quelqu'un qui prend des mesures.
+Un peu plus loin, sous les arcades, un jeune homme aux traits fins et au manteau impeccable regarde la scène sans intervenir, avec un léger sourire, comme un metteur en scène qui jugerait une répétition. Les autres Héritiers jettent des coups d'œil vers lui, comme pour vérifier qu'ils font bien. On l'appelle Caster.
+Et derrière lui, seule, une fille aux cheveux argentés traverse la cour sans regarder personne. Tout le monde s'écarte. Les rires de Rhyse s'arrêtent net quand elle passe, puis reprennent, moins fort. Les murmures la suivent comme une traîne : Étoile Changeante. Nephis, de la lignée de la Flamme Immortelle. Celle dont le Clan est mort.
+Rhyse lève le pied pour écraser le pain une deuxième fois.
+* audacieux | T'interposer entre Sunny et Rhyse. -> a2_cantine ; aff courage+2 compassion+1 ; compte affront+1 ; rel Sunny+15 "Tu l'as défendu dans la cour." ; rel Rhyse-15 ennemi "Un Héritier des Lances Rouges. Tu l'as défié devant tout le monde." ; rel Caster-5 rival "Il t'a vu{|e} défier ses amis." ; flag defendu_sunny
+* compatissant | Attendre qu'ils partent, puis aider Sunny à ramasser ses affaires. -> a2_cantine ; aff compassion+2 survie+1 ; rel Sunny+10 "Tu l'as aidé à ramasser ses affaires." ; flag ramasse_sunny
+* rusé | Aller saluer Caster. C'est lui qui tient les ficelles ici. -> a2_cantine ; aff ambition+2 ruse+1 ; rel Caster+15 inconnu "Un Héritier charismatique qui tient les ficelles." ; flag salue_caster
+* prudent | Ne pas t'en mêler. Observer qui fait quoi, et qui craint qui. -> a2_cantine ; aff survie+1 curiosite+1 ; flag observe_cour
+* cruel | Rire avec les Héritiers. Il faut choisir son camp tôt. -> a2_cantine ; aff cruaute+2 ambition+1 ; compte cruaute+1 ; rel Sunny-20 ennemi "Tu as ri pendant qu'on le humiliait." ; rel Rhyse+10 inconnu "Un Héritier qui t'a trouvé{|e} drôle." ; rel Caster+5 inconnu "Il a noté que tu choisis le côté des forts." ; flag rit_sunny
 
 === a2_cantine
 @lieu academie
 @journal La cantine | Choisir une table, c'est choisir un camp.
-?flag:defendu_sunny :: Le grand blond t'a laissé un bleu sur la pommette et Sunny ne t'a pas remercié{|e}. Il t'a juste regardé{|e} comme on regarde une énigme dangereuse. Ce qui, venant de lui, ressemble à un compliment.
-À midi, la cantine est un champ de bataille silencieux. Chaque table est un territoire.
-À la grande table du centre, Caster tient sa cour, entouré d'Héritiers et de quelques Dormeurs ordinaires triés sur le volet. Dans un coin, Nephis mange seule, droite comme une lame, sans que personne n'ose s'asseoir à moins de trois chaises. Près de la fenêtre, une fille aveugle aux cheveux blonds tâtonne pour trouver son verre ; deux places autour d'elle restent obstinément vides. Et au fond, dos au mur, Sunny mange vite, comme quelqu'un à qui on a souvent repris son assiette.
-Tu as un plateau. Tu as un choix.
+?flag:defendu_sunny :: Rhyse t'a regardé{|e} comme on regarde une tache sur sa manche. Puis il t'a frappé{|e}, une seule fois, au visage, sans même se mettre en garde. Tu es tombé{|e} à côté de Sunny. Les surveillants ont regardé ailleurs. Rhyse est parti en riant. Il ne t'oubliera pas. Sunny ne t'a pas remercié{|e} : il t'a juste regardé{|e} comme on regarde une énigme dangereuse.
+?flag:ramasse_sunny :: Tu as ramassé les chemises. Sunny a ramassé le pain écrasé, l'a essuyé sur sa manche, et l'a rangé. Il ne l'a pas jeté. Il t'a dit : « Merci », très bas, comme un mot dans une langue étrangère.
+?flag:salue_caster :: Caster t'a serré la main comme s'il t'attendait. « Tu as l'œil », a-t-il dit en désignant Rhyse d'un mouvement de menton. « Lui n'en a pas. On a besoin des deux sortes. »
+?flag:observe_cour :: Tu as tout vu. Rhyse qui regarde Caster avant de frapper. Les surveillants qui regardent ailleurs. Nephis qui ne regarde rien. Et Sunny qui regarde tout, exactement comme toi.
+?flag:rit_sunny :: Ton rire a porté plus loin que tu ne le voulais. Rhyse t'a fait un clin d'œil. Sunny s'est relevé, a épousseté son manteau, et t'a regardé{|e} une seule fois, sans colère. Comme on note un nom.
+À midi, la cantine est un champ de bataille silencieux. Une salle immense au plafond voûté, des tables de bois sombre, l'odeur de la soupe de chou et du pain gris. Chaque table est un territoire.
+---
+À la grande table du centre, Caster tient sa cour, entouré d'Héritiers et de quelques Dormeurs ordinaires triés sur le volet, qui rient un peu trop fort. Rhyse y mange avec les mains.
+Dans un coin, près d'un pilier, Nephis mange seule, droite comme une lame, sans que personne n'ose s'asseoir à moins de trois chaises d'elle.
+Près de la fenêtre, une fille aux cheveux blonds et aux yeux voilés tâtonne pour trouver son verre. Aveugle. Deux places autour d'elle restent obstinément vides, comme si sa cécité pouvait s'attraper.
+Et au fond, dos au mur, face à la porte, Sunny mange vite, penché sur son assiette, comme quelqu'un à qui on l'a souvent reprise.
+Tu as un plateau. Les regards pèsent déjà sur toi. Tu as un choix, et tout le monde le verra.
 * rusé | La table de Caster. -> a2_table_caster ; aff ambition+2
 * audacieux | La table de Nephis. -> a2_table_nephis ; aff courage+2
 * compatissant | La table de la fille aveugle. -> a2_table_cassie ; aff compassion+2
-* prudent | Le fond de la salle, avec Sunny. -> a2_table_sunny ; aff survie+1 loyaute+1
+* prudent | Le fond de la salle, avec Sunny. -> a2_table_sunny ; aff survie+1 loyaute+1 ; bloque flag:rit_sunny :: Tu as ri ce matin. Il ne te laisserait pas t'asseoir.
 
 === a2_table_caster
 @lieu academie
 @journal La table de Caster | Tu as mangé avec les Héritiers.
-Caster te fait de la place avec un geste élégant, comme s'il t'attendait. Il connaît déjà ton nom. Il connaît sans doute aussi ton Aspect, ce qui veut dire que quelqu'un, au centre, parle beaucoup.
-« Le Royaume des Rêves ne pardonne pas aux solitaires », dit-il en coupant sa viande en morceaux parfaitement égaux. « Les Clans, eux, savent survivre. Ceux qui s'en rendent utiles survivent avec eux. »
-Autour de lui, les Héritiers rient aux bons moments. Tu remarques qu'ils le regardent tous avant de rire.
-?flag:aspect_gonfle :: « On dit que ton Aspect est remarquable », ajoute-t-il, et tu te demandes s'il te croit ou s'il fait semblant pour voir jusqu'où tu iras.
-* rusé | Jouer le jeu. Rire au bon moment. -> a2_cours ; aff ruse+1 ambition+1 ; rel Caster+15 allié "Il voit en toi un élément utile."
-* audacieux | Lui demander ce qu'il fait des gens qui cessent d'être utiles. -> a2_cours ; aff courage+1 curiosite+1 ; rel Caster+5 rival "Il a souri à ta question, mais pas avec les yeux."
+Caster te fait de la place avec un geste élégant, en écartant un Dormeur qui part sans protester. Il connaît déjà ton nom. Il connaît sans doute aussi ton Aspect, ce qui veut dire que quelqu'un, au Centre, parle beaucoup.
+?flag:defendu_sunny :: Rhyse, à l'autre bout de la table, pose ses couverts et te fixe. Caster lève un doigt, sans le regarder. Rhyse reprend sa fourchette. Tu viens de voir qui tient la laisse.
+« Le Royaume des Rêves ne pardonne pas aux solitaires », dit Caster en coupant sa viande en morceaux parfaitement égaux. « Là-bas, il y a un Château, sur une colline. Des gens organisés. De l'eau, des murs, une hiérarchie. Les Clans savent survivre. Ceux qui se rendent utiles aux Clans survivent avec eux. »
+?flag:aspect_gonfle :: « On dit que ton Aspect est remarquable », ajoute-t-il, et tu te demandes s'il te croit, ou s'il fait semblant pour voir jusqu'où tu iras.
+?flag:aspect_cache :: « On dit que ton Aspect est modeste », ajoute-t-il avec un sourire. « Je ne le crois pas. Les gens modestes ne regardent pas les autres comme tu les regardes. »
+---
+Autour de lui, les Héritiers rient aux bons moments. Tu remarques qu'ils le regardent tous avant de rire, une fraction de seconde, comme on regarde un chef d'orchestre. Une fille du Clan Song, aux ongles laqués, te détaille de haut en bas sans gêne, comme une marchandise.
+Caster parle de tout : des Portes qui s'ouvrent dans le Sud, d'un Saint de son Clan qui a tué une Bête Corrompue à mains nues, de la meilleure façon de dormir dans le Royaume des Rêves (jamais deux nuits au même endroit). Il est drôle. Il est charmant. Et à aucun moment il ne dit quelque chose qui ne lui serve pas.
+Quand le repas se termine, il se penche vers toi : « Réfléchis. Les gens comme nous n'ont pas le temps de se tromper deux fois. »
+* rusé | Jouer le jeu. Rire au bon moment. -> a2_examen ; aff ruse+1 ambition+1 ; rel Caster+15 allié "Il voit en toi un élément utile." ; flag caster_jeu
+* audacieux | Lui demander ce qu'il fait des gens qui cessent d'être utiles. -> a2_examen ; aff courage+1 curiosite+1 ; rel Caster+5 rival "Il a souri à ta question, mais pas avec les yeux." ; flag caster_question
+* prudent | Manger, écouter, et ne rien promettre. -> a2_examen ; aff survie+1 ruse+1 ; rel Caster+5 ; flag caster_ecoute
 
 === a2_table_nephis
 @lieu academie
 @journal La table de Nephis | Tu t'es assis{|e} face à Étoile Changeante.
-Tu poses ton plateau en face d'elle. Le silence qui tombe sur la cantine est si complet qu'on entend la neige toucher les vitres.
-Nephis lève les yeux. Gris. Pas froids, exactement. Concentrés, comme si elle évaluait la distance entre toi et sa fourchette, et ce qu'il faudrait pour la franchir.
+Tu poses ton plateau en face d'elle. Le silence qui tombe sur la cantine est si complet qu'on entend la neige toucher les vitres. Quelqu'un, à la table de Caster, laisse échapper un petit rire nerveux.
+Nephis lève les yeux. Gris. Pas froids, exactement. Concentrés, comme si elle évaluait la distance entre toi et sa fourchette, et ce qu'il faudrait pour la franchir. Elle a une cicatrice fine sur le dos de la main, et une autre, plus large, qui remonte sous sa manche.
+Elle mange avec méthode, sans hâte et sans plaisir, comme on recharge une arme.
 « Pourquoi ? » demande-t-elle. Un seul mot. Elle n'en gaspille pas.
-* audacieux | « Parce que tout le monde a peur de toi, et que je voulais savoir pourquoi. » -> a2_cours ; aff courage+1 curiosite+1 ; rel Nephis+15 inconnu "Elle a toléré ta présence. C'est rare."
-* rusé | « Parce que c'est la seule table où personne ne me demandera rien. » -> a2_cours ; aff ruse+1 ; rel Nephis+10 inconnu "Elle a apprécié ton silence."
-* compatissant | « Parce que manger seule tous les jours, c'est long. » -> a2_cours ; aff compassion+1 ; rel Nephis+5 inconnu "Elle n'a pas aimé la pitié, mais elle s'en souviendra."
+---
+Tu sais ce qu'on dit d'elle, parce que tout le monde le dit, dans les couloirs, dans les douches, dans les files du réfectoire. Sa mère était Sainte. Son père aussi, peut-être. Son Clan a disparu dans le Royaume des Rêves, d'un coup, sans explication, et ce qui reste de la lignée de la Flamme Immortelle tient tout entier dans cette fille qui mange seule. Les Grands Clans la regardent comme on regarde une braise dans un tas de paille sèche.
+?flag:defendu_sunny :: « Ce matin », dit-elle, avant que tu répondes. « Rhyse. » Elle reprend une bouchée. « C'était maladroit. Mais tu ne t'es pas relevé{|e} en courant. » C'est, de toute évidence, ce qu'elle a de plus proche d'un compliment.
+* audacieux | « Parce que tout le monde a peur de toi, et que je voulais savoir pourquoi. » -> a2_examen ; aff courage+1 curiosite+1 ; rel Nephis+15 inconnu "Elle a toléré ta présence. C'est rare." ; flag nephis_peur
+* rusé | « Parce que c'est la seule table où personne ne me demandera rien. » -> a2_examen ; aff ruse+1 ; rel Nephis+10 inconnu "Elle a apprécié ton silence." ; flag nephis_silence
+* compatissant | « Parce que manger seule tous les jours, c'est long. » -> a2_examen ; aff compassion+1 ; rel Nephis+5 inconnu "Elle n'a pas aimé la pitié, mais elle s'en souviendra." ; flag nephis_pitie
 
 === a2_table_cassie
 @lieu academie
 @journal La table de Cassie | Tu t'es assis{|e} près de la fille aveugle.
 « Tu peux t'asseoir », dit-elle avant même que ton plateau ne touche la table. « Tu marches comme quelqu'un qui hésite. Ce n'est pas un reproche. »
 Elle s'appelle Cassie. Elle a une voix douce, un sourire timide, et une façon de tourner la tête vers les choses une demi-seconde avant qu'elles n'arrivent. Quand un garçon renverse un verre trois tables plus loin, elle a déjà soulevé sa propre assiette.
-« Les autres pensent qu'aveugle, ça veut dire inutile », dit-elle sans amertume. « Dans le Royaume des Rêves, je serai un poids. Ils ont sans doute raison. » Elle marque une pause. « Sans doute. »
-* compatissant | Lui dire qu'elle ne sera pas seule là-bas. -> a2_cours ; aff compassion+2 loyaute+1 ; rel Cassie+20 allié "Une jeune fille aveugle qui voit plus qu'elle ne le dit."
-* rusé | Lui demander comment elle savait, pour le verre. -> a2_cours ; aff curiosite+2 ; rel Cassie+10 inconnu "Elle a esquivé ta question avec un sourire." ; flag soupcon_cassie
+Elle mange lentement, en tâtant le bord du plateau. Elle a coupé sa viande avant de commencer, en petits morceaux, pour ne pas avoir à chercher. Elle s'excuse quand sa fourchette heurte la tienne.
+---
+« Les autres pensent qu'aveugle, ça veut dire inutile », dit-elle sans amertume. « Dans le Royaume des Rêves, je serai un poids. Il faudra me guider, me nourrir, me porter peut-être. Ils ont sans doute raison. » Elle marque une pause. « Sans doute. »
+Elle tourne la tête vers la fenêtre, vers la neige qu'elle ne voit pas. Elle dit que l'Académie fait un bruit particulier, la nuit, comme un bateau à l'ancre. Elle dit que la cuisinière chante en épluchant les pommes de terre, toujours la même chanson, et qu'elle chante faux exprès, pour que personne ne lui demande de chanter plus fort.
+Elle dit tout ça comme on donne des cadeaux à quelqu'un qui n'a rien demandé. Puis elle se tait, et elle attend, et tu comprends qu'elle attend de savoir si tu vas rester jusqu'à la fin du repas, ou trouver une excuse.
+* compatissant | Lui dire qu'elle ne sera pas seule là-bas. -> a2_examen ; aff compassion+2 loyaute+1 ; rel Cassie+20 allié "Une jeune fille aveugle qui voit plus qu'elle ne le dit." ; flag cassie_promesse
+* rusé | Lui demander comment elle savait, pour le verre. -> a2_examen ; aff curiosite+2 ; rel Cassie+10 inconnu "Elle a esquivé ta question avec un sourire." ; flag soupcon_cassie
+* prudent | Rester jusqu'au bout du repas, sans rien promettre, et la raccompagner jusqu'à la porte. -> a2_examen ; aff loyaute+1 survie+1 ; rel Cassie+10 inconnu "Tu es resté{|e} jusqu'à la fin du repas." ; flag cassie_raccompagne
 
 === a2_table_sunny
 @lieu academie
 @journal La table de Sunny | Tu as mangé avec le garçon des Périphéries.
-Sunny lève les yeux, constate ta présence, et la juge négligeable. Puis il recalcule, visiblement.
-?flag:defendu_sunny :: « Tu sais que ce matin, c'était idiot ? » dit-il. « Ils ne t'oublieront pas. » Il marque une pause. « Moi non plus, remarque. »
-?!flag:defendu_sunny :: « Il y a des tables vides », dit-il. « Plein. C'est un concept intéressant, les tables vides. »
-Tu manges. Il mange plus vite. Au bout d'un moment, sans te regarder, il pousse vers toi la moitié de son pain. Puis il fait comme s'il ne s'était rien passé, ce qui est sans doute sa spécialité.
-* prudent | Accepter le pain sans commentaire. Tu as compris le code. -> a2_cours ; aff loyaute+1 survie+1 ; rel Sunny+15 allié "Il t'a donné la moitié de son pain. Chez lui, c'est un serment."
-* rusé | Lui demander pourquoi il évite toujours les questions directes. -> a2_cours ; aff curiosite+2 ; rel Sunny+5 ; flag soupcon_sunny
+Sunny lève les yeux, constate ta présence, et la juge négligeable. Puis il recalcule, visiblement. Tu vois presque les chiffres défiler derrière ses yeux.
+?flag:defendu_sunny :: « Tu sais que ce matin, c'était idiot ? » dit-il. Il regarde ta pommette, qui gonfle. « Ils ne t'oublieront pas. » Il marque une pause. « Moi non plus, remarque. »
+?flag:ramasse_sunny :: « Tu as ramassé mes chemises », dit-il, comme on énonce un fait scientifique curieux. « Personne ne ramasse les chemises des autres. »
+?!flag:defendu_sunny & !flag:ramasse_sunny :: « Il y a des tables vides », dit-il. « Plein. C'est un concept intéressant, les tables vides. »
+Tu manges. Il mange plus vite. Il garde un œil sur la porte, un autre sur la table de Caster, et il trouve encore le moyen de surveiller ce qu'il y a dans ton assiette. Il mange tout, y compris la peau grise de la soupe, y compris les miettes, qu'il ramasse du bout du doigt.
+---
+« Aux Périphéries », dit-il soudain, sans lever les yeux, « on apprend à manger avant qu'on te prenne ton assiette. Ici, personne ne prend les assiettes. Mais mon corps ne le sait pas encore. »
+C'est la phrase la plus longue qu'il t'ait jamais dite. Il a l'air surpris de l'avoir prononcée.
+Au bout d'un moment, sans te regarder, il pousse vers toi la moitié de son pain. Puis il fait comme s'il ne s'était rien passé, ce qui est sans doute sa spécialité.
+* prudent | Accepter le pain sans commentaire. Tu as compris le code. -> a2_examen ; aff loyaute+1 survie+1 ; rel Sunny+15 allié "Il t'a donné la moitié de son pain. Chez lui, c'est un serment." ; flag pain_sunny
+* rusé | Lui demander pourquoi il évite toujours les questions directes. -> a2_examen ; aff curiosite+2 ; rel Sunny+5 ; flag soupcon_sunny ; flag sunny_esquive
+* compatissant | Lui rendre le pain, et lui donner la moitié du tien en plus. -> a2_examen ; aff compassion+2 ; rel Sunny+10 "Tu lui as rendu son pain, avec le tien. Il n'a pas su quoi faire de ça." ; flag pain_rendu
+
+=== a2_examen
+@lieu aca_examen
+@effets decouvre aca_examen
+@journal L'examen | On a mesuré ton Aspect. Ton Défaut s'est montré.
+?flag:caster_jeu :: Tu as ri aux bons moments. Caster t'a tapé sur l'épaule en partant. Le soir, une fille de sa table t'a donné, sans un mot, une couverture plus épaisse que celles du dortoir.
+?flag:caster_question :: « Ce que je fais d'eux ? » a répété Caster. Il a souri. « Je les remercie. » Et il est passé à autre chose. Tu ne sais toujours pas si c'était une blague.
+?flag:caster_ecoute :: Tu n'as rien promis. Caster l'a remarqué. Il a eu l'air presque content, comme un joueur qui trouve enfin un adversaire.
+?flag:nephis_peur :: Nephis t'a regardé{|e} longtemps. « Ils n'ont pas peur de moi », a-t-elle dit enfin. « Ils ont peur de ce que je vais faire. » Elle n'a pas dit quoi.
+?flag:nephis_silence :: Nephis a hoché la tête, et vous avez mangé sans un mot. C'était le repas le plus reposant de la journée.
+?flag:nephis_pitie :: Les yeux gris de Nephis se sont durcis. « Je ne mange pas seule. Je mange sans eux. » Elle a fini son assiette et elle est partie. Mais le lendemain, elle n'a pas changé de table quand tu t'es assis{|e} en face.
+?flag:cassie_promesse :: Cassie a souri, d'un sourire qui tremblait au coin. « Tu ne sais pas où tu vas tomber », a-t-elle dit. « Mais merci. »
+?flag:soupcon_cassie :: Cassie a souri. « Les verres font un bruit avant de tomber », a-t-elle dit. Ce n'était pas vrai. Elle le savait. Toi aussi.
+?flag:cassie_raccompagne :: Tu l'as raccompagnée jusqu'à la porte. Elle a posé deux doigts sur ton coude, très légèrement, comme on se tient à une rampe. Elle n'en avait pas besoin. Elle l'a fait quand même.
+?flag:pain_sunny :: Tu as mangé le pain. Sunny a fait semblant de ne pas regarder. Le lendemain, il t'a gardé une place, dos au mur.
+?flag:sunny_esquive :: « Les questions directes », a dit Sunny, « c'est comme les portes ouvertes. On ne sait jamais qui attend derrière. » Puis il a changé de sujet avec une adresse d'acrobate.
+?flag:pain_rendu :: Sunny a regardé les deux moitiés de pain devant lui comme une équation fausse. Puis il les a mangées. Toutes les deux. Sans rien dire. Ça ressemblait beaucoup à un merci.
+Le troisième jour, on vous mesure.
+La salle d'examen est au sous-sol de l'aile médicale : un long couloir carrelé de blanc, des portes vitrées, et au bout, une pièce ronde aux murs capitonnés de gris, avec au centre un mannequin d'acier hérissé de capteurs. Derrière une vitre épaisse, des gens en blouse prennent des notes. Varga est parmi eux, son gobelet de café à la main.
+---
+On passe un par un. Tu attends sur un banc, entre une fille qui se ronge les ongles jusqu'au sang et un garçon qui prie à voix basse. De temps en temps, un bruit traverse la porte : un choc sourd, un cri, une fois un long silence qui dure trop.
+Quand ton tour vient, une médecin aux cheveux blancs coupés court te fait entrer. « Docteure Hesse. Je vais vous demander d'utiliser votre Capacité sur la cible. Pas de limite. Nous voulons voir le plafond. Et nous voulons voir le prix. »
+« Le prix ? »
+« Le Défaut, Dormeur. Un Aspect, ça se mesure. Un Défaut, ça se regarde arriver. »
+La porte se referme derrière toi avec un bruit de coffre-fort.
+---
+Tu appelles ton Aspect. {capa}. Il répond, lentement d'abord, puis d'un coup, comme une eau qui trouve la pente. C'est la première fois que tu l'utilises en plein jour, dans le monde réel, sous des lampes. Ça ressemble à respirer avec un poumon de plus.
+Et puis le prix arrive. Pour la première fois, tu sens ton Défaut, {defaut}, autrement que comme une phrase.
+?dtag:peur :: Le mannequin d'acier tourne vers toi sa tête de capteurs, mécaniquement, et ton corps se fige. Tes jambes deviennent du bois. Ce n'est qu'une machine. Ton corps s'en fiche : il a vu quelque chose de plus fort que lui, et il refuse.
+?dtag:fuite :: Un des bras du mannequin se détend d'un coup, pour tester tes réflexes, et t'érafle l'épaule. Avant que tu comprennes, tu es contre la porte, la main sur la poignée. Tu n'as pas décidé de reculer. Ton corps l'a fait pour toi.
+?dtag:mensonge :: Hesse te demande, par l'interphone, si tu as déjà utilisé ta Capacité avant aujourd'hui. Tu réponds non, par réflexe, alors que ce n'est pas vrai. Ta gorge s'embrase comme si tu avais avalé de la braise.
+?dtag:bluff :: Hesse te demande si tu as peur. Tu dis non. Derrière la vitre, trois personnes sourient en même temps. Tu sens tes joues brûler. Ton visage a répondu à ta place.
+?dtag:discretion :: Les capteurs s'affolent avant même que tu fasses quoi que ce soit. Derrière la vitre, quelqu'un baisse le volume d'une alarme. Hesse murmure, pour elle-même : « Celui-là rayonne comme un phare. »
+?dtag:soin :: Tu t'entailles la paume sur une arête du mannequin. Hesse entre, désinfecte, pose un pansement. La plaie se rouvre sous ses doigts, comme si ta chair refusait d'être aidée. Elle fronce les sourcils, note quelque chose.
+?dtag:tuer / dtag:frapper :: Quand ton Aspect frappe le mannequin, une douleur sourde t'éclate au même endroit, dans ton propre corps, comme un écho qui revient trop vite. Hesse note : « Retour. » Puis : « Intéressant. »
+?dtag:epargner :: Hesse dit « Stop ». Tu ne t'arrêtes pas. Tu frappes encore, et encore, et il faut que le courant soit coupé dans la salle pour que tes mains retombent. Tu as le goût du fer dans la bouche, et une envie folle de continuer.
+?dtag:commander :: On fait entrer deux autres Dormeurs pour un exercice à trois. Hesse te désigne comme chef. Dès que tu donnes ton premier ordre, ton Aspect s'affaiblit, comme une lampe dont on baisse la mèche.
+?dtag:seul :: Seul{|e} dans la salle capitonnée, ton Aspect te répond mal, lointain, comme une radio mal réglée. Il faut qu'un infirmier entre, juste pour être là, pour qu'il revienne.
+?dtag:souvenirs :: On te tend un Souvenir d'essai, une dague de l'Académie. Elle se fissure dans ta main au bout de dix secondes. L'infirmier la ramasse sans un mot. Ce n'est visiblement pas la première.
+?dtag:runes :: On te demande de lire tes propres runes, celles que le Sort affiche quand on se concentre. Elles s'allument devant tes yeux. Tu ne peux pas les lire. Elles bougent, elles glissent, elles se brouillent, comme une langue que tu aurais su et oubliée.
+?dtag:defi :: Hesse annonce qu'on va monter la résistance du mannequin au maximum « et que vous pouvez refuser ». Tu ne peux pas refuser. Ton corps a déjà fait un pas en avant.
+?dtag:danger :: Au moment où tu entres, un des projecteurs du plafond explose. Puis un capteur prend feu. Hesse regarde ses notes, puis toi. « Coïncidence », dit-elle, sans y croire.
+?dtag:malheur :: L'infirmier qui t'a posé les capteurs glisse dans le couloir et se brise le poignet. La fille qui est passée avant toi saigne du nez sans raison. Hesse regarde ses notes, puis toi, longtemps, sans rien dire.
+?dtag:sommeil :: On te demande de dormir vingt minutes sous capteurs. Tu dors. Tu te réveilles plus fatigué{|e} qu'avant, avec des cernes qui n'étaient pas là, comme si le sommeil t'avait pris quelque chose au lieu de te le rendre.
+?dtag:voix :: On te demande de parler fort. Ta voix sort, mais elle ne porte pas, elle s'éteint à deux mètres, comme avalée par l'air. Derrière la vitre, on te fait répéter trois fois.
+?dtag:faim :: Au bout de cinq minutes, la faim te tord le ventre. Une faim énorme, injuste, comme si ton Aspect se nourrissait de toi. Tu finis l'examen à genoux, en tremblant, et on te donne un sucre comme à un cheval.
+?dtag:froid :: La salle est fraîche. Pour toi, elle est glaciale. Tes doigts bleuissent, tes gestes ralentissent, et tu vois sur l'écran ta Capacité baisser à mesure que ta température tombe.
+?dtag:eau :: Pour un test de réflexes, la salle se remplit d'eau jusqu'aux chevilles. C'est tout : jusqu'aux chevilles. Tu ne peux plus bouger. Tu ne peux plus respirer. On vide la salle en urgence.
+?dtag:portes :: Quelque part au-dessus de toi, loin, très loin, quelque chose t'appelle. Tu ne sais pas quoi. Tu sens seulement une direction, à l'est, comme une aiguille de boussole dans ta poitrine.
+?dtag:confiance :: Les infirmiers évitent de te toucher. Hesse elle-même garde la main sur le bouton d'alarme pendant tout l'examen. Personne ne t'a rien fait. Personne ne te fait confiance non plus, et personne ne saurait dire pourquoi.
+?dtag:secret :: Hesse te pose une question banale, sur ta famille. Tu sens ta bouche s'ouvrir pour dire autre chose, quelque chose que tu n'as jamais dit à personne, et tu dois serrer les dents jusqu'à en avoir mal.
+?dtag:memoire :: Après l'examen, Hesse te demande le nom de l'inspectrice de l'enregistrement. Tu l'as vue il y a trois jours. Tu ne t'en souviens pas. Tu ne te souviens pas de son visage.
+?dtag:humains :: L'infirmier qui t'accompagne garde ses distances. Ses mains tremblent quand il ajuste les capteurs. Il s'excuse. Il ne sait pas pourquoi il a peur de toi. Toi non plus.
+?dtag:loyaute :: Hesse te demande de penser à quelqu'un que tu as perdu, là-bas, dans ton Cauchemar. Tu y penses. Ton Aspect s'éteint d'un coup, comme une bougie qu'on souffle, et il met une longue minute à revenir.
+?flag:defaut_cache :: Derrière la vitre, Varga ne regarde pas l'écran. Elle te regarde, toi. Puis elle baisse les yeux vers sa tablette, là où est écrit le faux Défaut que tu lui as donné. Elle ne dit rien. Elle boit son café.
+---
+« Encore », dit Hesse dans l'interphone. « Plus fort. Nous n'avons pas encore vu le plafond. »
+Ton nez saigne un peu. Tes mains tremblent. Ton Aspect gronde quelque part sous ton sternum, prêt à donner plus, et tu ne sais pas ce que ça coûtera.
+* audacieux | Tout donner. Qu'ils voient le plafond, et qu'ils s'en souviennent. -> a2_examen_suite ; aff courage+2 ambition+1 ; flag examen_tout ; test aff:courage>=17 / aff:ambition>=8 sinon a2_examen_rate ; flag examen_record
+* rusé | Donner juste assez pour être noté{|e} correct{|e}, et garder le reste pour toi. -> a2_examen_suite ; aff ruse+2 survie+1 ; flag examen_retenu ; compte mensonge+1
+* prudent | T'arrêter, et demander à la docteure ce que ce prix te fera, là-bas. -> a2_examen_suite ; aff curiosite+2 survie+1 ; flag examen_question ; rel Hesse+10 inconnu "La médecin de l'examen. Elle t'a dit la vérité sur ton Défaut."
+* rusé | Laisser ton Aspect faire, sans forcer, et observer comment il répond : sa forme, ses limites, ses détours. -> a2_examen_suite ; aff curiosite+2 ruse+1 ; flag examen_observe ; test aff:curiosite>=16 / aff:ruse>=14 sinon a2_examen_rate ; flag capa_maitrisee
+* audacieux | Refuser de continuer. Tu n'es pas un rat de laboratoire. -> a2_examen_suite ; aff courage+1 loyaute-1 ; compte recul+1 ; flag examen_refus ; rel Varga+5 "Elle a souri, derrière la vitre, quand tu as refusé."
+
+=== a2_examen_rate
+@lieu aca_examen
+@effets blessure contrecoup Nerfs brûlés :: Ton Aspect a reflué dans tes bras pendant l'examen. Tes mains tremblent dès que tu forces, et ta Capacité répond avec un temps de retard.
+@journal Le contrecoup | Ton Aspect s'est retourné contre toi.
+Ton Aspect monte. Monte encore. Et quelque part, sans prévenir, il se retourne.
+C'est comme tirer sur une corde et sentir qu'elle était attachée à tes propres nerfs. Une douleur blanche te traverse les bras, des épaules jusqu'au bout des doigts. Le mannequin, les murs, la vitre, tout devient blanc. Tu entends quelqu'un crier dans l'interphone. Peut-être toi.
+Tu te réveilles sur un brancard, dans le couloir carrelé. Ton nez saigne. Tes mains tremblent toutes seules, comme celles d'un vieillard, et elles ne s'arrêtent pas quand tu le leur demandes.
+---
+Hesse est penchée sur toi, une lampe à la main. Elle te regarde les pupilles, l'une puis l'autre. « Contrecoup », dit-elle. « Vous avez demandé à votre âme plus qu'elle ne pouvait donner. Ça arrive. En général, ça arrive dans le Royaume des Rêves, et en général, personne n'est là pour ramasser le corps. »
+Elle note quelque chose. « Ça passera. Pas tout de suite. Pendant des semaines, quand vous forcerez, vos mains s'en souviendront. »
+Derrière elle, dans le couloir, Varga passe, son gobelet à la main. Elle s'arrête une seconde à ta hauteur. « Le plafond, Dormeur », dit-elle, « c'est l'endroit où on se cogne. » Elle repart.
+* prudent | Te relever, lentement, et retourner au dortoir. -> a2_examen_suite ; aff survie+1 ; flag examen_contrecoup
+
+=== a2_examen_suite
+@lieu aca_dortoirs
+@effets decouvre aca_dortoirs
+@journal Le tableau | Les résultats de l'examen sont affichés.
+?flag:examen_record :: Tu as tout donné. Le mannequin d'acier a cédé avant toi : une plaque s'est arrachée, un capteur a éclaté, et derrière la vitre, quelqu'un a applaudi, une fois, avant de se reprendre. Hesse a dit seulement : « Noté. »
+?flag:examen_contrecoup :: Tes mains tremblent encore quand tu montes l'escalier du dortoir. Tu les caches dans tes poches. Quelqu'un, dans le couloir, chuchote « c'est celui{|le} qui s'est effondré{|e} ».
+?flag:examen_retenu :: Tu as donné juste assez. Sur l'écran, ta courbe s'est arrêtée bien en dessous de ce que tu sentais en toi. Hesse a froncé les sourcils, longtemps, puis elle a écrit : « Moyen. » Ce mot te protège. Il te pèse aussi un peu.
+?flag:examen_question :: Hesse a coupé l'interphone et elle est entrée dans la salle. Elle s'est assise sur le sol capitonné, à côté de toi. « Votre Défaut ne vous tuera pas », a-t-elle dit. « C'est le moment où vous l'oublierez qui vous tuera. Là-bas, il choisira toujours le pire moment. Apprenez à le sentir venir. » Puis elle est repartie.
+?flag:capa_maitrisee :: Tu n'as pas forcé. Tu as écouté. Ton Aspect a des pentes, des recoins, des façons de tourner que personne ne t'a apprises. À la fin de l'examen, tu sais une chose que le mannequin n'a pas mesurée : ce qu'il fait quand on ne le pousse pas, et comment il peut surprendre.
+?flag:examen_refus :: Tu as dit non. Dans l'interphone, il y a eu un long silence, puis Hesse a dit : « Refus noté. » Derrière la vitre, Varga a souri, de son demi-sourire fatigué. On t'a laissé{|e} sortir. On a mis une croix rouge à côté de ton nom.
+Le soir, les résultats sont affichés dans le hall du dortoir, sur un grand tableau de liège : des noms, des chiffres, des lettres. Les Héritiers se pressent devant, comparent, rient ou pâlissent. Rhyse a la deuxième note de l'année. Caster la troisième. La première ligne ne porte qu'un nom, sans chiffre, avec une simple mention : « Hors échelle ». Nephis.
+---
+Tout en bas, dans une colonne séparée, il y a une vingtaine de noms soulignés en rouge. Personne ne sait ce que ça veut dire. Tout le monde le devine.
+?flag:defaut_cache :: Ton nom n'y est pas. Ton faux Défaut t'a protégé{|e}. Pour l'instant.
+?flag:aspect_declare & (dtag:tuer / dtag:epargner / dtag:humains / dtag:malheur / dtag:danger / dtag:confiance) :: Ton nom y est. Souligné deux fois. Quelqu'un, à côté de toi, s'écarte d'un pas sans s'en rendre compte.
+Le dortoir est une longue salle de quarante lits en fer, avec des couvertures grises, un poêle qui ronfle au fond et des fenêtres grillagées. Les lits des Héritiers sont dans une autre aile. Ici, on dort avec ses chaussures sous l'oreiller.
+Il reste quatre semaines avant le solstice d'hiver. Avant que le Sort vienne vous chercher, tous, et vous jette dans le Royaume des Rêves. Quatre semaines pour apprendre à ne pas mourir.
+* prudent | Dormir. Le premier jour de cours commence à cinq heures. -> ~aca*2>a2_cours ; aff survie+1 ; flag nuit_dort
+* compatissant | Aller voir les noms soulignés en rouge, et parler à ceux qui pleurent. -> ~aca*2>a2_cours ; aff compassion+2 ; flag nuit_rouges
+* rusé | Recopier le tableau entier. Les notes des autres diront qui vaut quoi. -> ~aca*2>a2_cours ; aff ruse+1 curiosite+1 ; flag nuit_tableau
+
+# ---------------------------------------------------------------------
+# SEMAINE 2 : LES COURS
+# ---------------------------------------------------------------------
 
 === a2_cours
 @lieu aca_arene
 @effets decouvre aca_arene ; decouvre aca_bibli
-@journal Les cours | Il faut choisir comment se préparer.
-Les cours commencent dès le lendemain. L'instructeur principal, un Maître borgne nommé Garrow, ouvre la première séance en posant un crâne de la taille d'un fauteuil sur le bureau.
-« Bête Déchue. Un spécimen moyen. » Il tapote l'os. « Dans le Royaume des Rêves, il y en a des milliers. La plupart d'entre vous mourront avant d'en voir une. Les autres mourront après. Mon travail est d'augmenter un peu la durée entre les deux. »
-Il y a trois cours avancés, et pas assez de temps pour les suivre tous avant le solstice : le combat, la survie, le savoir.
-* audacieux | Le combat. Tu veux savoir te battre. -> a2_duel ; aff courage+2
-* prudent | La survie. Tu veux savoir durer. -> a2_survie ; aff survie+2
-* rusé | Le savoir. Tu veux savoir ce qui t'attend. -> a2_bibli ; aff curiosite+2
+@journal Les cours de Garrow | Il faut choisir comment se préparer.
+?flag:nuit_rouges :: Les noms soulignés en rouge, tu as appris ce qu'ils voulaient dire : surveillance. Une fille au Défaut qui l'empêche de dormir t'a dit qu'elle avait entendu un surveillant parler d'« écarter » les cas les plus lourds avant le solstice. Elle ne savait pas ce que ça voulait dire. Elle avait l'air de le savoir quand même.
+?flag:nuit_tableau :: Tu as passé la nuit sur les chiffres. Il y a des choses intéressantes, dans un tableau. La note de Sunny, par exemple : exactement la moyenne, au point près. Personne n'est exactement dans la moyenne par hasard.
+L'instructeur principal entre dans l'amphithéâtre à cinq heures précises. Un homme massif d'une soixantaine d'années, le crâne rasé, un bandeau de cuir sur l'œil gauche, et une démarche lourde de quelqu'un qui a porté des choses lourdes très longtemps. Il pose sur le bureau un crâne de la taille d'un fauteuil. Le bois du bureau gémit.
+« Garrow. Maître. Instructeur. » Il tapote l'os. « Bête Déchue. Un spécimen moyen. Dans le Royaume des Rêves, il y en a des milliers. La plupart d'entre vous mourront avant d'en voir une. Les autres mourront après. Mon travail est d'augmenter un peu la durée entre les deux. »
+Personne ne rit. Il a l'air satisfait.
+---
+Il parle pendant deux heures, sans notes. Des rangs des Créatures du Cauchemar, de Dormante à Corrompue, et de ce qu'on peut espérer de chaque rang : fuir les premières, prier contre les dernières. Des Souvenirs, qu'on gagne en tuant, et qui sont la seule richesse de là-bas. Des Échos. Des Éclats d'âme, qui font grandir. De la faim, surtout. « Vous croirez que ce sont les monstres qui vous tueront. Ce sera la faim, le froid, et le Dormeur à côté de vous qui a plus faim que vous. »
+À la fin, il essuie la poussière du crâne avec sa manche, presque tendrement.
+« Il y a trois cours avancés, et pas le temps de les suivre tous avant le solstice. Le combat, avec moi. La survie, dehors, avec l'instructrice Adlen. Le savoir, en bas, aux archives. Choisissez ce qui vous manque le plus. » Son œil unique passe sur la salle. « Ou ce qui vous fait le plus peur. C'est souvent la même chose. »
+* audacieux | Le combat. Tu veux savoir te battre. -> a2_duel ; aff courage+2 ; flag cours_combat
+* prudent | La survie. Tu veux savoir durer. -> a2_survie ; aff survie+2 ; flag cours_survie
+* rusé | Le savoir. Tu veux savoir ce qui t'attend. -> a2_bibli ; aff curiosite+2 ; flag cours_savoir
+
+# --- Le combat ---
 
 === a2_duel
 @lieu aca_arene
 @combat
-@journal La salle d'armes | Un duel contre un Héritier.
-La salle d'armes sent la sueur et l'orgueil. On t'appaire avec un Héritier nommé Rhyse, un garçon trapu qui manie l'épée depuis qu'il sait marcher, et qui te sourit comme on sourit à un repas.
-Garrow observe, les bras croisés. Au fond de la salle, Nephis s'entraîne seule contre un mannequin qui ne survivra pas à la semaine. Elle s'arrête pour regarder.
-Rhyse attaque. Il est rapide, propre, académique. Tu n'as aucune chance de le battre à son jeu. Il va falloir jouer au tien.
-* audacieux | Encaisser et rendre coup pour coup. -> a2_nephis ; aff courage+2 ; flag duel_frontal ; test aff:courage>=8 sinon a2_duel_perdu ; flag duel_gagne ; rel Nephis+10 "Elle t'a vu{|e} battre un Héritier."
-* rusé | Utiliser ta Capacité Dormante d'une façon qu'il n'a pas prévue. -> a2_nephis ; aff ruse+2 ; flag duel_gagne ; flag capa_maitrisee ; rel Nephis+10 "Elle a remarqué ta façon de te battre."
-* audacieux | Écraser sa garde avec {capa}. -> a2_nephis ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag duel_force ; flag duel_gagne ; rel Nephis+10 "Elle a vu ton Aspect briser une garde d'Héritier."
-* prudent | Lire chacune de ses attaques avec {capa} avant qu'elle parte. -> a2_nephis ; aff curiosite+1 survie+1 ; si famille:perception / famille:mouvement ; flag duel_lu ; flag duel_gagne ; rel Nephis+10 "Elle a remarqué que tu voyais venir les coups."
-* prudent | Tenir derrière {capa} jusqu'à ce qu'il s'épuise. -> a2_nephis ; aff loyaute+1 survie+1 ; si famille:garde / famille:soin ; flag duel_garde ; flag duel_gagne ; rel Nephis+5 "Elle a vu un Héritier s'épuiser contre toi."
-* cruel | Viser là où ça fait mal, longtemps. Qu'on se souvienne de toi. -> a2_nephis ; aff cruaute+2 ambition+1 ; compte cruaute+1 ; flag duel_cruel ; flag duel_gagne ; rel Rhyse-30 ennemi "Un Héritier que tu as humilié et blessé." ; rel Caster-5 rival
+@journal La salle d'armes | Un duel contre Rhyse.
+La salle d'armes sent la sueur, la sciure et l'orgueil. Un ancien hangar aux poutres noircies, un parquet rayé par des générations de lames d'entraînement, des râteliers, des mannequins de paille aux ventres recousus. Pendant six jours, Garrow vous fait frapper le vide jusqu'à ce que vos épaules hurlent. Le septième jour, il vous apparie.
+?flag:defendu_sunny :: Rhyse lève la main avant que Garrow ait choisi. « Celui{|le}-là. » Garrow le regarde, te regarde, et hausse les épaules. « D'accord. » Tu sais exactement pourquoi Rhyse t'a choisi{|e}. Toute la salle le sait.
+?flag:rit_sunny :: On t'apparie avec Rhyse. Il te fait un clin d'œil, comme dans la cour. « Rien de personnel. » Il a l'air sincère. C'est presque pire.
+?!flag:defendu_sunny & !flag:rit_sunny :: On t'apparie avec Rhyse, l'Héritier des Lances Rouges, un garçon trapu qui manie l'épée depuis qu'il sait marcher, et qui te sourit comme on sourit à un repas.
+Il fait tourner son épée d'entraînement, une lame d'acier émoussé qui pèse aussi lourd qu'une vraie. Il a le poignet souple, les pieds légers malgré sa carrure. Il est rapide, propre, académique. Il a passé dix ans à apprendre ce que tu as appris en six jours.
+---
+Garrow se place sur le côté, les bras croisés. « Jusqu'à l'abandon ou jusqu'à ce que je dise stop. Les Capacités sont autorisées. Les os cassés aussi. » Au fond de la salle, Nephis s'entraîne seule contre un mannequin qui ne survivra pas à la semaine. Elle s'arrête pour regarder. Caster, appuyé contre un râtelier, aussi.
+Rhyse attaque sans prévenir. Un coup d'estoc, un revers, un coup bas, enchaînés comme une phrase. Tu pares le premier par chance, le deuxième par réflexe. Le troisième te frôle la cuisse. Il rit.
+Tu n'as aucune chance de le battre à son jeu. Il va falloir jouer au tien.
+?blessure:contrecoup :: Tes mains tremblent sur la poignée. Le contrecoup de l'examen n'est pas parti. Rhyse l'a vu. Il vise tes mains.
+* audacieux | Encaisser et rendre coup pour coup. -> a2_apres_duel ; aff courage+2 ; compte affront+1 ; flag duel_frontal ; bloque blessure:contrecoup :: Tes mains tremblent trop pour un échange de coups. ; test aff:courage>=20 sinon a2_duel_perdu ; flag duel_gagne ; rel Nephis+10 "Elle t'a vu{|e} battre un Héritier."
+* rusé | Utiliser ta Capacité d'une façon qu'il n'a pas prévue, au moment exact où il se croit gagnant. -> a2_apres_duel ; aff ruse+2 ; flag duel_ruse ; test flag:capa_maitrisee / aff:ruse>=15 sinon a2_duel_perdu ; flag duel_gagne ; flag capa_maitrisee ; rel Nephis+10 "Elle a remarqué ta façon de te battre."
+* audacieux | Écraser sa garde avec {capa}. -> a2_apres_duel ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag duel_force ; flag duel_gagne ; rel Nephis+10 "Elle a vu ton Aspect briser une garde d'Héritier."
+* prudent | Lire chacune de ses attaques avec {capa} avant qu'elle parte. -> a2_apres_duel ; aff curiosite+1 survie+1 ; si famille:perception / famille:mouvement ; flag duel_lu ; flag duel_gagne ; rel Nephis+10 "Elle a remarqué que tu voyais venir les coups."
+* prudent | Tenir derrière {capa} jusqu'à ce qu'il s'épuise. -> a2_apres_duel ; aff loyaute+1 survie+1 ; si famille:garde / famille:soin ; flag duel_garde ; flag duel_gagne ; rel Nephis+5 "Elle a vu un Héritier s'épuiser contre toi."
+* rusé | Le faire douter de ce qu'il voit, avec {capa}. -> a2_apres_duel ; aff ruse+1 curiosite+1 ; si famille:ombre / famille:esprit / famille:parole ; flag duel_trouble ; flag duel_gagne ; rel Nephis+5 "Elle a vu Rhyse frapper un endroit où tu n'étais pas."
+* cruel | Viser là où ça fait mal, longtemps. Qu'on se souvienne de toi. -> a2_apres_duel ; aff cruaute+2 ambition+1 ; compte cruaute+1 ; flag duel_cruel ; flag duel_gagne ; rel Rhyse-30 ennemi "Un Héritier que tu as humilié et blessé." ; rel Caster-5 rival
+* prudent | Lever la main et abandonner avant qu'il te casse quelque chose. -> a2_apres_duel ; aff survie+2 courage-1 ; compte recul+1 ; flag duel_abandon ; rel Rhyse+5 "Il t'a battu{|e} sans même transpirer."
 
 === a2_duel_perdu
 @lieu aca_arene
 @effets flag !duel_frontal ; blessure tempe Tempe recousue :: Huit points de suture au-dessus de l'oreille. Les maux de tête reviennent quand tu te concentres trop longtemps.
 @journal Défaite | Rhyse t'a battu{|e}.
-Tu tiens deux échanges. Au troisième, la lame d'entraînement de Rhyse te frappe la tempe et la salle bascule.
-Quand tu reprends tes esprits, Garrow est penché sur toi. « Bon cœur, mauvaise garde. Ça se corrige. Le cœur, non. » Il t'aide à te relever. Au fond de la salle, Nephis a recommencé à frapper son mannequin, mais tu as le sentiment, absurde, qu'elle a vu exactement l'erreur que tu as faite.
-* prudent | Continuer. -> a2_nephis ; aff survie+1 ; rel Garrow+10 allié "L'instructeur borgne. Il croit en toi, à sa manière."
+Tu tiens deux échanges. Trois. Tu le touches même une fois, à l'épaule, et tu vois la surprise passer dans ses yeux, puis la colère.
+Au quatrième échange, sa lame te frappe la tempe, à plat, de toute la force de ses épaules de lutteur. La salle bascule. Le parquet monte vers toi. Tu entends le bruit de ta propre tête sur le bois, un bruit sourd et lointain, comme quelqu'un qui frappe à une porte dans un autre immeuble.
+---
+Quand tu reprends tes esprits, il y a du sang dans ton œil gauche et Garrow est penché sur toi. Il appuie une compresse contre ta tempe avec une douceur qu'on ne lui soupçonnait pas.
+« Bon cœur, mauvaise garde. Ça se corrige. Le cœur, non. »
+Rhyse est déjà reparti vers ses amis. Il ne se retourne pas. Pour lui, c'est fini, et c'est peut-être ce qui fait le plus mal.
+L'infirmière de l'Académie te pose huit points de suture, sans anesthésie, parce qu'il faut garder l'anesthésie pour les fractures. Tu comptes chaque point. Au fond de la salle d'armes, quand tu reviens, Nephis a recommencé à frapper son mannequin. Mais tu as le sentiment, absurde, qu'elle a vu exactement l'erreur que tu as faite, et qu'elle pourrait te la nommer.
+* prudent | Revenir le lendemain, avec tes points de suture. -> a2_apres_duel ; aff survie+1 courage+1 ; rel Garrow+10 allié "L'instructeur borgne. Il croit en toi, à sa manière." ; flag duel_revenu
+* audacieux | Revenir le soir même, et demander à Rhyse une revanche. -> a2_apres_duel ; aff courage+2 ambition+1 ; compte affront+1 ; flag duel_revanche_demandee ; rel Rhyse-5 rival "Il t'a battu{|e}. Tu as demandé une revanche."
+
+=== a2_apres_duel
+@lieu aca_arene
+@journal Après le duel | La salle d'armes a tout vu.
+?flag:duel_frontal & flag:duel_gagne :: Tu as pris trois coups pour en rendre un. Le dernier a suffi : Rhyse a fini à genoux, plus surpris que blessé, une main sur les côtes. Garrow a hoché la tête une seule fois. Tes bras sont noirs de bleus jusqu'aux coudes.
+?flag:duel_ruse :: Rhyse s'attendait à un duel d'escrime. Tu lui as servi {capa}, au moment exact où il levait les bras pour finir. Il n'a jamais compris ce qui l'avait mis au tapis, et toute la salle en a parlé jusqu'au soir.
+?flag:duel_force :: Ton Aspect a frappé sa lame comme un marteau frappe une cloche. L'épée de Rhyse a volé à travers la salle et s'est plantée dans une poutre. Il a regardé sa main vide pendant trois longues secondes.
+?flag:duel_lu :: Tu as vu chacune de ses attaques avant qu'il la lance. Il a frappé vingt fois dans le vide. Au vingt et unième coup, il a trébuché sur sa propre colère, et ta lame était déjà sur sa gorge.
+?flag:duel_garde :: Il a frappé, frappé, frappé contre ton Aspect, jusqu'à ce que ses bras tremblent et que son souffle siffle. Tu n'as porté qu'un coup, à la fin, quand il ne pouvait plus lever son épée.
+?flag:duel_trouble :: Rhyse a frappé là où tu étais. Tu n'y étais plus. Il a frappé encore, à côté, avec une rage de plus en plus confuse, et quand tu l'as touché enfin, à la nuque, il a sursauté comme un homme qu'on réveille.
+?flag:duel_cruel :: Tu as gagné. Lentement. Tu as visé le genou, puis le poignet, puis le genou encore, jusqu'à ce que Garrow dise stop, et tu as frappé une dernière fois après le stop. Rhyse a quitté la salle d'armes en boitant, soutenu par deux amis, et personne n'a ri. Garrow ne t'a rien dit. Ça ressemblait à un avertissement.
+?flag:duel_abandon :: Tu as levé la main. Rhyse s'est arrêté net, déçu, comme un chat à qui on retire une souris. Quelques Héritiers ont sifflé. Garrow n'a rien dit. Tu as gardé tous tes os.
+?flag:duel_revenu :: Tu es revenu{|e} le lendemain, avec tes points de suture et ta tête qui cognait. Garrow t'a mis{|e} contre un mannequin, sans un mot, pendant quatre heures. À la fin, il a dit : « Mieux. »
+?flag:duel_revanche_demandee :: Le soir même, tu es allé{|e} trouver Rhyse au réfectoire, avec tes points de suture encore frais. Il a ri. Puis il a vu que tu ne riais pas. « Après le solstice », a-t-il dit. « Si tu es encore vivant{|e}. » Ce n'était pas tout à fait du mépris.
+---
+Le soir, Garrow te garde après les autres. La salle est vide. Il ramasse les épées d'entraînement une à une, les essuie, les range.
+« Tu sais combien de ceux qui gagnent leurs duels ici reviennent du Royaume des Rêves ? » Il ne se retourne pas. « À peu près autant que ceux qui les perdent. » Il range une épée. « Là-bas, personne ne dira stop. Personne ne te laissera abandonner. Et les choses qui te tueront n'auront pas appris l'escrime. »
+Il se retourne enfin. Son œil unique te détaille, des pieds à la tête, comme un maquignon.
+« Ce que je regarde, ce n'est pas qui gagne. C'est qui se relève, et comment. » Un silence. « Va dormir. »
+* prudent | Lui demander ce que tu dois travailler. -> a2_nephis ; aff survie+1 loyaute+1 ; rel Garrow+10 allié "L'instructeur borgne. Il t'a dit quoi travailler." ; flag conseil_garrow
+* audacieux | Lui demander comment il a perdu son œil. -> a2_nephis ; aff curiosite+2 ; rel Garrow+5 "Il n'a pas répondu à ta question sur son œil." ; flag oeil_garrow
+* rusé | Lui demander ce qu'il pense de Nephis. -> a2_nephis ; aff ruse+1 curiosite+1 ; flag avis_nephis
+
+# --- La survie ---
 
 === a2_survie
-@lieu aca_cour
+@lieu aca_terrain
+@effets decouvre aca_terrain
 @journal Le cours de survie | Apprendre à durer.
-Le cours de survie se passe dehors, dans la neige, la nuit. On y apprend à reconnaître les plantes du Royaume des Rêves qui tuent lentement et celles qui tuent vite, à dormir par tranches de vingt minutes, à manger des choses dont on ne veut pas connaître le nom.
-Sunny est le meilleur élève de la classe. Il ne dit jamais rien, ne se plaint jamais, et mange tout. L'instructrice le félicite une fois ; il a l'air plus inquiet que flatté.
-Au troisième soir, pendant un exercice de nuit, vous vous retrouvez tous les deux dans la même tranchée gelée, à guetter des cibles qui ne viennent pas.
-* compatissant | Lui demander où il a appris tout ça. -> a2_nephis ; aff compassion+1 ; rel Sunny+10 "Il t'a parlé des Périphéries, un peu."
-* rusé | Lui demander, d'une façon bien précise, s'il a déjà menti à l'inspectrice. -> a2_nephis ; aff ruse+1 curiosite+2 ; flag soupcon_sunny ; flag piege_sunny
-* prudent | Rester en silence avec lui jusqu'à l'aube. Le silence, il connaît. -> a2_nephis ; aff survie+1 loyaute+1 ; rel Sunny+10 "Une nuit de silence partagé dans la neige."
+Le cours de survie se passe dehors, sur le terrain d'exercice, entre l'enceinte et la forêt de pins morts qui borde l'Académie au nord. Dans la neige, la nuit, presque toujours. L'instructrice Adlen est une petite femme sèche de cinquante ans, au visage brûlé d'un côté par le froid, qui ne hausse jamais la voix et qui n'a jamais besoin de le faire.
+On y apprend à reconnaître les plantes du Royaume des Rêves qui tuent lentement et celles qui tuent vite. À dormir par tranches de vingt minutes, assis{|e}, le dos contre un arbre. À allumer un feu qui ne fait pas de fumée. À manger des choses dont on ne veut pas connaître le nom : des vers de terre, de l'écorce bouillie, un rat, une fois, écorché devant vous en trente secondes.
+« Là-bas », dit Adlen, « vous aurez faim dès le premier jour. Le deuxième, vous mangerez ce que vous refusez aujourd'hui. Le troisième, vous vous battrez pour le manger. Autant prendre de l'avance. »
+---
+Sunny est le meilleur élève de la classe. Il ne dit jamais rien, ne se plaint jamais, et mange tout, sans grimacer, avant même qu'on le lui demande. Quand Adlen jette le rat écorché sur la neige, il est le seul à ne pas détourner les yeux. L'instructrice le félicite une fois, devant tout le monde. Il a l'air plus inquiet que flatté.
+Au cinquième soir, pendant un exercice de nuit, vous vous retrouvez tous les deux dans la même tranchée gelée, à guetter des cibles qui ne viennent pas. Le froid est si intense que tes cils collent. Sunny respire à petits coups, par le nez, pour ne pas faire de buée. Il ne tremble pas. Toi, si.
+?dtag:froid :: Ton Défaut se réveille avec le froid. Tes doigts deviennent blancs, puis gris. Tu ne les sens plus. Sunny le remarque, sans rien dire, et il glisse tes mains sous son propre manteau, contre ses côtes, jusqu'à ce qu'elles reviennent. Puis il fait comme si ça n'était pas arrivé.
+Au loin, derrière la forêt, quelque chose hurle. Un chien, peut-être. Adlen a dit qu'il n'y avait pas de chiens par ici.
+« Demain », chuchote Sunny, « c'est la Fosse. »
+* compatissant | Lui demander où il a appris tout ça. -> a2_fosse ; aff compassion+1 ; rel Sunny+10 "Il t'a parlé des Périphéries, un peu." ; flag survie_parle
+* rusé | Lui demander, d'une façon bien précise, s'il a déjà menti à l'inspectrice. -> a2_fosse ; aff ruse+1 curiosite+2 ; flag soupcon_sunny ; flag piege_sunny
+* prudent | Rester en silence avec lui jusqu'à l'aube. Le silence, il connaît. -> a2_fosse ; aff survie+1 loyaute+1 ; rel Sunny+10 "Une nuit de silence partagé dans la neige." ; flag survie_silence
+* audacieux | Lui demander ce qu'est la Fosse, exactement. -> a2_fosse ; aff courage+1 curiosite+1 ; flag survie_fosse
+
+=== a2_fosse
+@lieu aca_fosse
+@combat
+@effets decouvre aca_fosse
+@journal La Fosse | Une Créature du Cauchemar, au fond d'un trou.
+?flag:survie_parle :: « Nulle part », avait dit Sunny. Puis, au bout d'un long moment : « Partout. Aux Périphéries, on n'apprend pas la survie. On apprend juste à ne pas mourir aujourd'hui. Demain, on verra. » Il avait eu l'air de regretter d'avoir parlé.
+?flag:piege_sunny :: Sunny avait ouvert la bouche, l'avait refermée. Il t'avait regardé{|e} avec une méfiance toute neuve. « Question intéressante », avait-il dit. Et il n'avait pas répondu. Tu as eu l'impression très nette qu'il ne pouvait pas répondre. Pas qu'il ne voulait pas : qu'il ne pouvait pas.
+?flag:survie_silence :: Vous êtes restés jusqu'à l'aube sans un mot. À un moment, il s'est endormi, vingt minutes exactement, la tête contre ton épaule. Puis il s'est réveillé, et il a fait comme si de rien n'était.
+?flag:survie_fosse :: « Un trou », avait dit Sunny. « Avec quelque chose dedans. L'Académie en garde une. Pour qu'on sache. » Il n'avait rien ajouté. Tu n'as presque pas dormi.
+La Fosse est un puits de béton de six mètres de profondeur, au fond d'un bâtiment sans fenêtres, derrière la salle d'armes. Une odeur monte du fond : la viande avariée, le poil mouillé, et quelque chose d'autre, de métallique, qu'on n'a pas de mot pour nommer. Une échelle de fer descend le long de la paroi. En bas, sur un sol de terre battue jonché d'os rongés, quelque chose bouge au bout d'une chaîne.
+---
+C'est de la taille d'un gros chien, ou d'un petit ours. Un corps long, bas sur pattes, couvert d'une fourrure grise et clairsemée, sous laquelle on voit la peau, gris-bleu, comme celle d'un noyé. Une tête plate, sans oreilles, avec une rangée de petits yeux noirs sur le dessus du crâne, et une gueule qui s'ouvre beaucoup trop large. Un collier de fer à son cou, auquel pend une clochette de cuivre.
+[[Fouisseur Gris. Bête Dormante.]]
+?dtag:runes :: Les runes s'allument au-dessus de la créature. Pour les autres, en tout cas. Pour toi, elles glissent et se brouillent, illisibles. Tu entends Sunny murmurer le nom, à côté de toi.
+« Elle a été capturée il y a trois ans près d'une Porte du Sud », dit Adlen. « Elle a tué deux élèves l'année dernière. Un autre a perdu un bras. Aujourd'hui, vous descendez par deux. Vous avez une lance de bois. Vous décrochez la clochette, ou vous tenez trois minutes. Ceux qui veulent renoncer peuvent le dire maintenant. »
+Personne ne renonce. Elle hoche la tête, comme si elle avait parié là-dessus.
+---
+Ton tour vient avec Sunny. Vous descendez l'échelle. Le froid du fond monte le long de tes jambes. La chaîne de la créature est longue, plus longue que tu ne l'avais cru : elle couvre presque toute la Fosse. Le Fouisseur vous regarde descendre, la tête basse, sans bouger. Puis il ouvre la gueule, et tu vois les dents : de petites dents en scie, sur trois rangées, comme celles d'un poisson.
+Sunny se place à ta gauche sans un mot, sa lance tenue bas. En haut, Adlen déclenche un chronomètre. Le Fouisseur charge.
+?blessure:contrecoup :: Tes mains tremblent sur la lance. Le contrecoup de l'examen. Si tu forces ta Capacité maintenant, elle te répondra mal.
+* audacieux | Charger droit sur lui et arracher la clochette. -> a2_fosse_sortie ; aff courage+2 ; flag fosse_charge ; test aff:courage>=19 sinon a2_fosse_blesse ; flag fosse_clochette ; rel Sunny+5
+* prudent | Longer les parois et tenir les trois minutes, en gardant toujours Sunny entre la bête et le mur. -> a2_fosse_sortie ; aff survie+2 ; flag fosse_tenir ; test aff:survie>=26 / aff:ruse>=16 sinon a2_fosse_blesse ; flag fosse_tenu
+* compatissant | Te jeter entre Sunny et la gueule quand elle se tourne vers lui. -> a2_fosse_sortie ; aff compassion+2 courage+1 ; flag fosse_protege ; rel Sunny+20 allié "Tu t'es mis{|e} entre lui et la bête, dans la Fosse." ; blessure morsure_fosse Bras mordu :: Les dents en scie du Fouisseur t'ont lacéré l'avant-bras. Douze points. La main serre mal.
+* audacieux | Le frapper de plein fouet avec {capa}. -> a2_fosse_sortie ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag fosse_capa_force ; flag fosse_clochette ; bloque blessure:contrecoup :: Tes mains tremblent trop : ton Aspect se retournerait contre toi.
+* rusé | Disparaître de ses yeux avec {capa}, passer dans son dos et décrocher la clochette. -> a2_fosse_sortie ; aff ruse+1 survie+1 ; si famille:ombre / famille:mouvement ; flag fosse_capa_ombre ; flag fosse_clochette
+* prudent | Lire sa charge avec {capa} et guider Sunny à voix basse. -> a2_fosse_sortie ; aff curiosite+1 loyaute+1 ; si famille:perception / famille:esprit / famille:parole ; flag fosse_capa_lu ; flag fosse_tenu ; rel Sunny+10 "Vous avez tenu la Fosse ensemble. Tu lui as dit où aller."
+* prudent | Encaisser ses charges derrière {capa}, sans reculer d'un pas, jusqu'au bout des trois minutes. -> a2_fosse_sortie ; aff loyaute+1 survie+1 ; si famille:garde / famille:soin ; flag fosse_capa_garde ; flag fosse_tenu
+* cruel | Pousser Sunny vers la bête, et prendre la clochette pendant qu'elle le mord. -> a2_fosse_sortie ; aff cruaute+3 ambition+1 ; compte cruaute+1 ; compte trahison+1 ; flag fosse_pousse ; flag fosse_clochette ; rel Sunny-40 ennemi "Tu l'as poussé vers la bête, dans la Fosse."
+* audacieux | Sauter sur son dos et l'étrangler avec sa propre chaîne. -> a2_fosse_sortie ; aff courage+3 cruaute+1 ; compte affront+1 ; flag fosse_etrangle ; test aff:courage>=23 sinon a2_mort_fosse ; flag fosse_tue ; souvenir Clochette du Fouisseur :: Une clochette de cuivre arrachée au cou d'une Bête Dormante que tu as tuée de tes mains. Elle ne sonne plus.
+
+=== a2_fosse_blesse
+@lieu aca_fosse
+@effets blessure cuisse_fosse Cuisse déchirée :: Le Fouisseur t'a mordu{|e} à la cuisse et a tiré. La plaie est recousue, mais tu boites et tu ne peux pas courir longtemps.
+@journal La morsure | Le Fouisseur t'a eu{|e}.
+Tu y crois une seconde. Une seule.
+La bête est plus rapide que ce que ses pattes courtes laissaient croire. Elle passe sous ta lance comme de l'eau sous une porte, et ses mâchoires se referment sur ta cuisse. La douleur est si totale qu'elle en devient blanche, silencieuse. Puis le Fouisseur tire. Il te traîne sur la terre battue, vers le fond de la Fosse, vers les os.
+Sunny frappe. Une fois, deux fois, avec le talon de sa lance, sur la rangée d'yeux. La bête lâche. Une perche de fer descend d'en haut, et un crochet attrape le collier, et la chaîne se tend, et le Fouisseur recule en hurlant.
+---
+On te remonte à la corde. Adlen arrête le chronomètre. « Deux minutes quarante. » Elle regarde ta jambe. « Vous avez de la chance. L'année dernière, il a eu l'artère. »
+L'infirmière te recoud dans le couloir, à même le sol, pendant que la paire suivante descend. Tu entends tout : l'échelle, le chronomètre, la charge, un cri. Puis le silence, puis la clochette, quelqu'un qui l'a eue. On t'applique un pansement qui pue l'alcool.
+Sunny s'assoit à côté de toi, sa lance sur les genoux, couverte du sang noir de la bête. Il ne dit rien. Il a les mains qui tremblent, et c'est la première fois que tu le vois trembler.
+* prudent | Le remercier. -> a2_fosse_sortie ; aff loyaute+1 ; rel Sunny+10 allié "Il t'a sorti{|e} des mâchoires du Fouisseur." ; flag fosse_merci
+* rusé | Lui demander où il a appris à frapper aux yeux. -> a2_fosse_sortie ; aff curiosite+1 ; rel Sunny+5 ; flag fosse_question
+
+=== a2_mort_fosse
+@lieu aca_fosse
+@special mort
+@journal La Fosse | Tu n'es jamais remonté{|e}.
+Tu sautes. Tu atterris sur son dos. Tu passes la chaîne sous sa gorge et tu tires, de toutes tes forces, les pieds calés contre ses flancs.
+Le Fouisseur ne se débat pas comme un chien. Il se retourne. Tout entier, d'un coup, sur le dos, avec toi en dessous, contre la terre. Le poids te vide les poumons. Sa fourrure rêche contre ton visage, l'odeur de viande. Puis il se tord dans un sens que les os n'autorisent pas, et sa gueule trouve ton épaule, puis ton cou.
+---
+Tu entends Sunny crier ton nom. Tu entends la perche de fer qui descend, trop tard, le crochet qui racle le béton. Tu entends Adlen dire, d'une voix parfaitement calme : « Arrêtez le chronomètre. »
+Ton nom sera inscrit sur le mur, dans l'escalier de la Fosse, à côté de deux autres de l'année dernière. On l'écrira à la peinture blanche. Les élèves de l'année prochaine le liront en descendant, et ils se demanderont qui tu étais, et ce que tu as fait de si stupide.
+Le Royaume des Rêves ne t'aura jamais vu{|e}.
+
+=== a2_fosse_sortie
+@lieu aca_terrain
+@journal Le mur de l'escalier | Tu es remonté{|e} de la Fosse.
+?flag:fosse_clochette & flag:fosse_charge :: Tu as couru droit sur la gueule ouverte, et au dernier moment, tu as plongé sous elle, et ta main s'est refermée sur la clochette. Le collier a cédé avec la lanière. Tu as roulé sur la terre battue, la clochette serrée contre toi, pendant que Sunny tenait la bête à distance avec sa lance.
+?flag:fosse_tenu & flag:fosse_tenir :: Trois minutes. Tu ne savais pas que trois minutes pouvaient durer aussi longtemps. Le long des parois, toujours, en tournant, en gardant Sunny contre le mur. À la fin, le chronomètre a sonné, et tu ne t'en es même pas rendu compte.
+?flag:fosse_protege :: Quand la gueule s'est tournée vers Sunny, tu t'es jeté{|e} devant, l'avant-bras levé. Les dents en scie sont entrées. Sunny a frappé la bête au flanc, de toutes ses forces, et elle a lâché. Il t'a tiré{|e} en arrière, contre le mur, et il ne t'a pas lâché{|e} jusqu'à ce que le chronomètre sonne.
+?flag:fosse_capa_force :: Ton Aspect a frappé la bête en pleine charge. Elle a roulé sur elle-même, sonnée, et la clochette a tinté sur la terre battue. Tu l'as ramassée pendant qu'elle se relevait. En haut, quelqu'un a sifflé.
+?flag:fosse_capa_ombre :: La bête a chargé l'endroit où tu étais. Tu n'y étais plus. Tu étais dans son dos, et ta main a trouvé la clochette avant qu'elle comprenne. Elle a tourné sur elle-même en cherchant ton odeur, et Sunny a ri, tout bas, pour la première fois.
+?flag:fosse_capa_lu :: Gauche. Recule. Maintenant, à droite. Tu as vu chaque charge avant qu'elle parte, et tu l'as dit à Sunny, à voix basse, et il a bougé exactement quand il fallait, sans discuter. Trois minutes comme une danse.
+?flag:fosse_capa_garde :: La bête a chargé, chargé, chargé. Ton Aspect a tenu. À la fin, elle s'est arrêtée, haletante, la gueule en sang, et elle t'a regardé{|e} avec ses petits yeux noirs comme on regarde un mur.
+?flag:fosse_pousse :: Tu as poussé Sunny. Il est tombé à genoux devant la gueule. Les dents se sont refermées sur son épaule, et pendant qu'il hurlait, tu as arraché la clochette. On l'a remonté à la corde, livide, l'épaule déchirée. Il ne t'a pas regardé{|e}. Pas une seule fois. Adlen non plus.
+?flag:fosse_tue :: Tu as tiré sur la chaîne jusqu'à ce que quelque chose craque dans la gorge du Fouisseur. Il a rué, encore, puis plus rien. Quand tu t'es relevé{|e}, il y avait un silence absolu dans la Fosse, et en haut, une vingtaine de visages pâles penchés sur le bord. Adlen a dit : « Il faudra en capturer une autre. » Et dans ta tête, pour la première fois depuis le Cauchemar, la voix :
+?flag:fosse_tue :: [[Tu as tué une Bête Dormante : Fouisseur Gris.]]
+?flag:fosse_merci :: « Pas de quoi », a dit Sunny. Puis, après un temps : « Enfin. Si. Un peu. » Tu crois que c'était une plaisanterie.
+?flag:fosse_question :: « Aux Périphéries, les chiens errants », a dit Sunny. « Ils lâchent quand on vise les yeux. » Il n'a pas précisé dans quelles circonstances il l'avait appris.
+En remontant l'échelle, tu remarques ce que tu n'avais pas vu en descendant : sur le mur de l'escalier, des noms peints en blanc. Une quarantaine. Certains très anciens, presque effacés. Deux tout récents, d'une peinture encore nette : l'année dernière.
+---
+Le soir, au réfectoire, les élèves du cours de survie mangent à part, sans se l'être dit. On les reconnaît à leurs bandages et à leurs yeux. Adlen passe entre les tables. Elle s'arrête devant chacun, dit un mot ou rien, et repart.
+Devant toi, elle s'arrête plus longtemps. « La Fosse ne vous apprend pas à vous battre », dit-elle. « Elle vous apprend que vous en êtes capable, ou pas. Là-bas, vous n'aurez pas le temps de le découvrir. » Elle regarde ta main, ton bras, ta jambe. « Mangez. »
+* prudent | Manger, et dormir. -> a2_nephis ; aff survie+1 ; flag fosse_mange
+* compatissant | Aller voir les noms peints sur le mur de l'escalier, et les lire un par un. -> a2_nephis ; aff compassion+1 curiosite+1 ; flag fosse_noms
+* audacieux | Demander à Adlen si elle a déjà perdu quelqu'un dans la Fosse. -> a2_nephis ; aff courage+1 ; flag fosse_adlen ; rel Adlen+10 allié "L'instructrice de survie. Elle t'a dit que le premier nom du mur était celui de son fils."
+
+# --- Le savoir ---
 
 === a2_bibli
 @lieu aca_bibli
-@journal La Bibliothèque des Cauchemars | Tu as appris ce qui attend les Dormeurs.
-La bibliothèque de l'Académie est un caveau de béton plein d'archives sur le Royaume des Rêves. La plupart des livres ont été écrits par des gens morts peu après.
-Tu y apprends l'essentiel. Le Sort déposera chaque Dormeur à un endroit au hasard du Royaume des Rêves. Certains endroits sont pires que d'autres. Le pire de tous, peut-être, est une région que les rares survivants appellent le Rivage Oublié : un labyrinthe de corail au bord d'une mer noire qui monte chaque nuit. Au centre, une cité en ruine. Et au-dessus de la cité, une tour rouge qui abriterait une Porte vers le monde éveillé.
-Dans un fauteuil, près des écouteurs de la section audio, la fille aveugle de la cantine écoute le même chapitre. Elle tourne la tête vers toi au moment exact où tu arrives à la page qui parle de la tour.
-* rusé | Lui demander pourquoi elle écoute justement ce chapitre-là. -> a2_nephis ; aff curiosite+1 ; flag savoir_rivage ; rel Cassie+10 "Elle écoutait le même chapitre que toi sur le Rivage Oublié." ; flag soupcon_cassie
-* prudent | Recopier tout ce que tu peux sur le Rivage Oublié. -> a2_nephis ; aff survie+1 curiosite+1 ; flag savoir_rivage
+@journal Les archives | Tu as appris ce qui attend les Dormeurs.
+La bibliothèque de l'Académie est un caveau de béton creusé sous l'aile est : trois étages de rayonnages métalliques, des lampes vertes, l'odeur du papier humide et de la poussière chauffée. Une archiviste aux lunettes épaisses, qui ne parle qu'en chuchotant, tamponne vos cartes à l'entrée. La plupart des livres ici ont été écrits par des gens morts peu après. Certains le disent dans la préface.
+Le cours de savoir n'en est pas vraiment un. On vous donne une liste de lectures, une table, et trois semaines. Le professeur, un Éveillé maigre qui tousse dans un mouchoir, passe une heure par jour à répondre aux questions. Il commence toujours par : « Je ne sais pas, mais voici ce qu'on raconte. »
+---
+Tu y apprends l'essentiel. Le Sort dépose chaque Dormeur à un endroit au hasard du Royaume des Rêves, et il n'y a aucune carte de ce monde, seulement des morceaux, des fragments, des rumeurs. Certains endroits sont pires que d'autres.
+Le pire de tous, peut-être, est une région que les rares survivants appellent le Rivage Oublié : un labyrinthe de corail rouge au bord d'une mer noire qui monte chaque nuit et engloutit tout. Au centre, une cité en ruine, la Cité Sombre. Et au-dessus de la cité, une tour rouge, immense, qui abriterait une Porte vers le monde éveillé. Personne ne l'a jamais atteinte. Personne de vivant.
+Dans un fauteuil, près des écouteurs de la section audio, la fille aveugle de la cantine écoute le même chapitre, un casque énorme sur les oreilles. Elle tourne la tête vers toi au moment exact où tu arrives à la page qui parle de la tour.
+?dtag:runes :: À la fin du chapitre, il y a une planche de runes du Sort, recopiées par un survivant. Elles se brouillent sous tes yeux comme toujours. Ton Défaut ne te laissera jamais lire ce que le Sort écrit.
+* rusé | Lui demander pourquoi elle écoute justement ce chapitre-là. -> a2_archives ; aff curiosite+1 ; flag savoir_rivage ; rel Cassie+10 "Elle écoutait le même chapitre que toi sur le Rivage Oublié." ; flag soupcon_cassie ; flag bibli_cassie
+* prudent | Recopier tout ce que tu peux sur le Rivage Oublié, carte comprise. -> a2_archives ; aff survie+1 curiosite+1 ; flag savoir_rivage ; flag bibli_copie
+* audacieux | Demander au professeur ce qu'il y a dans la section fermée, derrière la grille. -> a2_archives ; aff courage+1 curiosite+2 ; flag bibli_grille
+* compatissant | Lui lire le chapitre à voix haute. Le casque grésille, et elle a l'air de mal entendre. -> a2_archives ; aff compassion+2 ; rel Cassie+15 allié "Tu lui as lu à voix haute le chapitre sur le Rivage Oublié." ; flag savoir_rivage ; flag bibli_lecture ; bloque dtag:voix :: {defaut} : ta voix s'éteindrait avant la fin de la première page.
+
+=== a2_archives
+@lieu aca_bibli
+@journal Les enregistrements | La voix d'un Dormeur qui n'est jamais revenu.
+?flag:bibli_cassie :: Cassie a souri. « Parce que je le connais déjà », a-t-elle dit. Puis, très vite, comme pour rattraper sa phrase : « On me l'a lu, avant. » Ce n'était pas une réponse. Elle le savait. Elle t'a laissé{|e} le savoir.
+?flag:bibli_copie :: Tu as recopié pendant trois jours, jusqu'à avoir de l'encre dans les plis des doigts. La carte du Rivage, surtout : des traits incertains, des flèches, des mots soulignés. « Mer. Monte la nuit. » « Corail : ne pas toucher le rouge vif. » « Cité : ne pas y dormir. »
+?flag:bibli_grille :: Le professeur a toussé longtemps dans son mouchoir. Puis il t'a tendu une clé, sans rien dire, avec l'air de quelqu'un qui pose un fardeau. « Les enregistrements », a-t-il dit. « Rendez-la avant la fermeture. Et ne les écoutez pas la nuit. »
+?flag:bibli_lecture :: Tu lui as lu le chapitre, à voix basse, pour ne pas déranger l'archiviste. Cassie écoutait les yeux fermés. Quand tu t'es arrêté{|e} sur un mot difficile, elle l'a dit avant toi, sans s'en rendre compte. Puis elle a rougi.
+Au fond du dernier étage, derrière une grille dont la serrure ne ferme plus vraiment, il y a une salle que les élèves appellent « le confessionnal ». Des cabines de bois, des casques, et des étagères de bandes magnétiques. Des enregistrements faits par les Éveillés revenus du Royaume des Rêves. Et quelques-uns, plus rares, faits par ceux qui n'en sont pas revenus : des Dormeurs qui parlaient dans leur sommeil, sous capteurs, pendant qu'ils mouraient là-bas.
+Tu mets un casque. Tu choisis une bande au hasard. Une étiquette jaunie : « Dormeur 4471. Rivage Oublié (supposé). Nuit 9. »
+---
+D'abord un souffle. Puis une voix de garçon, très jeune, endormie, qui parle comme on parle en rêve, avec des mots mâchés.
+« … la mer est montée encore. On est sur le mur, tous les trois. Elle monte. Il y a des choses dedans, dans l'eau noire, des choses qui… Mara dit qu'il faut aller vers la tour. La tour rouge. On la voit de partout. Elle n'est pas loin. Elle n'est jamais loin. On marche vers elle depuis six jours… »
+Un silence. Le grésillement de la bande.
+« … il y a un château. Sur une colline. Des gens. Ils ne nous laissent pas entrer. Ils disent qu'il faut payer. On n'a rien. Mara dit que… »
+Un bruit. Un bruit qui n'est pas dans la voix du garçon, mais qui est passé à travers lui, du Royaume des Rêves jusqu'au capteur posé sur son front, de l'autre côté du monde. Un bruit d'eau. Et puis un cri, court, et puis rien.
+Le compteur de la bande continue de tourner. Onze minutes de silence. Tu les écoutes toutes.
+* prudent | Remettre la bande à sa place, et noter tout : la tour, le château, le prix. -> a2_nephis ; aff survie+1 curiosite+1 ; flag savoir_rivage ; flag savoir_chateau
+* compatissant | Chercher dans le registre qui était le Dormeur 4471, et quel était son nom. -> a2_nephis ; aff compassion+2 ; flag nom_4471 ; flag savoir_rivage
+* rusé | Prendre la bande. Personne ne la réclamera, et elle vaut peut-être quelque chose. -> a2_nephis ; aff ruse+1 ambition+1 ; flag bande_volee ; flag savoir_chateau ; bloque dtag:discretion :: {defaut} : l'archiviste te verrait la glisser sous ta veste avant que tu aies fait un pas.
+* audacieux | Écouter une autre bande. Puis une autre. Toute la nuit. -> a2_nephis ; aff curiosite+3 courage+1 ; flag nuit_bandes ; flag savoir_rivage ; flag savoir_chateau ; blessure nuit_blanche Nuits blanches :: Des voix de morts tournent dans ta tête quand tu fermes les yeux. Tu dors mal, et ça se voit.
+
+# --- Nephis, la nuit ---
 
 === a2_nephis
 @lieu aca_cour
 @journal Étoile Changeante | Nephis s'entraîne seule, la nuit.
-?flag:duel_frontal & flag:duel_gagne :: Tu as pris trois coups pour en rendre un. Le dernier a suffi : Rhyse a fini à genoux, plus surpris que blessé. Garrow a hoché la tête une seule fois.
-?flag:capa_maitrisee :: Rhyse s'attendait à un duel d'escrime. Tu lui as servi {capa}. Il n'a jamais compris ce qui l'avait mis au tapis, et toute la salle en a parlé jusqu'au soir.
-?flag:duel_force :: Ton Aspect a frappé sa lame comme un marteau frappe une cloche. L'épée de Rhyse a volé à travers la salle. Il a regardé sa main vide pendant trois longues secondes.
-?flag:duel_lu :: Tu as vu chacune de ses attaques avant qu'il la lance. Il a frappé vingt fois dans le vide. Au vingt et unième coup, il a trébuché sur sa propre colère, et ta lame était déjà sur sa gorge.
-?flag:duel_garde :: Il a frappé, frappé, frappé contre ton Aspect, jusqu'à ce que ses bras tremblent. Tu n'as porté qu'un coup, à la fin, quand il ne pouvait plus lever son épée.
-?flag:duel_cruel :: Tu as gagné. Lentement. Rhyse a quitté la salle d'armes en boitant, et personne n'a ri. Garrow ne t'a rien dit. Ça ressemblait à un avertissement.
-?flag:piege_sunny :: Sunny ouvre la bouche, la referme. Il te regarde avec une méfiance toute neuve. « Question intéressante », dit-il. Et il ne répond pas. Tu as l'impression très nette qu'il ne pouvait pas répondre. Pas qu'il ne voulait pas : qu'il ne pouvait pas.
-Une nuit, incapable de dormir, tu sors dans la cour. La neige tombe en silence. Et au milieu de la cour, il y a Nephis, seule, une épée d'entraînement à la main, qui répète le même mouvement depuis on ne sait combien d'heures.
+?flag:conseil_garrow :: « Tes pieds », avait dit Garrow. « Tu te bats avec les bras et tu oublies les pieds. Les morts aussi oubliaient leurs pieds. »
+?flag:oeil_garrow :: Garrow avait rangé la dernière épée. « Je l'ai donné », avait-il dit. Puis il était parti, et tu n'avais pas osé demander à qui.
+?flag:avis_nephis :: Garrow avait réfléchi longtemps. « Elle se bat comme si elle avait déjà perdu tout ce qu'il y a à perdre », avait-il dit. « C'est ce qui la rend dangereuse. Pour elle surtout. »
+?flag:fosse_mange :: Tu as mangé. Tu as dormi douze heures d'affilée, sans rêve, ce qui ne t'était pas arrivé depuis le Cauchemar.
+?flag:fosse_noms :: Tu as lu les noms. Tous. Quarante et un. Certains n'avaient pas de prénom, seulement un numéro de Dormeur. Tu as remarqué que la peinture blanche de l'escalier était fraîche à un seul endroit : un espace vide, préparé, sous le dernier nom.
+?flag:fosse_adlen :: Adlen t'avait regardé{|e} longtemps. « Le premier nom en bas de l'escalier », avait-elle dit. « Mon fils. Il y a vingt-deux ans. C'est moi qui ai demandé qu'on garde la Fosse. » Elle était repartie sans attendre ta réaction.
+?flag:savoir_chateau & !flag:nom_4471 :: Le château, sur la colline. Ceux qui font payer l'entrée. Tu y penses en marchant, et tu ne sais pas si c'est un espoir ou une menace.
+?flag:nom_4471 :: Dans le registre, au numéro 4471, il y avait un nom : Elio Brandt, quinze ans, des Périphéries. Rien d'autre. Tu l'as répété plusieurs fois, à voix basse, comme on referme une porte doucement.
+?flag:bande_volee :: La bande est sous ton matelas. Tu ne l'as pas réécoutée. Tu n'arrives pas à la jeter non plus.
+?flag:nuit_bandes :: Tu as écouté des bandes jusqu'à l'aube. Quatorze voix. Quatorze morts. À la fin, tu savais par cœur la forme du Rivage, le bruit de la marée, le nom du château et le prix qu'on y demande. Tu n'arrives plus à dormir sans les entendre.
+Une nuit, incapable de dormir, tu sors dans la cour. Il est trois heures du matin. La neige tombe en silence, épaisse, et les projecteurs de l'enceinte découpent dans la nuit de grands cônes jaunes où les flocons tournent comme des insectes.
+Au milieu de la cour, il y a Nephis, seule, une épée d'entraînement à la main. Elle répète le même mouvement. Un pas, un coup, un retour. Un pas, un coup, un retour. Depuis on ne sait combien d'heures. La neige a fondu dans un cercle parfait autour d'elle, comme si elle brûlait de l'intérieur.
 Elle ne s'arrête pas quand tu approches. Elle ne s'arrête jamais, dit-on.
-« Tu sais ce qu'on dit de moi ? » demande-t-elle sans te regarder. « Que je suis l'héritière d'une lignée finie. Que mon Clan est mort et que je suis ce qu'il en reste. » Un coup, parfait. « Ils ont raison. Je compte en faire quelque chose quand même. »
-* audacieux | Prendre une épée et lui demander de t'apprendre. -> ~aca*2>a2_cohorte ; aff courage+2 loyaute+1 ; rel Nephis+15 "Elle t'a entraîné{|e} une nuit entière sans dire un mot." ; flag entraine_nephis
-* compatissant | Lui demander ce qu'elle compte en faire. -> ~aca*2>a2_cohorte ; aff curiosite+1 compassion+1 ; rel Nephis+10 "Elle t'a dit qu'elle voulait aller très loin. Plus loin que tous les autres."
-* prudent | La laisser seule. Certaines personnes ont besoin de leur nuit. -> ~aca*2>a2_cohorte ; aff survie+1 ; rel Nephis+5
+---
+« Tu sais ce qu'on dit de moi ? » demande-t-elle sans te regarder. Un coup, parfait. « Que je suis l'héritière d'une lignée finie. Que mon Clan est mort, et que je suis ce qu'il en reste. Que les Grands Clans attendent que je meure là-bas, proprement, pour ne pas avoir à le faire eux-mêmes. »
+Un pas. Un coup. Un retour.
+« Ils ont raison. » Elle s'arrête, enfin. Elle a la respiration à peine plus rapide. Ses yeux gris se posent sur toi, et il y a dedans quelque chose que tu n'avais pas vu à la cantine, quelque chose de très ancien et de très fatigué. « Je compte en faire quelque chose quand même. »
+Elle te tend la deuxième épée d'entraînement, posée contre un banc. Elle ne dit pas « prends-la ». Elle te la tend, c'est tout, et elle attend.
+?blessure:tempe / blessure:cuisse_fosse / blessure:morsure_fosse :: Elle regarde tes points de suture, puis tes yeux. « Blessé{|e} », dit-elle. « Là-bas, tu le seras tout le temps. Autant apprendre comme ça. »
+* audacieux | Prendre l'épée, et lui demander de t'apprendre. -> ~aca*2>a2_alerte ; aff courage+2 loyaute+1 ; rel Nephis+15 "Elle t'a entraîné{|e} une nuit entière sans dire un mot." ; flag entraine_nephis
+* compatissant | Prendre l'épée, et lui demander ce qu'elle compte en faire, de cette lignée. -> ~aca*2>a2_alerte ; aff curiosite+1 compassion+1 ; rel Nephis+10 "Elle t'a dit qu'elle voulait aller très loin. Plus loin que tous les autres." ; flag nephis_but
+* rusé | Ne pas prendre l'épée. Lui demander pourquoi elle te la tend, à toi. -> ~aca*2>a2_alerte ; aff ruse+1 curiosite+1 ; rel Nephis+5 ; flag nephis_pourquoi
+* prudent | La laisser seule. Certaines personnes ont besoin de leur nuit. -> ~aca*2>a2_alerte ; aff survie+1 ; rel Nephis+5 ; flag nephis_laissee
+
+# ---------------------------------------------------------------------
+# SEMAINE 3 : LA PORTE
+# ---------------------------------------------------------------------
+
+=== a2_alerte
+@lieu aca_terrain
+@effets decouvre aca_terrain
+@journal La marche | Une Porte s'est ouverte sur le terrain d'exercice.
+?flag:entraine_nephis :: Tu as pris l'épée. Elle t'a corrigé{|e} sans un mot, en déplaçant ton coude du bout de sa lame, en poussant ton pied avec le sien. Jusqu'à l'aube. Tu ne sentais plus tes bras. Elle a dit « Demain », et elle est partie. Elle est revenue le lendemain. Le surlendemain aussi.
+?flag:nephis_but :: « Ce que j'en ferai ? » Elle a fait un pas, un coup, un retour. « Je vais aller plus loin que tous ceux qui ont tué mon Clan. Plus haut. Et je vais leur demander pourquoi. » Elle l'a dit sans colère, comme on annonce un itinéraire.
+?flag:nephis_pourquoi :: « Parce que tu n'as pas fait semblant de passer par hasard », a-t-elle dit. Puis elle a reposé l'épée contre le banc, et elle a recommencé, seule. L'épée est restée là, toutes les nuits suivantes, au cas où.
+?flag:nephis_laissee :: Tu es reparti{|e} sans bruit. En te retournant, à la porte du dortoir, tu l'as vue qui te regardait partir. Elle a hoché la tête, une fois. Tu ne sais pas si c'était un remerciement ou un congé.
+La troisième semaine, Garrow et Adlen emmènent toute l'Académie en marche. Tous les Dormeurs, Héritiers compris, trois cents adolescents en colonne dans la neige, sur le terrain d'exercice qui s'étend entre l'enceinte et la forêt de pins morts. Vingt kilomètres, avec un sac de quinze kilos. « Là-bas, vous marcherez plus que vous ne vous battrez », a dit Garrow. « Ceux qui s'arrêtent seront laissés. Ici, ce sera symbolique. Profitez-en. »
+Il fait moins quinze. Le ciel est blanc. Le souffle de la colonne monte au-dessus d'elle comme la fumée d'un train.
+---
+À midi, vous faites halte au bord d'un étang gelé, à quatre kilomètres de l'enceinte. On distribue du thé tiède. Quelqu'un rit. Caster raconte une histoire à ses Héritiers. Sunny mange son pain, dos à un arbre, face au reste du monde. Cassie est assise sur son sac, un peu à l'écart, le visage tourné vers l'étang, et elle ne boit pas son thé.
+?flag:transfert_fille :: Ilse, la fille du camion, vient s'asseoir à côté de toi. Elle te parle de sa mère, de son four, d'un garçon de la cantine qu'elle trouve mignon. Elle a les joues rouges de froid. Elle a l'air presque heureuse.
+?!flag:transfert_fille :: Une fille de ton dortoir, Ilse, aux joues rondes et rouges de froid, fait passer un sachet de sucre qu'elle a volé à la cuisine. Elle rit très fort, pour que tout le monde l'entende rire.
+Cassie se lève d'un coup. Son gobelet tombe dans la neige.
+« Il y a quelque chose », dit-elle. Pas fort. Personne ne l'écoute.
+Au-dessus de l'étang, l'air se plie.
+---
+Il n'y a pas d'autre mot. L'air se plie, comme une feuille qu'on froisse, à trois mètres au-dessus de la glace. Un bruit monte, aigu, puis grave, puis si grave qu'on ne l'entend plus qu'avec le ventre. La glace de l'étang se fend en étoile. Et au milieu de l'air froissé, une déchirure s'ouvre, verticale, haute comme une maison. Ses bords sont noirs et rougeoyants, comme du papier qui brûle. Ce qu'il y a derrière n'a pas de couleur.
+« Porte ! » hurle Adlen. « Porte ! Tout le monde vers l'enceinte ! »
+?dtag:portes :: Et toi, tu ne bouges pas. Tu ne peux pas. La Porte t'appelle. Ce n'est pas une voix. C'est une pente, dans ta poitrine, qui descend vers elle. Tu as déjà fait un pas sans t'en rendre compte.
+?dtag:danger :: Les sirènes de l'enceinte se déclenchent, loin. Et à travers la Porte, quelque chose tourne la tête. Vers la colonne. Vers toi, tu en es certain{|e}. Ton Défaut a choisi pour lui.
+Les premiers sortent de la déchirure. Des formes grises, basses, longues, couvertes d'une fourrure hérissée de givre, qui courent sur la glace sans glisser. Une dizaine. Puis une vingtaine. Elles hurlent, et leur hurlement, tu le reconnais : c'est celui que tu entendais, la nuit, derrière la forêt.
+[[Hurleurs Gris. Bêtes Dormantes.]]
+La colonne éclate. Trois cents adolescents se mettent à courir dans la neige, dans tous les sens, en lâchant leurs sacs. Garrow tire une lame qui n'est pas d'entraînement, une longue épée qui luit d'une lumière pâle, et il marche vers la Porte, seul. Nephis le suit. Personne ne lui a demandé.
+Derrière eux, quelque chose de plus grand passe la déchirure.
+* audacieux | Rejoindre Garrow et Nephis. Quelqu'un doit tenir la ligne. -> a2_porte ; aff courage+2 loyaute+1 ; compte affront+1 ; flag porte_ligne ; rel Nephis+5 "Tu as marché avec elle vers la Porte."
+* compatissant | Courir vers Cassie. Elle est seule, aveugle, au milieu des fuyards. -> a2_porte ; aff compassion+2 courage+1 ; flag porte_cassie ; rel Cassie+15 allié "Tu es venu{|e} la chercher quand la Porte s'est ouverte."
+* prudent | Rassembler les Dormeurs qui courent n'importe où, et les mener en ordre vers l'enceinte. -> a2_porte ; aff loyaute+1 survie+1 ; compte commande+1 ; flag porte_commande
+* rusé | Courir vers l'enceinte, en tête, sans te retourner. -> a2_porte ; aff survie+2 ; compte recul+1 ; flag porte_fuite ; bloque dtag:portes :: {defaut} : tes jambes ne veulent pas s'éloigner de la Porte.
+* cruel | Garder des Dormeurs entre toi et les Hurleurs. Les plus lents serviront d'écran. -> a2_porte ; aff cruaute+2 survie+1 ; compte cruaute+1 ; flag porte_ecran
+* audacieux | Laisser la Porte t'appeler. Juste un pas de plus. Juste pour voir. -> a2_porte ; aff curiosite+2 courage+1 ; si dtag:portes ; flag porte_appel ; blessure givre_porte Mains gelées :: Le froid de la Porte t'a mordu les mains jusqu'au sang. Les doigts sont gourds, la peau se fend.
+
+=== a2_porte
+@lieu aca_terrain
+@combat
+@journal Le Hurleur | Une Bête Éveillée est sortie de la Porte.
+?flag:porte_ligne :: Tu rejoins Garrow à vingt mètres de la Porte. Il ne te renvoie pas. Il dit seulement : « À ma gauche. Ne regarde pas dedans. » Nephis est à sa droite, une épée d'entraînement à la main, la seule arme qu'elle a trouvée. Les premiers Hurleurs arrivent sur vous. Garrow en coupe deux en un seul geste. Nephis en abat un troisième d'un coup à la nuque. Tu frappes le quatrième, et il recule, et tu ne sais pas comment tu es encore debout.
+?flag:porte_cassie :: Tu traverses la cohue à contre-courant, tu bouscules, tu appelles. Cassie est debout au milieu de la neige, immobile, les mains sur les oreilles, et des fuyards la heurtent sans la voir. Tu lui prends le bras. « C'est toi », dit-elle. « Je savais que ce serait quelqu'un. Je ne savais pas qui. »
+?flag:porte_commande :: Tu attrapes un garçon par le col, puis une fille, puis un autre. « En ligne ! Vers l'enceinte ! Personne ne lâche son voisin ! » Ta voix sort plus fort que tu ne l'aurais cru. Ils t'obéissent, parce que quelqu'un leur dit quoi faire, et que c'est tout ce qu'ils demandaient. Une quarantaine de Dormeurs, en colonne, derrière toi.
+?flag:porte_fuite :: Tu cours. Tu cours plus vite que tu n'as jamais couru, le souffle brûlant, la neige jusqu'aux genoux. Derrière toi, des cris. Tu ne te retournes pas. À mi-chemin de l'enceinte, la colonne des fuyards se resserre dans un creux du terrain, et tu ralentis, coincé{|e} dans la masse.
+?flag:porte_ecran :: Tu restes au milieu d'un groupe de Dormeurs qui courent, toujours au milieu, jamais au bord. Quand un Hurleur s'approche, c'est le garçon à ta droite qu'il mord. Il tombe. Tu ne t'arrêtes pas. Tu ne te retournes pas pour voir qui c'était.
+?flag:porte_appel :: Tu fais un pas. Puis un autre. La Porte est là, immense, et ce qu'il y a derrière n'a pas de couleur, et c'est beau, d'une beauté qui fait mal aux dents. Le froid te mord les mains. Tu ne le sens pas. Une main te saisit par le col, violemment, et te tire en arrière dans la neige. Nephis. Elle ne dit rien. Elle te frappe au visage, une gifle sèche, et la pente dans ta poitrine se tait.
+Ce qui est sorti en dernier de la Porte est trois fois plus grand que les autres. Un Hurleur de la taille d'un cheval, le dos hérissé de piquants de givre, une gueule longue comme un bras, des yeux pâles et ronds de poisson mort. Quand il hurle, la neige tremble sur les branches à cent mètres.
+[[Hurleur Gris. Bête Éveillée.]]
+?dtag:runes :: Les runes s'allument au-dessus de lui. Tu ne les lis pas. Tu lis le visage de Garrow, et c'est pire.
+---
+Il ne va pas vers Garrow. Il ne va pas vers Nephis. Il fait un grand détour, au trot, comme un loup qui contourne un troupeau, et il fonce sur le groupe le plus faible : une dizaine de Dormeurs ordinaires pris dans un creux de neige, là où tu te trouves.
+Au milieu d'eux, une fille est tombée, et ne se relève pas. Ilse. Elle a perdu une chaussure. Elle regarde la bête qui arrive comme on regarde un train, la bouche ouverte, sans un cri.
+?flag:porte_cassie :: Cassie te serre le bras. « Il vient », dit-elle. « Il vient vers nous. »
+?flag:porte_commande :: Tes quarante Dormeurs s'arrêtent net derrière toi. Ils te regardent. Ils attendent que tu leur dises quoi faire, maintenant.
+Le Hurleur est à trente mètres. Vingt. Le sol tremble sous ses pattes. Garrow crie quelque chose, de loin, que le vent emporte.
+?blessure:cuisse_fosse :: Ta cuisse recousue lance une douleur sourde à chaque pas. Tu ne pourras pas courir vite, ni longtemps.
+?blessure:morsure_fosse :: Ton avant-bras mordu dans la Fosse serre mal. Ta main lâchera si tu frappes trop fort.
+?blessure:tempe :: Ta tempe recousue bat comme un tambour. Le monde a des bords flous.
+* audacieux | Te jeter sur lui avec ta lance avant qu'il atteigne Ilse. -> a2_apres ; aff courage+2 ; compte affront+1 ; flag porte_frontal ; bloque blessure:cuisse_fosse :: Ta jambe recousue ne te porterait pas jusqu'à lui à temps. ; test aff:courage>=23 / flag:entraine_nephis & aff:courage>=19 / flag:duel_gagne & aff:courage>=20 sinon a2_mort_porte ; flag porte_frontal_ok ; flag ilse_sauvee ; flag exploit_academie
+* audacieux | Le frapper de toute la force de {capa}, en plein élan. -> a2_apres ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag porte_capa_force ; flag ilse_sauvee ; bloque blessure:contrecoup :: Tes mains tremblent : ton Aspect se retournerait contre toi. ; blessure griffe_hurleur Épaule griffée :: Le Hurleur t'a labouré l'épaule en tombant. Quatre sillons profonds, qui tirent quand tu lèves le bras.
+* prudent | Te placer devant Ilse et les autres, et encaisser derrière {capa}. -> a2_apres ; aff loyaute+2 courage+1 ; si famille:garde / famille:soin ; flag porte_capa_garde ; flag ilse_sauvee
+* rusé | Attirer le Hurleur loin du groupe avec {capa}, et le perdre entre les pins. -> a2_apres ; aff ruse+2 courage+1 ; si famille:ombre / famille:mouvement ; flag porte_capa_ombre ; flag ilse_sauvee ; bloque blessure:cuisse_fosse :: Ta jambe recousue ne te laisserait pas distancer un Hurleur.
+* prudent | Voir, avec {capa}, où il va poser la patte avant de sauter, et y planter ta lance. -> a2_apres ; aff curiosite+2 ; si famille:perception / famille:esprit ; flag porte_capa_lu ; flag ilse_sauvee ; flag exploit_academie
+* audacieux | Crier aux Dormeurs, de toute ta voix et de tout ton Aspect, de serrer les rangs, lances en avant. -> a2_apres ; aff loyaute+1 courage+1 ; si famille:parole ; compte commande+1 ; flag porte_capa_voix ; flag ilse_sauvee ; bloque dtag:voix :: {defaut} : ta voix s'éteindrait dans le vent avant d'atteindre le premier rang.
+* prudent | Faire ce qu'Adlen a appris : former un cercle, dos à dos, lances dehors, et ne pas rompre. -> a2_apres ; aff survie+2 loyaute+1 ; flag porte_cercle ; test aff:survie>=28 / flag:cours_survie & aff:survie>=24 / flag:porte_commande & aff:loyaute>=12 sinon a2_porte_blesse ; flag ilse_sauvee
+* compatissant | Courir jusqu'à Ilse et la tirer hors de sa course, quoi qu'il en coûte. -> a2_apres ; aff compassion+3 courage+1 ; flag porte_ilse ; flag ilse_sauvee ; blessure griffe_hurleur Épaule griffée :: Le Hurleur t'a labouré l'épaule en passant. Quatre sillons profonds, qui tirent quand tu lèves le bras. ; rel Sunny+5
+* cruel | Le laisser prendre Ilse. Pendant qu'il mange, il ne bougera pas : frapper à ce moment-là. -> a2_apres ; aff cruaute+3 survie+1 ; compte cruaute+1 ; flag porte_appat ; flag ilse_morte ; flag exploit_academie ; souvenir Croc de Hurleur :: Un croc long comme un doigt, arraché à une Bête Éveillée pendant qu'elle dévorait une fille de ton dortoir.
+* rusé | Reculer hors de son chemin. Il n'est pas venu pour toi. -> a2_apres ; aff survie+2 ; compte recul+1 ; flag porte_recul ; flag ilse_morte
+
+=== a2_porte_blesse
+@lieu aca_terrain
+@effets blessure cotes_hurleur Côtes brisées :: Le Hurleur t'a écrasé{|e} contre le sol. Deux côtes brisées : chaque respiration est un couteau, et tu ne peux pas porter de poids.
+@journal Le cercle brisé | Le cercle a rompu.
+Le cercle se forme. Mal. Des lances qui tremblent, des dos qui ne se touchent pas, un garçon qui pleure en tenant son arme à l'envers. Le Hurleur arrive dessus comme une vague sur un château de sable.
+Il ne saute pas. Il fonce à travers, tête basse. Deux Dormeurs volent dans la neige. Une lance se brise contre ses piquants de givre. Tu es renversé{|e}, et une patte énorme se pose sur ta poitrine, et tu entends tes côtes céder, une, deux, avec un bruit de branches mortes.
+---
+La gueule descend vers ton visage. L'haleine pue la glace et le sang.
+Puis quelque chose la frappe de côté. Garrow. Il est arrivé en courant à travers la neige, à soixante ans, et il a frappé avec son épée pâle de tout son corps. Le Hurleur roule sur le flanc, se relève, et ses mâchoires se referment sur le bras gauche de Garrow, jusqu'au coude.
+Garrow ne crie pas. Il plante son épée de la main droite, sous la gorge de la bête, jusqu'à la garde. Ils tombent ensemble dans la neige.
+Quand les Éveillés de la garnison arrivent, dix minutes plus tard, ils trouvent la bête morte et Garrow assis contre elle, très pâle, le bras gauche arraché, en train de serrer lui-même un garrot avec ses dents.
+Ilse n'a pas eu le temps de se relever.
+* prudent | Ramper jusqu'à Garrow et appuyer sur le garrot avec lui. -> a2_apres ; aff loyaute+2 ; flag garrow_bras ; flag ilse_morte ; flag porte_garrow_aide ; rel Garrow+15 allié "L'instructeur borgne. Il a perdu un bras pour te sauver."
+* compatissant | Ramper jusqu'à Ilse. -> a2_apres ; aff compassion+2 ; flag garrow_bras ; flag ilse_morte ; flag porte_ilse_morte_vue ; rel Garrow+10 allié "L'instructeur borgne. Il a perdu un bras pour te sauver."
+
+=== a2_mort_porte
+@lieu aca_terrain
+@special mort
+@journal Le Hurleur | La Porte t'a pris{|e}.
+Tu cours vers lui, la lance basse. Tu cours bien. Ton pas est sûr, ta lance est droite, et pendant trois secondes, tu y crois.
+Le Hurleur ne s'arrête pas. Il ne ralentit pas. Ta lance de bois entre dans son poitrail et se brise net, comme une allumette, contre quelque chose de dur sous la fourrure. Il ne l'a même pas senti.
+Sa gueule te prend par le milieu du corps. Il te secoue, une fois, comme un chien secoue un rat. Tu entends ta colonne vertébrale. Puis la neige, très blanche, très proche.
+---
+Ilse crie, enfin. Plus loin, Garrow crie ton nom, en courant, beaucoup trop loin. Nephis aussi, peut-être. La neige est chaude contre ta joue. C'est étrange, la neige chaude.
+Ton nom sera lu à voix haute dans le gymnase, ce soir, avec les sept autres. Varga le notera dans un registre. On enverra une lettre chez toi, avec la moitié des lignes noircies par la censure.
+Tu n'auras jamais vu le Royaume des Rêves. Il est venu te chercher avant.
+
+=== a2_apres
+@lieu aca_dortoirs
+@journal Les draps blancs | On a compté les morts de la Porte.
+?flag:porte_frontal_ok :: Ta lance est entrée sous la mâchoire, là où la fourrure est la plus fine. Le Hurleur s'est cabré, a hurlé, et ta lance s'est brisée. Il est retombé sur le côté, et il a mis longtemps à mourir. Ilse a rampé jusqu'à toi dans la neige. Garrow est arrivé, a regardé la bête, t'a regardé{|e}, et n'a rien dit du tout.
+?flag:porte_capa_force :: Ton Aspect a frappé le Hurleur en plein saut. Il a été projeté de côté, comme frappé par un camion, et il a labouré la neige sur dix mètres, en te griffant l'épaule au passage. Il s'est relevé. Il est retombé. Nephis est arrivée et lui a planté son épée émoussée dans l'œil, de tout son poids.
+?flag:porte_capa_garde :: Il a frappé ton Aspect comme on frappe un mur. Une fois. Deux fois. À la troisième, tu as cru que tes bras allaient se rompre. Derrière toi, personne n'a été touché. Garrow est arrivé à ce moment-là, et son épée pâle a fait le reste.
+?flag:porte_capa_ombre :: Il t'a suivi{|e}. Tu l'as mené à travers les pins morts, d'arbre en arbre, jusqu'à ce qu'il tourne en rond, la tête basse, dans la neige profonde, et que les Éveillés de la garnison le trouvent là, et l'abattent comme un chien.
+?flag:porte_capa_lu :: Tu as vu sa patte avant gauche chercher l'appui, une demi-seconde avant le saut. Tu y as planté ta lance, pointe en haut, dans la neige. Il a sauté. Il est retombé sur la pointe, de tout son poids. Le bois a traversé l'épaule. Il n'a plus jamais sauté.
+?flag:porte_capa_voix :: Ta voix est sortie comme une sirène. Les Dormeurs se sont serrés, épaule contre épaule, lances en avant, et le Hurleur s'est jeté sur une haie de bois qui n'a pas reculé. Quatre lances sont entrées. Deux se sont brisées. Deux ont tenu.
+?flag:porte_cercle & flag:ilse_sauvee :: Le cercle a tenu. Dos à dos, lances dehors, sans rompre, comme Adlen l'avait appris. Le Hurleur a tourné autour, a chargé, s'est empalé sur trois pointes, a reculé, a chargé encore. À la troisième charge, il est tombé.
+?flag:porte_ilse :: Tu as couru. Tu as attrapé Ilse par le col et tu l'as tirée dans la neige, de toutes tes forces, au moment où la gueule se refermait. Les griffes t'ont labouré l'épaule. Ilse a hurlé. Elle était vivante pour hurler. Le Hurleur a continué sa course, emporté par son élan, droit sur l'épée de Garrow.
+?flag:porte_appat :: Le Hurleur a pris Ilse. Tu as attendu. Tu as attendu qu'il baisse la tête, qu'il soit occupé, qu'il ne regarde plus rien d'autre. Puis tu as frappé, au cou, encore et encore, jusqu'à ce qu'il tombe sur elle. Quand on les a séparés, il n'y avait plus rien à faire pour elle. Les Dormeurs qui étaient là ne te regardent plus. Ils ont tout vu.
+?flag:porte_recul :: Tu as reculé. Le Hurleur est passé à deux mètres de toi, sans un regard. Il ne venait pas pour toi. Il venait pour elle. Tu as entendu, derrière toi, le bruit. Tu l'entendras longtemps.
+?flag:porte_ilse_morte_vue :: Tu as rampé jusqu'à elle. Tu lui as tenu la main. Elle était déjà froide. Il lui manquait une chaussure.
+?flag:porte_garrow_aide :: Tu as appuyé sur le garrot avec Garrow, de tes deux mains, chaque respiration un coup de couteau dans tes côtes. Il t'a regardé{|e} faire. « Bien », a-t-il dit. « Plus fort. » Puis il s'est évanoui.
+Les Éveillés de la garnison ont refermé la Porte à la tombée de la nuit. Une Maîtresse en armure grise s'est avancée seule sur la glace et a posé les deux mains sur la déchirure, et elle l'a pliée, lentement, comme on referme une lettre. Il a fallu une heure. On l'a emportée sur une civière.
+---
+Le soir, dans le gymnase, il y a huit draps blancs alignés sur le parquet. Sept Dormeurs et une surveillante. On lit les noms à voix haute. Personne ne pleure pendant la lecture. Après, beaucoup.
+?flag:ilse_morte :: Le sixième nom est celui d'Ilse. Le drap est trop court. On voit un pied, avec une seule chaussure.
+?flag:ilse_sauvee :: Ilse est assise au premier rang, une couverture sur les épaules, et elle tient sa chaussure perdue sur ses genoux. Quelqu'un l'a retrouvée dans la neige. Quand on lit les noms, elle te cherche des yeux, et quand elle te trouve, elle ne détourne plus le regard.
+?flag:garrow_bras :: Garrow n'est pas là. Il est à l'infirmerie. Il a perdu son bras gauche. On dit qu'il a demandé à être réveillé pour la lecture des noms, et qu'on a refusé.
+?!flag:garrow_bras :: Garrow se tient au fond, le bras en écharpe, le visage gris. Il connaît tous les noms. Il les dit en même temps que la surveillante, sans le son, avec les lèvres.
+Varga est là, elle aussi, son gobelet à la main, qu'elle ne boit pas. Elle parle à voix basse avec Hesse et deux hommes en civil. Puis elle traverse le gymnase et s'arrête devant deux Dormeurs, une fille et un garçon, dont les noms étaient soulignés en rouge sur le tableau. On les emmène. Ils ne résistent pas. On dit que leur Défaut « appelle » les Portes. On dit qu'ils ont peut-être ouvert celle-là sans le vouloir.
+?dtag:portes & flag:aspect_declare :: Puis Varga se tourne vers toi. Elle te regarde longtemps. Ton Défaut est dans son dossier, écrit de ta main. Elle ne fait pas signe aux hommes en civil. Elle boit enfin une gorgée de café, froid, et elle repart. Tu ne sais pas pourquoi elle t'a épargné{|e}. Tu ne sais pas pour combien de temps.
+?dtag:portes & flag:defaut_cache :: Varga passe devant toi sans s'arrêter. Ton dossier dit que ton Défaut est inoffensif. Tu as menti, et ce mensonge vient de te sauver, pendant que deux autres, qui avaient dit la vérité, partent entre deux hommes en civil.
+On ne les reverra pas.
+* compatissant | Rester avec les morts, cette nuit. Quelqu'un doit veiller. -> ~aca*2>a2_cohorte ; aff compassion+2 loyaute+1 ; flag veille_morts
+* audacieux | Te mettre devant Varga, et lui demander où elle emmène ces deux-là. -> ~aca*2>a2_cohorte ; aff courage+2 compassion+1 ; flag defend_ecartes ; rel Varga+10 "Tu lui as demandé où elle emmenait les écartés. Elle t'a répondu : « Là où on ne meurt pas tout de suite. »"
+* rusé | T'approcher de Hesse, et écouter ce qu'on dit des Portes et de ceux qui les appellent. -> ~aca*2>a2_cohorte ; aff curiosite+2 ruse+1 ; flag savoir_portes ; bloque dtag:discretion :: {defaut} : Hesse te remarquerait avant que tu sois à portée de voix.
+* prudent | Te faire oublier. Ce soir, on regarde qui attire l'attention. -> ~aca*2>a2_cohorte ; aff survie+2 ; flag apres_invisible
+* cruel | Glisser à un surveillant le nom d'un garçon de ton dortoir qui dit entendre la Porte, la nuit. -> ~aca*2>a2_cohorte ; aff cruaute+2 ambition+1 ; compte trahison+1 ; compte cruaute+1 ; flag denonce_ecarte
+
+# ---------------------------------------------------------------------
+# SEMAINE 4 : LA COHORTE ET LE SOLSTICE
+# ---------------------------------------------------------------------
 
 === a2_cohorte
 @lieu aca_cour
+@si blessure:nombre>=1 :: guerit tout ; flag cicatrices_academie
 @journal La cohorte | Tu as choisi tes alliés pour le Royaume des Rêves.
-Le solstice approche. Dans l'Académie, tout le monde forme des groupes. Ils savent tous que le Sort ne les déposera pas forcément au même endroit. Ils le font quand même, parce qu'il faut bien croire en quelque chose.
-?rel:Caster>=10 :: Caster vient te trouver. « Le Château, là-bas, est tenu par des gens organisés. Si nous arrivons au même endroit, je veux t'avoir avec moi. Et si tu y arrives avant moi, tu sauras qui servir. »
-?rel:Nephis>=10 :: Nephis ne propose rien. Elle te dit seulement, en passant : « Si tu me trouves là-bas, je ne te chasserai pas. » Venant d'elle, c'est presque une déclaration.
+?flag:veille_morts :: Tu as veillé les morts toute la nuit, assis{|e} sur le parquet froid du gymnase, entre les draps blancs. Vers trois heures, Sunny est venu s'asseoir à l'autre bout de la rangée, sans un mot. Vers cinq heures, Nephis. Vous n'avez pas parlé. Au matin, Garrow est entré, le bras en écharpe ou la manche vide, et il a hoché la tête.
+?flag:defend_ecartes :: « Là où on ne meurt pas tout de suite », avait dit Varga. Puis, plus bas : « Vous croyez que c'est moi qui décide ? Je décide de qui je laisse partir. C'est tout ce que j'ai. » Elle avait l'air plus vieille que le matin.
+?flag:savoir_portes :: Tu as entendu Hesse. « Les Portes ne s'ouvrent pas au hasard. Elles s'ouvrent là où le Cauchemar est le plus proche. Une Académie pleine de Dormeurs, à trois semaines du solstice… » Elle n'avait pas fini sa phrase. Elle n'en avait pas eu besoin.
+?flag:apres_invisible :: Tu t'es fait{|e} oublier. Personne ne t'a rien demandé. Personne ne t'a rien reproché. Personne ne s'est souvenu{|e} de toi non plus, et le lendemain, ça avait un goût de cendre.
+?flag:denonce_ecarte :: Le garçon a disparu le lendemain matin. Son lit a été défait, sa malle emportée. Personne ne sait qui l'a dénoncé. Tu le sais, toi. Le soir, en te couchant, tu as regardé son lit vide, et il t'a regardé{|e} aussi.
+?flag:cicatrices_academie :: Le médecin de l'Académie a recousu ce qui pouvait l'être, posé des attelles, refait des pansements. En deux semaines, la douleur s'est retirée. Il reste les cicatrices, nouvelles par-dessus les anciennes, et la façon dont ton corps se souvient, maintenant, avant toi.
+Il reste dix jours avant le solstice, et l'Académie a changé. On ne rit plus dans les couloirs. Les Héritiers et les Dormeurs ordinaires mangent toujours à des tables séparées, mais ils se regardent autrement, comme des gens qui ont vu la même chose. Sur le terrain d'exercice, au bord de l'étang, il y a une tache dans la neige qui ne fond pas, là où la Porte s'est ouverte. Personne ne s'en approche.
+Tout le monde forme des groupes. Tout le monde sait que le Sort ne les déposera pas forcément au même endroit, que le Royaume des Rêves est immense et que la plupart des cohortes ne se retrouveront jamais. Ils le font quand même, parce qu'il faut bien croire en quelque chose.
+---
+?rel:Caster>=10 :: Caster vient te trouver, un soir, à la bibliothèque. Il s'assoit en face de toi, croise les jambes. « Le Château, là-bas, sur sa colline, est tenu par des gens organisés. Si nous arrivons au même endroit, je veux t'avoir avec moi. Et si tu y arrives avant moi, tu sauras qui servir. » Il sourit. « On a besoin de gens qui ne paniquent pas. On l'a vu, à l'étang. »
+?rel:Nephis>=10 :: Nephis ne propose rien. Elle te dit seulement, en passant dans la cour, sans ralentir : « Si tu me trouves là-bas, je ne te chasserai pas. » Venant d'elle, c'est presque une déclaration.
 ?rel:Cassie>=10 :: Cassie te demande, très bas, si tu accepterais de la retrouver là-bas, si c'est possible. Elle ne te demande pas de la protéger. Elle n'en a pas besoin : c'est écrit dans chaque mot qu'elle ne dit pas.
 ?rel:Sunny>=15 :: Sunny ne demande rien. Mais il s'arrange pour être toujours à portée de voix. Chez lui, c'est probablement la même chose.
-* rusé | Rejoindre le cercle de Caster et des Héritiers. -> a2_incident ; aff ambition+2 ; flag cohorte_caster ; rel Caster+15 allié "Tu as rejoint son cercle."
-* audacieux | Te ranger aux côtés de Nephis. -> a2_incident ; aff courage+1 loyaute+2 ; flag cohorte_nephis ; rel Nephis+15 allié "Tu as choisi de la suivre."
-* compatissant | Promettre à Cassie de la retrouver et de veiller sur elle. -> a2_incident ; aff compassion+2 loyaute+1 ; flag cohorte_cassie ; rel Cassie+20 allié "Tu lui as promis de la retrouver."
-* prudent | Faire équipe avec Sunny. Les rejetés survivent mieux ensemble. -> a2_incident ; aff survie+1 loyaute+2 ; flag cohorte_sunny ; rel Sunny+20 allié "Vous avez fait équipe, à votre manière."
-* cruel | Ne t'allier à personne. Les alliés sont des poids. -> a2_incident ; aff survie+2 cruaute+1 ; flag cohorte_seul ; compte solitude+2
+?flag:fosse_pousse :: Sunny ne te parle plus. Son épaule est encore bandée. Quand tu entres dans une pièce, il en sort.
+?flag:ilse_sauvee :: Ilse te suit partout, un peu en retrait, comme un chien perdu. Elle ne te demande rien. Elle te regarde, c'est tout, comme on regarde la seule chose solide dans une pièce qui tangue.
+* rusé | Rejoindre le cercle de Caster et des Héritiers. -> a2_vision ; aff ambition+2 ; flag cohorte_caster ; rel Caster+15 allié "Tu as rejoint son cercle."
+* audacieux | Te ranger aux côtés de Nephis. -> a2_vision ; aff courage+1 loyaute+2 ; flag cohorte_nephis ; rel Nephis+15 allié "Tu as choisi de la suivre."
+* compatissant | Promettre à Cassie de la retrouver et de veiller sur elle. -> a2_vision ; aff compassion+2 loyaute+1 ; flag cohorte_cassie ; rel Cassie+20 allié "Tu lui as promis de la retrouver."
+* prudent | Faire équipe avec Sunny. Les rejetés survivent mieux ensemble. -> a2_vision ; aff survie+1 loyaute+2 ; flag cohorte_sunny ; rel Sunny+20 allié "Vous avez fait équipe, à votre manière." ; bloque flag:fosse_pousse / flag:rit_sunny :: Il ne te tournera plus jamais le dos.
+* cruel | Ne t'allier à personne. Les alliés sont des poids, et les poids coulent. -> a2_vision ; aff survie+2 cruaute+1 ; flag cohorte_seul ; compte solitude+2 ; bloque dtag:seul :: {defaut} : seul{|e}, ton Aspect s'éteint. Tu l'as senti à l'examen. Tu ne peux pas choisir ça.
 
-=== a2_incident
+=== a2_vision
 @lieu aca_bibli
 @journal La vision | Cassie a vu quelque chose à ton sujet.
-Trois jours avant le solstice, Cassie te trouve. Pas par hasard : elle marche droit vers toi à travers la bibliothèque, sans canne, sans hésiter, comme si un fil la tirait.
-« Je dois te dire quelque chose », dit-elle, et sa voix tremble pour la première fois. « Je vois des choses, parfois. Je ne choisis pas lesquelles. »
-« Je t'ai vu{|e} sur une plage noire. Il y avait une tour rouge au-dessus de toi, et une porte en haut de la tour. Et il y avait deux mains. L'une lâchait l'autre. Je ne sais pas laquelle était la tienne. »
-?flag:cohorte_caster :: Le soir même, Caster te prend à part. Il a entendu parler des « visions » de la fille aveugle. Il veut savoir ce qu'elle t'a dit. Exactement.
-* compatissant | Garder sa vision pour toi et la rassurer. -> a2_solstice ; aff compassion+1 loyaute+2 ; rel Cassie+10 ; flag vision_gardee
+Trois jours avant le solstice, Cassie te trouve. Pas par hasard : elle marche droit vers toi à travers la bibliothèque, sans canne, sans hésiter, entre les rayonnages, en évitant une chaise que quelqu'un a laissée en travers, comme si un fil la tirait.
+Elle s'assoit. Ses mains tremblent. Elle les pose à plat sur la table pour qu'elles s'arrêtent.
+« Je dois te dire quelque chose », dit-elle, et sa voix tremble pour la première fois. « Je vois des choses, parfois. Je ne choisis pas lesquelles. Je ne choisis pas quand. Avant l'étang, j'ai vu la neige devenir rouge. Je l'ai dit à une surveillante. Elle m'a envoyée à l'infirmerie. »
+?flag:porte_cassie :: « Et je t'ai vu{|e} venir me chercher », ajoute-t-elle, plus bas. « Avant. Je ne savais pas que c'était toi. Je savais seulement que quelqu'un viendrait. »
+---
+Elle respire. Elle a l'air de quelqu'un qui va sauter d'un toit.
+« Je t'ai vu{|e} sur une plage noire. Il y avait une tour rouge au-dessus de toi, très haute, et une porte en haut de la tour. Il y avait de l'eau qui montait. Et il y avait deux mains. L'une lâchait l'autre. » Elle avale sa salive. « Je ne sais pas laquelle était la tienne. »
+Autour de vous, la bibliothèque continue sa vie : le tampon de l'archiviste, une page qu'on tourne, quelqu'un qui tousse. Personne n'a entendu. Cassie a parlé si bas que tu n'es pas sûr{|e} de l'avoir entendue toi-même.
+?flag:savoir_rivage :: Une plage noire. Une tour rouge. Tu as lu ces mots, recopiés de la main d'un mort, dans un livre de la bibliothèque. Le Rivage Oublié. Le pire endroit possible.
+?flag:cohorte_caster :: Le soir même, Caster te prend à part dans un couloir. Il a entendu parler des « visions » de la fille aveugle. Il veut savoir ce qu'elle t'a dit. Exactement. Il sourit, mais il te tient le bras un peu trop fort.
+?flag:cohorte_seul :: Tu ne lui as rien demandé. Tu n'as fait alliance avec personne. Elle est venue quand même. « Je sais », dit-elle, comme si elle répondait à une question que tu n'as pas posée. « Ça ne change rien à ce que j'ai vu. »
+* compatissant | Garder sa vision pour toi, et la rassurer. -> a2_solstice ; aff compassion+1 loyaute+2 ; rel Cassie+10 ; flag vision_gardee
 * audacieux | En parler à Nephis. Elle doit savoir. -> a2_solstice ; aff loyaute+1 ; rel Nephis+10 ; flag vision_nephis
-* rusé | Tout répéter à Caster. Une information, ça se monnaie. -> a2_solstice ; aff ambition+2 ruse+1 ; rel Caster+15 ; rel Cassie-10 ; flag vision_caster ; si flag:cohorte_caster
-* prudent | Lui demander de te dire si elle te voit mourir. -> a2_solstice ; aff curiosite+2 ; flag vision_detail
+* rusé | Tout répéter à Caster. Une information, ça se monnaie. -> a2_solstice ; aff ambition+2 ruse+1 ; compte trahison+1 ; rel Caster+15 ; rel Cassie-10 ; flag vision_caster ; si flag:cohorte_caster
+* prudent | Lui demander si elle te voit mourir. -> a2_solstice ; aff curiosite+2 ; flag vision_detail
+* rusé | Lui demander ce qu'elle voit d'autre. Sur les autres. Sur elle. -> a2_solstice ; aff curiosite+2 ruse+1 ; flag vision_autres ; rel Cassie+5
 
 === a2_solstice
 @lieu aca_dortoirs
-@effets decouvre aca_dortoirs
 @journal Le solstice | Le Sort emporte les Dormeurs vers le Royaume des Rêves.
+?flag:vision_gardee :: Tu n'as rien dit à personne. Cassie l'a senti. Le lendemain, à la cantine, elle a posé sa main sur la tienne, une seconde, sans un mot.
+?flag:vision_nephis :: Nephis a écouté sans t'interrompre. Puis elle a dit : « Une tour, une porte. C'est une direction. » Elle avait l'air presque reconnaissante. Le soir, elle s'est assise à côté de Cassie à la cantine, pour la première fois.
+?flag:vision_caster :: Tu as tout répété à Caster, mot pour mot. Il a écouté avec attention, a hoché la tête, t'a remercié{|e}. Le lendemain, Cassie ne s'est pas tournée vers toi quand tu es entré{|e} à la cantine. Elle sait. Tu ne sais pas comment, mais elle sait.
 ?flag:vision_detail :: Cassie avait longtemps hésité. « Je ne t'ai pas vu{|e} mourir », avait-elle fini par dire. « Je ne t'ai pas vu{|e} vivre non plus. Je t'ai vu{|e} choisir. »
-La nuit du solstice, l'Académie entière se tait. On a éteint les lumières de bonne heure, comme pour une fête à l'envers.
-Dans le dortoir, chacun fait ses adieux à sa manière.
+?flag:vision_autres :: Cassie s'était tue longtemps. « Je vois Nephis brûler », avait-elle dit enfin. « Pas mourir. Brûler. Et je vois le garçon des Périphéries, Sunny, dans une ombre qui n'est pas la sienne. » Elle avait souri, tristement. « Moi, je ne me vois jamais. Je crois que c'est normal. »
+La veille du solstice, Garrow réunit tout le monde dans l'amphithéâtre. Il monte sur l'estrade, lentement.
+?flag:garrow_bras :: Sa manche gauche est épinglée à son épaule. Il pose le crâne de la Bête Déchue sur le bureau d'une seule main, et le bois gémit, comme le premier jour.
+?!flag:garrow_bras :: Il a encore le bras en écharpe. Il pose le crâne de la Bête Déchue sur le bureau, et le bois gémit, comme le premier jour.
+« Demain, vous dormirez », dit-il. « Et vous ne vous réveillerez pas ici. Je n'ai rien à vous apprendre de plus. J'ai une chose à vous dire. » Il regarde la salle, longtemps, de son œil unique. « Là-bas, quand vous aurez peur, et vous aurez peur, souvenez-vous que la peur n'est pas une raison de s'arrêter. C'est une information. Écoutez-la. Puis marchez quand même. »
+Il descend de l'estrade. Personne n'applaudit. Tout le monde se lève.
+---
+La nuit du solstice, l'Académie entière se tait. On a éteint les lumières de bonne heure, comme pour une fête à l'envers. Dans les couloirs, des surveillants passent avec des lampes, et ils ne disent rien, et ils ne vérifient rien. Ils marchent, c'est tout, comme on fait le tour d'une maison avant un long voyage.
+Dans le dortoir, chacun fait ses adieux à sa manière. Quelqu'un écrit une lettre qu'il ne pourra pas envoyer. Quelqu'un prie. Un garçon range méticuleusement sa malle, plie ses chemises, comme s'il allait les retrouver.
 ?flag:cohorte_nephis :: Nephis passe devant ta porte, s'arrête une seconde, dit « À tout à l'heure », et repart. Ce n'est pas un espoir. C'est un ordre qu'elle se donne à elle-même.
-?flag:cohorte_cassie :: Cassie te tend la main dans le noir. Tu la prends. Elle serre fort, une fois, puis lâche.
+?flag:cohorte_cassie :: Cassie te tend la main dans le noir. Tu la prends. Elle serre fort, une fois, puis lâche. Tu penses aux deux mains de sa vision. Tu chasses la pensée.
 ?flag:cohorte_sunny :: Sunny, dans le lit voisin, fixe le plafond. « Si on se retrouve là-bas », dit-il, « je ne te devrai rien. Et toi non plus. » Un silence. « Mais on se retrouvera. »
 ?flag:cohorte_caster :: Caster passe dans le couloir et te fait un petit signe, élégant, confiant, comme si tout ceci n'était qu'une formalité administrative.
 ?flag:cohorte_seul :: Personne ne vient te voir. C'est ce que tu voulais. Ça ressemble pourtant beaucoup à ce que tu ne voulais pas.
-Tu fermes les yeux. Le sommeil vient tout de suite, cette fois, sans lutte. Et dans le noir, la voix.
-[[Dormeur. Le solstice est venu.]]
-[[Prépare-toi à entrer dans le Royaume des Rêves.]]
-* audacieux | Te laisser emporter. -> a2_fin
+?flag:ilse_sauvee :: Ilse, deux lits plus loin, te chuchote « Bonne nuit », comme si c'était une nuit comme les autres. Puis : « Merci. » Tu ne la reverras peut-être jamais. Elle le sait aussi.
+?flag:ilse_morte :: Le lit d'Ilse, deux lits plus loin, est vide, le matelas roulé. Personne ne l'a pris.
+* prudent | Fermer les yeux, et compter tes respirations comme Adlen l'a appris. -> a2_fin ; aff survie+1 ; flag dort_compte
+* compatissant | Penser à ceux que tu laisses : ceux de chez toi, et ceux de ton Cauchemar. -> a2_fin ; aff loyaute+1 compassion+1 ; flag dort_pense
+* audacieux | Te répéter la phrase de Garrow. La peur est une information. Puis dormir. -> a2_fin ; aff courage+1 ; flag dort_garrow
+* rusé | Te réciter tout ce que tu sais du Royaume des Rêves, une dernière fois. -> a2_fin ; aff curiosite+1 ; flag dort_recite
 
 === a2_fin
 @lieu aca_dortoirs
 @special fin_acte 2
 @suite a3_arrivee
 @journal Le départ | Fin de l'Acte II.
-Le dortoir disparaît. Les lits disparaissent. Les murs, la neige, la ville, le monde. Il ne reste que la chute, longue, silencieuse, et la certitude que ce qui t'attend en bas ne ressemble à rien de ce que tu as appris.
+?flag:dort_compte :: Une. Deux. Trois. À la quarante et unième respiration, le sommeil vient, sans lutte.
+?flag:dort_pense :: Tu penses à eux, un par un, comme on compte. Les visages se brouillent. Le dernier que tu vois avant le noir, tu ne sauras jamais lequel c'était.
+?flag:dort_garrow :: La peur est une information. Tu l'écoutes. Elle dit : tu vas tomber. Tu fermes les yeux quand même.
+?flag:dort_recite :: Le Royaume des Rêves. Les rangs des Créatures. La mer qui monte. Le château sur la colline. Tu t'endors au milieu d'une phrase.
+Et dans le noir, la voix.
+[[Dormeur. Le solstice est venu.]]
+[[Prépare-toi à entrer dans le Royaume des Rêves.]]
+Le dortoir disparaît. Les lits disparaissent. Les murs, la neige, l'Académie, la ville, le monde. Il ne reste que la chute, longue, silencieuse, et la certitude que ce qui t'attend en bas ne ressemble à rien de ce que tu as appris.

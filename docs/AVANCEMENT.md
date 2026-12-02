@@ -6,13 +6,13 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 603 (Prologue, Acte I et les 5 Premiers Cauchemars en version longue ; actes II à VIII encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
+| Scènes écrites | 625 (Prologue, Acte I, les 5 Premiers Cauchemars et l'Acte II en version longue ; actes III à VIII encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
 | Cauchemars | 10 (5 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
 | Fins (définitives) | 15 (dont 5 fins définitives de Premier Cauchemar) | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
 | Défauts | 31 (tous obtenables) | environ 30 |
-| Événements tirés au hasard | 101 (16 réserves) | au moins 150 |
+| Événements tirés au hasard | 108 (16 réserves) | au moins 150 |
 | Longueur d'une partie terminée | médiane 76 scènes (beaucoup de fins précoces), max 158 ; chaque Premier Cauchemar : 27 à 33 scènes avec ses événements | 150 à 250 |
 
 ## Étape 1 : terminée
@@ -105,15 +105,17 @@ Ordre de travail conseillé. Pousser après chaque point.
 
 **Demande de l'utilisateur (2 décembre)** : réécrire jusqu'à l'Acte III inclus, pour avoir au plus vite une version jouable en version longue du Prologue à la fin de l'Acte III. Rien n'est encore commencé pour l'étape 3. L'Acte IV et la suite restent en texte du prototype pour l'instant (ils fonctionnent déjà).
 
-### 3.1 Acte II : l'Académie de l'Éveil (`histoire/acte2_academie.txt`, réserve `histoire/evenements/ev_aca.txt`)
-- [ ] État actuel : 18 scènes du prototype (`a2_reveil` … `a2_fin`) et 5 événements, en texte court.
-- [ ] Objectif : 20 à 25 scènes par partie, événements compris (environ 15 scènes propres et 8 à 10 événements tirés). Réserve portée à 11 ou 12 événements, dont au moins un combat.
-- [ ] Ordre : lire le fichier, garder la trame (l'inspectrice Varga, le transfert, l'arrivée, Sunny, Nephis, Cassie, Caster, le duel contre Rhyse, Garrow, le choix de la cohorte, l'incident, la fin d'acte), puis réécrire en scènes longues, sur plusieurs semaines d'Académie.
-- [ ] À **garder** (lus dans l'Acte III ou plus loin) :
-  - les flags `capa_maitrisee`, `cohorte_cassie`, `cohorte_caster`, `cohorte_nephis`, `cohorte_seul`, `cohorte_sunny`, `savoir_rivage`, `soupcon_sunny`, `promesse_maison` (ev_aca) ;
-  - les relations Sunny, Nephis, Cassie, Caster, Rhyse (seuils lus plus loin : `rel:Sunny>=30`, `rel:Nephis>=30`…).
-- [ ] L'Académie est le premier acte **après** l'Aspect : chaque combat (le duel, les entraînements, l'incident) doit proposer des choix `si famille:…` avec `{capa}`, des blessures, et les marqueurs de Défaut (voir CLAUDE.md, règle 7). C'est aussi le bon endroit pour que le joueur découvre son Défaut en situation (entraînement, examen médical, cours sur les runes…).
-- [ ] Les seuils des `test` du prototype sont devenus trop faciles : à l'arrivée à l'Académie, la médiane des affinités est d'environ 13 en courage, 14 en compassion et 18 en survie (voir `npm run analyse -- affinites a2_reveil`). Régler les seuils avec cet outil.
+### 3.1 Acte II : l'Académie de l'Éveil (`histoire/acte2_academie.txt`, réserve `histoire/evenements/ev_aca.txt`) : terminé
+- [x] Réécrit en version longue sur 4 semaines : 24 scènes par partie (18 du fichier et 6 événements tirés en trois fois), environ 11 700 mots.
+  - Semaine 1 : Varga (5 réponses, dont 3 mensonges marqués `compte mensonge+1`), le convoi, la cour (Rhyse humilie Sunny), la cantine et ses 4 tables, **l'examen de Hesse** où le Défaut se montre pour la première fois (un paragraphe par entrave), avec contrecoup possible (`blessure contrecoup`).
+  - Semaine 2 : les cours de Garrow, chacun avec son épreuve : le duel contre Rhyse (combat, 8 choix dont 4 par famille, abandon marqué `recul`), la Fosse (combat contre un Fouisseur Gris, morsures, mort possible, nom peint sur le mur de l'escalier), les archives (la bande du Dormeur 4471). Puis Nephis la nuit.
+  - Semaine 3 : **la Porte** qui s'ouvre sur le terrain d'exercice (combat contre un Hurleur Gris, Bête Éveillée) : 10 choix (5 par famille, appât, recul), Ilse sauvée ou tuée, Garrow peut perdre un bras, mort possible ; puis les draps blancs, et Varga qui emmène les « écartés » (le mensonge sur le Défaut peut sauver).
+  - Semaine 4 : la cohorte (soins des blessures de l'acte, entraves `seul`), la vision de Cassie, le discours de Garrow et le solstice.
+- [x] Réserve `aca` : 12 événements (vol, lettre, Garrow, radio, Lior, **les douches** (combat), le toit (Pell, mort possible), l'émissaire de Valor, les affaires des morts, Varga qui sait (si on a menti), l'ombre de Sunny, le professeur Iven).
+- [x] Flags gardés : `capa_maitrisee` (examen ou duel), `cohorte_*`, `savoir_rivage`, `soupcon_sunny`, `promesse_maison`. Nouveau, pour l'Acte III : `savoir_chateau`, `ilse_morte` / `ilse_sauvee`, `garrow_bras`.
+- [x] Entraves utilisées : runes, voix, discretion, seul, portes, danger, bluff, souvenirs, froid, et toutes dans l'examen.
+- [x] Seuils réglés avec `npm run analyse -- affinites` ; morts dans l'acte : environ 8 % des parties (Porte 5 %, Fosse 3 %).
+- [x] Lieux ajoutés : `aca_examen`, `aca_fosse`, `aca_terrain`.
 
 ### 3.2 Acte III : le Royaume des Rêves (`histoire/acte3_reves.txt`, réserve `histoire/evenements/ev_cite.txt`)
 - [ ] État actuel : 41 scènes du prototype (`a3_arrivee` … `a3_fin_veilleur`) et 4 événements (réserve `cite`). Les combats ont déjà leurs choix d'Aspect et leurs blessures (passe de l'étape 2), à garder et enrichir.

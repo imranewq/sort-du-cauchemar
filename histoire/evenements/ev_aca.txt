@@ -1,52 +1,222 @@
+# =====================================================================
 # Réserve « aca » : l'Académie de l'Éveil (Acte II)
+# Tirée trois fois, deux événements à chaque fois, entre les semaines.
+# Combat : la nuit des douches (Rhyse et les Lances Rouges).
+# Flag lu plus loin : promesse_maison (Acte IV).
+# =====================================================================
 
 === ev_aca_vol
 @pool aca
 @lieu aca_dortoirs
 @journal Le vol au dortoir | Quelqu'un a volé un Souvenir dans le dortoir.
-Un Souvenir de famille a disparu de la malle d'un Héritier. Une broche ancienne, qui protège du feu. L'Héritier accuse les Dormeurs ordinaires. Les surveillants fouillent tout le monde. Toi, tu sais qui l'a prise : un autre Héritier, son propre cousin, qui l'a cachée dans le lit d'un garçon des Périphéries.
-* audacieux | Dire la vérité devant tout le monde. -> @retour ; aff courage+2 loyaute+1 ; rel Caster-5 "Il n'aime pas qu'on mette les Héritiers dans l'embarras."
-* rusé | Prévenir discrètement le garçon accusé pour qu'il déplace la broche. -> @retour ; aff ruse+2 compassion+1
-* cruel | Faire chanter le cousin. Ton silence a un prix. -> @retour ; aff ambition+2 cruaute+1 ; compte mensonge+1 ; souvenir Broche Ignifuge :: Une broche de famille volée, qui protège un peu du feu.
-* prudent | Te taire. Ce n'est pas ta guerre. -> @retour ; aff survie+1
+Le réveil sonne à quatre heures du matin, une heure trop tôt. Des surveillants allument toutes les lampes du dortoir et vous font lever, en caleçon, pieds nus sur le carrelage glacé, en rang devant les lits.
+Un Souvenir de famille a disparu de la malle d'un Héritier. Une broche ancienne, en argent noirci, qui protège du feu. Elle vaut plus que tout ce que possèdent les quarante Dormeurs de ce dortoir réunis. L'Héritier, un grand garçon aux cheveux huilés, marche le long du rang en dévisageant chacun, et il dit à voix haute que « ces gens-là » volent, que c'est dans leur sang.
+Les surveillants fouillent les malles, puis les matelas. Ils jettent tout par terre.
+---
+Toi, tu sais qui l'a prise. Tu l'as vu hier soir, par la porte entrouverte des sanitaires : un autre Héritier, le propre cousin du volé, glisser quelque chose de brillant sous le matelas d'un garçon des Périphéries, un gamin maigre qui ne parle presque jamais et qui dort le poing serré.
+Les surveillants approchent du lit du gamin. Il ne sait pas. Il regarde ses pieds. Dans trois lits, on soulèvera son matelas. Le cousin, au bout du rang, a les mains derrière le dos et un petit sourire.
+* audacieux | Dire la vérité, devant tout le monde, avant qu'ils soulèvent le matelas. -> @retour ; aff courage+2 loyaute+1 ; compte affront+1 ; flag vol_verite ; rel Caster-5 "Il n'aime pas qu'on mette les Héritiers dans l'embarras."
+* rusé | Bousculer « par accident » le lit du gamin, et faire glisser la broche sous celui du cousin. -> @retour ; aff ruse+2 compassion+1 ; flag vol_retourne ; bloque dtag:discretion :: {defaut} : les surveillants te regarderaient avant que tu aies touché le lit.
+* cruel | Faire chanter le cousin, plus tard. Ton silence a un prix. -> @retour ; aff ambition+2 cruaute+1 ; compte mensonge+1 ; flag vol_chantage ; souvenir Broche Ignifuge :: Une broche de famille volée, en argent noirci, qui protège un peu du feu.
+* prudent | Te taire. Ce n'est pas ta guerre. -> @retour ; aff survie+1 ; flag vol_silence
 
 === ev_aca_lettre
 @pool aca
 @lieu aca_dortoirs
 @journal La lettre | Une lettre est arrivée de chez toi.
-Une lettre arrive, tamponnée par la censure de l'Académie, avec la moitié des lignes noircies.
-?orig:peripherie :: C'est la vieille Nan. Elle a fait écrire la lettre par quelqu'un, parce qu'elle ne sait pas écrire. Elle te dit de manger. C'est tout. C'est assez.
-?orig:ville :: C'est ta mère. Elle a écrit trois pages. Il en reste une demi. Elle termine par « ton père dit qu'il est fier, même s'il ne le dira pas ».
-?orig:orphelinat :: C'est Tomas, avec une écriture d'enfant. Il te raconte que Dax ne fait plus la loi. Il ne dit pas pourquoi. Tu devines que c'est un peu grâce à toi.
-?orig:vassal :: C'est ton père. Il te rappelle, très poliment, que le Clan attend beaucoup de toi. Il n'écrit pas qu'il t'aime. Il ne l'a jamais écrit.
-* compatissant | Répondre longuement, en racontant tout ce que la censure laissera passer. -> @retour ; aff loyaute+2 compassion+1 ; flag promesse_maison
-* prudent | Garder la lettre contre toi la nuit, sans répondre. -> @retour ; aff survie+1 loyaute+1
-* rusé | Répondre avec un code, pour savoir si la censure lit vraiment tout. -> @retour ; aff ruse+1 curiosite+2
+Le courrier arrive le jeudi, dans un sac de toile que le surveillant vide sur une table du hall. Des enveloppes ouvertes, refermées avec un ruban adhésif marqué « Contrôlé ». Tu ne t'attendais à rien. Il y a ton nom.
+La lettre est tamponnée par la censure de l'Académie, avec la moitié des lignes noircies au feutre, si épais que le papier a gondolé. On a laissé les mots sans importance. On a enlevé les autres. Il faut lire entre les bandes noires, comme on écoute quelqu'un parler à travers un mur.
+?orig:peripherie :: C'est la vieille Nan. Elle a fait écrire la lettre par quelqu'un, parce qu'elle ne sait pas écrire : l'écriture est celle d'un enfant appliqué. Elle te dit de manger. Elle te dit qu'elle garde un bol pour toi, le dernier de la marmite, celui avec le plus de morceaux. C'est tout. C'est assez.
+?orig:ville :: C'est ta mère. Elle a écrit trois pages. Il en reste une demi. On devine sous le noir des questions, beaucoup de questions. Elle termine par une phrase que la censure a laissée : « Ton père dit qu'il est fier, même s'il ne le dira pas. »
+?orig:orphelinat :: C'est Tomas, avec une écriture d'enfant qui penche et des fautes partout. Il te raconte que Dax ne fait plus la loi au dortoir. Il ne dit pas pourquoi. Tu devines que c'est un peu grâce à toi, ou à cause de ton départ. Il a dessiné, en bas, un bonhomme avec une épée.
+?orig:vassal :: C'est ton père. Une page, dactylographiée, que la censure n'a presque pas touchée. Il te rappelle, très poliment, que le Clan attend beaucoup de toi, et que ton nom est sur la liste des Héritiers à surveiller. Il n'écrit pas qu'il t'aime. Il ne l'a jamais écrit. En bas, d'une autre écriture, celle de ta mère, deux mots que personne n'a noircis : « Reviens. Vraiment. »
+Tu as le droit de répondre. Une page. Elle sera lue, elle aussi.
+* compatissant | Répondre longuement, en racontant tout ce que la censure laissera passer. Promettre de revenir. -> @retour ; aff loyaute+2 compassion+1 ; flag promesse_maison
+* prudent | Garder la lettre contre toi la nuit, sans répondre. -> @retour ; aff survie+1 loyaute+1 ; flag lettre_gardee
+* rusé | Répondre avec un code, pour savoir si la censure lit vraiment tout. -> @retour ; aff ruse+1 curiosite+2 ; flag lettre_code
 
 === ev_aca_garrow
 @pool aca
 @lieu aca_arene
 @journal La leçon de Garrow | L'instructeur borgne t'a gardé{|e} après le cours.
-Garrow te retient après le cours, le seul œil plissé. « Tu sais pourquoi je n'ai qu'un œil ? Parce que j'ai regardé là où il ne fallait pas, une fois, dans le Royaume des Rêves. Je ne te dirai pas quoi. » Il te tend une dague d'entraînement. « Je vais t'apprendre un seul geste. Un seul. Celui qui m'a sauvé la vie. »
-* audacieux | Accepter et t'entraîner jusqu'à l'épuisement. -> @retour ; aff courage+2 ; rel Garrow+15 allié "L'instructeur borgne. Il t'a appris le geste qui lui a sauvé la vie." ; flag geste_garrow
-* rusé | Lui demander plutôt ce qu'il a vu, ce jour-là. -> @retour ; aff curiosite+2 ; rel Garrow+5 "Il n'a pas répondu à ta question sur son œil."
-* prudent | Remercier, et demander pourquoi toi. -> @retour ; aff loyaute+1 ; rel Garrow+10 allié "Il te trouve « assez têtu pour survivre »."
+?!flag:garrow_bras :: Garrow te retient après le cours, le seul œil plissé. La salle d'armes est vide. Il fait tourner une dague d'entraînement entre ses doigts épais, distraitement, comme d'autres font tourner un crayon.
+?flag:garrow_bras :: Garrow te retient après le cours. Il est revenu de l'infirmerie trop tôt, le visage gris, la manche gauche épinglée. Il fait tourner une dague d'entraînement entre les doigts de sa main droite, lentement, comme quelqu'un qui réapprend.
+« Tu sais pourquoi je n'ai qu'un œil ? » demande-t-il. « Parce que j'ai regardé là où il ne fallait pas, une fois, dans le Royaume des Rêves. Je ne te dirai pas quoi. Ce n'est pas un secret. C'est que si je te le disais, tu irais voir. »
+Il te tend la dague, manche en avant.
+« Je vais t'apprendre un seul geste. Un seul. Celui qui m'a sauvé la vie, la première nuit. Il n'est pas beau. Il n'est pas noble. On ne l'enseigne pas aux Héritiers, parce que leurs pères trouveraient ça indigne. » Il a un petit sourire. « Leurs pères sont morts dans leur lit. Moi, je suis là. »
+---
+Le geste, c'est un coup bas, de bas en haut, sous les côtes, au moment où l'autre lève les bras. Il te le fait répéter cent fois. Deux cents. Jusqu'à ce que tes poignets brûlent. « Encore. Encore. Moins beau. Plus vite. »
+* audacieux | Accepter, et t'entraîner jusqu'à l'épuisement. -> @retour ; aff courage+2 ; rel Garrow+15 allié "L'instructeur borgne. Il t'a appris le geste qui lui a sauvé la vie." ; flag geste_garrow
+* rusé | Lui demander plutôt ce qu'il a vu, ce jour-là. -> @retour ; aff curiosite+2 ; rel Garrow+5 "Il n'a pas répondu à ta question sur son œil." ; flag garrow_vu
+* prudent | Remercier, et demander pourquoi toi. -> @retour ; aff loyaute+1 ; rel Garrow+10 allié "Il te trouve « assez têtu pour survivre »." ; flag garrow_pourquoi
 
 === ev_aca_radio
 @pool aca
 @lieu aca_cour
 @journal La radio clandestine | Des Dormeurs écoutent en secret les nouvelles du monde.
-La nuit, dans un local de chauffage, une dizaine de Dormeurs se rassemblent autour d'une radio bricolée pour écouter les nouvelles interdites : les Portes, les Clans, les Éveillés qui ne reviennent pas. Le garçon qui a bricolé la radio te demande de faire le guet.
+La nuit, dans le local de la chaufferie, derrière les chaudières qui grondent comme des bêtes endormies, une dizaine de Dormeurs se rassemblent autour d'une radio bricolée. Un boîtier de récupération, des fils dénudés, une antenne faite d'un cintre déplié et passée par un soupirail.
+Elle capte ce que l'Académie ne vous dit pas. Les bulletins de l'armée. Les Portes qui s'ouvrent dans le Sud, des villes entières évacuées. Les Clans qui se disputent les Éveillés revenus. Et une émission pirate, la nuit, où une voix de femme lit lentement des listes de noms : les Dormeurs de l'an dernier qui ne se sont jamais réveillés.
+---
+Le garçon qui a bricolé la radio s'appelle Teo. Il a quinze ans, des lunettes rafistolées avec du fil de fer, et les doigts brûlés par le fer à souder. Il te demande de faire le guet, dans le couloir, pendant l'émission. « Si on se fait prendre, c'est le cachot jusqu'au solstice. Et on confisque la radio. Le cachot, je m'en fiche. »
+Dans le local, quelqu'un monte le volume. La voix de femme commence sa liste. Quelqu'un, dans le cercle, a les poings serrés sur les genoux, et attend un nom.
 * compatissant | Faire le guet. Ils ont le droit de savoir. -> @retour ; aff loyaute+1 compassion+1 ; flag radio
-* rusé | Écouter avec eux et retenir tout ce qui concerne le Rivage Oublié. -> @retour ; aff curiosite+2 ; flag savoir_rivage
-* cruel | Les dénoncer aux surveillants contre une faveur. -> @retour ; aff ambition+2 cruaute+2 ; compte mensonge+1
-* prudent | Refuser. Si on les attrape, tu ne veux pas être là. -> @retour ; aff survie+2
+* rusé | Écouter avec eux, et retenir tout ce qui concerne le Rivage Oublié et la tour rouge. -> @retour ; aff curiosite+2 ; flag savoir_rivage ; flag radio_rivage
+* cruel | Les dénoncer aux surveillants contre une faveur. -> @retour ; aff ambition+2 cruaute+2 ; compte trahison+1 ; flag radio_denonce
+* prudent | Refuser. Si on les attrape, tu ne veux pas être là. -> @retour ; aff survie+2 ; flag radio_refus
 
 === ev_aca_heritier
 @pool aca
 @lieu aca_cour
 @journal L'Héritier qui doute | Un Héritier t'a avoué sa peur.
-Un soir, un Héritier que tu connais à peine, un grand garçon aux manières parfaites, s'assoit à côté de toi dans la cour enneigée. Sans prévenir, il te dit qu'il a peur. Que son Clan attend de lui qu'il revienne avec gloire. Qu'il ne sait même pas tenir une épée sans trembler quand personne ne le regarde.
-* compatissant | Lui dire que tout le monde a peur, Héritiers compris. -> @retour ; aff compassion+2 ; rel Lior+15 allié "Un Héritier qui t'a avoué sa peur."
-* rusé | Retenir tout ce qu'il dit. Un Héritier qui doute, c'est une information précieuse. -> @retour ; aff ruse+2 ambition+1
-* audacieux | Lui proposer de t'entraîner avec lui, en secret. -> @retour ; aff courage+1 loyaute+1 ; rel Lior+10 allié "Vous vous êtes entraînés en secret."
+Un soir, un Héritier que tu connais à peine s'assoit à côté de toi sur un banc de la cour enneigée. Un grand garçon aux manières parfaites, au manteau de laine fine, qui porte à la ceinture le Souvenir de sa famille, une épée courte au fourreau gravé. Il s'appelle Lior, du Clan des Saules. Tu l'as vu à la table de Caster, toujours un peu en retrait, riant toujours une seconde après les autres.
+Il ne dit rien pendant un long moment. Il regarde la neige.
+Puis, sans prévenir, il te dit qu'il a peur. Que son Clan attend de lui qu'il revienne avec gloire, comme son grand-père, comme son père. Que sa mère a déjà fait broder ses armoiries sur un manteau d'Éveillé. Qu'il ne sait même pas tenir cette épée sans trembler quand personne ne le regarde.
+---
+« Les Dormeurs ordinaires, vous avez de la chance », dit-il. « Personne n'attend rien de vous. Si vous mourez, c'est normal. Si je meurs, c'est une honte. » Il rit, d'un rire qui se casse. « Pardon. C'est une chose horrible à dire. »
+Il sort l'épée du fourreau, à moitié. La lame est belle, ancienne, gravée de runes. Sa main tremble.
+« Tu ne le diras à personne ? »
+* compatissant | Lui dire que tout le monde a peur, Héritiers compris, et que ce n'est pas une honte. -> @retour ; aff compassion+2 ; rel Lior+15 allié "Un Héritier du Clan des Saules qui t'a avoué sa peur." ; flag lior_rassure
+* rusé | Le rassurer, et retenir tout ce qu'il dit. Un Héritier qui doute, c'est une information. -> @retour ; aff ruse+2 ambition+1 ; flag lior_info ; rel Lior+5
+* audacieux | Lui proposer de t'entraîner avec lui, en secret, la nuit. -> @retour ; aff courage+1 loyaute+1 ; rel Lior+10 allié "Vous vous êtes entraînés en secret." ; flag lior_entraine
+* cruel | Lui dire qu'il a raison d'avoir peur. -> @retour ; aff cruaute+2 ; compte cruaute+1 ; rel Lior-15 ennemi "Un Héritier à qui tu as dit qu'il avait raison d'avoir peur." ; flag lior_brise
+
+=== ev_aca_douches
+@pool aca
+@lieu aca_dortoirs
+@combat
+@journal Les douches | Les Lances Rouges sont venues la nuit.
+?rel:Rhyse<=-10 :: Tu aurais dû t'y attendre. Rhyse n'oublie pas.
+Il est deux heures du matin. Tu es descendu{|e} aux douches parce que tu n'arrivais pas à dormir, et que l'eau chaude, à cette heure, est la seule chose de l'Académie qui ressemble à un luxe. Le carrelage est fendu, les pommeaux crachent, la vapeur monte jusqu'aux néons qui grésillent.
+La porte s'ouvre. Ils sont quatre. Des Héritiers des Lances Rouges, en survêtement, avec des serviettes nouées autour des poings. Le dernier ferme la porte derrière lui et s'adosse contre.
+?rel:Rhyse<=-10 :: Rhyse est devant. Il sourit. « Pas de Garrow, ici. Pas de stop. »
+?!rel:Rhyse<=-10 :: Tu ne les connais pas bien. Des amis de Rhyse. Le plus grand sourit. « Rien de personnel. C'est la tradition. Chaque année, on rappelle aux Dormeurs où est leur place. »
+---
+Ils se déploient en arc de cercle. Le carrelage est glissant. La vapeur te brouille la vue. Tu n'as rien sur toi, pas d'arme, pas de chaussures. Le plus proche fait tourner sa serviette nouée, lestée d'un savon, et elle siffle dans l'air humide.
+Ils ne veulent pas te tuer. Pas vraiment. Ils veulent que tu restes au lit une semaine, et que tout le dortoir le sache.
+?blessure:nombre>=1 :: Tes blessures se réveillent dans la chaleur humide. Ils les ont vues. Ils sourient plus.
+* audacieux | Foncer sur le plus grand avant qu'ils referment le cercle. -> @retour ; aff courage+2 ; compte affront+1 ; flag douches_fonce ; blessure nez_casse Nez cassé :: Un coup de serviette lestée en plein visage. Le nez a craqué, et tu respires mal par la bouche. ; rel Rhyse-5
+* audacieux | Les frapper avec {capa}. Ici, personne ne viendra arrêter le combat. -> @retour ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag douches_capa_force ; rel Rhyse-10 ennemi "Un Héritier des Lances Rouges. Il ne te pardonnera pas les douches."
+* rusé | Disparaître dans la vapeur avec {capa}, et les laisser se frapper entre eux. -> @retour ; aff ruse+2 ; si famille:ombre / famille:mouvement / famille:esprit ; flag douches_capa_ombre
+* prudent | Voir venir chaque coup avec {capa}, et tenir jusqu'à ce qu'un surveillant entende. -> @retour ; aff survie+1 curiosite+1 ; si famille:perception / famille:garde / famille:soin ; flag douches_capa_tenu
+* rusé | Leur parler. Leur dire, d'une voix calme, ce que Garrow fera quand il saura qui c'était. -> @retour ; aff ruse+2 ; si famille:parole / aff:ruse>=13 ; flag douches_parole ; bloque dtag:bluff :: {defaut} : ton visage montrerait que tu bluffes.
+* prudent | Te rouler en boule contre le mur, et encaisser. -> @retour ; aff survie+2 ; compte recul+1 ; flag douches_encaisse ; blessure cotes_douches Côtes fêlées :: Des coups de pied dans les côtes, par terre, sur le carrelage. Chaque respiration profonde fait mal.
+* cruel | Attraper le premier et lui écraser la tête contre le carrelage, jusqu'à ce que les autres reculent. -> @retour ; aff cruaute+3 courage+1 ; compte cruaute+1 ; flag douches_cruel ; rel Rhyse-20 ennemi "Un Héritier des Lances Rouges. Tu as envoyé un des siens à l'infirmerie pour un mois."
+
+=== ev_aca_toit
+@pool aca
+@lieu aca_dortoirs
+@journal Le toit | Un Dormeur voulait sauter.
+La fenêtre du couloir du troisième étage est ouverte, en pleine nuit, et l'air glacé entre par vagues. Dehors, sur la corniche, quelqu'un est assis, les jambes dans le vide, au-dessus de la cour, à quinze mètres du sol.
+C'est un garçon de ton dortoir. Pell. Un petit roux, discret, qui a eu un Aspect que tout le monde trouve inutile, et un Défaut que personne ne connaît. Il a les mains posées à plat sur la pierre gelée. Il ne tremble pas. Il regarde la cour.
+« Ne crie pas », dit-il sans se retourner. « Si tu cries, je saute tout de suite. »
+---
+Il parle doucement, presque gentiment, comme quelqu'un qui a déjà tout réglé. Il dit que là-bas, dans le Royaume des Rêves, il va mourir de toute façon. Qu'il le sait. Qu'il l'a vu dans les yeux de Garrow, à l'examen. Qu'il préfère choisir l'endroit. « Ici, au moins, on m'enterrera. Là-bas, je serai mangé par quelque chose qui n'a même pas de nom. »
+Il dit que sa sœur l'attend, chez lui. Qu'il ne veut pas qu'elle reçoive une lettre avec des lignes noires. Qu'une chute, c'est plus simple à expliquer.
+La neige tombe entre vous deux. Tu es à trois mètres de lui. La corniche est étroite et couverte de givre.
+* compatissant | T'asseoir sur le rebord, à côté de lui, et lui parler de sa sœur. Longtemps. -> @retour ; aff compassion+2 ; flag toit_parle ; test aff:compassion>=22 / aff:loyaute>=13 sinon ev_aca_toit_chute ; flag pell_sauve ; rel Pell+15 allié "Un garçon de ton dortoir. Tu l'as fait descendre du toit."
+* audacieux | Te jeter sur lui et le tirer à l'intérieur avant qu'il comprenne. -> @retour ; aff courage+2 ; flag toit_saisi ; test aff:courage>=20 / aff:survie>=27 sinon ev_aca_toit_chute ; flag pell_sauve ; rel Pell+5 "Un garçon de ton dortoir. Tu l'as arraché au toit. Il ne t'a pas remercié{|e}."
+* prudent | Reculer sans bruit, et courir chercher un surveillant. -> @retour ; aff survie+1 loyaute+1 ; flag toit_surveillant
+* cruel | Lui dire qu'il a raison. Que là-bas, il ne tiendrait pas une nuit. -> ev_aca_toit_chute ; aff cruaute+3 ; compte cruaute+1 ; flag toit_cruel
+
+=== ev_aca_toit_chute
+@lieu aca_cour
+@journal Pell | Pell est tombé.
+?flag:toit_parle :: Tu parles. Il écoute. Tu crois qu'il écoute. Il sourit même, une fois, quand tu lui demandes le nom de sa sœur. « Mina », dit-il. Puis il dit : « Merci. Vraiment. » Et il se laisse glisser.
+?flag:toit_saisi :: Tu te jettes. Ta main se referme sur sa manche. Le givre de la corniche part sous tes genoux. Pendant une seconde, vous êtes tous les deux au bord, et tu tiens, tu tiens. Puis la manche se déchire.
+?flag:toit_cruel :: Il tourne la tête vers toi, enfin. Il a l'air surpris. Pas blessé : surpris, comme quelqu'un qui croyait être le seul à le penser. « Oui », dit-il. « C'est ce que je me disais. » Et il se penche en avant.
+Il ne crie pas. On n'entend presque rien : un bruit mat, en bas, dans la neige de la cour.
+---
+Les lumières s'allument. Des surveillants courent. Quelqu'un hurle dans le dortoir. Tu restes à la fenêtre, les mains sur le rebord gelé, à regarder la petite forme sombre dans la neige, les bras écartés, qui ne bouge plus.
+Le lendemain, son nom est lu au réfectoire, avant le repas, d'une voix neutre. « Accident. » Sa malle est emportée avant midi. Personne ne parle de lui. Tu sais qu'une lettre partira chez une fille qui s'appelle peut-être Mina, et qu'on n'y noircira rien, parce qu'il n'y aura rien à noircir.
+?flag:toit_saisi :: Tu gardes le morceau de manche déchirée dans ta main toute la nuit, sans t'en rendre compte. Le matin, tes doigts sont encore crispés dessus.
+* prudent | Continuer. Il le faut. -> @retour ; aff survie+1 ; flag pell_mort ; compte peur+1
+* compatissant | Écrire toi-même à sa sœur. Une vraie lettre. -> @retour ; aff compassion+2 loyaute+1 ; flag pell_mort ; flag lettre_mina
+
+=== ev_aca_clan
+@pool aca
+@lieu academie
+@journal L'émissaire | Un Clan a voulu t'acheter.
+Un après-midi, un surveillant vient te chercher pendant le cours et t'emmène, sans explication, dans un petit salon de l'aile administrative que tu n'avais jamais vu. Des fauteuils de cuir, un tapis, un feu dans la cheminée, une théière en porcelaine. Il fait chaud. Ça sent le bois ciré et l'argent.
+Un homme t'attend. La cinquantaine, la barbe taillée, un costume sombre très simple qui coûte certainement plus cher que tout l'étage du dortoir. À son revers, un petit insigne : une épée dressée dans un cercle. Le Clan Valor. Un des Grands Clans.
+?flag:aspect_gonfle :: « On a lu votre dossier », dit-il en souriant. « Remarquable. Si la moitié est vraie, c'est déjà beaucoup. »
+?nature:rare / nature:divin :: « On a lu votre dossier », dit-il. « La nature de votre Aspect nous intéresse. Beaucoup. »
+?!flag:aspect_gonfle & nature:ordinaire :: « On a lu votre dossier », dit-il. « Et on a parlé à vos instructeurs. Vous avez des qualités qui ne se mesurent pas sur un mannequin d'acier. »
+---
+Il te sert du thé. Il parle doucement. Il dit que le Clan Valor a des yeux et des mains dans le Royaume des Rêves, que la plupart des Dormeurs meurent seuls, mais que certains ont des amis là-bas, qui les attendent. Il ne promet rien de précis. Il dit « nous pourrions ». Il dit « il arrive que ».
+Puis il pose sur la table, entre les tasses, un petit objet enveloppé de velours. Un anneau de fer noir, tout simple.
+« Un Souvenir. Il ne vous suivra pas là-bas, bien sûr, rien ne vous suit. Mais il porte notre marque. Si vous revenez, et si vous le portez, on saura que vous êtes à nous. Il suffit de signer ici. »
+Il pousse une feuille vers toi. Un contrat d'une page, en petits caractères. Un serment de service.
+* rusé | Signer. Un ami puissant vaut mieux que la liberté d'un mort. -> @retour ; aff ambition+2 survie+1 ; flag contrat_valor ; souvenir Anneau de Valor :: Un anneau de fer noir, marqué de l'épée dressée. Il dit à qui tu appartiens.
+* audacieux | Lui demander combien des Dormeurs qui ont signé sont revenus. -> @retour ; aff courage+1 curiosite+2 ; flag valor_question
+* prudent | Refuser poliment. Ne rien signer avant d'avoir survécu. -> @retour ; aff survie+1 loyaute+1 ; flag valor_refuse
+* cruel | Signer d'un faux nom, et garder l'anneau. -> @retour ; aff ruse+2 cruaute+1 ; compte mensonge+1 ; flag valor_faux ; souvenir Anneau de Valor :: Un anneau de fer noir, marqué de l'épée dressée. Tu l'as obtenu en signant d'un faux nom.
+
+=== ev_aca_souvenirs
+@pool aca
+@lieu aca_dortoirs
+@journal Les affaires des morts | Un surveillant vend ce que les morts ont laissé.
+Il y a un trafic, à l'Académie, dont tout le monde parle et que personne ne nomme. Un surveillant du sous-sol, un homme gras au sourire mou qu'on appelle Bouc, garde dans un placard les affaires des Dormeurs qui ne se sont pas réveillés l'année dernière. Celles que les familles n'ont pas réclamées. Il les vend, la nuit, contre de l'argent, des rations, des faveurs.
+Un soir, il te fait signe dans l'escalier. « J'ai des choses pour toi. Des choses qui servent. »
+---
+Le placard sent la naphtaline et la sueur ancienne. Des malles, des sacs, des chaussures alignées par paires. Sur une étagère, des objets étiquetés avec des numéros de Dormeur. Une montre. Un couteau suisse. Un carnet rempli d'une écriture serrée. Et, dans une boîte à chaussures, quelques Souvenirs ternes, de ceux qu'on gagne aux Cauchemars et qui reviennent avec le corps quand l'âme ne revient pas.
+Bouc t'en montre un : un petit bouclier de bois et de cuir, de la taille d'une assiette, avec une étiquette : « D. 3907 ». « Il a servi », dit-il. « Pas assez. »
+Le carnet, à côté, porte le même numéro. La première page dit : « Pour ma sœur, si je ne reviens pas. »
+* rusé | Acheter le bouclier. Ce que les morts n'utilisent plus, les vivants le peuvent. -> @retour ; aff ruse+1 survie+2 ; flag achat_mort ; souvenir Bouclier du 3907 :: Un petit bouclier de bois et de cuir, rond comme une assiette. Il a appartenu à un Dormeur mort. ; bloque dtag:souvenirs :: {defaut} : le Souvenir se fendrait dans ta main avant que tu le payes.
+* compatissant | Acheter le carnet, et chercher la sœur du Dormeur 3907. -> @retour ; aff compassion+2 loyaute+1 ; flag carnet_3907
+* audacieux | Menacer Bouc de tout raconter à Garrow, s'il ne rend pas ces affaires aux familles. -> @retour ; aff courage+2 loyaute+1 ; compte affront+1 ; flag bouc_menace
+* prudent | Partir sans rien acheter. Ce placard porte malheur. -> @retour ; aff survie+1 ; flag bouc_refus
+
+=== ev_aca_varga
+@pool aca
+@condpool flag:defaut_cache / flag:aspect_cache / flag:aspect_gonfle
+@lieu aca_examen
+@journal Le café de Varga | L'inspectrice sait que tu as menti.
+Varga t'attend dans le couloir de l'aile médicale, adossée au mur, un gobelet de café à la main, comme si elle t'attendait depuis des heures et que ça ne la dérangeait pas. Elle te fait signe de la suivre. Un petit bureau sans fenêtre, une table, deux chaises. Le même genre de pièce que la première fois.
+Elle s'assoit, boit, grimace. Elle pose sa tablette sur la table, écran vers toi. Ton dossier.
+« Les capteurs du Centre enregistrent l'activité de l'âme pendant le Premier Cauchemar », dit-elle. « Tout le monde l'ignore, parce que personne ne lit la notice. Et l'examen de Hesse mesure le reste. » Elle tapote l'écran. « Votre déclaration et vos mesures ne racontent pas la même histoire. »
+---
+?flag:defaut_cache :: « Votre Défaut », dit-elle. « Celui que vous m'avez donné est inoffensif. Celui que Hesse a vu ne l'est pas. »
+?flag:aspect_cache :: « Votre Aspect », dit-elle. « Vous l'avez déclaré modeste. Les capteurs ont saturé. »
+?flag:aspect_gonfle :: « Votre Aspect », dit-elle. « Vous l'avez décrit comme une merveille. Les Clans l'ont lu. Ils vont vous tester, et ils vont voir la différence. Ils n'aiment pas qu'on leur mente. Moi non plus, mais moi, je suis payée pour le supporter. »
+Elle boit une gorgée. Elle ne te menace pas. C'est ce qui rend la chose effrayante.
+« Je peux corriger le dossier. Je peux aussi ne pas le corriger. Je voudrais savoir pourquoi je ferais l'un ou l'autre. »
+* prudent | Lui dire la vérité, maintenant. Toute la vérité. -> @retour ; aff loyaute+2 ; flag varga_verite ; rel Varga+15 allié "L'inspectrice. Elle a corrigé ton dossier, et elle n'a rien dit à personne."
+* rusé | Maintenir ta version, sans ciller. Les capteurs se trompent. -> @retour ; aff ruse+2 ; compte mensonge+1 ; flag varga_mensonge ; rel Varga-5 "Elle sait que tu lui as menti deux fois."
+* audacieux | Lui demander ce qu'elle veut en échange. Tout le monde veut quelque chose. -> @retour ; aff ambition+1 courage+1 ; flag varga_marche ; rel Varga+5 "Elle t'a demandé une seule chose : revenir vivant{|e}, et venir lui raconter."
+* compatissant | Lui demander pourquoi elle ne t'a pas dénoncé{|e} plus tôt. -> @retour ; aff compassion+1 curiosite+1 ; flag varga_pourquoi ; rel Varga+10 "Elle a eu un fils, Dormeur. Elle ne t'a pas dit le reste."
+
+=== ev_aca_ombre
+@pool aca
+@condpool rel:Sunny>=10
+@lieu aca_dortoirs
+@journal L'ombre de Sunny | Tu as vu quelque chose d'étrange, la nuit.
+Tu te réveilles sans savoir pourquoi, au milieu de la nuit. Le dortoir dort. Le poêle s'est éteint. Par la fenêtre grillagée, la lumière d'un projecteur de l'enceinte passe et repasse, lente, et à chaque passage les ombres des lits glissent sur le mur comme des aiguilles d'horloge.
+Sunny est assis sur son lit, dos au mur, les genoux remontés. Il ne dort pas. Il regarde le sol devant lui, avec une concentration de joueur d'échecs.
+Le projecteur passe. Les ombres des lits glissent sur le mur, toutes dans le même sens.
+Sauf la sienne.
+---
+L'ombre de Sunny ne suit pas la lumière. Elle reste là où elle est, sur le sol, devant lui. Puis elle bouge. Pas comme une ombre : comme quelque chose qui aurait une volonté. Elle s'étire, lentement, vers la porte du dortoir, se faufile sous le battant, et disparaît dans le couloir.
+Sunny n'a pas bougé. Il a fermé les yeux.
+Une minute passe. Deux. Puis l'ombre revient, glisse sur le sol, et se recolle à ses pieds, comme un chien qui rentre. Sunny rouvre les yeux. Il tourne la tête. Il te voit. Vous vous regardez, dans le noir, à quatre lits de distance.
+Il ne dit rien. Son visage ne dit rien. Mais ses mains, sur ses genoux, se sont serrées jusqu'à blanchir.
+* prudent | Fermer les yeux, et te rendormir. Tu n'as rien vu. Il le saura. -> @retour ; aff loyaute+2 ; rel Sunny+15 "Tu as vu ce que faisait son ombre, et tu t'es rendormi{|e}." ; flag ombre_taire
+* rusé | Le lendemain, lui demander, très bas, où était allée son ombre. -> @retour ; aff curiosite+2 ruse+1 ; flag soupcon_sunny ; flag ombre_question ; rel Sunny-5 "Tu lui as posé une question sur son ombre."
+* compatissant | Lui faire un petit signe de tête, dans le noir. Juste pour dire : je ne dirai rien. -> @retour ; aff compassion+1 loyaute+1 ; rel Sunny+10 "Un signe de tête, dans le noir. Il s'en souvient." ; flag ombre_signe ; flag soupcon_sunny
+* cruel | En parler à un surveillant. Ce qu'il est, l'Académie a le droit de le savoir. -> @retour ; aff cruaute+1 ambition+1 ; compte trahison+1 ; flag ombre_denonce ; rel Sunny-30 ennemi "Tu as parlé de son ombre à un surveillant."
+
+=== ev_aca_fils
+@pool aca
+@lieu aca_bibli
+@journal Le professeur qui tousse | Le professeur des archives t'a parlé de son Cauchemar.
+Le professeur des archives, l'Éveillé maigre qui tousse dans son mouchoir, te trouve un soir dans la salle de lecture, seul{|e}, après la fermeture. Il ne te chasse pas. Il s'assoit en face de toi avec une bouilloire, deux tasses ébréchées, et un sachet de tisane qui sent la menthe et la poussière.
+Il s'appelle Iven. Il a trente ans. Il en paraît soixante. Il dit qu'il est revenu du Royaume des Rêves il y a huit ans, avec un Aspect et des poumons qui ne guérissent pas. Il ne dit pas ce qu'il a respiré là-bas.
+« Tu veux un conseil ? Le seul que je donne ? »
+Il te verse une tasse.
+---
+« Là-bas, tu vas rencontrer des gens. Des Dormeurs comme toi. Tu vas les aimer, certains. Tu vas te battre pour eux. » Il tousse longtemps. Le mouchoir revient taché. « Et un jour, il faudra choisir entre eux et toi. Pas une fois. Tous les jours. Ce n'est pas une question de courage. C'est une question de comptabilité. »
+Il regarde sa tasse.
+« Moi, j'ai choisi moi. À chaque fois. C'est pour ça que je suis là. » Il sourit. « Je ne te dis pas de faire pareil. Je te dis de savoir, avant, ce que tu choisiras. Parce que le jour où il faudra choisir, tu n'auras pas le temps de réfléchir. »
+* compatissant | Lui demander leurs noms, à ceux qu'il n'a pas choisis. -> @retour ; aff compassion+2 ; flag iven_noms ; rel Iven+10 allié "Le professeur des archives. Il t'a dit trois noms, et il a pleuré."
+* prudent | Lui dire que tu choisiras de vivre, toi aussi. -> @retour ; aff survie+2 ; flag iven_vivre
+* audacieux | Lui dire que tu choisiras les autres. Toujours. -> @retour ; aff loyaute+2 courage+1 ; flag iven_autres
+* rusé | Lui demander ce qu'il sait du Château sur la colline, celui des enregistrements. -> @retour ; aff curiosite+2 ; flag savoir_chateau ; flag iven_chateau
