@@ -58,7 +58,7 @@ Le geste, c'est un coup bas, de bas en haut, sous les côtes, au moment où l'au
 * rusé | Lui demander plutôt ce qu'il a vu, ce jour-là. -> @retour ; aff curiosite+2 ; rel Garrow+5 "Il n'a pas répondu à ta question sur son œil." ; flag garrow_vu
 + Garrow te regarde longtemps de son œil unique. « Quelque chose qui m'a regardé en retour », dit-il enfin. Puis il range la dague, et la leçon est finie. Il ne te la proposera plus.
 * prudent | Remercier, et demander pourquoi toi. -> @retour ; aff loyaute+1 ; rel Garrow+10 allié "Il te trouve « assez têtu pour survivre »." ; flag garrow_pourquoi
-+ « Parce que tu es assez têtu{|e} pour survivre », dit Garrow. « Et pas assez malin{|e} pour le savoir. » Il te tend la dague. Tu ne sais pas si c'est un compliment. Avec lui, c'est souvent les deux.
++ « Parce que tu es assez têtu{|e} pour survivre », dit Garrow. « Et pas assez mal{in|igne} pour le savoir. » Il te tend la dague. Tu ne sais pas si c'est un compliment. Avec lui, c'est souvent les deux.
 
 === ev_aca_radio
 @pool aca

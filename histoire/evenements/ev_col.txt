@@ -11,9 +11,13 @@
 Tu sais qui l'a prise. Tu l'as vu faire : un jeune esclave aux yeux vifs, qui mange déjà, dans le coin de l'écurie, le dos tourné, très vite, comme un chien.
 Le vieux renonce. Il s'assoit contre le mur, les bras autour des genoux. Il a l'air de quelqu'un qui vient de comprendre combien de jours il lui reste.
 * compatissant | Partager ta propre ration avec le vieil homme. -> @retour ; aff compassion+2 ; flag partage_pain
++ Tu casses ton pain en deux et tu poses la moitié sur les genoux du vieil homme. Il la regarde longtemps, sans la toucher. Puis il la mange, miette par miette. Il ne te dit rien. Le lendemain, il porte deux de tes seaux.
 * audacieux | Obliger le voleur à rendre le pain, devant tout le monde. -> @retour ; aff courage+1 loyaute+1 ; flag ev_col_voleur_puni
++ Tu traverses l'écurie et tu arraches le pain des mains du voleur, devant tout le monde. Il ne se défend pas. Tu le rends au vieux. Personne ne dit rien. Mais cette nuit-là, quelqu'un a déplacé ta paille près du mur, là où il fait le plus froid.
 * rusé | Ne rien dire, mais garder l'information. Elle pourra servir. -> @retour ; aff ruse+2 ; flag ev_col_voleur_su
++ Tu ne dis rien. Le voleur finit son pain, s'essuie la bouche, et croise ton regard. Il comprend que tu as vu. Il te doit quelque chose, maintenant. Il le sait.
 * cruel | Prendre le pain au voleur, et le garder pour toi. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1
++ Tu prends le pain au voleur. Il ne proteste pas : tu es plus fort{|e} que lui. Tu le manges dans le noir, très vite, comme un chien. Le vieil homme, contre le mur, n'a pas levé la tête.
 
 === ev_col_soldat
 @pool col
@@ -23,8 +27,11 @@ Sur le chemin de ronde, en portant de l'eau aux sentinelles, tu passes devant un
 Il s'arrête quand il te voit, gêné. Puis il hausse les épaules. « C'est pour ne pas dormir », dit-il. « Ceux qui dorment sur le rempart, la tempête les prend. On les retrouve au matin, debout, gelés, les yeux ouverts. »
 Il regarde la tempête. « Mon grand-père était soldat ici. Il disait que l'ancien commandant n'est jamais vraiment parti. »
 * compatissant | Lui demander de te chanter la chanson en entier. -> @retour ; aff compassion+1 curiosite+1 ; rel Soldat+10 allié "Un jeune soldat du rempart. Il t'a chanté une chanson de berger."
++ Il hésite, puis il chante, très bas, avec une voix qui se casse aux aigus. Le berger, l'étoile, la montagne. Tu restes jusqu'à la fin, avec tes seaux qui gèlent. Il te sourit quand il a fini. Le lendemain, il te glisse un morceau de lard.
 * rusé | Lui demander ce qu'il sait de la crypte et de l'ancien commandant. -> @retour ; aff curiosite+2 ; flag legende
++ Il baisse la voix. « On dit qu'il est en bas. Assis sur son trône. Qu'il attend la nuit la plus longue pour se lever. » Il regarde la tempête. « On dit que chaque génération, on lui donne quelqu'un. Pour qu'il se rassoie. »
 * prudent | Hocher la tête et repartir. Les soldats qui parlent aux esclaves finissent mal. -> @retour ; aff survie+2
++ Tu repars avec tes seaux. Derrière toi, il recommence à chanter, plus bas encore, pour lui seul.
 
 === ev_col_loup
 @pool col
@@ -34,9 +41,13 @@ Derrière les écuries, dans un tas de neige sale, quelque chose gémit. Un louv
 Il te regarde. Il ne grogne pas. Il tremble.
 Les petits deviennent grands. Les grands passent les murs et mangent les gens. Tout le monde dans la forteresse le sait.
 * compatissant | Lui attacher la patte avec un chiffon et le laisser partir par la brèche du mur sud. -> @retour ; aff compassion+2 curiosite+1 ; flag louveteau
++ Tu lui attaches la patte avec un chiffon et tu le portes jusqu'à la brèche du mur sud. Il file dans la neige en boitant, sans se retourner. Tu ne sais pas si tu viens de sauver une vie ou de nourrir une meute.
 * cruel | Le tuer. Les petits deviennent grands. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1 ; eclat Éclat de Louveteau :: Un minuscule fragment d'âme, froid, qui ressemble à un regret.
++ Tu le tues d'un coup de pierre. C'est rapide. Il ne crie pas. Tu restes un moment devant le petit corps blanc, puis tu le recouvres de neige sale.
 * prudent | Le laisser là et t'éloigner. La nature fera son travail. -> @retour ; aff survie+1
++ Tu t'éloignes. Il gémit encore un moment derrière toi, puis il se tait. Le soir, il n'y a plus rien dans le tas de neige. Pas même des traces.
 * rusé | Le ramener discrètement au dortoir et l'apprivoiser. -> @retour ; aff ruse+1 curiosite+2 ; test aff:curiosite>=4 / aff:compassion>=5 sinon ev_col_loup_morsure ; flag louveteau ; echo Louveteau de givre (fragment) :: L'écho d'un petit loup blanc aux yeux en grappe. Il ne grandira qu'avec toi.
++ Tu le caches sous ta chemise, contre ta peau. Il tremble, puis il se calme, puis il dort. Pendant trois nuits, il dort contre toi, et il te réchauffe au lieu de te refroidir. Puis, une nuit, il n'est plus là. La brèche du mur sud a une trace de pattes dans la neige.
 
 === ev_col_loup_morsure
 @lieu col_forteresse
@@ -54,8 +65,11 @@ Dans l'écurie des officiers, il reste un cheval. Un seul, une jument grise, si 
 Un soldat entre avec une hache. Il a l'ordre du commandant : de la viande pour la garnison. Il hésite devant la jument. Elle le regarde. Il ne peut pas.
 Il te tend la hache. « Toi. T'es esclave. T'as l'habitude des sales boulots. »
 * cruel | Prendre la hache, et le faire. Vite et proprement. -> @retour ; aff cruaute+1 survie+2 ; flag ev_col_jument_tuee
++ Tu le fais. Vite. Proprement. La jument ne souffre pas. Le soldat détourne les yeux. Ce soir-là, la garnison mange de la viande, et les esclaves ont droit aux os. Tu ne manges pas les tiens.
 * compatissant | Prendre la hache, mais d'abord t'asseoir à côté d'elle et lui parler, jusqu'à ce qu'elle ferme les yeux. -> @retour ; aff compassion+2 survie+1 ; flag ev_col_jument_tuee
++ Tu t'assois à côté d'elle. Tu lui parles, longtemps, de rien, de l'herbe. Elle ferme les yeux. Puis tu le fais. Le soldat, derrière toi, a les larmes aux yeux. Il ne te regarde pas en te reprenant la hache.
 * audacieux | Refuser. Lui rendre sa hache. Qu'il le fasse lui-même. -> @retour ; aff courage+1 ; rel Brann-5 "Un jeune soldat de la garnison. Tu lui as rendu sa hache."
++ Tu lui rends la hache. Il te regarde, il regarde la jument. Il le fait lui-même, mal, en trois coups. Il pleure en le faisant. Il ne te pardonnera pas de l'avoir obligé.
 
 === ev_col_corbeau
 @pool col
@@ -65,8 +79,11 @@ Un corbeau se pose sur le créneau, devant toi. Un vrai corbeau, noir, luisant, 
 Un message. Pour le commandant, sans doute. De quelqu'un, en bas, qui sait que le fort est assiégé.
 Le corbeau te regarde, la tête penchée. Il attend que quelqu'un prenne le tube. Personne d'autre n'est sur cette portion du rempart.
 * rusé | Ouvrir le tube et lire le message avant de le porter. -> @retour ; aff ruse+1 curiosite+2 ; flag ev_col_message_lu
++ Tu déroules le papier. Trois lignes, d'une écriture serrée : « Aucun renfort avant le printemps. Tenez. Que le rite soit accompli. » Tu le roules à nouveau, les doigts tremblants, et tu le portes au commandant. Il le lit sans expression.
 * prudent | Porter le corbeau au commandant sans rien ouvrir. -> @retour ; aff loyaute+2 ; rel Vael+5 "Le commandant. Tu lui as porté un message de la vallée."
++ Tu portes le corbeau à Vael. Il prend le tube, le lit, et le froisse dans son poing. Puis il te regarde, toi, plus longtemps que nécessaire. « Merci », dit-il. C'est la première fois qu'il parle à un esclave devant toi.
 * cruel | Tordre le cou du corbeau et garder la viande. Personne ne saura. -> @retour ; aff cruaute+1 survie+2 ; compte cruaute+1
++ Tu lui tords le cou. Le tube tombe dans la neige du rempart, et le vent l'emporte vers la cour. Le soir, tu manges la viande du corbeau, cuite sur une braise volée. Personne ne saura jamais ce que disait le message.
 
 === ev_col_gele
 @pool col
@@ -76,8 +93,11 @@ Au matin, sur le rempart nord, un soldat est debout contre un créneau, les yeux
 Ses bottes sont en bon cuir, doublées de fourrure. Les tiennes sont des bandes de cuir enroulées autour de tes pieds. Tu ne sens plus tes orteils depuis deux jours.
 Autour de toi, personne. Le sergent est en bas, dans la cour.
 * cruel | Prendre ses bottes. Il n'en a plus besoin. -> @retour ; aff survie+2 cruaute+1 ; flag ev_col_bottes ; souvenir Bottes du guetteur :: Des bottes de soldat doublées de fourrure. Tant que tu les portes, tes pieds ne gèlent pas.
++ Tu lui retires ses bottes. Il faut tirer fort : ses pieds sont gelés dans le cuir. Elles sont chaudes à l'intérieur, presque. Tu les enfiles. Pour la première fois depuis deux jours, tu sens tes orteils. Ils te font mal. C'est merveilleux.
 * compatissant | Lui fermer les yeux, avec ton pouce, et prévenir les autres. -> @retour ; aff compassion+2 loyaute+1
++ Ses paupières sont dures comme du verre. Tu les fermes quand même, doucement. Puis tu descends prévenir le sergent. On le décroche du créneau avec des marteaux. Personne ne te remercie. Mira, dans la cour, t'a regardé{|e} faire.
 * prudent | Ne rien toucher. Les morts du rempart appartiennent à la tempête. -> @retour ; aff survie+1 ; compte peur+1
++ Tu ne touches à rien. Il reste debout contre son créneau toute la journée, les yeux ouverts, à regarder la tempête. Le soir, la tempête l'a recouvert tout à fait. Il fait partie du mur.
 
 === ev_col_rixe
 @pool col
@@ -90,6 +110,7 @@ Autour de toi, les esclaves font semblant de dormir. La couverture, c'est la dif
 * audacieux | Frapper celui qui tire, au nez, de toutes tes forces. -> ev_col_rixe_fin ; aff courage+2 ; compte affront+1 ; flag ev_col_rixe_coup ; test aff:courage>=5 / aff:cruaute>=5 sinon ev_col_rixe_coups
 * rusé | Lui dire que le sergent Hask cherche justement les deux soldats qui ont volé du vin. -> ev_col_rixe_fin ; aff ruse+2 ; compte mensonge+1 ; flag ev_col_rixe_ruse ; test aff:ruse>=5 sinon ev_col_rixe_coups
 * prudent | Leur laisser la couverture. -> @retour ; aff survie+1 ; compte recul+1 ; blessure froid_nuit Engelures :: Une nuit sans couverture a laissé tes pieds et tes oreilles rouges, gonflés, brûlants.
++ Tu la leur laisses. Ils partent en riant. La nuit est longue, si longue, et le froid entre par chaque trou de ta chemise. Au matin, tes doigts sont blancs.
 * compatissant | Réveiller tout le dortoir d'un cri. Trente esclaves contre deux ivrognes. -> ev_col_rixe_fin ; aff loyaute+2 courage+1 ; flag ev_col_rixe_dortoir ; test aff:loyaute>=4 / aff:compassion>=7 sinon ev_col_rixe_coups
 
 === ev_col_rixe_fin
@@ -118,8 +139,11 @@ Pendant la pause, le vieil Odo s'assoit près de toi, sur un seau renversé. Il 
 « J'ai été soldat ici. Avant. Quand j'avais ton âge. Le vieux commandant, le grand-père de Vael. La nuit la plus longue, il m'a choisi. Pour le rite. » Il rit, un petit rire sec. « Je me suis enfui. La veille. J'ai couru dans la tempête. Ils m'ont rattrapé au bout de trois jours, et ils m'ont mis la chaîne. Ils ont pris quelqu'un d'autre pour le rite. »
 Il regarde la crypte, au fond de la cour. « Cinquante ans que je porte de l'eau. Cinquante ans que je pense à celui qu'ils ont pris à ma place. »
 * compatissant | Lui demander qui c'était. -> @retour ; aff compassion+2 ; rel Odo+10 allié "Le vieil esclave. Il t'a raconté sa fuite, il y a cinquante ans." ; flag ev_col_odo_histoire
++ « Un garçon de mon village », dit Odo. « Pieter. Il avait quatorze ans. Il voulait être soldat. » Odo regarde ses mains. « Il l'a été. Une nuit. » Il ne dit plus rien de toute la pause.
 * audacieux | Lui demander ce qu'il a vu dans la tempête, ces trois jours-là. -> @retour ; aff curiosite+2 ; flag legende ; flag ev_col_odo_tempete
++ Odo se tait longtemps. « Une couronne », dit-il enfin. « Une couronne de glace, très haut, dans le blanc. Elle bougeait. Elle me suivait. Trois jours. » Il frissonne. « Je crois qu'elle me cherche encore. »
 * prudent | Ne rien dire, et rester assis à côté de lui. -> @retour ; aff loyaute+1 ; rel Odo+5
++ Tu restes assis{|e}. Odo frotte ses mains. Au bout d'un moment, il pose sa vieille main sur ton épaule, une seconde, et se relève. Le soir, il te garde la place près du brasero.
 
 === ev_col_mira
 @pool col
@@ -131,4 +155,6 @@ Tu t'approches. C'est la forteresse, vue d'en haut, avec ses tours. Et autour, l
 Elle a dessiné une chaîne entre leurs mains.
 Elle lève les yeux vers toi. Elle pointe une des petites silhouettes, puis toi. Puis elle efface tout, d'un revers de manche, et elle s'en va.
 * compatissant | La rattraper, et lui demander de te redessiner la chaîne. -> @retour ; aff compassion+2 curiosite+1 ; flag legende ; rel Mira+10 allié "Une enfant esclave. Elle t'a montré un dessin dans la neige."
++ Tu la rattrapes. Elle hésite, puis elle redessine, plus petit, dans un coin de neige propre. La chaîne entre les mains. Et au bout de la chaîne, une silhouette plus grande que les autres, assise. Elle te prend la main et la pose sur la chaîne dessinée. Puis elle s'en va.
 * prudent | Mémoriser le dessin, avant que la neige l'efface tout à fait. -> @retour ; aff curiosite+1 survie+1 ; flag legende
++ Tu fixes le dessin, longtemps, avant que le vent l'efface. Les tours. La spirale. La couronne. La chaîne. Le soir, en fermant les yeux, tu le vois encore, comme gravé sous tes paupières.

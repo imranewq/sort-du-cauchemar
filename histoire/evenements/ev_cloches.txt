@@ -12,8 +12,11 @@ Il ouvre le bec. Il va chanter.
 Autour de toi, trois moines se figent. L'un d'eux fait le signe : danger. Il fait encore jour. Mais le soleil touche presque la brume, et la brume, en bas, a bougé, comme une oreille qui se dresse.
 Le merle gonfle sa gorge.
 * compatissant | L'attraper doucement dans tes mains, lui fermer le bec avec deux doigts, et le garder contre toi jusqu'au matin. -> @retour ; aff compassion+2 ruse+1 ; flag ev_clo_merle_garde
++ Tu le prends dans tes mains. Son cœur bat contre tes paumes, très vite. Tu lui fermes le bec avec deux doigts, doucement. Il ne se débat pas. Tu le gardes dans ta manche jusqu'à l'aube, et à l'aube, tu le lâches. Il s'envole sans chanter.
 * audacieux | Lui jeter un caillou pour le faire fuir avant qu'il chante. -> @retour ; aff courage+1 survie+1 ; flag ev_clo_merle_fui
++ Le caillou siffle. Le merle s'envole, sans un cri, vers le sud. La brume, en bas, retombe lentement. Les trois moines te regardent, et l'un d'eux hoche la tête.
 * cruel | Le tuer d'un coup sec. Un oiseau qui chante, c'est un mort de plus. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1
++ Tu l'attrapes et tu lui brises le cou, d'un geste. Il n'a pas eu le temps de chanter. Les moines détournent les yeux. Le soir, quelqu'un l'a fait cuire, et quelqu'un l'a mangé.
 
 === ev_clo_faim
 @pool cloches
@@ -24,8 +27,11 @@ Il te voit. Il ne s'arrête pas. Il te tend une poignée de mousse, avec un sour
 Il signe : « Quatre jours de jeûne. Facile. Moi, j'en suis à quarante. » Il montre ses côtes à travers la robe. On pourrait jouer de la musique dessus.
 Il te regarde, puis il regarde la porte du cellier, au bout du couloir. Il fait un signe que tu ne connais pas, et qui n'a pas l'air d'une prière.
 * compatissant | Lui donner ce qu'il te reste de pain. -> @retour ; aff compassion+2 ; flag ev_clo_pain_gauthier ; rel Gauthier+15 allié "Un vieux moine affamé qui mange la mousse des murs."
++ Il prend le pain à deux mains, comme une hostie. Il le mange lentement, les yeux fermés, en pleurant sans bruit. Il signe, à la fin : « Gauthier. » Son nom. Personne ne le lui avait demandé depuis longtemps.
 * prudent | Manger la mousse avec lui. Elle ne vaut rien, mais c'est mieux que rien. -> @retour ; aff survie+2 ; rel Gauthier+5 "Un vieux moine affamé. Vous avez mangé la mousse ensemble."
++ Vous mangez la mousse, côte à côte, contre le mur nord. Elle a un goût de terre. Gauthier rit en silence, la bouche verte. Tu ris aussi. C'est le seul rire du jour.
 * rusé | Lui demander par signes ce qu'il sait du cellier. -> @retour ; aff ruse+1 curiosite+1 ; flag clo_question_nourriture ; rel Gauthier+5 "Un vieux moine affamé. Il t'a parlé du cellier."
++ Gauthier regarde autour de lui, puis il signe, très vite : « Jambons. Fromages. Vin. Basile mange la nuit. L'Abbé sait. » Il pose un doigt sur ses lèvres. Puis il retourne à sa mousse.
 
 === ev_clo_puits
 @pool cloches
@@ -36,8 +42,11 @@ Aujourd'hui, en passant, tu entends autre chose. Un murmure. Qui monte du fond, 
 Ce sont des voix. Des dizaines. Elles chuchotent, toutes à la fois, des bouts de phrases qui n'ont pas de sens. « … maman… » « … j'ai froid… » « … pas maintenant… » Des voix d'enfants, de vieillards, de moines.
 Une d'elles prononce un nom. Le tien. Celui d'avant.
 * audacieux | Te pencher plus bas, et écouter jusqu'au bout. -> @retour ; aff curiosite+2 courage+1 ; flag ev_clo_voix_puits
++ Tu te penches. Les voix montent, plus claires. Ce sont celles des pris. Toutes. Elles ne parlent à personne. Elles répètent les derniers mots qu'elles ont dits, avant. La tienne, celle d'avant, dit : « Où suis-je ? » Tu recules. Tes mains tremblent jusqu'au soir.
 * prudent | Reculer, et couvrir le puits avec la planche qui traîne à côté. -> @retour ; aff survie+2 ; compte peur+1
++ Tu poses la planche sur la margelle. Les voix continuent, étouffées. Puis elles se taisent. Tu ne repasseras plus par le centre du cloître.
 * compatissant | Chuchoter vers le fond : « Je vous entends. » -> @retour ; aff compassion+2 ; flag ev_clo_repond_puits
++ « Je vous entends. » Les voix se taisent d'un coup. Toutes. Un silence énorme monte du puits. Puis, très bas, une seule voix, une voix d'enfant, dit : « Merci. »
 
 === ev_clo_lettre
 @pool cloches
@@ -48,8 +57,11 @@ Tu prends l'ardoise. Il signe la lettre, mot par mot, en regardant tes mains éc
 Tout est faux. Il le sait. Tu le sais.
 Quand c'est fini, il prend l'ardoise et la serre contre lui. Il n'y a pas de chemin. Il n'y a pas de messager. La lettre n'ira nulle part.
 * compatissant | Lui promettre de la porter toi-même, un jour, si tu sors d'ici. -> @retour ; aff compassion+2 loyaute+1 ; compte mensonge+1 ; flag ev_clo_lettre_promise
++ Tu le promets, par signes. Il te tend l'ardoise. Tu la caches sous ta robe. Elle pèse plus lourd qu'une ardoise. Tu ne sais pas si tu pourras tenir cette promesse. Tu la tiendras peut-être quand même.
 * prudent | Lui conseiller de la cacher sous sa paillasse. Elle sera là, au moins. -> @retour ; aff survie+1 compassion+1
++ Il hoche la tête et la cache sous sa paillasse. Le soir, tu le vois qui la touche, du bout des doigts, à travers la paille, avant de s'endormir.
 * rusé | Lui demander, en échange, de te prévenir s'il entend les moines de Basile parler de toi. -> @retour ; aff ruse+2 ; flag ev_clo_informateur
++ Il te regarde, surpris, puis il accepte, très vite. Deux jours plus tard, il te glisse un signe dans le couloir : Basile, cellier, minuit. Tu as acheté un espion pour une lettre qui n'ira nulle part.
 
 === ev_clo_moine
 @pool cloches
@@ -60,8 +72,11 @@ Il fait jour. Ça ne devrait pas compter. Mais la brume, sur le mur ouest, a bou
 Les moines se jettent sur lui. Ils lui couvrent la bouche, ils le plaquent au sol. Il se débat. Il chante encore à travers leurs doigts, des sons étouffés, fous. L'un des moines sort un bâillon. Un autre, un couteau.
 Pour lui couper la langue. C'est ce qu'on fait, ici, quand quelqu'un ne peut plus se taire. Tu le comprends à leurs gestes calmes, habitués.
 * audacieux | Te jeter entre le couteau et lui. -> @retour ; aff courage+2 compassion+1 ; flag ev_clo_aime_sauve ; compte affront+1
++ Tu te jettes entre eux. Le couteau s'arrête à un doigt de ton visage. Les moines te regardent, toi, puis Aimé. Il s'est tu. Il pleure. On le bâillonne avec un linge, mais on lui laisse sa langue. Pour cette fois.
 * compatissant | Prendre la tête d'Aimé contre toi et lui chanter la même chanson dans l'oreille, sans voix, en remuant les lèvres, pour qu'il se calme. -> @retour ; aff compassion+2 ; flag ev_clo_aime_calme
++ Tu prends sa tête contre ta poitrine et tu fredonnes, sans voix, la même chanson, dans son oreille, en mouvements de lèvres. Il se calme, peu à peu. Il fredonne avec toi, sans son. Les moines rangent le couteau.
 * prudent | Détourner les yeux. Ce n'est pas ta langue. -> @retour ; aff survie+2 ; compte peur+1 ; flag ev_clo_aime_muet
++ Tu détournes les yeux. Tu entends le bruit. Le soir, Frère Aimé est assis au réfectoire, la bouche serrée sur un linge rouge, et il te regarde, et ses yeux chantent encore.
 
 === ev_clo_icone
 @pool cloches
@@ -72,8 +87,11 @@ Il n'a pas de bouche.
 Quelqu'un, il y a très longtemps, a gratté la peinture à cet endroit, jusqu'au bois. Les yeux sont restés, grands, tristes. Ils regardent vers le bas, vers la cloche dans ses bras.
 Sous l'icône, gravées dans le bois, quatre lettres presque effacées : AD DO… Le reste a été gratté aussi.
 * audacieux | Gratter la crasse sur le cadre, pour lire la suite. -> @retour ; aff curiosite+2 ; flag clo_sait_wulfran ; flag ev_clo_ad_domum
++ Tu grattes avec l'ongle. Sous la crasse, la suite : AD DOMUM. « À la maison. » Wulfran tenait la cloche comme on tient un enfant qu'on ramène chez lui. Tu ne sais pas encore ce que ça veut dire. Tu le sauras.
 * compatissant | Poser ta main sur le bois, là où était la bouche. -> @retour ; aff compassion+1 loyaute+1 ; flag ev_clo_main_icone
++ Tu poses ta main sur le bois gratté, là où était la bouche. Il est tiède. Pendant une seconde, tu sens quelque chose vibrer dessous, comme une voix qui cherche à sortir. Puis rien.
 * prudent | Prier devant l'icône, comme les autres. -> @retour ; aff loyaute+1 survie+1
++ Tu t'agenouilles et tu pries, sans savoir à qui. Les yeux de Wulfran regardent la cloche dans ses bras, pas toi. Tu te relèves les genoux froids.
 
 === ev_clo_latrines
 @pool cloches
@@ -86,6 +104,7 @@ L'autre sort un bâton de sa robe.
 * audacieux | Frapper le premier à la gorge, avant qu'il lève son bâton. -> ev_clo_latrines_fin ; aff courage+2 cruaute+1 ; test aff:courage>=6 / aff:cruaute>=5 sinon ev_clo_latrines_coups ; flag ev_clo_latrines_frappe ; compte affront+1
 * rusé | Sauter de tout ton poids sur la planche pourrie du milieu, pour les déséquilibrer, et filer par la porte. -> ev_clo_latrines_fin ; aff ruse+2 ; test aff:ruse>=6 / aff:survie>=8 sinon ev_clo_latrines_coups ; flag ev_clo_latrines_ruse
 * prudent | Leur donner le pain. -> @retour ; aff survie+1 ; compte recul+1 ; compte peur+1
++ Tu tends ton pain. Le premier le prend, le second range son bâton. Ils partent sans te toucher. Tu as faim jusqu'au lendemain, et la planche craque longtemps sous toi quand tu restes seul{|e} au-dessus du vide.
 * cruel | Pousser le premier contre la planche pourrie, au-dessus du vide. -> ev_clo_latrines_fin ; aff cruaute+3 ; test aff:cruaute>=4 / aff:courage>=7 sinon ev_clo_latrines_coups ; flag ev_clo_latrines_chute ; compte meurtre+1
 
 === ev_clo_latrines_fin
@@ -113,8 +132,11 @@ Tu rêves. Dans ton rêve, tu es dans le monde éveillé, dans ta rue, et quelqu
 Tu te réveilles avec un goût de mot sur la langue.
 Tu as parlé. Tu ne sais pas quoi. Tu ne sais pas si c'était fort. Il fait nuit noire, la cellule est froide, et par la meurtrière, tu vois la brume qui monte, lentement, très lentement, comme quelqu'un qui s'approche sur la pointe des pieds pour vérifier s'il a bien entendu.
 * prudent | Ne plus bouger. Ne plus respirer. Attendre. -> @retour ; aff survie+2 ; compte peur+1
++ Tu ne bouges plus. La brume monte jusqu'à la meurtrière, s'arrête, écoute. Une heure. Puis elle redescend, lentement, déçue. Tu respires enfin. Tu ne te rendors pas.
 * rusé | Rouler sous ta paillasse, contre le mur, là où la meurtrière ne voit pas. -> @retour ; aff ruse+2
++ Tu roules contre le mur, sous la paillasse, sans un bruit. La brume entre par la meurtrière, remplit la cellule à mi-hauteur, et repart. Au matin, ta couverture est humide, et froide comme une peau.
 * audacieux | Te lever, aller jusqu'à la meurtrière, et regarder la brume en face. Elle ne t'a pas entendu{|e}, tu le sais. -> @retour ; aff courage+2 ; flag ev_clo_regard_brume
++ Tu te lèves. Tu regardes la brume en face. Elle s'arrête, à un pas de la meurtrière. Elle te regarde aussi, sans yeux. Puis elle redescend. Elle ne t'a pas entendu{|e}. Ou elle a décidé d'attendre.
 
 === ev_clo_cuisinier
 @pool cloches
@@ -124,8 +146,11 @@ Frère Pons, le cuisinier, est un petit homme rond qui maigrit à vue d'œil. Il
 Il te fait signe d'approcher. Il veut de l'aide pour porter la marmite. Pendant que vous la portez, il signe d'une main, très vite : « Basile. Le cellier. Plein. L'Abbé sait. Tout le monde sait. Personne ne dit. »
 Il pose la marmite. Il te regarde. « Toi ? Tu dis ? »
 * audacieux | Lui répondre : oui. Tu diras. -> @retour ; aff courage+1 loyaute+1 ; flag ev_clo_pons_allie ; rel Pons+10 allié "Le cuisinier du monastère. Il t'a parlé du cellier."
++ Pons te regarde longtemps, la marmite entre vous. Puis il hoche la tête. Le soir, il y a un morceau de lard dans ta soupe. Il n'y en a dans aucune autre.
 * rusé | Lui demander s'il a un double de la clé. -> @retour ; aff ruse+2 ; flag clo_cles_basile
++ Pons pâlit. Puis il fouille dans son tablier et te glisse une petite clé noire, tiède de sa poche. Il signe : « Je ne t'ai rien donné. » Il retourne à sa marmite sans te regarder.
 * prudent | Hausser les épaules. Ce n'est pas à un novice de dire. -> @retour ; aff survie+1 ; compte solitude+1
++ Pons baisse les yeux. Il ne te demandera plus rien. Le soir, ta soupe est exactement la même que celle des autres. De l'eau, et l'odeur d'un chou.
 
 === ev_clo_vertige
 @pool cloches
@@ -135,8 +160,11 @@ Tomé t'emmène sur le chemin de ronde, au bord du vide, là où le parapet s'es
 Tu regardes en bas. La brume, cent pas plus bas, peut-être plus. Le vent qui monte. Ton estomac qui se retourne.
 Il signe : « La cloche est en haut. Pour sonner, il faut aimer le haut. » Il te tend la main.
 * audacieux | Marcher sur le bord, derrière lui, sans lui prendre la main. -> @retour ; aff courage+2 survie+1 ; flag ev_clo_bord ; test aff:courage>=5 / aff:survie>=9 sinon ev_clo_vertige_chute
++ Tu marches sur le bord, derrière Tomé, sans regarder en bas, un pas après l'autre. À la fin, il se retourne et il sourit, de toutes ses rides. Il signe : « Le haut t'aime. »
 * compatissant | Prendre sa main, et marcher avec lui. -> @retour ; aff loyaute+1 courage+1 ; flag ev_clo_bord ; rel Tomé+5 "Le vieux sonneur sourd. Il t'a appris à marcher au bord du vide."
++ Sa main est sèche et forte. Vous marchez ensemble sur le bord, lentement. Tu regardes en bas, une fois. Tu ne tombes pas. Il ne te lâche pas.
 * prudent | Refuser. Tu as le vertige, et ça ne te tuera pas de l'admettre. -> @retour ; aff survie+2 ; compte peur+1
++ Tu secoues la tête. Tomé hausse les épaules, sans reproche, et finit le tour seul. Il revient vers toi, et il te tapote la joue. Il n'a pas l'air déçu.
 
 === ev_clo_vertige_chute
 @lieu clo_falaise

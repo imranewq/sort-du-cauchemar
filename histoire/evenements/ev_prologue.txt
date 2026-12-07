@@ -13,8 +13,11 @@ Des choses en sortent. La caméra ne s'attarde pas dessus, mais tu en vois assez
 Puis un groupe d'Éveillés arrive. Ils se battent avec des armes qui brillent et des pouvoirs qui tordent l'air, et la journaliste parle de « maîtrise de la situation ». Le bandeau du bas annonce quatre mille morts. Il défile vite.
 Un vieil homme, à côté de toi, crache par terre. « Ils arrivent toujours après », dit-il. « Toujours. »
 * audacieux | Regarder jusqu'au bout. Tu veux voir comment ils se battent. -> @retour ; aff courage+1 curiosite+1 ; flag ev_porte_vue
++ Tu regardes jusqu'au bout. Un Éveillé frappe la Porte avec une lance de lumière, et la déchirure se referme comme une bouche. Le reportage coupe juste avant. Tu restes devant la vitrine longtemps après que l'image a changé, à refaire le geste dans ta tête.
 * compatissant | Demander au vieil homme s'il a perdu quelqu'un. -> @retour ; aff compassion+2 ; flag ev_vieil_homme
++ Le vieil homme te regarde comme si tu venais de lui parler une langue oubliée. « Ma fille », dit-il. « Il y a douze ans. Elle s'est endormie un mardi. » Il se tait. Puis il te tapote l'épaule, deux fois, et s'en va sans finir.
 * prudent | Détourner les yeux et rentrer. Ça ne sert à rien de regarder. -> @retour ; aff survie+1 ; compte peur+1
++ Tu rentres. Dans ton dos, la voix de la journaliste continue à compter les morts. Tu marches plus vite pour ne pas entendre le chiffre suivant.
 
 === ev_p_vendeur
 @pool prologue
@@ -26,8 +29,11 @@ Une femme lui achète une pierre percée pour son fils, avec l'argent de trois j
 « Pour toi, petit prix », dit-il. « Tu as l'air d'en avoir besoin. »
 Tu regardes ses mains. Elles ne tremblent pas. Il sait très bien que rien de ce qu'il vend ne marche. Il sait aussi que ça n'a pas d'importance, parce que ceux qui reviennent le remercient, et que ceux qui ne reviennent pas ne se plaignent jamais.
 * compatissant | Rattraper la femme et lui dire que c'est une arnaque. -> @retour ; aff compassion+1 courage+1 ; flag ev_arnaque_denoncee
++ Tu rattrapes la femme au coin de la rue. Elle t'écoute, serre la pierre percée dans son poing, et te dit merci, très poliment. Elle ne la rend pas. Elle la gardera. Tu comprends, en la regardant partir, qu'elle le savait déjà.
 * rusé | Le menacer d'appeler la police s'il ne te donne pas une partie de sa caisse. -> @retour ; aff ruse+1 cruaute+1 ; flag ev_racket ; compte cruaute+1
++ L'homme te regarde, puis il rit, et il te tend une poignée de billets froissés sans compter. « T'as de l'avenir », dit-il. Tu ne sais pas si c'est un compliment. L'argent, lui, est bien réel.
 * prudent | Passer ton chemin. Chacun ses illusions. -> @retour ; aff survie+1
++ Tu passes. Derrière toi, l'homme vend déjà une autre pierre percée, à un vieil homme cette fois, avec la même émotion de comédien.
 
 === ev_p_eveille
 @pool prologue
@@ -38,8 +44,11 @@ Il te voit. Ses yeux sont très calmes. « Ne crie pas », dit-il. « Il en rest
 L'épée lumineuse est un Souvenir, tu le sais, une arme que le Sort donne aux Éveillés et qui disparaît avec eux. Elle vaut plus que tout ce que ta famille gagnera en dix ans. Elle commence déjà à pâlir.
 « Va chercher de l'aide », souffle-t-il. « Poste de garde, deux rues. Cours. »
 * audacieux | Courir au poste de garde le plus vite possible. -> @retour ; aff courage+2 loyaute+1 ; flag ev_eveille_aide ; rel Maro+10 "Un Éveillé du gouvernement, blessé dans une ruelle. Tu as couru chercher de l'aide."
++ Tu cours comme tu n'as jamais couru. Deux rues. Le poste. Des hommes en gris qui se lèvent d'un bond. Quand vous revenez, l'Éveillé est encore vivant, d'un fil. On l'emporte. Avant que la portière se ferme, il lève deux doigts vers toi. Maro, il s'appelle. On te le dira plus tard.
 * compatissant | Rester avec lui, appuyer sur la plaie, et crier quand même. -> @retour ; aff compassion+2 courage+1 ; flag ev_eveille_reste
++ Tu appuies sur la plaie de toutes tes forces, et tu cries, et tu cries encore. Des fenêtres s'allument. Quelqu'un descend. L'Éveillé meurt quand même, entre tes mains, en te regardant avec des yeux très calmes. L'épée s'éteint en même temps que lui.
 * cruel | Attendre qu'il perde connaissance, et essayer de prendre l'épée. -> @retour ; aff cruaute+2 ambition+1 ; flag ev_eveille_vole ; compte cruaute+1
++ Tu attends. Il comprend. Il ferme les yeux. Quand ses doigts s'ouvrent, tu tends la main vers l'épée, et elle s'éteint au moment où tu la touches, et il n'en reste que de la poussière de lumière sur tes doigts. Tu as attendu pour rien. Lui, il est mort seul.
 
 === ev_p_voisin
 @pool prologue
@@ -52,8 +61,11 @@ Derrière eux, une femme en chemise de nuit court pieds nus dans la flaque. Elle
 Tu sais, comme tout le monde, ce que veut dire « encore une chance ». Une chance sur trois. Une sur quatre, les mauvaises années.
 La femme s'effondre sur le trottoir. Les fenêtres autour s'éteignent une à une, comme si personne n'avait rien vu.
 * compatissant | Descendre t'asseoir à côté d'elle. -> @retour ; aff compassion+2 ; flag ev_mere_consolee
++ Tu descends. Tu t'assois à côté d'elle, sur le trottoir mouillé. Tu ne dis rien. Elle te prend la main, sans te regarder, et elle la serre jusqu'à ce que la camionnette disparaisse au bout de la rue.
 * audacieux | Demander à l'homme en gris où se trouve ce Centre. -> @retour ; aff curiosite+2 ; flag ev_centre_adresse
++ L'homme en gris te regarde de haut en bas. « Pourquoi ? Tu as de la fièvre ? » Tu dis non. Il te donne l'adresse quand même, en haussant les épaules. Tu la retiens. Tu ne sais pas encore que tu en auras besoin.
 * prudent | Éteindre ta lumière, toi aussi. -> @retour ; aff survie+2 ; compte solitude+1
++ Tu éteins. Dans le noir, tu entends la femme pleurer sur le trottoir, longtemps. Puis plus rien. Le matin, il n'y a plus personne, juste une flaque.
 
 === ev_p_chien
 @pool prologue
@@ -64,8 +76,11 @@ Sur le terrain vague, entre deux carcasses de voitures, un chien te regarde. Il 
 Tu as dans ta poche un morceau de pain. Ton repas du soir. Le seul.
 Un peu plus loin, deux gamins avec des bâtons approchent du chien en riant. Ils l'ont vu aussi.
 * compatissant | Lui donner ton pain et chasser les gamins. -> @retour ; aff compassion+2 courage+1 ; flag ev_chien_nourri
++ Tu cries, tu agites les bras, et les gamins s'en vont en t'insultant. Le chien mange ton pain, lentement, en te surveillant. Puis il pose sa tête sur ta chaussure. Tu as faim toute la nuit. Ça ne te dérange pas autant que tu l'aurais cru.
 * prudent | Garder ton pain. Il est déjà mort, de toute façon. -> @retour ; aff survie+2
++ Tu manges ton pain en marchant. Derrière toi, les gamins rient, puis le chien glapit, une fois. Tu ne te retournes pas.
 * cruel | Laisser les gamins faire. Tu regardes, et tu ne sais pas pourquoi tu regardes. -> @retour ; aff cruaute+2 ; compte cruaute+1 ; flag ev_chien_mort
++ Tu regardes. Ça ne dure pas longtemps. Les gamins s'en vont, déçus que ce soit déjà fini. Tu restes là, devant le chien immobile, sans savoir pourquoi tu es resté{|e}.
 
 === ev_p_lycee
 @pool prologue
@@ -77,8 +92,11 @@ Un peu plus loin, deux gamins avec des bâtons approchent du chien en riant. Ils
 Tu connaissais un peu cette personne. Pas beaucoup. Assez pour te souvenir de sa voix, de sa façon de rire, d'un détail sans importance. Assez pour comprendre que ça peut arriver à n'importe qui. À toi.
 Le soir, tu te regardes longtemps dans le miroir, en cherchant dans tes propres yeux les premiers signes de la fièvre.
 * compatissant | Aller voir sa famille, même si tu ne sais pas quoi dire. -> @retour ; aff compassion+2 loyaute+1 ; flag ev_famille_visitee
++ Tu sonnes. Une femme ouvre, les yeux rouges. Tu ne sais pas quoi dire. Tu dis le prénom. Elle te fait entrer, te sert un thé, et te montre des photos pendant une heure. En partant, elle te serre dans ses bras, comme si tu étais un peu de ce qui reste.
 * audacieux | Chercher à savoir dans quel Cauchemar elle ou il est mort{|e}. -> @retour ; aff curiosite+2 ; flag ev_question_cauchemar
++ Il faut trois jours et une pile de formulaires. La réponse tient en une ligne, sur un papier tamponné : « Cauchemar non identifié. Décès au troisième jour. » C'est tout ce qu'on sait. C'est tout ce qu'on saura.
 * prudent | Ne plus y penser. Penser, ça attire les choses. -> @retour ; aff survie+1 ; compte peur+1
++ Tu n'y penses plus. Enfin, tu essaies. Le soir, devant le miroir, tu cherches quand même la fièvre dans tes yeux, longtemps.
 
 === ev_p_breche
 @pool prologue
@@ -164,6 +182,7 @@ Le maître d'armes t'aide à te relever. « Côtes fêlées », dit-il en palpan
 Plus tard, dans le couloir, le maître d'armes te croise. Il ne s'arrête pas, mais il dit, sans tourner la tête : « Tu as des réflexes. Dommage que tu sois né{|e} du mauvais côté de la maison. »
 * prudent | Ne pas répondre. -> @retour ; aff survie+1
 * audacieux | Lui demander de t'apprendre, en cachette. -> @retour ; aff ambition+2 ; flag ev_maitre_armes
++ Le maître d'armes s'arrête. Il réfléchit. « Cinq heures du matin. La petite cour. Si quelqu'un te voit, je ne te connais pas. » Il repart. Le lendemain, à cinq heures, il est là.
 
 === ev_p_dax
 @pool prologue
@@ -198,4 +217,6 @@ Elle ne le devient pas. Elle devient seulement familière.
 ?flag:ev_dax_fievre :: Tu leur dis que tu as la fièvre. Que le Sort t'a parlé. Ce n'est pas encore vrai. Dax recule d'un pas, puis d'un autre. La peur du Sort est la seule chose plus forte que lui dans cet orphelinat. Ils sortent sans te toucher.
 Le soir, Tomas s'assoit à côté de toi au réfectoire. Il ne dit rien. Il pousse seulement sa tranche de pain vers toi, à moitié.
 * compatissant | La lui rendre. -> @retour ; aff compassion+1 ; flag ev_tomas_pain
++ Tu repousses le pain vers lui. Tomas le regarde, puis te regarde, puis il le mange, très vite, comme s'il avait peur que tu changes d'avis. Il ne dit rien. Il reste assis à côté de toi jusqu'à la fin du repas.
 * prudent | La manger. Tu as faim. -> @retour ; aff survie+1
++ Tu manges. Tomas sourit, un peu. Il voulait que tu le manges. Il ne sait pas faire autrement pour dire merci.

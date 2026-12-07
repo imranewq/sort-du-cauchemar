@@ -6,8 +6,11 @@
 @journal La bouteille | Un message flottait dans la mer sans étoiles.
 Une bouteille cogne contre la coque. Personne ne la remarque à part toi. À l'intérieur, un papier roulé, écrit d'une main tremblante : « Si vous lisez ceci, ne répondez à aucune voix. Même la vôtre. »
 * rusé | Garder le message pour toi. -> @retour ; aff curiosite+2 ; flag connait_chose
++ Tu glisses le papier dans ta chemise, contre ta peau. La nuit, quand une voix t'appelle depuis l'eau, tu poses la main dessus, et tu ne réponds pas.
 * compatissant | Le montrer à Delia. -> @retour ; aff loyaute+1 ; rel Delia+10 "Tu lui as montré le message de la bouteille." ; flag connait_chose
++ Delia lit le papier. Elle le relit. Puis elle le plie avec soin et le range dans sa poche de poitrine. « Il a raison », dit-elle. « Même la tienne. Surtout la tienne. »
 * prudent | Rejeter la bouteille à la mer. Certaines choses ne doivent pas être lues. -> @retour ; aff survie+2
++ Tu la jettes par-dessus bord. Elle flotte un moment à côté de la coque, puis elle coule, lentement, comme si quelqu'un, en bas, l'avait rattrapée.
 
 === ev_nav_mousse
 @pool nav
@@ -15,9 +18,13 @@ Une bouteille cogne contre la coque. Personne ne la remarque à part toi. À l'i
 @journal L'autre mousse | Il y avait un autre mousse à bord.
 Dans la cale, tu découvres un garçon qui se cache derrière les tonneaux. Il porte des vêtements de mousse, comme toi. Il dit qu'il était mousse avant toi, qu'il s'est caché quand le capitaine a commencé à « choisir ». Il a peur. Il a faim. Il ne veut pas qu'on sache qu'il existe.
 * compatissant | Lui apporter de la nourriture en secret chaque nuit. -> @retour ; aff compassion+2 loyaute+1 ; flag mousse_cache
++ Chaque nuit, tu descends avec la moitié de ton biscuit. Il mange dans le noir, sans un mot. Le quatrième soir, il te dit son nom : Finn. Le cinquième, il te serre la main, très fort, avant que tu remontes.
 * cruel | Le dénoncer au capitaine. Il prendra peut-être ta place sur la liste. -> @retour ; aff cruaute+3 survie+1 ; flag sacrifie
++ Le capitaine écoute, hoche la tête, et descend dans la cale avec deux marins. On remonte le garçon par le col. Il ne crie pas. Il te regarde en passant. Le soir, le capitaine raye un nom dans son livre. Ce n'est pas le tien.
 * rusé | Lui demander tout ce qu'il a vu depuis sa cachette. -> @retour ; aff curiosite+2 ; flag connait_chose
++ Il parle à voix basse, longtemps. Le capitaine qui choisit. La liste. Les noms qu'on appelle au crépuscule. Et la voix, en bas, qui dit merci après chaque nom. Tu remontes avec l'impression d'avoir avalé de l'eau noire.
 * prudent | Faire comme si tu ne l'avais pas vu. -> @retour ; aff survie+1
++ Tu remontes. Le lendemain, tu descends chercher un tonneau. Derrière, il n'y a plus personne. Juste une couverture roulée, et une odeur de peur.
 
 === ev_nav_chant
 @pool nav
@@ -25,8 +32,11 @@ Dans la cale, tu découvres un garçon qui se cache derrière les tonneaux. Il p
 @journal Le chant sous l'eau | Quelque chose chantait sous le navire.
 Pendant ton quart de nuit, un chant monte de l'eau. Doux. Familier. C'est une berceuse que ta mère chantait, exactement, jusqu'aux fausses notes. Tu sens tes pieds qui avancent tout seuls vers le bastingage.
 * prudent | Te boucher les oreilles et t'attacher au mât. -> @retour ; aff survie+2 ; flag connait_chose
++ Tu t'attaches au mât avec une corde, si serrée qu'elle te coupe la peau, et tu te bouches les oreilles avec tes poings. La berceuse dure jusqu'à l'aube. Tes pieds ont avancé de dix centimètres. Pas plus. La corde a tenu.
 * audacieux | Chanter plus fort qu'elle, pour couvrir sa voix. -> @retour ; aff courage+2 ; flag defi_chose
++ Tu chantes. N'importe quoi, fort, faux. La berceuse hésite, se trouble. Puis elle se tait. Et dans le silence, sous la coque, quelque chose rit, doucement. Elle a entendu ta voix, maintenant. Elle la gardera.
 * rusé | Écouter, en restant attaché{|e}, pour comprendre comment elle imite les voix. -> @retour ; aff curiosite+2 ; test aff:curiosite>=7 / aff:survie>=9 sinon nav_mort_chant ; flag connait_chose
++ Tu écoutes, attaché{|e}. Tu comprends : elle ne chante pas. Elle fouille ta mémoire, et elle rejoue ce qu'elle trouve, comme un disque. Les fausses notes sont les tiennes. C'est ta mémoire qui chante faux.
 
 === nav_mort_chant
 @lieu nav_mat
@@ -44,8 +54,11 @@ Sur le pont, il jette un poisson. Gros, gris, luisant, qui se tord sur les planc
 Il a un visage. Petit, humain, gris, à la place de la tête. Un visage de vieil homme, aux yeux fermés. Il ouvre la bouche, et il dit, avec une toute petite voix : « Fils. »
 Le marin qui l'a pêché devient blanc comme un linge. Il lâche la ligne. « Papa ? »
 * audacieux | Écraser le poisson sous ton talon, avant que le marin réponde encore. -> @retour ; aff courage+1 cruaute+1 ; flag ev_nav_poisson_ecrase ; compte cruaute+1
++ Tu l'écrases. Le visage gris se froisse sous ton talon comme du papier. Le marin crie, une fois, et se jette sur toi. Les autres le retiennent. Il pleure jusqu'au soir. Il ne te parle plus.
 * compatissant | Prendre le marin par les épaules, le retourner dos au poisson, et le serrer contre toi. -> @retour ; aff compassion+2 ; flag ev_nav_marin_tenu ; rel Kerr+10 allié "Un jeune marin. Tu l'as empêché de répondre à son père."
++ Tu le retournes, tu le serres contre toi, son visage dans ton épaule. Derrière lui, le poisson appelle encore, « Fils, fils », de plus en plus bas. Puis il se tait. Kerr tremble contre toi jusqu'à ce que quelqu'un le jette à la mer.
 * prudent | Rejeter le poisson à la mer avec un seau, sans le regarder. -> @retour ; aff survie+2 ; flag connait_chose
++ Tu le pousses avec le seau, sans regarder. Il glisse sur les planches, en disant « Fils » une dernière fois, et il tombe. L'eau noire le reprend sans un bruit. Le marin reste à genoux, longtemps, au bord.
 
 === ev_nav_tatouages
 @pool nav
@@ -55,8 +68,11 @@ Pendant un quart de nuit, Delia s'assoit à côté de toi pour réparer une voil
 Elle voit que tu regardes. Elle ne cache pas ses bras.
 « Ceux qu'elle a pris », dit-elle. « Je les écris. Quelqu'un doit les écrire. Le capitaine les écrit dans son livre, moi sur ma peau. » Elle montre le dernier nom, tout frais : JOSS. « Il reste de la place sur les jambes. Après, je sais pas. »
 * compatissant | Lui demander de t'apprendre à piquer l'encre, pour l'aider. -> @retour ; aff compassion+1 loyaute+2 ; flag ev_nav_noms ; rel Delia+15 allié "Le second. Elle porte les noms des disparus sur sa peau. Tu l'aides à les écrire."
++ Elle te montre : l'aiguille, l'encre de seiche, la peau qu'on tend. Tu piques le nom suivant sur son mollet, lettre par lettre, en tremblant. Elle ne bronche pas. « Pas mal », dit-elle. « Le prochain, tu le feras seul{|e}. »
 * audacieux | Lui demander si elle a de la place pour le tien, au cas où. -> @retour ; aff courage+1 ; rel Delia+5 "Le second. Elle a ri, pour la première fois depuis que tu la connais."
++ Delia rit. Un vrai rire, rauque, le premier que tu lui entends. « Pour toi, je ferai de la place sur la joue », dit-elle. « Comme ça, tout le monde le verra. » Elle te donne un coup de coude. C'est presque tendre.
 * prudent | Ne rien dire, et l'aider à recoudre la voile. -> @retour ; aff survie+1 loyaute+1
++ Vous cousez en silence jusqu'à la fin du quart. Ses bras nus, à côté de toi, couverts de noms. Tu ne peux pas t'empêcher de les lire. Elle le sait. Elle te laisse faire.
 
 === ev_nav_cartes
 @pool nav
@@ -66,9 +82,13 @@ Dans l'entrepont, à la lueur d'une bougie, trois marins jouent aux cartes sur u
 « Le mousse ! Assieds-toi. T'as ta louche de ce soir ? Joue-la. »
 Les cartes sont vieilles, grasses, cornées. Tu remarques que le marin qui gagne a une carte de trop dans sa manche. Il te voit le remarquer. Il te fait un clin d'œil.
 * rusé | Jouer, et tricher mieux que lui. -> @retour ; aff ruse+2 ; compte mensonge+1 ; flag ev_nav_triche ; souvenir Jeu de cartes graissé :: Un jeu de cartes de marin, avec une carte de trop. On gagne toujours la main qu'on a besoin de gagner.
++ Tu joues. Tu triches. Mieux que lui. Au bout d'une heure, tu as gagné trois jours d'eau et son jeu de cartes. Il te regarde avec un respect nouveau, et une rancune toute neuve.
 * compatissant | Payer la dette du marin qui a tout perdu, avec ta propre ration. -> @retour ; aff compassion+2 ; flag ev_nav_dette_payee ; rel Kerr+5 "Un jeune marin. Tu as payé sa dette de cartes."
++ Tu poses ta louche d'eau sur le tonneau. Le gagnant hausse les épaules et la boit. Le perdant te regarde, les larmes aux yeux. Il s'appelle Kerr. Tu as soif toute la nuit.
 * audacieux | Montrer la carte cachée à tout le monde. -> @retour ; aff courage+1 loyaute+1 ; flag ev_nav_tricheur_demasque
++ Tu tires la carte de sa manche, devant tout le monde. Les deux autres se lèvent. La bagarre est brève et silencieuse. Le tricheur rend tout ce qu'il a gagné. Il ne t'oubliera pas.
 * prudent | Refuser, et aller dormir. -> @retour ; aff survie+1
++ Tu montes dans ton hamac. En bas, les cartes claquent sur le tonneau jusqu'à l'aube. Le matin, un marin a les lèvres fendues de soif.
 
 === ev_nav_fou
 @pool nav
@@ -110,8 +130,11 @@ Elle te prend la main, regarde la plaie, crache dessus, et la serre dans un morc
 Tu tends la main. Une goutte tombe dans ta paume. Elle est tiède. Elle est douce. Ce n'est pas de l'eau de mer.
 De l'eau douce. Sur un navire qui meurt de soif.
 * audacieux | Récolter les larmes dans un seau, toute la matinée. -> @retour ; aff courage+1 curiosite+1 ; flag ev_nav_larmes_recoltees ; flag nav_sait_origine
++ Tu restes à la proue toute la matinée, le seau sous les mains de bois. Les larmes tombent goutte à goutte. À midi, il y a deux litres d'eau douce. Tu les portes à la cuisine. Personne ne te demande d'où ils viennent. Tout le monde boit.
 * compatissant | Poser ta main sur le bois, sur ses mains, et rester là un moment. -> @retour ; aff compassion+2 ; flag nav_sait_origine ; flag ev_nav_figure_touchee
++ Tu poses ta main sur ses mains de bois. Elles sont tièdes. Pendant une seconde, tu crois sentir des doigts bouger, sous le bois, et serrer les tiens. Puis les larmes s'arrêtent.
 * prudent | Ne rien dire à personne, et ne plus aller à la proue. -> @retour ; aff survie+1 ; compte peur+1
++ Tu ne retournes plus à la proue. Mais la nuit, dans ton hamac, tu entends quelque chose couler, goutte à goutte, à l'avant du navire.
 
 === ev_nav_orrin
 @pool nav
@@ -122,8 +145,11 @@ Tard dans la nuit, en passant devant la cabine du capitaine, tu entends sa voix 
 « Combien encore ? … Oui. … Oui, je sais. … Et après, tu me laisseras ? … Tu promets ? »
 Par le trou de la serrure, tu le vois. Il est assis à son bureau, face au hublot. Et dans le hublot, collé à la vitre de l'autre côté, il y a un visage. Le sien. Plus jeune. Celui qu'il avait le jour du départ.
 * rusé | Écouter jusqu'au bout. -> @retour ; aff curiosite+2 ; flag connait_chose ; flag ev_nav_ecoute_orrin
++ Tu écoutes. « Encore trois », dit le jeune visage. « Après, tu seras libre. » Le capitaine pleure. Il dit merci. Tu recules sans bruit, et tu comptes, dans ta tête, combien vous êtes à bord.
 * compatissant | Frapper à la porte. Doucement. Pour qu'il ne soit pas seul avec ça. -> @retour ; aff compassion+2 ; rel Orrin+10 "Le capitaine. Tu as frappé à sa porte, la nuit où il parlait au hublot."
++ Tu frappes. La voix s'arrête net. Le capitaine ouvre, le visage défait. Derrière lui, le hublot est noir. Il te regarde longtemps. « Entre », dit-il. Vous ne parlez pas. Il te sert un verre de rhum, et il boit le sien, et il ne regarde plus le hublot.
 * prudent | Partir sans bruit. -> @retour ; aff survie+1 ; compte peur+1
++ Tu pars. Derrière la porte, le capitaine rit, doucement, comme un homme qui parle à un vieil ami.
 
 === ev_nav_rats
 @pool nav
@@ -133,5 +159,8 @@ Dans la cale, un bruit de pluie. Des milliers de petites pattes. Les rats du Lam
 Le dernier rat s'arrête devant toi. Il est vieux, gris, il lui manque une oreille. Il te regarde.
 Puis il fait demi-tour, et il retourne dans son trou, au fond de la cale, tout seul.
 * compatissant | Lui laisser une miette de ton biscuit, à l'entrée du trou. -> @retour ; aff compassion+1 curiosite+1 ; echo Rat du Lamentation (fragment) :: L'écho d'un vieux rat gris à l'oreille coupée. Il sent toujours d'où viendra le danger.
++ Tu poses une miette devant le trou. Le vieux rat sort, la renifle, et la prend. Il reste. Le dernier rat du Lamentation. Tu ne sais pas pourquoi, mais ça te rassure.
 * prudent | Remonter dire à Delia que les rats sont partis. -> @retour ; aff loyaute+1 survie+1 ; rel Delia+5 "Le second. Elle a pâli quand tu lui as parlé des rats."
++ Delia pâlit. « Tous ? » Tu dis oui. Elle regarde la mer, puis le ciel. « Alors c'est pour bientôt. » Elle ne dit pas quoi.
 * cruel | L'écraser. Les rats portent malheur. -> @retour ; aff cruaute+1 ; compte cruaute+1
++ Tu l'écrases. Il ne fuit pas. Il te regarde jusqu'au bout. Le soir, dans la cale, tu as l'impression d'entendre des pattes. Mais il n'y a plus de rats.
