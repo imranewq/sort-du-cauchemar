@@ -147,7 +147,7 @@ Ordre de travail conseillé. Pousser après chaque point.
 - [x] Bug : après un choix suivi d'un tirage d'événements, le texte suivant racontait autre chose, et le récit du choix n'arrivait que deux scènes plus tard. Le moteur accepte maintenant des lignes `+` sous un choix (récit immédiat, affiché juste sous le choix, seulement si le test réussit) : voir `docs/DSL.md`. 105 paragraphes déplacés automatiquement, 3 à la main ; le validateur signale désormais tout « récit décalé ».
 - [x] Bug : des réussites racontées après un échec (flag posé avant le `test`) : 20 textes protégés (Académie, Rivage, Song, Cloches, Mine, Vaudrenne). Outil de contrôle : `node outils/recits.js`.
 - [x] Deux choix du Col qui recevaient le même récit : chacun a maintenant le sien.
-- [x] Récits immédiats ajoutés aux choix d'événements des réserves en version longue (Prologue, 5 Premiers Cauchemars, Académie, Rivage, Cité, monde éveillé, Sud) : 315 récits. Restent sans récit les réserves du prototype (`ev_cauchemars_2_3`, `ev_sommet_audela`), à traiter quand ces actes seront réécrits.
+- [x] Récits immédiats ajoutés aux choix d'événements des réserves en version longue (Prologue, 5 Premiers Cauchemars, Académie, Rivage, Cité, monde éveillé, Sud) : 316 récits. Restent sans récit les réserves du prototype (`ev_cauchemars_2_3`, `ev_sommet_audela`), à traiter quand ces actes seront réécrits.
 
 ### Ensuite
 - [ ] Étape 4 selon `docs/PLAN.md` : Actes V à VIII et les Cauchemars suivants, en version longue (à confirmer avec l'utilisateur).
