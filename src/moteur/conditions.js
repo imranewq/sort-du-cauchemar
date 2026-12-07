@@ -129,7 +129,7 @@ export function evalCond(s, cond, donnees) {
 /* Liste des atomes d'une condition (pour le validateur) */
 export function atomesCond(cond) {
   const res = [];
-  const parcourir = n => { if (!n) return; if (n.t === 'atome') res.push(n); else { parcourir(n.a); parcourir(n.b); } };
+  const parcourir = (n, neg = false) => { if (!n) return; if (n.t === 'atome') res.push(neg ? Object.assign({}, n, { non: true }) : n); else if (n.t === 'non') parcourir(n.a, !neg); else { parcourir(n.a, neg); parcourir(n.b, neg); } };
   if (cond) parcourir(compilerCond(cond).arbre);
   return res;
 }

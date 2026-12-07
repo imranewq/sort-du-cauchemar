@@ -270,7 +270,9 @@ Le dortoir est une longue salle de quarante lits en fer, avec des couvertures gr
 Il reste quatre semaines avant le solstice d'hiver. Avant que le Sort vienne vous chercher, tous, et vous jette dans le Royaume des Rêves. Quatre semaines pour apprendre à ne pas mourir.
 * prudent | Dormir. Le premier jour de cours commence à cinq heures. -> ~aca*2>a2_cours ; aff survie+1 ; flag nuit_dort
 * compatissant | Aller voir les noms soulignés en rouge, et parler à ceux qui pleurent. -> ~aca*2>a2_cours ; aff compassion+2 ; flag nuit_rouges
++ Les noms soulignés en rouge, tu as appris ce qu'ils voulaient dire : surveillance. Une fille au Défaut qui l'empêche de dormir t'a dit qu'elle avait entendu un surveillant parler d'« écarter » les cas les plus lourds avant le solstice. Elle ne savait pas ce que ça voulait dire. Elle avait l'air de le savoir quand même.
 * rusé | Recopier le tableau entier. Les notes des autres diront qui vaut quoi. -> ~aca*2>a2_cours ; aff ruse+1 curiosite+1 ; flag nuit_tableau
++ Tu as passé la nuit sur les chiffres. Il y a des choses intéressantes, dans un tableau. La note de Sunny, par exemple : exactement la moyenne, au point près. Personne n'est exactement dans la moyenne par hasard.
 
 # ---------------------------------------------------------------------
 # SEMAINE 2 : LES COURS
@@ -280,8 +282,6 @@ Il reste quatre semaines avant le solstice d'hiver. Avant que le Sort vienne vou
 @lieu aca_arene
 @effets decouvre aca_arene ; decouvre aca_bibli
 @journal Les cours de Garrow | Il faut choisir comment se préparer.
-?flag:nuit_rouges :: Les noms soulignés en rouge, tu as appris ce qu'ils voulaient dire : surveillance. Une fille au Défaut qui l'empêche de dormir t'a dit qu'elle avait entendu un surveillant parler d'« écarter » les cas les plus lourds avant le solstice. Elle ne savait pas ce que ça voulait dire. Elle avait l'air de le savoir quand même.
-?flag:nuit_tableau :: Tu as passé la nuit sur les chiffres. Il y a des choses intéressantes, dans un tableau. La note de Sunny, par exemple : exactement la moyenne, au point près. Personne n'est exactement dans la moyenne par hasard.
 L'instructeur principal entre dans l'amphithéâtre à cinq heures précises. Un homme massif d'une soixantaine d'années, le crâne rasé, un bandeau de cuir sur l'œil gauche, et une démarche lourde de quelqu'un qui a porté des choses lourdes très longtemps. Il pose sur le bureau un crâne de la taille d'un fauteuil. Le bois du bureau gémit.
 « Garrow. Maître. Instructeur. » Il tapote l'os. « Bête Déchue. Un spécimen moyen. Dans le Royaume des Rêves, il y en a des milliers. La plupart d'entre vous mourront avant d'en voir une. Les autres mourront après. Mon travail est d'augmenter un peu la durée entre les deux. »
 Personne ne rit. Il a l'air satisfait.
@@ -336,7 +336,7 @@ L'infirmière de l'Académie te pose huit points de suture, sans anesthésie, pa
 @lieu aca_arene
 @journal Après le duel | La salle d'armes a tout vu.
 ?flag:duel_frontal & flag:duel_gagne :: Tu as pris trois coups pour en rendre un. Le dernier a suffi : Rhyse a fini à genoux, plus surpris que blessé, une main sur les côtes. Garrow a hoché la tête une seule fois. Tes bras sont noirs de bleus jusqu'aux coudes.
-?flag:duel_ruse :: Rhyse s'attendait à un duel d'escrime. Tu lui as servi {capa}, au moment exact où il levait les bras pour finir. Il n'a jamais compris ce qui l'avait mis au tapis, et toute la salle en a parlé jusqu'au soir.
+?flag:duel_ruse & flag:duel_gagne :: Rhyse s'attendait à un duel d'escrime. Tu lui as servi {capa}, au moment exact où il levait les bras pour finir. Il n'a jamais compris ce qui l'avait mis au tapis, et toute la salle en a parlé jusqu'au soir.
 ?flag:duel_force :: Ton Aspect a frappé sa lame comme un marteau frappe une cloche. L'épée de Rhyse a volé à travers la salle et s'est plantée dans une poutre. Il a regardé sa main vide pendant trois longues secondes.
 ?flag:duel_lu :: Tu as vu chacune de ses attaques avant qu'il la lance. Il a frappé vingt fois dans le vide. Au vingt et unième coup, il a trébuché sur sa propre colère, et ta lame était déjà sur sa gorge.
 ?flag:duel_garde :: Il a frappé, frappé, frappé contre ton Aspect, jusqu'à ce que ses bras tremblent et que son souffle siffle. Tu n'as porté qu'un coup, à la fin, quand il ne pouvait plus lever son épée.
@@ -515,9 +515,13 @@ Un pas. Un coup. Un retour.
 Elle te tend la deuxième épée d'entraînement, posée contre un banc. Elle ne dit pas « prends-la ». Elle te la tend, c'est tout, et elle attend.
 ?blessure:tempe / blessure:cuisse_fosse / blessure:morsure_fosse :: Elle regarde tes points de suture, puis tes yeux. « Blessé{|e} », dit-elle. « Là-bas, tu le seras tout le temps. Autant apprendre comme ça. »
 * audacieux | Prendre l'épée, et lui demander de t'apprendre. -> ~aca*2>a2_alerte ; aff courage+2 loyaute+1 ; rel Nephis+15 "Elle t'a entraîné{|e} une nuit entière sans dire un mot." ; flag entraine_nephis
++ Tu as pris l'épée. Elle t'a corrigé{|e} sans un mot, en déplaçant ton coude du bout de sa lame, en poussant ton pied avec le sien. Jusqu'à l'aube. Tu ne sentais plus tes bras. Elle a dit « Demain », et elle est partie. Elle est revenue le lendemain. Le surlendemain aussi.
 * compatissant | Prendre l'épée, et lui demander ce qu'elle compte en faire, de cette lignée. -> ~aca*2>a2_alerte ; aff curiosite+1 compassion+1 ; rel Nephis+10 "Elle t'a dit qu'elle voulait aller très loin. Plus loin que tous les autres." ; flag nephis_but
++ « Ce que j'en ferai ? » Elle a fait un pas, un coup, un retour. « Je vais aller plus loin que tous ceux qui ont tué mon Clan. Plus haut. Et je vais leur demander pourquoi. » Elle l'a dit sans colère, comme on annonce un itinéraire.
 * rusé | Ne pas prendre l'épée. Lui demander pourquoi elle te la tend, à toi. -> ~aca*2>a2_alerte ; aff ruse+1 curiosite+1 ; rel Nephis+5 ; flag nephis_pourquoi
++ « Parce que tu n'as pas fait semblant de passer par hasard », a-t-elle dit. Puis elle a reposé l'épée contre le banc, et elle a recommencé, seule. L'épée est restée là, toutes les nuits suivantes, au cas où.
 * prudent | La laisser seule. Certaines personnes ont besoin de leur nuit. -> ~aca*2>a2_alerte ; aff survie+1 ; rel Nephis+5 ; flag nephis_laissee
++ Tu es reparti{|e} sans bruit. En te retournant, à la porte du dortoir, tu l'as vue qui te regardait partir. Elle a hoché la tête, une fois. Tu ne sais pas si c'était un remerciement ou un congé.
 
 # ---------------------------------------------------------------------
 # SEMAINE 3 : LA PORTE
@@ -527,10 +531,6 @@ Elle te tend la deuxième épée d'entraînement, posée contre un banc. Elle ne
 @lieu aca_terrain
 @effets decouvre aca_terrain
 @journal La marche | Une Porte s'est ouverte sur le terrain d'exercice.
-?flag:entraine_nephis :: Tu as pris l'épée. Elle t'a corrigé{|e} sans un mot, en déplaçant ton coude du bout de sa lame, en poussant ton pied avec le sien. Jusqu'à l'aube. Tu ne sentais plus tes bras. Elle a dit « Demain », et elle est partie. Elle est revenue le lendemain. Le surlendemain aussi.
-?flag:nephis_but :: « Ce que j'en ferai ? » Elle a fait un pas, un coup, un retour. « Je vais aller plus loin que tous ceux qui ont tué mon Clan. Plus haut. Et je vais leur demander pourquoi. » Elle l'a dit sans colère, comme on annonce un itinéraire.
-?flag:nephis_pourquoi :: « Parce que tu n'as pas fait semblant de passer par hasard », a-t-elle dit. Puis elle a reposé l'épée contre le banc, et elle a recommencé, seule. L'épée est restée là, toutes les nuits suivantes, au cas où.
-?flag:nephis_laissee :: Tu es reparti{|e} sans bruit. En te retournant, à la porte du dortoir, tu l'as vue qui te regardait partir. Elle a hoché la tête, une fois. Tu ne sais pas si c'était un remerciement ou un congé.
 La troisième semaine, Garrow et Adlen emmènent toute l'Académie en marche. Tous les Dormeurs, Héritiers compris, trois cents adolescents en colonne dans la neige, sur le terrain d'exercice qui s'étend entre l'enceinte et la forêt de pins morts. Vingt kilomètres, avec un sac de quinze kilos. « Là-bas, vous marcherez plus que vous ne vous battrez », a dit Garrow. « Ceux qui s'arrêtent seront laissés. Ici, ce sera symbolique. Profitez-en. »
 Il fait moins quinze. Le ciel est blanc. Le souffle de la colonne monte au-dessus d'elle comme la fumée d'un train.
 ---
@@ -643,10 +643,15 @@ Varga est là, elle aussi, son gobelet à la main, qu'elle ne boit pas. Elle par
 ?dtag:portes & flag:defaut_cache :: Varga passe devant toi sans s'arrêter. Ton dossier dit que ton Défaut est inoffensif. Tu as menti, et ce mensonge vient de te sauver, pendant que deux autres, qui avaient dit la vérité, partent entre deux hommes en civil.
 On ne les reverra pas.
 * compatissant | Rester avec les morts, cette nuit. Quelqu'un doit veiller. -> ~aca*2>a2_cohorte ; aff compassion+2 loyaute+1 ; flag veille_morts
++ Tu as veillé les morts toute la nuit, assis{|e} sur le parquet froid du gymnase, entre les draps blancs. Vers trois heures, Sunny est venu s'asseoir à l'autre bout de la rangée, sans un mot. Vers cinq heures, Nephis. Vous n'avez pas parlé. Au matin, Garrow est entré, le bras en écharpe ou la manche vide, et il a hoché la tête.
 * audacieux | Te mettre devant Varga, et lui demander où elle emmène ces deux-là. -> ~aca*2>a2_cohorte ; aff courage+2 compassion+1 ; flag defend_ecartes ; rel Varga+10 "Tu lui as demandé où elle emmenait les écartés. Elle t'a répondu : « Là où on ne meurt pas tout de suite. »"
++ « Là où on ne meurt pas tout de suite », avait dit Varga. Puis, plus bas : « Vous croyez que c'est moi qui décide ? Je décide de qui je laisse partir. C'est tout ce que j'ai. » Elle avait l'air plus vieille que le matin.
 * rusé | T'approcher de Hesse, et écouter ce qu'on dit des Portes et de ceux qui les appellent. -> ~aca*2>a2_cohorte ; aff curiosite+2 ruse+1 ; flag savoir_portes ; bloque dtag:discretion :: {defaut} : Hesse te remarquerait avant que tu sois à portée de voix.
++ Tu as entendu Hesse. « Les Portes ne s'ouvrent pas au hasard. Elles s'ouvrent là où le Cauchemar est le plus proche. Une Académie pleine de Dormeurs, à trois semaines du solstice… » Elle n'avait pas fini sa phrase. Elle n'en avait pas eu besoin.
 * prudent | Te faire oublier. Ce soir, on regarde qui attire l'attention. -> ~aca*2>a2_cohorte ; aff survie+2 ; flag apres_invisible
++ Tu t'es fait{|e} oublier. Personne ne t'a rien demandé. Personne ne t'a rien reproché. Personne ne s'est souvenu{|e} de toi non plus, et le lendemain, ça avait un goût de cendre.
 * cruel | Glisser à un surveillant le nom d'un garçon de ton dortoir qui dit entendre la Porte, la nuit. -> ~aca*2>a2_cohorte ; aff cruaute+2 ambition+1 ; compte trahison+1 ; compte cruaute+1 ; flag denonce_ecarte
++ Le garçon a disparu le lendemain matin. Son lit a été défait, sa malle emportée. Personne ne sait qui l'a dénoncé. Tu le sais, toi. Le soir, en te couchant, tu as regardé son lit vide, et il t'a regardé{|e} aussi.
 
 # ---------------------------------------------------------------------
 # SEMAINE 4 : LA COHORTE ET LE SOLSTICE
@@ -656,11 +661,6 @@ On ne les reverra pas.
 @lieu aca_cour
 @si blessure:nombre>=1 :: guerit tout ; flag cicatrices_academie
 @journal La cohorte | Tu as choisi tes alliés pour le Royaume des Rêves.
-?flag:veille_morts :: Tu as veillé les morts toute la nuit, assis{|e} sur le parquet froid du gymnase, entre les draps blancs. Vers trois heures, Sunny est venu s'asseoir à l'autre bout de la rangée, sans un mot. Vers cinq heures, Nephis. Vous n'avez pas parlé. Au matin, Garrow est entré, le bras en écharpe ou la manche vide, et il a hoché la tête.
-?flag:defend_ecartes :: « Là où on ne meurt pas tout de suite », avait dit Varga. Puis, plus bas : « Vous croyez que c'est moi qui décide ? Je décide de qui je laisse partir. C'est tout ce que j'ai. » Elle avait l'air plus vieille que le matin.
-?flag:savoir_portes :: Tu as entendu Hesse. « Les Portes ne s'ouvrent pas au hasard. Elles s'ouvrent là où le Cauchemar est le plus proche. Une Académie pleine de Dormeurs, à trois semaines du solstice… » Elle n'avait pas fini sa phrase. Elle n'en avait pas eu besoin.
-?flag:apres_invisible :: Tu t'es fait{|e} oublier. Personne ne t'a rien demandé. Personne ne t'a rien reproché. Personne ne s'est souvenu{|e} de toi non plus, et le lendemain, ça avait un goût de cendre.
-?flag:denonce_ecarte :: Le garçon a disparu le lendemain matin. Son lit a été défait, sa malle emportée. Personne ne sait qui l'a dénoncé. Tu le sais, toi. Le soir, en te couchant, tu as regardé son lit vide, et il t'a regardé{|e} aussi.
 ?flag:cicatrices_academie :: Le médecin de l'Académie a recousu ce qui pouvait l'être, posé des attelles, refait des pansements. En deux semaines, la douleur s'est retirée. Il reste les cicatrices, nouvelles par-dessus les anciennes, et la façon dont ton corps se souvient, maintenant, avant toi.
 Il reste dix jours avant le solstice, et l'Académie a changé. On ne rit plus dans les couloirs. Les Héritiers et les Dormeurs ordinaires mangent toujours à des tables séparées, mais ils se regardent autrement, comme des gens qui ont vu la même chose. Sur le terrain d'exercice, au bord de l'étang, il y a une tache dans la neige qui ne fond pas, là où la Porte s'est ouverte. Personne ne s'en approche.
 Tout le monde forme des groupes. Tout le monde sait que le Sort ne les déposera pas forcément au même endroit, que le Royaume des Rêves est immense et que la plupart des cohortes ne se retrouveront jamais. Ils le font quand même, parce qu'il faut bien croire en quelque chose.

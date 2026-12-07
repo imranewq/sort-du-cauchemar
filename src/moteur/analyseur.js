@@ -118,6 +118,21 @@ function analyserFichier(fichier, texte, scenes, pools, erreurs) {
       continue;
     }
 
+    if (l.startsWith('+ ')) {
+      // + texte  /  + ?condition :: texte   : récit immédiat du choix précédent
+      // (affiché en tête de la scène suivante ; seulement si le test réussit).
+      const ch = cur.choix[cur.choix.length - 1];
+      if (!ch) { err('récit « + » sans choix au-dessus'); continue; }
+      let t = l.slice(2).trim(), cond = null;
+      if (t.startsWith('?')) {
+        const j = t.indexOf(' :: ');
+        if (j < 0) { err('récit conditionnel sans « :: »'); continue; }
+        cond = t.slice(1, j).trim(); verifCond(cond, err); t = t.slice(j + 4).trim();
+      }
+      (ch.recit = ch.recit || []).push({ cond, texte: t });
+      continue;
+    }
+
     if (l.startsWith('?')) {
       const j = l.indexOf(' :: ');
       if (j < 0) { err('paragraphe conditionnel sans « :: »'); continue; }

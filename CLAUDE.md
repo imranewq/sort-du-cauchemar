@@ -110,6 +110,7 @@ Commits :
 - Un choix ne peut avoir qu'un seul `si` : combiner avec `&` et des parenthèses.
 - Les flags de réussite (`exploit`, `secret_*`) se placent **après** le `test`.
 - Les conditions `?flag:` d'une scène sont évaluées à l'affichage, **après** ses `@effets` et `@si` : pour raconter un flag qu'on pose dans la même scène, poser un flag dédié et le tester.
+- **Récit décalé** (bug signalé par l'utilisateur) : un choix qui mène à un tirage d'événements (`~reserve>suite`) se raconte avec des lignes `+` sous le choix, jamais dans la scène `suite`. Et un flag posé avant un `test` ne doit pas faire raconter une réussite après un échec. Vérifier avec `node outils/recits.js`.
 - Toute scène de mort doit rester atteignable (sinon erreur « scène inaccessible »).
 - Les chiffres des avertissements et des statistiques : les recopier de `npm run valider`, ne pas les deviner.
 

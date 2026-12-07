@@ -136,7 +136,7 @@ Il ne l'avait pas. Il le sait. Il ne l'a pas dit comme un mensonge, d'ailleurs :
 @lieu rivage_statue
 @effets decouvre rivage_statue
 @journal Trois Dormeurs | Tu as rejoint Sunny, Nephis et Cassie.
-?flag:combat_flanc :: Tu frappes la bête au flanc, là où la carapace s'articule, et elle se retourne vers toi. C'est tout ce dont Sunny avait besoin : son épée s'enfonce sous la mâchoire. Elle s'effondre. Sunny te regarde, couvert de sang gris. « Toi. Bien sûr. J'avais la situation en main. » Il ne l'avait pas.
+?flag:combat_flanc & !flag:combat_mordu :: Tu frappes la bête au flanc, là où la carapace s'articule, et elle se retourne vers toi. C'est tout ce dont Sunny avait besoin : son épée s'enfonce sous la mâchoire. Elle s'effondre. Sunny te regarde, couvert de sang gris. « Toi. Bien sûr. J'avais la situation en main. » Il ne l'avait pas.
 ?flag:combat_capa_force :: Ton Aspect frappe la carapace comme un marteau. Elle se fend en étoile. La bête titube, et Sunny n'a plus qu'à finir. Il te regarde ensuite, longtemps, comme on regarde une arme qu'on n'avait pas vue sur la table.
 ?flag:combat_capa_ombre :: Tu passes sous elle comme une ombre sous une porte. Une patte cède. Elle s'effondre sur le côté, et l'épée de Sunny trouve la gorge. « Pas mal », dit-il. Venant de lui, c'est une ovation.
 ?flag:combat_capa_lu :: « Gauche ! Maintenant, recule ! » Sunny obéit sans réfléchir, et les mandibules se referment sur du vide, deux fois, trois fois. À la quatrième, il plante son épée. Il te regarde, essoufflé. « Comment tu savais ? »
@@ -210,7 +210,7 @@ Sunny te hisse, les dents serrées, les veines saillantes au cou, et tu sens, so
 @lieu rivage_statue
 @si dtag:sommeil :: blessure epuisement Épuisement :: Ton Défaut ne t'a pas laissé dormir. Tes gestes ont une demi-seconde de retard.
 @journal La nuit sur la statue | Une nuit au-dessus de la mer noire.
-?flag:mer_porte :: Tu arrives en haut avec Cassie sur le dos, les bras en feu. Tu la poses sur la pierre. Elle ne dit rien. Elle garde sa main sur ton épaule, longtemps, comme pour vérifier que tu es bien là.
+?flag:mer_porte & !flag:dette_sunny :: Tu arrives en haut avec Cassie sur le dos, les bras en feu. Tu la poses sur la pierre. Elle ne dit rien. Elle garde sa main sur ton épaule, longtemps, comme pour vérifier que tu es bien là.
 ?flag:mer_corde :: Ta corde de ceintures tient. Cassie monte la première, puis Nephis, à reculons, l'épée toujours tournée vers l'eau. La forme pâle frappe la statue juste sous ses pieds, une seconde trop tard.
 ?flag:mer_seul :: Tu montes vite, sans te retourner. En haut, tu entends Nephis hisser Cassie, seule, en jurant entre ses dents. Personne ne te dit rien. C'est pire.
 ?flag:mer_epaule :: Ton pied s'est posé sur l'épaule de Cassie, et elle a glissé de deux mètres. Nephis l'a rattrapée. Elle a levé les yeux vers toi, une seule fois.
@@ -225,10 +225,15 @@ Personne ne dort vraiment. Nephis veille, l'épée sur les genoux, les yeux fix�
 Vous mangez la seule chose que vous avez : rien. Vous buvez la seule chose que vous avez : l'eau de pluie restée dans un creux de la pierre, saumâtre, tiède, qui a le goût du lichen. Cassie en boit une gorgée et la recrache. Puis elle en boit une autre, et la garde.
 Vers le milieu de la nuit, Nephis parle, sans quitter l'eau des yeux. « Demain, on marche vers la cité. On trouve à manger en route ou on ne mange pas. On ne se sépare pas. Ceux qui ne suivent pas restent. » Elle ne regarde personne en particulier. Elle n'a pas besoin.
 * rusé | Poser à Sunny une question piège sur son Aspect. Une question à laquelle on ne peut répondre qu'en mentant ou en se taisant. -> ~rivage*2>a3_jour2 ; aff ruse+2 curiosite+1 ; flag secret_sunny ; si flag:soupcon_sunny
++ Sunny te fixe longtemps après ta question. Il ne répond pas. Puis il dit, très bas : « Tu es plus malin{|e} que tu n'en as l'air. Ce n'est pas un compliment. » Il a compris que tu as compris : il ne peut pas mentir. Il ne te le pardonnera peut-être jamais. Ou peut-être que si, justement.
 * compatissant | Demander à Nephis ce qu'elle compte faire, vraiment. -> ~rivage*2>a3_jour2 ; aff curiosite+1 loyaute+1 ; rel Nephis+10 "Elle t'a parlé de la tour rouge et de la Porte." ; flag plan_nephis
++ Nephis t'a dit, sans détour, ce qu'elle veut : traverser le labyrinthe, atteindre la Cité Sombre, gravir la Flèche Écarlate et passer la Porte qui s'y trouve. « Les autres attendront qu'on vienne les chercher. Personne ne viendra. »
 * compatissant | Rester près de Cassie et lui raconter le ciel, qu'elle ne voit pas. -> ~rivage*2>a3_jour2 ; aff compassion+2 ; rel Cassie+15 "Tu lui as décrit le ciel gris du Royaume des Rêves." ; flag nuit_ciel_cassie
++ Tu lui as raconté le ciel. Gris, sans soleil, sans étoiles. Elle a ri, doucement. « Alors je ne rate rien. » Puis elle s'est endormie contre ton bras, la seule à dormir cette nuit-là.
 * prudent | Monter la garde avec Nephis sans un mot. -> ~rivage*2>a3_jour2 ; aff loyaute+1 survie+1 ; rel Nephis+10 ; flag nuit_garde_nephis
++ Vous avez veillé ensemble jusqu'à l'aube. Pas un mot. À un moment, une forme a jailli de l'eau vers la statue, et vos deux lames se sont levées en même temps. Elle est retombée. Nephis a hoché la tête.
 * audacieux | T'asseoir dans l'ombre, à côté de Sunny, et regarder l'eau avec lui. -> ~rivage*2>a3_jour2 ; aff courage+1 curiosite+1 ; rel Sunny+10 "Vous avez regardé la mer noire ensemble, la première nuit." ; flag nuit_ombre_sunny
++ Tu t'es assis{|e} dans l'ombre, à côté de lui. Il n'a rien dit. Au bout d'une heure, il a murmuré : « La grande, en bas. Elle tourne autour de nous depuis le début. Elle attend que quelqu'un tombe. » Tu n'as pas demandé comment il le savait.
 
 # ---------------------------------------------------------------------
 # JOUR 2 : LA MARCHE
@@ -237,11 +242,6 @@ Vers le milieu de la nuit, Nephis parle, sans quitter l'eau des yeux. « Demain,
 === a3_jour2
 @lieu labyrinthe
 @journal La marche | Le deuxième jour dans le labyrinthe.
-?flag:secret_sunny :: Sunny te fixe longtemps après ta question. Il ne répond pas. Puis il dit, très bas : « Tu es plus malin{|e} que tu n'en as l'air. Ce n'est pas un compliment. » Il a compris que tu as compris : il ne peut pas mentir. Il ne te le pardonnera peut-être jamais. Ou peut-être que si, justement.
-?flag:plan_nephis :: Nephis t'a dit, sans détour, ce qu'elle veut : traverser le labyrinthe, atteindre la Cité Sombre, gravir la Flèche Écarlate et passer la Porte qui s'y trouve. « Les autres attendront qu'on vienne les chercher. Personne ne viendra. »
-?flag:nuit_ciel_cassie :: Tu lui as raconté le ciel. Gris, sans soleil, sans étoiles. Elle a ri, doucement. « Alors je ne rate rien. » Puis elle s'est endormie contre ton bras, la seule à dormir cette nuit-là.
-?flag:nuit_garde_nephis :: Vous avez veillé ensemble jusqu'à l'aube. Pas un mot. À un moment, une forme a jailli de l'eau vers la statue, et vos deux lames se sont levées en même temps. Elle est retombée. Nephis a hoché la tête.
-?flag:nuit_ombre_sunny :: Tu t'es assis{|e} dans l'ombre, à côté de lui. Il n'a rien dit. Au bout d'une heure, il a murmuré : « La grande, en bas. Elle tourne autour de nous depuis le début. Elle attend que quelqu'un tombe. » Tu n'as pas demandé comment il le savait.
 Au matin, la mer s'est retirée. Pas d'un coup : elle s'est enfoncée dans le sol, dans le corail, comme de l'eau dans une éponge, en laissant derrière elle des flaques noires, des algues, et des choses mortes. Beaucoup de choses mortes. Des poissons sans yeux. Une créature à tentacules, de la taille d'un chien, qui se dessèche au soleil absent. Et, au pied de la statue, un bras humain, seul, coupé net à l'épaule, avec une manche d'uniforme de l'Académie.
 Personne ne dit rien. Cassie demande ce que c'est. Personne ne répond. Elle comprend.
 ---
@@ -349,14 +349,22 @@ Ce sont des choses pâles, de la taille d'un enfant, à la peau lisse et translu
 Nephis se place au bord, l'épée levée. Sunny de l'autre côté. Cassie au centre, accroupie. Toi, il te reste un bord. Le premier Rampant passe la tête au-dessus de la plateforme, et sa bouche ronde s'ouvre sur toi.
 ?blessure:nombre>=1 :: Tes blessures se réveillent. Tu n'es pas en état pour une longue nuit.
 * audacieux | Tenir ton bord, frapper chaque tête qui dépasse, toute la nuit s'il le faut. -> ~rivage*2>a3_jour3 ; aff courage+2 ; flag nuit2_tenir ; test aff:courage>=27 / aff:survie>=35 / flag:epee_lior & aff:courage>=24 sinon a3_nuit2_blesse
++ Tu as tenu ton bord toute la nuit. Chaque tête pâle qui dépassait, tu l'as frappée. À l'aube, tu ne sentais plus tes bras, et il y avait au pied de la tour un tas de corps translucides que la mer a repris en se retirant.
 * audacieux | Balayer la paroi avec {capa} et faire tomber une grappe entière. -> ~rivage*2>a3_jour3 ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag nuit2_capa_force
++ Ton Aspect a balayé la paroi comme un revers de main. Une grappe entière de Rampants est tombée dans l'eau noire avec un bruit de pluie. Ils ne sont pas remontés de ton côté de toute la nuit.
 * prudent | Couvrir Cassie et ton bord à la fois derrière {capa}. -> ~rivage*2>a3_jour3 ; aff loyaute+2 ; si famille:garde / famille:soin ; flag nuit2_capa_garde ; rel Cassie+10 "Tu l'as couverte toute la nuit des Rampants." ; blessure griffes_rampant Avant-bras griffé :: Les griffes recourbées d'un Rampant ont labouré ton bras. La plaie suinte une humeur pâle.
++ Tu as couvert Cassie et ton bord jusqu'à l'aube. Ton bras saigne d'une humeur pâle. Cassie, elle, n'a pas une égratignure. Elle a dormi, à la fin, contre ton dos.
 * rusé | Disparaître contre la paroi avec {capa}, et frapper les Rampants dans le dos, un par un, dès qu'ils passent. -> ~rivage*2>a3_jour3 ; aff ruse+2 ; si famille:ombre / famille:mouvement ; flag nuit2_capa_ombre
++ Tu as passé la nuit collé{|e} à la paroi, invisible, à frapper les Rampants dans le dos dès qu'ils te dépassaient. Ils ne t'ont jamais trouvé{|e}. Sunny t'a regardé{|e} faire, avec une expression bizarre, presque jalouse.
 * prudent | Voir avec {capa} où ils montent, et le dire aux autres avant chaque vague. -> ~rivage*2>a3_jour3 ; aff curiosite+1 loyaute+1 ; si famille:perception / famille:esprit / famille:parole ; compte commande+1 ; flag nuit2_capa_lu
++ « Gauche. Trois. Derrière Nephis. » Toute la nuit, tu as annoncé les vagues avant qu'elles arrivent. Personne n'a été touché. Nephis, à l'aube, a dit : « Bien. » Une fois.
 * rusé | Allumer le lichen et les os en feu au bord de la plateforme. Ces choses sortent de l'eau ; elles n'aiment peut-être pas le feu. -> ~rivage*2>a3_jour3 ; aff ruse+2 curiosite+1 ; flag nuit2_feu ; test aff:ruse>=20 / aff:curiosite>=25 sinon a3_nuit2_blesse
++ Le feu de lichen et d'os a pris, d'une flamme bleue qui puait. Les Rampants ont reculé devant elle en sifflant, et ils ont tourné autour de la tour toute la nuit, sans oser monter. Le feu s'est éteint une heure avant l'aube. Une heure, c'était supportable.
 * cruel | Pousser la chair de Charognard cachée dans l'eau, de l'autre côté. Ils iront manger là-bas, et pas toi. -> ~rivage*2>a3_jour3 ; aff cruaute+1 ruse+1 survie+1 ; si flag:chasse_reserve ; flag nuit2_appat
++ La chair de Charognard a flotté dans l'eau noire, de l'autre côté de la tour. Les Rampants y sont allés. Ils se sont battus entre eux pour elle. Personne ne t'a demandé d'où elle venait. Sunny, lui, a reniflé l'air, et il t'a regardé{|e} longtemps.
 * prudent | Reculer au centre, contre Cassie, et laisser les autres tenir les bords. -> a3_nuit2_blesse ; aff survie+2 ; compte recul+1 ; flag nuit2_recul
 * audacieux | Sauter sur la paroi et descendre les frapper là où ils grimpent, avant qu'ils arrivent en haut. -> ~rivage*2>a3_jour3 ; aff courage+3 ; compte affront+1 ; flag nuit2_saut ; test aff:courage>=31 sinon a3_mort_rampants
++ Tu es descendu{|e} sur la paroi, et tu es remonté{|e}. Personne ne sait comment. Nephis t'a regardé{|e} comme on regarde un fou, puis comme on regarde un égal.
 
 === a3_nuit2_blesse
 @lieu labyrinthe
@@ -370,6 +378,7 @@ Une épée d'argent le traverse de part en part. Nephis. Elle le jette par-dessu
 Le reste de la nuit est une seule longue minute. Les Rampants montent. Vous les faites tomber. Ils remontent. Ta main saigne. Ton bras brûle. Cassie, au centre, dit « gauche » ou « derrière toi » d'une voix tranquille, et elle a toujours raison.
 À l'aube, la mer redescend, et les Rampants avec elle, comme s'ils n'avaient jamais existé. Il reste sur la plateforme des taches pâles, et ton bras, qui suinte une humeur claire, et qui pue la mer.
 * prudent | Laver la plaie avec l'eau de pluie, et serrer les dents. -> ~rivage*2>a3_jour3 ; aff survie+1 ; flag nuit2_blesse
++ Ton bras suinte toujours. L'odeur de la mer ne le quitte pas.
 
 === a3_mort_rampants
 @lieu labyrinthe
@@ -389,15 +398,6 @@ L'eau noire est froide comme une absence. Elle se referme sans un bruit. Dessous
 === a3_jour3
 @lieu labyrinthe
 @journal La chaussée | Le troisième jour. Un Héritier dans les ruines.
-?flag:nuit2_tenir :: Tu as tenu ton bord toute la nuit. Chaque tête pâle qui dépassait, tu l'as frappée. À l'aube, tu ne sentais plus tes bras, et il y avait au pied de la tour un tas de corps translucides que la mer a repris en se retirant.
-?flag:nuit2_capa_force :: Ton Aspect a balayé la paroi comme un revers de main. Une grappe entière de Rampants est tombée dans l'eau noire avec un bruit de pluie. Ils ne sont pas remontés de ton côté de toute la nuit.
-?flag:nuit2_capa_garde :: Tu as couvert Cassie et ton bord jusqu'à l'aube. Ton bras saigne d'une humeur pâle. Cassie, elle, n'a pas une égratignure. Elle a dormi, à la fin, contre ton dos.
-?flag:nuit2_capa_ombre :: Tu as passé la nuit collé{|e} à la paroi, invisible, à frapper les Rampants dans le dos dès qu'ils te dépassaient. Ils ne t'ont jamais trouvé{|e}. Sunny t'a regardé{|e} faire, avec une expression bizarre, presque jalouse.
-?flag:nuit2_capa_lu :: « Gauche. Trois. Derrière Nephis. » Toute la nuit, tu as annoncé les vagues avant qu'elles arrivent. Personne n'a été touché. Nephis, à l'aube, a dit : « Bien. » Une fois.
-?flag:nuit2_feu :: Le feu de lichen et d'os a pris, d'une flamme bleue qui puait. Les Rampants ont reculé devant elle en sifflant, et ils ont tourné autour de la tour toute la nuit, sans oser monter. Le feu s'est éteint une heure avant l'aube. Une heure, c'était supportable.
-?flag:nuit2_appat :: La chair de Charognard a flotté dans l'eau noire, de l'autre côté de la tour. Les Rampants y sont allés. Ils se sont battus entre eux pour elle. Personne ne t'a demandé d'où elle venait. Sunny, lui, a reniflé l'air, et il t'a regardé{|e} longtemps.
-?flag:nuit2_blesse :: Ton bras suinte toujours. L'odeur de la mer ne le quitte pas.
-?flag:nuit2_saut :: Tu es descendu{|e} sur la paroi, et tu es remonté{|e}. Personne ne sait comment. Nephis t'a regardé{|e} comme on regarde un fou, puis comme on regarde un égal.
 Le troisième jour, le labyrinthe change. Le corail devient plus bas, plus clairsemé, et entre ses racines apparaissent des pavés. De grandes dalles noires, usées, régulières : une route. Une chaussée qui file droit vers l'est, bordée de statues brisées, de colonnes renversées, de bornes gravées de signes que personne ne sait lire.
 Et au bout de la chaussée, la Cité Sombre. Si proche, maintenant, que tu distingues les fenêtres des tours, les arches des ponts, les dômes crevés. Et au-dessus, la Flèche Écarlate, qui monte, monte, jusqu'à se perdre dans le ciel gris.
 « Une journée », dit Sunny. « Si rien ne nous arrête. »
@@ -654,8 +654,12 @@ Tu apprends l'essentiel : Gunlaug contrôle l'unique route sûre vers la Flèche
 ?!statut:Cassie=mort :: Et tu remarques que Gunlaug s'intéresse beaucoup, beaucoup trop, à une certaine fille aveugle qui voit l'avenir. Il la fait appeler, le soir, pour qu'elle lui dise ce qu'elle voit. Elle revient pâle et ne dit rien.
 ?flag:ilse_sauvee :: Ilse travaille à la buanderie. Elle a appris à baisser les yeux mieux que personne. Le soir, parfois, elle vient s'asseoir à côté de toi, sans parler, et elle repart.
 * prudent | Continuer, et faire ce qu'on te demande. -> ~cite*1>a3_dime ; rel Kai+5 "Le chanteur du Château. Gentil, avec tout le monde." ; flag chateau_obeit
++ Tu fais ce qu'on te demande. Le seau. Le puits. Les cuisines. La journée est longue, et la nuit est courte, et tu ne penses plus à grand-chose.
 * rusé | Repérer, pendant ces semaines, chaque garde, chaque porte, chaque marche de l'escalier de la Flèche. -> ~cite*1>a3_dime ; aff ruse+1 curiosite+1 ; flag chateau_reperes ; bloque dtag:discretion :: {defaut} : les gardes te remarqueraient à chaque passage.
++ Tu as tout compté. Quatorze gardes. Trois portes. L'escalier de la Flèche : deux cent douze marches jusqu'au premier palier, et un poste au pied, que Harus visite à l'aube.
 * compatissant | Aider Kai, en secret, à faire sortir le pain des cuisines pour le dehors. -> ~cite*1>a3_dime ; aff compassion+2 courage+1 ; flag chateau_pain ; rel Kai+15 allié "Tu l'aides à voler le pain des cuisines pour le dehors."
++ Tu sors le pain par la buanderie, dans les draps sales, deux fois par semaine. Ilse ou une autre fille les emporte au lavoir, dehors. Kai t'a dit que c'était la partie la plus dangereuse. Il a dit ça en souriant.
++ Tobin portait ton pain. Le pain que tu sors dans les draps sales. S'il parle, c'est toi qui seras contre la colonne. Il ne parlera pas. Tu le vois dans ses yeux.
 
 === a3_vie_dehors
 @lieu cite_temple
@@ -671,15 +675,15 @@ Tu apprends la cité. Les toits qui tiennent, ceux qui cèdent. La source, au fo
 Nephis, elle, n'a jamais abandonné son idée. Elle passe ses journées à observer la Flèche depuis les toits. Elle compte les gardes. Elle compte les jours. Elle s'entraîne la nuit, seule, au milieu du temple, et parfois Effie se lève et s'entraîne avec elle, en riant, et la nuit se remplit du bruit de leurs lames.
 ?!statut:Cassie=mort :: Cassie s'est fait une place. Les enfants du temple viennent s'asseoir autour d'elle, et elle leur raconte des histoires qu'elle n'a jamais lues. Elle ne leur dit jamais ce qu'elle voit.
 * prudent | Continuer, chasser, tenir. -> ~cite*1>a3_famine ; rel Effie+5 ; flag dehors_tient
++ Tu as chassé, tu as tenu. Ton corps a changé : plus maigre, plus dur. Tu dors d'un œil, comme Sunny.
 * audacieux | T'entraîner chaque nuit avec Nephis et Effie. -> ~cite*1>a3_famine ; aff courage+1 loyaute+1 ; rel Nephis+10 "Vous vous êtes entraînés toutes les nuits, dans le temple." ; rel Effie+5 ; flag dehors_entraine
++ Toutes les nuits, Nephis et Effie t'ont fait tomber sur les dalles du temple. Toutes les nuits, tu t'es relevé{|e}. À la fin, tu tombais moins.
 * rusé | Observer le Château depuis les toits avec Nephis, et compter avec elle. -> ~cite*1>a3_famine ; aff curiosite+1 ruse+1 ; rel Nephis+5 ; flag chateau_reperes
++ Vous avez compté ensemble, Nephis et toi, depuis les toits. Quatorze gardes. Trois portes. Un escalier de deux cent douze marches jusqu'au premier palier.
 
 === a3_dime
 @lieu chateau
 @journal Le fouet | Harus t'a mis le fouet dans la main.
-?flag:chateau_obeit :: Tu fais ce qu'on te demande. Le seau. Le puits. Les cuisines. La journée est longue, et la nuit est courte, et tu ne penses plus à grand-chose.
-?flag:chateau_reperes :: Tu as tout compté. Quatorze gardes. Trois portes. L'escalier de la Flèche : deux cent douze marches jusqu'au premier palier, et un poste au pied, que Harus visite à l'aube.
-?flag:chateau_pain :: Tu sors le pain par la buanderie, dans les draps sales, deux fois par semaine. Ilse ou une autre fille les emporte au lavoir, dehors. Kai t'a dit que c'était la partie la plus dangereuse. Il a dit ça en souriant.
 Un matin, on rassemble toute la maisonnée dans la cour de marbre blanc. Il fait froid. Le ciel est gris, comme toujours. Gunlaug est sur son balcon, immobile, son heaume doré tourné vers la cour.
 Au milieu de la cour, un garçon est attaché à une colonne, torse nu, les bras liés au-dessus de la tête. Tobin. Quatorze ans, un garçon des cuisines, qui riait aux chansons de Kai. On l'a pris la nuit dernière, au pied de la colline, avec un sac de pain.
 Harus se tient à côté de lui, un fouet de cuir tressé à la main.
@@ -687,14 +691,17 @@ Harus se tient à côté de lui, un fouet de cuir tressé à la main.
 « Le pain du seigneur appartient au seigneur », dit Harus de sa voix douce. « Celui qui le vole, vole le seigneur. Dix coups. » Il se tourne. Il te cherche des yeux dans la foule. Il te trouve. « Toi. Tu es nouv{eau|elle}. Tu vas apprendre comment on vit ici. »
 Il te tend le fouet.
 Dans la foule, Kai est blanc comme un drap. Il sait d'où vient ce pain. Toi aussi, peut-être. Tobin, contre sa colonne, tourne la tête vers toi. Il ne pleure pas. Il a l'air de s'excuser.
-?flag:chateau_pain :: Tobin portait ton pain. Le pain que tu sors dans les draps sales. S'il parle, c'est toi qui seras contre la colonne. Il ne parlera pas. Tu le vois dans ses yeux.
 ?dtag:frapper :: Ton Défaut se réveille avant même que tu touches le fouet. Tu sais déjà ce que chaque coup te fera, à toi, dans ta propre chair.
 * cruel | Prendre le fouet, et donner les dix coups. Fort. Que Harus n'ait rien à redire. -> ~cite*2>a3_complot ; aff cruaute+3 survie+1 ; compte cruaute+1 ; flag dime_fouette ; rel Harus+15 "Tu as fouetté Tobin sans faiblir." ; rel Kai-20 rival "Tu as fouetté Tobin." ; rel Gunlaug+10
++ Tobin ne te regarde plus. Kai non plus. Harus, lui, te salue, maintenant, quand il te croise. C'est le pire.
 * rusé | Prendre le fouet, et frapper de façon à faire du bruit sans ouvrir la peau. -> ~cite*2>a3_complot ; aff ruse+2 compassion+1 ; compte cruaute+1 ; flag dime_ruse ; test aff:ruse>=24 / aff:curiosite>=28 sinon a3_dime_vu ; rel Kai+10 "Il a vu ce que tu as fait avec le fouet."
++ Tobin a eu le dos rouge pendant trois jours. Rien d'ouvert. Kai t'a glissé, le soir même, une pomme volée, sans un mot.
 * audacieux | Refuser. Devant tout le monde. -> a3_dime_refus ; aff courage+3 compassion+1 ; compte affront+1 ; flag dime_refus ; rel Kai+15 allié "Tu as refusé le fouet devant toute la cour."
 * compatissant | Dire que c'est toi qui lui as donné le pain. Prendre sa place contre la colonne. -> a3_dime_refus ; aff compassion+3 courage+1 ; compte mensonge+1 ; flag dime_place ; rel Kai+20 allié "Tu as pris la place de Tobin contre la colonne." ; rel Tobin+20 allié "Le garçon des cuisines. Tu as pris sa place contre la colonne."
 * rusé | Parler à Harus, avec {capa}, jusqu'à ce que dix coups lui semblent une mauvaise idée. -> ~cite*2>a3_complot ; aff ruse+1 loyaute+1 ; si famille:parole / famille:esprit ; flag dime_parole ; rel Harus-5 "Il ne sait pas comment tu l'as convaincu. Il n'aime pas ça."
++ Harus a rendu le fouet à son crochet. Tobin a été renvoyé aux cuisines avec une gifle. Personne ne sait ce que tu as dit à Harus. Harus non plus, et il te regarde depuis comme on regarde une porte qu'on n'a pas su fermer.
 * prudent | Prendre le fouet, frapper, et ne pas regarder. -> ~cite*2>a3_complot ; aff survie+2 ; compte cruaute+1 ; flag dime_detourne ; rel Kai-10 "Tu as fouetté Tobin en fermant les yeux."
++ Tu as frappé en fermant les yeux. Tu as compté jusqu'à dix. Tu entends encore chaque coup, la nuit.
 
 === a3_dime_vu
 @lieu chateau
@@ -708,6 +715,7 @@ Il frappe vingt fois. Lentement. Le fouet ouvre la peau dès le premier coup. Au
 On détache Tobin. Il ne tient pas debout. Kai le porte jusqu'aux cuisines, et il ne te regarde pas en passant.
 Le soir, Harus te fait appeler. Il te frappe trois fois, au ventre, sans colère, comme on corrige un chien. « La prochaine fois », dit-il, « tu feras ce qu'on te dit, ou ce sera toi. »
 * prudent | Encaisser, et retenir. -> ~cite*2>a3_complot ; aff survie+1 ; flag dime_vu ; blessure coups_harus Ventre tuméfié :: Trois coups de poing de Harus, au ventre, sans colère. Tu pisses du sang pendant trois jours. ; rel Kai-5
++ Ton ventre te fait encore mal quand tu te penches. Tobin boite. Vous ne vous parlez pas.
 
 === a3_dime_refus
 @lieu chateau
@@ -721,14 +729,12 @@ Dix coups. Tu les comptes. Tu crois que tu les comptes. Au quatrième, tu ne com
 Quand on te détache, tu tombes. Des mains te rattrapent. Kai. Et derrière lui, Ilse, ou Tobin, ou les deux, tu ne sais plus.
 Sur son balcon, Gunlaug n'a pas bougé. Mais le soir, on vient te dire qu'il veut te voir, demain. Il dit que les gens qui ne se plient pas sont intéressants. Il dit que les choses intéressantes, il les garde.
 * prudent | Survivre à la nuit. -> ~cite*2>a3_complot ; aff survie+1 courage+1 ; flag dime_colonne ; blessure dos_fouet Dos lacéré :: Dix coups de fouet de Harus, en travers du dos. Les plaies s'infectent, et tu ne peux pas porter de poids sur les épaules. ; rel Gunlaug-5 ; rel Effie+5
++ Ton dos guérit mal. Mais dans le Château, on te regarde autrement, maintenant : les cuisines te gardent la meilleure part, les filles de la buanderie changent tes pansements, et Gunlaug t'a fait appeler, deux fois, pour te regarder, sans rien dire.
 
 === a3_famine
 @lieu cite_temple
 @combat
 @journal Les collecteurs | Harus est venu collecter au temple.
-?flag:dehors_tient :: Tu as chassé, tu as tenu. Ton corps a changé : plus maigre, plus dur. Tu dors d'un œil, comme Sunny.
-?flag:dehors_entraine :: Toutes les nuits, Nephis et Effie t'ont fait tomber sur les dalles du temple. Toutes les nuits, tu t'es relevé{|e}. À la fin, tu tombais moins.
-?flag:chateau_reperes :: Vous avez compté ensemble, Nephis et toi, depuis les toits. Quatorze gardes. Trois portes. Un escalier de deux cent douze marches jusqu'au premier palier.
 C'est le premier jour de la semaine. Celui des collecteurs.
 Ils arrivent au temple à midi, huit hommes du Château, avec des armes de Souvenir et des sacs vides. Harus n'est pas avec eux. C'est un homme mince, au visage grêlé, qui les mène : Vorn, le second de Harus, dont on dit qu'il fait le travail que Harus trouve trop sale.
 Cette semaine, la chasse a été bonne. Effie a tué une bête des égouts, énorme, et la viande sèche sur les bras de la déesse sans tête. C'est assez pour nourrir le temple pendant dix jours. Vorn la regarde. Il sourit.
@@ -739,12 +745,19 @@ Vorn regarde Effie, Nephis, toi. Il n'a pas peur. « Si on se bat, vous perdez. 
 Un des collecteurs, un garçon nerveux, a déjà attrapé une petite fille du temple par le bras, pour la tirer devant lui, comme un bouclier. Elle pleure.
 ?blessure:nombre>=1 :: Tes blessures se rappellent à toi. Tu n'es pas en état pour une longue bagarre.
 * audacieux | Te jeter sur le garçon qui tient l'enfant, avant que ça dégénère. -> ~cite*2>a3_complot ; aff courage+2 compassion+1 ; compte affront+1 ; flag famine_charge ; test aff:courage>=32 / flag:dehors_entraine & aff:courage>=28 sinon a3_famine_blesse ; rel Effie+10 "Tu as arraché la petite aux collecteurs."
++ Tu as arraché la petite au collecteur. Elle ne te lâche plus. Elle dort au pied de ta couverture, dans le temple.
 * audacieux | Les faire reculer d'un coup avec {capa}. -> ~cite*2>a3_complot ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag famine_capa_force ; rel Effie+10 "Ton Aspect a fait reculer les collecteurs."
++ ?flag:famine_capa_force / flag:famine_capa_garde / flag:famine_capa_ombre :: Les collecteurs sont repartis les mains vides. Vorn a promis que Harus viendrait. Harus n'est pas venu. Pas encore.
 * prudent | Te placer devant les enfants, derrière {capa}, et ne laisser passer personne. -> ~cite*2>a3_complot ; aff loyaute+2 ; si famille:garde / famille:soin ; flag famine_capa_garde
++ ?flag:famine_capa_force / flag:famine_capa_garde / flag:famine_capa_ombre :: Les collecteurs sont repartis les mains vides. Vorn a promis que Harus viendrait. Harus n'est pas venu. Pas encore.
 * rusé | Disparaître avec {capa}, et reparaître dans le dos de Vorn, une lame à sa gorge. -> ~cite*2>a3_complot ; aff ruse+2 courage+1 ; si famille:ombre / famille:mouvement ; flag famine_capa_ombre ; rel Effie+10 "Tu as mis une lame sous la gorge de Vorn."
++ ?flag:famine_capa_force / flag:famine_capa_garde / flag:famine_capa_ombre :: Les collecteurs sont repartis les mains vides. Vorn a promis que Harus viendrait. Harus n'est pas venu. Pas encore.
 * rusé | Parler à Vorn. Lui donner la moitié, et lui faire croire que c'est tout. -> ~cite*2>a3_complot ; aff ruse+2 ; compte mensonge+1 ; flag famine_moitie ; test aff:ruse>=23 / famille:parole / famille:esprit sinon a3_famine_blesse ; bloque dtag:bluff :: {defaut} : Vorn lirait le mensonge sur ton visage.
++ Vorn est parti avec la moitié de la viande, persuadé que c'était tout. Le temple a mangé dix jours. Effie t'a appelé{|e} « l'avocat{|e} », pendant une semaine, en riant.
 * cruel | Tuer Vorn. Tout de suite. Les autres s'en iront. -> ~cite*2>a3_complot ; aff cruaute+2 courage+2 ; compte meurtre+1 ; flag famine_vorn ; test aff:courage>=32 / aff:cruaute>=19 sinon a3_mort_famine ; rel Effie+5 "Tu as tué Vorn dans le temple." ; rel Harus-20 ennemi "Tu as tué son second, Vorn."
++ Vorn est mort sur les dalles du temple, avec ta lame dans la gorge. Les autres collecteurs sont partis en courant. Depuis, le temple dort avec des sentinelles, et Harus a juré, dit-on, qu'il viendrait lui-même.
 * prudent | Les laisser tout prendre. Une semaine de faim vaut mieux qu'une guerre. -> ~cite*2>a3_complot ; aff survie+2 ; compte recul+1 ; flag famine_cede ; rel Effie-10 "Tu as laissé les collecteurs tout prendre." ; bloque dtag:faim :: {defaut} : ta faim ne te laissera pas voir partir cette viande.
++ Les collecteurs ont tout pris. Le temple a eu faim dix jours. Un enfant est mort, le septième jour. De faim ou d'autre chose. Effie l'a enterré seule.
 
 === a3_famine_blesse
 @lieu cite_temple
@@ -757,6 +770,7 @@ Après, tout le monde se bat. Effie rugit. Nephis frappe, précise, sans un mot.
 Elle dure deux minutes. Quand elle s'arrête, deux collecteurs sont à terre et ne se relèveront pas. Un Dormeur du temple non plus : un vieil homme qui s'est mis devant les enfants. Vorn est parti avec la moitié de la viande et une entaille au visage, en promettant que Harus viendrait.
 Effie te bande le bras avec un morceau de sa propre chemise. Elle ne rit pas, pour une fois. « Il viendra », dit-elle. « Pas cette semaine. Bientôt. »
 * prudent | Aider à enterrer le vieil homme. -> ~cite*2>a3_complot ; aff loyaute+1 compassion+1 ; flag famine_bagarre ; rel Effie+5
++ Vous avez enterré le vieil homme sous les dalles du temple. Effie a planté sa lance sur la tombe, une nuit, puis elle l'a reprise. « Il en aura pas besoin. Moi, si. »
 
 === a3_mort_famine
 @lieu cite_temple
@@ -777,18 +791,6 @@ Les collecteurs prennent toute la viande. Personne ne les en empêche, après ç
 === a3_complot
 @lieu cite_sombre
 @journal Le complot | Nephis prépare l'ascension. Caster prépare autre chose.
-?flag:dime_fouette :: Tobin ne te regarde plus. Kai non plus. Harus, lui, te salue, maintenant, quand il te croise. C'est le pire.
-?flag:dime_ruse :: Tobin a eu le dos rouge pendant trois jours. Rien d'ouvert. Kai t'a glissé, le soir même, une pomme volée, sans un mot.
-?flag:dime_parole :: Harus a rendu le fouet à son crochet. Tobin a été renvoyé aux cuisines avec une gifle. Personne ne sait ce que tu as dit à Harus. Harus non plus, et il te regarde depuis comme on regarde une porte qu'on n'a pas su fermer.
-?flag:dime_detourne :: Tu as frappé en fermant les yeux. Tu as compté jusqu'à dix. Tu entends encore chaque coup, la nuit.
-?flag:dime_vu :: Ton ventre te fait encore mal quand tu te penches. Tobin boite. Vous ne vous parlez pas.
-?flag:dime_colonne :: Ton dos guérit mal. Mais dans le Château, on te regarde autrement, maintenant : les cuisines te gardent la meilleure part, les filles de la buanderie changent tes pansements, et Gunlaug t'a fait appeler, deux fois, pour te regarder, sans rien dire.
-?flag:famine_charge :: Tu as arraché la petite au collecteur. Elle ne te lâche plus. Elle dort au pied de ta couverture, dans le temple.
-?flag:famine_capa_force / flag:famine_capa_garde / flag:famine_capa_ombre :: Les collecteurs sont repartis les mains vides. Vorn a promis que Harus viendrait. Harus n'est pas venu. Pas encore.
-?flag:famine_moitie :: Vorn est parti avec la moitié de la viande, persuadé que c'était tout. Le temple a mangé dix jours. Effie t'a appelé{|e} « l'avocat{|e} », pendant une semaine, en riant.
-?flag:famine_vorn :: Vorn est mort sur les dalles du temple, avec ta lame dans la gorge. Les autres collecteurs sont partis en courant. Depuis, le temple dort avec des sentinelles, et Harus a juré, dit-on, qu'il viendrait lui-même.
-?flag:famine_cede :: Les collecteurs ont tout pris. Le temple a eu faim dix jours. Un enfant est mort, le septième jour. De faim ou d'autre chose. Effie l'a enterré seule.
-?flag:famine_bagarre :: Vous avez enterré le vieil homme sous les dalles du temple. Effie a planté sa lance sur la tombe, une nuit, puis elle l'a reprise. « Il en aura pas besoin. Moi, si. »
 Nephis te convoque une nuit, dans un clocher en ruine, au bord du quartier des temples. Un escalier de pierre en colimaçon, une salle ronde sous les cloches tombées, et par les arches, toute la cité, noire, et le Château, doré, et la Flèche.
 Sunny est là, adossé à l'ombre, comme toujours. Effie aussi, assise sur une cloche renversée, sa lance en travers des genoux. Et Kai, la capuche baissée, qui regarde la porte.
 ?!statut:Cassie=mort :: Cassie est assise près de Nephis, les mains sur son bâton.

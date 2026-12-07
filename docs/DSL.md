@@ -68,6 +68,21 @@ Hask lève le bras. Le monde entier a décidé de ne pas voir.
 
 > Ancien piège corrigé : dans le prototype, `test … sinon a2_duel_perdu ; flag duel_gagne` posait `duel_gagne` même en cas de défaite.
 
+## Récit immédiat d'un choix (lignes « + »)
+
+```
+* audacieux | Tenir ton bord toute la nuit. -> ~rivage*2>a3_jour3 ; flag nuit2_tenir ; test aff:courage>=27 sinon a3_nuit2_blesse
++ Tu as tenu ton bord toute la nuit. À l'aube, tu ne sentais plus tes bras.
++ ?flag:epee_lior :: L'épée de Lior n'a pas tremblé une seule fois.
+```
+
+- Les lignes `+ texte` (ou `+ ?condition :: texte`) placées sous un choix racontent tout de suite ce que ce choix a donné. Elles s'affichent en tête de la scène suivante, juste sous le texte du choix, **quelle que soit cette scène** (y compris un événement tiré au hasard).
+- Les conditions sont évaluées **après** les effets du choix.
+- Si le choix a un `test` et qu'il échoue, le récit n'est pas affiché : c'est la scène d'échec qui raconte.
+- **Obligatoire** quand un choix mène à un tirage (`~reserve>suite`) : la scène `suite` ne doit pas raconter ce choix, sinon le joueur lit les événements avant le récit de son action. Le validateur le signale (« récit décalé »).
+- Conseillé pour les choix d'événements (`-> @retour`), qui sinon enchaînent sans montrer de conséquence.
+- `node outils/recits.js` liste aussi les flags posés **avant** un `test` et racontés par une scène que l'échec atteint aussi : protéger le texte de réussite par un flag de réussite ou d'échec (`& !flag:…`).
+
 ## Combats, Aspects, Défauts et blessures
 
 Un combat se joue en un ou deux choix. Le **mauvais** choix mène à une blessure ou à la mort, le **bon** à la survie ou à la victoire.

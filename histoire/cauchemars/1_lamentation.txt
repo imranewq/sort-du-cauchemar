@@ -337,7 +337,9 @@ On compte. Il manque un marin.
 ?flag:nav_rattrape_marin / flag:nav_yeux_marin :: Pas celui que tu as tenu. Un autre, à la poupe, que personne n'a vu partir.
 ?!flag:nav_rattrape_marin & !flag:nav_yeux_marin :: Celui qui a dit « Maman ».
 * prudent | Continuer. -> ~nav*4>nav_08 ; aff survie+1 ; flag nav_nuit2_tenue
++ Le marin que tu as retenu, Kerr, te suit des yeux toute la matinée. À midi, il t'apporte sa ration d'eau, sans un mot, et la pose à côté de toi.
 * compatissant | Aller voir le marin que tu as retenu. -> ~nav*4>nav_08 ; aff compassion+1 loyaute+1 ; si flag:nav_rattrape_marin / flag:nav_yeux_marin ; flag nav_nuit2_tenue ; rel Kerr+15 allié "Un jeune marin. Tu l'as retenu quand les visages l'appelaient."
++ Le marin que tu as retenu, Kerr, te suit des yeux toute la matinée. À midi, il t'apporte sa ration d'eau, sans un mot, et la pose à côté de toi.
 
 === nav_07_blesse
 @lieu nav_pont
@@ -352,6 +354,7 @@ Delia t'attrape par le col et te tire en arrière. Tu tombes sur le pont. Le mar
 À l'aube, les visages redescendent. Au creux de ton cou, il reste une marque : une main, petite, palmée, gris-bleu. Elle ne s'efface pas quand tu la frottes.
 Delia la regarde, et elle se signe, ce qu'elle n'a jamais fait devant toi.
 * prudent | Remonter ton col sur la marque, et continuer. -> ~nav*4>nav_08 ; aff survie+1 ; flag nav_marque
++ La marque au creux de ton cou est froide. Quand tu passes près du bastingage, elle tire, légèrement, vers l'eau. Comme une main qui te tiendrait par la peau.
 
 # ---------------------------------------------------------------------
 # TROISIÈME JOUR : LE CALME PLAT
@@ -360,8 +363,6 @@ Delia la regarde, et elle se signe, ce qu'elle n'a jamais fait devant toi.
 === nav_08
 @lieu nav_pont
 @journal Le calme plat | Plus de vent, plus de vagues, et l'eau qui s'épuise.
-?flag:nav_nuit2_tenue :: Le marin que tu as retenu, Kerr, te suit des yeux toute la matinée. À midi, il t'apporte sa ration d'eau, sans un mot, et la pose à côté de toi.
-?flag:nav_marque :: La marque au creux de ton cou est froide. Quand tu passes près du bastingage, elle tire, légèrement, vers l'eau. Comme une main qui te tiendrait par la peau.
 Le troisième jour, il n'y a pas de vent.
 Les voiles pendent. La mer est un miroir noir, lisse jusqu'à l'horizon qu'on ne voit pas. Le Lamentation ne bouge plus. Il flotte, immobile, au milieu de rien, dans un silence si épais qu'on entend les cordages craquer sous leur propre poids.
 Et l'eau douce s'épuise. Il reste deux tonneaux. Delia rationne : une louche par marin, matin et soir. Les lèvres se fendent. Les marins regardent la mer, qui n'a jamais été si calme, si proche, si buvable en apparence.

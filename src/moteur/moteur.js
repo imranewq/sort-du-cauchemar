@@ -54,6 +54,7 @@ export function creerMoteur(histoire, donnees, options = {}) {
     if (!s.vus.includes(id)) s.vus.push(id);
     s.choixPrecedent = texteChoix || null;
     s.alertes = opts.alertes || [];
+    s.recit = opts.recit || [];
     s.scene = id;
     s.page = 0;
     if (sc.acte) s.acte = sc.acte;
@@ -88,12 +89,15 @@ export function creerMoteur(histoire, donnees, options = {}) {
       if (r.blessure) appliquerEffet(s, { type: 'blessure', id: r.blessure[0], nom: r.blessure[1], description: r.blessure[2] }, t);
       if (r.alerte) alertes.push(remplacer(r.alerte, s, donnees));
     }
-    let cible = c.cible;
+    let cible = c.cible, reussi = true;
     if (c.test) {
-      if (evalCond(s, c.test, donnees)) c.effetsOk.forEach(e => appliquerEffet(s, e, t));
+      reussi = evalCond(s, c.test, donnees);
+      if (reussi) c.effetsOk.forEach(e => appliquerEffet(s, e, t));
       else cible = c.sinon;
     }
-    return entrer(s, cible, opts.sansTexte ? null : t(c.texte), Object.assign({}, opts, { alertes }));
+    // Récit immédiat du choix (lignes « + »), évalué après ses effets.
+    const recit = reussi && c.recit && !opts.sansTexte ? c.recit.filter(x => evalCond(s, x.cond, donnees)).map(x => remplacer(x.texte, s, donnees)) : [];
+    return entrer(s, cible, opts.sansTexte ? null : t(c.texte), Object.assign({}, opts, { alertes, recit }));
   }
 
   /* Choix affichés : ceux dont la condition « si » est vraie. Un choix

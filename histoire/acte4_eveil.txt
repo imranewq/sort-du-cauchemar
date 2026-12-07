@@ -273,7 +273,7 @@ Après le dîner, deux domestiques te raccompagnent à ta chambre, par un couloi
 ?flag:song_torture :: Il a parlé au bout de dix minutes. Trois noms. Tu ne sauras jamais s'ils étaient vrais. Les convives ont repris leur repas pendant qu'on l'emmenait. Tu as fini ton assiette. Tu ne te souviens pas du goût.
 ?flag:song_esprit :: Ton Aspect a trouvé les noms sans que tu le touches. Il les a dits à voix haute, d'une voix vide, en pleurant. Orel a hoché la tête. « Propre », a-t-il dit. « J'aime le travail propre. »
 ?flag:song_refus_diner :: « Non. » Ta voix a résonné contre la laque noire. Personne n'a bougé. Puis Orel a fait un signe, et on a emmené l'homme. « Dommage », a-t-il dit. « Pour lui. » Le reste du dîner s'est passé comme si de rien n'était.
-?flag:song_bluff :: Tu as murmuré à l'homme de se taire, et tu as annoncé un nom inventé. Orel l'a noté. Il n'a pas vérifié. Pas encore.
+?flag:song_bluff & !flag:song_vu :: Tu as murmuré à l'homme de se taire, et tu as annoncé un nom inventé. Orel l'a noté. Il n'a pas vérifié. Pas encore.
 ?flag:song_vu :: Ton dos te fait mal quand tu t'assois. Orel le remarque, et sourit, avec une sollicitude parfaite.
 Le lendemain, le Sénéchal Orel pose sa tasse. Le jardin d'hiver sent le jasmin.
 « Le Clan a des amis partout. Mais il manque d'amis dans un endroit précis : autour de certaines personnes revenues du Rivage Oublié. »
@@ -619,8 +619,11 @@ Le gouvernement annonce l'évacuation de millions de civils vers le Nord, et ré
 ?flag:faction_song :: Le Sénéchal Orel te convoque. « Le Sud est une catastrophe », dit-il. « Les catastrophes sont pleines d'occasions. Vous partez demain. »
 ?flag:faction_gouv :: Brok colle sur le mur de la cafétéria une carte du Quadrant Sud. Il ne dit rien. Il la regarde longtemps. Puis il dit : « Bon. » Et il va faire son sac.
 * audacieux | Partir pour le Quadrant Sud, dès le premier navire. -> ~eveil*2>a4_sud_arrivee ; aff courage+1 ; flag sud_volontaire
++ Tu as pris le premier navire, un vieux transport de troupes qui sentait le gasoil et le vomi. Neuf jours de mer, dans une cale pleine d'Éveillés qui ne se parlaient pas.
 * compatissant | Passer une dernière soirée avec les tiens avant de partir. -> ~eveil*2>a4_sud_arrivee ; aff loyaute+1 compassion+1 ; flag sud_adieux
++ Tu as passé la dernière soirée avec les tiens. On n'a pas parlé du Sud. On a parlé de tout le reste. En partant, tu as laissé la porte ouverte derrière toi, pour ne pas entendre le bruit qu'elle ferait en se fermant.
 * prudent | Partir, parce qu'on ne te laisse pas le choix. -> ~eveil*2>a4_sud_arrivee ; aff survie+1 ; flag sud_requis
++ Une lettre, un tampon, un numéro de quai. On ne t'a pas demandé ton avis. Personne n'a demandé l'avis de personne.
 
 # ---------------------------------------------------------------------
 # 3. LE QUADRANT SUD
@@ -630,9 +633,6 @@ Le gouvernement annonce l'évacuation de millions de civils vers le Nord, et ré
 @lieu sud_port
 @effets decouvre sud_port
 @journal Le Quadrant Sud | Tu es arrivé{|e} en Antarctique.
-?flag:sud_volontaire :: Tu as pris le premier navire, un vieux transport de troupes qui sentait le gasoil et le vomi. Neuf jours de mer, dans une cale pleine d'Éveillés qui ne se parlaient pas.
-?flag:sud_adieux :: Tu as passé la dernière soirée avec les tiens. On n'a pas parlé du Sud. On a parlé de tout le reste. En partant, tu as laissé la porte ouverte derrière toi, pour ne pas entendre le bruit qu'elle ferait en se fermant.
-?flag:sud_requis :: Une lettre, un tampon, un numéro de quai. On ne t'a pas demandé ton avis. Personne n'a demandé l'avis de personne.
 Le navire de transport te dépose dans un port de glace et de grues rouillées, sous un ciel blanc qui ne connaît pas la nuit à cette saison. Le soleil tourne autour de l'horizon sans jamais se coucher, pâle comme une lampe derrière un drap. Le vent coupe comme une lame. La neige n'est pas blanche : elle est grise de cendres, et parfois rose.
 ?dtag:froid :: Le froid entre en toi dès la passerelle. Ton Défaut le reconnaît comme un vieil ennemi. Tes doigts ralentissent. Tes pensées aussi. Tu sais déjà que ce pays-là te tuera plus sûrement que ses monstres.
 ---
@@ -702,8 +702,10 @@ Et dans la tempête, derrière, quelque chose de beaucoup plus gros que les Rôd
 ?dtag:froid :: Tu as déjà froid jusqu'aux os. Trente minutes dans cette tempête, et tu ne bougeras plus. Tu le sais.
 * compatissant | Rester avec le dernier camion et le défendre jusqu'à ce qu'on le répare. -> a4_sud_dernier_camion ; aff compassion+2 courage+2 ; flag camion_reste ; test aff:courage>=41 / aff:compassion>=43 / flag:exploit_monde sinon a4_sud_perte ; bloque dtag:froid :: {defaut} : trente minutes dans cette tempête, et tu ne bougerais plus.
 * prudent | Transférer les quarante personnes dans les autres camions, déjà surchargés. -> ~sud*2>a4_sud_falaise ; aff survie+1 loyaute+1 ; flag transfert
++ Les quarante du dernier camion sont arrivés au port, entassés dans les autres camions, debout, à se tenir les uns aux autres. Une vieille femme est morte de froid en route, debout, sans que personne s'en aperçoive avant l'arrivée.
 * audacieux | Remorquer le camion avec {capa}, ou le pousser s'il le faut, jusqu'au bout de la tempête. -> a4_sud_dernier_camion ; aff courage+2 loyaute+1 ; si famille:force / famille:mouvement / famille:element ; flag camion_remorque ; blessure epaules_camion Épaules brisées de fatigue :: Tu as tiré un camion dans la tempête pendant une heure. Tes épaules ne se lèvent plus au-dessus de la poitrine.
 * cruel | Abandonner le camion. Le convoi entier compte plus que quarante personnes. -> ~sud*2>a4_sud_falaise ; aff survie+2 cruaute+2 ; flag camion_abandonne ; div Tu as abandonné quarante réfugiés sur la Route des Glaces.
++ Tu as vu, au port, les listes des convois. Quarante noms barrés d'un trait rouge, avec une seule mention : « Route des Glaces, troisième jour. » Tu les as lus. Tu ne sais pas pourquoi.
 
 === a4_sud_perte
 @lieu sud_route
@@ -823,12 +825,17 @@ Un Tyran. Corrompu. Trois rangs au-dessus de tout ce qu'un Éveillé devrait aff
 Sigrun s'arrête. Ses chiens se couchent dans la neige, les oreilles en arrière. Elle te regarde. Elle regarde les autres. Elle fait le calcul que tout le monde fait.
 ?dtag:danger :: La tête sans yeux se tourne vers vous. Vers toi. Ton Défaut l'a appelée avant que tu aies fait un pas.
 * prudent | Contourner le col, même si cela prend des jours. -> ~sud*2>a4_sud_falaise ; aff survie+2 ; flag rapport_chaine ; compte recul+1 ; flag col_contourne ; bloque dtag:froid :: {defaut} : des jours de plus dans ce froid te figeraient en route.
++ ?flag:col_contourne / flag:col_contourne_aspect :: Le contournement a pris six jours. Vous êtes arrivés au port à moitié gelés, les chiens portés sur les traîneaux. Sigrun a remis ton carnet à un général qui ne l'a pas ouvert.
 * prudent | Ouvrir un passage à travers le glacier avec {capa}, loin de son regard. -> ~sud*2>a4_sud_falaise ; aff curiosite+1 survie+1 ; si famille:mouvement / famille:element / famille:perception ; flag rapport_chaine ; flag col_contourne_aspect ; blessure engelures Engelures :: Tes doigts ont gelé dans la glace du passage. Deux ongles sont tombés. ; bloque dtag:froid :: {defaut} : le froid du glacier te ralentirait jusqu'à te figer.
++ ?flag:col_contourne / flag:col_contourne_aspect :: Le contournement a pris six jours. Vous êtes arrivés au port à moitié gelés, les chiens portés sur les traîneaux. Sigrun a remis ton carnet à un général qui ne l'a pas ouvert.
 * rusé | L'attirer vers un faux groupe créé par {capa}, pendant que le vrai passe. -> ~sud*2>a4_sud_falaise ; aff ruse+2 ; si famille:esprit / famille:ombre ; flag rapport_chaine ; flag col_leurre ; test aff:ruse>=27 / aff:curiosite>=30 sinon a4_sud_eclaireur_blesse
 * audacieux | Tenir le col face à lui avec {capa}, le temps que tout le groupe passe. -> a4_sud_eclaireur_blesse ; aff courage+2 loyaute+2 ; si famille:garde / famille:soin ; compte affront+1 ; flag rapport_chaine ; flag col_tenu
 * audacieux | Lui briser une corne avec {capa}, pour qu'il te poursuive, toi, et que les autres passent. -> ~sud*2>a4_sud_falaise ; aff courage+2 ; si famille:force / famille:mort / famille:parole ; compte affront+1 ; flag rapport_chaine ; flag col_corne ; test aff:courage>=40 / flag:exploit_monde sinon a4_sud_eclaireur_blesse
++ ?flag:col_corne & !flag:col_blesse :: Ta corne de stalactite pend à ta ceinture. Il t'a poursuivi{|e} jusqu'au bout du col, puis il s'est assis, et il t'a laissé{|e} partir, comme on salue un adversaire.
 * audacieux | L'attirer pour que les autres passent. -> ~sud*2>a4_sud_falaise ; aff courage+3 loyaute+1 ; compte affront+1 ; flag col_appat ; test aff:courage>=42 / aff:survie>=52 / flag:exploit_monde sinon a4_sud_mort_tyran ; flag rapport_chaine
++ Tu l'as attiré, et tu as couru plus vite que tu n'avais jamais couru, sur la glace, au bord des crevasses. Il t'a suivi{|e} jusqu'au bout du col, puis il s'est arrêté, comme si une limite invisible l'empêchait d'aller plus loin. Tu t'es retourné{|e}. Il te regardait. Tu as eu l'impression qu'il souriait.
 * cruel | Envoyer les chiens de Sigrun en avant, pour l'occuper. -> ~sud*2>a4_sud_falaise ; aff cruaute+2 ruse+1 ; compte cruaute+1 ; flag rapport_chaine ; flag col_chiens ; rel Sigrun-30 ennemi "Tu as sacrifié ses chiens au Gardien Givré."
++ Les chiens de Sigrun ont couru vers le Gardien en aboyant. Il les a pris dans son corps, un par un. Sigrun ne t'a plus adressé la parole de tout le voyage.
 
 === a4_sud_eclaireur_blesse
 @lieu sud_route
@@ -864,12 +871,6 @@ Le Gardien te prendra dans son corps, avec les oiseaux, le phoque et l'homme en 
 @combat
 @effets decouvre sud_falaise
 @journal La Falaise du Dernier Convoi | La dernière nuit du Quadrant Sud.
-?flag:transfert :: Les quarante du dernier camion sont arrivés au port, entassés dans les autres camions, debout, à se tenir les uns aux autres. Une vieille femme est morte de froid en route, debout, sans que personne s'en aperçoive avant l'arrivée.
-?flag:camion_abandonne :: Tu as vu, au port, les listes des convois. Quarante noms barrés d'un trait rouge, avec une seule mention : « Route des Glaces, troisième jour. » Tu les as lus. Tu ne sais pas pourquoi.
-?flag:col_contourne / flag:col_contourne_aspect :: Le contournement a pris six jours. Vous êtes arrivés au port à moitié gelés, les chiens portés sur les traîneaux. Sigrun a remis ton carnet à un général qui ne l'a pas ouvert.
-?flag:col_chiens :: Les chiens de Sigrun ont couru vers le Gardien en aboyant. Il les a pris dans son corps, un par un. Sigrun ne t'a plus adressé la parole de tout le voyage.
-?flag:col_appat :: Tu l'as attiré, et tu as couru plus vite que tu n'avais jamais couru, sur la glace, au bord des crevasses. Il t'a suivi{|e} jusqu'au bout du col, puis il s'est arrêté, comme si une limite invisible l'empêchait d'aller plus loin. Tu t'es retourné{|e}. Il te regardait. Tu as eu l'impression qu'il souriait.
-?flag:col_corne & !flag:col_blesse :: Ta corne de stalactite pend à ta ceinture. Il t'a poursuivi{|e} jusqu'au bout du col, puis il s'est assis, et il t'a laissé{|e} partir, comme on salue un adversaire.
 La dernière nuit de l'évacuation, tout le monde se retrouve au même endroit : la Falaise du Dernier Convoi, un promontoire de roche noire au-dessus du port, où les derniers civils attendent le dernier navire. Ils sont quatre mille. Le navire en prend trois mille. Il faut une heure pour les faire monter.
 Le soleil, pour la première fois depuis des semaines, descend sous l'horizon. Le ciel devient violet. La neige devient bleue.
 Et la Porte s'ouvre sous la falaise.

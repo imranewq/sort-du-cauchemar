@@ -116,6 +116,7 @@ for (const sc of Object.values(scenes)) {
     verifCible(c.cible, sc, 'cible');
     if (c.test) verifCible(c.sinon, sc, 'cible « sinon »');
     verifTexte(c.texte, sc);
+    for (const r of c.recit || []) { verifTexte(r.texte, sc); verifCondRefs(r.cond, sc); }
     verifCondRefs(c.si, sc); verifCondRefs(c.test, sc);
     if (c.bloque) { verifCondRefs(c.bloque.cond, sc); verifTexte(c.bloque.raison, sc); }
     for (const a of [...atomesCond(c.si), ...atomesCond(c.test)]) if (a.type === 'famille') usageFamilles[a.v] = (usageFamilles[a.v] || 0) + 1;
@@ -191,6 +192,16 @@ for (const sc of Object.values(scenes)) {
 }
 for (const [f, sc] of flagsLus) if (!flagsPoses.has(f)) avert('flag « ' + f + ' » lu mais jamais posé', ou(scenes[sc]));
 
+/* Récit décalé : un choix suivi d'un tirage d'événements (« ~reserve>suite »)
+   ne doit pas être raconté par la scène « suite » (le joueur lirait les
+   événements avant). Le raconter dans le choix lui-même (lignes « + »). */
+for (const sc of Object.values(scenes)) for (const c of sc.choix) {
+  const m = c.cible.match(/^~\w+(?:\*\d+)?>(\w+)$/);
+  if (!m || !scenes[m[1]]) continue;
+  const poses = new Set(c.effets.concat(c.effetsOk).map(compilerEffet).filter(f => f.type === 'flag' && !f.retirer).map(f => f.nom));
+  for (const p of scenes[m[1]].paras) { const pf = atomesCond(p.cond).filter(a => a.type === 'flag' && !a.non); if (pf.length && pf.every(a => poses.has(a.v))) for (const a of pf.slice(0, 1)) avert('récit décalé : « ' + m[1] + ' » raconte « ' + a.v + ' » après les événements tirés ; le raconter dans le choix (ligne « + »)', ou(sc)); }
+}
+
 /* Règle de cohérence : quand plusieurs choix mènent à la même scène et que
    cette scène raconte ce qui s'est passé (paragraphes ?flag:…), chaque choix
    doit laisser une trace différente (un flag ou une relation qui lui est propre). */
@@ -202,7 +213,7 @@ for (const sc of Object.values(scenes)) {
     // Flags que la scène suivante raconte (paragraphes ?flag:…)
     const racontes = new Set(scenes[cible].paras.flatMap(p => atomesCond(p.cond).filter(a => a.type === 'flag').map(a => a.v)));
     if (!racontes.size) continue;
-    const trace = c => c.effets.concat(c.effetsOk).map(compilerEffet).filter(f => f.type === 'flag' && !f.retirer && racontes.has(f.nom)).map(f => f.nom).sort().join('|');
+    const trace = c => (c.recit ? ['récit:' + c.ligne] : []).concat(c.effets.concat(c.effetsOk).map(compilerEffet).filter(f => f.type === 'flag' && !f.retirer && racontes.has(f.nom)).map(f => f.nom)).sort().join('|');
     const vues = new Map();
     for (const c of liste) {
       const t = trace(c);

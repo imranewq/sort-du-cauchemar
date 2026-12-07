@@ -44,9 +44,13 @@ Un homme t'attend en bas. Tu le connais de vue : Corso, des Crocs, la bande qui 
 Trois rations. C'est plus que ce que tu gagnes en une semaine. Et tout le monde sait ce qu'il y a de l'autre côté du mur extérieur : rien, et beaucoup de choses qui mangent ce rien.
 « Réfléchis pas trop », ajoute Corso. « Ceux qui réfléchissent trop finissent par avoir faim. »
 * prudent | Refuser poliment. Personne ne revient vieux de la brèche. -> ~prologue*2>p_voix ; aff survie+2 ; flag peri_refus
++ Corso n'est pas revenu te voir. Tu as appris par la vieille Nan qu'un garçon du Canal avait pris le travail à ta place. On ne l'a plus revu après le deuxième voyage.
 * audacieux | Accepter. Trois rations, c'est trois jours de vie. -> ~prologue*2>p_voix ; aff ambition+2 courage+1 ; flag peri_corso ; rel Corso+10 allié "Un homme des Crocs, qui t'a donné du travail."
++ Tu as porté les paquets de Corso jusqu'à la brèche. Tu as eu tes rations. Tu as aussi rapporté, collée à tes semelles, une boue grise qui ne ressemble à aucune boue de la ville, et tu as frotté tes chaussures pendant une heure sans arriver à t'en débarrasser.
 * rusé | Faire semblant d'hésiter, pour qu'il t'explique où se trouve la brèche. -> ~prologue*2>p_voix ; aff ruse+2 curiosite+1 ; flag breche_connue ; compte mensonge+1
++ Tu sais maintenant où se trouve la brèche : un ancien collecteur d'eau, sous le marché aux ferrailles, que les Crocs gardent avec deux hommes et un chien. Tu ne sais pas encore pourquoi tu as voulu le savoir.
 * compatissant | Lui demander ce qui est arrivé au dernier qui a fait ce travail. -> ~prologue*2>p_voix ; aff compassion+1 curiosite+1 ; flag peri_question
++ Corso t'a regardé{|e} longtemps, puis il a répondu : « Il a trop réfléchi. » Il est parti sans insister. Tu as entendu dire, plus tard, qu'il avait trouvé quelqu'un de moins curieux.
 
 # ---------------------------------------------------------------------
 # ORIGINE : LES QUARTIERS CENTRAUX
@@ -87,9 +91,13 @@ Les résultats tombent le soir même, sur ton terminal. Tu les lis trois fois.
 Ton père rentre à minuit et demi. Il lit le résultat par-dessus ton épaule. Il ne dit rien pendant longtemps. Puis il pose une main sur ta nuque, lourde et chaude, et dit : « C'est un travail honnête. »
 C'est la phrase la plus triste que tu aies jamais entendue.
 * prudent | Accepter. C'est une vie. Ce n'est pas rien, une vie. -> ~prologue*2>p_voix ; aff survie+1 loyaute+2 ; flag ville_accepte
++ Tu as rangé ta lettre d'orientation dans le tiroir de la table pliante. Ta mère l'a lue, l'a pliée, et t'a dit qu'au moins, l'entrepôt était chauffé.
 * audacieux | Jurer, en silence, que tu ne finiras pas comme lui. -> ~prologue*2>p_voix ; aff ambition+2 courage+1 ; flag ville_jure
++ Tu as recopié, sur la dernière page d'un cahier, la liste des Éveillés dont on parle à l'écran. Tu ne sais pas pourquoi. Pour te souvenir qu'il existe d'autres vies, peut-être.
 * rusé | Chercher dans le règlement un moyen de contester le résultat. -> ~prologue*2>p_voix ; aff ruse+1 curiosite+2 ; flag ville_conteste
++ Tu as trouvé l'article du règlement. Quarante pages, trois formulaires, un délai de six mois et des frais de dossier égaux à deux mois de rations. Tu as rempli le premier formulaire quand même.
 * compatissant | Lui demander ce qu'il voulait faire, lui, à ton âge. -> ~prologue*2>p_voix ; aff compassion+2 ; flag ville_pere
++ Ton père a ri, un petit rire fatigué. « Pilote », a-t-il dit. « Je voulais piloter des transports entre les villes. Avant que les routes ferment. » C'est la plus longue conversation que vous ayez eue depuis des années.
 
 # ---------------------------------------------------------------------
 # ORIGINE : L'ORPHELINAT
@@ -126,9 +134,13 @@ Vers minuit, tu entends quelque chose. Un gémissement, au bout de la rangée. C
 La porte s'ouvre. Vera entre, sans lampe. Elle regarde Lina longtemps. Puis elle sort son registre, et elle trace une croix, déjà, à côté d'un nom encore vivant. Elle repart vers son bureau d'un pas pressé. Tu entends le téléphone. Tu entends sa voix, basse : « Oui. Une de plus. Avant l'aube, s'il vous plaît. »
 Le registre est resté sur la table du couloir, ouvert. La porte du bureau est fermée.
 * audacieux | Lire le registre. Tu veux savoir combien de croix il y a eu. -> ~prologue*2>p_voix ; aff curiosite+2 courage+1 ; flag orph_registre
++ Dans le registre de Vera, tu as compté quarante-trois croix en six ans. À côté de certaines, une même mention, écrite au crayon : « Sort. Emmené{|e} avant l'aube. » Aucune n'est revenue.
 * compatissant | Aller tenir la main de Lina jusqu'à ce qu'ils viennent la chercher. -> ~prologue*2>p_voix ; aff compassion+2 loyaute+1 ; flag orph_lina
++ Tu as tenu la main de Lina jusqu'à quatre heures du matin. Les hommes en gris sont venus, polis, rapides. L'un d'eux t'a regardé{|e} un peu trop longtemps, comme on regarde quelqu'un qu'on reviendra peut-être chercher.
 * prudent | Retourner te coucher. Ce qui arrive à Lina arrive à tout le monde, un jour. -> ~prologue*2>p_voix ; aff survie+2 ; flag orph_dort ; compte peur+1
++ Tu as fait semblant de dormir pendant qu'on emportait Lina. Au matin, son lit était fait au carré, et Vera avait déjà donné sa couverture à un autre.
 * rusé | Écouter à la porte du bureau. Les adultes disent la vérité quand ils pensent être seuls. -> ~prologue*2>p_voix ; aff ruse+2 curiosite+1 ; flag orph_ecoute
++ Derrière la porte, Vera parlait à quelqu'un de « primes de signalement ». Chaque enfant signalé avant la crise rapporte quelque chose à l'Orphelinat. Elle a dit « une de plus » sur le même ton que pour une livraison de charbon.
 
 # ---------------------------------------------------------------------
 # ORIGINE : FAMILLE VASSALE D'UN CLAN
@@ -167,9 +179,13 @@ Toi, tu regardes ses yeux. Ils ne sourient pas. Ils regardent quelque chose de t
 Plus tard, dans le couloir des cuisines, tu la croises seule. Elle est assise par terre, les genoux contre la poitrine, et elle tremble. Elle lève les yeux vers toi. Tu es un{|e} vassal{|e}. Tu n'existes pas. C'est peut-être pour ça qu'elle parle.
 « Ne laisse jamais le Sort te trouver », souffle-t-elle. « Jamais. »
 * compatissant | T'asseoir près d'elle sans rien dire, jusqu'à ce qu'elle arrête de trembler. -> ~prologue*2>p_voix ; aff compassion+2 ; flag vassal_cousine
++ La cousine a fini par se lever, par lisser sa robe, et par retourner sourire au milieu du salon. Avant de partir, elle t'a touché l'épaule, une seconde, comme pour vérifier que tu étais réel{|le}.
 * audacieux | Lui demander ce qu'elle a vu là-bas. -> ~prologue*2>p_voix ; aff curiosite+2 courage+1 ; flag vassal_demande
++ Elle t'a raconté une seule chose : « Il y avait une femme qui me donnait à manger. Le dernier jour, le Sort m'a demandé de choisir entre elle et moi. » Elle n'a pas dit ce qu'elle avait choisi. Elle n'avait pas besoin.
 * prudent | T'éloigner. Une Éveillée du Clan qui pleure, c'est le genre de chose dont on se souvient. -> ~prologue*2>p_voix ; aff survie+1 loyaute+1 ; flag vassal_eloigne
++ Tu t'es éloigné{|e} sans bruit. Personne ne t'a vu{|e}. Ta mère aurait été fière de toi, et cette pensée t'a laissé un goût étrange dans la bouche.
 * rusé | Lui apporter un verre, et retenir tout ce qu'elle dira. -> ~prologue*2>p_voix ; aff ruse+2 ambition+1 ; flag vassal_secret
++ Tu as retenu qu'elle avait peur du noir, maintenant. Qu'elle dormait avec une lampe allumée. Qu'elle avait pleuré dans le couloir des cuisines. Dans une maison de Clan, ce genre de chose vaut plus que de l'or.
 
 # ---------------------------------------------------------------------
 # LA VOIX
@@ -179,22 +195,6 @@ Plus tard, dans le couloir des cuisines, tu la croises seule. Elle est assise pa
 @lieu ?
 @journal La première voix | Quelque chose t'a parlé au bord du sommeil.
 Les jours suivants se ressemblent, comme ils se ressemblent tous : mal, mais pas encore assez mal pour être mémorables.
-?flag:peri_refus :: Corso n'est pas revenu te voir. Tu as appris par la vieille Nan qu'un garçon du Canal avait pris le travail à ta place. On ne l'a plus revu après le deuxième voyage.
-?flag:peri_corso :: Tu as porté les paquets de Corso jusqu'à la brèche. Tu as eu tes rations. Tu as aussi rapporté, collée à tes semelles, une boue grise qui ne ressemble à aucune boue de la ville, et tu as frotté tes chaussures pendant une heure sans arriver à t'en débarrasser.
-?flag:breche_connue :: Tu sais maintenant où se trouve la brèche : un ancien collecteur d'eau, sous le marché aux ferrailles, que les Crocs gardent avec deux hommes et un chien. Tu ne sais pas encore pourquoi tu as voulu le savoir.
-?flag:peri_question :: Corso t'a regardé{|e} longtemps, puis il a répondu : « Il a trop réfléchi. » Il est parti sans insister. Tu as entendu dire, plus tard, qu'il avait trouvé quelqu'un de moins curieux.
-?flag:ville_accepte :: Tu as rangé ta lettre d'orientation dans le tiroir de la table pliante. Ta mère l'a lue, l'a pliée, et t'a dit qu'au moins, l'entrepôt était chauffé.
-?flag:ville_jure :: Tu as recopié, sur la dernière page d'un cahier, la liste des Éveillés dont on parle à l'écran. Tu ne sais pas pourquoi. Pour te souvenir qu'il existe d'autres vies, peut-être.
-?flag:ville_conteste :: Tu as trouvé l'article du règlement. Quarante pages, trois formulaires, un délai de six mois et des frais de dossier égaux à deux mois de rations. Tu as rempli le premier formulaire quand même.
-?flag:ville_pere :: Ton père a ri, un petit rire fatigué. « Pilote », a-t-il dit. « Je voulais piloter des transports entre les villes. Avant que les routes ferment. » C'est la plus longue conversation que vous ayez eue depuis des années.
-?flag:orph_registre :: Dans le registre de Vera, tu as compté quarante-trois croix en six ans. À côté de certaines, une même mention, écrite au crayon : « Sort. Emmené{|e} avant l'aube. » Aucune n'est revenue.
-?flag:orph_lina :: Tu as tenu la main de Lina jusqu'à quatre heures du matin. Les hommes en gris sont venus, polis, rapides. L'un d'eux t'a regardé{|e} un peu trop longtemps, comme on regarde quelqu'un qu'on reviendra peut-être chercher.
-?flag:orph_dort :: Tu as fait semblant de dormir pendant qu'on emportait Lina. Au matin, son lit était fait au carré, et Vera avait déjà donné sa couverture à un autre.
-?flag:orph_ecoute :: Derrière la porte, Vera parlait à quelqu'un de « primes de signalement ». Chaque enfant signalé avant la crise rapporte quelque chose à l'Orphelinat. Elle a dit « une de plus » sur le même ton que pour une livraison de charbon.
-?flag:vassal_cousine :: La cousine a fini par se lever, par lisser sa robe, et par retourner sourire au milieu du salon. Avant de partir, elle t'a touché l'épaule, une seconde, comme pour vérifier que tu étais réel{|le}.
-?flag:vassal_demande :: Elle t'a raconté une seule chose : « Il y avait une femme qui me donnait à manger. Le dernier jour, le Sort m'a demandé de choisir entre elle et moi. » Elle n'a pas dit ce qu'elle avait choisi. Elle n'avait pas besoin.
-?flag:vassal_eloigne :: Tu t'es éloigné{|e} sans bruit. Personne ne t'a vu{|e}. Ta mère aurait été fière de toi, et cette pensée t'a laissé un goût étrange dans la bouche.
-?flag:vassal_secret :: Tu as retenu qu'elle avait peur du noir, maintenant. Qu'elle dormait avec une lampe allumée. Qu'elle avait pleuré dans le couloir des cuisines. Dans une maison de Clan, ce genre de chose vaut plus que de l'or.
 ---
 Puis vient une nuit comme les autres. Tu te couches. Tu fermes les yeux. Le sommeil arrive, doucement, et au moment précis où tu glisses dedans, quelqu'un parle.
 Pas dans la pièce. Pas dans ta tête non plus. Quelque part entre les deux, dans un endroit dont tu ignorais l'existence, un endroit froid et immense qui semble avoir toujours été là, juste derrière tes paupières.

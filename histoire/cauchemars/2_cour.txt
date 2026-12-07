@@ -61,6 +61,7 @@ Le Roi lève une main. Le silence devient absolu. « Le goûteur dit la vérité
 ?!flag:connait_poisons & !flag:ami_cuisines & !flag:poison_soigne :: Tu avales, tu souris, tu déclares le plat parfait. Ton corps d'Éveillé se bat contre le poison toute la nuit, en sueur, tremblant, et il gagne de justesse.
 Personne ne meurt au banquet. Mais quelqu'un, quelque part dans le palais, sait maintenant que tu as survécu à la Larme Grise. Et il va se demander comment.
 * prudent | Continuer. -> ~cour*2>c5_04 ; flag survecu_poison
++ Le Roi te fait appeler. « On me dit que tu as avalé la Larme Grise et que tu respires encore. Je collectionne les choses qui ne meurent pas. »
 
 === c5_03_echange
 @lieu cour_salle
@@ -83,7 +84,6 @@ Le Roi ne mange pas le faisan. Il ne mange jamais rien. Alors pourquoi empoisonn
 @lieu cour_salle
 @journal L'audience | Le Roi Sans Visage t'a convoqué{|e}.
 ?flag:faveur_roi :: Le Roi te fait appeler dans ses appartements. Il te veut près de lui. « Les menteurs m'ennuient », dit-il. « Ils sont tous des menteurs. »
-?flag:survecu_poison :: Le Roi te fait appeler. « On me dit que tu as avalé la Larme Grise et que tu respires encore. Je collectionne les choses qui ne meurent pas. »
 ?flag:empoisonne_iseult :: Ce n'est pas le Roi qui te convoque. C'est la Chancelière, dans une tour isolée. « Toi et moi, nous allons parler franchement », dit-elle.
 ?flag:question_roi :: Tu passes trois nuits à observer. Tu remarques que le Roi ne dort pas, ne mange pas, ne boit pas. Et qu'après chaque banquet, un courtisan de moins se présente au suivant.
 Le palais commence à se fissurer. Trois forces s'y affrontent en silence.

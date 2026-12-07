@@ -122,7 +122,9 @@ Autour de toi, la bataille finit comme elle a commencé : d'un coup. Les loups s
 Sur le rempart, une silhouette en manteau gris t'observe. Grande, pâle, immobile. Le commandant Vael lui-même, qui ne descend jamais dans la cour. Il ne dit rien. Il retient ton visage, et tu n'aimes pas la façon dont il le retient : comme on retient le prix d'une chose qu'on compte acheter.
 ?flag:mira_amie :: Mira sort de derrière la citerne et vient se coller contre toi. Elle regarde le loup mort. Puis elle te regarde, toi, avec quelque chose dans les yeux qui ressemble à de la peur, et qui ressemble aussi à autre chose.
 * prudent | Ramasser l'éclat de chaleur dans ta poitrine, et rentrer au dortoir. -> col_04b ; eclat Éclat de Loup de Givre :: Un fragment d'âme arraché à ta première proie. ; flag remarque ; rel Vael+10 inconnu "Le commandant de la forteresse. Il t'a remarqué{|e}."
++ Tu fermes les yeux. La chaleur du loup entre en toi, une seconde, comme une gorgée d'alcool. Quand tu les rouvres, Vael est toujours là, sur le rempart, et il te regarde encore.
 * audacieux | Soutenir le regard du commandant jusqu'à ce qu'il détourne le sien. -> col_04b ; eclat Éclat de Loup de Givre :: Un fragment d'âme arraché à ta première proie. ; flag remarque ; flag col_regard_vael ; rel Vael+5 rival "Le commandant de la forteresse. Il n'aime pas qu'on le regarde."
++ Tu soutiens son regard. Une seconde, deux, cinq. Vael ne cligne pas. Puis il tourne la tête vers le loup mort, comme si c'était la chose la plus intéressante de la cour. Ce n'est pas une défaite. Ce n'est pas une victoire non plus. C'est une marque qu'il vient de poser sur toi.
 
 === col_04_citerne
 @lieu col_crypte
@@ -137,7 +139,9 @@ Et de ce conduit monte un bruit.
 Un bruit de métal sur la pierre. Patient. Régulier. Comme une clé qui tourne dans une serrure très ancienne, quelque part sous tes pieds. Ou comme une lame qu'on aiguise, longtemps, avec soin, pour une occasion qui approche.
 Tu restes dans l'eau jusqu'à ce que les cors sonnent la fin de l'alerte. Quand tu sors, tu ne sens plus tes jambes. Tes doigts sont blancs jusqu'à la deuxième phalange.
 * prudent | Retenir ce bruit et remonter vite au dortoir, te frotter les mains jusqu'au sang. -> col_04b ; flag tunnel ; aff survie+1
++ Tu remontes l'échelle sans te retourner. Au dortoir, tu frottes tes mains l'une contre l'autre jusqu'à ce que la peau parte. Le bruit continue, dans ta tête, longtemps.
 * audacieux | Plonger vers le conduit pour voir d'où vient le bruit. -> col_04b ; flag tunnel ; flag vu_crypte ; aff curiosite+2 courage+1 ; blessure doigts_geles Doigts gelés :: Les bouts de tes doigts sont restés blancs, durs, insensibles. Tu fais tomber les choses.
++ Tu passes la tête et les bras dans le conduit glacé. En bas, très loin, une lueur bleue. Des marches taillées dans la glace. Une porte basse, et derrière, une crypte. Le froid te mord les doigts jusqu'à l'os. Tu remontes avant qu'ils gèlent tout à fait. Presque.
 
 === col_04_cuisines
 @lieu col_forteresse
@@ -326,6 +330,7 @@ Hask passe le long du chemin de ronde, avec sa liste. Il s'arrête devant toi. I
 ?flag:remarque :: Sur la tour, le commandant Vael t'a regardé{|e} toute la nuit. Tu le sais. Tu l'as senti.
 * prudent | Rentrer au dortoir, et dormir, enfin. -> ~col*3>col_08 ; aff survie+1 ; flag col_nuit2_tenue
 * audacieux | Monter voir Vael sur sa tour, et lui dire ce que tu as vu : des soldats d'autrefois, pas des monstres. -> ~col*3>col_08 ; aff courage+1 curiosite+1 ; flag col_nuit2_tenue ; flag col_parle_vael ; rel Vael+10 "Le commandant. Tu lui as parlé des Gelés."
++ Sur la tour, Vael t'a écouté{|e}, les yeux sur la tempête. « Des soldats d'autrefois », a-t-il répété. « Ceux de mon grand-père. Ceux de son grand-père. Ils sont à lui, maintenant. » Il t'a renvoyé{|e} sans un mot de plus.
 
 === col_07_blesse
 @lieu col_remparts
@@ -348,7 +353,6 @@ Une lance le traverse. Un soldat, jeune, avec une jambe bandée, qui boite et qu
 === col_08
 @lieu col_forteresse
 @journal La veille de la veille | La forteresse se divise comme une glace qui craque.
-?flag:col_parle_vael :: Sur la tour, Vael t'a écouté{|e}, les yeux sur la tempête. « Des soldats d'autrefois », a-t-il répété. « Ceux de mon grand-père. Ceux de son grand-père. Ils sont à lui, maintenant. » Il t'a renvoyé{|e} sans un mot de plus.
 ?blessure:entaille_gele :: Ta plaie au flanc ne se referme pas. Le bord est bleu. Le froid ne s'en va jamais tout à fait.
 Le troisième jour, la forteresse change de bruit.
 Ce n'est plus le silence épuisé des jours d'avant. C'est un murmure partout, dans les coins de la cour, dans les écuries, dans les cuisines, sur les escaliers. Des groupes qui se forment et se défont quand quelqu'un approche. Des regards qui se croisent et se détournent. Tout le monde a compris la même chose : il reste deux nuits, et la deuxième sera la plus longue. Et personne ne croit plus que les murs tiendront.

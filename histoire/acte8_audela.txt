@@ -27,6 +27,7 @@ Tous disent la même chose, à leur façon : le Sort ne s'est jamais tu. Jamais.
 Dans un vieux livre, tu trouves un dessin : une chaîne immense, tendue entre deux mondes, et au milieu, une forme enchaînée. Sous le dessin, une phrase, dans une langue que personne ne parle plus.
 ?flag:fin_veilleur :: C'est ta phrase. Celle de la Flèche. Mot pour mot.
 * rusé | Continuer. -> ~audela*2>a8_porte ; flag comprend_chaine
++ Tu comprends enfin. Le Sort n'est pas un fléau. C'est une chaîne. Et les Cauchemars en sont les maillons : ils forgent des gardiens assez forts pour tenir. Il en a forgé pendant des décennies. Il n'en a pas forgé assez.
 
 === a8_guerre
 @lieu concile
@@ -68,7 +69,6 @@ Tous les chemins mènent au même endroit. Tu le comprends quand tu le trouves :
 Elle est immense, faite de lumière blanche, et une chaîne la traverse. Une chaîne d'argent noir, épaisse comme une rivière, qui part de la Porte et s'enfonce dans le ciel. La chaîne vibre. Elle craque. Elle va céder.
 De l'autre côté de la Porte, quelque chose tire sur la chaîne. Et de ce côté-ci, il n'y a personne pour tenir.
 ?flag:compagnons_reunis / flag:alliance_finale :: Tes compagnons sont avec toi. Ils regardent la chaîne. Personne ne parle.
-?flag:comprend_chaine :: Tu comprends enfin. Le Sort n'est pas un fléau. C'est une chaîne. Et les Cauchemars en sont les maillons : ils forgent des gardiens assez forts pour tenir. Il en a forgé pendant des décennies. Il n'en a pas forgé assez.
 * audacieux | Franchir la Porte. -> c8_01 ; aff courage+2
 * rusé | Étudier la chaîne avant d'agir. -> c8_01 ; aff curiosite+2 ; flag etude_chaine
 * compatissant | Demander à tes compagnons de tenir la chaîne pendant que tu passes. -> c8_01 ; aff loyaute+2 ; si flag:compagnons_reunis / flag:alliance_finale ; flag compagnons_chaine

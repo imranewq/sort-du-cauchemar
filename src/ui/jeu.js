@@ -118,7 +118,7 @@ export function afficherScene(animer = true) {
   if (!sc) return;
   const pages = ctx.moteur.pages(G, sc);
   const p = clamp(G.page || 0, 0, pages.length - 1);
-  const paras = (p === 0 && G.choixPrecedent ? ['> ' + G.choixPrecedent] : []).concat(p === 0 ? (G.alertes || []).map(a => '!! ' + a) : [], pages[p]);
+  const paras = (p === 0 && G.choixPrecedent ? ['> ' + G.choixPrecedent] : []).concat(p === 0 ? (G.alertes || []).map(a => '!! ' + a) : [], p === 0 ? (G.recit || []) : [], pages[p]);
   $('pagination').textContent = pages.length > 1 ? 'Page ' + (p + 1) + ' / ' + pages.length : '';
   $('scene').scrollTop = 0;
   ecrire(paras, () => {

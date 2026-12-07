@@ -56,14 +56,15 @@ Nephis t'attend au sommet d'un os de dieu, au-dessus de la plaine encore fumante
 ?!flag:camp_valor & !flag:faction_valor :: C'est la Souveraine de Song qui accepte de te recevoir, dans un jardin de racines au cœur de son Domaine. Tu ne vois pas son visage : seulement un trône vivant, et une présence qui te fait oublier ton propre nom.
 « Tu es dangereu{x|se} », dit la présence. « Les dangereux ont deux destins : servir ou disparaître. Lequel veux-tu ? »
 * cruel | Servir, et grimper. Un jour, tu prendras sa place. -> ~sommet*2>a7_assassin ; aff ambition+3 cruaute+1 ; flag pacte_souverain
++ ?flag:pacte_souverain & !flag:double_souverain :: Même avec ton pacte, ils viennent. Les Souverains ne font confiance à personne, surtout pas à ceux qui leur ressemblent.
 * rusé | Servir en apparence, et préparer sa chute. -> ~sommet*2>a7_assassin ; aff ruse+3 ; flag pacte_souverain ; flag double_souverain ; compte mensonge+1
++ ?flag:pacte_souverain & !flag:double_souverain :: Même avec ton pacte, ils viennent. Les Souverains ne font confiance à personne, surtout pas à ceux qui leur ressemblent.
 * audacieux | « Ni l'un ni l'autre. » -> ~sommet*2>a7_assassin ; aff courage+3 ; flag defi_souverain
 
 === a7_assassin
 @lieu ?
 @journal L'assassin | Les Souverains ont envoyé quelqu'un.
 Ils viennent une nuit, comme tu savais qu'ils viendraient.
-?flag:pacte_souverain & !flag:double_souverain :: Même avec ton pacte, ils viennent. Les Souverains ne font confiance à personne, surtout pas à ceux qui leur ressemblent.
 Un seul assassin. Pas besoin de plus. Un Saint, en armure noire sans emblème, avec un masque d'argent. Le même genre de masque que portait l'émissaire de la plaine. Il traverse tes défenses comme si elles n'existaient pas et se dresse au pied de ton lit.
 « Rien de personnel », dit-il. « Les Souverains ne supportent pas qu'on monte trop haut. »
 * audacieux | Te battre. -> a7_assassin_combat ; aff courage+2 ; test aff:courage>=26 / flag:exploit_guerre & aff:courage>=20 sinon a7_assassin_blesse

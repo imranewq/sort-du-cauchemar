@@ -139,6 +139,7 @@ Il y en a déjà onze, de ces croix, dans le couloir des novices. Tu ne les avai
 ?flag:clo_lucan_tenu :: Lucan ne te regarde pas, ce matin. Il a la marque de tes doigts sur les joues. Mais au réfectoire, il s'assoit contre toi, si près que vos épaules se touchent, et il ne bouge plus.
 * prudent | Continuer. Ne pas regarder la porte. -> ~cloches*3>clo_05 ; aff survie+1
 * audacieux | Entrer dans la cellule vide et chercher ce qu'il reste de lui. -> ~cloches*3>clo_05 ; aff curiosite+2 ; flag clo_fouille_cellule
++ Dans la cellule vide, sous la paillasse, tu as trouvé un petit morceau d'ardoise. Dessus, gravé à l'ongle, un dessin d'enfant : une cloche, avec un battant dedans, et un bonhomme qui tire sur la corde en souriant.
 
 === clo_04_vu
 @lieu clo_cellule
@@ -155,7 +156,9 @@ Au matin, il y a une croix de charbon de plus dans le couloir des novices.
 [[L'Écoutant. Démon Dormant.]]
 La voix du Sort, au réveil, n'a rien dit d'autre. Elle n'avait pas besoin.
 * prudent | Ne parler à personne de ce que tu as vu. -> ~cloches*3>clo_05 ; aff survie+1 ; flag clo_vu_ecoutant
++ Tu as encore devant les yeux l'oreille immense, pâle, qui se tournait vers ta porte. Chaque fois que quelqu'un frôle ton dos dans le cloître, tu sursautes.
 * audacieux | Le raconter à Frère Tomé, par signes, comme tu peux. -> ~cloches*3>clo_05 ; aff loyaute+1 curiosite+1 ; flag clo_vu_ecoutant ; flag clo_raconte_tome ; rel Tomé+10 allié "Le vieux sonneur sourd. Tu lui as raconté ce que tu as vu."
++ Tu as encore devant les yeux l'oreille immense, pâle, qui se tournait vers ta porte. Chaque fois que quelqu'un frôle ton dos dans le cloître, tu sursautes.
 
 === clo_04_froid
 @lieu clo_cellule
@@ -197,8 +200,6 @@ Au matin, un moine trace une croix de charbon sur ta porte.
 === clo_05
 @lieu clo_cloitre
 @journal Le chapitre | L'Abbé a parlé de la faim, et Tomé t'a parlé des battants.
-?flag:clo_fouille_cellule :: Dans la cellule vide, sous la paillasse, tu as trouvé un petit morceau d'ardoise. Dessus, gravé à l'ongle, un dessin d'enfant : une cloche, avec un battant dedans, et un bonhomme qui tire sur la corde en souriant.
-?flag:clo_vu_ecoutant :: Tu as encore devant les yeux l'oreille immense, pâle, qui se tournait vers ta porte. Chaque fois que quelqu'un frôle ton dos dans le cloître, tu sursautes.
 ?blessure:main_mordue :: Ta main mordue a enflé pendant la nuit. Tu la caches dans ta manche.
 ?blessure:oreille_gelee :: Le sifflement dans ton oreille n'a pas faibli. Tu entends le monde comme à travers une vitre, du côté gauche.
 Le matin du deuxième jour, la cloche à main sans battant appelle au chapitre. Les moines s'assoient en cercle sur les bancs de pierre de la salle capitulaire, et l'Abbé se tient au milieu, très droit, ses yeux pâles fixés au-dessus des têtes.
@@ -238,7 +239,7 @@ Un caillou se détache sous ton pied, tombe dans le vide. Tu ne l'entends jamais
 === clo_06_chute
 @lieu clo_falaise
 @journal La chute | La roche a cédé sous ta main.
-@effets blessure cheville Cheville tordue :: Ta cheville a enflé comme un fruit trop mûr. Tu marches, mais chaque marche est un choix.
+@effets blessure cheville Cheville tordue :: Ta cheville a enflé comme un fruit trop mûr. Tu marches, mais chaque marche est un choix. ; flag clo_chute_falaise
 Tu te glisses dans la fissure. La roche est glissante, couverte d'une mousse froide. Ta main cherche une prise, la trouve, et la prise se détache.
 Tu glisses. Deux mètres, trois, le long de la paroi, en arrachant la peau de tes paumes. Ton pied heurte une saillie, se tord, et la douleur monte jusqu'à ta hanche. Tu t'arrêtes au bord. Juste au bord. Une jambe dans le vide.
 Une main maigre te saisit par le col. Tomé. Il te tire en arrière avec une force que tu ne lui soupçonnais pas, et vous restez tous les deux assis contre la paroi, haletants, dans le vent.
@@ -285,7 +286,7 @@ Un bruit, en haut de l'escalier. Une sandale qui glisse sur la pierre. Basile de
 === clo_06_basile_couteau
 @lieu clo_refectoire
 @journal Le couteau du cellérier | Basile t'a surpris{|e}.
-@effets blessure entaille_basile Entaille à l'avant-bras :: Le couteau à découper de Basile t'a ouvert l'avant-bras, du poignet au coude. La plaie ne se ferme pas bien.
+@effets blessure entaille_basile Entaille à l'avant-bras :: Le couteau à découper de Basile t'a ouvert l'avant-bras, du poignet au coude. La plaie ne se ferme pas bien. ; flag clo_cellier_rate
 Basile est plus rapide qu'il en a l'air. Sa chandelle tombe, s'éteint, et dans le noir son couteau à découper siffle. Une brûlure froide le long de ton avant-bras. Tu cries. Il fait jour, et pourtant tu entends, loin, très loin dans la brume, quelque chose qui tourne la tête.
 Basile s'arrête net. Il a peur, lui aussi. Il te repousse vers l'escalier. Tu montes, en tenant ton bras qui saigne, et il ne te suit pas.
 En haut, dans la lumière, tu regardes ta plaie. Longue, nette. Tu la serres avec un morceau de ta robe. Le sang traverse le tissu.
@@ -314,7 +315,7 @@ Il a un marché, lui aussi. Il désigne. Et l'Écoutant obéit.
 @lieu clo_cellule
 @combat
 @journal La deuxième nuit | Basile est venu chercher un novice.
-?flag:clo_grotte_vue :: Tu as vu la grotte. Au fond, dans le noir, des formes de bronze couchées comme des corps. Sept battants. Le plus grand, aussi long que toi, aussi lourd que trois hommes.
+?flag:clo_grotte_vue & !flag:clo_chute_falaise :: Tu as vu la grotte. Au fond, dans le noir, des formes de bronze couchées comme des corps. Sept battants. Le plus grand, aussi long que toi, aussi lourd que trois hommes.
 ?flag:clo_corde_prevue / flag:clo_pourquoi_tome :: Tomé a caché une corde dans ta cellule, sous la paillasse. Une vieille corde de cloche, coupée.
 ?flag:clo_pourquoi_tome :: Il t'a répondu, sur la falaise, avec un seul signe : sa main sur son cœur, puis vers le clocher. Il veut l'entendre. Une fois. Il n'entend plus rien depuis cinquante ans, mais il veut sentir la Mère sonner dans ses os.
 ?flag:clo_trahit_tome :: Tu as regardé Tomé descendre devant toi, tout l'après-midi, en te demandant combien vaudrait son secret. Il ne s'est douté de rien.
@@ -322,8 +323,8 @@ Il a un marché, lui aussi. Il désigne. Et l'Écoutant obéit.
 ?flag:clo_soupcon_abbe :: Ilda a mis longtemps à répondre. « Parce que quelqu'un lui dit lequel prendre », a-t-elle fini par dire. « Cherche qui parle, la nuit, quand tout le monde se tait. »
 ?flag:clo_quitte_ilda :: Tu es parti{|e} vite. Derrière toi, la fente de la recluserie s'est refermée sans un bruit.
 ?flag:clo_sait_livre / flag:clo_sait_wulfran :: L'histoire de Wulfran tourne dans ta tête. Une voix donnée au vide, cinq cents ans plus tôt. Une voix qui a faim des autres.
-?flag:clo_basile_assomme :: Basile s'est réveillé dans son cellier, avec une bosse grosse comme un œuf. Il ne t'a rien dit au repas. Il t'a regardé{|e}, c'est tout.
-?flag:clo_vol_nourriture :: Ce soir, dans le couloir des novices, on a mangé du pain. Personne n'a demandé d'où il venait.
+?flag:clo_basile_assomme & !flag:clo_cellier_rate :: Basile s'est réveillé dans son cellier, avec une bosse grosse comme un œuf. Il ne t'a rien dit au repas. Il t'a regardé{|e}, c'est tout.
+?flag:clo_vol_nourriture & !flag:clo_cellier_rate :: Ce soir, dans le couloir des novices, on a mangé du pain. Personne n'a demandé d'où il venait.
 ?flag:clo_registre_designes :: Le registre des désignés est caché sous ta paillasse. Tu sens sa forme à travers la laine.
 ?flag:clo_basile_ecoute :: Basile a fredonné en bas, longtemps, la même chanson, une berceuse. Puis il a parlé tout seul, à voix basse : « Ce soir, le petit. L'Abbé a dit le petit. » Il fait encore jour quand il l'a dit. Mais plus pour longtemps.
 ?flag:clo_bandage :: Ton bras saigne encore un peu à travers le bandage. Tu l'as serré trois fois.
@@ -359,7 +360,10 @@ C'est la première nuit depuis douze jours.
 Les novices s'en rendent compte un par un. Ils se regardent. Ils regardent la porte sans croix. Puis ils te regardent, toi, et dans leurs yeux creusés il y a quelque chose que tu n'y avais pas vu avant : de l'espoir, et de la peur de cet espoir.
 L'Abbé, lui, ne te regarde pas du tout. C'est pire.
 * prudent | Continuer. -> ~cloches*3>clo_08 ; aff survie+1 ; flag clo_nuit_sans_croix
++ Une nuit sans croix. Et ce matin, la brume a monté. Les moines la regardent par-dessus le mur ouest : elle n'est plus à ses pieds de la falaise, elle est à mi-hauteur, collée à la roche, et elle ne redescend pas avec le soleil. Elle a faim. On lui a promis quelque chose, et on ne le lui a pas donné.
 * audacieux | Montrer à tous les novices le geste que t'a appris Tomé : cloche, et libre. -> ~cloches*3>clo_08 ; aff courage+1 ambition+1 ; flag clo_nuit_sans_croix ; flag clo_espoir_novices ; compte commande+1
++ Une nuit sans croix. Et ce matin, la brume a monté. Les moines la regardent par-dessus le mur ouest : elle n'est plus à ses pieds de la falaise, elle est à mi-hauteur, collée à la roche, et elle ne redescend pas avec le soleil. Elle a faim. On lui a promis quelque chose, et on ne le lui a pas donné.
++ Les novices te suivent des yeux partout, maintenant. Quand tu passes, certains font discrètement le geste de Tomé : cloche, libre.
 
 === clo_07_blesse
 @lieu clo_cloitre
@@ -375,6 +379,7 @@ Tu ramènes le garçon dans sa cellule, une main sur sa bouche, l'autre sur ton 
 Au matin, il n'y a pas de nouvelle croix dans le couloir. La première nuit depuis douze jours.
 Tu as perdu beaucoup de sang. Tu marches courbé{|e}. Mais tu marches.
 * prudent | Serrer les dents et continuer. -> ~cloches*3>clo_08 ; aff survie+2 ; flag clo_nuit_sans_croix
++ Une nuit sans croix. Et ce matin, la brume a monté. Les moines la regardent par-dessus le mur ouest : elle n'est plus à ses pieds de la falaise, elle est à mi-hauteur, collée à la roche, et elle ne redescend pas avec le soleil. Elle a faim. On lui a promis quelque chose, et on ne le lui a pas donné.
 
 === clo_07_pris
 @lieu clo_cloitre
@@ -389,6 +394,7 @@ Basile ramasse la corde, l'enroule soigneusement autour de son coude, et rentre 
 ?!flag:lucan_pris_nuit2 :: C'était le novice roux de la troisième cellule. Au matin, on trace une croix de charbon sur sa porte. L'Abbé, en passant, te fait un petit signe de tête.
 * prudent | Continuer. -> ~cloches*3>clo_08 ; aff survie+1 ; compte solitude+1
 * cruel | Te dire que c'est l'ordre des choses, ici. Le Pic vit tant que quelqu'un d'autre se tait pour toujours. -> ~cloches*3>clo_08 ; aff cruaute+2 ; flag clo_endurci
++ Tu manges ta soupe claire sans penser à rien. C'est la seule façon de manger, ici.
 
 # ---------------------------------------------------------------------
 # TROISIÈME JOUR : LE LIVRE, LE BATTANT, LES NOVICES
@@ -397,9 +403,6 @@ Basile ramasse la corde, l'enroule soigneusement autour de son coude, et rentre 
 === clo_08
 @lieu clo_cloitre
 @journal La brume monte | Le Pic a peur, et l'Abbé aussi.
-?flag:clo_nuit_sans_croix :: Une nuit sans croix. Et ce matin, la brume a monté. Les moines la regardent par-dessus le mur ouest : elle n'est plus à ses pieds de la falaise, elle est à mi-hauteur, collée à la roche, et elle ne redescend pas avec le soleil. Elle a faim. On lui a promis quelque chose, et on ne le lui a pas donné.
-?flag:clo_endurci :: Tu manges ta soupe claire sans penser à rien. C'est la seule façon de manger, ici.
-?flag:clo_espoir_novices :: Les novices te suivent des yeux partout, maintenant. Quand tu passes, certains font discrètement le geste de Tomé : cloche, libre.
 Au chapitre, l'Abbé ne fait pas de discours. Il fait un seul signe, lentement, en regardant le cercle des moines, et ce signe, tout le monde le connaît, même toi : la main qui descend, le soleil qui se couche, et un doigt pointé.
 Ce soir, quelqu'un sera désigné.
 Il ne pointe personne. Il laisse le doigt en l'air, tourné vers le sol, au milieu du cercle. Chacun peut se croire visé. C'est fait pour ça.
@@ -565,6 +568,7 @@ Tomé ramasse la crosse et te la tend. Tu ne la prends pas. Ou tu la prends. Tu 
 Le froid s'en va. Pas complètement. La brume reste sur le chemin de ronde, épaisse, satisfaite pour cette nuit. Demain, elle aura faim de nouveau.
 Demain, c'est la fête de Wulfran.
 * prudent | Ramasser l'anneau, et attendre l'aube. -> ~cloches*2>clo_12 ; aff survie+1 ambition+1 ; flag clo_abbe_mort ; rel Anselme+0 mort "L'Abbé. Poussé dans la brume, de ta main." ; souvenir Anneau de l'Abbé :: Un anneau d'argent froid. Celui qui le porte se fait obéir des gens qui ont peur.
++ L'anneau de l'Abbé pèse à ton doigt. Ce matin, les moines s'écartent quand tu passes. Ils ne savent pas encore ce que tu es.
 
 === clo_10_basile
 @lieu clo_cloitre
@@ -578,6 +582,7 @@ Ses clés tombent sur les dalles, avec un bruit clair.
 L'Abbé, sur le seuil, a vu. Il recule dans sa cellule et ferme la porte. Les deux moines s'enfuient. Tu ramasses le trousseau de clés. La clé du cellier. Une petite clé rouillée, aussi, que tu ne connais pas : celle du cadenas du clocher.
 Cette nuit-là, pour la première fois, les novices mangent du jambon. Tomé coupe les tranches, en souriant.
 * audacieux | Garder les clés sur toi. Demain, c'est la fête de Wulfran. -> ~cloches*2>clo_12 ; aff ambition+1 courage+1 ; flag clo_cle_clocher ; flag clo_basile_mort ; rel Basile+0 mort "Le cellérier. Il a crié, et la brume l'a pris."
++ Les clés de Basile sonnent à ta ceinture à chaque pas. Dans le silence du monastère, c'est un bruit énorme. Tu les serres dans ta main.
 
 === clo_10_cercle
 @lieu clo_cloitre
@@ -592,6 +597,7 @@ Tu ne fais rien. Tu ne peux rien faire sans lâcher le cercle.
 Quand la brume se retire, à l'aube, le cercle est intact. Il manque seulement Basile.
 L'Abbé, sur le seuil de la terrasse, est à genoux. Il pleure, sans un bruit, les mains sur la bouche, comme un novice.
 * compatissant | Aller t'agenouiller près de lui. -> ~cloches*2>clo_12 ; aff compassion+2 ; flag clo_cercle_tenu ; flag clo_abbe_brise ; rel Anselme+5 "L'Abbé. Tu l'as trouvé à genoux, à l'aube."
++ L'Abbé n'est pas sorti de sa cellule. Par la porte entrouverte, tu l'as vu, assis sur son lit, les mains sur la bouche. Il ne désignera plus personne.
 * audacieux | Prendre les clés tombées de Basile. -> ~cloches*2>clo_12 ; aff courage+1 ambition+1 ; flag clo_cercle_tenu ; flag clo_cle_clocher
 
 === clo_10_nom
@@ -607,7 +613,9 @@ Puis elle recule. Pas vaincue : troublée. Elle se retire par-dessus le mur, len
 Personne n'a été pris cette nuit. Et Tomé, qui n'a rien entendu, rien compris, te regarde comme si tu venais de faire un miracle.
 Tu as compris une chose : elle se souvient. Il ne manque que la cloche.
 * audacieux | Monter au clocher dès l'aube. -> ~cloches*2>clo_12 ; aff courage+2 ; flag clo_nom_donne ; flag secret_clo
++ La brume est redescendue loin cette nuit. Mais au matin, elle remonte, plus lentement, comme quelqu'un qui hésite.
 * compatissant | Aller dire à Mère Ilda que le chant a marché. -> ~cloches*2>clo_12 ; aff compassion+1 loyaute+1 ; flag clo_nom_donne ; flag secret_clo ; rel Ilda+10 allié "La recluse murée. Le chant de Wulfran a marché."
++ La brume est redescendue loin cette nuit. Mais au matin, elle remonte, plus lentement, comme quelqu'un qui hésite.
 
 === clo_10_blesse
 @lieu clo_cloitre
@@ -641,10 +649,6 @@ L'Abbé hoche la tête, satisfait. Basile enroule sa corde. Le cloître se vide.
 @lieu clo_cloitre
 @journal La fête de Wulfran | Le dernier jour du jeûne. La brume est dans le cloître.
 @si flag:clo_sait_battants & !flag:tome_pris & !flag:battant_mere :: flag battant_mere ; flag tome_a_remonte
-?flag:clo_abbe_mort :: L'anneau de l'Abbé pèse à ton doigt. Ce matin, les moines s'écartent quand tu passes. Ils ne savent pas encore ce que tu es.
-?flag:clo_basile_mort :: Les clés de Basile sonnent à ta ceinture à chaque pas. Dans le silence du monastère, c'est un bruit énorme. Tu les serres dans ta main.
-?flag:clo_abbe_brise :: L'Abbé n'est pas sorti de sa cellule. Par la porte entrouverte, tu l'as vu, assis sur son lit, les mains sur la bouche. Il ne désignera plus personne.
-?flag:clo_nom_donne :: La brume est redescendue loin cette nuit. Mais au matin, elle remonte, plus lentement, comme quelqu'un qui hésite.
 ?flag:tome_a_remonte :: À l'aube, Tomé frappe à ta porte. Il a les mains en sang, la robe déchirée, et le sourire d'un enfant. Il t'emmène à la cuisine et soulève les sacs. Le Battant Mère est là. Il est descendu seul, cette nuit, dans la grotte, avec la corde. La brume ne l'a pas entendu. Elle n'entend jamais les sourds.
 ?flag:tome_pris :: Il n'y a plus de sonneur au Monastère des Cloches Muettes. La corde de la cuisine est toujours là. Il n'y a personne pour la tirer.
 Le matin de la fête de Wulfran se lève blanc. Pas de soleil, pas de ciel : la brume est montée pendant la nuit, et elle couvre le monastère jusqu'à la taille. Elle coule dans le cloître comme une eau lente, monte les escaliers, entre dans les cellules par les meurtrières. Les moines marchent dedans, les mains sur la bouche, en plein jour.
@@ -703,10 +707,10 @@ Tu remontes, sur les mains et sur un genou, une marche après l'autre. Ça prend
 @combat
 @journal La Cloche Mère | Au sommet de la tour, face à ce qui écoute.
 ?flag:clo_leurre_cloche :: Le petit battant frappe la cinquième cloche. Un son clair, pur, le premier son de cloche depuis cinq cents ans. L'oreille se jette dessus, tout entière, et pendant qu'elle écoute la cloche vibrer, tu montes, tu montes, et tu arrives en haut. Le petit battant est resté en bas, dans la cinquième cloche.
-?flag:clo_monte_pieds_nus :: Marche après marche, pieds nus sur le bois froid, tu montes sans un bruit. L'oreille passe à côté de toi trois fois. Elle ne t'entend pas. Tu arrives en haut.
-?flag:clo_monte_vite :: Tu cours. Le bois tonne sous tes pieds. Elle se jette sur toi, elle te frôle, elle te manque d'un souffle, et tu arrives en haut, à bout de souffle, devant la Mère.
+?flag:clo_monte_pieds_nus & !flag:clo_arrive_brise :: Marche après marche, pieds nus sur le bois froid, tu montes sans un bruit. L'oreille passe à côté de toi trois fois. Elle ne t'entend pas. Tu arrives en haut.
+?flag:clo_monte_vite & !flag:clo_arrive_brise :: Tu cours. Le bois tonne sous tes pieds. Elle se jette sur toi, elle te frôle, elle te manque d'un souffle, et tu arrives en haut, à bout de souffle, devant la Mère.
 ?flag:clo_tome_devant :: Tomé monte devant toi en tirant le battant, et il fait un bruit terrible, il souffle, il cogne, il jure sans le savoir. L'oreille tourne autour de lui, furieuse, sans pouvoir le prendre. Tu montes dans son ombre.
-?flag:clo_fredonne :: Tu fredonnes. La brume ralentit autour de toi. L'oreille se penche, écoute, hésite. Elle ne te prend pas. Elle te suit, comme on suit une chanson qu'on a oubliée, pour entendre la fin.
+?flag:clo_fredonne & !flag:clo_arrive_brise :: Tu fredonnes. La brume ralentit autour de toi. L'oreille se penche, écoute, hésite. Elle ne te prend pas. Elle te suit, comme on suit une chanson qu'on a oubliée, pour entendre la fin.
 ?flag:clo_arrive_brise :: Tu arrives en haut en rampant, la jambe traînant derrière toi.
 Le sommet du clocher est une plateforme de bois, ouverte aux quatre vents, sous un toit d'ardoise. Au milieu, la Cloche Mère. Énorme, verte, gravée de lettres anciennes à moitié effacées. Sa bouche de bronze est grande comme une porte. Dedans, à la place du battant, il n'y a qu'un anneau de fer vide.
 ---
