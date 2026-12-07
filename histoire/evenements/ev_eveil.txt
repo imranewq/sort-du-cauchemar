@@ -16,9 +16,13 @@ Elle veut que tu racontes le Rivage Oublié, « avec les détails qui font pleur
 Dans la loge, la maquilleuse te poudre le visage en silence. Puis, très bas, sans s'arrêter : « Mon fils était Dormeur, il y a deux ans. Il n'est pas revenu. » Elle range sa houppette. « Dites quelque chose de vrai. S'il vous plaît. Une seule chose. »
 Le régisseur frappe à la porte. Trente secondes.
 * rusé | Raconter une version arrangée, qui te met en valeur. -> @retour ; aff ambition+2 ruse+1 ; compte mensonge+1 ; flag celebre ; flag interview_arrangee ; bloque dtag:bluff :: {defaut} : la caméra filmerait le mensonge sur ton visage, en gros plan.
++ Tu racontes une belle histoire. Un peu de vrai, beaucoup de mieux. La journaliste pleure aux bons moments. Le lendemain, ton visage est partout. Dans la loge, en sortant, la maquilleuse ne te regarde pas.
 * compatissant | Parler de ceux qui ne sont pas revenus. Dire leurs noms, un par un, en direct. -> @retour ; aff compassion+2 loyaute+1 ; flag celebre ; flag interview_noms
++ Tu dis les noms, un par un, en direct, en regardant la caméra. La journaliste essaie deux fois de t'interrompre. Tu continues. En coulisse, la maquilleuse pleure, une main sur la bouche. L'émission est coupée au montage. La vidéo, elle, circule quand même.
 * prudent | Refuser, et sortir par la porte de service. -> @retour ; aff survie+1 loyaute+1 ; flag interview_refus
++ Tu sors par la porte de service, dans une ruelle qui sent les poubelles. Ton téléphone sonne vingt fois. Tu ne réponds pas. Le soir, une autre survivante passe à ta place. Elle raconte des choses qui ne sont jamais arrivées.
 * audacieux | Dénoncer en direct la façon dont l'Académie envoie des enfants mourir. -> @retour ; aff courage+2 ; compte affront+1 ; flag celebre ; flag denonciation
++ Tu dis tout, en direct : l'Académie, la Fosse, les noms soulignés en rouge, les Dormeurs écartés. La régie coupe le son au bout de deux minutes. Deux minutes, c'est assez. Le lendemain, des gens manifestent devant l'Académie. Varga t'appelle. Elle ne dit rien. Elle rit.
 
 === ev_eveil_sunny
 @pool eveil
@@ -31,9 +35,13 @@ En bas, dans la rue, des gamins jouent au foot avec une canette. L'un d'eux est 
 « J'ai acheté des chaussures à tous les gosses de la rue », dit-il. « Ils les ont revendues le lendemain. » Il hausse les épaules. « Ils ont eu raison. C'est ce que j'aurais fait. »
 Son ombre, sur le toit, est plus noire que les autres. Elle ne bouge pas tout à fait avec lui.
 * compatissant | Lui dire que toi, tu ne veux rien. -> @retour ; aff compassion+1 loyaute+1 ; rel Sunny+15 "Tu lui as dit que tu ne voulais rien de lui. Il a eu l'air de te croire." ; flag sunny_rien
++ Sunny te regarde longtemps, comme s'il cherchait le piège. Puis il hoche la tête. « D'accord. » Vous restez sur le toit jusqu'à la nuit. Il te raconte un souvenir d'enfance, un seul. Tu ne le répéteras jamais.
 * rusé | Lui proposer de faire équipe : à deux, on négocie mieux avec les Clans. -> @retour ; aff ruse+1 ambition+1 ; rel Sunny+10 "Il a trouvé ta proposition « pas complètement idiote »." ; flag sunny_equipe
++ « Pas complètement idiot », dit Sunny. Il réfléchit. « À deux, on négocie. À trois, on se trahit. Restons deux. » Il te serre la main, une fois, brièvement, comme on signe un contrat.
 * audacieux | Lui demander, enfin, ce qu'est vraiment son Aspect. -> @retour ; aff curiosite+2 ; flag soupcon_sunny ; rel Sunny+5 "Il a répondu à côté. Parfaitement à côté." ; flag sunny_aspect
++ « Mon Aspect ? » Sunny sourit. « Il me permet de survivre à des questions comme celle-là. » Ce n'est pas un mensonge. Ce n'est pas une réponse. Son ombre, sur le toit, semble rire.
 * prudent | T'asseoir à côté de lui et regarder la pluie. -> @retour ; aff survie+1 ; rel Sunny+10 ; flag sunny_pluie
++ Vous regardez la pluie pendant une heure. Les gamins, en bas, rentrent chez eux. Sunny dit, sans te regarder : « C'est bien, ça. » Tu ne sais pas s'il parle de la pluie ou de toi.
 
 === ev_eveil_attentat
 @pool eveil
@@ -45,10 +53,15 @@ Il hurle que les Éveillés sont des monstres. Que les Portes s'ouvrent à cause
 Autour de toi, des dizaines de civils. Une femme avec une poussette. Des lycéens. Un vieil homme qui ne comprend pas. Le métro est entre deux stations. Les portes ne s'ouvriront pas avant une minute.
 ?dtag:humains :: Les gens s'écartent de toi, pas de lui. Ton Défaut. Pour eux, c'est toi le danger. Ils ont peut-être raison.
 * audacieux | Traverser le wagon et lui arracher l'engin avant qu'il ne déclenche quoi que ce soit. -> @retour ; aff courage+2 ; flag attentat_saut ; test aff:courage>=36 / aff:survie>=46 sinon ev_eveil_attentat_blesse
++ Tu traverses le wagon en trois pas. Ta main se referme sur le tube avant la sienne. L'homme s'effondre en pleurant, à genoux dans l'allée. La femme à la poussette te remercie. Les lycéens filment. Gerd, il s'appelle. Il te le dit, en pleurant.
 * compatissant | Lui parler. Lui demander le prénom de sa fille. Il a peur, comme tout le monde. -> @retour ; aff compassion+2 ; flag attentat_parle ; test aff:compassion>=38 / aff:ruse>=30 sinon ev_eveil_attentat_blesse
++ « Lena », dit-il. Puis il répète : « Lena. » Ses mains lâchent le tube. Il s'assoit par terre, au milieu du wagon, et tu t'assois à côté de lui jusqu'à la station suivante. Les policiers l'emmènent doucement.
 * rusé | Le neutraliser avec {capa}, sans qu'il comprenne ce qui arrive. -> @retour ; aff ruse+2 ; si famille:esprit / famille:ombre / famille:perception / famille:parole / famille:mouvement ; flag attentat_capa
++ Ton Aspect le touche sans le toucher. Il cligne des yeux, lâche le tube, s'assoit, et ne se souvient plus pourquoi il était debout. Personne dans le wagon ne comprend ce qui s'est passé. Toi, si.
 * prudent | Couvrir les civils de {capa}, et le laisser faire ce qu'il veut faire. -> @retour ; aff loyaute+2 ; si famille:garde / famille:soin / famille:force / famille:element / famille:mort ; flag attentat_garde ; blessure brulure_metro Brûlures du métro :: L'engin a sauté contre ton Aspect. Tes avant-bras sont brûlés, la peau a cloqué jusqu'aux coudes.
++ Il appuie. L'engin saute contre ton Aspect, et la chaleur te brûle les bras jusqu'aux coudes. Derrière toi, personne n'a rien. Devant toi, l'homme en parka ne se relève pas.
 * cruel | Le neutraliser définitivement, avant qu'il tue quelqu'un. -> @retour ; aff cruaute+2 ; compte meurtre+1 ; flag attentat_tue ; div Tu as tué un civil hostile aux Éveillés dans le métro.
++ Tu frappes. Une fois. Il tombe, et il ne se relève pas. Le tube roule sous un siège. Dans le wagon, personne ne crie. Les gens te regardent comme on regarde ce qu'il disait que tu étais.
 
 === ev_eveil_attentat_blesse
 @lieu hopital
@@ -73,9 +86,13 @@ Il y en a quarante-trois. Sur dix ans. Des Aspects rares, presque tous. Les Clan
 « Je ne sais pas qui », dit Varga. « Je sais seulement que quelqu'un, au-dessus de moi, signe les réévaluations. » Elle te regarde. « Votre dossier est passé sur son bureau la semaine dernière. »
 ?nature:rare / nature:divin :: Elle tapote ta fiche. Ta nature est soulignée deux fois, en rouge, d'une écriture qui n'est pas la sienne.
 * rusé | Photographier le dossier. -> @retour ; aff curiosite+1 ruse+2 ; flag dossier_varga ; bloque dtag:discretion :: {defaut} : la caméra du couloir te verrait sortir ton téléphone.
++ Tu photographies les quarante-trois fiches pendant que Varga regarde le mur, très intéressée par une tache d'humidité. Elle ne t'a rien vu faire. Elle le dira, si on lui demande.
 * compatissant | Lui demander pourquoi elle prend ce risque pour toi. -> @retour ; aff loyaute+1 ; rel Varga+15 allié "L'inspectrice qui t'a montré ce qu'elle n'avait pas le droit de montrer." ; flag varga_risque
++ « Parce que vous êtes revenu{|e} », dit Varga. « Ceux-là ne sont pas revenus de chez nous. » Elle referme le dossier. « Et parce que je suis fatiguée de compter. »
 * prudent | Refermer le dossier sans le lire. Certaines connaissances sont des cibles. -> @retour ; aff survie+2 ; rel Varga+5 ; flag varga_ferme
++ Tu refermes le dossier. Varga hoche la tête, lentement. « Sage. » Elle le range dans un tiroir qui ferme à clé. Tu sens que quelque chose s'est fermé avec, entre vous.
 * audacieux | Lui demander le nom de celui qui signe. -> @retour ; aff courage+2 curiosite+1 ; flag varga_signataire ; rel Varga+10 "Elle t'a donné un nom. Elle a eu l'air soulagée de ne plus être la seule à le porter."
++ Varga écrit un nom sur une serviette en papier, te la montre, puis la brûle avec son briquet. Tu as eu le temps de lire. Tu n'oublieras pas.
 
 === ev_eveil_bal
 @pool eveil
@@ -87,9 +104,13 @@ La salle est immense, sous des lustres de cristal. Robes, armures d'apparat, uni
 Au milieu de la salle, tu aperçois Nephis, seule, dans une robe noire très simple, sans un bijou. Elle se tient droite, un verre d'eau à la main, comme une sentinelle. Personne n'ose l'inviter à danser. Personne n'ose même lui parler. Les Héritiers des Grands Clans tournent autour d'elle à distance, comme des requins autour d'une épave.
 Près du buffet, deux Maîtres parlent à voix basse, et tu entends le mot « Sud ».
 * audacieux | Inviter Nephis à danser, devant tout le monde. -> @retour ; aff courage+2 ; rel Nephis+15 "Tu l'as invitée à danser au bal des Clans. Elle a accepté, à la surprise générale." ; flag bal_danse
++ Tu traverses la salle. Le silence se fait autour de toi. Tu tends la main. Nephis la regarde longtemps. Puis elle la prend. Elle danse mal, raide, comme une épée qu'on ferait valser. La salle entière vous regarde. Elle ne sourit pas. Elle ne te lâche pas non plus.
 * rusé | Écouter les conversations des Maîtres, près du buffet. -> @retour ; aff curiosite+2 ruse+1 ; flag info_clans ; bloque dtag:discretion :: {defaut} : les Maîtres te remarqueraient avant que tu aies pris une assiette.
++ Tu restes près du buffet, une assiette à la main. Les Maîtres parlent du Sud, des Portes qui s'ouvrent en ligne, d'un Clan qui a perdu trois Saints en une semaine. Ils ne parlent pas d'évacuation. Ils parlent de territoires.
 * cruel | Te rendre utile auprès des puissants, quitte à rabaisser les autres survivants. -> @retour ; aff ambition+3 cruaute+1 ; flag bal_cour ; rel Nephis-5
++ Tu ris aux bons moments, tu racontes le Rivage en t'y donnant le beau rôle, tu glisses un mot désobligeant sur les autres survivants. Un Maître de Song te tend sa carte. De l'autre côté de la salle, Nephis te regarde, puis détourne les yeux.
 * prudent | Partir avant le dessert. Ces gens-là mangent les gens. -> @retour ; aff survie+2 ; flag bal_fuite
++ Tu pars avant le dessert, par une porte de service. Dans la cuisine, les serveurs mangent les restes debout, en riant. L'un d'eux t'offre un éclair au café. C'est le meilleur moment de la soirée.
 
 === ev_eveil_mere
 @pool eveil
@@ -107,9 +128,13 @@ Elle ne pleure pas. Elle attend. Elle veut savoir. Elle ne veut pas savoir. Elle
 ?flag:rhyse_tue :: Tu sais ce que tu as fait sur la chaussée. Elle ne le sait pas. La lance rouge est chez toi, dans un placard.
 ?flag:rhyse_appat :: Tu sais ce que tu as fait sur la chaussée. Tu entends encore Rhyse crier ton nom.
 * compatissant | Lui dire la vérité. Toute. Même la tienne. -> @retour ; aff compassion+2 loyaute+1 ; flag mere_verite ; test !flag:rhyse_tue & !flag:rhyse_appat / aff:compassion>=42 sinon ev_eveil_mere_coup
++ Tu lui dis tout, sans rien arranger. Elle écoute jusqu'au bout, les mains sur ses genoux. À la fin, elle dit : « Merci. Personne ne m'a dit la vérité, depuis. » Elle te raccompagne à la porte. Elle te serre la main longtemps.
 * rusé | Lui dire qu'il est mort en héros. Qu'il n'a pas souffert. Qu'il a parlé d'elle. -> @retour ; aff compassion+1 ruse+1 ; compte mensonge+1 ; flag mere_mensonge ; bloque dtag:bluff :: {defaut} : elle lirait le mensonge sur ton visage, et ce serait pire.
++ Tu lui dis qu'il est mort en héros. Qu'il n'a pas souffert. Qu'il a parlé d'elle. Elle ferme les yeux. Elle te croit, ou elle choisit de te croire. Tu sors dans la rue avec l'impression d'avoir volé quelque chose.
 * prudent | Lui dire que tu ne l'as pas vu mourir. Que tu ne sais pas. -> @retour ; aff survie+1 ; flag mere_rien
++ Elle hoche la tête, lentement. Elle s'y attendait. Elle te ressert du thé, et vous le buvez en silence, sous le regard du garçon de la photo. Puis elle te remercie d'être venu{|e}. C'est tout.
 * audacieux | Lui rendre ce que tu as gardé de lui. -> @retour ; aff loyaute+2 ; si flag:epee_lior / flag:rhyse_ment / flag:rhyse_tue / flag:rhyse_attelle ; flag mere_rend
++ Tu poses l'objet sur la table basse, entre les tasses. Elle le regarde longtemps sans le toucher. Puis elle le prend, et elle le serre contre elle, et elle pleure enfin, d'un coup, comme un barrage qui cède.
 
 === ev_eveil_mere_coup
 @lieu quartier_haut
@@ -132,9 +157,13 @@ Les Dormeurs de l'année suivante sont arrivés à l'Académie. Trois cents adol
 Trois cents visages tournés vers toi. Tu reconnais les tables : les Héritiers devant, les autres derrière. Une fille aveugle, au troisième rang. Un garçon maigre, dos au mur, face à la porte. Un grand blond qui pousse déjà un plus petit du coude.
 Tu ne sais pas quoi dire. Tu ouvres la bouche.
 * compatissant | Leur dire de manger tout ce qu'on leur donne, et de ne jamais dormir seuls. -> @retour ; aff compassion+1 survie+1 ; flag garrow_discours_survie ; rel Garrow+5
++ Tu le dis. Trois cents visages te regardent sans comprendre. Un garçon, au fond, dos au mur, hoche la tête. Lui, il a compris. Garrow aussi.
 * audacieux | Leur dire que les Héritiers ne sont pas plus forts qu'eux. Qu'ils ont juste mangé plus. -> @retour ; aff courage+2 ; flag garrow_discours_heritiers ; rel Garrow+10 "L'instructeur borgne. Il a ri, pour la première fois, à ton discours."
++ Un rire nerveux traverse l'amphithéâtre. Les Héritiers, au premier rang, se raidissent. Les autres se redressent. Garrow rit, pour la première fois, d'un rire énorme qui fait trembler le crâne sur le bureau.
 * prudent | Leur dire les noms de l'escalier de la Fosse. Pour qu'ils sachent qu'on se souviendra d'eux. -> @retour ; aff loyaute+2 ; flag garrow_discours_noms ; rel Garrow+10 allié "Tu as dit les noms aux nouveaux. Il les a dits avec toi, sans le son."
++ Tu dis les noms. Tous. Garrow les dit avec toi, sans le son. Quand tu as fini, personne ne bouge. Une fille, au troisième rang, a écrit les noms sur sa main.
 * rusé | Leur dire la vérité : que la moitié d'entre eux ne reviendra pas, et qu'ils doivent décider maintenant laquelle. -> @retour ; aff curiosite+1 cruaute+1 ; flag garrow_discours_verite
++ Le silence est total. Un garçon se met à pleurer. Garrow ne t'arrête pas. Après, dans le couloir, il te dit seulement : « C'était vrai. Ce n'était pas utile. » Tu ne sais pas s'il a raison.
 
 # ---------- Réserve « sud » : le Quadrant Sud ----------
 
@@ -146,9 +175,13 @@ Un chien de traîneau, le poil collé de givre, te suit depuis des kilomètres. 
 Il ne mendie pas. Il ne gémit pas. Il marche juste à côté de toi, à la même vitesse, comme s'il avait décidé que tu étais sa nouvelle famille. Quand tu t'arrêtes, il s'assoit. Quand tu repars, il repart.
 Le soir, il se couche contre ton dos, et tu as chaud pour la première fois depuis ton arrivée. Les rations, elles, sont comptées. Il y en a pour toi. Il n'y en a pas pour lui.
 * compatissant | Le garder avec toi, et partager. -> @retour ; aff compassion+2 ; flag chien ; bloque dtag:faim :: {defaut} : ta faim ne te laissera pas partager une miette.
++ Brume mange la moitié de ta ration. Il dort contre ton dos, toutes les nuits. Quand quelque chose approche dans la neige, il grogne une demi-seconde avant tout le monde.
 * prudent | Le confier à un enfant qui embarque. -> @retour ; aff compassion+1 survie+1 ; flag chien_confie
++ Tu trouves une petite fille sur le quai, qui attend avec sa mère. Tu lui donnes la laisse. Elle ne dit rien. Elle serre le chien si fort qu'il couine. Quand le navire part, ils sont tous les deux au bastingage.
 * cruel | Le chasser. Tu n'as pas de nourriture pour deux. -> @retour ; aff survie+2 cruaute+1 ; flag chien_chasse
++ Tu lui lances une pierre. Il ne comprend pas. Tu en lances une deuxième. Il s'en va, lentement, en se retournant. Le soir, tu as froid dans le dos.
 * rusé | Le garder, et le faire chasser pour vous deux. -> @retour ; aff ruse+1 survie+1 ; flag chien ; flag chien_chasseur
++ Brume chasse comme un loup. Il rapporte des oiseaux de mer, un lièvre blanc, une fois un phoque entier qu'il traîne sur cent mètres. Vous mangez bien, tous les deux.
 
 === ev_sud_deserteur
 @pool sud
@@ -160,10 +193,15 @@ Il te supplie. Il a une femme, deux enfants, dans le Nord. Il a montré leur pho
 ---
 Derrière lui, dans le noir, son secteur : un camp de réfugiés, deux cents personnes, sous des tentes. Sans lui, il reste trois Éveillés pour le garder.
 * audacieux | L'obliger à retourner à son poste. -> @retour ; aff loyaute+2 courage+1 ; compte affront+1 ; flag deserteur_retour
++ Il retourne à son poste, la tête basse. Deux jours plus tard, le camp tient une attaque de nuit. Il en fait partie. Il ne te regarde pas, après. Il est vivant. Les deux cents aussi.
 * compatissant | Le laisser partir. Tu comprends. -> @retour ; aff compassion+2 ; flag deserteur_part
++ Tu t'écartes. Le moteur démarre enfin. Il part dans la nuit sans se retourner. Le camp tient, cette nuit-là, avec trois Éveillés. La nuit suivante, tu n'en sais rien. Tu n'es plus là.
 * rusé | Le laisser partir, en échange de ses Souvenirs. -> @retour ; aff ruse+1 ambition+1 ; flag deserteur_souvenir ; souvenir Lame de Givre Clair :: Une épée longue, froide au toucher, abandonnée par un déserteur.
++ Il te donne son épée, ses gants, son anneau, sans discuter. Il te remercie. Il pleure en partant. L'épée est froide comme la glace, et elle coupe mieux que tout ce que tu as eu en main.
 * cruel | Le dénoncer à son Clan. Les déserteurs sont exécutés. -> @retour ; aff cruaute+2 loyaute+1 ; compte trahison+1 ; flag deserteur_denonce
++ Tu le dénonces. On l'emmène le lendemain matin, à l'aube, derrière un hangar. On entend un seul coup. Sa photo, celle de ses enfants, reste sur le tableau de bord du chenillé.
 * prudent | Prendre sa place au camp, cette nuit, et le laisser à sa conscience. -> @retour ; aff loyaute+1 compassion+1 ; flag deserteur_remplace ; bloque dtag:sommeil :: {defaut} : une nuit de garde de plus, et tu tomberais d'épuisement.
++ Il part. Tu restes. La nuit est longue, froide, et rien ne vient. Au matin, tu t'aperçois que tu ne sais même pas son nom. Tu ne sauras jamais s'il est arrivé.
 
 === ev_sud_aurore
 @pool sud
@@ -174,9 +212,13 @@ Pendant quelques minutes, tout le monde s'arrête : soldats, civils, Éveillés,
 ---
 Et sur la crête, à un kilomètre, les créatures se sont arrêtées aussi. Des silhouettes noires contre le ciel vert, immobiles, la tête levée. Elles regardent.
 * compatissant | Prendre la main de la personne la plus proche. -> @retour ; aff compassion+1 loyaute+1 ; flag aurore_main
++ La personne la plus proche, c'est un vieil homme sur un brancard. Sa main est sèche et chaude. Il la serre. Quand l'aurore s'éteint, il ne la lâche pas. Il s'est endormi. Tu ne la retires pas.
 * prudent | En profiter pour dormir dix minutes. -> @retour ; aff survie+2 ; flag aurore_dort
++ Tu dors dix minutes, assis{|e} contre une caisse, sous l'aurore. Tu rêves de rien. C'est le meilleur sommeil depuis ton arrivée.
 * rusé | Remarquer que les créatures, elles aussi, se sont arrêtées pour regarder. Et noter vers où elles regardent. -> @retour ; aff curiosite+2 ; flag rapport_chaine ; flag aurore_creatures
++ Elles regardent toutes vers le sud. Pas vers l'aurore : vers un point précis de l'horizon, toujours le même. Tu le notes. Tu le montres à un officier. Il hausse les épaules. Tu le notes quand même.
 * audacieux | Profiter de leur immobilité pour aller les frapper sur la crête. -> @retour ; aff courage+2 cruaute+1 ; flag aurore_attaque ; compte affront+1
++ Tu montes la crête en courant. Elles ne bougent pas. Tu en frappes une, puis deux. La troisième se retourne, et toutes avec elle. Tu redescends plus vite que tu n'es monté{|e}, avec une meute derrière toi, et l'aurore s'éteint sur ta fuite.
 
 === ev_sud_crevasse
 @pool sud
@@ -189,10 +231,15 @@ Une crevasse. Bleue, profonde, lisse. Il est coincé à huit mètres, sur une co
 Il monte. Lentement. En spirale, le long des parois.
 ?dtag:froid :: Le froid de la crevasse monte jusqu'à toi. Ton corps ralentit déjà.
 * audacieux | Descendre le chercher à la corde, avant que le ver arrive. -> @retour ; aff courage+2 compassion+1 ; flag crevasse_descend ; test aff:courage>=38 / aff:survie>=48 sinon ev_sud_crevasse_blesse ; bloque dtag:froid :: {defaut} : la glace te figerait à mi-paroi.
++ Tu descends. Tu l'attaches. On le remonte. Tu remontes derrière lui, au moment où la bouche ronde du ver passe la corniche, et se referme sur le vide.
 * audacieux | Frapper le ver d'en haut avec {capa}, quand il passera la corniche. -> @retour ; aff courage+1 ; si famille:force / famille:element / famille:mort / famille:esprit ; flag crevasse_capa
++ Le ver passe la corniche. Ton Aspect le frappe de plein fouet. Il retombe au fond de la crevasse, et il ne remonte pas. On descend le soldat à la corde, sans se presser.
 * rusé | Descendre et remonter avec {capa}, plus vite que lui. -> @retour ; aff ruse+1 courage+1 ; si famille:mouvement / famille:ombre / famille:perception ; flag crevasse_vite
++ Tu descends comme une pierre, tu l'attrapes, tu remontes comme une flèche. Le ver arrive à la corniche une seconde trop tard. Le soldat te regarde, ébahi, en tenant son bras cassé.
 * prudent | Lui lancer la corde, et le tenir derrière {capa} pendant qu'il remonte. -> @retour ; aff loyaute+2 ; si famille:garde / famille:soin / famille:parole ; flag crevasse_corde
++ Il s'accroche à la corde d'une main. Le ver se jette sur lui, et rencontre ton Aspect, et recule. Il remonte, lentement, en hurlant de douleur. Il est en haut. Il est vivant.
 * cruel | Partir. Tu ne peux rien pour lui, et le ver ne s'arrêtera pas à un. -> @retour ; aff survie+2 cruaute+1 ; compte recul+1 ; flag crevasse_laisse
++ Tu te relèves. Tu t'éloignes. Derrière toi, il appelle, une fois. Puis plus rien. Les deux autres de la patrouille te suivent sans un mot. Le soir, au port, on raye un nom sur une liste.
 
 === ev_sud_crevasse_blesse
 @lieu sud_route
@@ -211,7 +258,12 @@ Dans un hangar du port, la nuit, tu surprends cinq hommes en train de vider les 
 Leur chef est une femme, la quarantaine, le visage brûlé par le froid. Elle te voit. Elle ne fuit pas. Elle se met devant le traîneau.
 « On a des gosses, nous aussi », dit-elle. « On est sur la liste depuis trois semaines. Le navire ne viendra pas pour nous. Tu le sais. » Elle te regarde. « Tu vas nous tuer pour des boîtes de conserve ? »
 * compatissant | Les laisser prendre une caisse. Une seule. Et partir. -> @retour ; aff compassion+2 ; flag pillards_caisse
++ Ils prennent une caisse et partent dans la nuit. La femme se retourne une fois, et hoche la tête. Le lendemain, il manque une caisse au décompte. Tu dis que c'est une erreur de comptage. C'en est une, d'une certaine façon.
 * audacieux | Les obliger à tout remettre, et les mettre sur ta liste. -> @retour ; aff loyaute+1 courage+1 ; flag pillards_liste ; si flag:sud_choix_port
++ Ils remettent tout, en silence. Tu inscris leurs noms, et ceux de leurs enfants, sur la liste du prochain navire. La femme ne te remercie pas. Elle ne te croit pas. Le navire viendra, ou non.
 * audacieux | Les obliger à tout remettre. Les rations sont pour tout le monde. -> @retour ; aff loyaute+2 ; compte affront+1 ; flag pillards_rendu
++ Ils remettent tout. Ils partent les mains vides, dans la nuit glacée. La femme ne te dit rien. Elle n'a plus rien à dire.
 * cruel | Les livrer à la garde du port. -> @retour ; aff cruaute+2 loyaute+1 ; compte trahison+1 ; flag pillards_livres
++ La garde arrive. Ils ne résistent pas. On les emmène. La femme te regarde en passant, sans haine. Elle avait juste l'air fatiguée. Le lendemain, il y a cinq enfants de plus, seuls, sur le quai.
 * prudent | Faire demi-tour. Tu n'as rien vu. -> @retour ; aff survie+2 ; flag pillards_ignore
++ Tu fais demi-tour. Derrière toi, le bruit des caisses qu'on charge, puis du traîneau qui s'éloigne. Le lendemain, les rations sont réduites d'un quart pour tout le port. Personne ne sait pourquoi.

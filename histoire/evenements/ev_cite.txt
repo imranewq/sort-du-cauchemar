@@ -16,9 +16,13 @@ Un marchand édenté, assis sur une caisse, te fait signe. Il a devant lui un ob
 « Un Souvenir trouvé sur un mort, dans les rues du nord, près de la cathédrale », dit-il. « Je ne sais pas ce qu'il fait. Le mort non plus, apparemment. » Il rit. « C'est ça qui est excitant. »
 Il veut ta ration de la semaine. Ou un service. Ou ce que tu as de plus précieux sur toi.
 * rusé | Marchander jusqu'à l'obtenir pour presque rien. -> @retour ; aff ruse+2 ; flag marche_cle ; souvenir Clé Sans Serrure :: Un Souvenir étrange, une clé qui ouvre parfois des portes qui n'en sont pas.
++ Tu marchandes une heure. À la fin, le marchand te la laisse pour un morceau de cuir et une promesse. Il rit en te la tendant, de toutes ses gencives. « Elle t'a choisi{|e} », dit-il. Tu ne sais pas s'il plaisante.
 * prudent | Refuser. Un Souvenir de mort porte souvent la malchance de son propriétaire. -> @retour ; aff survie+2 ; flag marche_refus
++ Tu refuses. Le marchand hausse les épaules et remballe la clé. Le lendemain, il n'est plus au marché. Personne ne sait où il est passé. Sa couverture est restée là.
 * cruel | Le lui prendre de force. Il n'y a pas de loi dans la Cité Sombre. -> @retour ; aff cruaute+2 ; compte cruaute+1 ; flag marche_vol ; souvenir Clé Sans Serrure :: Un Souvenir étrange, une clé qui ouvre parfois des portes qui n'en sont pas. ; rel Harus-5
++ Tu prends la clé. Il ne résiste pas. Il te regarde partir, et tout le marché te regarde partir avec lui. Le soir, les hommes de Harus savent ton nom.
 * compatissant | Lui échanger contre ta ration de la semaine. Il a l'air d'avoir plus faim que toi. -> @retour ; aff compassion+1 survie-1 ; flag marche_ration ; souvenir Clé Sans Serrure :: Un Souvenir étrange, une clé qui ouvre parfois des portes qui n'en sont pas. ; bloque dtag:faim :: {defaut} : ta faim ne te laisse pas lâcher ta ration.
++ Tu lui donnes ta ration. Il la mange devant toi, tout de suite, à pleines mains. Puis il te tend la clé avec une cérémonie de prêtre. Tu as faim pendant une semaine. La clé est froide dans ta poche.
 
 === ev_cite_effie_chasse
 @pool cite
@@ -30,6 +34,7 @@ Derrière elle, deux chasseurs du temple font non de la tête, lentement, avec d
 ?dtag:danger :: Tu sais déjà que si tu y vas, la bête ne regardera que toi. Ton Défaut s'en charge.
 * audacieux | Y aller. Une semaine de viande, c'est une semaine de vie. -> ev_cite_bete ; aff courage+2 ; rel Effie+10 "Vous êtes partis chasser ensemble dans les égouts." ; flag egout_fonce
 * prudent | Lui demander d'abord ce que « énorme » veut dire exactement. -> @retour ; aff survie+1 ; rel Effie+5 "Elle a ri de ta prudence. Puis elle y est allée seule, et elle est revenue." ; flag egout_refus
++ « Énorme », répète Effie, en écartant les bras jusqu'au bout. Puis elle rit, te tape sur l'épaule à te démettre la clavicule, et part seule. Elle revient au soir, couverte de vase, avec une semaine de viande sur le dos.
 * rusé | Proposer de tendre un piège plutôt que de l'affronter. -> ev_cite_bete ; aff ruse+2 ; flag piege_egout ; rel Effie+10 "Elle a adoré ton piège."
 
 === ev_cite_bete
@@ -43,9 +48,13 @@ Les égouts de la Cité Sombre sont plus grands que les rues de ta ville. Des vo
 ?!flag:piege_egout :: Effie charge en riant. Tu charges derrière elle, parce qu'à ce stade il est trop tard pour réfléchir.
 Elle se réveille. Elle tourne vers vous un bout de corps qui n'a pas de tête, seulement une bouche.
 * audacieux | Frapper jusqu'à ce qu'elle cesse de bouger. -> @retour ; aff courage+1 ; flag bete_frappe ; test flag:piege_egout / aff:courage>=31 sinon ev_cite_bete_blesse ; echo Dévoreur des Égouts :: Un écho massif et lent, qui encaisse les coups à ta place. ; rel Effie+10 allié
++ Tu frappes. Effie frappe. Le canal devient rouge, puis noir. Une heure. Quand la chose cesse enfin de bouger, vous êtes assis{|e}s tous les deux dans la vase, épuisés, et Effie rit tellement qu'elle tombe à la renverse.
 * audacieux | Fendre sa carapace avec {capa}, là où Effie a frappé. -> @retour ; aff courage+1 ambition+1 ; si famille:force / famille:element / famille:mort ; flag bete_capa ; echo Dévoreur des Égouts :: Un écho massif et lent, qui encaisse les coups à ta place. ; rel Effie+10 allié
++ Ton Aspect frappe là où Effie a frappé. La carapace s'ouvre comme une porte. Effie plonge sa lance dans la brèche, jusqu'au bras. La chose meurt en soupirant, comme un vieux soufflet.
 * rusé | La faire tourner en rond dans les canaux avec {capa}, pendant qu'Effie frappe. -> @retour ; aff ruse+1 ; si famille:ombre / famille:mouvement / famille:esprit / famille:parole ; flag bete_leurre ; rel Effie+10 allié
++ Tu la mènes d'un canal à l'autre, par les ombres, pendant qu'Effie frappe chaque fois qu'elle passe. Au bout d'une heure, la chose n'a plus de forces. Effie l'achève en chantant.
 * prudent | Lire ses mouvements avec {capa} et crier à Effie où frapper. -> @retour ; aff curiosite+1 ; si famille:perception / famille:garde / famille:soin ; flag bete_lu ; rel Effie+10 allié
++ « Gauche ! Sous la voûte ! » Tu cries, Effie frappe. Elle ne rate pas une fois. À la fin, elle te regarde, la lance dégoulinante. « Toi, tu viens à toutes mes chasses. »
 * prudent | Rester en arrière, et la laisser à Effie. -> ev_cite_bete_blesse ; aff survie+1 ; compte recul+1 ; flag bete_recul
 
 === ev_cite_bete_blesse
@@ -68,9 +77,13 @@ Elle s'appelle Lin. Elle a les cheveux coupés au couteau, des ongles noirs, et 
 « Je sais où dort Harus », dit-elle, sans que tu lui aies rien demandé. « Je sais quelles portes du Château ne ferment pas. Je sais qui vole le pain. » Elle a dit ça comme on montre ses dents. Ce qu'elle sait, c'est tout ce qu'elle a.
 Puis son ventre gargouille, très fort, dans le silence de la cave, et elle rougit, et elle redevient une enfant de douze ans.
 * compatissant | La ramener avec toi et veiller sur elle. -> @retour ; aff compassion+2 loyaute+1 ; rel Lin+20 allié "Une enfant des ruines que tu as recueillie." ; flag enfant_recueillie
++ Lin te suit, à dix pas, à moitié transparente, jusqu'au temple ou au Château. Elle mange comme une bête. Puis elle dort, pour la première fois depuis trois mois, roulée en boule contre ta jambe.
 * rusé | Lui apprendre à espionner le Château pour toi, contre de la nourriture. -> @retour ; aff ruse+2 ambition+1 ; rel Lin+10 allié "Une enfant des ruines qui espionne pour toi." ; flag info_chateau ; flag enfant_espionne
++ Lin accepte en mangeant. Trois jours plus tard, elle revient avec le nombre exact des gardes du Château, l'heure de leurs relèves, et le nom du garde qui boit. Elle réclame le double. Tu paies.
 * prudent | Lui donner à manger, puis repartir. Tu ne peux pas sauver tout le monde. -> @retour ; aff survie+1 compassion+1 ; flag enfant_nourrie
++ Tu lui laisses ce que tu as. Elle le mange sans te quitter des yeux. Quand tu te retournes, en haut de l'escalier écroulé, la cave est vide. Elle a disparu. Tout à fait.
 * cruel | La livrer au Château. Gunlaug paie bien les Aspects d'invisibilité. -> @retour ; aff cruaute+2 ambition+2 ; compte trahison+1 ; flag enfant_vendue ; rel Gunlaug+10 ; rel Lin-50 ennemi "L'enfant des ruines que tu as vendue au Château."
++ Lin ne comprend pas tout de suite. Puis les hommes de Harus arrivent. Elle disparaît presque, mais pas assez vite. Le Château te paie en pain blanc. Tu ne la reverras pas.
 
 === ev_cite_kai_chanson
 @pool cite
@@ -84,9 +97,13 @@ Quand il a fini, il dit : « Il faut bien que quelqu'un se souvienne qu'il exist
 Il te raconte, à voix basse, qu'il est au Château depuis huit mois. Que Gunlaug le garde parce que sa voix calme la cour. Que la première fois qu'il a refusé de chanter, Harus a cassé les doigts d'un garçon des cuisines, un par un, devant lui. Qu'il n'a plus jamais refusé.
 « Je chante pour lui le jour », dit-il. « La nuit, je vole son pain. Ça s'équilibre, je crois. » Il sourit. « Je ne crois pas. »
 * compatissant | Lui demander de t'apprendre la chanson. -> @retour ; aff compassion+1 loyaute+1 ; rel Kai+15 allié "Il t'a appris une chanson du monde éveillé, sur un toit de la Cité Sombre." ; flag kai_chanson
++ Il te l'apprend, vers par vers, sur le toit, jusqu'à l'aube. Tu chantes faux. Il rit, doucement. Pendant des semaines, tu la fredonnes en marchant, sans t'en rendre compte, et les gens se retournent.
 * rusé | Lui demander pourquoi il reste au Château s'il déteste Gunlaug. -> @retour ; aff curiosite+2 ; rel Kai+10 "Il t'a avoué qu'il reste pour nourrir ceux du dehors." ; flag info_chateau
++ « Parce que d'ici, je vole leur pain », dit Kai. « Si je pars, le temple a faim. » Il hausse les épaules. « Et parce que j'ai peur de Harus. Les deux. Surtout la deuxième. »
 * prudent | L'écouter en silence jusqu'à l'aube. -> @retour ; aff survie+1 ; rel Kai+10 ; flag kai_silence
++ Il chante. Toi, tu écoutes. Quand le ciel blanchit, il se lève, s'étire, et repart vers le Château sans un mot. La chanson reste dans ta tête toute la journée.
 * audacieux | Lui dire que bientôt, il n'aura plus à chanter pour personne. -> @retour ; aff courage+1 loyaute+1 ; rel Kai+10 "Tu lui as promis la fin de Gunlaug." ; flag kai_promesse
++ Kai te regarde longtemps. « Ne promets pas ça », dit-il. Puis, plus bas : « Mais si c'est vrai, je chanterai pour toi, ce jour-là. Juste pour toi. »
 
 === ev_cite_ilse
 @pool cite
@@ -99,9 +116,13 @@ Ilse t'attend derrière la buanderie du Château, à l'endroit où les draps sè
 Elle ne te demande rien. Elle te regarde, comme dans la cour de l'Académie, comme on regarde la seule chose solide dans une pièce qui tangue. Tu lui as rendu sa chaussure, un jour. Elle croit encore que tu peux rendre les choses.
 Le garde s'appelle Brann. Tu le connais de vue : un Dormeur du Château depuis deux ans, un des quatorze, qui garde la porte de l'escalier de la Flèche les nuits paires.
 * audacieux | Aller trouver Brann ce soir, et lui expliquer qu'Ilse est sous ta protection. -> @retour ; aff courage+2 compassion+1 ; compte affront+1 ; flag ilse_protegee ; test aff:courage>=31 / aff:cruaute>=19 sinon ev_cite_ilse_coups ; rel Ilse+15 allié "Tu l'as protégée du garde Brann."
++ Brann t'écoute. Il regarde ton visage, tes mains, longtemps. Puis il hausse les épaules. « D'accord. Elle ne m'intéresse plus. » Ilse ne porte plus de bleus, les semaines suivantes. Elle chante, parfois, à la buanderie.
 * rusé | Faire savoir à Harus que Brann quitte son poste la nuit pour aller à la buanderie. -> @retour ; aff ruse+2 ; flag ilse_brann_denonce ; rel Ilse+10 "Le garde Brann a disparu. Elle ne sait pas que c'est toi."
++ Deux jours plus tard, Brann n'est plus au pied de l'escalier. Personne ne sait où il est. Personne ne demande. Ilse ne sait pas que c'est toi. Elle dort, enfin.
 * compatissant | La faire sortir du Château, et l'emmener au temple d'Effie, dehors. -> @retour ; aff compassion+2 loyaute+1 ; flag ilse_dehors ; rel Ilse+15 allié "Tu l'as fait sortir du Château." ; bloque dtag:discretion :: {defaut} : les gardes vous verraient passer la porte.
++ Vous passez par la buanderie, dans un panier de draps sales. Effie la prend au temple sans poser de questions. Ilse mange moins bien, dehors. Elle dort mieux.
 * prudent | Lui dire de tenir. Bientôt, tout ça sera fini. -> @retour ; aff survie+1 ; flag ilse_attend ; rel Ilse-5 "Tu lui as dit de tenir."
++ Ilse hoche la tête. Elle tient. Elle a appris à tenir. Le lendemain, elle a un nouveau bleu, sur l'autre joue, et elle te sourit quand même en passant.
 
 === ev_cite_ilse_coups
 @lieu chateau
@@ -124,9 +145,13 @@ Tu le reconnais. Il était au marché, la semaine dernière. Il échangeait des 
 Au pied de la potence, une femme est assise. Elle ne pleure pas. Elle regarde ses pieds nus qui tournent lentement, à hauteur de son visage. Personne ne s'approche d'elle. Personne ne la touche. Elle est contaminée, maintenant : elle connaît le pendu.
 Harus a laissé un garde. Il est assis sur une marche, à vingt pas, et il mange une pomme, et il ne regarde rien.
 * compatissant | T'asseoir à côté de la femme, sans rien dire, jusqu'au soir. -> @retour ; aff compassion+2 ; flag pendu_veille ; rel Harus-5
++ Tu t'assois à côté d'elle, sur les pavés froids. Vous ne parlez pas. Au soir, elle se lève, touche les pieds du pendu, une fois, et s'en va. Le garde n'a rien dit.
 * audacieux | Couper la corde, et descendre le corps, devant le garde. -> @retour ; aff courage+2 compassion+1 ; compte affront+1 ; flag pendu_decroche ; rel Harus-10 ennemi "Tu as décroché le pendu de la place." ; rel Effie+5
++ Tu coupes la corde. Le corps tombe dans tes bras, lourd, froid. Le garde se lève, sa pomme à la main, et te regarde. Il ne fait rien. Il retournera le dire à Harus. Vous l'enterrez, la femme et toi, au pied de la colline.
 * rusé | Demander à la femme ce qu'il savait. Les gens qu'on pend savent souvent quelque chose. -> @retour ; aff curiosite+2 ruse+1 ; flag pendu_info ; flag info_chateau
++ « Il comptait les gardes », dit-elle sans quitter le pendu des yeux. « Pour quelqu'un. Il voulait voir la Flèche. » Elle te dit tout ce qu'il savait. Puis elle se tait, et elle ne te regarde plus.
 * prudent | Passer, comme les autres. Ne pas être le prochain. -> @retour ; aff survie+2 ; compte peur+1 ; flag pendu_passe
++ Tu passes. Tu ne regardes pas. Le soir, en fermant les yeux, tu vois quand même les pieds nus qui tournent, lentement.
 
 === ev_cite_cathedrale
 @pool cite
@@ -142,6 +167,10 @@ Sunny s'arrête au bord du cercle. Il regarde la chose sur l'autel très longtem
 « Je viens ici depuis une semaine », dit-il. « Je ne sais pas ce que c'est. Je sais seulement que je n'ai pas peur d'elle. Et ça, ça me fait peur. »
 Il se tourne vers toi. « Ne dis à personne qu'on est venus. Personne. »
 * prudent | Promettre. Et tenir. -> @retour ; aff loyaute+2 ; rel Sunny+15 "Tu as gardé le secret de la cathédrale noire." ; flag cathedrale_secret
++ Tu promets. Sunny te regarde longtemps, comme s'il vérifiait le poids de ta parole. Puis il hoche la tête. Vous ressortez de la cathédrale sans un mot. Tu ne le diras jamais. Pas même à toi.
 * rusé | Lui demander ce qu'il voit, lui, que tu ne vois pas, dans ce noir. -> @retour ; aff curiosite+2 ; flag soupcon_sunny ; flag cathedrale_question ; rel Sunny+5 ; bloque dtag:secret :: {defaut} : tu sais déjà que tu ne pourras pas garder ce qu'il te dira.
++ Sunny se tait longtemps. « Elle dort », dit-il enfin. « Et quand elle dort, elle rêve de moi. » Il a un rire bref. « Ça, c'est vrai. Je ne peux dire que des choses vraies. » Il sort de la cathédrale sans attendre.
 * audacieux | Entrer dans le cercle, et regarder la chose de près. -> @retour ; aff courage+2 curiosite+1 ; flag cathedrale_cercle ; blessure souffle_noir Souffle noir :: Tu as respiré l'air du cercle. Tes poumons sont lourds, et le froid y est resté.
++ Tu passes entre les armures. La chose sur l'autel respire. Tu te penches. L'air du cercle entre dans tes poumons, froid, lourd, comme une eau. Sunny te tire en arrière par le col, sans un mot, et tu tousses noir jusqu'au matin.
 * compatissant | Lui dire que s'il a besoin d'en parler, un jour, tu seras là. -> @retour ; aff compassion+2 ; rel Sunny+10 "Tu lui as dit que tu serais là, s'il voulait parler." ; flag cathedrale_ecoute
++ Sunny ne répond pas. Mais en ressortant, dans la rue noire, il marche à côté de toi, et non devant. C'est la première fois.
