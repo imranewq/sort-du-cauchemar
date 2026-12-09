@@ -17,6 +17,7 @@ Une nuit, le banquet devient un bal. Les courtisans dansent en silence, en cercl
 Dans les cuisines, un marmiton de huit ans tourne une broche en chantonnant. Il est vivant. Il le sait. Il te demande, très bas, si les gens d'en haut vont le manger un jour, lui aussi.
 * compatissant | Lui promettre que non. -> @retour ; aff compassion+2 ; flag promesse_marmiton
 * rusé | Lui demander ce qu'il a vu dans les couloirs la nuit. -> @retour ; aff curiosite+2 ; flag question_roi
++ Le marmiton regarde autour de lui, puis il chuchote : le Roi ne dort jamais, ne mange jamais, et après chaque banquet, quelqu'un ne revient pas. Tu passes les trois nuits suivantes à vérifier. Il a raison.
 * prudent | Lui conseiller de ne jamais monter dans la salle du trône. -> @retour ; aff survie+1 compassion+1
 
 === ev_cour_bibliotheque

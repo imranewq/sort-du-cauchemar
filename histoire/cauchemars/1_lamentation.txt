@@ -476,6 +476,7 @@ Et puis, vers l'aube, un souffle. Une voile frissonne. Une autre. Le vent revien
 Delia se met à rire, d'un rire qui ressemble à un sanglot.
 * prudent | Continuer. -> nav_09b ; aff survie+1 ; flag nav_nuit3_tenue
 * audacieux | Prendre la barre, et tourner vers la gauche, vers le phare, si tu l'as vu. -> nav_09b ; aff courage+1 ambition+1 ; flag nav_nuit3_tenue ; flag nav_cap_phare ; compte commande+1
++ Tu tiens la barre toute la journée. Le vent est faible, capricieux. Mais le Lamentation tourne, lentement, vers la gauche. Vers là où tu as vu trois éclats. À la tombée de la nuit, tu les revois. Plus près.
 
 === nav_09_blesse
 @lieu nav_pont
@@ -522,7 +523,6 @@ Des mains te prennent. Des visages te sourient. Ils te reconnaissent tous. Et to
 @lieu nav_pont
 @combat
 @journal La dernière nuit | La Chose monte à bord.
-?flag:nav_cap_phare :: Tu tiens la barre toute la journée. Le vent est faible, capricieux. Mais le Lamentation tourne, lentement, vers la gauche. Vers là où tu as vu trois éclats. À la tombée de la nuit, tu les revois. Plus près.
 ?flag:pistolet & !flag:nav_tire_visage :: Le pistolet pèse à ta ceinture. Un seul coup.
 ?flag:fausse_offrande :: Le capitaine vient te chercher, au crépuscule. Il te prend par le bras. Il pleure. Il te conduit à la poupe. Il croit que tu y vas de ton plein gré.
 ?flag:capitaine_brise :: Le capitaine n'est pas sorti de sa cabine depuis deux jours. On entend parfois un bruit de verre, et des mots qui ne sont pas pour nous.

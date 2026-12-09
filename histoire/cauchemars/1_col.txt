@@ -152,6 +152,7 @@ Le soldat blessé te regarde. Il a ton âge, à peine. Il a une jambe ouverte ju
 Quand les cors sonnent la fin de l'alerte, une cuisinière te met une croûte de pain dans la main, sans un mot. Pour l'eau sur le museau, peut-être. Pour avoir fermé la porte.
 * compatissant | Serrer la jambe du soldat avec ta ceinture, avant de partir. -> col_04b ; aff compassion+2 ; flag col_soldat_soigne ; rel Brann+15 allié "Un jeune soldat de la garnison. Tu lui as serré la jambe pendant l'attaque."
 * rusé | Demander au soldat qui « il ». -> col_04b ; aff curiosite+2 ; flag legende ; flag col_soldat_parle
++ « Lui », a répondu le soldat blessé, en regardant la tempête. « Celui qui était là avant. » Puis il s'est évanoui.
 
 === col_04_appat
 @lieu col_forteresse
@@ -211,7 +212,6 @@ Le froid revient. Il ne repart pas.
 @journal Le traître de l'intérieur | Quelqu'un a ouvert la poterne de l'intérieur.
 ?blessure:morsure_givre :: Ton épaule a gelé pendant la nuit. Quand tu bouges le bras, elle craque, comme une branche sous la neige.
 ?blessure:doigts_geles :: Tu ne sens plus le bout de tes doigts. Tu fais tomber ta cuillère deux fois au repas du matin. Personne ne rit.
-?flag:col_soldat_parle :: « Lui », a répondu le soldat blessé, en regardant la tempête. « Celui qui était là avant. » Puis il s'est évanoui.
 Au matin, on compte les morts dans la cour. Onze esclaves, quatre soldats. On les aligne contre le mur de la citerne, sous des couvertures, parce que la terre est trop gelée pour les enterrer. Les loups, eux, se sont évaporés avec l'aube, ne laissant que des empreintes de givre et une évidence que personne n'ose dire à voix haute.
 La petite poterne du mur nord, celle qui donne sur la falaise, était ouverte. Pas forcée. Ouverte. De l'intérieur.
 ?flag:col_appat_fait :: Tu ne regardes pas les couvertures. Tu sais laquelle tu ne veux pas soulever.
@@ -502,7 +502,9 @@ Il regarde la porte du dortoir.
 Il ne bouge pas pendant un temps qui n'a pas de fin. Puis il se retourne, et il redescend dans la tempête, et le vent revient d'un coup, comme une porte qui claque.
 Dans le dortoir, quelqu'un pleure. Quelqu'un prie. Quelqu'un dit, très bas : « Il nous regardait. Il regardait ses serviteurs. »
 * audacieux | Sortir sur le rempart, à l'endroit où il s'est arrêté, et regarder ce qu'il regardait. -> col_09b ; aff courage+2 curiosite+1 ; flag col_rempart_seigneur
++ Sur le rempart, à l'endroit où il s'était arrêté, la neige n'avait pas fondu sous ses pieds. Elle avait gelé en deux empreintes parfaites, tournées vers le dortoir. Tu as posé tes pieds dedans. Ils étaient exactement de la bonne taille pour cent hommes.
 * compatissant | Rester avec les esclaves, et parler jusqu'à l'aube, pour que personne ne dorme seul. -> col_09b ; aff compassion+2 loyaute+1 ; flag col_veille_esclaves
++ Vous avez parlé jusqu'à l'aube, à voix basse, de vos vies d'avant le fort, ceux qui en avaient une. Toi, tu as parlé d'une ville sous la pluie, d'écrans, de trains. Ils t'ont écouté{|e} comme on écoute un conte.
 * prudent | Te recoucher, et faire semblant de dormir jusqu'à l'aube. -> col_09b ; aff survie+2 ; compte peur+1
 
 === col_09b
@@ -527,8 +529,6 @@ Il viendra par là.
 === col_10
 @lieu col_forteresse
 @journal La nuit la plus longue | Trois camps, une seule nuit.
-?flag:col_rempart_seigneur :: Sur le rempart, à l'endroit où il s'était arrêté, la neige n'avait pas fondu sous ses pieds. Elle avait gelé en deux empreintes parfaites, tournées vers le dortoir. Tu as posé tes pieds dedans. Ils étaient exactement de la bonne taille pour cent hommes.
-?flag:col_veille_esclaves :: Vous avez parlé jusqu'à l'aube, à voix basse, de vos vies d'avant le fort, ceux qui en avaient une. Toi, tu as parlé d'une ville sous la pluie, d'écrans, de trains. Ils t'ont écouté{|e} comme on écoute un conte.
 Le quatrième jour se lève à peine. Il fera nuit au milieu de l'après-midi. Ce soir, c'est la nuit la plus longue.
 Tout le monde le sait sans que personne l'ait dit, et la forteresse entière se divise comme une glace qui craque.
 ?flag:offrande_promise :: Vael t'a fait porter des vêtements propres. On prépare l'autel dans la crypte. Pour toi.

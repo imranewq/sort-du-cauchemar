@@ -583,8 +583,10 @@ Devant l'autel, à genoux dans l'eau, un vieil homme prie. Une chasuble brodée 
 Tu tends l'oreille. Sous tes pieds, très loin, à travers la pierre, quelque chose chante. Une seule note, très basse, faite de centaines de voix. La respiration de la maison.
 L'évêque lève enfin les yeux vers toi. Ils sont rouges, mouillés, terrifiés. « Vous êtes le fossoyeur », dit-il. « On vous attendait. Il vous attendait. »
 * compatissant | Lui demander ce que l'Église savait du saint, et depuis quand. -> vau_12b ; aff curiosite+1 compassion+1 ; flag vau_confession ; souvenir Étole de l'évêque :: Une bande de soie brodée, trempée. L'évêque te l'a donnée « pour l'enterrement ». Elle ne sèche jamais.
++ « On savait », a dit l'évêque. « Chaque évêque le dit au suivant, le jour de son sacre. Qu'il y a un homme en bas. Qu'il porte la Grise pour nous. Qu'il ne faut jamais, jamais, le réveiller. » Il t'a tendu son étole. « Pour l'enterrement. Faites-le bien. »
 * audacieux | L'ignorer, et descendre. Chaque minute compte. -> vau_12b ; aff courage+2 ; flag vau_ignore_eveque
 * cruel | L'emmener avec toi, de force. S'il faut nourrir ce qui est en bas, ce sera lui, pas toi. -> vau_12b ; aff cruaute+2 survie+1 ; flag vau_eveque_emmene ; compte cruaute+1
++ Tu traînes l'évêque par le col dans l'escalier. Il ne résiste pas. Il prie, plus fort, en latin ou dans une langue qui y ressemble.
 * rusé | Prendre des cierges sur l'autel. En bas, il fera noir. -> vau_12b ; aff ruse+1 survie+1 ; flag vau_cierges
 
 === vau_12b
@@ -605,8 +607,6 @@ Il te barre le passage. Il n'a pas l'air de vouloir te faire de mal. Il a l'air 
 @effets decouvre vau_ossuaire
 @combat
 @journal L'ossuaire noyé | Des centaines de morts debout dans l'eau noire.
-?flag:vau_confession :: « On savait », a dit l'évêque. « Chaque évêque le dit au suivant, le jour de son sacre. Qu'il y a un homme en bas. Qu'il porte la Grise pour nous. Qu'il ne faut jamais, jamais, le réveiller. » Il t'a tendu son étole. « Pour l'enterrement. Faites-le bien. »
-?flag:vau_eveque_emmene :: Tu traînes l'évêque par le col dans l'escalier. Il ne résiste pas. Il prie, plus fort, en latin ou dans une langue qui y ressemble.
 ?flag:vau_cierges :: Les cierges grésillent dans l'humidité, mais ils tiennent. Leur lumière jaune danse sur la pierre.
 ?flag:vau_vieux_parle :: Le vieux t'a écouté{|e}. Puis il s'est levé, lentement, et il s'est écarté, comme on cède sa place au bout d'une journée de travail.
 ?flag:vau_vieux_lanterne :: La lanterne s'est allumée. Le vieux l'a regardée brûler, longtemps, puis il s'est levé et il est descendu dans l'eau devant toi, en éclairant le chemin.

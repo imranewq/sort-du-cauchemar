@@ -79,13 +79,13 @@ Elle savait. Elle a toujours su. Et maintenant, elle sait que tu sais.
 Tu regardes la salle. Trois personnes réagissent. Le chef Bertil, dans l'encadrement de la porte des cuisines, pâlit. La Chancelière Iseult hausse un sourcil. Et le Roi, lui, ne bouge pas, mais ses doigts se crispent une demi-seconde sur l'accoudoir du trône.
 Le Roi ne mange pas le faisan. Il ne mange jamais rien. Alors pourquoi empoisonner son plat ?
 * rusé | Continuer. -> ~cour*2>c5_04 ; flag question_roi
++ Tu passes trois nuits à observer. Tu remarques que le Roi ne dort pas, ne mange pas, ne boit pas. Et qu'après chaque banquet, un courtisan de moins se présente au suivant.
 
 === c5_04
 @lieu cour_salle
 @journal L'audience | Le Roi Sans Visage t'a convoqué{|e}.
 ?flag:faveur_roi :: Le Roi te fait appeler dans ses appartements. Il te veut près de lui. « Les menteurs m'ennuient », dit-il. « Ils sont tous des menteurs. »
 ?flag:empoisonne_iseult :: Ce n'est pas le Roi qui te convoque. C'est la Chancelière, dans une tour isolée. « Toi et moi, nous allons parler franchement », dit-elle.
-?flag:question_roi :: Tu passes trois nuits à observer. Tu remarques que le Roi ne dort pas, ne mange pas, ne boit pas. Et qu'après chaque banquet, un courtisan de moins se présente au suivant.
 Le palais commence à se fissurer. Trois forces s'y affrontent en silence.
 La Chancelière Iseult, qui veut le trône et prétend que le Roi n'est plus un homme depuis longtemps.
 Le chef Bertil et les domestiques, qui préparent une révolte pour la centième nuit.

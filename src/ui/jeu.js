@@ -296,6 +296,8 @@ export const Titre = {
     $('tContinuer').disabled = !Sauvegarde.lire(CLE_AUTO);
     const l = Fins.liste().filter(id => ctx.fins.some(f => f[0] === id));
     $('tCompteur').textContent = 'Fins découvertes : ' + l.length + ' / ' + ctx.fins.length;
+    $('tCompteur').title = 'Version du ' + (typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'développement');
+    { const v = document.getElementById('tVersion') || Object.assign(document.createElement('p'), { id: 'tVersion', className: 'note' }); v.textContent = 'Version du ' + (typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'développement'); $('ecranTitre').appendChild(v); }
     $('tFins').textContent = 'Fins découvertes (' + l.length + '/' + ctx.fins.length + ')';
   }
 };

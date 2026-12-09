@@ -202,6 +202,19 @@ for (const sc of Object.values(scenes)) for (const c of sc.choix) {
   for (const p of scenes[m[1]].paras) { const pf = atomesCond(p.cond).filter(a => a.type === 'flag' && !a.non); if (pf.length && pf.every(a => poses.has(a.v))) for (const a of pf.slice(0, 1)) avert('récit décalé : « ' + m[1] + ' » raconte « ' + a.v + ' » après les événements tirés ; le raconter dans le choix (ligne « + »)', ou(sc)); }
 }
 
+/* Récit sauté : un choix mène à une scène B qui ne le raconte pas, puis B
+   enchaîne sur un tirage d'événements et c'est la scène d'après qui raconte
+   le choix (le joueur lit B et les événements avant le récit de son action). */
+for (const A of Object.values(scenes)) for (const c of A.choix) {
+  if (c.recit || /^[~@]/.test(c.cible) || !scenes[c.cible]) continue;
+  const B = scenes[c.cible];
+  const poses = new Set(c.effets.concat(c.effetsOk).map(compilerEffet).filter(f => f.type === 'flag' && !f.retirer).map(f => f.nom));
+  if (!poses.size) continue;
+  const parle = sc => sc.paras.some(p => { const pf = atomesCond(p.cond).filter(a => a.type === 'flag' && !a.non); return pf.length && pf.every(a => poses.has(a.v)); });
+  if (parle(B)) continue;
+  for (const d of B.choix) { const m = d.cible.match(/^~\w+(?:\*\d+)?>(\w+)$/); if (m && scenes[m[1]] && parle(scenes[m[1]])) { avert('récit sauté : « ' + B.id + ' » ne raconte pas ce choix, et « ' + m[1] + ' » le raconte après les événements ; le raconter dans le choix (ligne « + ») : « ' + c.texte.slice(0, 40) + '… »', ou(A)); break; } }
+}
+
 /* Règle de cohérence : quand plusieurs choix mènent à la même scène et que
    cette scène raconte ce qui s'est passé (paragraphes ?flag:…), chaque choix
    doit laisser une trace différente (un flag ou une relation qui lui est propre). */

@@ -146,6 +146,8 @@ Ordre de travail conseillé. Pousser après chaque point.
 ### Correction des récits décalés (7 décembre, signalé par l'utilisateur)
 - [x] Bug : après un choix suivi d'un tirage d'événements, le texte suivant racontait autre chose, et le récit du choix n'arrivait que deux scènes plus tard. Le moteur accepte maintenant des lignes `+` sous un choix (récit immédiat, affiché juste sous le choix, seulement si le test réussit) : voir `docs/DSL.md`. 105 paragraphes déplacés automatiquement, 3 à la main ; le validateur signale désormais tout « récit décalé ».
 - [x] Bug : des réussites racontées après un échec (flag posé avant le `test`) : 20 textes protégés (Académie, Rivage, Song, Cloches, Mine, Vaudrenne). Outil de contrôle : `node outils/recits.js`.
+- [x] Deuxième passe (9 décembre, nouveau signalement) : « récit sauté ». Un choix menait à une scène qui ne le racontait pas (souvent une scène plus tardive, comme « Le dernier matin »), puis venaient les événements, et c'est seulement la scène d'après qui racontait le choix. 7 cas déplacés dans le choix lui-même (Col jours 2 et 3, Lamentation, Vaudrenne, Cour). Le validateur signale désormais aussi ce motif (« récit sauté »).
+- [x] Numéro de version affiché en bas de l'écran titre (date de construction), pour vérifier qu'on ne joue pas une ancienne version gardée en cache.
 - [x] Deux choix du Col qui recevaient le même récit : chacun a maintenant le sien.
 - [x] Récits immédiats ajoutés aux choix d'événements des réserves en version longue (Prologue, 5 Premiers Cauchemars, Académie, Rivage, Cité, monde éveillé, Sud) : 316 récits. Restent sans récit les réserves du prototype (`ev_cauchemars_2_3`, `ev_sommet_audela`), à traiter quand ces actes seront réécrits.
 

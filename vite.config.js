@@ -12,7 +12,10 @@ const verifierHistoire = () => ({
   }
 });
 
+const VERSION = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+
 export default defineConfig({
+  define: { __VERSION__: JSON.stringify(VERSION) },
   // Chemins relatifs : le jeu fonctionne sur GitHub Pages (sous-dossier) et en local.
   base: './',
   build: { target: 'es2020', chunkSizeWarningLimit: 2000 },
