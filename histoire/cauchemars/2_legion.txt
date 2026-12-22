@@ -1,233 +1,680 @@
 # =====================================================================
-# DEUXIÈME CAUCHEMAR B : LA NEUVIÈME LÉGION
+# DEUXIÈME CAUCHEMAR B : LA NEUVIÈME LÉGION (version longue)
 # Désert de verre rouge, soleil qui ne se couche pas, la Reine des Sables.
+#  1. L'arrivée (r5_01), l'eau volée (r5_02, r5_03_*)
+#  2. La tempête de verre (r5_04, combat), la mort de Varro (r5_04_varro)
+#     et le commandement (r5_05_*)
+#  3. Les outres : un choix sans bonne issue (r5_05_outres*)
+#  4. L'Oasis (r5_06, r5_07_*) et la dernière halte (r5_07_veille)
+#  5. La Cité Promise et la Reine (r5_08, combat), sept issues, une mort
+#     et la fin définitive « La Légion qui ne s'Arrête Pas ».
+# La vérité : Varro savait que personne n'avait jamais vu la Cité. La Reine
+# rêve l'oasis et la ville pour nourrir ses petits.
+# Réserve d'événements : « armee » (evenements/ev_armee.txt, 8 événements).
+# Flags lus plus loin : exploit_cauchemar2, secret_cauchemar2, sacrifie,
+# leg_* (retour de l'Acte V).
 # =====================================================================
+
+# ---------------------------------------------------------------------
+# 1. LA MARCHE
+# ---------------------------------------------------------------------
 
 === r5_01
 @lieu arm_camp
 @effets decouvre arm_camp ; flag cauchemar2_armee
 @journal La Neuvième Légion | Le Sort t'a jeté{|e} dans une armée perdue.
-Tu ouvres les yeux sous un soleil blanc, une hampe de bois dans les mains. Au bout de la hampe, un étendard en lambeaux claque dans un vent brûlant.
+Tes pieds marchent. Ils marchaient déjà avant que tu ouvres les yeux, et ils continuent sans te demander ton avis. Gauche, droite. Un crissement à chaque pas, comme si tu écrasais des assiettes.
+La lumière te gifle. Tu baisses la tête, et tu vois du bronze sur ta poitrine, des sandales éclatées, du verre. Du verre rouge, à perte de vue, en dunes, en vagues, en lames couchées. Un désert entier qui a fondu un jour et qui n'a jamais refroidi.
+Dans tes mains, une hampe de bois, polie par d'autres paumes que les tiennes. En haut, un étendard en lambeaux claque dans un vent de four.
 [[Rôle : Porte-étendard de la Neuvième Légion.]]
 [[Épreuve : mène la Légion jusqu'à la Cité Promise.]]
-Autour de toi, deux mille soldats en armure de bronze marchent dans un désert de verre rouge. Le sol crisse sous les sandales. Le soleil ne se couche jamais. Les hommes ont les lèvres fendues et les yeux brûlés.
-Le général Varro, un vieillard aveugle porté sur un palanquin, dit que la Cité Promise est à sept jours de marche. Il le dit depuis vingt jours.
-?rel:Nephis>=30 / flag:faction_nephis :: À la tête de l'avant-garde, une centurionne aux cheveux argentés se retourne vers l'étendard. Nephis. Elle te reconnaît. Elle hoche la tête, une fois.
-* compatissant | Marcher parmi les soldats et apprendre leurs noms. -> r5_02 ; aff compassion+1 loyaute+1 ; flag noms_soldats
-* rusé | Inspecter les réserves d'eau. -> r5_02 ; aff curiosite+1 survie+1 ; flag compte_eau
-* prudent | Aller voir le général Varro. -> r5_02 ; aff loyaute+2 ; rel Varro+10 inconnu "Le général aveugle de la Neuvième Légion."
-* audacieux | Partir en éclaireur au-delà des dunes. -> r5_02 ; aff curiosite+2 courage+1 ; flag eclaireur_desert ; decouvre arm_desert
+---
+Tu te retournes, sans cesser de marcher. Ils sont deux mille. Des rangs de douze, à perte de vue, dans la poussière brillante. Les lèvres fendues. Les paupières brûlées. Beaucoup ont enroulé des bandes de tissu autour de leurs yeux et marchent la main sur l'épaule de celui de devant. Personne ne parle : parler assèche la bouche.
+Ils ne regardent ni l'horizon, ni leurs pieds. Ils regardent ce que tu tiens. Tu t'aperçois que si tu ralentis, deux mille hommes ralentissent.
+Au-dessus de vous, le soleil est blanc, énorme, planté au milieu du ciel comme un clou. Il n'a pas bougé depuis que tu as ouvert les yeux. Il ne bougera pas.
+« Sept jours », dit une voix derrière toi.
+Sur un palanquin porté par six soldats, un vieillard en armure est assis très droit. Ses yeux sont blancs comme du lait. Le général Varro. « La Cité Promise est à sept jours de marche. Des fontaines, des jardins, des toits de cuivre. Dis-le aux hommes, porte-étendard. »
+Le soldat le plus proche de toi a un petit rire sans salive. « Sept jours », marmonne-t-il quand le palanquin est passé. « Il l'a déjà dit il y a vingt jours. »
+---
+?(rel:Nephis>=30 / flag:faction_nephis) & !flag:fin_traitre :: À la tête de l'avant-garde, une centurionne aux cheveux d'argent se retourne vers l'étendard. Nephis. Le soleil ne lui a pas brûlé la peau. Bien sûr. Elle te regarde, hoche la tête une fois, et reprend la marche. Tu marches un peu mieux.
+?dtag:froid :: Pour une fois, tu n'as pas froid. C'est la seule bonne nouvelle, et ton Défaut a l'air de bouder.
+?dtag:eau :: Pas une goutte d'eau sur cent lieues. Une partie de toi, celle que ton Défaut tient par la gorge, en est honteusement soulagée.
+Une corne sonne. La Légion s'arrête, d'un coup, comme une machine qu'on débranche. Une halte. On ne dit pas « la nuit », ici. On dit « la halte ». Les hommes tendent des toiles entre leurs lances et s'écroulent dans des carrés d'ombre pas plus grands qu'eux.
+Tu plantes l'étendard. Tes mains gardent la forme de la hampe.
+Tu as deux heures.
+* compatissant | Passer de toile en toile, et apprendre des noms. -> r5_02 ; aff compassion+1 loyaute+1 ; flag noms_soldats
+* rusé | Aller compter les outres, toi-même, sans rien demander à personne. -> r5_02 ; aff curiosite+1 survie+1 ; flag compte_eau
+* prudent | Te présenter au général Varro. -> r5_02 ; aff loyaute+2 ; flag leg_vu_varro ; rel Varro+10 inconnu "Le général aveugle de la Neuvième Légion."
+* audacieux | Partir en éclaireur au-delà de la première dune. -> r5_02 ; aff curiosite+2 courage+1 ; flag eclaireur_desert ; decouvre arm_desert
 
 === r5_02
 @lieu arm_camp
-@journal L'eau | Il ne reste presque plus d'eau.
-?flag:compte_eau :: Tu as compté. Il reste de l'eau pour quatre jours. À demi-ration, peut-être six. La Cité est à sept jours, d'après le général. Le calcul est vite fait.
-?flag:noms_soldats :: Tu connais maintenant une centaine de noms. Le plus jeune s'appelle Tavi, il a quinze ans, et il a menti sur son âge pour s'engager.
-?flag:eclaireur_desert :: Au-delà des dunes, tu as vu des traces : de longs sillons dans le verre, comme si quelque chose d'énorme nageait sous la surface.
-?rel:Varro>=10 :: Le général t'a dit : « Je ne vois plus rien, porte-étendard. Mais je sens que tu regardes dans la bonne direction. »
-La nuit, qui n'est pas une nuit puisque le soleil ne se couche pas, tu surprends un groupe de vétérans qui préparent un vol : ils veulent prendre les dernières outres et déserter vers le nord.
-* prudent | Les dénoncer au général. La Légion d'abord. -> r5_03_denonce ; aff loyaute+2
-* compatissant | Leur donner ta propre ration d'eau et les convaincre de rester. -> r5_03_partage ; aff compassion+2 courage+1
-* cruel | Les laisser partir, et prendre ta part du butin. -> r5_03_deserte ; aff survie+2 cruaute+1
-* rusé | Leur proposer un meilleur plan : chercher une source plutôt que de fuir. -> r5_03_source ; aff curiosite+2 ruse+1
+@journal L'eau | On prépare un vol, derrière les chariots.
+?flag:noms_soldats :: Tu connais maintenant une centaine de noms. Oric, qui a six filles. Les jumeaux Pell et Pellan, que personne ne distingue, eux non plus. Et Tavi, quinze ans, qui en a déclaré dix-huit pour s'engager. « C'était soit ça, soit les tanneries », t'a-t-il expliqué. Il t'a demandé si, dans la Cité, il y aurait des chiens.
+?flag:compte_eau :: Tu as compté deux fois. Il reste de l'eau pour quatre jours, à deux gorgées par halte. À une gorgée, sept. Et une outre sur dix sonne creux : quelqu'un les a remplies d'air pour que le compte paraisse juste. Quelqu'un de haut placé.
+?flag:leg_vu_varro :: Varro t'a écouté{|e} te présenter, la tête penchée. Puis il a tendu la main et il a touché ton visage, du front au menton, comme on lit une carte. « Tu as déjà vu des choses mourir », a-t-il dit. « Bien. Ça évite de crier. » Il a gardé ta main un peu trop longtemps. La sienne tremblait de fatigue.
+?flag:eclaireur_desert :: Derrière la première dune, il y en avait une autre, et dans le creux, des sillons. Larges comme des chariots. Ils ne couraient pas sur le verre. Ils couraient dessous, lisses, tout neufs. Quelque chose nage là-dedans comme un poisson dans un étang gelé, et ça tourne autour du camp.
+Tu dors une heure, le bras sur les yeux. C'est un murmure qui te réveille.
+---
+Derrière les chariots, huit hommes. Des vieux, des durs, avec vingt ans de cicatrices et plus une illusion. Ils défont les cordes des outres. Ils les enveloppent dans des manteaux pour qu'elles ne clapotent pas.
+Le plus vieux te voit. Il a le nez cassé et une main sur son glaive. Il ne le sort pas. Il a l'air trop las pour ça.
+« On part au nord », dit-il. « La Cité, elle existe pas, gam{in|ine|in}. Moi, j'ai marché avec Varro dans trois campagnes, et je sais quand il ment. Il ment avec la voix douce. » Il désigne les outres. « Avec ça, à huit, on a une chance. À deux mille, personne en a. Fais le calcul. »
+Tu le fais. Il est juste. C'est bien ce qui est terrible.
+Derrière vous, deux mille personnes dorment. S'ils partent, il manquera un cinquième de l'eau.
+?dtag:danger :: Sous le verre, tout près, quelque chose passe. Tu es le seul endroit du camp vers lequel ça se tourne. {defaut}.
+« Alors ? » dit le vieux. « Tu cries, ou tu nous files un coup de main ? »
+* prudent | Aller réveiller le général. La Légion d'abord. -> r5_03_denonce ; aff loyaute+2
+* compatissant | Leur tendre ta propre gourde, et leur demander de rester. -> r5_03_partage ; aff compassion+2 courage+1 ; bloque dtag:faim :: {defaut} : tes doigts refusent de lâcher la gourde.
+* cruel | Regarder ailleurs, contre une outre. -> r5_03_deserte ; aff survie+2 cruaute+1 ; compte trahison+1
+* rusé | Leur proposer mieux : à l'est, le verre change de couleur. Ça vaut un trou. -> r5_03_source ; aff curiosite+2 ruse+1
+* audacieux | Te mettre devant les outres, l'étendard en travers, et ne plus bouger. -> r5_03_partage ; aff courage+3 ; compte affront+1 ; flag leg_barre_route
 
 === r5_03_denonce
 @lieu arm_camp
 @journal La justice de la Légion | Les déserteurs ont été punis.
-Le général Varro écoute ton rapport sans bouger. Puis il fait réunir la Légion entière et ordonne que les déserteurs soient fouettés, pas exécutés. « Nous avons besoin de leurs bras », dit-il. « Pas de leur sang. »
-Les vétérans te regardent avec haine. Les jeunes recrues, avec respect. La Légion a choisi son camp, et ce camp, c'est toi.
-* prudent | Continuer. -> ~armee*2>r5_04 ; rel Varro+15 allié "Il a confiance en toi." ; flag legion_disciplinee
+Varro ne dormait pas. Il t'écoute sans tourner la tête, les mains sur les genoux. Quand tu as fini, il soupire, et pendant une seconde il a l'air de ce qu'il est : un vieil homme qu'on dérange avec une mauvaise nouvelle qu'il connaissait déjà.
+« Le nez cassé », dit-il. « C'est Gallus. Il m'a porté sur son dos à la bataille du Gué. » Il se lève seul, en s'appuyant sur ton épaule. « Fais sonner. »
+On réunit la Légion en carré. Les huit hommes sont à genoux, au milieu. Tout le monde sait ce que mérite un voleur d'eau. Quelqu'un a déjà apporté le billot.
+« Le fouet », dit Varro. « Dix coups. Et demain, ils porteront les outres. Celui qui a soif surveille mieux que personne. J'ai besoin de leurs bras. Pas de leur sang. »
+---
+Le lieutenant Kassa donne les coups lui-même. Un homme sec, au visage de couteau, qui compte à voix haute sans y mettre ni plaisir ni pitié. Gallus ne crie pas. À chaque coup, il te regarde.
+Après, quelque chose a changé. Les jeunes te laissent passer, la tête un peu baissée. Un inconnu a rempilé ta toile. Les vétérans, eux, crachent quand ton ombre les touche, et cracher, ici, c'est un luxe.
+* prudent | Soutenir leur regard. Tu as fait ce qu'il fallait. -> ~armee*2>r5_04 ; rel Varro+15 allié "Il a confiance en toi." ; flag legion_disciplinee ; aff loyaute+1
++ Aux haltes suivantes, plus une outre ne disparaît. On compte à voix haute, on boit à son tour, et si quelqu'un triche d'une gorgée, dix voix le reprennent. La Légion est redevenue une armée. Elle ne t'aime pas forcément. Elle s'aligne sur toi.
+* compatissant | Aller panser le dos de Gallus, même s'il te repousse. -> ~armee*2>r5_04 ; aff compassion+2 ; flag legion_disciplinee ; flag leg_gallus_panse ; rel Vétérans+5 "Les vétérans de la Neuvième. Tu les as dénoncés, puis tu es venu{|e} les soigner."
++ Il te repousse deux fois. La troisième, il n'a plus la force. Tu lui nettoies le dos avec un fond de vinaigre et tu ne t'excuses pas. « T'es une drôle de vache », dit-il dans sa toile. Il portera les outres, le lendemain, et il en portera deux.
 
 === r5_03_partage
 @lieu arm_camp
-@journal L'eau partagée | Tu as donné ton eau aux déserteurs.
-Tu tends ton outre au plus vieux des déserteurs. Il la regarde comme s'il ne comprenait pas. Puis il boit une gorgée, une seule, et la passe à son voisin.
-« On reste », dit-il finalement. « Pour l'étendard. » Il ne parle pas du bout de tissu en lambeaux. Il parle de toi.
-Tu marches les deux jours suivants avec la langue collée au palais. Ton corps d'Éveillé tient. Celui d'un humain ne tiendrait pas.
-* compatissant | Continuer. -> ~armee*2>r5_04 ; flag veterans_fideles ; rel Veterans+20 allié "Les vétérans de la Neuvième. Ils te suivraient en enfer."
+@journal L'eau partagée | Les vétérans sont restés.
+?!flag:leg_barre_route :: Tu détaches ta gourde. Elle est aux trois quarts pleine. C'est tout ce que tu as jusqu'à après-demain. Tu la tends au vieux au nez cassé.
+?!flag:leg_barre_route :: Il la regarde comme si c'était un piège. « Et toi ? » « Moi, je suis plus solide que j'en ai l'air. » C'est vrai. Un corps d'Éveillé{|e} tient là où un autre se couche. Ça ne veut pas dire qu'il n'a pas soif.
+?flag:leg_barre_route :: Tu te places devant les outres, la hampe en travers de la poitrine. Tu ne cries pas. « Pour passer, il faudra faire tomber ça », dis-tu en montrant l'étendard. « Devant tout le monde. Au matin, ils le trouveront par terre, et ils sauront que c'est vous. »
+?flag:leg_barre_route :: Un des huit tire son glaive, à moitié. Le vieux au nez cassé pose une main sur son bras. Il regarde le tissu en lambeaux. Il a passé vingt ans à le suivre. Il a vu mourir quatre personnes qui le portaient.
+Le silence s'étire. Sous le verre, quelque chose passe, et vous le sentez tous dans la plante de vos pieds, et personne ne bouge.
+« Merde », dit le vieux.
+---
+Il rattache la première outre. Les autres l'imitent, un par un, sans se regarder. « Je m'appelle Gallus », dit-il quand ils ont fini. « Je te préviens, on va tous crever. Mais on va crever en rang. » Il a un sourire à quatre dents. « Pour l'étendard. »
+Il ne parle pas du bout de tissu. Il te montre du menton.
+* compatissant | Marcher à leurs côtés, à la prochaine étape. -> ~armee*2>r5_04 ; aff loyaute+1 compassion+1 ; flag veterans_fideles ; rel Vétérans+25 allié "Les vétérans de la Neuvième. Ils te suivraient en enfer."
++ Tu marches deux jours la langue collée au palais. Gallus, à ta gauche, raconte la bataille du Gué, et ses hommes le corrigent, et la bataille devient de plus en plus glorieuse. Le deuxième soir, tu trouves dans ta gourde un doigt d'eau que tu n'y avais pas mis.
+* rusé | Leur demander ce qu'ils savent des mensonges de Varro. -> ~armee*2>r5_04 ; aff curiosite+2 ; flag veterans_fideles ; flag leg_doute_cite ; rel Vétérans+20 allié "Les vétérans de la Neuvième. Ils ne croient pas à la Cité. Ils croient en toi."
++ « La carte », dit Gallus. « J'ai vu sa carte, une fois. Y a le désert, et au milieu, y a rien. Juste un rond, dessiné à la main. » Il regarde le palanquin, au loin, qui tangue dans la chaleur. « Dis-le à personne. Un type qui marche vers rien, il s'assoit. »
 
 === r5_03_deserte
 @lieu arm_desert
 @effets decouvre arm_desert
 @journal Le butin | Tu as laissé partir les déserteurs.
-Tu fermes les yeux sur le vol. Les vétérans te laissent une outre pleine en remerciement et disparaissent vers le nord.
-Le lendemain, la Légion découvre qu'il manque un tiers de l'eau. Le général Varro ne dit rien. Il tourne seulement son visage aveugle vers toi, longtemps.
-Trois jours plus tard, vous retrouvez les déserteurs. Ce qu'il en reste. Quelque chose a nagé sous le verre et les a pris par en dessous.
+Tu t'écartes. Le vieux au nez cassé te lance une outre pleine, sans remerciement, comme on paie un péage. « Tu fais le bon calcul », dit-il. Ils disparaissent vers le nord, huit silhouettes courbées dans la lumière blanche.
+À la halte suivante, on découvre qu'il manque un cinquième de l'eau. Le lieutenant Kassa fait fouiller les rangs. Il s'arrête devant toi. Il regarde tes lèvres, qui sont un peu moins fendues que les autres. Il ne dit rien. Il passe au suivant.
+Sur son palanquin, Varro a tourné vers toi ses yeux de lait, et il les y laisse.
+---
+Vous les retrouvez deux étapes plus loin. La Légion a dû obliquer au nord à cause d'une crevasse, et ils sont là, en travers de la route.
+Ou plutôt, leurs outres sont là. Vidées, déchirées, alignées. Et huit paires de sandales, debout, bien droites, les pieds encore dedans, coupés net à la cheville. Tout autour, le verre est lisse et tout neuf. Rien n'est venu d'au-dessus.
+Deux mille hommes défilent devant ces sandales, en silence. Un gamin vomit. Une des paires est très petite. Il y avait un jeune, dans le groupe. Tu ne l'avais pas remarqué.
 [[Le Sort a pris note de ton choix.]]
-* cruel | Continuer. -> ~armee*2>r5_04 ; flag eau_volee ; rel Varro-15 rival "Il sait que tu as laissé voler l'eau."
+* cruel | Boire une gorgée de ton outre, et reprendre la marche. -> ~armee*2>r5_04 ; aff survie+1 cruaute+1 ; flag eau_volee ; rel Varro-15 rival "Il sait que tu as laissé voler l'eau."
++ Tu bois la nuit, sous ta toile, en étouffant le bruit de ta gorge. C'est la meilleure eau que tu aies jamais bue. Autour de toi, on se met à mâcher des lanières de cuir. L'outre se vide. Tu l'enterres.
+* compatissant | Verser ce qu'il reste de ton outre dans le tonneau commun, sans explication. -> ~armee*2>r5_04 ; aff compassion+2 ; flag leg_eau_rendue ; rel Varro-5 "Il sait que tu as laissé voler l'eau. Et que tu l'as regretté."
++ Ça ne fait presque rien, dans un tonneau. Un bruit de pluie, deux secondes. Kassa t'a vu{|e}. « C'est un début », dit-il. Tu aurais préféré qu'il te frappe.
 
 === r5_03_source
 @lieu arm_oasis
-@effets decouvre arm_oasis
-@journal La source | Tu as trouvé une source sous le verre.
-Tu emmènes les vétérans vers l'est, là où le verre change de couleur. Tu creuses avec ton épée pendant des heures, jusqu'à ce que le verre rouge devienne rose, puis blanc, puis humide.
-Une source. Petite, amère, mais réelle. Les vétérans boivent en riant comme des enfants. Puis ils remplissent toutes les outres et rentrent au camp en héros.
-* rusé | Continuer. -> ~armee*2>r5_04 ; flag source_trouvee ; rel Veterans+15 allié "Les vétérans de la Neuvième. Tu leur as trouvé de l'eau." ; aff curiosite+1
+@journal La source | Tu as trouvé de l'eau sous le verre.
+« À l'est », dis-tu. « Le verre est plus pâle. S'il y a de l'eau quelque part, elle est dessous. Vous avez des pelles, et moi aussi. Si je me trompe, vous partez avec les outres et je n'ai rien vu. »
+Les vétérans se consultent du regard. Le vieux au nez cassé, Gallus, finit par hausser les épaules. « Crever ici ou là-bas », dit-il.
+Vous marchez une heure. Vous creusez. Le verre éclate, on l'attaque au glaive, à la pioche, avec des bouts de bouclier. Il est rouge. Il est rouge encore. Vos mains saignent, et le sang sèche avant de couler.
+Puis rose.
+Quelqu'un se met à creuser plus vite. Puis blanc. Puis, au fond du trou, un bruit qu'aucun de vous n'avait entendu depuis si longtemps que vous restez plantés là, stupides, à l'écouter. Un clapotis.
+---
+Elle est amère. Elle a un goût de métal, elle est tiède, il faut la filtrer à travers une chemise. Gallus boit le premier, dans ses mains en coupe. Il ne dit rien. Il s'assoit au fond du trou, l'eau aux chevilles, et il rit, et il pleure un peu, et ses sept camarades sautent dedans tout habillés.
+Au camp, on vous voit revenir de loin, ployés sous des outres pleines. Personne n'a demandé où vous étiez passés. Deux mille hommes se sont levés.
+* rusé | Marquer l'endroit sur la hampe de l'étendard, d'une encoche. -> ~armee*2>r5_04 ; aff curiosite+1 ruse+1 ; flag source_trouvee ; rel Vétérans+15 allié "Les vétérans de la Neuvième. Tu leur as trouvé de l'eau."
++ Trois jours d'eau. On ne parle que de ça, dans les rangs, avec des voix qui ne râpent plus. On touche la hampe en passant, pour la chance. Ton encoche est déjà lisse.
+* audacieux | Raconter que ce sont les vétérans qui ont eu l'idée. -> ~armee*2>r5_04 ; aff loyaute+2 ; compte mensonge+1 ; flag source_trouvee ; flag veterans_fideles ; rel Vétérans+25 allié "Les vétérans de la Neuvième. Tu leur as laissé la gloire de la source."
++ On les porte en triomphe, huit voleurs en guenilles, sur des boucliers. Gallus te cherche des yeux par-dessus les têtes. Il ne dit rien ce soir-là, ni les suivants. Mais à chaque halte, désormais, quelqu'un a déjà tendu ta toile.
+
+# ---------------------------------------------------------------------
+# 2. LA TEMPÊTE
+# ---------------------------------------------------------------------
 
 === r5_04
 @lieu arm_desert
-@effets decouvre arm_desert ; rel Varro+0 mort "Mort dans la tempête de verre, l'étendard à la main."
-@journal La tempête de verre | Le général est tombé.
-Le septième jour, la tempête arrive. Pas une tempête de sable : une tempête de verre. Des milliards d'éclats rouges, tranchants comme des rasoirs, portés par un vent hurlant.
-Et dans la tempête, des choses.
+@combat
+@effets decouvre arm_desert
+@journal La tempête de verre | Le désert s'est levé.
+Au septième jour, le vent tombe.
+C'est la première fois. L'étendard pend le long de sa hampe. La Légion s'arrête sans ordre, et deux mille hommes écoutent. Gallus, ou un vieux qui lui ressemble, se met lentement à genoux et attache ses manches.
+À l'horizon, il y a une ligne rouge. Puis elle est plus épaisse. Puis elle prend la moitié du ciel.
+« LE CARRÉ ! » hurle Kassa. « Boucliers ! Formez le carré ! »
+Ce n'est pas du sable. C'est du verre. Des milliards d'éclats, fins comme des cheveux ou larges comme des mains, portés par un vent qui crie. Le premier souffle arrive et un homme, à côté de toi, regarde avec étonnement sa main tomber par terre.
+---
+Les boucliers se referment. Il fait rouge, partout, un rouge de paupière fermée. On n'entend plus rien, qu'un crépitement continu, comme de la grêle sur un toit de tôle. Le bronze se creuse. Les hommes crient et on ne voit que leurs bouches.
+Puis quelque chose cogne contre le mur de boucliers. Pas le vent. Quelque chose avec des pattes.
 [[Scarabées de Verre. Monstres Éveillés.]]
-La Légion forme le carré. Les boucliers se lèvent. Les scarabées frappent de tous les côtés à la fois. Au milieu du chaos, le palanquin du général est renversé. Quand tu arrives jusqu'à lui, Varro est en train de mourir.
-« L'étendard », souffle-t-il en cherchant ta main. « Tant qu'il est debout, ils te suivront. Ne le laisse pas tomber. »
-?statut:Veterans=allié :: Les vétérans se serrent autour de toi, boucliers levés. Ils attendent tes ordres.
-Le général meurt. Deux mille soldats se tournent vers toi, ou vers le lieutenant Kassa, le second de Varro, un homme dur et compétent qui te regarde avec méfiance.
-* audacieux | Prendre le commandement de la Légion. -> r5_05_commande ; aff ambition+2 courage+2 ; flag commande_legion
-* prudent | Soutenir le lieutenant Kassa. Il connaît la Légion mieux que toi. -> r5_05_kassa ; aff loyaute+2 ; rel Kassa+15 allié "Le lieutenant de la Neuvième. Tu l'as soutenu."
-* compatissant | Proposer que la Légion choisisse elle-même son chef. -> r5_05_vote ; aff compassion+1 loyaute+1 curiosite+1
-* cruel | Laisser Kassa se faire tuer dans la tempête. Il n'y aura plus de rival. -> r5_05_commande ; aff cruaute+3 ambition+2 ; flag commande_legion ; flag sacrifie ; rel Kassa+0 mort "Tu l'as laissé mourir dans la tempête de verre."
+Ils sont transparents. Dans la tempête, on ne voit d'eux qu'un tremblement, un éclat, une paire de mandibules rouges de ce qu'elles viennent de traverser. Ils arrivent par en haut, par les côtés, et par en dessous : au milieu du carré, le sol se soulève, se fend, et trois rangs disparaissent d'un coup.
+Le carré s'ouvre comme un fruit. À vingt pas, le palanquin du général bascule.
+Tous ceux qui peuvent encore voir cherchent la même chose. L'étendard. Il n'y a plus de haut ni de bas, plus de voix, plus de chef, et s'il tombe, il n'y a plus de Légion non plus.
+?dtag:voix :: Tu cries, et rien ne sort. {defaut}. De toute façon, dans ce vacarme, tu n'as que tes bras.
+* audacieux | Lever l'étendard à bout de bras, hors des boucliers, et ne plus le baisser. -> r5_04_varro ; aff courage+3 ; compte affront+1 ; flag temp_etendard ; test aff:courage>=42 / aff:loyaute>=36 sinon r5_04_blesse
+* prudent | Faire serrer les rangs sur toi, bouclier contre bouclier, et avancer à genoux vers le palanquin. -> r5_04_varro ; aff survie+2 loyaute+1 ; compte commande+1 ; flag temp_tortue ; test aff:survie>=53 / flag:legion_disciplinee / flag:veterans_fideles sinon r5_04_blesse
+* rusé | Jeter une outre pleine loin du carré. Ils ne chassent pas la chair. Ils chassent l'eau. -> r5_04_varro ; aff ruse+2 ; flag temp_outre ; test aff:ruse>=30 / flag:eclaireur_desert / flag:compte_eau sinon r5_04_blesse
+* prudent | Dresser {capa} au-dessus du carré, comme un toit. -> r5_04_varro ; aff loyaute+2 ; si famille:garde / famille:element / famille:soin ; flag temp_garde
+* audacieux | Sortir des boucliers et chasser les scarabées dans la tempête avec {capa}. -> r5_04_varro ; aff courage+2 ; si famille:force / famille:mouvement / famille:ombre / famille:mort ; compte affront+1 ; flag temp_chasse ; blessure eclats_tempete Éclats dans la peau :: Des centaines d'échardes de verre rouge sont entrées dans tes bras et ton dos. Chaque mouvement les fait travailler.
+* rusé | Les voir venir sous le sol avec {capa}, et frapper le verre de la hampe pour guider les lances. -> r5_04_varro ; aff curiosite+2 ; si famille:perception / famille:esprit / famille:parole ; compte commande+1 ; flag temp_lu
+* cruel | Te coucher sous les corps de ceux qui sont déjà tombés, et attendre. -> r5_04_varro ; aff survie+3 cruaute+1 ; compte recul+1 ; flag temp_corps ; bloque dtag:epargner :: {defaut} : tout, en toi, veut se lever et frapper. Tu ne tiendrais pas couché{|e} dix secondes.
+* audacieux | Courir seul{|e} jusqu'au palanquin, à découvert. -> r5_04_varro ; aff courage+2 loyaute+2 ; compte affront+1 ; flag temp_course ; test aff:courage>=46 / aff:survie>=56 sinon r5_mort_tempete
+
+=== r5_mort_tempete
+@lieu arm_desert
+@special mort
+Vingt pas. Tu en as fait des plus longs.
+Tu sors du mur de boucliers, et le monde te prend au visage. Le premier pas te coûte la peau des joues. Au troisième, tu ne vois plus. Au cinquième, tu ne sais plus si tu avances ou si c'est le sol qui recule. Tu serres la hampe contre toi, à deux bras, comme un enfant.
+Au neuvième pas, sous tes pieds, le verre devient très lisse, et très silencieux.
+Quelque chose s'ouvre.
+---
+Quand la tempête retombe, trois heures plus tard, Kassa compte les hommes. Il lui en manque six cents. Il lui manque aussi un drapeau.
+Ils trouvent la hampe, plantée toute droite dans le verre, et rien autour. Ils attendent un moment. Puis l'un s'assoit. Puis un autre. Personne ne donne l'ordre de repartir.
+[[L'Éveillé{|e} a échoué.]]
+
+=== r5_04_blesse
+@lieu arm_desert
+@effets blessure flanc_verre Flanc ouvert :: Une lame de verre longue comme un avant-bras t'est entrée sous les côtes. On l'a retirée. Tu ne peux plus te plier, ni courir longtemps.
+@journal Le verre | La tempête t'a ouvert le flanc.
+?flag:temp_etendard :: Tes bras tiennent. Une minute. Dix. L'étendard claque au-dessus du carré, et tu sens les hommes se resserrer dessous, de proche en proche, comme des noyés autour d'une planche. C'est là que tu es le plus visible. C'est là que l'éclat te trouve.
+?flag:temp_tortue :: « Avec moi ! » Une douzaine de boucliers se collent au tien. Vous rampez. Trois pas, dix pas. Un trou s'ouvre sous le bouclier de gauche, et l'homme n'est plus là, et par la brèche, le vent entre.
+?flag:temp_outre :: L'outre s'envole et crève dans la tempête. Les choses transparentes se retournent toutes ensemble. Presque toutes. Il en restait une, juste sous toi, à qui personne n'avait expliqué ton plan.
+Tu ne sens pas de douleur, seulement une poussée, comme si quelqu'un t'écartait dans une foule. Tu baisses les yeux. Il y a un morceau de verre rouge qui dépasse de ton armure, et à travers, on voit très joliment la lumière.
+Tu t'accroches à la hampe. Tu glisses le long. Tu tombes à genoux, et elle reste droite, parce qu'une main s'est refermée dessus au-dessus de la tienne. Puis une autre. Puis six.
+---
+La tempête met trois heures à passer. Quelqu'un reste couché sur toi tout ce temps, un inconnu, de tout son poids. Quand la lumière redevient blanche, tu le repousses doucement. Il est mort depuis un moment. Il a le dos comme un hérisson.
+On retire l'éclat à quatre. On serre une sangle. « Debout », dit une voix. « Debout, étendard. Le général te demande. »
+* prudent | Te lever. -> r5_04_varro ; aff survie+1 ; flag temp_releve
+* compatissant | Fermer les yeux de l'inconnu, d'abord, et chercher son nom sur sa plaque. -> r5_04_varro ; aff compassion+2 ; flag temp_inconnu
+
+=== r5_04_varro
+@lieu arm_desert
+@effets rel Varro+0 mort "Mort après la tempête de verre, une main sur l'étendard."
+@journal La mort de Varro | Le général est tombé.
+?flag:temp_etendard & !blessure:flanc_verre :: Tu l'as tenu trois heures. À la fin, tes bras n'étaient plus à toi, et il a fallu que deux hommes te déplient les doigts. Le tissu n'est plus qu'une frange. Mais tout le temps que la tempête a duré, il y a eu un point fixe dans le rouge, et mille sept cents hommes ont rampé vers lui.
+?flag:temp_tortue & !blessure:flanc_verre :: Vous avez avancé à genoux, un toit de bronze sur la tête, centimètre par centimètre. À chaque bouclier qui tombait, un autre prenait sa place. Vous avez ramassé des gens en chemin. Vous étiez douze au départ. Vous étiez deux cents en arrivant au palanquin.
+?flag:temp_outre & !blessure:flanc_verre :: L'outre a volé, elle a crevé, et la moitié de la tempête s'est retournée pour boire. Tu en as jeté une deuxième, plus loin. Une troisième. Un homme t'a hurlé dessus que tu étais fou{|lle}. Mais le mur de boucliers n'a plus tremblé. Vous avez perdu de l'eau. Vous avez gardé la Légion.
+?flag:temp_garde :: Ton Aspect s'est étendu au-dessus du carré, et le crépitement est devenu un grondement lointain. Trois heures. Tu as saigné du nez, des oreilles, des ongles. Dessous, des hommes ont levé la tête, et ils ont vu le verre s'arrêter à une main de leur visage et glisser, comme de la pluie sur une vitre.
+?flag:temp_chasse :: Tu es sorti{|e}. Dehors, tu ne voyais rien, et eux non plus, et ça vous mettait à égalité. Tu les as trouvés au bruit, à la vibration, à l'odeur du sang sur leurs mandibules. Tu en as compté onze. Quand tu es rentré{|e} sous les boucliers, tu étais rouge des pieds à la tête, et tu brillais.
+?flag:temp_lu :: Tu frappais le sol de la hampe. Un coup, à gauche. Deux coups, à droite. Et à l'endroit où tu frappais, trente lances descendaient, et quelque chose crissait en dessous. Au bout d'une heure, ils n'attendaient même plus le coup. Ils regardaient tes yeux.
+?flag:temp_corps :: Tu as attendu sous deux hommes et un bouclier. Quelqu'un, tout près, a appelé l'étendard, longtemps, d'une voix de plus en plus faible. Il était couché sous toi, l'étendard. Tu l'avais plié. Tu es ressorti{|e} quand le silence est revenu, sans une égratignure, et tu l'as redressé vite.
+?flag:temp_course :: Vingt pas à découvert. On te dira plus tard que c'était impossible, et tu seras d'accord. Tu t'es jeté{|e} sous le palanquin renversé avec la moitié de ta peau en moins, tu as trouvé une main, et tu l'as serrée, et elle a serré la tienne.
+?flag:temp_releve :: Tu te lèves. La sangle tient. Tu traverses le camp plié{|e} en deux, et les hommes se poussent pour te laisser passer.
+?flag:temp_inconnu :: Il s'appelait Oric. Six filles, disait quelqu'un. Tu retiens le nombre. Puis tu te lèves.
+---
+Varro est étendu contre son palanquin brisé. On a posé un manteau sur ses jambes, et le manteau est trop plat.
+« Écartez-vous », dit-il aux autres. Il attend que leurs pas s'éloignent. Puis il cherche ta main.
+« Il n'y a pas de Cité », souffle-t-il. « Enfin. Je n'en sais rien. Personne ne l'a jamais vue. J'ai trouvé son nom dans une chanson. » Il tousse, et ce qui sort est rouge et brille. « Nous étions perdus. Deux mille hommes assis par terre. J'ai dit : sept jours. Et ils se sont levés. »
+Il sourit, avec des dents cassées.
+« Une légion qui marche est une légion vivante. Tu comprends ? Ce n'est pas un mensonge. C'est une direction. » Ses doigts remontent le long de la hampe, trouvent le tissu, le froissent. « Tant qu'il est debout, ils te suivront. Où, ça n'a pas tellement d'importance. »
+Sa main reste accrochée à l'étendard un moment après qu'il est mort.
+---
+Quand tu te relèves, ils sont tous là. Mille sept cents survivants, debout en cercle, muets, le visage en sang. Ils te regardent. Puis ils regardent le lieutenant Kassa, qui a perdu une oreille et qui n'a pas l'air de s'en être aperçu.
+Kassa est dur, juste, compétent. Il sait faire marcher une armée. Il ne sait pas pourquoi elle marche.
+« Le général vous a parlé », dit-il. « Qu'est-ce qu'il a dit ? »
+* audacieux | « Il a dit : sept jours. » Et lever l'étendard. -> r5_05_commande ; aff ambition+2 courage+1 ; compte commande+1 ; compte mensonge+1 ; flag commande_legion ; flag leg_prend
+* prudent | « Que tu saurais les mener. » Et te ranger derrière Kassa. -> r5_05_kassa ; aff loyaute+2 ; rel Kassa+15 allié "Le lieutenant de la Neuvième. Tu l'as soutenu."
+* compatissant | Leur dire la vérité. Toute la vérité. Et les laisser choisir. -> r5_05_vote ; aff compassion+1 loyaute+1 courage+1 ; flag leg_verite
+* cruel | Entraîner Kassa à l'écart, « pour lui répéter ça en privé », près d'un trou resté ouvert. -> r5_05_commande ; aff cruaute+3 ambition+2 ; compte meurtre+1 ; compte trahison+1 ; flag commande_legion ; flag leg_kassa_pousse ; flag sacrifie ; rel Kassa+0 mort "Tu l'as poussé dans un trou de scarabée, après la tempête."
 
 === r5_05_commande
 @lieu arm_desert
 @journal Le commandement | Tu commandes la Neuvième Légion.
-?flag:sacrifie & statut:Kassa=mort :: Kassa est tombé dans la tempête. Tu aurais pu l'aider. Personne ne l'a vu. Sauf le Sort.
-Tu lèves l'étendard au-dessus de la tempête, aussi haut que tes bras le permettent, et tu cries. Pas des ordres. Juste un cri. Et la Légion, qui allait se disperser, se resserre autour de ce cri comme autour d'un feu.
-La tempête passe. La Légion a perdu trois cents hommes. Elle t'appartient maintenant, corps et âme. C'est terrifiant. C'est enivrant.
-* audacieux | Continuer. -> r5_06 ; rel Legion+20 allié "La Neuvième Légion. Elle te suit."
+?flag:leg_kassa_pousse :: Il t'a suivi{|e} sans méfiance. C'était un homme qui obéissait au protocole. Au bord du trou, il s'est penché pour regarder, en bon officier qui inspecte un danger. Il n'a pas crié. Il a dit « ah », comme quelqu'un qui comprend enfin une chose simple. Tu es revenu{|e} seul{|e}. « Le lieutenant a glissé », as-tu dit. Personne n'a posé de question. Quelques-uns ont baissé les yeux.
+?flag:leg_kassa_pousse :: [[Le Sort a pris note de ton choix.]]
+?flag:leg_prend :: Sept jours. Tu l'as dit avec la voix douce. Tu t'en es rendu compte en le disant. Kassa t'a regardé{|e} longuement. Il savait. Il a porté son poing à sa poitrine quand même, et il est allé se mettre en rang.
+Tu lèves l'étendard. Ce n'est plus qu'une frange de tissu sur un bâton. Tu t'attends à ce que ça ne marche pas.
+Un homme se lève. Puis dix. Le bruit commence tout au fond et se rapproche : des poings sur du bronze, des lances sur le sol, mille sept cents fois. Ça te rentre dans les os. Ça te traverse. Pendant un instant, tu as mille sept cents cœurs.
+C'est la chose la plus enivrante qui te soit jamais arrivée. C'est aussi la plus effrayante, et tu n'arrives pas à séparer les deux.
+---
+Tu marches en tête. Tu décides des haltes, des tours de garde, de l'ordre des chariots. On vient te demander si l'on peut enterrer un frère, si l'on peut jeter les cuirasses, si les morts ont droit à leur ration d'hier. Tu réponds. À chaque fois, ils te croient.
+Le soir, sous la tente de Varro, tu ouvres sa carte. Le désert, et au milieu, un rond tracé à la main. Dans la marge, d'une écriture tremblée : « Pardon. »
+?dtag:commander :: Et plus ils te croient, plus tu te vides. {defaut}. Ton Aspect n'est plus qu'une lueur au fond de toi. Mille sept cents hommes te tiennent debout et te saignent.
+* audacieux | Rouler la carte, et la brûler. -> r5_05_outres ; aff ambition+1 courage+1 ; flag leg_carte_brulee ; rel Légion+20 allié "La Neuvième Légion. Elle te suit."
+* compatissant | Écrire dessous le nom des morts de la tempête. -> r5_05_outres ; aff compassion+2 ; flag leg_carte_noms ; rel Légion+25 allié "La Neuvième Légion. Elle te suit."
+* rusé | Étudier le rond. Varro était aveugle. Quelqu'un d'autre l'a tracé. -> r5_05_outres ; aff curiosite+2 ; flag leg_carte_rond ; rel Légion+20 allié "La Neuvième Légion. Elle te suit."
 
 === r5_05_kassa
 @lieu arm_desert
 @journal Kassa | Tu as laissé le commandement au lieutenant.
-Kassa prend le commandement sans un mot de remerciement. Il est froid, précis, impitoyable. Il fait marcher la Légion la nuit, s'il y avait une nuit, et la fait dormir à l'ombre des dunes pendant les heures les plus chaudes.
-Il t'appelle un soir sous sa tente. « Tu aurais pu prendre la Légion », dit-il. « Les hommes t'auraient suivi{|e}. Pourquoi tu ne l'as pas fait ? »
-* compatissant | « Parce que tu les ramèneras vivants mieux que moi. » -> r5_06 ; rel Kassa+15 allié "Il te respecte, à sa manière glacée." ; aff loyaute+1
-* rusé | « Parce qu'un étendard vaut mieux qu'une couronne. On ne le tue pas en premier. » -> r5_06 ; rel Kassa+10 allié "Il a ri, une seule fois." ; aff ruse+1
+Kassa accepte d'un signe de tête, comme on accepte une corvée. Il ne fait pas de discours. Il fait compter les morts, redistribuer les gourdes, jeter les cuirasses inutiles. En une heure, la Légion est en marche.
+Il est froid, précis, infatigable. Il fait dormir les hommes à l'ombre des dunes aux heures les plus blanches, il fait marcher les plus faibles au milieu. Il n'encourage personne. Il ne punit personne sans raison. Les hommes ne l'aiment pas. Ils vivent un peu plus longtemps grâce à lui.
+Mais tu remarques une chose. Quand il donne un ordre, ils se tournent d'abord vers l'étendard. Une fraction de seconde. Comme pour vérifier.
+Il l'a remarqué aussi.
+---
+À la halte, il te fait appeler. Il recoud lui-même ce qui lui reste d'oreille, devant un bouclier poli.
+« Tu aurais pu prendre la Légion », dit-il. « Ils t'auraient suivi{|e}. Tu le savais. Moi aussi. » L'aiguille entre et sort. « Je n'aime pas devoir quelque chose sans savoir pourquoi. Alors pourquoi ? »
+* compatissant | « Parce que tu en ramèneras plus que moi. » -> r5_05_outres ; aff loyaute+1 compassion+1 ; flag leg_kassa_vivants ; rel Kassa+15 allié "Il te respecte, à sa manière glacée."
+* rusé | « Parce qu'on tue d'abord celui qui porte la couronne. Après, celui qui porte le drapeau. » -> r5_05_outres ; aff ruse+1 survie+1 ; flag leg_kassa_couronne ; rel Kassa+10 allié "Il a ri, une seule fois."
+* audacieux | « Parce que Varro m'a dit qu'il n'y a pas de Cité, et que je ne sais pas quoi en faire. » -> r5_05_outres ; aff courage+1 loyaute+1 ; flag leg_kassa_sait ; rel Kassa+20 allié "Il sait pour la Cité. Il marche quand même."
 
 === r5_05_vote
 @lieu arm_desert
-@si statut:Veterans=allié / flag:legion_disciplinee :: flag commande_legion
-@journal Le vote | La Légion a choisi son chef.
-Tu proposes que la Légion vote. Kassa rit. Les vétérans aussi. Puis, devant ton sérieux, ils cessent de rire.
-On vote à main levée, au milieu du désert, sous un soleil qui ne se couche pas. Deux mille mains. Le résultat est serré.
-?statut:Veterans=allié / flag:legion_disciplinee :: La Légion te choisit. Pas Kassa. Toi. Kassa s'incline sans rancune apparente.
-?!statut:Veterans=allié & !flag:legion_disciplinee :: La Légion choisit Kassa, de peu. Il te nomme son second. C'est la première fois qu'un chef de la Neuvième nomme un second qu'il n'aime pas.
-* compatissant | Continuer. -> r5_06 ; flag vote_legion
+@si statut:Vétérans=allié / flag:legion_disciplinee / rel:Varro>=20 :: flag commande_legion
+@journal Le vote | La Légion a choisi son chef, en sachant tout.
+« Il a dit qu'il n'y a peut-être pas de Cité », réponds-tu.
+Tu parles fort. Tu dis tout : la chanson, les sept jours, la carte. Kassa fait un geste pour t'arrêter, et y renonce. Les mots s'en vont vers les derniers rangs, de bouche en bouche, et tu les vois arriver, comme on voit le vent arriver sur un champ.
+Quelqu'un s'assoit. Quelqu'un rit, d'un rire cassé. Un homme jette son bouclier. Tu penses : voilà, je les ai tués.
+« Alors on va où ? » demande une voix très jeune.
+« Je ne sais pas », dis-tu. « Mais je préfère qu'on y aille ensemble, et que vous choisissiez derrière qui. »
+Une armée ne vote pas. Ça n'existe pas. Ils se regardent, gênés comme des paysans dans un palais. Puis un vieux soldat plante sa lance dans le verre, devant toi. Un autre plante la sienne devant Kassa.
+---
+Ça dure une heure. Une forêt de lances pousse de chaque côté. Celui qui avait jeté son bouclier est revenu le chercher.
+?flag:commande_legion :: On compte. La tienne est la plus grande, de peu. Kassa regarde les deux forêts, puis il arrache sa propre lance du sol et vient la planter dans la tienne. « Que ce soit net », dit-il.
+?!flag:commande_legion :: On compte. Kassa l'emporte, de peu. Il regarde les deux forêts, longtemps. « L'étendard sera mon second », dit-il. « La Neuvième n'a jamais eu de second que je n'aime pas. Ça nous changera. »
+Et la Légion se remet en marche. Vers rien, peut-être. Mais ils ne marchent plus comme avant. Ils marchent la tête un peu plus haute, comme des gens qui y vont exprès.
+* compatissant | Marcher au milieu d'eux, et non devant. -> r5_05_outres ; aff loyaute+2 ; flag vote_legion ; flag leg_vote_milieu ; rel Kassa+10 allié "Le lieutenant de la Neuvième. Il a compté les lances avec toi." ; rel Légion+20 allié "La Neuvième Légion. Elle t'a entendu{|e} dire la vérité."
+* audacieux | Entonner la chanson où Varro avait trouvé le nom de la Cité. -> r5_05_outres ; aff courage+2 ; flag vote_legion ; flag leg_vote_chanson ; rel Kassa+10 allié "Le lieutenant de la Neuvième. Il a compté les lances avec toi." ; rel Légion+20 allié "La Neuvième Légion. Elle t'a entendu{|e} dire la vérité." ; bloque dtag:voix :: {defaut} : ta voix se perdrait avant le deuxième rang.
+
+# ---------------------------------------------------------------------
+# 3. LES OUTRES
+# ---------------------------------------------------------------------
+
+=== r5_05_outres
+@lieu arm_camp
+@combat
+@journal Les outres | Il y a de l'eau pour la moitié des hommes.
+?flag:leg_carte_brulee :: La carte a brûlé d'un coup, sans fumée. Maintenant, il n'y a plus que toi qui saches. C'est plus simple. C'est plus lourd.
+?flag:leg_carte_noms :: Trois cents noms, dictés par ceux qui les avaient connus. À la fin, il n'y avait plus de place sur la carte, et le rond, au milieu, était entouré d'une foule.
+?flag:leg_carte_rond :: Le trait est sûr, régulier. Quelqu'un qui voyait. En penchant le parchemin, tu as trouvé d'autres mots, grattés : « Septième Légion ». Ce n'est pas la première armée à qui l'on donne cette carte.
+?flag:leg_kassa_vivants :: L'aiguille s'est arrêtée. « C'est une bonne raison », a dit Kassa. Il n'a rien ajouté. Le lendemain, il t'a rendu ton salut une seconde avant que tu le fasses.
+?flag:leg_kassa_couronne :: Kassa a ri. Un seul éclat, sec, qui a l'air de lui avoir fait mal. « Donc, après moi, c'est toi », a-t-il dit. « Reste près de moi. Ça leur fera deux cibles. »
+?flag:leg_kassa_sait :: Kassa a fini son point avant de répondre. « Je l'ai su au dixième jour », a-t-il dit. « Il y a un soldat, dans la Légion, qui n'y croit plus depuis le début. C'est moi. Et je marche. » Il a coupé le fil avec ses dents. « Vous voyez que c'est possible. »
+?flag:leg_vote_milieu :: On t'a fait une place dans le rang, entre deux inconnus. Au bout d'un moment, l'un d'eux a posé la main sur ton épaule, comme font les aveugles. Il voyait très bien.
+?flag:leg_vote_chanson :: C'est une chanson idiote, en fait, avec une fille, un âne et des toits de cuivre. Ils la connaissaient tous. Au refrain, mille sept cents voix sans salive ont braillé l'âne, et des hommes ont pleuré de rire.
+Deux étapes plus loin, l'intendant des vivres arrive en se tordant les mains.
+---
+La tempête a crevé les outres. On vient de faire le compte. Il y a de l'eau pour huit cents hommes, si l'on veut tenir jusqu'à la prochaine étape. Vous êtes mille sept cents.
+Il l'a dit tout bas. Autour de vous, ça s'est su quand même. Personne ne proteste. Ils se sont assis par petits groupes, et ils attendent, avec une discipline affreuse, qu'on leur dise lesquels.
+?!flag:commande_legion :: Kassa se tourne vers toi. Son visage est gris. « Je sais faire beaucoup de choses », dit-il. « Pas celle-là. C'est l'étendard qu'ils écouteront. »
+?flag:commande_legion & !statut:Kassa=mort :: Kassa se tient à ta droite, raide. « Vos ordres », dit-il. Et, plus bas : « Quels qu'ils soient, je les ferai appliquer. Vous n'aurez pas à regarder. »
+Les blessés de la tempête sont couchés à l'ombre des chariots. Ils sont trois cents. Certains ne passeront pas la journée. D'autres, si. L'un d'eux joue aux osselets avec Tavi, le plus jeune de la Légion, quinze ans et un casque trop grand.
+Sous le verre, les sillons tournent autour du camp. Eux aussi, ils ont senti l'eau.
+* prudent | Tirer au sort. Un osselet blanc, un osselet noir. Toi comme les autres. -> r5_05_outres_sort ; aff loyaute+2 ; flag outres_sort
+* cruel | Laisser les blessés. Trois cents bouches de moins, tout de suite. -> r5_05_outres_blesses ; aff cruaute+3 survie+1 ; compte cruaute+1 ; flag outres_blesses ; flag sacrifie
+* compatissant | Partager en parts égales. La moitié de ce qu'il faut, pour chacun. Et marcher. -> r5_05_outres_egal ; aff compassion+3 ; flag outres_egal
+* audacieux | Prendre vingt volontaires, et chasser ce qui nage là-dessous. Son sang est clair comme de l'eau. -> r5_05_outres_chasse ; aff courage+2 ; compte affront+1 ; flag outres_chasse ; test aff:courage>=43 / flag:temp_chasse / flag:veterans_fideles & aff:courage>=36 sinon r5_05_outres_chasse_ratee ; bloque blessure:flanc_verre :: Avec ce flanc, tu ne pourrais même pas t'accroupir pour viser.
+* rusé | Chercher l'eau sous le verre avec {capa}. -> r5_05_outres_chasse ; aff curiosite+2 ; si famille:perception / famille:element ; flag outres_capa
+* compatissant | Donner de ta propre force, avec {capa}, à ceux qui tomberont. -> r5_05_outres_egal ; aff compassion+2 loyaute+1 ; si famille:soin / famille:mort ; flag outres_soin
+* rusé | Renvoyer un détachement à la source de l'est. Tu as gardé l'encoche. -> r5_05_outres_chasse ; aff ruse+2 ; si flag:source_trouvee ; flag outres_source
+
+=== r5_05_outres_sort
+@lieu arm_camp
+@journal Les osselets | Tu as laissé le hasard choisir.
+On met les osselets dans un casque. Blanc, tu bois. Noir, tu ne bois pas. On n'explique rien de plus.
+Le casque passe. Ça fait un petit bruit, à chaque main. Les hommes regardent leur osselet, hochent la tête, et vont se ranger à gauche ou à droite. Il y a des frères qui se séparent. Pell est blanc, Pellan est noir. Ils échangent, l'un des deux échange, tout le monde le voit, et personne ne dit rien.
+Le casque arrive à toi. Tu plonges la main. Tu refermes les doigts sur le plus petit.
+Noir.
+---
+Il y a un murmure. L'intendant ouvre la bouche. Tu vas te ranger à droite, avec les autres.
+C'est peut-être ce qui les sauve. Pas tous. Trois cents hommes, ce jour-là et le suivant, s'assoient sans prévenir et ne se relèvent pas. Mais du côté gauche, on commence à voir des choses. Une gourde qui passe de main en main, dans le dos. Un blanc qui trébuche contre un noir, et qui repart la bouche sèche. À l'étape d'après, il n'y a plus de gauche ni de droite.
+Tu as bu une gorgée. Tu n'as jamais su de qui.
+* compatissant | Garder l'osselet noir. -> ~armee*3>r5_06 ; aff compassion+1 loyaute+1 ; souvenir Osselet Noir :: Un petit os peint en noir. Quand tu dois choisir entre toi et les autres, il est froid ou il est chaud.
++ Il est dans ta ceinture. Aux haltes, tu le fais rouler entre tes doigts. D'autres font pareil avec le leur. C'est devenu une sorte de salut.
+* prudent | Rendre l'osselet, et ne jamais recommencer. -> ~armee*3>r5_06 ; aff survie+1 ; flag leg_plus_jamais
++ « Plus jamais », dis-tu à l'intendant. Il enterre le casque et tout ce qu'il contient. Il le fait à genoux, avec ses mains, assez profond pour que personne ne retombe dessus.
+
+=== r5_05_outres_blesses
+@lieu arm_camp
+@journal Ceux qu'on laisse | Tu as laissé les blessés derrière.
+« Les blessés restent », dis-tu.
+Il n'y a pas de cri. Tu aurais préféré. L'ordre descend les rangs, et l'on se met à défaire les toiles, à charger les chariots, en faisant très attention à ne pas regarder du côté de l'ombre.
+Eux, ils ont compris avant tout le monde. Un vieux sergent sans jambe demande qu'on lui laisse son glaive. On le lui laisse. Un autre réclame qu'on écrive à sa femme, et trois hommes promettent, et aucun ne sait écrire. Celui qui jouait aux osselets avec Tavi ramasse ses pièces, les compte, et les lui met dans la main.
+« Garde-les », dit-il. « Je triche, de toute façon. »
+---
+La Légion s'en va. Elle marche vite. Personne ne se retourne.
+Au bout d'une heure, sous vos pieds, tous les sillons font demi-tour en même temps. Ils passent sous la colonne, les uns après les autres, sans s'arrêter, dans l'autre direction. Vers le camp. Vers l'ombre des chariots.
+On n'entend rien. C'est trop loin. Mais Tavi s'est arrêté, les osselets serrés dans le poing, et il te regarde comme on regarde quelqu'un pour la première fois.
+[[Le Sort a pris note de ton choix.]]
+* cruel | Lui dire de rentrer dans le rang. -> ~armee*3>r5_06 ; aff cruaute+1 ambition+1 ; rel Tavi-20 rival "Il a vu ce que tu as fait des blessés."
++ Il rentre dans le rang. Il boit sa ration comme les autres. Tout le monde a de l'eau, maintenant. Personne ne chante plus.
+* prudent | Marcher, et compter tes pas, et ne penser qu'aux pas. -> ~armee*3>r5_06 ; aff survie+2 ; flag leg_compte_pas
++ Huit mille quatre cents pas jusqu'à la halte. L'eau suffit. Le calcul était juste. Le soir, sous ta toile, tu t'aperçois que tu comptes encore.
+
+=== r5_05_outres_egal
+@lieu arm_desert
+@journal À parts égales | Tout le monde a eu soif ensemble.
+?flag:outres_egal :: « Une demi-ration », dis-tu. « Tous. Les blessés d'abord. »
+?flag:outres_egal :: L'intendant te regarde comme si tu avais perdu l'esprit. Ce n'est pas assez pour vivre, et il te l'explique, avec des chiffres. Tu dis que tu sais. Tu dis que tu ne choisiras pas. C'est peut-être du courage. C'est peut-être le contraire.
+?flag:outres_soin :: Tu passes de rang en rang, la main ouverte. Tu poses la paume sur un front, sur une nuque, et tu laisses ton Aspect couler, un peu, juste ce qu'il faut pour qu'un homme se relève. Puis le suivant. Au centième, tu trembles. Au trois centième, Gallus te porte. Au cinq centième, tu ne te souviens plus de rien.
+Vous marchez. Il n'y a plus de haltes, parce que ceux qui s'assoient ne se relèvent plus. On attache les brancards aux chariots, on attache les hommes aux brancards. On se passe des cailloux pour les sucer. Au deuxième jour, plus personne n'a de salive, et la Légion entière respire comme un seul grand animal malade.
+---
+Il en tombe. Ici ou là, sans bruit, un genou, puis l'autre. À chaque fois, deux mains les attrapent. Souvent, ça ne sert à rien, et on porte un mort pendant une lieue sans le savoir.
+Mais personne n'est resté derrière. Pas un. À la fin de l'étape, au creux d'une dune, il y a une flaque de condensation, au fond d'un cratère, de quoi mouiller mille lèvres. Et mille cinq cents hommes se mettent en file, et le premier de la file est un blessé, et personne n'a eu besoin de le demander.
+?flag:outres_soin :: Tu te réveilles sur un chariot, l'étendard couché en travers du corps, comme une couverture. On t'a mis de l'eau dans la bouche. Quelqu'un avait fait le tour des rangs, une gorgée chacun.
+* compatissant | Boire en dernier. -> ~armee*3>r5_06 ; aff compassion+1 loyaute+1 ; flag leg_ensemble
++ Quand vient ton tour, il ne reste que du sable humide. Tavi te tend une gourde. « On a triché », dit-il. « Toute la file. Désolé. »
+* audacieux | Lever l'étendard, et repartir avant qu'ils aient le temps d'avoir peur. -> ~armee*3>r5_06 ; aff courage+1 ambition+1 ; flag leg_ensemble
++ Ils grognent. Ils t'insultent. Ils se lèvent. « Tu veux notre mort », dit quelqu'un. « Non », réponds-tu. « C'est pour ça. » Au bout d'une lieue, ils se remettent à parler de chiens et de toits de cuivre.
+
+=== r5_05_outres_chasse
+@lieu arm_desert
+@journal La chasse à l'eau | Tu as rapporté de quoi boire.
+?flag:outres_chasse :: Vingt volontaires. Il s'en présente deux cents. Vous prenez une outre crevée, vous la videz goutte à goutte sur le verre, et vous attendez, couchés, l'oreille au sol.
+?flag:outres_chasse :: Il arrive. Une bosse lisse court sous la surface, droit sur l'humidité. « Maintenant ! » Vingt lances descendent. Le verre explose, et la bête en jaillit, longue comme deux chariots, transparente, magnifique, et vous vous accrochez à elle comme des fourmis à un poisson. Elle met longtemps à mourir. Elle en écrase quatre. Son sang est clair, froid, légèrement salé, et il y en a des tonneaux.
+?flag:outres_capa :: Tu fermes les yeux. Ton Aspect descend sous le verre, dans le noir, à travers des couches de sable vitrifié et d'os. Il y a des sillons, des nids, des choses endormies. Et très loin, à droite, un froid. Un tout petit froid, gros comme une chambre.
+?flag:outres_capa :: « Là », dis-tu. On creuse. À la nuit qui ne vient pas, on touche une poche d'eau noire, vieille comme le monde, avec un poisson aveugle dedans. Tavi demande qu'on ne mange pas le poisson. On remet le poisson.
+?flag:outres_source :: L'encoche est toujours là, sous ton pouce. Gallus part avec cent hommes et tous les chariots vides. On attend. On les croit perdus. Et puis une ligne de points noirs apparaît sur la crête, penchée, lente, écrasée sous le poids. Ils ont marché deux jours et deux nuits sans s'arrêter. Trois d'entre eux sont morts en arrivant. Ils n'avaient pas touché aux outres.
+---
+On boit. On boit à s'en faire mal au ventre. Des hommes s'en versent sur la tête, d'autres pleurent sur ce gaspillage. Un blessé, qu'on avait déjà couvert d'un manteau, demande d'une voix pâteuse si c'est fini, ce bruit.
+Il en reste assez pour tous. Tu refais le compte, parce que tu n'y crois pas. Il en reste assez pour tous.
+* audacieux | Boire à la santé de la Neuvième. -> ~armee*3>r5_06 ; aff courage+1 loyaute+1 ; flag leg_abreuvee
++ « À la Neuvième ! » Mille sept cents gobelets se lèvent. Kassa, ou celui qui tient sa place, trempe ses lèvres et trouve que ça manque de vin. On raconte que c'est la première plaisanterie de la campagne.
+* prudent | Faire remplir chaque outre jusqu'au goulot, et poster des gardes. -> ~armee*3>r5_06 ; aff survie+2 ; flag leg_abreuvee
++ On remplit, on noue, on compte. Les gardes se relaient toutes les heures. Tu fais une ronde de plus que nécessaire, seulement pour entendre le clapotis.
+
+=== r5_05_outres_chasse_ratee
+@lieu arm_desert
+@effets blessure epaule_mandibule Épaule broyée :: Une mandibule s'est refermée sur ton épaule droite. L'os est en morceaux sous le bandage. Tu portes l'étendard de l'autre bras.
+@journal La mauvaise prise | La chasse a mal tourné.
+Vingt volontaires, couchés dans la lumière, l'oreille contre le verre. Une outre crevée qui goutte. Vous attendez une bosse. Il en vient trois.
+La première vous dépasse et se retourne. La deuxième sort sous les lances, et les lances étaient trop près. Ça dure à peine plus longtemps que de le raconter. Tu te souviens d'avoir frappé. Tu te souviens d'un poids énorme sur l'épaule, et d'un bruit de branche, et d'avoir compris que la branche, c'était toi.
+C'est un gosse qui t'a sorti{|e} de là. Tavi, qui n'était pas volontaire, qui n'aurait pas dû être là, qui a couru avec un seau et l'a vidé dans l'autre sens. Les bêtes ont suivi le seau.
+---
+Vous revenez à six. Vous n'avez rien rapporté. Pendant que tu délirais, il a bien fallu décider, et la moitié de la Légion n'a pas eu d'eau. Personne n'est venu te dire laquelle. On t'a seulement fait remarquer, gentiment, que tu devrais boire ta part.
+Le lendemain, il manque trois cents hommes au rassemblement. On ne fait pas l'appel jusqu'au bout.
+* prudent | Boire ta part. -> ~armee*3>r5_06 ; aff survie+2 ; flag leg_chasse_ratee ; rel Tavi+10 allié "Il t'a sorti{|e} des mandibules avec un seau."
++ Tu bois. Elle a le goût de quelqu'un d'autre. Tu apprends à porter l'étendard du bras gauche, calé contre la hanche.
+* compatissant | La donner à Tavi. -> ~armee*3>r5_06 ; aff compassion+2 ; flag leg_chasse_ratee ; rel Tavi+20 allié "Il t'a sorti{|e} des mandibules avec un seau. Tu lui as donné ton eau."
++ Il en boit la moitié et prétend qu'il n'a plus soif. Vous vous disputez pour une demi-gorgée d'eau tiède, à voix basse, comme des vieux époux, et finalement c'est un mulet qui en profite.
+
+# ---------------------------------------------------------------------
+# 4. L'OASIS
+# ---------------------------------------------------------------------
 
 === r5_06
 @lieu arm_oasis
 @effets decouvre arm_oasis
 @journal L'oasis | Une oasis impossible au milieu du verre.
-Le neuvième jour, la Légion aperçoit une oasis. Des palmiers verts, un lac bleu, de l'ombre. Les soldats pleurent de joie. Certains courent déjà.
-?flag:eclaireur_desert :: Tu reconnais les sillons dans le verre autour du lac. Ce n'est pas une oasis. C'est un appât.
-?flag:source_trouvee :: L'eau de ta source était amère et rose. Celle-ci est trop bleue. Trop parfaite. Ça ne te plaît pas.
-* prudent | Interdire à la Légion de boire. Contourner l'oasis. -> r5_07_contourne ; aff survie+2 loyaute+1 ; test flag:commande_legion / rel:Kassa>=10 / statut:Veterans=allié sinon r5_07_piege
-* rusé | Envoyer un seul soldat volontaire goûter l'eau. -> r5_07_piege ; aff ruse+1 cruaute+1 ; flag test_oasis
-* audacieux | Aller voir toi-même au bord du lac, seul{|e}. -> r5_07_eclaireur ; aff courage+2 curiosite+1
-* cruel | Laisser les malades et les blessés boire en premier. S'il y a un piège, ils le déclencheront. -> r5_07_piege ; aff cruaute+3 survie+1 ; flag sacrifie ; flag malades_sacrifies
+C'est Tavi qui la voit le premier. Il ne crie pas. Il tire ta manche, tout doucement, comme si le bruit pouvait la faire s'envoler.
+Au creux de deux dunes, il y a du vert.
+Des palmiers. De l'herbe, une vraie, haute, qui se couche dans le vent. Et au milieu, un lac. Bleu comme sur les images. Des oiseaux blancs marchent au bord, sur leurs pattes trop longues. Jusqu'ici, à trois cents pas, tu sens l'odeur : la terre mouillée, la menthe, quelque chose de sucré qui pourrit gentiment à l'ombre.
+La Légion s'est arrêtée. On entend mille cinq cents respirations.
+Un homme commence à rire. Un autre se débarrasse de son bouclier, puis de son casque, puis de ses sandales. Quelqu'un dit : « La Cité. C'est la Cité, on y est. » Ce n'est pas la Cité. Ça n'a aucune importance.
+---
+?flag:eclaireur_desert :: Tu regardes le verre, autour. Les sillons. Il y en a partout, des dizaines, larges, lisses. Ils vont tous vers le lac. Aucun n'en revient.
+?flag:source_trouvee :: Ta source, à l'est, était rose, amère, et il fallait la mériter. Celle-ci est trop bleue. Elle n'a pas un reflet de travers.
+?flag:leg_carte_rond :: Un rond, au milieu du désert, tracé d'une main sûre. Le lac est rond. Parfaitement rond.
+?dtag:faim :: Ton Défaut hurle. Il y a des fruits, là-bas, lourds, fendus, et tu as fait six pas vers eux avant de t'en apercevoir. {defaut}.
+Les oiseaux n'ont pas bougé. Ça fait un moment. Ils marchent toujours au bord, d'un pas égal, et tu t'aperçois que c'est toujours les mêmes six pas.
+Autour de toi, le premier rang se met à avancer. Personne n'a donné d'ordre. Dans dix secondes, ils vont courir, et plus rien au monde ne les arrêtera.
+* prudent | Te mettre en travers, l'étendard baissé comme une barrière. Personne ne boit. -> r5_07_contourne ; aff survie+2 loyaute+1 ; compte commande+1 ; flag oasis_barre ; test flag:commande_legion / rel:Kassa>=20 / statut:Vétérans=allié / flag:leg_ensemble sinon r5_07_piege
+* rusé | Demander un volontaire pour goûter l'eau. Un seul. -> r5_07_piege ; aff ruse+1 cruaute+1 ; flag test_oasis
+* audacieux | Y aller seul{|e}, d'abord. Et leur ordonner d'attendre. -> r5_07_eclaireur ; aff courage+2 curiosite+1 ; flag oasis_seul ; bloque dtag:seul :: {defaut} : à dix pas des autres, tes jambes ne te porteraient déjà plus.
+* cruel | Laisser courir ceux qui courent. S'il y a un piège, ils le déclencheront. -> r5_07_piege ; aff cruaute+3 survie+1 ; flag sacrifie ; flag oasis_laisse_courir
+* prudent | Regarder l'oasis à travers {capa}, et leur montrer ce que tu vois. -> r5_07_contourne ; aff curiosite+2 ; si famille:perception / famille:esprit / famille:ombre ; flag oasis_vue
 
 === r5_07_contourne
 @lieu arm_desert
+@effets flag legion_intacte
 @journal Le contournement | La Légion a contourné l'oasis.
-Ta voix porte. On t'obéit. La Légion contourne l'oasis à bonne distance, les yeux brûlés de désir, les lèvres en sang.
-Au moment où le dernier rang dépasse le lac, l'oasis se referme. Le lac se creuse, les palmiers se recroquevillent comme des doigts, et une gueule de verre gigantesque se referme sur le vide, à l'endroit exact où la Légion se serait trouvée.
-Les soldats te regardent. Dans leurs yeux, il n'y a plus de doute.
-* prudent | Continuer. -> r5_08 ; flag legion_intacte
+?flag:oasis_barre :: « HALTE ! »
+?flag:oasis_barre :: Tu ne savais pas que tu avais cette voix. Tu tiens la hampe à l'horizontale, des deux mains, et le premier rang s'y heurte, poitrine contre bois. Ils poussent. Tes talons creusent le verre. Tu vois leurs yeux, à un souffle des tiens, et ce ne sont plus des yeux de soldats. « Six pas », dis-tu. « Regardez les oiseaux. Comptez leurs pas. »
+?flag:oasis_vue :: Ton Aspect se pose sur l'oasis, et l'image se décolle, comme une affiche mouillée. Tu la tiens par le bord. Tu tires. Et tu montres aux autres ce qu'il y a dessous : pas d'herbe. Des cils. Pas de lac. Quelque chose de rond, d'humide, qui les regarde venir.
+Le silence tombe d'un coup.
+Quelqu'un compte à mi-voix. Un, deux, trois, quatre, cinq, six. Demi-tour. Un, deux, trois.
+La Légion passe à distance, en rang, les mâchoires serrées. Des hommes pleurent, les yeux grands ouverts, le visage tourné vers tout ce bleu. Un garçon s'est attaché le poignet à celui de son voisin.
+---
+Quand le dernier chariot a dépassé la crête, l'oasis renonce.
+Les palmiers se recourbent, tous ensemble, comme les doigts d'une main. Le lac se creuse. Les deux dunes se soulèvent et se rabattent l'une sur l'autre, avec un claquement qui vous jette à terre, et là où il y avait de la menthe et des oiseaux, il n'y a plus qu'une couture dans le verre, qui se lisse, et disparaît.
+Elle aurait pu en prendre mille d'un coup.
+Personne ne parle. Puis un soldat, que tu ne connais pas, sort du rang. Il vient jusqu'à toi. Il touche la hampe de l'étendard, du bout des doigts, et il retourne à sa place. Un autre fait de même. Puis un autre. Ils passent tous.
+* prudent | Reprendre la marche, sans te retourner. -> r5_07_veille ; aff survie+1 loyaute+1 ; flag oasis_marche
+* rusé | Noter dans quelle direction les sillons sont repartis. -> r5_07_veille ; aff curiosite+2 ; flag coeur_reine ; flag oasis_sillons
 
 === r5_07_piege
 @lieu arm_oasis
+@effets flag pertes_oasis
+@si flag:test_oasis :: flag tavi_oasis ; rel Tavi+0 mort "Il a goûté l'eau de l'oasis. Il avait quinze ans."
 @journal Le piège | L'oasis était une gueule.
-?flag:malades_sacrifies :: Les malades et les blessés boivent les premiers. L'oasis les avale d'un coup, avec le lac, les palmiers et une partie du sable. Deux cents hommes. La Légion recule, horrifiée, et marche en silence. Personne ne te regarde.
-?flag:test_oasis :: Le volontaire s'appelle Tavi. Il a quinze ans. Il s'avance vers le lac en souriant. L'oasis se referme sur lui avant qu'il ait le temps de comprendre.
-?!flag:malades_sacrifies & !flag:test_oasis :: Personne ne t'écoute. Une centaine de soldats courent vers le lac. L'oasis se referme sur eux comme une mâchoire. Les autres reculent juste à temps.
+?flag:test_oasis :: « Un volontaire », dis-tu. Trois cents mains se lèvent. C'est à qui se poussera devant. Et de la mêlée sort une silhouette trop petite pour son armure.
+?flag:test_oasis :: « Moi », dit Tavi. « S'il te plaît. J'ai jamais été volontaire pour rien. »
+?flag:test_oasis :: Tu pourrais dire non. Tu as toute une seconde pour ça. Il y va en courant à moitié, il se retourne, il fait un signe de la main. Il s'agenouille au bord. Il boit. Il lève la tête, l'eau dégouline de son menton, il a le plus grand sourire que tu aies vu dans ce désert. « Elle est froi... »
+?flag:oasis_laisse_courir :: Tu t'écartes. Tu ne dis rien. Ils passent de chaque côté de toi comme une rivière autour d'une pierre, ils jettent leurs armes, ils rient, ils se bousculent. Des blessés rampent. Un homme en porte un autre sur son dos. Tu comptes jusqu'à trois cents. Tu retiens les autres d'un geste, et ils te regardent, et ils ne comprennent pas pourquoi ton geste vient si tard.
+?flag:oasis_barre :: « HALTE ! » cries-tu. Ta voix se casse au milieu. Le premier rang te bouscule sans même te voir. On ne t'en veut pas. On ne t'a pas entendu{|e}, c'est tout. Tu es un piquet sur leur route. L'étendard tombe et on lui marche dessus.
+?flag:oasis_oeil_rate :: L'œil se ferme sur la hampe et te recrache comme un noyau. Tu roules dans l'herbe, et ce n'est plus de l'herbe. Derrière toi, la Légion a vu l'étendard disparaître. Elle n'a pas attendu. Elle a couru à ton secours.
+Les palmiers se referment.
+---
+Ce n'est pas un bruit de mâchoire. C'est un bruit de porte, une très grande porte, bien huilée. Les deux dunes se rejoignent. Il n'y a plus de lac, plus d'ombre, plus d'oiseaux. Il y a une couture dans le verre, et une sandale, posée dessus.
+?flag:test_oasis :: Et la main de Tavi, qui faisait signe. Seulement la main. La Légion la regarde. Puis elle te regarde.
+Quelqu'un crie un nom, en grattant le sol avec ses ongles. On met longtemps à l'emmener.
+Le soir de ce jour sans soir, on fait l'appel. Il y a des trous dans la liste, et à chaque trou, l'homme qui lit s'arrête, attend une seconde, et passe au suivant. Il s'arrête souvent.
 [[Le Sort a pris note.]]
-* prudent | Continuer. -> r5_08 ; flag pertes_oasis
+* prudent | Écouter l'appel jusqu'au dernier nom. -> r5_07_veille ; aff loyaute+1 survie+1 ; flag oasis_appel
+* cruel | Donner l'ordre de repartir avant la fin de la liste. -> r5_07_veille ; aff cruaute+2 ; flag oasis_coupe_appel
 
 === r5_07_eclaireur
 @lieu arm_oasis
 @journal Le cœur du mirage | Tu as découvert la nature de l'oasis.
-Tu t'approches seul{|e}. Plus tu approches, plus le lac est beau. Tu t'arrêtes au bord, et tu regardes dans l'eau.
-Ce n'est pas de l'eau. C'est un œil. Un œil immense, qui te regarde depuis le fond du désert. Et derrière l'œil, tu sens une présence, très loin, au cœur de la Cité Promise : une reine, endormie dans le verre, qui rêve cette oasis pour nourrir ses enfants.
+« Personne ne bouge », dis-tu. « Si je bois et que je suis encore là dans cinq minutes, vous viendrez. »
+Tu descends seul{|e}. L'herbe t'arrive aux genoux. Elle est tiède. Elle te caresse au passage, brin après brin, d'une façon un peu trop attentive. Les oiseaux continuent leurs six pas. De près, ils n'ont pas de bec. On a dû oublier.
+Tu t'arrêtes au bord, et tu regardes ton reflet. Il a l'air plus reposé que toi. Il te sourit.
+Tu regardes mieux. Ton reflet est entouré d'un cercle doré, finement strié. Puis d'un cercle blanc. Puis de petites veines rouges.
+Ce n'est pas un lac. C'est un œil.
+---
+Il est grand comme une place de village. Il te fixe, sans méchanceté, avec une curiosité douce et humide. Et derrière lui, le long d'un fil qui s'enfonce sous le désert, tu sens quelqu'un d'autre. Très loin. Dans une ville vide, sous une place, au fond du verre. Quelqu'un qui dort et qui rêve d'herbe, de menthe et d'oiseaux dont elle ne se rappelle plus le bec, parce qu'elle a des enfants à nourrir et qu'il ne passe pas grand monde.
+Elle bat. Lentement. Comme un cœur, parce que c'en est un.
 [[Tu as découvert un secret.]]
-Tu recules lentement. L'œil ne cligne pas.
-* audacieux | Planter l'étendard dans l'œil. -> r5_08 ; aff courage+2 ; test aff:courage>=14 / aff:curiosite>=14 sinon r5_07_piege ; flag oeil_creve ; flag secret_cauchemar2
-* rusé | Mémoriser la direction de la présence et ramener la Légion en arrière. -> r5_08 ; aff curiosite+2 ; flag coeur_reine ; flag secret_cauchemar2 ; flag legion_intacte
+Une ride traverse le lac. L'œil vient de comprendre que tu l'as vu.
+Tu as trois cents pas à refaire, et la moitié des hommes ont déjà les mains sur les boucles de leur armure.
+* audacieux | Planter l'étendard dans l'œil, de tout ton poids. -> r5_07_veille ; aff courage+2 ; compte affront+1 ; flag oasis_oeil_rate ; test aff:courage>=42 / aff:curiosite>=37 sinon r5_07_piege ; flag !oasis_oeil_rate ; flag oeil_creve ; flag secret_cauchemar2 ; flag legion_intacte
+* rusé | Reculer très lentement, en suivant du pied la direction du fil. -> r5_07_veille ; aff curiosite+2 ; flag coeur_reine ; flag oasis_recule ; flag secret_cauchemar2 ; flag legion_intacte
+* compatissant | Dire tout bas : « Je sais que tu as des enfants. Moi aussi. » Et t'en aller. -> r5_07_veille ; aff compassion+3 ; flag coeur_reine ; flag oasis_parle ; flag secret_cauchemar2 ; flag legion_intacte
+
+=== r5_07_veille
+@lieu arm_desert
+@journal La dernière halte | Des tours de verre, à l'horizon.
+?flag:oasis_marche :: Vous avez marché longtemps après l'oasis, sans halte, d'un pas que rien n'obligeait à être aussi rapide.
+?flag:oasis_sillons :: Les sillons repartaient tous vers le même point, plein ouest, comme des rayons vers un moyeu. Tu as fait changer la Légion de cap, d'un quart. Personne n'a demandé pourquoi.
+?flag:oasis_appel :: L'appel a duré une heure. Tu es resté{|e} debout, au garde-à-vous, l'étendard à la main. À chaque silence, tu as serré la hampe. Ta paume est à vif.
+?flag:oasis_coupe_appel :: « Ça suffit », as-tu dit à la lettre M. L'homme qui lisait a replié sa liste. Depuis, il y a un vide derrière toi, de trois ou quatre pas, que personne ne vient remplir.
+?flag:oeil_creve :: Tu as sauté dans le lac, les deux mains sur la hampe, et tu as senti le bois entrer, et entrer, et entrer. Le désert a hurlé. Tout le désert, d'un horizon à l'autre. Quand on t'a tiré{|e} hors de la flaque, l'oasis n'était plus qu'un trou gris, et loin à l'ouest, quelque chose s'était réveillé en pleurant.
+?flag:oasis_recule :: Un pas en arrière, puis un autre. L'œil t'a suivi{|e}. Tu as remonté la pente à reculons, tu as levé la main, et la Légion a fait demi-tour, et derrière toi, l'oasis a attendu longtemps, très patiente, avant de se refermer sur rien. Le fil allait vers l'ouest. Tu le sentirais les yeux fermés.
+?flag:oasis_parle :: L'œil a cligné. Une seule fois. Une grande vague tiède est venue mourir contre tes sandales, comme on pose la main sur un bras. Les palmiers ne se sont pas refermés. Tu es remonté{|e}, et la Légion est passée au bord, sans boire, et rien n'a bougé. Tu n'as pas su l'expliquer aux autres. Le fil allait vers l'ouest.
+Le douzième jour, la corne sonne la halte, et Kassa, ou l'officier qui marche à sa place, ne donne pas l'ordre de tendre les toiles. Il montre l'horizon.
+Des tours.
+---
+Elles sont rouges, minces, tordues comme des bougies. Il y a des dômes. Des arches. Des escaliers qui montent dans le vide. Au sommet, sous le soleil planté, des toits brillent comme du cuivre.
+Mille cinq cents hommes regardent, et personne ne court. Vous avez appris.
+« Y avait une chanson », dit un vieux, très bas.
+On s'installe à une lieue. Demain, il faudra y entrer. Même d'ici, tu sens que la ville est vide, et qu'elle n'est pas inhabitée.
+?(rel:Nephis>=30 / flag:faction_nephis) & !flag:fin_traitre :: Nephis vient s'asseoir contre la roue de ton chariot. Elle a perdu la moitié de sa cohorte. Elle les nomme, un par un, sans commentaire. Puis elle dit : « Quand ce sera le moment, regarde ma lame. J'ouvrirai un passage. Je ne pourrai le faire qu'une fois. »
+?statut:Vétérans=allié :: Gallus graisse son glaive avec un reste de suif. « J'avais dit qu'on crèverait en rang », dit-il. « Regarde-moi ce rang. »
+?statut:Tavi=allié :: Tavi s'est endormi contre l'étendard, la bouche ouverte. Il a grandi depuis le départ, ou c'est l'armure qui a rétréci.
+Tu as deux heures. Les dernières.
+* compatissant | Faire le tour des feux, et dire à chacun son nom. -> r5_08 ; aff compassion+2 loyaute+1 ; flag veille_noms
+* rusé | Étudier la ville de loin, jusqu'à savoir où poser chaque homme. -> r5_08 ; aff ruse+2 curiosite+1 ; flag veille_plan
+* audacieux | Entrer seul{|e} dans la ville, cette nuit, jusqu'à la première rue. -> r5_08 ; aff courage+2 ; flag veille_rue
+* prudent | Recoudre l'étendard. -> r5_08 ; aff loyaute+2 ; flag veille_coud
+
+# ---------------------------------------------------------------------
+# 5. LA CITÉ PROMISE
+# ---------------------------------------------------------------------
 
 === r5_08
 @lieu arm_cite
 @combat
 @effets decouvre arm_cite
-@journal La Cité Promise | La Légion atteint enfin la Cité.
-?flag:oeil_creve :: L'oasis hurle quand l'étendard la transperce. Le désert entier tremble. Au loin, dans la Cité Promise, quelque chose s'est réveillé.
-Le douzième jour, la Cité Promise apparaît à l'horizon. Des tours de verre rouge, des dômes, des arches. Une ville magnifique, déserte, vide de tout sauf de chaleur.
-Et au centre de la ville, sur une place immense, un dôme brisé d'où sort, lentement, la chose qui rêvait l'oasis.
+@journal La Cité Promise | La Reine des Sables Rouges s'est levée.
+?flag:veille_noms :: Tu n'en as oublié que quatre. Ils te les ont redits, sans se vexer. L'un d'eux a dit que même sa mère se trompait.
+?flag:veille_plan :: Trois avenues, une place, onze tours assez larges pour abriter une centurie. Tu l'as dessiné dans la poussière, et les officiers l'ont appris par cœur, puis tu l'as effacé du plat de la main.
+?flag:veille_rue :: Tu as marché dans une rue de verre, parmi des maisons sans portes. Dans chaque maison, une table mise, quatre bols, quatre cuillères. Tout était en verre. Tout était petit, comme pour des poupées. Elle a dû voir une ville une fois, de très loin, et la refaire de mémoire.
+?flag:veille_coud :: Tu l'as recousu avec du fil d'outre et une aiguille d'os. Des soldats sont venus t'apporter des morceaux : un pan de tunique, une manche, l'écharpe de quelqu'un. Il est affreux, plein de couleurs. Il claque comme neuf.
+Vous entrez dans la Cité Promise au son des tambours, parce que quelqu'un a jugé que ça se faisait.
+Les rues sont vides. Le verre des façades renvoie des milliers de Légions qui défilent. Au bout de l'avenue, il y a une place, immense, et au milieu de la place, un dôme.
+Le dôme respire.
+---
+Une fente le traverse. Il s'ouvre, comme une paire d'ailes. Ce qui se déplie dessous n'en finit pas de se déplier. Une patte, haute comme une tour, et tu comprends que les tours étaient des pattes, les anciennes, celles de ses mues. Une carapace grande comme une cathédrale, sertie d'armures, de boucliers, de chiffres romains. Et tout en haut, penché vers vous, un visage de femme. Presque. Avec un sourire de mère qui voit rentrer ses enfants.
 [[La Reine des Sables Rouges. Tyran Corrompu.]]
-Elle ressemble à un scarabée de la taille d'une cathédrale, couverte de verre et de joyaux, avec un visage presque humain, figé dans un sourire de mère.
-?flag:legion_intacte :: La Légion est presque entière derrière toi. Deux mille lances.
-?flag:pertes_oasis :: La Légion est diminuée, épuisée, terrifiée. Mais elle est là.
-L'épreuve est simple : mener la Légion jusqu'à la Cité Promise. Vous y êtes. Il faut juste survivre à ce qui vous y attend.
-* audacieux | Lever l'étendard et lancer la Légion à l'assaut. -> r5_09_assaut ; aff courage+2 loyaute+1 ; compte commande+1 ; si flag:commande_legion ; test flag:legion_intacte / aff:courage>=16 sinon r5_09_assaut_cher
-* rusé | Frapper le cœur de la Reine, que tu as senti dans le mirage. -> r5_09_coeur ; aff ruse+1 courage+2 ; flag exploit_cauchemar2 ; si flag:coeur_reine / flag:oeil_creve
-* compatissant | Faire entrer la Légion dans les tours pendant que tu détournes la Reine. -> r5_09_diversion ; aff compassion+2 courage+2 ; flag reine_cours ; compte affront+1 ; test aff:courage>=14 / aff:survie>=16 sinon r5_mort_reine
-* rusé | Lui faire voir, avec {capa}, une Légion qui n'existe pas, pendant que la vraie entre dans les tours. -> r5_09_diversion ; aff ruse+2 ; si famille:esprit / famille:ombre / famille:element ; flag reine_mirage ; test aff:ruse>=10 / aff:curiosite>=10 sinon r5_mort_reine
-* audacieux | Grimper sur sa carapace et frapper entre les joyaux avec {capa}. -> r5_09_diversion ; aff courage+2 ; si famille:force / famille:mouvement ; compte affront+1 ; flag reine_dos ; test aff:courage>=10 / aff:survie>=12 sinon r5_mort_reine ; blessure eclats_verre Éclats de verre rouge :: Des fragments de sa carapace se sont plantés dans tes paumes et tes avant-bras. Certains sont trop profonds pour être retirés.
-* prudent | Lire dans ses mouvements le moment où elle se retourne, avec {capa}, et guider la Légion au bon instant. -> r5_09_diversion ; aff curiosite+2 loyaute+1 ; si famille:perception / famille:parole ; flag reine_lue
-* cruel | Sacrifier une cohorte pour l'occuper et planter l'étendard au sommet de la plus haute tour. -> r5_09_sommet ; aff cruaute+2 ambition+2 ; flag sacrifie
-* prudent | Laisser Kassa mener l'assaut et le soutenir. -> r5_09_kassa ; aff loyaute+2 ; si !flag:commande_legion & !statut:Kassa=mort
+Autour d'elle, le verre se bombe, se fendille. Les petits arrivent.
+?flag:oeil_creve :: L'un de ses yeux est un trou gris. Il coule. Quand l'autre te trouve, le sourire tombe.
+?flag:oasis_parle :: Elle te reconnaît. Le visage hésite, se penche. Pendant un instant, elle a l'air presque embêtée.
+?flag:legion_intacte :: La Légion se range derrière toi. Quinze cents boucliers, un seul claquement.
+?flag:pertes_oasis :: La Légion se range derrière toi. Les rangs sont maigres, les bras aussi. Mais ils se rangent.
+Tu l'as menée jusqu'à la Cité Promise. C'était l'épreuve. Le Sort ne dit rien. Il attend. Il manque quelque chose, et tu sais quoi : on n'est pas arrivé quelque part tant qu'on n'y est pas à l'abri.
+?dtag:peur :: Tu es le seul point fixe pour quinze cents hommes, et tes genoux s'entrechoquent. {defaut}. Le tissu tremble au bout de la hampe. Ils croient que c'est le vent.
+* audacieux | Lever l'étendard, et charger. Tous. -> r5_09_assaut ; aff courage+2 loyaute+1 ; compte commande+1 ; si flag:commande_legion ; test flag:legion_intacte & (flag:leg_abreuvee / flag:leg_ensemble / flag:veille_plan) / aff:courage>=48 sinon r5_09_assaut_cher
+* rusé | Laisser le corps. Courir au centre de la place, et frapper là où elle dort. -> r5_09_coeur ; aff ruse+1 courage+2 ; si flag:coeur_reine / flag:oeil_creve ; test aff:courage>=39 / aff:ruse>=30 / flag:secret_cauchemar2 sinon r5_mort_reine ; flag exploit_cauchemar2
+* compatissant | Envoyer la Légion dans les tours, et attirer la Reine sur toi. -> r5_09_diversion ; aff compassion+2 courage+2 ; compte affront+1 ; flag reine_cours ; test aff:courage>=43 / aff:survie>=56 sinon r5_mort_reine ; bloque blessure:flanc_verre / blessure:epaule_mandibule :: Tu ne tiendrais pas cent pas, blessé{|e} comme tu l'es.
+* rusé | Lui faire voir, avec {capa}, une Légion qui n'existe pas. -> r5_09_diversion ; aff ruse+2 ; si famille:esprit / famille:ombre / famille:element ; flag reine_mirage ; test aff:ruse>=29 / aff:curiosite>=35 sinon r5_mort_reine
+* audacieux | Grimper sur sa carapace, et frapper entre les boucliers avec {capa}. -> r5_09_diversion ; aff courage+2 ; si famille:force / famille:mouvement / famille:mort ; compte affront+1 ; flag reine_dos ; test aff:courage>=40 / aff:survie>=54 sinon r5_mort_reine ; blessure eclats_verre Éclats de verre rouge :: Des fragments de sa carapace se sont plantés dans tes paumes. Certains sont trop profonds pour être retirés.
+* prudent | Couvrir l'entrée des tours avec {capa}, et faire passer tout le monde derrière toi. -> r5_09_diversion ; aff loyaute+2 ; si famille:garde / famille:soin ; flag reine_garde ; test aff:loyaute>=34 / aff:survie>=50 sinon r5_mort_reine
+* prudent | Lire son poids, ses pattes, ses silences avec {capa}, et guider la Légion entre deux pas. -> r5_09_diversion ; aff curiosite+2 loyaute+1 ; si famille:perception / famille:parole ; compte commande+1 ; flag reine_lue
+* cruel | Lancer une cohorte contre elle, pour l'occuper, et courir planter l'étendard au sommet de la plus haute tour. -> r5_09_sommet ; aff cruaute+2 ambition+2 ; compte trahison+1 ; flag sacrifie
+* prudent | Laisser Kassa mener l'assaut, et tenir son flanc. -> r5_09_kassa ; aff loyaute+2 ; si !flag:commande_legion & !statut:Kassa=mort
+* compatissant | Baisser l'étendard. Faire demi-tour. Refuser la Cité, et marcher avec eux, toujours. -> r5_fin_marche ; aff loyaute+3 ; si flag:commande_legion & (flag:leg_verite / flag:leg_carte_noms / flag:leg_ensemble)
 
 === r5_mort_reine
 @lieu arm_cite
 @special mort
-Tu cours vers la Reine en criant pour attirer son attention. Ça marche. Ça marche beaucoup trop bien.
-Elle se tourne vers toi avec une lenteur maternelle, et sa patte de verre s'abat sur la place. La Légion atteint les tours. Toi, tu n'atteins rien du tout.
-L'étendard tombe dans le sable rouge. Quelqu'un le ramasse, peut-être. Tu ne le sauras jamais.
+Elle se tourne vers toi. Elle a tout son temps. Quand on a des enfants, on apprend à ne pas faire de gestes brusques.
+Tu es rapide. Tu es fort{|e}. Tu as survécu à des choses qui auraient dû te tuer dix fois, et tu as fini par prendre ça pour un trait de caractère.
+La patte descend.
+---
+Dans l'ombre immense qu'elle fait, il fait frais. C'est la première fraîcheur depuis que tu es arrivé{|e} dans ce monde. Tu as le temps de la sentir sur ton visage. Tu as même le temps de trouver ça agréable.
+Sur l'avenue, l'étendard est tombé. Un soldat court le ramasser, et un autre le ramasse après lui, et un autre encore. Dans la place, les petits de la Reine ouvrent les armures avec soin, comme on épluche des fruits.
+Sur sa carapace, entre le VII et le VIII, il restait une place.
 [[L'Éveillé{|e} a échoué.]]
+
+=== r5_fin_marche
+@lieu arm_desert
+@special fin La Légion qui ne s'Arrête Pas
+@journal La marche | Tu as refusé la Cité Promise.
+Tu regardes les tours, qui sont des os. Les toits de cuivre, qui sont des boucliers. Le sourire, qui est patient.
+Et tu regardes quinze cents hommes qui sont venus jusqu'ici derrière un chiffon, et qui entreront dans cette place si tu y entres.
+C'est l'épreuve. Tu n'as qu'un geste à faire, et la moitié d'entre eux mourra, et la voix te dira que c'est accompli, et tu te réveilleras dans un lit. Tu t'es déjà réveillé{|e} dans un lit. Tu sais ce qu'on entend, la nuit.
+Tu baisses l'étendard.
+Tu fais demi-tour.
+---
+« On ne s'arrête pas là », dis-tu.
+Kassa, ou celui qui marche à sa place, ouvre la bouche, puis la referme. Quelqu'un demande : « C'est pas la Cité ? » Tu réfléchis. « Non », dis-tu. « La vraie est un peu plus loin. »
+Il y a un silence. Ils ne sont pas idiots. Ils ont vu les tours. Ils t'ont vu{|e} les voir.
+« Combien ? » demande un vieux.
+« Sept jours », dis-tu.
+Et ça commence par un seul, au troisième rang. Il rit. Puis toute la ligne. Quinze cents hommes rient, pliés sur leurs lances, à en perdre le souffle, au milieu d'une ville morte, et sur la place, la Reine des Sables Rouges penche la tête sans comprendre.
+[[Éveillé{|e}. Ton épreuve n'est pas accomplie.]]
+Tu sais.
+[[Éveillé{|e}. Tu ne pourras pas revenir.]]
+« Je sais », dis-tu tout haut. Tu lèves l'étendard. « En avant. »
+---
+On raconte, dans ce désert, qu'il y a une légion qui marche. Elle trouve de l'eau, parfois. Elle enterre ses morts, et elle dit leurs noms. Elle a une chanson, avec un âne. Personne ne se rappelle où elle va, et si on le lui demande, elle répond toujours la même chose, et elle éclate de rire.
+Dans le monde éveillé, un corps dort, dans une chambre d'hôpital, une main refermée sur rien. Au bout de quelques années, les infirmières ont cessé d'essayer de la rouvrir.
+Elles disent que certaines nuits, ses pieds bougent. Gauche, droite.
+[[L'Éveillé{|e} ne s'est jamais réveillé{|e}.]]
 
 === r5_09_assaut
 @lieu arm_cite
+@effets flag exploit_cauchemar2
 @journal L'assaut | La Neuvième Légion a abattu la Reine.
-Deux mille lances. Deux mille voix. L'étendard en tête, la Neuvième Légion se jette sur la Reine des Sables comme une vague de bronze sur un rocher de verre.
-Le rocher se brise. Pas d'un coup : éclat par éclat, lance par lance. La Reine chante, et ses enfants surgissent du sable, et la Légion les écrase. Quand la Reine tombe enfin, le soleil qui ne se couchait jamais se couche, lentement, pour la première fois depuis des siècles.
+Tu ne fais pas de discours. Tu lèves l'étendard, et tu cours.
+Pendant dix pas, tu n'entends que ton souffle. Puis le sol se met à vibrer, et la clameur te rattrape, te dépasse, te porte : la Neuvième charge, sur trois avenues, comme une vague de bronze contre un rocher.
+Le rocher te regarde venir avec attendrissement.
+Le premier choc est affreux. Des hommes volent. Une centurie entière disparaît sous une patte. Mais la vague ne s'arrête pas, elle se referme, elle grimpe. Des lances entrent dans les jointures. Des cordes passent. Les petits jaillissent du verre par dizaines, et les vieux les attendent, en rang, comme on attend les moineaux dans un champ.
+---
+?flag:veille_plan :: « La troisième ! La troisième patte ! » C'est ton plan, dessiné dans la poussière, et ils l'exécutent comme à la parade. Quatre cordes, une par avenue. On tire. Elle plie.
+?(rel:Nephis>=30 / flag:faction_nephis) & !flag:fin_traitre :: Une ligne blanche fend la place. Nephis avait dit : une seule fois. Sa flamme ouvre la carapace, de l'épaule au flanc, et mille hommes s'engouffrent dans la brèche en hurlant.
+La Reine chante. Une berceuse, tu crois. Elle essaie de les endormir. Et la Légion lui répond avec la sienne, celle de l'âne, à tue-tête, faux, pour ne pas entendre.
+Tu es sur sa tête quand elle s'incline. Tu vois son visage de près. Elle ne comprend pas. Elle avait mis la table. Tu lui plantes l'étendard entre les yeux, et tu pèses dessus, et il y a quarante mains sur la hampe avec les tiennes.
+Elle se couche comme une montagne.
+Et derrière elle, quelque chose bouge dans le ciel. Le soleil descend. Il touche l'horizon, il rougit, il disparaît. Il fait nuit. Les hommes s'assoient où ils sont, le visage levé. La plupart n'avaient jamais remarqué qu'il y avait autant d'étoiles.
 [[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* audacieux | Écouter le Sort. -> a5_ascension ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* audacieux | Lever ce qui reste de l'étendard, et écouter le Sort. -> a5_ascension ; aff courage+1 ; flag leg_fin_assaut ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* compatissant | T'asseoir parmi eux, dans le noir, et regarder les étoiles. -> a5_ascension ; aff loyaute+2 ; flag leg_fin_assaut ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
 
 === r5_09_assaut_cher
 @lieu arm_cite
-@journal L'assaut sanglant | La Reine est tombée, au prix de la moitié de la Légion.
-La Légion charge. Elle est trop fatiguée, trop diminuée. La Reine fauche des rangs entiers d'un seul geste.
-Tu tiens l'étendard. Tu le tiens pendant que tout s'écroule autour de toi, et parce que tu le tiens, ceux qui restent continuent de se battre. Quand la Reine tombe, il reste moins de mille soldats debout. Ils lèvent leurs lances vers toi en silence.
+@effets blessure eclats_verre Éclats de verre rouge :: Des fragments de carapace se sont plantés dans tes paumes quand la hampe s'est brisée. Certains sont trop profonds pour être retirés.
+@journal L'assaut sanglant | La Reine est tombée. La Légion aussi, presque.
+Tu lèves l'étendard, et tu cours, et ils te suivent. Ils te suivent parce que c'est toi. Ils n'en ont pas la force, et tu le sais, et eux aussi.
+La première patte prend la première centurie. Il n'y a pas de deuxième vague : c'était la même. Les cordes cassent. Les lances plient. Des hommes qui n'ont pas bu depuis deux jours essaient d'escalader une cathédrale.
+« L'étendard ! » crie quelqu'un. « Regardez l'étendard ! »
+Alors tu le tiens. C'est tout ce que tu as à faire. Tu le tiens pendant que Gallus, ou un vieux qui avait son âge, entre dans la gueule avec un glaive dans chaque main. Tu le tiens pendant que les jumeaux tombent, l'un, puis l'autre, et tu ne sauras jamais dans quel ordre. Une patte te frôle, la hampe éclate entre tes doigts, et tu tiens le morceau du haut.
+---
+Et la Reine s'essouffle. Voilà ce qu'aucune chanson ne dira : ils ne l'ont pas vaincue. Ils l'ont fatiguée. Elle les a tués si longtemps, un par un, et il en venait toujours, et à la fin elle a baissé la tête, comme une mère à bout de forces à la fin d'une journée, et vous étiez encore quatre cents pour la frapper.
+Le soleil se couche. Personne ne le regarde.
+Quatre cents hommes, debout, au milieu des autres. Ils se tournent vers toi. Ils lèvent leurs lances, ou ce qu'il en reste, en silence.
+Tu voudrais qu'ils te maudissent. Ils te saluent.
 [[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* prudent | Écouter le Sort. -> a5_ascension ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* prudent | Leur rendre leur salut. -> a5_ascension ; aff loyaute+2 ; flag leg_fin_cher ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* compatissant | Leur demander pardon. À voix haute. -> a5_ascension ; aff compassion+2 ; flag leg_fin_cher ; flag leg_pardon ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
 
 === r5_09_coeur
 @lieu arm_cite
 @journal Le cœur de la Reine | Tu as frappé la Reine là où elle rêvait.
-Tu sais où est son cœur. Tu l'as senti à travers le mirage, comme une chaleur sous la peau du désert. Il n'est pas dans son corps. Il est sous la place, enfoui dans le verre, là où elle dort depuis toujours.
-Tu plantes l'étendard dans le sol, exactement au-dessus. Le verre se fend. La Reine hurle, d'un cri de mère qu'on arrache à son rêve, et elle s'effondre sur elle-même comme un château de cartes.
+Elle s'attend à ce que tu charges. Tout le monde charge. Tu cours, mais pas vers elle. Tu cours entre ses pattes, dans son ombre, vers le centre exact de la place, là où il n'y a rien.
+Tu le sens dans tes talons. Un battement. Lent, énorme, tranquille, sous trois mètres de verre. Elle a mis son cœur là où elle dormait, au milieu de la ville qu'elle s'était faite. Elle ne l'a jamais dit à personne. Il n'y avait personne à qui le dire.
+?flag:oasis_parle :: Au-dessus de toi, le grand visage se penche. Elle a compris où tu vas. Elle ne frappe pas. Elle te regarde, et tu t'arrêtes, la hampe levée, et vous restez ainsi deux secondes, très longues. Tu lui avais dit que tu savais, pour ses enfants. « Moi aussi », murmures-tu encore. Derrière toi, il y a quinze cents hommes.
+?flag:oeil_creve :: Au-dessus de toi, l'œil gris coule. L'autre te cherche, affolé. Elle t'a déjà vu{|e} faire. Elle sait ce que tu tiens. Une patte se plante à un mètre de toi, puis une autre, au hasard, comme quelqu'un qui tâtonne dans le noir.
+Tu plantes l'étendard.
+---
+Le verre se fend sous la pointe, en étoile. Tu t'appuies. Quelqu'un te rejoint, puis d'autres : trois hommes, dix, vingt, qui ont traversé la place sous les pattes parce que l'étendard y était. Vous poussez ensemble. Le bois s'enfonce d'un coup, jusqu'à tes mains, dans quelque chose de tiède.
+La Reine crie. Ce n'est pas un cri de monstre. C'est celui de quelqu'un qu'on arrache à un très beau rêve.
+Autour de vous, la Cité se défait. Les tours s'effeuillent, les dômes coulent, les tables mises et les petits bols s'en vont en poussière rouge. Elle s'écroule sur elle-même, sans violence, pièce après pièce, et la dernière chose qui reste, un instant, au milieu de rien, c'est une odeur de menthe.
+Le soleil descend. La Légion lève la tête, à découvert, dans un désert de sable. De vrai sable. Frais. Quelqu'un creuse avec sa main, et l'eau monte dans le trou.
 [[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* audacieux | Écouter le Sort. -> a5_ascension ; echo Reine des Sables (fragment) :: Un écho brûlant qui rêve des mirages à ta place.
+* audacieux | Arracher l'étendard, et écouter le Sort. -> a5_ascension ; flag leg_fin_coeur ; echo Reine des Sables (fragment) :: Un Écho brûlant qui rêve des mirages à ta place.
+* compatissant | Laisser l'étendard planté là. Pour eux, et pour elle. -> a5_ascension ; aff compassion+2 ; flag leg_fin_coeur ; flag leg_etendard_laisse ; echo Reine des Sables (fragment) :: Un Écho brûlant qui rêve des mirages à ta place.
 
 === r5_09_diversion
 @lieu arm_cite
-@journal La diversion | Tu as détourné la Reine pour sauver la Légion.
-?flag:reine_cours :: Tu cours au milieu de la place en hurlant, l'étendard levé comme une torche. La Reine se tourne vers toi. Toute sa masse. Tout son regard.
-?flag:reine_mirage :: Ton Aspect lui montre une Légion sur la gauche, deux mille lances qui scintillent dans la poussière. Elle s'y jette de toute sa masse. Il n'y a rien. Il n'y a jamais rien eu.
-?flag:reine_dos :: Tu grimpes sur sa patte arrière, puis sur son dos, entre des joyaux gros comme des têtes. Elle se cabre pour te jeter. Ton arme s'enfonce entre deux plaques. Le verre explose autour de toi en mille couteaux rouges.
-?flag:reine_lue :: Ton Aspect lit son corps immense comme un texte. Le poids qui change. La patte qui se lève. Tu cries « Maintenant ! », et chaque fois, la Légion avance au moment exact où la Reine regarde ailleurs.
-Pendant que tu danses entre ses pattes de verre, la Légion s'engouffre dans les tours. Tu tiens une minute. Deux. Cinq. Puis le soleil se couche, pour la première fois, et la Reine, aveuglée par une nuit qu'elle n'a jamais connue, se fige.
-L'épreuve est accomplie : la Légion est dans la Cité. Toute la Légion.
+@effets flag legion_sauvee
+@journal La diversion | Tu as occupé la Reine pour sauver la Légion.
+« Dans les tours ! » cries-tu. « Tous ! Ne regardez pas ! »
+?flag:reine_cours :: Et tu pars dans l'autre sens. Tu cours au milieu de la place, en hurlant, l'étendard brandi comme une torche. Tu insultes sa ville, ses toits, ses oiseaux sans bec. Le grand visage se tourne vers toi. Tout son poids suit.
+?flag:reine_mirage :: Ton Aspect s'ouvre, et sur la gauche, dans la poussière, quinze cents lances scintillent. Une belle Légion, propre, au complet, comme elle était au départ. La Reine se jette dessus, éblouie. Une rêveuse de mirages, prise au sien. Ses pattes se referment sur de la lumière.
+?flag:reine_dos :: Tu sautes sur une patte arrière, puis sur le dos, entre les boucliers des légions mortes. VI. VII. VIII. Elle se cabre. Tu glisses, tu te rattrapes au rebord d'un casque, tu trouves une fente. Ton Aspect s'y enfonce, et le verre explose autour de toi en mille couteaux.
+?flag:reine_garde :: Tu te plantes au bout de l'avenue, le dos à la plus grande des portes, et ton Aspect se dresse. La première patte tombe dessus. Tu sens tes dents se fendre. Derrière toi, on passe, on passe, au pas de course, et quelqu'un compte à voix haute les hommes qui sont à l'abri.
+?flag:reine_lue :: Tu la lis. Le poids qui glisse d'une hanche à l'autre, la patte qui va se lever, le silence avant. « Maintenant ! » Une centurie traverse. « Stop ! » La patte tombe dans le vide. « Maintenant ! » Tu fais passer une armée entre les pas d'une montagne, à la voix, comme on fait traverser des enfants.
+---
+Une minute. Tu ne savais pas que c'était aussi long. Trois. Tu as cessé de penser. Tu es une paire de jambes, une paire de bras, un cri. Cinq.
+Et la lumière change.
+D'abord, tu crois que tu t'évanouis. Puis tu vois ton ombre. Elle s'allonge. Elle n'avait pas bougé depuis douze jours. Là-haut, le soleil a glissé de son clou. Il descend, rouge, énorme, derrière les tours, et la Reine s'arrête, une patte en l'air.
+Elle n'a jamais vu la nuit. Elle lève vers le ciel son visage presque humain, et elle a peur, comme une enfant. Elle se replie. Le dôme se referme sur elle. On entend quelque chose qui ressemble à des sanglots, puis plus rien.
+Dans l'embrasure de la plus haute tour, un soldat se met à compter. Il va jusqu'au bout. Il manque dix-neuf hommes. Dix-neuf.
+L'épreuve est accomplie. Elle disait : mène la Légion. Elle ne disait pas : tue quoi que ce soit.
 [[Le Deuxième Cauchemar est accompli.]]
-* compatissant | Écouter le Sort. -> a5_ascension ; flag legion_sauvee
+* compatissant | Demander les dix-neuf noms. -> a5_ascension ; aff compassion+1 loyaute+1 ; flag leg_fin_diversion ; flag leg_dix_neuf ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* audacieux | T'écrouler sur les marches, et rire. -> a5_ascension ; aff courage+1 ; flag leg_fin_diversion ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
 
 === r5_09_sommet
 @lieu arm_cite
 @journal Le sommet | Tu as planté l'étendard au sommet de la Cité.
-Tu donnes l'ordre. Une cohorte entière, cinq cents hommes, charge la Reine sans espoir de victoire. Ils le savent. Ils y vont quand même, parce que c'est l'étendard qui l'ordonne.
-Pendant qu'ils meurent, tu gravis la plus haute tour. Au sommet, tu plantes l'étendard dans le verre rouge. La Légion est arrivée à la Cité Promise. L'épreuve est accomplie. En bas, la Reine dévore ce qui reste de la cohorte, et tu ne regardes pas.
-[[Le Deuxième Cauchemar est accompli.]]
+« Troisième cohorte », dis-tu. « De front. Tenez-la jusqu'à ce que je lève l'étendard. »
+Cinq cents hommes. Le centurion te regarde. C'est un gros homme calme, avec un accent de la côte. Il comprend tout de suite. Il pourrait te cracher au visage, et personne ne lui donnerait tort. Il rajuste son casque. « Jusqu'à l'étendard », répète-t-il. Il fait demi-tour, et ils y vont. Au pas.
+Tu montes. Les marches sont en verre, taillées pour des poupées. Elles se dérobent. Par chaque meurtrière, tu vois la place, un peu plus petite à chaque étage. La cohorte forme encore un rectangle. Puis un carré. Puis un cercle.
+Tu pourrais lever l'étendard maintenant. Tu n'es qu'à la moitié. Est-ce que ça compterait ? Tu n'en es pas sûr{|e}. Tu continues à monter.
+---
+Au sommet, le vent. Tu cales la hampe dans une fissure du toit de cuivre. Le tissu se déplie et claque. En dessous, le reste de la Légion est entré dans les tours, comme prévu. Le plan était bon. Le plan était très bon.
+En bas, le cercle est devenu un point. Un gros homme, debout. Il lève la tête. Il voit l'étendard. Il te salue.
+Puis il n'y a plus de point.
+[[L'épreuve est accomplie. Le Deuxième Cauchemar est accompli.]]
 [[Le Sort a pris note de la manière.]]
-* cruel | Écouter le Sort. -> a5_ascension ; div Tu as sacrifié une cohorte entière pour planter l'étendard au sommet de la Cité Promise.
+* cruel | Ne pas rendre le salut. Il ne le verrait pas. -> a5_ascension ; aff cruaute+1 ambition+1 ; flag leg_fin_sommet ; div Tu as sacrifié une cohorte entière pour planter l'étendard au sommet de la Cité Promise.
+* prudent | Rendre le salut. Trop tard. -> a5_ascension ; aff loyaute+1 ; flag leg_fin_sommet ; flag leg_salut_tard ; div Tu as sacrifié une cohorte entière pour planter l'étendard au sommet de la Cité Promise.
 
 === r5_09_kassa
 @lieu arm_cite
+@effets rel Kassa+20 allié "Il t'a souri à la Cité Promise. Une fois."
 @journal Kassa | Kassa a mené l'assaut, et tu l'as couvert.
-Kassa mène l'assaut avec une précision glaciale. Toi, tu couvres son flanc, l'étendard levé, et tu tiens la ligne quand elle menace de céder.
-La Reine tombe. Kassa se retourne vers toi, couvert de sang et de verre, et fait quelque chose que personne ne l'a jamais vu faire : il sourit.
-« La Neuvième est arrivée », dit-il. « Grâce à l'étendard. »
+Kassa étudie la Reine comme il étudierait une palissade. « Elle est lourde du côté gauche », dit-il. « Une ancienne blessure. On va lui faire porter son poids dessus. »
+Il ne crie pas une seule fois. Il lève un doigt, et deux cents hommes courent. Il en lève deux, et trois cents reculent. Toi, tu es sur son flanc, avec l'étendard, au pire endroit, là où la ligne va plier. Il t'a dit : « Ne bougez pas de là. Quoi qu'il arrive. S'ils vous voient bouger, tout s'en va. »
+Tu ne bouges pas. Une patte tombe à deux pas, et tu ne bouges pas. On meurt contre tes chevilles, et tu ne bouges pas. Un petit de la Reine te grimpe le long de la jambe, et un vieux le décroche à la pointe du glaive, en s'excusant.
+---
+Elle se tourne. Elle porte son poids à gauche. Il y a un craquement, un seul, profond comme une cloche.
+« Maintenant », dit Kassa. Il ne hausse même pas la voix.
+Toute la Légion frappe au même endroit, et la Reine des Sables Rouges met un genou en terre, puis l'autre, comme à l'église, et elle ne se relève pas. Au-dessus des toits, le soleil commence à descendre.
+Kassa se retourne vers toi. Il est couvert de verre et de sang, il lui manque une oreille et deux doigts. Et il fait une chose que personne dans la Neuvième n'a jamais vue.
+Il sourit. Ça ne lui va pas du tout.
+« Vous n'avez pas bougé », dit-il.
+[[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* prudent | Écouter le Sort. -> a5_ascension ; rel Kassa+20 allié "Il t'a souri à la Cité Promise. Une fois."
+* prudent | Lui tendre l'étendard. -> a5_ascension ; aff loyaute+2 ; flag leg_fin_kassa ; souvenir Agrafe de Kassa :: L'agrafe de manteau d'un lieutenant sans humour. Tant que tu la portes, tes jambes ne reculent pas toutes seules.
+* rusé | « Vous m'aviez dit de ne pas bouger. » -> a5_ascension ; aff ruse+1 loyaute+1 ; flag leg_fin_kassa ; souvenir Agrafe de Kassa :: L'agrafe de manteau d'un lieutenant sans humour. Tant que tu la portes, tes jambes ne reculent pas toutes seules.

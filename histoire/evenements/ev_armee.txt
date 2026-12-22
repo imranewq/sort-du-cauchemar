@@ -1,0 +1,150 @@
+# Réserve « armee » : la Neuvième Légion (Deuxième Cauchemar B)
+# Tirée deux fois : après l'eau volée (2 événements) et après les outres
+# (3 événements). Rien ici ne doit dater la marche, ni faire parler Varro
+# ou Kassa, qui peuvent être morts à ce moment-là.
+
+=== ev_armee_tavi
+@pool armee
+@lieu arm_camp
+@journal Tavi | Le plus jeune soldat de la Légion veut apprendre à tenir une lance.
+Il s'entraîne derrière les chariots, là où il croit que personne ne le voit. Il pique, il recule, il se prend les pieds dans la hampe. Il recommence. Il fait le bruit avec la bouche : tchac.
+C'est Tavi, le plus jeune de la Légion. Son casque lui tombe sur le nez. Quand il t'aperçoit, il se met au garde-à-vous si vite qu'il laisse tomber sa lance.
+« Je vérifiais l'équilibre », dit-il.
+Tu ramasses l'arme. Le bois est lisse et propre là où il devrait être usé, et usé là où l'on ne met jamais les mains. Personne ne lui a rien montré. Il a menti sur son âge, sur son poids, sur la campagne qu'il prétend avoir faite. Il a oublié de mentir sur sa façon de tenir une lance.
+« Tu vas le dire ? » demande-t-il.
+* compatissant | Lui replacer les mains, et lui apprendre, une heure à chaque halte. -> @retour ; aff compassion+1 loyaute+1 ; rel Tavi+20 allié "Le plus jeune soldat de la Neuvième. Tu lui as appris à tenir une lance."
++ « Le pied d'abord. Le bras suit. » Il est lent, têtu, il compte à mi-voix. À la troisième halte, sa lance arrive là où il regarde. Il se retourne vers toi, stupéfait, et il ne fait plus le bruit avec la bouche.
+* prudent | Le faire passer aux bagages, à l'arrière. -> @retour ; aff compassion+1 survie+1 ; rel Tavi+10 "Il t'en veut un peu. Il est vivant."
++ Il ne te parle plus. Il garde des mulets, il porte des seaux, et il te lance de loin des regards de fiancée trahie. Chaque soir, tu vérifies qu'il y a bien un casque trop grand du côté des chariots.
+* cruel | Lui rendre sa lance. « Au premier rang, tu apprendras plus vite. » -> @retour ; aff courage+1 cruaute+1 ; flag leg_tavi_front ; rel Tavi+5 "Tu l'as mis au premier rang. Il a pris ça pour un honneur."
++ Il rougit de fierté. Les vieux du premier rang le regardent arriver, puis te regardent, toi. L'un d'eux change de place sans rien dire, pour se mettre devant lui.
+
+=== ev_armee_mirage
+@pool armee
+@lieu arm_desert
+@journal Le mirage | Quelqu'un qui te ressemble marche à côté de la colonne.
+La chaleur fait couler l'horizon. Tu as pris l'habitude de ne plus croire à ce qui bouge là-bas. Mais celui-ci ne bouge pas comme les autres. Il marche au pas.
+Il longe la colonne, à deux cents mètres, sur la crête. Il porte un étendard. Le tien. Il a ton visage, tes épaules, ta façon de baisser la tête contre la lumière. Seulement, il est propre. Il n'a pas soif. Derrière lui, il n'y a personne.
+« Tu vois quelque chose ? » demande le soldat d'à côté.
+Le reflet tourne la tête. Il te sourit gentiment, et il te fait signe de venir, comme on appelle quelqu'un qui n'a pas remarqué que la fête était de ce côté-ci.
+* prudent | Regarder les talons de l'homme de devant, et rien d'autre. -> @retour ; aff survie+2 ; flag leg_mirage_ignore
++ Gauche, droite. Des talons fendus, noirs de sang séché. Tu les connais par cœur, à la fin de l'étape. Quand tu relèves la tête, il n'y a plus rien sur la crête. Tu te surprends à vérifier que c'est bien toi qui es resté{|e}.
+* rusé | Lui parler. Lui demander où il t'emmène. -> @retour ; aff curiosite+2 ; flag coeur_reine
++ Il ne répond pas, mais il montre du doigt : l'ouest, puis le sol, puis sa poitrine, à l'endroit du cœur. Il a l'air de vouloir bien faire. Tu comprends qu'il ne ment pas. On l'a envoyé te chercher, et il indique la maison. Quelque chose, sous le verre, là-bas, bat.
+* audacieux | Marcher droit sur lui, et le frapper avec la hampe. -> @retour ; aff courage+2 ; compte affront+1 ; flag leg_mirage_frappe
++ La hampe le traverse et il se casse, comme un miroir. Pendant une seconde, chaque morceau continue de sourire. Un éclat t'a ouvert la joue. Le soir, un vieux te dit qu'il voit le sien depuis des jours, et que tu viens de lui en donner l'envie.
+
+=== ev_armee_chant
+@pool armee
+@lieu arm_camp
+@journal Le chant de marche | La Légion ne veut plus se lever.
+La corne sonne. Personne ne bouge.
+Elle sonne encore. Tu marches entre les toiles, et sous chaque toile, il y a des yeux ouverts. Ils ne se révoltent pas. Ils n'ont même pas l'air triste. Ils se sont assis, et leur corps a trouvé que c'était bien, et voilà.
+Un centurion crie. Sa voix se perd. Un homme le regarde avec bienveillance, comme on regarde la pluie de l'intérieur.
+Tu sais ce que ça veut dire. Tu l'as déjà vu en hiver, dans les Périphéries, chez les gens qui s'endorment dans la neige. Ça commence toujours par un moment de paix.
+* audacieux | Chanter. N'importe quoi, très fort, très faux. -> @retour ; aff courage+1 loyaute+1 ; flag legion_disciplinee ; bloque dtag:voix :: {defaut} : tu ouvres la bouche, et il n'en sort qu'un souffle.
++ C'est une chanson de ton quartier, sur un épicier malhonnête. Au deuxième couplet, quelqu'un te crie de te taire. Au troisième, il s'est levé pour te le crier de plus près. Au cinquième, deux mille hommes marchent en insultant un épicier qu'ils n'ont jamais connu.
+* compatissant | Leur accorder une heure de plus, et t'asseoir avec eux. -> @retour ; aff compassion+2 ; rel Vétérans+10 "Ils n'ont pas oublié l'heure de repos que tu leur as donnée."
++ Tu passes entre les toiles, une heure durant, en secouant ceux qui ferment les yeux, en les faisant parler de leur village. Quand la corne sonne à nouveau, ils se lèvent presque tous. Onze sont restés assis. Tu leur as fermé les paupières.
+* cruel | Prendre les sandales de ceux qui restent assis, et les jeter dans un chariot. -> @retour ; aff cruaute+2 ambition+1 ; compte cruaute+1 ; flag leg_sandales
++ Tu en es à la quatrième paire quand le premier se lève en jurant pour la récupérer. Puis d'autres. La haine tient chaud, elle tient droit, elle fait marcher. Tu gardes l'allure en tête, avec deux mille regards plantés dans le dos.
+
+=== ev_armee_tombe
+@pool armee
+@lieu arm_desert
+@journal La tombe de la Huitième | Une autre légion est passée par là.
+Le vent a balayé une plaque de verre grande comme un champ. Elle est si claire qu'on voit au travers. L'homme de tête s'arrête net, et ceux de derrière lui rentrent dedans, et tout le monde baisse les yeux.
+Ils sont là, dessous. À un mètre de vos semelles. Des rangs de douze, debout, au pas, la main sur l'épaule de celui de devant. Le bronze n'a pas terni. Les visages sont levés. Sur les boucliers, un chiffre : VIII.
+À la tête de la colonne, il y a quelqu'un qui tient une hampe.
+Tu regardes la hampe un peu plus longtemps que le reste.
+Ils n'ont pas de blessures. Ils ont l'air d'avoir marché jusqu'ici, puis d'avoir continué, un tout petit peu trop bas.
+* rusé | T'allonger sur le verre, et regarder ce qu'ils regardaient. -> @retour ; aff curiosite+2 ; flag eclaireur_desert ; flag leg_huitieme
++ Joue contre le verre brûlant, tu suis leur regard. Il y a une lueur verte, là-dessous, comme un reste d'image sur la rétine. De l'herbe. Et entre les rangs, lisses et larges, des sillons. Ils sont morts en regardant un jardin.
+* compatissant | Faire arrêter la Légion, et leur rendre les honneurs. -> @retour ; aff loyaute+2 ; flag leg_honneurs
++ La Neuvième salue la Huitième. Deux mille poings sur deux mille poitrines. En dessous, dans le verre, par un jeu de lumière, on dirait qu'ils répondent. Personne n'en parle. Mais on marche mieux, ensuite, comme si l'on avait maintenant deux armées à ramener.
+* prudent | Faire passer la colonne au large, et dire que c'est un reflet. -> @retour ; aff ruse+1 survie+1 ; compte mensonge+1 ; flag leg_cache_huitieme
++ « Un reflet », dis-tu. « C'est nous. » C'est une excellente explication, et c'est la plus horrible que tu pouvais trouver. Tu t'en rends compte à la façon dont l'homme de tête te regarde.
+
+=== ev_armee_sillon
+@pool armee
+@lieu arm_desert
+@combat
+@journal Sous la colonne | Un sillon s'est ouvert au milieu des rangs.
+Ça commence par un tintement. Les gobelets, accrochés aux ceintures, se mettent à sonner tous ensemble, tout doucement.
+« Bougez pas », dit un vieux. « Plus personne ne bouge. »
+La colonne se fige, un pied en l'air. Sous vos semelles, le verre s'assombrit. Une forme lisse passe, longue, tranquille. Elle s'arrête sous un mulet. Le mulet, qui n'a pas reçu d'ordre, secoue la tête.
+Le sol s'ouvre. Il n'y a plus de mulet. Il y a une gueule transparente, et derrière elle, dans le trou, deux garçons accrochés au bord par les ongles.
+[[Scarabée de Verre. Monstre Éveillé.]]
+La gueule mâche. Elle n'a pas l'air pressée. Elle a tout de suite compris qu'il y avait un deuxième service.
+* audacieux | Lui planter la hampe dans la gorge pendant qu'elle a la bouche pleine. -> @retour ; aff courage+2 ; compte affront+1 ; compte meurtre+1 ; test aff:courage>=39 / flag:temp_chasse sinon ev_armee_sillon_blesse ; bloque dtag:frapper :: {defaut} : ton bras se fige au-dessus de la gueule.
++ Le bois passe entre les mandibules et entre dans quelque chose de mou. Tu pousses en criant. Elle se cabre, elle t'emporte à deux mètres du sol, et elle retombe comme une vitrine. On retrouve les deux garçons dessous, couverts d'éclats, étonnés d'avoir encore leurs dix doigts.
+* rusé | Faire sonner tous les gobelets d'un côté, et tirer les garçons de l'autre. -> @retour ; aff ruse+2 ; compte commande+1 ; flag leg_gobelets ; test aff:ruse>=27 / flag:eclaireur_desert sinon ev_armee_sillon_blesse
++ Cent gobelets, cent cuillères, un vacarme de cantine. La gueule hésite, se tourne, plonge vers le bruit. Tu attrapes un poignet, un voisin attrape l'autre. Quand la bête ressort, elle trouve une pile de gobelets posés sur le verre, et personne autour.
+* prudent | Refermer le trou avec {capa}, avant qu'elle ait fini de mâcher. -> @retour ; aff survie+1 loyaute+1 ; si famille:garde / famille:element / famille:force ; flag leg_trou_ferme
++ Ton Aspect prend le trou comme on prend une bouche dans sa main, et serre. Il y a un craquement, long, humide. Les deux garçons roulent sur le côté. Un bout de mandibule est resté dehors, et quelqu'un en fera un peigne.
+* audacieux | Plonger dans le trou avec {capa}, et les sortir. -> @retour ; aff courage+1 compassion+1 ; si famille:mouvement / famille:ombre / famille:mort / famille:soin ; flag leg_plonge
++ Tu descends, tu les prends, tu remontes. Entre les deux, il y a eu des dents, mais tu n'étais déjà plus là où elles se refermaient. L'un des garçons te vomit sur les sandales. « Merci », dit-il ensuite, très poli.
+* cruel | Faire avancer la colonne. Tant qu'elle mange, elle ne suit pas. -> @retour ; aff cruaute+2 survie+1 ; compte recul+1 ; flag leg_garcons_laisses
++ Les hommes avancent. Il y a des voix, dans le trou, qui appellent un certain Marus. Un soldat du quatrième rang se met les mains sur les oreilles. Tu apprendras plus tard comment il s'appelle.
+
+=== ev_armee_sillon_blesse
+@lieu arm_desert
+@effets blessure mollet_entaille Mollet entaillé :: Une mandibule t'a ouvert le mollet jusqu'au muscle. Tu boites, et le verre s'y met à chaque pas.
+@journal La morsure | Une mandibule s'est refermée sur ta jambe.
+Tu y étais presque. C'est ce que tu te répètes, après.
+La gueule a tourné un peu plus vite que prévu. Tu as senti une pression, sur la jambe, presque polie, puis un froid. Ensuite, le trou a été très près de ton visage, et tu as vu tout au fond, à travers la chair transparente, le mulet.
+Ce sont les deux garçons qui t'ont tiré{|e} en arrière. Ils s'étaient sortis de là tout seuls, pendant qu'elle s'occupait de toi. L'un a tapé dessus avec un casque, en pleurant, jusqu'à ce qu'elle lâche.
+La bête s'enfonce avec un soupir. Le verre se referme.
+On te bande la jambe avec une écharpe. « Il est sorti, Marus ? » demande quelqu'un. « Oui », dit l'un des garçons. « Je suis là. » Il te tient encore la main.
+* prudent | Repartir, appuyé{|e} sur l'étendard. -> @retour ; aff survie+1
++ Tu avances en boitant, et la hampe sert de canne, et personne n'en rit. Derrière toi, Marus marche dans tes traces, au cas où.
+* compatissant | Demander à Marus de te raconter d'où il vient, pour ne plus penser à la jambe. -> @retour ; aff compassion+2
++ Un village de potiers. Une sœur insupportable. Un chien appelé Consul. Il parle trois lieues durant, et tu poses des questions, et à la halte tu saurais retrouver sa maison les yeux fermés.
+
+=== ev_armee_aveugles
+@pool armee
+@lieu arm_desert
+@journal La file des aveugles | Soixante hommes marchent la main sur l'épaule de l'autre.
+La lumière en prend quelques-uns chaque jour. Ça commence par des taches, puis un voile blanc, puis plus rien. Ils ne quittent pas la colonne. Ils se mettent en file, la main sur l'épaule de celui de devant, et le premier de la file tient une corde nouée au dernier chariot.
+Ils sont soixante, maintenant. Ils plaisantent beaucoup. Ils disent qu'ils ont la meilleure place, qu'eux au moins ne voient pas le paysage.
+Aujourd'hui, la corde a cassé. Personne ne l'a remarqué tout de suite. Quand on les a retrouvés, ils avançaient encore, bien en ordre, en chantonnant, vers une crevasse, et le premier tâtait le vide du bout du pied.
+« On a dévié un peu ? » demande-t-il.
+* compatissant | Prendre la tête de la file, et la garder jusqu'à la halte. -> @retour ; aff compassion+2 loyaute+1 ; flag leg_guide_aveugles
++ Une main se pose sur ton épaule, et derrière elle, cinquante-neuf autres. Tu décris ce que tu vois. Comme il n'y a rien à voir, tu inventes : un troupeau, une fille à une fenêtre, un clocher. Ils savent très bien. « Elle est comment, la fille ? » demande le douzième.
+* rusé | Nouer des grelots aux chariots, et leur apprendre à les suivre. -> @retour ; aff ruse+2 ; flag leg_grelots
++ Deux jours plus tard, ils n'ont plus besoin de corde. Trois jours plus tard, ils entendent les sillons bien avant les autres, sous le verre, et c'est la file des aveugles qui ouvre la marche.
+* prudent | Refaire la corde, plus solide, et vérifier les nœuds toi-même. -> @retour ; aff survie+1 loyaute+1 ; flag leg_corde
++ Tu y mets le temps qu'il faut. Le dernier de la file te prend les mains, les palpe, trouve les ampoules. « C'est l'étendard », dit-il aux autres. « C'est l'étendard en personne qui fait nos nœuds. » On te rappellera cette corde jusqu'à la fin.
+
+=== ev_armee_voleur
+@pool armee
+@lieu arm_camp
+@journal La gorgée de trop | Un père a bu deux fois.
+On t'amène un homme par le col. Il a bu deux fois. Il ne le nie pas. Il a la quarantaine, des mains de maçon, et il garde les yeux fixés sur ses pieds.
+« C'était pas pour lui », dit une voix.
+Derrière lui, il y a un garçon de dix-huit ans, avec le même nez. Il a de la fièvre. Il tient debout parce qu'on est serrés. Il murmure que c'est lui, que c'est lui qui a demandé, et son père lui dit de se taire, sans se retourner.
+Autour, les hommes attendent. Eux aussi, ils ont soif. Eux aussi, ils ont quelqu'un. S'il ne se passe rien, demain, tout le monde boira deux fois, et après-demain, il n'y aura plus d'eau.
+C'est à toi qu'on l'a amené. C'est toi qui portes le bout de tissu.
+* prudent | Une règle est une règle. Il ne boira pas demain. -> @retour ; aff loyaute+1 survie+1 ; flag legion_disciplinee ; flag leg_regle
++ Le père hoche la tête, presque soulagé. Le lendemain, il marche la bouche ouverte, sans une plainte. Son fils a sa ration. Il la garde dans sa joue pendant une lieue, puis il attend que personne ne regarde.
+* compatissant | Donner ta ration de demain, et dire que le compte est juste. -> @retour ; aff compassion+2 ; flag leg_compte_juste ; bloque dtag:faim :: {defaut} : tu dis les mots dans ta tête, et ta bouche refuse de les prononcer.
++ « Le compte est juste », répètes-tu. Il y a un flottement. Puis un grand type, au deuxième rang, dit qu'il n'avait pas très soif non plus. Demain, tu marcheras la langue comme une semelle, et pourtant, ce soir, tu dors bien.
+* cruel | Dix coups, devant son fils. -> @retour ; aff cruaute+2 ; compte cruaute+1 ; flag legion_disciplinee ; flag leg_fouet_pere
++ On compte à voix haute. Le garçon compte aussi. Personne ne boira plus deux fois. Le soir, tu passes devant leur toile, et tu entends le père expliquer à son fils que tu as eu raison.
+* rusé | Demander qui, ici, n'a jamais triché. Qu'il s'avance. -> @retour ; aff ruse+2 ; flag leg_qui_triche ; bloque dtag:secret :: {defaut} : tout le monde saurait, à ta voix, que tu as triché aussi.
++ Un long silence. Des sandales grattent le sol. Quelqu'un tousse. Puis un vieux éclate de rire, et ça gagne tout le cercle, et l'on relâche le maçon avec une bourrade. L'intendant, lui, ne rit pas. Il recompte ses outres.
+
+=== ev_armee_souffleur
+@pool armee
+@lieu arm_camp
+@journal Le souffleur | Un homme fait des bols avec le désert.
+Sous une toile, à l'écart, un homme a allumé un feu. C'est absurde. Il fait une chaleur à cuire un œuf sur un casque, et lui, il souffle sur des braises, le visage ruisselant de rien, parce qu'il n'a plus de sueur.
+Il fait fondre le verre. Il en tire une bulle rouge au bout d'un tube de lance, il la tourne, il la caresse avec un chiffon mouillé de salive. Un bol. Il le pose à côté d'une trentaine d'autres.
+« Souffleur », dit-il. « Trois générations. J'ai jamais eu une aussi belle matière. » Il lève le bol vers le soleil, et une tache rose tremble sur ton visage. « Dans la Cité, il leur en faudra. Des gens qui arrivent, ça a besoin de bols. »
+Il les a tous emballés dans sa propre cuirasse. Il marche sans, depuis dix étapes.
+* compatissant | L'aider à en envelopper un de plus. -> @retour ; aff compassion+1 loyaute+1 ; souvenir Bol de Verre Rouge :: Un petit bol soufflé dans un désert, pour une ville qui n'existait pas. L'eau y reste fraîche un peu plus longtemps qu'ailleurs.
++ Vous l'enroulez dans une manche. Il te l'offre. « Pour quand tu seras arrivé{|e} », dit-il. Il est mort deux étapes plus tard, assis, un tube à la main. On s'est partagé les bols, un par rang, et pas un seul n'a été cassé.
+* rusé | Lui demander comment la lumière change dans le verre, selon ce qu'il y a dessous. -> @retour ; aff curiosite+2 ; flag eclaireur_desert ; flag leg_souffleur
++ « Rouge foncé, c'est plein. Rouge clair, c'est creux », répond-il, comme une évidence. « Et quand ça tire sur le vert, faut pas y aller. J'ai jamais su pourquoi. Ça me rappelle la menthe. » Tu y repenses souvent.
+* cruel | Lui ordonner de laisser les bols, et de remettre sa cuirasse. -> @retour ; aff survie+1 cruaute+1 ; compte commande+1 ; flag leg_bols_laisses
++ Il obéit. Il les aligne sur le verre, bien droits, du plus petit au plus grand, comme pour une table. La colonne passe devant. Pendant longtemps, en se retournant, on voit une ligne de points roses, et l'on dirait que quelqu'un attend des invités.

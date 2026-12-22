@@ -1,0 +1,152 @@
+# Réserve « cour » : la Cour du Roi Sans Visage (Deuxième Cauchemar A)
+# Tirée deux fois : après le troisième plat (2 événements) et après la
+# chasse des Valets (3 événements). Rien ici ne doit dater la nuit.
+
+=== ev_cour_bal
+@pool cour
+@lieu cour_salle
+@journal Le bal | Trois cents danseurs, et une seule personne qui se trompe de pas.
+Une nuit, après les desserts, on pousse les tables. Un orchestre joue, dont personne ne tourne les pages. Les courtisans se lèvent et dansent, en cercles parfaits, comme les figurines d'une boîte à musique.
+Tu es adossé{|e} à une colonne quand tu la vois. Une danseuse au loup de velours noir, dans une robe trop grande pour elle. Elle est douée. Elle sourit comme il faut. Mais au troisième tour, elle se trompe de pied, une demi-seconde, et elle rougit.
+La cire ne rougit pas.
+Elle a vu que tu avais vu. Elle traverse la piste sans perdre le rythme, s'arrête devant toi et tend la main, avec la grâce exacte des autres. Sa paume est couverte de cals de lessive. Elle tremble.
+« Dansez », souffle-t-elle sans remuer les lèvres. « S'il vous plaît. Mon frère est à la table neuf. Je voulais juste passer à côté de lui. »
+* compatissant | Danser avec elle, et la mener de cercle en cercle jusqu'à la table neuf. -> @retour ; aff compassion+2 courage+1 ; flag danseuse
++ Vous mettez onze tours à y arriver. Son frère est assis très droit, dans un habit prune. Elle passe si près que sa manche lui frôle l'épaule. Elle ne s'arrête pas. Elle ne pleure pas non plus, pas avant l'escalier de service. « Il détestait le violet », dit-elle.
+* rusé | Danser, et lui demander en échange ce que disent les lavandières. -> @retour ; aff ruse+1 curiosite+1 ; flag danseuse ; flag question_roi
++ « Ses draps sont toujours propres », te dit-elle entre deux tours. « Il ne dort pas dedans. Mais ses gants, on en lave une paire par nuit, et l'intérieur est mouillé de larmes. » Elle passe devant la table neuf, les yeux grands ouverts, et elle ne rate plus aucun pas.
+* prudent | Refuser d'un signe de tête. Si on la remarque, on te remarquera avec elle. -> @retour ; aff survie+2 ; flag cour_refuse_danse
++ Elle repart dans la ronde, seule, et la ronde a un trou là où devrait être son cavalier. Le Roi tourne la tête vers ce trou. Tu regardes tes chaussures. La nuit suivante, il y a un loup de velours noir sur un visage de cire, à la table neuf.
+
+=== ev_cour_enfant
+@pool cour
+@lieu cour_cuisines
+@effets decouvre cour_cuisines
+@journal Le marmiton | Noé, huit ans, tourne la broche.
+Tu es descendu{|e} chercher de l'eau, et tu tombes sur le seul être humain du palais qui chantonne. Un marmiton de huit ans, assis sur un tabouret, qui tourne une broche plus lourde que lui. Il a les joues rouges et un bandage au pouce.
+« Toi, tu goûtes », dit-il en te voyant. Ce n'est pas une question. « C'est comment, là-haut ? C'est vrai qu'il y a des étoiles au plafond ? »
+Tu dis que ce sont des lustres. Il a l'air déçu. Il tourne sa broche un moment.
+« Mon copain Lucas est monté porter le sel », dit-il. « Il est pas redescendu. Bertil dit qu'il a eu une promotion. » Il réfléchit, le nez plissé. « Mais Bertil, il ment en regardant ses pieds. »
+La graisse tombe dans le feu et siffle. Il ne te regarde plus quand il demande, très bas : « Est-ce qu'ils vont me manger, moi aussi ? »
+* compatissant | Promettre que non. -> @retour ; aff compassion+2 ; flag promesse_marmiton
++ Tu promets. Il te dévisage avec beaucoup d'attention, et tu ne regardes pas tes pieds. « D'accord », dit-il enfin, et il se remet à chantonner. Il s'appelle Noé. Tu remontes les trois étages avec une boule dans la gorge. Tu as fait des serments à des Clans qui pesaient moins lourd.
+* rusé | Lui apprendre une cachette, et un signal. -> @retour ; aff ruse+2 compassion+1 ; flag cour_cachette_noe
++ Sous la troisième table de la salle, il y a un creux entre les tréteaux. Un enfant y tient. « Si je tape trois fois avec ma cuillère, tu y vas, et tu n'en sors plus. » Il répète le geste sur son genou, toc, toc, toc, très sérieux. Il s'appelle Noé. Il trouve que c'est un bon jeu.
+* cruel | Lui dire la vérité. Il est assez grand pour la poser, il est assez grand pour l'entendre. -> @retour ; aff cruaute+1 courage+1 ; flag cour_verite_noe
++ « Oui », dis-tu. « Si on ne fait rien. » La broche s'arrête. Il ne pleure pas. Il essuie son nez sur son bandage, et il demande où sont rangés les petits couteaux. Le lendemain, il ne chantonne plus.
+
+=== ev_cour_bibliotheque
+@pool cour
+@lieu cour_tour
+@effets decouvre cour_tour
+@journal Les registres | Quatre siècles de menus.
+La tapisserie aux lévriers bouge, alors qu'il n'y a pas de vent. Derrière, une porte basse, et derrière la porte, une pièce sans fenêtre où l'on respire de la poussière plus que de l'air.
+Des registres. Des centaines, reliés en cuir, rangés par siècle. Tu en ouvres un. Des colonnes, d'une écriture appliquée : nuit, plat, vin, nom. Au début, tu prends les noms pour ceux des cuisiniers.
+Puis tu remarques que le même nom ne revient jamais.
+Tu remontes les années, un livre après l'autre, les doigts noirs. Les écritures changent. Il y a eu quatorze intendants. L'un d'eux a dessiné une petite croix en face de chaque nom, sur dix pages, puis il a arrêté. Un autre a taché la dernière ligne. Et au bas de la toute première page du tout premier livre, une seule entrée, presque effacée : « Nuit 1. Iseult. Inachevée. »
+?dtag:runes :: Le dernier registre, tout au fond, est écrit en runes. {defaut} : les pages restent grises, et tu passes la main dessus comme un aveugle.
+* rusé | Emporter le registre de ce siècle-ci, sous ta robe. -> @retour ; aff ruse+1 curiosite+1 ; souvenir Registre des Cent Nuits :: Un livre de comptes qui note les noms de ceux qui ont été servis au Roi. ; flag cour_registre
++ Il pèse contre tes côtes toute la soirée, pendant que tu goûtes, que tu attends, que tu hoches la tête. L'intendant regarde ta robe, puis ton visage. Il a remarqué. Il ouvre un cahier neuf et recopie tout de mémoire, sans dire un mot.
+* compatissant | Lire les noms. Tous ceux de ce siècle, à voix haute. -> @retour ; aff compassion+2 loyaute+1 ; flag cour_noms_lus
++ Il y en a presque cent. Ça te prend une bonne partie de la nuit. À la fin, tu n'as plus de voix, et la poussière de la pièce est retombée, comme si quelque chose avait fini de bouger. En sortant, tu remets la tapisserie bien droite.
+* audacieux | Mettre le feu aux registres. Plus de comptes, plus de banquet. -> @retour ; aff courage+1 cruaute+1 ; flag cour_registres_brules
++ Le vieux cuir prend bien. Tu regardes quatre siècles s'enrouler et noircir, et tu te sens lég{er|ère}, jusqu'à ce que tu penses que ces livres étaient le seul endroit au monde où ces noms étaient encore écrits. Il est trop tard pour cette pensée.
+
+=== ev_cour_garde
+@pool cour
+@lieu cour_salle
+@journal Le garde qui cligne | Un garde de la salle est encore vivant.
+Il y a deux gardes à la porte de la salle du trône, du matin au soir, immobiles, la hallebarde droite. Tu passes entre eux vingt fois par jour. La vingt et unième, celui de gauche éternue.
+Vous vous figez tous les deux.
+Il a une moustache rousse et des yeux de lapin. Il jette un regard à son collègue, qui a une mouche sur l'œil ouvert et ne s'en plaint pas. « Je vous en prie », dit-il entre ses dents. « Ça fait trois ans. Trois ans que je ne bouge pas. J'ai une crampe depuis novembre. »
+Il s'appelle Corentin. Il s'est engagé pour la solde. Le premier soir, il a compris que les autres ne respiraient pas, et il a fait la seule chose qui lui est venue à l'esprit : il a arrêté de respirer aussi, quand on le regardait.
+« Vous êtes près du Roi », souffle-t-il. « Faites-moi muter. Aux cuisines, aux écuries, aux latrines. N'importe où où l'on a le droit de se gratter. »
+* compatissant | Glisser son nom à l'intendant, entre deux plats. -> @retour ; aff compassion+2 ; flag cour_garde_mute
++ L'intendant fait une erreur dans son registre. Une très belle erreur, à l'encre. Le lendemain, il y a de la cire neuve dans l'armure de gauche, et aux cuisines, un grand roux qui porte des seaux en pleurant de bonheur chaque fois qu'il se gratte le nez.
+* rusé | Accepter, contre les clés de la galerie royale. -> @retour ; aff ruse+2 ambition+1 ; flag cour_garde_mute ; flag cour_cles
++ Il te les donne avec soulagement. « De toute façon, je n'ai jamais osé m'en servir. » Tu les essaies la nuit même, une par une. L'une d'elles ouvre une pièce où il n'y a qu'un berceau, vide, recouvert d'un drap propre. Tu refermes sans bruit.
+* cruel | Le signaler au Roi. Un garde qui triche, ça vaut une faveur. -> @retour ; aff cruaute+2 ambition+1 ; compte trahison+1 ; flag faveur_roi ; flag cour_garde_vendu
++ « Un vivant ? » disent les murs, ravis. « Dans ma porte ? » Le soir même, le garde de gauche ne cligne plus. Il a gardé sa moustache rousse. On t'a servi, à toi aussi, une part de gâteau. Elle est restée sur l'assiette.
+
+=== ev_cour_couturiere
+@pool cour
+@lieu cour_tour
+@journal Les mesures | Une couturière est venue prendre tes mesures.
+On frappe à ta porte. Une petite femme en gris entre à reculons, un mètre autour du cou, une bouche pleine d'épingles. Elle ne te demande pas la permission. Elle mesure ta nuque, tes épaules, le tour de tes poignets.
+« Le blanc vous ira », dit-elle à travers les épingles. « Le Roi l'a demandé pour la fin du banquet. »
+Tu demandes à quoi sert un habit de fête pour un{|e} goûteu{r|se}. Elle continue à écrire des chiffres sur son bras, à la craie. Elle a de très jolis chiffres.
+« J'ai habillé toute la salle », dit-elle. « Au début, je faisais les ourlets à la va-vite. Je me disais, ils ne vont pas se plaindre. Et puis j'ai pensé que c'était la dernière chose que quelqu'un ferait pour eux. » Elle retire une épingle de sa bouche. « Alors je les fais bien. »
+Le mètre s'arrête autour de ta gorge. Elle attend, tout doucement, que ton pouls passe.
+* compatissant | Lui demander qui a cousu ses habits à elle. -> @retour ; aff compassion+2 ; flag cour_couturiere_amie
++ Elle reste un moment la craie en l'air. « Personne », finit-elle par dire. « C'est drôle. » Elle revient deux jours plus tard avec ta robe grise reprisée, et dans la doublure, une poche secrète, à la taille d'un petit flacon ou d'un petit couteau. Elle ne fait aucun commentaire.
+* rusé | Lui faire noter de fausses mesures. Trop larges. De quoi cacher quelque chose dessous. -> @retour ; aff ruse+2 ; compte mensonge+1 ; flag cour_habit_large
++ Tu gonfles la poitrine, tu écartes les coudes. Elle écrit des chiffres qu'elle sait faux, sans sourciller. « Ça tombera mal », dit-elle seulement. « Tant mieux », réponds-tu. Elle pique une épingle dans sa manche, et tu crois bien qu'elle sourit, avec sa vraie bouche.
+* audacieux | Lui dire que tu ne porteras jamais cet habit. -> @retour ; aff courage+2 ; flag cour_refuse_habit
++ « Ils disent tous ça », répond-elle en repliant son mètre. Puis, sur le seuil : « Le dernier goûteur aussi. L'habit vert, table quatre. Il était si maigre qu'il a fallu tout reprendre. » Elle a l'air de s'en excuser.
+
+=== ev_cour_portrait
+@pool cour
+@lieu cour_tour
+@journal Le portrait gratté | Quelqu'un repeint le visage du Roi, la nuit.
+Dans la galerie des portraits, au bout, là où les toiles sont grattées jusqu'au bois, il y a une chandelle posée par terre. Et devant la chandelle, à genoux, le Roi.
+Tu t'aplatis derrière un rideau. Il est seul. Pas de voix dans les murs, pas de couverts qui tremblent. Il a enlevé un gant. Il tient un pinceau, très mal, comme un enfant, et il essaie de peindre quelque chose sur le bois nu, à l'endroit où il y avait un visage.
+Un ovale. Deux points. Il s'arrête. Il cherche. Il efface avec son pouce et recommence.
+Il ne se souvient plus.
+Ça dure deux minutes, peut-être moins. Puis son dos se redresse d'un coup, comme tiré par une ficelle, et le pinceau tombe. Les murs soupirent. Le Roi regarde ses doigts tachés de peinture avec dégoût. Il s'en va sans se retourner.
+* compatissant | Ramasser le pinceau, et finir l'ovale. Un nez. Une bouche. Pas très ressemblants. -> @retour ; aff compassion+2 ; flag cour_portrait_fini
++ Ce n'est le visage de personne. La nuit suivante, tu repasses. Quelqu'un a corrigé, d'une main maladroite : il a ajouté un pli, entre les sourcils. Et sous le cadre, posé bien en évidence, il y a un petit pot de peinture neuve. Pour toi, on dirait.
+* rusé | Regarder les autres portraits de près, et chercher à quel moment il a changé. -> @retour ; aff curiosite+2 ; flag question_roi
++ Entre la toile sans masque et la première avec, la date est la même. Le même jour, le même habit, le même peintre. Sur la seconde, les mains sont crispées sur les accoudoirs. Un détail te retient : c'est la main gauche qui se débat. La droite est parfaitement calme.
+* cruel | Barbouiller le bois. S'il cherche son visage, autant qu'il ne le trouve jamais. -> @retour ; aff cruaute+2 ; flag cour_portrait_sali
++ Tu y vas à pleines mains. La nuit suivante, dans toute l'aile, on entend un bruit de sanglots, sans savoir d'où il vient. Il ne vient pas des murs. Les domestiques se bouchent les oreilles. Tu ne dors pas très bien non plus.
+
+=== ev_cour_cloche
+@pool cour
+@lieu cour_jardins
+@effets decouvre cour_jardins
+@journal La cloche muette | Dans la chapelle du palais, une cloche sans battant.
+Il y a une chapelle, à l'angle des jardins de pierre. La porte n'est pas fermée. Personne n'y vient, c'est tout. Des bancs renversés, un autel nu, et au-dessus, une cloche verte, avec une corde qui pend.
+Tu tires la corde. Par réflexe, comme tout le monde. La cloche bascule, lourdement, et il n'y a aucun son. On lui a retiré le battant.
+« Il ne supportait plus de l'entendre », dit une voix derrière toi.
+L'intendant. Il est venu sans chandelle. Il s'assoit sur un banc, son registre sur les genoux, et il a l'air d'un homme qui n'avait pas prévu de parler. « Elle sonnait pour leur mariage. Puis pour elle, quand la fièvre l'a prise. C'est ce jour-là qu'il a commandé le masque. Pas parce qu'il avait peur de mourir. » Il lisse la couverture du registre. « Parce qu'il avait peur qu'il n'y ait plus personne pour se souvenir d'elle. »
+Il hausse les épaules. « Maintenant, il a oublié son nom. C'est écrit nulle part. »
+?flag:cauchemar_cloches :: Une cloche sans battant. Tu en as connu une autre. Tes mains se rappellent le poids du bronze, et tu recules d'un pas, sans savoir pourquoi tu as cessé de respirer.
+* rusé | Chercher le battant. On ne jette pas un objet comme ça, on le cache. -> @retour ; aff curiosite+2 ; flag cour_battant ; souvenir Battant de la Reine :: Un petit battant de cloche en bronze. Quand on le serre dans le poing, les voix qui ne viennent de nulle part se taisent un instant.
++ Il est sous l'autel, enveloppé dans une robe de mariée. Tu le remets en place sans l'accrocher, puis tu changes d'avis et tu le gardes. L'intendant t'a regardé{|e} faire. Il n'a rien écrit.
+* compatissant | T'asseoir à côté de lui, et te taire. -> @retour ; aff compassion+1 loyaute+1 ; flag cour_intendant_ami
++ Vous restez là longtemps, tous les deux, sous la cloche qui ne sonne pas. « J'ai une fille », dit-il finalement. « Elle croit que je travaille dans une banque. » En partant, il oublie son plan du palais sur le banc. Il fait très bien semblant de l'oublier.
+* prudent | Lui demander pourquoi il te raconte ça. -> @retour ; aff survie+1 curiosite+1 ; flag cour_intendant_question
++ « Parce que le précédent me l'avait demandé, et que je n'ai pas répondu », dit-il. « Et maintenant, il est à la table quatre, et je lui sers son vin tous les soirs. » Il se lève. Il a vieilli depuis que tu es là.
+
+=== ev_cour_gardemanger
+@pool cour
+@lieu cour_cuisines
+@combat
+@effets decouvre cour_cuisines
+@journal Le garde-manger | Ce que le Roi ne finit pas.
+Une lavandière t'attrape au passage. Il y a un bruit dans le garde-manger du fond, celui qu'on n'ouvre plus. Son petit garçon est parti voir. Il y a une heure.
+La porte est épaisse de deux mains. Derrière, il fait si froid que ton souffle blanchit. Des crochets, des étagères vides, un sol qui colle. Et au fond, quelque chose d'assis, qui tourne le dos.
+C'est gros comme une armoire. C'est fait de restes. Tout ce que le Roi a laissé dans son assiette en quatre siècles : des oreilles, des profils, des moitiés de sourires, pris dans une graisse blanche. Ça bourdonne. Une centaine de bouches qui essaient de dire la même phrase, et qui n'y arrivent pas ensemble.
+[[La Desserte. Démon Éveillé.]]
+Le petit est dans le coin, derrière un tonneau, les deux mains sur la bouche. Entre vous et lui, il y a la chose. Elle se retourne.
+* audacieux | Décrocher un croc de boucher, et lui rentrer dedans. -> @retour ; aff courage+2 ; compte affront+1 ; flag desserte_croc ; test aff:courage>=41 / aff:cruaute>=25 sinon ev_cour_gardemanger_blesse
++ Le croc entre comme dans du beurre froid. Tu tires, tu arraches, tu recommences, et les bouches tombent une à une en disant merci, ou pitié, ou rien. Quand ça ne bouge plus, tu tends la main vers le tonneau. Le petit met longtemps à la prendre. Tu es couvert{|e} de gens.
+* prudent | Laisser {capa} vous ouvrir un passage, prendre le petit, et claquer la porte. -> @retour ; aff survie+1 loyaute+1 ; si famille:mouvement / famille:garde / famille:ombre / famille:perception ; flag desserte_porte
++ Trois secondes. Ton Aspect t'en donne trois, et tu n'en prends que deux. L'enfant sous le bras, tu jettes la porte derrière toi, et sa mère la verrouille avec une barre de fer. De l'autre côté, on gratte, un moment, très doucement. Puis on renonce.
+* audacieux | Achever ces restes d'un seul coup de {capa}, proprement. Ils ont assez attendu. -> @retour ; aff courage+1 compassion+1 ; si famille:force / famille:element / famille:mort / famille:soin ; flag desserte_finie
++ Ton Aspect passe à travers elle comme une vague tiède. Les cent bouches se taisent. Une seule finit la phrase, celle qu'elles essayaient de dire depuis le début : « On avait encore faim. » Puis la graisse blanche s'affaisse, et il n'y a plus qu'une flaque, et un enfant qui pleure contre ta hanche.
+* compatissant | Lui parler. Poser la cuillère, montrer tes mains vides, et avancer jusqu'à l'enfant. -> @retour ; aff compassion+3 ; flag desserte_parle ; test aff:compassion>=46 / famille:parole / famille:esprit sinon ev_cour_gardemanger_blesse
++ « Je viens juste chercher le petit », dis-tu. Les bouches se taisent, l'une après l'autre, comme une salle de classe. La chose se décale. Elle fait de la place. Quand tu repasses devant elle, l'enfant dans les bras, une moitié de visage de femme te dit distinctement : « Couvrez-le bien. »
+
+=== ev_cour_gardemanger_blesse
+@lieu cour_cuisines
+@effets blessure engelures_cour Bras gelé :: La Desserte t'a serré{|e} contre elle dans le froid. Ton bras gauche est blanc jusqu'au coude, et il répond avec un temps de retard.
+@journal Le froid | La Desserte t'a pris{|e} dans ses bras.
+Elle ne mord pas. Elle t'embrasse. Des bras sans mains se referment autour de toi, la graisse froide te monte jusqu'au menton, et cent bouches se mettent à te raconter leur vie en même temps, dans le cou, dans les cheveux, dans l'oreille.
+Tu cesses de sentir ton bras. Puis tu cesses de t'en soucier.
+C'est l'enfant qui te sauve. Il est sorti de derrière son tonneau, il a pris le croc à deux mains, et il a planté ça dans ce qu'il a pu atteindre. La chose a poussé un petit cri étonné. Tu es tombé{|e} à genoux, tu as attrapé le garçon par la ceinture, et tu as rampé vers la porte.
+Sa mère a tiré la barre derrière vous. Elle ne te lâche plus. Elle frotte ton bras blanc entre ses mains rouges, elle frotte, elle frotte, en répétant que ça va revenir.
+* prudent | Laisser faire, et attendre que ça revienne. -> @retour ; aff survie+1
++ Ça revient, un peu. Le coude plie. Les doigts, eux, prennent leur temps.
+* compatissant | Dire au petit que c'est lui qui t'a sauvé{|e}. -> @retour ; aff compassion+1 loyaute+1
++ Il y réfléchit très sérieusement. « Alors on est quittes », dit-il. Le lendemain, il y a un caillou blanc sur ton oreiller. C'est, paraît-il, le plus beau qu'il ait.
