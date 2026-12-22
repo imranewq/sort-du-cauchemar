@@ -2,7 +2,7 @@
 
 À lire en premier à chaque nouvelle session. Voir ensuite `docs/AVANCEMENT.md` (où on en est), `docs/PLAN.md` (plan validé) et `docs/DSL.md` (langage des scènes).
 
-**Priorité actuelle (demande de l'utilisateur, 2 décembre)** : étape 3, réécrire en version longue les Actes II, III et IV : faits. Suite : à confirmer avec l'utilisateur (Actes V à VIII). Le plan détaillé est dans `docs/AVANCEMENT.md`, section « Étape 3 en cours ».
+**Où on en est (22 décembre)** : étape 3 terminée (Actes II, III et IV en version longue) et bugs de récit corrigés. Lire d'abord `docs/AVANCEMENT.md`, section « Point de reprise ». Prochaine étape à confirmer avec l'utilisateur : Acte V et les Deuxièmes Cauchemars.
 
 ## Le projet
 

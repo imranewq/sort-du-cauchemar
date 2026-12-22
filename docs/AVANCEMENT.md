@@ -101,9 +101,9 @@ Ordre de travail conseillé. Pousser après chaque point.
    - la recherche ciblée du validateur choisit l'image avant le sommeil qui mène au bon Cauchemar, vise un Aspect porteur de l'étiquette pour les Défauts liés à l'Aspect, et insiste jusqu'à 12 000 essais pour les Aspects rares ;
    - styles : 0,5 % de même Aspect entre deux styles différents ; aucun Défaut au-dessus de 18 % des parties au hasard.
 
-## Étape 3 en cours : Actes II et III terminés
+## Étape 3 : terminée (Actes II, III et IV)
 
-**Demande de l'utilisateur (2 décembre)** : réécrire jusqu'à l'Acte III inclus, pour avoir au plus vite une version jouable en version longue du Prologue à la fin de l'Acte III. Les Actes II et III sont réécrits (version jouable en version longue du Prologue à la fin de l'Acte III). L'Acte IV et la suite restent en texte du prototype pour l'instant (ils fonctionnent déjà).
+**Demande de l'utilisateur (2 décembre)** : une version jouable en version longue au plus vite. Fait : le Prologue, l'Acte I, les 5 Premiers Cauchemars et les Actes II, III et IV sont en version longue (jusqu'à l'appel du Deuxième Cauchemar). Les Actes V à VIII et les Cauchemars 2 à 5 restent en texte du prototype (ils fonctionnent).
 
 ### 3.1 Acte II : l'Académie de l'Éveil (`histoire/acte2_academie.txt`, réserve `histoire/evenements/ev_aca.txt`) : terminé
 - [x] Réécrit en version longue sur 4 semaines : 24 scènes par partie (18 du fichier et 6 événements tirés en trois fois), environ 11 700 mots.
@@ -150,6 +150,26 @@ Ordre de travail conseillé. Pousser après chaque point.
 - [x] Numéro de version affiché en bas de l'écran titre (date de construction), pour vérifier qu'on ne joue pas une ancienne version gardée en cache.
 - [x] Deux choix du Col qui recevaient le même récit : chacun a maintenant le sien.
 - [x] Récits immédiats ajoutés aux choix d'événements des réserves en version longue (Prologue, 5 Premiers Cauchemars, Académie, Rivage, Cité, monde éveillé, Sud) : 316 récits. Restent sans récit les réserves du prototype (`ev_cauchemars_2_3`, `ev_sommet_audela`), à traiter quand ces actes seront réécrits.
+
+## Point de reprise (22 décembre)
+
+**État** : tout est commité et poussé sur `main` (dernier commit : « Récits sautés… »). `npm run valider` sans erreur, `npm run test:e2e` : 6 tests passent. Le jeu est en ligne sur https://imranewq.github.io/sort-du-cauchemar/ (dépôt public, Pages activé, publication automatique à chaque envoi). L'écran titre affiche la date de version.
+
+**Ce qui a été fait depuis l'étape 2** :
+- Actes II, III, IV réécrits en version longue, avec 4 nouvelles réserves ou réserves étoffées (`aca`, `rivage`, `cite`, `eveil`, `sud`).
+- Dame Ilse (Valor) renommée Dame Isolde.
+- Moteur : récit immédiat des choix (lignes `+` sous un choix, voir `docs/DSL.md`). Correction des bugs signalés par l'utilisateur : récits décalés et récits sautés (le résultat d'un choix raconté après les événements, deux scènes plus tard), réussites racontées après un échec. Le validateur signale ces deux motifs. Outil : `node outils/recits.js`.
+- Récits de conséquence ajoutés à 316 choix d'événements (toutes les réserves en version longue).
+
+**Règles à respecter en écrivant (apprises sur ces bugs)** :
+- Un choix qui mène à `~reserve>suite`, ou à une scène qui ne le raconte pas suivie d'un tirage : son résultat va dans des lignes `+` sous le choix, jamais dans la scène d'après.
+- Chaque choix d'événement (`-> @retour`) a une ligne `+` qui raconte sa conséquence.
+- Un flag posé avant un `test` ne doit pas faire raconter une réussite après un échec : protéger avec `& !flag:échec` ou poser le flag après le test.
+- Vérifier avec `npm run valider -- --parties 2000 --detail` (aucun « récit décalé » ni « récit sauté » dans ses propres scènes) et `node outils/recits.js`.
+
+**Avertissements restants connus** (texte du prototype, à régler en réécrivant ces Cauchemars) : `2_cour.txt` (2 récits décalés qui sont de vraies conséquences, 4 avertissements de cohérence), `3_brasier.txt` (1). Les réserves du prototype `ev_cauchemars_2_3` et `ev_sommet_audela` n'ont pas encore de lignes `+`.
+
+**Prochaine étape (à confirmer avec l'utilisateur)** : Acte V (`acte5_maitre.txt`) et les deux Deuxièmes Cauchemars (`2_cour.txt`, `2_legion.txt`, réserves `cour` et `armee`), en version longue, avec la même méthode (voir `CLAUDE.md`).
 
 ### Ensuite
 - [ ] Étape 4 selon `docs/PLAN.md` : Actes V à VIII et les Cauchemars suivants, en version longue (à confirmer avec l'utilisateur).
