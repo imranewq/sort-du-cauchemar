@@ -18,7 +18,7 @@ export default defineConfig({
   define: { __VERSION__: JSON.stringify(VERSION) },
   // Chemins relatifs : le jeu fonctionne sur GitHub Pages (sous-dossier) et en local.
   base: './',
-  build: { target: 'es2020', chunkSizeWarningLimit: 2000 },
+  build: { target: 'es2020', chunkSizeWarningLimit: 4000 },
   plugins: [
     verifierHistoire(),
     VitePWA({

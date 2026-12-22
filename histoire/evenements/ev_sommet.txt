@@ -1,0 +1,190 @@
+# Réserve « sommet » (Acte VII) : ce que devient une vie de Saint.
+# Tirée deux fois, avant l'arrivée du Masque d'argent.
+# Attention : Rhyse, Effie, Cassie peuvent être morts (voir @condpool).
+
+=== ev_sommet_disciple
+@pool sommet
+@lieu ?
+@journal Le disciple | Quelqu'un a marché trois jours pour te voir.
+Il est sur ton paillasson. Il a quatorze ans, quinze peut-être, il a des chaussures dépareillées. Il s'appelle Joss. Il vient des Périphéries, à pied, et il s'est entraîné tout le long du chemin, à en juger par l'état de ses mains.
+« Je veux que vous m'appreniez », dit-il.
+« Quoi ? »
+Il n'avait pas prévu la question. Il ouvre la bouche. « Tout », dit-il.
+Il est mauvais. Tu le vois tout de suite, à sa façon de se tenir. Il a peur de ses propres coudes. S'il entre dans un Cauchemar comme ça, il y restera dix minutes. Il le sait peut-être. Il a une petite toux, et il s'excuse à chaque fois.
+« J'ai les runes depuis avant-hier », ajoute-t-il. Il regarde ses chaussures. « Il me reste neuf jours, à peu près. »
+* compatissant | Le faire entrer. Neuf jours, c'est court. On commence par la soupe. -> @retour ; aff compassion+1 loyaute+2 ; rel Joss+20 allié "Il est venu à pied des Périphéries, neuf jours avant son Premier Cauchemar. Tu lui as appris ce que tu as pu."
++ Tu ne lui apprends pas à se battre. Tu lui apprends à dormir assis, à compter les sorties, à ne pas suivre les gens gentils. Le neuvième soir, il s'allonge. Tu restes. Il se réveille le lendemain, Dormeur, vivant, avec une oreille en moins, et il dit : « J'ai compté les sorties. »
+* prudent | Lui dire la vérité : neuf jours ne suffiront pas. L'envoyer à l'Académie. -> @retour ; aff survie+1 loyaute+1 ; flag disciple_academie
++ Il hoche la tête. Il remercie. Trois semaines plus tard, tu reçois un mot de l'Académie. Ils l'ont pris. Il est en vie. Il est mauvais, écrit l'instructeur, « mais il se relève d'une façon qui énerve tout le monde ».
+* cruel | Fermer la porte. Tu n'es pas une école. -> @retour ; aff ambition+1 cruaute+1 ; flag disciple_porte
++ Il reste là toute la nuit. Tu l'entends tousser. Au matin, il n'y est plus. Le dixième jour, sans raison, tu cherches son nom dans les listes. Tu le trouves. Il avait bien écrit l'adresse, en cas : c'était la tienne.
+
+=== ev_sommet_maison
+@pool sommet
+@lieu ?
+@journal La maison, encore | Tu es retourné{|e} là où tout a commencé.
+?orig:peripherie :: L'auvent est toujours là. La vieille Nan est morte pendant la guerre, d'un hiver, comme tout le monde. On a gardé son tabouret. Personne ne s'assoit dessus. À côté, un gamin a installé des gamelles, et il compte ses clients dans une langue de chiffres que tu reconnais.
+?orig:ville :: Ta mère a repeint la cuisine. Elle a rétréci. Elle t'ouvre, elle te regarde, et tu la vois hésiter à t'embrasser, comme on hésite à toucher un tableau. « Tu as mangé ? » finit-elle par dire, et ça va mieux, d'un coup, pour tous les deux.
+?orig:orphelinat :: L'Orphelinat n° 9 porte ton nom, sur une plaque. Dessous, les fenêtres ferment toujours aussi mal. Tomas y travaille. Il court après des morveux avec une serviette. « T'as vu ta plaque ? » crie-t-il. « On l'a payée avec le budget des matelas. »
+?orig:vassal :: Tes parents vivent dans une petite maison, loin des Hauts-Quartiers. Ils ne servent plus personne. Ton père a un potager. Quand tu passes la barrière, il se met au garde-à-vous, par réflexe, un poireau à la main, et il reste comme ça, horriblement gêné.
+Tu t'assois. La chaise craque. Tu fais très attention à tes mains.
+Il y a une marque, sur le mur, à hauteur de hanche. C'est toi qui l'avais faite, avec un clou. Tu t'étais mesuré{|e}. Tu avais écrit une date, et : « bientôt ».
+* compatissant | Rester une nuit entière. -> @retour ; aff loyaute+2 compassion+1
++ On te donne le lit trop petit. Tes pieds dépassent. Tu écoutes la maison, ses tuyaux, ses petits bruits de bête. Personne ne te regarde dormir, cette nuit-là. Au matin, tu as une couverture de plus sur les jambes, et tu ne t'étais pas réveillé{|e}.
+* prudent | Laisser de l'argent sous une assiette, et repartir avant le café. -> @retour ; aff survie+1 compassion+1
++ Tu es au bout de la rue quand on te rappelle. On te court après, avec l'assiette, l'argent dessus, et une part de tarte. « Tu as oublié ça », te dit-on, sévèrement. Tu manges la tarte en marchant. Tu ne pleures pas, il y a du vent.
+* audacieux | Retrouver le clou, et faire une deuxième marque. -> @retour ; aff courage+1 ambition+1 ; flag marque_mur
++ Tu te mets contre le mur. Tu traces. Entre les deux traits, il y a la hauteur d'un bras. C'est tout. Tu regardes ça longtemps. Il y a quelque chose comme mille morts, là-dedans, et ça fait la longueur d'un bras.
+
+=== ev_sommet_cassie
+@pool sommet
+@lieu ?
+@condpool !statut:Cassie=mort
+@journal La vision de Cassie | Elle a vu si loin qu'elle a failli ne pas revenir.
+Cassie a frappé, elle est entrée, elle a trouvé une chaise du premier coup. Elle garde son manteau. Elle a des cernes jusqu'aux joues.
+« J'ai regardé trop loin », dit-elle. « D'habitude, il y a une limite. Comme un mur, au fond. Cette fois, il n'y avait pas de mur. »
+Tu lui donnes quelque chose de chaud. Elle le tient sans le boire.
+« Il y a quelqu'un, derrière tout ça », dit-elle. « Derrière les Souverains, derrière le Sort. Il ne nous veut pas de mal. Il ne nous veut rien. Il est occupé. Il tient quelque chose, et il est tellement, tellement fatigué. » Sa voix s'enroue. « Et il cherche qui va prendre la suite. C'est à ça qu'on sert. Tous. Depuis le début. C'est un entretien d'embauche. »
+Elle essaie de rire. La tasse tremble.
+« Je ne peux le dire à personne », dit Cassie. « Ça a l'air idiot, quand on le dit. »
+* compatissant | Lui dire de dormir ici. Ne pas lui poser une seule question. -> @retour ; aff compassion+2 loyaute+1 ; rel Cassie+15 allié "Elle a vu trop loin. Tu ne lui as rien demandé. Elle a dormi."
++ Elle dort douze heures, tout habillée. De temps en temps, elle dit un mot. Tu ne notes pas. Au réveil, elle tourne vers toi ses yeux qui ne voient rien. « Tu avais envie de demander », dit-elle. « Je l'ai entendu toute la nuit. Merci. »
+* rusé | Tout lui faire raconter, plusieurs fois, jusqu'au dernier détail. -> @retour ; aff curiosite+3 ; flag vision_audela ; rel Cassie+5 allié "Elle t'a donné sa vision la plus lointaine. Tu l'as prise en entier."
++ La couleur du métal. Le nombre des maillons. Ce que ça fait, comme bruit. Elle répond à tout. À l'aube, elle n'a plus de voix, et tu as onze pages. Sur la dernière, elle a dessiné, les yeux fermés, celui qui tient la chaîne. Il est de dos. Il te ressemble, mais tout le monde, de dos, ressemble à quelqu'un.
+
+=== ev_sommet_effie
+@pool sommet
+@lieu ?
+@condpool !statut:Effie=mort
+@journal Effie | Elle a défoncé ta porte. Elle était ouverte.
+« Oups », dit Effie, la poignée à la main.
+Elle a un sac de viande séchée sur l'épaule, une cicatrice de plus, et un sourire de pirate. Elle est Maîtresse, maintenant. Elle chasse des Démons, à son compte, « pour la viande », dit-elle, et il faut un moment pour comprendre que ce n'est pas une blague.
+Elle fait le tour de chez toi. Elle ouvre tes placards. Elle regarde ton lit bien fait, ton couteau sous l'oreiller, l'unique assiette.
+« C'est sinistre », conclut-elle. Elle vide le sac sur la table. « Tu manges avec qui ? »
+Tu cherches.
+« C'est bien ce que je dis », fait Effie. Elle s'assoit sur le lit, qui gémit. Elle a cessé de sourire. « Tu sais, j'ai vu des bêtes comme toi. Des grosses, toutes seules, en haut d'un caillou. Personne n'osait plus les approcher. Elles mouraient de faim, avec du gibier plein la vallée. »
+* compatissant | Sortir une deuxième assiette. Il n'y en a pas. Manger dans la casserole. -> @retour ; aff compassion+1 loyaute+2 ; rel Effie+20 allié "Vous avez mangé dans la casserole, jusqu'au matin."
++ Elle raconte la fois où elle a avalé une corne. Tu racontes la fois où tu as eu peur d'un coussin. Vous riez si fort qu'on tape au plafond. En partant, elle a laissé une assiette sur ta table. Elle est moche, elle est ébréchée, elle l'avait dans son sac depuis le début.
+* audacieux | « Emmène-moi. » Trois jours de chasse, sans rang, sans titre. -> @retour ; aff courage+2 ; rel Effie+15 allié "Vous êtes partis chasser trois jours, comme avant." ; echo Bête de la Chasse d’Effie :: Un écho rapporté d'une chasse insensée avec Effie. Il a trop de dents et bon caractère.
++ Trois jours dans la boue. Elle t'interdit de te servir de ton rang. Tu rates tout. Tu tombes dans un étang. Le dernier soir, tu attrapes enfin quelque chose, de tes mains, et tu cries comme un enfant, et Effie te regarde, et elle dit, très contente : « Ah, voilà. T'étais là-dessous. »
+* prudent | Lui dire que c'est dangereux, d'être vue avec toi, en ce moment. -> @retour ; aff survie+1 loyaute+1 ; rel Effie+5 allié "Tu lui as dit de ne pas rester. Elle est restée."
++ « Je sais », dit Effie. Elle met la poignée de porte dans ta main, comme si elle te la confiait. Elle dort en travers du seuil, cette nuit-là, avec son arc. Elle ronfle comme une forge. Tu n'as jamais aussi bien dormi.
+
+=== ev_sommet_ennemi
+@pool sommet
+@lieu ?
+@condpool flag:fin_traitre / !statut:Rhyse=mort
+@journal Un ancien ennemi | Quelqu'un du passé est revenu te regarder en face.
+?flag:fin_traitre :: Il te faut un moment. Il a vieilli par endroits. C'était un Dormeur du Château Lumineux. Il tenait une porte, la nuit où tu as trahi. Il a encore la marque des gonds sur les doigts.
+?flag:fin_traitre :: « Je ne viens pas me venger », dit-il. « J'y ai pensé. J'ai fait le voyage trois fois. Et puis je me suis dit : qu'est-ce que je ferais, le lendemain ? » Il a son bonnet dans les mains. « Je voulais voir si vous alliez bien. Je ne sais pas ce que j'espérais. »
+?!flag:fin_traitre :: C'est Rhyse. L'Héritier de l'Académie. Il porte toujours très bien l'uniforme, mais on dirait que l'uniforme ne sait plus à qui il appartient. Il est venu seul, à pied.
+?!flag:fin_traitre :: « J'ai une phrase », dit-il. « Je l'ai préparée. Elle commence par des excuses, ou bien par une provocation en duel. Je n'arrive pas à choisir. » Il se passe la main sur le visage. « Tout le monde est mort, dans ma promotion. Tout le monde. Il ne reste plus que toi à détester. »
+Tu es sur le seuil. Tu tiens un torchon. Il pleut derrière lui.
+* compatissant | Le faire asseoir. L'écouter jusqu'au bout. -> @retour ; aff compassion+2 loyaute+1 ; flag ennemi_ecoute
++ Ça prend la nuit. Ça part dans tous les sens. Il y a des noms, une histoire de chien, un frère. Vers cinq heures, il s'arrête au milieu d'une phrase. « C'est drôle », dit-il. « Je ne me rappelle plus le début. » Il lave sa tasse avant de partir.
+* audacieux | Lui proposer de se battre, dans la cour, sans arme et sans rang. -> @retour ; aff courage+2 ; compte affront+1 ; flag ennemi_duel
++ C'est ridicule. Vous glissez dans la boue. Il te casse le nez. Tu lui casses une dent. Au bout d'une heure, vous êtes assis dos à dos, à bout de souffle, sous la pluie. « Ça va mieux ? » demandes-tu. « Non », dit-il. Un temps. « Un peu. »
+* cruel | Refermer la porte. -> @retour ; aff cruaute+1 ambition+1 ; flag ennemi_porte
++ Doucement, sans claquer. Tu attends, la main sur la poignée. Tu ne l'entends pas partir. Quand tu rouvres, deux heures après, il n'y a personne, et une flaque, et au milieu de la flaque, sur le paillasson, deux traces sèches, à l'endroit de ses pieds.
+
+=== ev_sommet_poules
+@pool sommet
+@lieu ?
+@condpool flag:haldane_vaincu / flag:haldane_question / flag:haldane_rentre / flag:haldane_epargne
+@journal Les poules de Haldane | Il y en a onze, et elles ont toutes un prénom.
+C'est une petite maison, au bout d'un chemin. Une barrière bleue, un puits. Ça sent le foin.
+?flag:haldane_vaincu :: Il t'avait donné l'adresse, avant de mourir. Tu as mis des semaines à venir. La mangeoire est vide. Elles te regardent, toutes, avec une indignation parfaite.
+?flag:haldane_question / flag:haldane_rentre / flag:haldane_epargne :: Haldane est assis sur le banc. Il est en chemise. Il est mort, il n'y a pas très longtemps, et sans se presser. Il a les yeux ouverts sur le verger. Une poule rousse dort sur ses genoux.
+Au-dessus de la porte du poulailler, il y a des noms, sur des plaquettes de bois. Émeric. Sybil. Le Grand Tarn. Ce ne sont pas des noms de poules. Il y en a onze. Tu en connais trois. On a donné leur nom à des rues.
+La onzième plaquette est plus récente. Elle a été repeinte souvent. C'est le nom du père de Nephis. La poule en question est minuscule et très agressive.
+* compatissant | Leur donner à manger. En les appelant par leur nom. -> @retour ; aff compassion+3 ; flag poules_nourries
++ Tu jettes le grain. Tu dis les noms, tout haut, dans ce verger. Elles accourent. C'est ridicule, et tu as la gorge serrée. La petite, la onzième, te mord le doigt. Tu trouves un voisin, tu le paies pour vingt ans. Tu lui fais répéter la liste jusqu'à ce qu'il la sache.
+* rusé | Relever les noms et les dates. Onze meurtres, sur onze plaquettes. -> @retour ; aff curiosite+2 ruse+1 ; flag cherche_preuves ; flag poules_noms
++ C'est la confession la plus complète que l'on ait jamais écrite, et elle est couverte de fientes. Tu recopies tout. Dans un tiroir, tu trouves un sac de bonbons, des vieux, le même papier. Il en manque un.
+* prudent | Emmener la onzième. Quelqu'un voudra peut-être la rencontrer. -> @retour ; aff loyaute+2 ; flag poule_onze ; echo La Onzième Poule :: Une poule minuscule et très agressive. Elle porte le nom d'un homme qui allait devenir Suprême.
++ Elle te lacère les deux bras. Elle a une façon de se tenir, toute droite, le bec levé, sans un tremblement, qui te rappelle quelqu'un. Dans la carriole, elle finit par s'endormir dans ta manche. Tu n'oses plus bouger pendant vingt kilomètres.
+
+=== ev_sommet_voss
+@pool sommet
+@lieu ?
+@condpool flag:voss_double
+@journal La dette | Hanne Voss est venue se faire payer.
+Elle est dans ta cuisine. Elle a fait du café. Elle a posé sur la table un papier plié, avec une signature d'enfant dans un coin : « Pim, témoin », et un chat.
+« La guerre est finie », dit Hanne Voss. « J'ai attendu un mois, par politesse. »
+C'est une somme absurde. C'était le double de ce que deux Clans payaient pour raser une citadelle. Tu l'avais promise à une tueuse, dans un escalier, et tu ne l'avais pas.
+« Tu ne l'as pas », constate-t-elle. Elle n'a pas l'air en colère. Elle a mauvaise mine. Il lui manque deux doigts, et derrière elle, dans la cour, il n'y a personne. Ils étaient cinquante. « Je m'en doutais. Je l'ai su tout de suite. Mais ils nous ont envoyés ailleurs, tu comprends, la semaine d'après. Pour le tarif normal. » Elle boit son café. « Alors je me suis dit que j'aimerais bien voir la tête de quelqu'un qui a menti pour qu'on ne meure pas. »
+* compatissant | Lui donner tout ce que tu as. Vraiment tout. -> @retour ; aff compassion+2 loyaute+2 ; flag voss_payee
++ Elle compte. Ça fait le vingtième. Elle réfléchit, elle en repousse la moitié vers toi. « Pour le café », dit-elle. Puis elle déchire le papier en deux, et elle garde le bout avec le chat.
+* rusé | Lui proposer un emploi. Payable quand tu seras Suprême. -> @retour ; aff ruse+2 ambition+1 ; compte commande+1 ; flag voss_engagee ; rel Voss+15 allié "Une tueuse à gages. Tu lui dois une somme absurde. Elle surveille son investissement."
++ Elle rit de ce rire rouillé. « Encore une promesse », dit-elle. « Tu fais collection. » Le lendemain matin, elle est assise devant ta porte, un fusil sur les genoux. Elle protège son argent, dit-elle.
+* audacieux | « Tu l'as, ma tête. Regarde. » -> @retour ; aff courage+2 ; flag voss_tete
++ Elle regarde. Longtemps. Tu ne sais pas ce qu'elle y trouve. « Bon », dit-elle. Elle finit son café, elle rince la tasse. « Ça valait le double. » Elle s'en va sans se retourner. Elle a oublié le papier, ou bien elle ne l'a pas oublié.
+
+=== ev_sommet_pelerins
+@pool sommet
+@lieu ?
+@journal Les pèlerins | On a commencé à te prier.
+Ils sont dans la cour. Une vingtaine, puis cent. Ils ne font pas de bruit. Ils ont allumé des bougies. Quelqu'un a cousu ton visage sur un drap, et l'on t'a fait des yeux beaucoup trop bons.
+« C'est depuis la plaine », t'explique un homme avec une béquille. « Vous êtes passé{|e} à dix pas de moi, et je ne suis pas mort. » Il le dit comme une preuve. « Depuis, j'en parle. »
+Une femme te tend un nourrisson. Il est tout bleu. Il respire avec un bruit de papier. Elle ne demande rien. Elle le tend, à bout de bras, avec une confiance qui te donne envie de t'enfuir.
+Tu es Saint{|e}. C'est un rang. Ça veut dire que tu tues très bien.
+Les bougies crépitent. Ils ont tous levé la tête.
+* compatissant | Prendre l'enfant, et courir chez un vrai médecin. -> @retour ; aff compassion+3 ; flag pelerins_medecin
++ Tu traverses la ville en onze secondes, un bébé contre la poitrine. Le médecin est en pyjama. Il travaille quatre heures. Il vit. Le lendemain, dans la cour, ils sont mille, et ils racontent que tu as soufflé dessus. Tu cries que c'était le docteur Amsel, au 14. Ils sourient. Tu es si modeste.
+* audacieux | Leur dire ce que tu es. Et combien tu en as tué. -> @retour ; aff courage+2 loyaute+1 ; flag pelerins_dit
++ Tu donnes un chiffre. Tu l'arrondis, vers le bas, et tu as honte, et tu donnes le vrai. Le silence dure. Quelques bougies s'éteignent. Puis l'homme à la béquille dit : « Oui, mais pas moi. » Et ils se remettent à prier, un peu plus bas.
+* rusé | Leur soigner l'enfant avec {capa}, et leur demander, en échange, d'ouvrir les yeux et les oreilles. -> @retour ; aff ruse+2 ambition+1 ; si famille:soin / famille:esprit / famille:parole / famille:garde ; flag pelerins_reseau
++ Le petit devient rose, il hurle, on pleure. Depuis, tu sais tout. Quel messager passe, quel volet se ferme, qui a acheté une corde. Ils sont partout, ils t'aiment. Tu te dis que c'est comme ça que ça a dû commencer, pour les deux autres.
+* cruel | Souffler les bougies. Toutes, d'un geste. -> @retour ; aff cruaute+1 survie+2 ; compte recul+1 ; flag pelerins_souffle
++ Il fait noir. On entend le nourrisson, son bruit de papier. On entend les gens se relever, un par un, sans un mot. Au matin, il y a sur ton seuil un petit tas de cire, et une paire de chaussons tricotés, bleus.
+
+=== ev_sommet_musee
+@pool sommet
+@lieu ville
+@journal Le musée de la guerre | On a déjà fait un musée.
+On t'a envoyé une invitation avec un carton doré. « Inauguration ». Tu y vas en semaine, le col relevé.
+Il y a une maquette de la plaine. Elle est très bien faite. Il y a des petits os, des petits drapeaux. Il y a un bouton, et quand on appuie, des lumières s'allument, à l'est, à l'ouest, et elles avancent l'une vers l'autre en clignotant. Un enfant appuie. Il attend. Il rappuie.
+Il y a une vitrine avec des bottes. Il y a la gamelle d'un soldat inconnu. Une plaque explique que « les deux camps ont rivalisé de grandeur ». Dans la dernière salle, tu tombes sur toi. En cire. On t'a donné dix centimètres de plus, et tu portes le bébé de quelqu'un.
+À côté, sur un banc, il y a un gardien. Il a un œil en moins. Il te regarde, il regarde la cire, il te regarde encore.
+« Elle est mieux réussie », dit-il.
+* compatissant | T'asseoir à côté de lui. Lui demander où il était. -> @retour ; aff compassion+2 ; flag musee_gardien
++ « Là », dit-il, et il te montre, sur la maquette, un petit creux entre deux côtes, sans lumière. « On était quatre-vingts. Ils ont dit qu'ils mettraient une lampe. » Vous regardez clignoter les autres. Au bout d'un moment, il sort de sa poche une petite ampoule de vélo. « Vous faites le guet ? » demande-t-il.
+* audacieux | Corriger la plaque. Avec un clou. -> @retour ; aff courage+2 ; compte affront+1 ; flag musee_plaque
++ Tu grattes « rivalisé de grandeur ». Tu cherches quoi mettre. Tu mets un nombre. Il est long, il dépasse sur le mur. Le gardien regarde ailleurs avec beaucoup de conscience professionnelle. Une semaine plus tard, on a changé la plaque. Le mur, on n'y a pas pensé.
+* cruel | Décapiter la cire. -> @retour ; aff cruaute+1 courage+1 ; flag musee_cire
++ La tête roule jusque sous la vitrine des bottes. Elle a toujours ce bon sourire. « On en a une autre en réserve », soupire le gardien. « On en a neuf. On nous a dit d'en prévoir. »
+
+=== ev_sommet_porte
+@pool sommet
+@lieu ville
+@combat
+@journal Le marché aux fleurs | Une Porte s'est ouverte entre les tulipes et les pivoines.
+Tu achetais des fleurs. Tu ne sais plus pour qui.
+Il y a un bruit de tissu, l'air se fend, et ça sort. Il n'y a pas eu de sirène. Il n'y a pas eu le picotement d'avant. Depuis quelque temps, les Portes s'ouvrent comme on ouvre une fenêtre, n'importe où, sans raison.
+C'est long, c'est souple, ça a des pétales. Ça se redresse au-dessus des seaux, au milieu des dahlias, et l'on pourrait croire que ça fait partie de l'étalage. Une fleuriste tend même la main, par habitude, pour redresser la tige.
+Elle n'a plus de main.
+[[La Mariée des Serres. Tyran Déchu.]]
+Il y a trois cents personnes, des poussettes, un orchestre de cuivres. Et toi, un bouquet à la main.
+?dtag:malheur :: « C'est encore à cause de moi », penses-tu. {defaut} ne te contredit pas.
+* audacieux | Lui sauter à la gorge, le bouquet entre les dents. -> @retour ; aff courage+2 ; compte affront+1 ; compte meurtre+1 ; test aff:courage>=70 / aff:survie>=79 sinon ev_sommet_porte_blesse
++ Tu la fais tomber sur les géraniums. Elle a plus de racines que tu ne pensais. Tu arraches, tu arraches. À la fin, il y a de la sève partout, et un orchestre de cuivres sous une bâche. Ton bouquet est intact. Tu le donnes à la fleuriste. Elle le prend de l'autre main.
+* rusé | Elle est attirée par ce qui est beau. Lui montrer le miroir de l'antiquaire. -> @retour ; aff ruse+2 ; test aff:ruse>=47 / aff:curiosite>=51 sinon ev_sommet_porte_blesse
++ Elle s'arrête. Elle se penche. Elle arrange un pétale. Tu recules pas à pas, avec ton miroir, vers la déchirure, et elle te suit, ravie, coquette, jusque chez elle. Tu lui laisses le miroir. L'antiquaire t'envoie la facture.
+* prudent | Couvrir les gens avec {capa}, et la laisser s'épuiser. -> @retour ; aff survie+1 loyaute+2 ; si famille:garde / famille:soin / famille:element / famille:ombre / famille:force ; flag fleurs_capa
++ Elle frappe pendant une heure. Dessous, on se serre, on se tient. Quelqu'un distribue des bonbons à la menthe. Quand elle fane enfin, un vieux monsieur s'aperçoit qu'il tenait la main d'une inconnue. Il ne la lâche pas tout de suite. Elle non plus.
+* compatissant | Avec {capa}, trouver ce qu'elle cherche. -> @retour ; aff compassion+1 curiosite+2 ; si famille:perception / famille:esprit / famille:parole / famille:mouvement / famille:mort ; flag fleurs_capa2
++ Elle ne chassait pas. Elle fuyait. Tu le sens très nettement, une peur énorme, qui vient de l'autre côté, de derrière elle. Quelque chose a tiré, là-bas, très fort, et toutes les Portes ont tremblé. Tu la repousses, puisqu'il le faut. Elle s'accroche aux pavés.
+
+=== ev_sommet_porte_blesse
+@lieu ville
+@effets blessure epines_mariee Épines de la Mariée :: La Mariée des Serres t'a serré{|e} dans ses bras. Les épines sont restées. Par temps humide, elles font des feuilles.
+@journal L'étreinte | Elle t'a pris{|e} pour un bouquet.
+Elle est contente de te voir. C'est ce qu'il y a de pire. Elle t'ouvre les bras, tous ses bras, et elle te serre sur son cœur. Elle sent le lilas.
+Les épines entrent sans se presser. Une dans la hanche, une entre les omoplates, vingt dans les jambes. Elle te berce. Tu vois le ciel, une bâche rayée, des visages. Tu vois un tromboniste, avec son trombone, qui n'arrive pas à décider s'il doit poser le trombone pour s'enfuir.
+Tu te dégages. Il faut y laisser de la peau, et tu en laisses. Tu la ramènes à la Porte en la tirant par sa traîne, un pas après l'autre, et elle s'accroche aux étals, et tout le marché vient avec.
+La fente se referme. Il n'y a plus que des seaux renversés, et la fleuriste, assise par terre, qui serre son poignet dans son tablier.
+« Vous êtes plein{|e} d'échardes », te dit-elle, d'une voix blanche. « Il faudrait enlever ça. »
+* prudent | T'asseoir à côté d'elle, et attendre les secours. -> @retour ; aff survie+1 compassion+1
++ Vous attendez. Elle te retire des épines, de la main gauche, pour s'occuper. Elle fait ça bien. Elle dit : « C'est comme les roses. Il faut tirer dans le sens de la tige. » Elle en aligne quarante sur un pavé.
+* audacieux | Rester debout. Il y en aura une autre. -> @retour ; aff courage+2
++ Il y en a une autre. Il y en a deux autres. À la tombée du jour, tu es encore là, au milieu des pétales, à surveiller l'air. On t'a mis une couverture sur les épaules. L'orchestre n'est jamais parti. Il ne sait pas quoi jouer. Il joue quand même.

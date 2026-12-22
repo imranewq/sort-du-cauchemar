@@ -2,7 +2,7 @@
 
 À lire en premier à chaque nouvelle session. Voir ensuite `docs/AVANCEMENT.md` (où on en est), `docs/PLAN.md` (plan validé) et `docs/DSL.md` (langage des scènes).
 
-**Où on en est (22 décembre)** : code relu, étape 4 commencée, Actes V et VI, Deuxièmes Cauchemars et Troisième Cauchemar (le Brasier) terminés en version longue. Lire d'abord `docs/AVANCEMENT.md`, section « Étape 4 ». Prochaine étape : Acte VII et le Quatrième Cauchemar.
+**Où on en est (22 décembre)** : code relu, étape 4 commencée, Actes V, VI et VII, Deuxièmes Cauchemars, Troisième (le Brasier) et Quatrième (la Tour) terminés en version longue. Lire d'abord `docs/AVANCEMENT.md`, section « Étape 4 ». Prochaine étape : Acte VIII, le Cinquième Cauchemar et l'Épilogue.
 
 ## Le projet
 

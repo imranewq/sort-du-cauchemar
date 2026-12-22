@@ -6,14 +6,14 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 782 (Prologue, Actes I à VI, les 5 Premiers, les 2 Deuxièmes et 1 Troisième Cauchemar en version longue ; actes VII et VIII, et les Cauchemars 4 et 5, encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
+| Scènes écrites | 830 (Prologue, Actes I à VII, les 5 Premiers, les 2 Deuxièmes, 1 Troisième et 1 Quatrième Cauchemar en version longue ; Acte VIII, Cinquième Cauchemar et Épilogue encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
 | Cauchemars | 10 (5 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
-| Fins (définitives) | 19 (dont 5 de Premier Cauchemar, 2 de Deuxième et 1 de Troisième) | environ 50 |
+| Fins (définitives) | 21 (dont 5 de Premier Cauchemar, 2 de Deuxième, 1 de Troisième et 1 de Quatrième) | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
 | Défauts | 31 (tous obtenables) | environ 30 |
-| Événements tirés au hasard | 143 (18 réserves) | au moins 150 |
-| Longueur d'une partie terminée | médiane 94 scènes, max 227 (68 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24, Acte V 33, Acte VI 32 (événements compris) | 150 à 250 |
+| Événements tirés au hasard | 156 (19 réserves) | au moins 150 |
+| Longueur d'une partie terminée | moyenne 98 scènes, max 239 (69 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24, Acte V 33, Acte VI 32, Acte VII 31 (événements compris) | 150 à 250 |
 
 ## Étape 1 : terminée
 
@@ -149,7 +149,7 @@ Ordre de travail conseillé. Pousser après chaque point.
 - [x] Deuxième passe (9 décembre, nouveau signalement) : « récit sauté ». Un choix menait à une scène qui ne le racontait pas (souvent une scène plus tardive, comme « Le dernier matin »), puis venaient les événements, et c'est seulement la scène d'après qui racontait le choix. 7 cas déplacés dans le choix lui-même (Col jours 2 et 3, Lamentation, Vaudrenne, Cour). Le validateur signale désormais aussi ce motif (« récit sauté »).
 - [x] Numéro de version affiché en bas de l'écran titre (date de construction), pour vérifier qu'on ne joue pas une ancienne version gardée en cache.
 - [x] Deux choix du Col qui recevaient le même récit : chacun a maintenant le sien.
-- [x] Récits immédiats ajoutés aux choix d'événements des réserves en version longue (Prologue, 5 Premiers Cauchemars, Académie, Rivage, Cité, monde éveillé, Sud) : 316 récits. Restent sans récit les réserves du prototype (`ev_sommet_audela`), à traiter quand ces actes seront réécrits.
+- [x] Récits immédiats ajoutés aux choix d'événements des réserves en version longue (Prologue, 5 Premiers Cauchemars, Académie, Rivage, Cité, monde éveillé, Sud) : 316 récits. Reste sans récit la réserve du prototype (`ev_audela`), à traiter quand ces actes seront réécrits.
 
 ## Point de reprise (22 décembre)
 
@@ -167,7 +167,7 @@ Ordre de travail conseillé. Pousser après chaque point.
 - Un flag posé avant un `test` ne doit pas faire raconter une réussite après un échec : protéger avec `& !flag:échec` ou poser le flag après le test.
 - Vérifier avec `npm run valider -- --parties 2000 --detail` (aucun « récit décalé » ni « récit sauté » dans ses propres scènes) et `node outils/recits.js`.
 
-**Avertissements restants** : aucun. La réserve du prototype `ev_sommet_audela` n'a pas encore de lignes `+`.
+**Avertissements restants** : aucun. La réserve du prototype `ev_audela` n'a pas encore de lignes `+`.
 
 ## Étape 4 : en cours
 
@@ -193,9 +193,20 @@ Ordre de travail conseillé. Pousser après chaque point.
 - Fils à reprendre dans l'Acte VII : les Souverains ont vu le héros (`purge_vu`, `purge_descend`, `purge_soutient`, `champ_*`), Haldane vivant ou mort (`haldane_*`), Corvin (toujours vivant) et Pim (`pim_promesse`), le bonbon de Nephis (`promesse_bataille`), Nour et Aldric (`fraternise_*`), l'émissaire (`emissaire_ecoute`, `emissaire_chasse`), `preuves_purge`, `cherche_preuves`, `rivaux_elimines`, `lettre_iris`, `jana_*`.
 - Affinités médianes à la bataille des Os : courage 56, ruse 43, compassion 70, cruauté 34, ambition 21, loyauté 48, curiosité 45, survie 68. Les seuils de l'Acte VII et du Quatrième Cauchemar (20 à 28) sont donc à relever.
 
-**Prochaine étape** : Acte VII (`acte7_sommet.txt`), le Quatrième Cauchemar de la Tour (`4_tour.txt`) et la réserve `sommet` (`ev_sommet_audela.txt`), avec la même méthode. Il manque 5 Cauchemars pour atteindre les 15 prévus : Le Bois des Lanternes Mortes (2e), Les Îles Suspendues et La Bibliothèque des Morts (3e), Le Cœur du Dieu Mort (4e), Le Dernier Jour des Dieux (5e).
+### Acte VII et Quatrième Cauchemar de la Tour (22 décembre)
+- [x] **La Tour des Mille Rois** (`4_tour.txt`, réserve `tour` de 8 événements dans `ev_tour.txt`) : 16 scènes par partie (11 et 5), environ 6 300 mots. L'escalier (une marche, un mort), le Roi de Fer, un étage au choix (enfants, chantier, conseil d'Adhémar, Nephis), la Reine des Miroirs, le Roi Mendiant, la dernière marche (Ostrel), le Premier Roi (7 choix). 2 morts, 4 victoires, le secret `secret_cauchemar4` (le « Premier Roi » est le maçon, il jette les prétendants pour les sauver du trône) et la fin définitive « Le Millième Roi ».
+- [x] **Acte VII** (`acte7_sommet.txt`, réserve `sommet` de 10 événements dans `ev_sommet.txt`) : 15 scènes par partie environ, en plus du Cauchemar. Quatre voies de trois ou quatre scènes (la vérité et le Molosse, le Domaine et le Rêveur sous la craie, Nephis et la Glacière, le marché et Iseut Varenne), chacune avec un combat et une blessure ; le Masque d'argent (Lars Vikander) ; le Concile ; le gouffre. 2 morts et la fin définitive « Le Masque d'Argent ».
+- Acte VII complet, Cauchemar compris : 30 à 35 scènes par partie (médiane 31).
+- Nouveau lieu : `glaciere`. La réserve `audela` (Acte VIII, prototype) est maintenant seule dans `ev_audela.txt`.
+- **La vérité posée, à résoudre dans l'Acte VIII** : la salle du Concile est pendue à une chaîne d'argent noir, au-dessus d'une main immense et maigre qui remonte et qui cherche (elle remet une tasse droite, elle demande « Encore ? », elle ne prend personne : ce sont les Souverains qui jettent). Les Souverains croient que chaque nouveau Suprême la réveille, d'où la purge. Ils ont tort : ils ont tué ceux qui auraient tenu la chaîne. Le trône de la Tour cachait l'autre bout de cette chaîne (`derriere_trone`, `macon_maillon`). Le Sort s'est tu.
+- Autres fils pour l'Acte VIII : les gestes du gouffre (`gouffre_*`, `rate_*`), les deux petits Souverains (Lagunes, Cendregris, mort si `gouffre_pousse`), l'enfant de trois cents ans, Iseut (`iseut_*`), Vikander (`assassin_allie`, `vikander_*`), Ostrel (`dalle_*`, `conseil_corde`), le maçon Émile, les gardés de la Glacière (Noor), les photos de la rue (`verite_publique`), le Rêveur (`reveur_*`), Luc Arnal (`loi_*`), Hanne Voss (`voss_*`).
+- Affinités médianes en arrivant à l'Acte VIII : courage 77, ruse 53, compassion 87, cruauté 41, ambition 30, loyauté 56, curiosité 54, survie 80. Les seuils de l'Acte VIII (20 à 30) sont donc à relever.
+- Vérifié : validateur sur 2 graines (0 erreur, 0 avertissement), 6 tests navigateur.
+
+**Prochaine étape** : Acte VIII (`acte8_audela.txt`), le Cinquième Cauchemar (`5_voix.txt`), l'Épilogue et la réserve `audela` (`ev_audela.txt`), avec la même méthode. Il manque 5 Cauchemars pour atteindre les 15 prévus : Le Bois des Lanternes Mortes (2e), Les Îles Suspendues et La Bibliothèque des Morts (3e), Le Cœur du Dieu Mort (4e), Le Dernier Jour des Dieux (5e).
 
 - [x] Acte VI et Troisième Cauchemar du Brasier
 - [ ] Les deux autres Troisièmes Cauchemars, et le troisième Deuxième Cauchemar
-- [ ] Acte VII et Quatrièmes Cauchemars
+- [x] Acte VII et Quatrième Cauchemar de la Tour
+- [ ] Le deuxième Quatrième Cauchemar (Le Cœur du Dieu Mort)
 - [ ] Acte VIII, Cinquièmes Cauchemars, Épilogue et toutes les fins

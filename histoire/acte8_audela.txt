@@ -23,7 +23,7 @@ Et pendant ces trois mois, le monde se défait. Les Portes s'ouvrent partout, pl
 @journal Les archives du silence | Tu as cherché pourquoi le Sort s'est tu.
 Tu fouilles les archives des Clans, celles du gouvernement, celles que personne n'a ouvertes depuis l'apparition du Sort. Tu interroges des Saints très vieux, des Maîtres fous, des Dormeurs qui rêvent trop.
 Tous disent la même chose, à leur façon : le Sort ne s'est jamais tu. Jamais. Pas une fois depuis qu'il est apparu, il y a des décennies.
-?flag:vision_audela :: Cassie t'avait parlé de quelque chose qui attend au-delà. Tu commences à comprendre qu'elle ne parlait pas d'un lieu.
+?flag:vision_audela :: Tu te rappelles ce que l'on t'a laissé entrevoir, au-delà : quelqu'un qui tient, et qui est fatigué. Tu commences à comprendre qu'il ne s'agissait pas d'un lieu.
 Dans un vieux livre, tu trouves un dessin : une chaîne immense, tendue entre deux mondes, et au milieu, une forme enchaînée. Sous le dessin, une phrase, dans une langue que personne ne parle plus.
 ?flag:fin_veilleur :: C'est ta phrase. Celle de la Flèche. Mot pour mot.
 * rusé | Continuer. -> ~audela*2>a8_porte ; flag comprend_chaine

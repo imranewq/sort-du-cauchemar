@@ -1,130 +1,668 @@
 # =====================================================================
-# ACTE VII — LES SOUVERAINS (Quatrième Cauchemar : cauchemars/4_tour.txt)
+# ACTE VII : LES SOUVERAINS (version longue)
+#  1. L'après-guerre (a7_debut) et quatre voies de trois scènes : la
+#     vérité (a7_verite), le Domaine (a7_domaine), Nephis (a7_nephis), le
+#     marché (a7_marche). Chacune a un combat, avec blessure.
+#  2. Le Masque d'argent (a7_assassin, combat) : quatre issues, une mort et
+#     la fin définitive a7_fin_masque.
+#  3. L'appel, puis le Quatrième Cauchemar (cauchemars/4_tour.txt), qui
+#     revient par a7_supreme.
+#  4. Le Concile (a7_concile) et quatre façons d'y entrer.
+#  5. Le gouffre (a7_gouffre, combat), puis a7_fin.
+# Réserve « sommet » (evenements/ev_sommet.txt).
+# Vérité posée ici, à résoudre dans l'Acte VIII : la salle du Concile est
+# pendue à une chaîne, au-dessus de quelque chose qui tire. Les Souverains
+# croient que chaque nouveau Suprême le réveille : c'est la raison de la
+# purge. Ils ont tort. Ils ont tué ceux qui auraient tenu la chaîne.
+# Flags lus plus loin : alliance_finale, allies_souverains, cherche_paix,
+# concile_domine, domaine_*, exploit_sommet, guerre_souverains,
+# pacte_ouvert, secrets_concile, vision_audela.
 # =====================================================================
 
 === a7_debut
 @lieu ville
 @acte acte7
 @journal L'après-guerre | Les Souverains te regardent.
-La trêve tient. Les journaux du monde éveillé parlent de « la guerre la plus coûteuse de l'histoire des Clans ». Ils ne disent pas qui l'a voulue. Ils ne le disent jamais.
-Toi, tu es Saint{|e}, et ça change tout. Les portes s'ouvrent devant toi. Les gens baissent la voix quand tu entres. Et chaque nuit, depuis la fin de la bataille, tu sens peser sur toi un regard qui n'est pas humain : celui des Souverains.
-?flag:preuves_purge :: Tu as vu, depuis le crâne du dieu mort, comment les Souverains ont envoyé leurs meilleurs mourir. Tu as des souvenirs. Ce ne sont pas encore des preuves.
-?flag:serment_nephis2 :: Nephis est venue te voir, le premier soir. « On avait dit : ensemble », a-t-elle rappelé. Elle n'oublie rien.
-?flag:valor_loyal / flag:song_loyal :: Ton Souverain t'attend. Le serment que tu as promis de prêter pèse sur toi comme un collier qu'on n'a pas encore fermé.
-* audacieux | Rendre publique la vérité sur la purge. -> a7_verite ; aff courage+2 loyaute+1 ; flag revele_purge
-* prudent | Bâtir ton propre Domaine dans le Royaume des Rêves avant qu'ils ne frappent. -> a7_domaine_debut ; aff survie+1 ambition+2 ; flag batit_domaine
-* compatissant | Rejoindre Nephis pour affronter les Souverains ensemble. -> a7_nephis ; aff loyaute+2 ; si !flag:fin_traitre
-* rusé | Approcher un Souverain en secret, et lui proposer un marché. -> a7_marche ; aff ruse+2 ambition+2
+Il y a un défilé.
+On t'a mis{|e} au premier rang d'une tribune, sur une chaise dorée. En bas, sur l'avenue, passent ceux qui sont revenus. On a dû élargir les intervalles pour que ça ait l'air plus long. Il y a des confettis. Une petite fille, sur les épaules de son père, agite un drapeau où l'on a imprimé les deux emblèmes, le clair et la soie, enlacés.
+« La guerre la plus coûteuse de l'histoire des Clans », répète un haut-parleur. Il ne dit pas qui l'a voulue. Personne ne pose la question. Tu entends seulement, derrière toi, deux ministres se demander si l'on aura fini pour le déjeuner.
+Tu es Saint{|e}. Les portes s'ouvrent avant que tu les pousses. On baisse la voix quand tu entres. Au marché, on refuse ton argent, et tu ne sais plus ce que coûte un pain. Le boucher de ta rue a demandé à toucher ta manche, pour son fils.
+?flag:champ_debout :: Des gamins ont écrit « DEBOUT » à la peinture, sur le mur en face de chez toi. On l'efface chaque matin. Il revient chaque nuit, un peu plus grand.
+?flag:champ_pelle :: Le jeune cavalier aux gants blancs t'a écrit. Il a quitté le service. Il creuse des puits, maintenant. Il dit qu'il s'améliore.
+?flag:champ_reflechit :: Chaque lundi, un pli arrive, sans signature. Une seule ligne : « Avez-vous fini de réfléchir ? »
+?flag:champ_cheval :: Le cavalier que tu avais renvoyé à l'envers s'est pendu, à son retour. On te l'a dit en passant, entre deux petits fours. Il avait dix-neuf ans.
+---
+Et puis il y a les nuits.
+Tu te couches, et ça commence. Un poids, au-dessus du toit. Il y a une montagne, à l'est, et une forêt, à l'ouest, et elles se penchent. Elles ne font rien. Elles te regardent dormir. Tu as cessé de dormir sur le dos.
+?flag:preuves_purge :: Dans la doublure de ton manteau, tu gardes tout. Les noms, les papiers, ou ce que tu en as lu. « Celui-ci, s'il vous plaît. » Tu ne l'as montré à personne. Tu as remarqué que tu t'assois toujours face à la porte.
+?flag:rivaux_elimines :: Tu as rêvé de poussière, la nuit dernière. Quelqu'un te tendait la main. Tu t'es réveillé{|e} en t'essuyant la tienne sur le drap.
+?flag:valor_loyal / flag:song_loyal :: Ton Souverain attend toujours sa phrase. On t'a envoyé un manteau, sur mesure. Il est pendu dans l'entrée. Certains soirs, tu jurerais qu'il s'est rapproché du lit.
+?flag:serment_nephis2 & !flag:fin_traitre :: Nephis est venue, le premier soir. Elle a mangé debout. « On avait dit : ensemble », a-t-elle rappelé. Elle n'oublie rien. Elle a lavé son assiette, et elle est repartie par le toit.
+Sur l'avenue, la fanfare joue le même air que les cornes de la trêve. Tu te penches vers la petite fille au drapeau. Elle ne regarde pas les soldats. Elle regarde les intervalles.
+« Ils sont où, les autres ? » demande-t-elle à son père.
+Il rit, gêné. Tout le monde regarde ailleurs. Et tu t'aperçois que c'est toi qu'elle regarde, maintenant.
+Tu te lèves de ta chaise dorée.
+* audacieux | Dire au monde où ils sont. Tous. Avec les noms. -> a7_verite ; aff courage+2 loyaute+1 ; flag revele_purge
+* prudent | Partir. Bâtir quelque chose, loin d'ici, avant qu'ils ne frappent. -> a7_domaine_debut ; aff survie+1 ambition+2 ; flag batit_domaine
+* compatissant | Retrouver Nephis. Elle a sûrement déjà commencé. -> a7_nephis ; aff loyaute+2 ; si !flag:fin_traitre
+* rusé | Écrire à un Souverain. Lui proposer un marché. -> a7_marche ; aff ruse+2 ambition+2
+
+# ---------------------------------------------------------------------
+# VOIE A : LA VÉRITÉ
+# ---------------------------------------------------------------------
 
 === a7_verite
 @lieu ville
-@journal La vérité | Tu as dénoncé la purge des Souverains.
-?flag:preuves_purge / flag:cherche_preuves :: Tu as rassemblé des témoignages, des listes, des noms : les Saints envoyés mourir, toujours les plus forts, toujours aux pires endroits.
-?!flag:preuves_purge & !flag:cherche_preuves :: Tu n'as que ta parole, ton rang et ce que tu as vu. Il faudra que ça suffise.
-Tu parles en direct, devant tous les écrans du monde éveillé. Pas comme un héros de guerre : comme un témoin. Tu nommes les Saints morts. Tu racontes la plaine. Tu dis ce que personne n'ose dire.
-Le monde éveillé retient son souffle. Les Grands Clans démentent dans l'heure. Le gouvernement demande une enquête. Et les gens, dans les rues, commencent à regarder les Souverains autrement.
-* audacieux | Continuer. -> ~sommet*2>a7_assassin ; flag verite_publique ; flag celebre
+@journal Avant l'antenne | Il y a une seule chaîne qui accepte de te recevoir.
+C'est un studio en sous-sol, entre une blanchisserie et un club de billard. La chaîne diffuse surtout des recettes. Sa directrice, Odile Ferrand, a soixante ans, une cigarette éteinte derrière l'oreille, et un fils sur la plaine.
+« On sera coupés au bout de douze minutes », dit-elle. « Quinze, si l'ingénieur de l'émetteur va aux toilettes. Il m'a promis d'y aller. »
+Elle étale tes affaires sur une table, entre un batteur et une balance de cuisine.
+?flag:purge_reste :: Cent quarante-six papiers, cent quarante-six noms. Elle les lit un par un. Ça dure une heure. Au quatre-vingt-dixième, elle pose sa main dessus, bien à plat, et elle ne dit rien. Puis elle continue.
+?flag:purge_papiers :: Deux papiers. Le même grain, la même encre, les deux camps. « Celui-ci, s'il vous plaît. » « Volontiers. » Elle les pose sur la balance de cuisine. « Quatre grammes », dit-elle.
+?flag:preuves_purge & !flag:purge_reste & !flag:purge_papiers :: Tu as ce que tu as vu, minute par minute, et tu l'as écrit. Elle lit. « Un tribunal vous rirait au nez », dit-elle. « Mais moi, je travaille avec des gens qui font leurs courses. »
+?!flag:preuves_purge & flag:cherche_preuves :: Tu as des noms, des dates, des témoins qui veulent bien, puis qui ne veulent plus. C'est un puzzle, et il manque le ciel. « On voit quand même ce que c'est », dit-elle.
+?!flag:preuves_purge & !flag:cherche_preuves :: Tu n'as rien. Ton rang, et ta parole. Elle regarde la table vide. « Bon », dit-elle. « Au moins, ce sera vite rangé. »
+---
+Elle allume sa cigarette. Il y a une affiche qui l'interdit. Elle est écrite de sa main.
+« Je vais vous dire ce qui va se passer », reprend-elle. « Demain, vous aurez raison. Pendant une semaine, vous aurez raison partout, c'est épuisant. Puis des gens très bien expliqueront que c'est plus compliqué. Et puis quelqu'un lancera une pierre, et on ne parlera plus que de la pierre. »
+Elle souffle la fumée vers l'affiche.
+« Il s'appelait Denis », dit-elle. « Il était nul. Il n'a jamais dépassé Éveillé. Il est mort parce qu'il portait de l'eau à quelqu'un de brillant. Alors, avant de commencer, j'aimerais savoir : votre vérité, il est dedans, Denis ? »
+Le voyant rouge clignote. Une maquilleuse te poudre le front d'un geste machinal, et elle tremble.
+* compatissant | Commencer par Denis. -> a7_verite_direct ; aff compassion+3 ; flag verite_denis
+* audacieux | Commencer par les deux Souverains, et par leur nom. -> a7_verite_direct ; aff courage+3 ; compte affront+1 ; flag verite_noms
+* rusé | Commencer par une question. « Qui parmi vous a reçu une lettre qui disait : mort en héros ? » -> a7_verite_direct ; aff ruse+2 curiosite+1 ; flag verite_question
+* cruel | Grossir un peu. La vérité est trop calme, elle n'ira pas jusqu'au bout de la rue. -> a7_verite_direct ; aff ruse+1 cruaute+1 ambition+1 ; compte mensonge+1 ; flag verite_grossie ; bloque dtag:mensonge :: {defaut} : tu dis la vérité, sèche, et tu n'arrives pas à y ajouter un gramme.
+
+=== a7_verite_direct
+@lieu ville
+@effets flag verite_publique ; flag celebre
+@journal Le direct | Quatorze minutes et vingt secondes.
+?flag:verite_denis :: Tu dis : « Il s'appelait Denis Ferrand. Il portait de l'eau. » Derrière la vitre, Odile ne bouge pas. Tu parles de lui pendant une minute, avec le peu que tu as. Ensuite, tu dis à qui il portait de l'eau. Ensuite, tu dis pourquoi on avait envoyé celui-là, précisément, à cet endroit-là.
+?flag:verite_noms :: Tu dis les noms. Ceux qu'on ne dit pas, ceux que les journaux remplacent par une majuscule. Au premier, l'éclairage baisse. Au deuxième, un projecteur éclate. Tu continues dans la pénombre. La caméra n'a jamais aussi bien fait le point.
+?flag:verite_question :: Il y a un silence. Puis le téléphone sonne, dans la régie. Puis le deuxième. À la fin, ils sonnent tous, sans arrêt, et l'on entend ça, dans l'émission, sous ta voix, comme de la pluie.
+?flag:verite_grossie :: Tu ajoutes un ordre, une phrase, un rire. Tu les vois presque. C'est très efficace. Le vrai s'efface un peu derrière, comme quelqu'un de bien élevé, et tu te dis que tu rectifieras plus tard.
+Tu racontes la plaine. Tu ne racontes pas une bataille. Tu racontes un jardinier. Il passe entre les rangs, et dès que quelque chose dépasse, il coupe. Tu expliques que ce sont deux jardiniers, qu'ils se détestent, et qu'ils se prêtent leurs ciseaux.
+Tu dis : « Ils n'ont pas échoué à empêcher cette guerre. Ils l'ont réussie. »
+À la quatorzième minute, l'ingénieur revient des toilettes. L'écran devient noir.
+---
+D'abord, il ne se passe rien. Odile range le batteur. La maquilleuse pleure sur une chaise.
+Et puis il y a un bruit. Il vient du haut de l'escalier, de la rue. Tu montes. La blanchisseuse est sur son seuil, les bras nus, avec un cadre dans les mains. Une photo, un garçon en uniforme. Elle ne crie rien. Elle est sortie, c'est tout.
+Un peu plus loin, un homme est sorti aussi. Il a un cadre.
+Il y en a un à chaque porte. Il y en a jusqu'au bout de la rue, et dans la rue suivante. Ils se mettent en marche sans que personne l'ait décidé, et c'est vers les Hauts-Quartiers qu'ils marchent, là où sont les tours claires et les jardins de soie.
+Dans une heure, ils seront trente mille. Au bout de l'avenue, on a déjà mis des grilles.
+Quelqu'un te reconnaît. La foule s'ouvre, elle te laisse une place, devant. Tout le monde attend que tu saches quoi faire.
+* audacieux | Prendre la place. Marcher devant. -> a7_verite_rue ; aff courage+2 loyaute+1 ; compte commande+1 ; flag rue_devant
+* prudent | Marcher derrière, avec ceux qui avancent lentement. -> a7_verite_rue ; aff compassion+1 survie+1 ; flag rue_derriere
+* rusé | Passer par les toits, et voir ce qu'il y a derrière les grilles. -> a7_verite_rue ; aff ruse+2 ; flag rue_toits
+* compatissant | Leur demander de rentrer. Leur dire que ça va mal finir. -> a7_verite_rue ; aff compassion+2 ; flag rue_rentrez ; bloque dtag:voix :: {defaut} : trente mille personnes, et pas un son ne sort de toi.
+
+=== a7_verite_rue
+@lieu ville
+@combat
+@journal Les cadres | Trente mille personnes, des photos, et une grille.
+?flag:rue_devant :: Tu marches devant. Tu t'entends respirer. Trente mille personnes calent leur pas sur le tien, et tu ralentis, et tout ralentit, et tu n'as jamais eu aussi peur de trébucher.
+?flag:rue_derriere :: Derrière, il y a les vieux, les poussettes, un homme qui a pris le cadre le plus lourd de la maison et qui le regrette. Tu le portes pour lui. C'est un mariage. « C'est la seule où il sourit », dit-il.
+?flag:rue_toits :: Derrière les grilles, il y a des gardes. Très jeunes, très pâles. Ils n'ont pas envie. Mais derrière les gardes, dans une cour, il y a une cage sur roues, avec une bâche. La bâche respire.
+?flag:rue_rentrez :: Tu le leur dis. Ils t'écoutent, avec beaucoup de respect. « On sait », répond la blanchisseuse. Elle ajuste son cadre contre sa poitrine. « Mais lui, on ne lui a pas demandé non plus. »
+Ils arrivent devant la grille, et ils s'arrêtent. Ils ne lancent rien. Ils lèvent les photos, tous ensemble, et ils les tournent vers les fenêtres.
+Le silence dure sept minutes. Tu as envie de croire que ça suffira. Derrière une vitre, quelqu'un tire un rideau.
+Puis une pierre part. D'où, on ne le saura jamais. Elle tinte sur la grille, presque rien.
+Et dans la cour, quelqu'un enlève la bâche.
+---
+On dira ensuite que la chose s'est échappée. On dira qu'elle n'appartenait à personne.
+Ça ressemble à un chien, comme une cathédrale ressemble à une maison. Elle a un collier, et le collier est neuf, et l'on a limé l'emblème. Elle passe à travers la grille sans avoir l'air de la remarquer. Elle baisse la tête vers la foule. Elle renifle les photos. Elle connaît ces odeurs. On l'a nourrie sur la plaine.
+[[Le Molosse. Tyran Corrompu.]]
+Il y a un cri, un seul, et trente mille personnes qui se retournent en même temps dans une rue trop étroite.
+* audacieux | Te jeter à sa gorge, là, tout de suite, devant tout le monde. -> a7_verite_apres ; aff courage+3 ; compte affront+1 ; compte meurtre+1 ; test aff:courage>=69 / aff:survie>=78 sinon a7_rue_blesse ; flag molosse_tue ; flag exploit_sommet
+* rusé | Le collier. Il y a forcément un mot qui l'arrête, et quelqu'un, là-haut, qui le connaît. -> a7_verite_apres ; aff ruse+2 curiosite+1 ; test aff:ruse>=46 / aff:curiosite>=50 sinon a7_rue_blesse ; flag molosse_mot
+* prudent | Mettre {capa} entre la bête et la rue, et tenir. -> a7_verite_apres ; aff survie+1 loyaute+2 ; si famille:garde / famille:element / famille:ombre / famille:soin ; flag molosse_tenu
+* audacieux | L'emporter ailleurs. {capa}, et le plus loin possible. -> a7_verite_apres ; aff courage+2 ; si famille:force / famille:mouvement / famille:mort ; flag molosse_emporte ; blessure epaule_molosse Épaule broyée :: Le Molosse t'a tenu{|e} par l'épaule pendant tout le trajet. Elle n'a plus vraiment de forme.
+* compatissant | Avec {capa}, lui parler de ce qu'il était, avant la cage. -> a7_verite_apres ; aff compassion+3 ; compte epargne+1 ; si famille:esprit / famille:parole / famille:perception ; flag molosse_calme
+* cruel | Le laisser faire une minute. Il y a des caméras. -> a7_verite_apres ; aff cruaute+3 ambition+2 ; compte cruaute+1 ; flag molosse_minute ; flag sacrifie ; div Tu as laissé un Tyran entrer dans la foule, une minute, pour que le monde le voie. ; bloque dtag:humains :: {defaut} : la blanchisseuse est au premier rang. Tu as déjà bougé.
+
+=== a7_rue_blesse
+@lieu ville
+@effets blessure cotes_molosse Côtes enfoncées :: Le Molosse t'a pris{|e} dans sa gueule, et il a serré, sans méchanceté, comme on teste un os. ; flag molosse_blesse
+@journal Dans la gueule | Le Molosse t'a ramassé{|e} au milieu de la rue.
+Il te prend en travers. Ses dents se posent, elles cherchent le bon endroit, et elles serrent. Tu entends tes côtes, l'une après l'autre. On dirait quelqu'un qui descend un escalier.
+D'ici, tu vois la rue à l'envers. Des chaussures. Des cadres par terre, avec leurs vitres cassées. Des garçons en uniforme qui sourient au ciel. Les gens courent, et ils sautent par-dessus les photos, ils font attention, même maintenant.
+Tu frappes. L'œil, la gencive. Il secoue la tête, agacé.
+Alors tu vois la blanchisseuse. Elle ne court pas. Elle a retiré la photo de son cadre, elle l'a glissée dans son corsage, et elle vient, avec le cadre vide, tenu à deux mains, par un coin.
+Elle a soixante-dix ans. Elle vise la patte.
+---
+Ça ne lui fait rien, bien sûr. Mais il baisse la tête pour regarder. Et un homme arrive avec une barre de grille. Puis un garde, un des petits pâles, son casque de travers, et sa lance. Puis tous.
+Tu ne l'as pas tué. C'est la rue qui l'a tué. Ça a pris vingt minutes, et onze personnes. Tu étais encore dans sa gueule quand il est tombé.
+On a desserré les mâchoires avec un cric.
+« Ça va aller », te répète le garde. Il pleure de rage. « Ça va aller. On m'avait dit que c'était pour les émeutiers. J'ai cherché les émeutiers. J'ai cherché partout. »
+* prudent | Lui serrer la main, et fermer les yeux un moment. -> a7_verite_apres ; aff survie+2 ; flag garde_main
+* audacieux | Lui demander qui a dit d'enlever la bâche. -> a7_verite_apres ; aff courage+2 curiosite+1 ; flag garde_nom ; flag cherche_preuves
+
+=== a7_verite_apres
+@lieu ville
+@journal La semaine d'après | Tu as raison partout. C'est épuisant.
+?flag:molosse_tue :: On a vendu des images de toi, debout sur la bête, les mains rouges. On les colle dans les chambres d'enfants. Sur aucune, on ne voit les photos par terre.
+?flag:molosse_mot :: « Panier. » C'était le mot. Tu l'as lu sur les lèvres d'un homme en gants blancs, au troisième étage. Tu l'as crié. Le Tyran a fait trois tours sur lui-même et il s'est couché, au milieu de l'avenue, le museau sur les pattes. Il y a eu un silence, puis trente mille personnes ont levé la tête vers le troisième étage.
+?flag:molosse_tenu :: Tu as tenu quarante minutes. Il se jetait dessus, encore et encore. Derrière toi, on évacuait, une rue après l'autre, sans se bousculer. Le dernier à partir a été l'homme au grand cadre. Il a dit merci au nom du marié.
+?flag:molosse_emporte :: Vous avez traversé la ville comme un obus. Tu l'as lâché au-dessus du fleuve. Il ne savait pas nager. Il t'a regardé{|e} en coulant, sans rancune.
+?flag:molosse_calme :: C'était un chiot, il y a longtemps. Il y avait une ferme. Tu le lui as rappelé. Il s'est assis au milieu des photos, il en a léché une, puis une autre. Les gardes l'ont abattu pendant qu'il avait les yeux fermés. Personne n'a applaudi.
+?flag:molosse_minute :: Une minute. Tu l'as comptée. Trente et une personnes. Puis tu es descendu{|e}, et tu l'as tué proprement, bien dans l'axe. Tout le monde a vu. L'homme au grand cadre n'a plus besoin qu'on le lui porte.
+?flag:molosse_blesse :: Tu as passé la semaine sur le dos. La blanchisseuse est venue. Elle a apporté du bouillon et une vitre neuve pour son cadre, qu'elle a posée elle-même, au bord de ton lit, avec du mastic.
+?flag:garde_nom :: « La note venait des deux côtés », t'a dit le petit garde. « Il y avait deux tampons. » Il te l'avait gardée, pliée dans son casque.
+Le premier jour, le gouvernement demande une enquête. Le deuxième, les Grands Clans démentent, dans un seul communiqué, avec les deux en-têtes. Le quatrième, un professeur explique à l'écran que c'est plus compliqué.
+?flag:verite_grossie :: Le cinquième, on a trouvé le détail que tu avais ajouté. Le rire. Il n'y avait pas eu de rire. On n'a plus parlé que de ça.
+---
+Le septième jour, on ne parle plus que de la pierre.
+Mais tous les soirs, à l'heure où l'on t'avait coupé, il y a des gens sur le pas de leur porte. Ils ne font rien. Ils tiennent leur photo dix minutes, puis ils rentrent. Ça a commencé dans la rue de la blanchisserie. C'est dans onze villes, maintenant.
+« Ça ne servira à rien », dit Odile Ferrand. Elle a perdu sa licence. Elle regarde par la fenêtre, une cigarette éteinte derrière l'oreille, et Denis sous le bras. « C'est l'heure, excusez-moi. »
+Et la nuit, au-dessus de ton toit, il n'y a plus rien. Ni montagne, ni forêt. Ils ont cessé de te regarder.
+Tu mets un moment à comprendre pourquoi. On ne surveille plus quelqu'un quand on a décidé.
+* prudent | Changer de chambre tous les soirs. -> ~sommet*2>a7_assassin ; aff survie+2
++ Tu connais bientôt tous les sommiers de la ville. Des gens que tu n'as jamais vus te laissent leur clé sous un pot de fleurs, avec un mot : « Il y a de la soupe. » Tu ne savais pas que l'on pouvait se cacher chez trente mille personnes.
+* compatissant | Descendre, et tenir une photo, toi aussi. -> ~sommet*2>a7_assassin ; aff compassion+2 loyaute+1
++ On t'en prête une. Tu ne le connais pas. Il louche un peu. Au bout de dix minutes, tu le connais. Tu la rends à une petite dame, qui l'essuie avec sa manche, et qui te dit : « Demain, si vous voulez, je vous passe son frère. »
+* audacieux | Laisser la porte ouverte, et la lumière allumée. -> ~sommet*2>a7_assassin ; aff courage+2 ; compte affront+1
++ Autant qu'ils sachent où c'est. Tu t'assois dans le fauteuil, face à l'entrée, ton arme sur les genoux. La première nuit, il ne vient qu'un chat. Tu lui donnes du lait. Il revient tous les soirs, et vous attendez à deux.
+
+# ---------------------------------------------------------------------
+# VOIE B : LE DOMAINE
+# ---------------------------------------------------------------------
 
 === a7_domaine_debut
 @lieu citadelle_libre
-@journal Le Domaine | Tu as commencé à bâtir ton Domaine.
-Tu retournes dans le Royaume des Rêves et tu choisis un territoire : la Citadelle des Sans-Clan et les terres autour, entre les ruines de la Plaine des Dieux Morts.
-?flag:camp_libres :: Corvin t'accueille comme on accueille un seigneur qu'on n'a pas choisi mais qu'on n'aurait pas pu mieux choisir.
-?flag:camp_propre :: Ta bannière flotte déjà là. Tes hommes t'attendaient.
-?!flag:camp_libres & !flag:camp_propre :: Les habitants de la Citadelle se méfient de toi. Puis ils voient ce que fait un{|e} Saint{|e} quand une horde de créatures attaque leurs murs, et ils cessent de se méfier.
-Un Domaine se construit lentement. Des murs. Des alliés. Des Échos. Et surtout, un lien entre toi et la terre, un lien d'âme que le Sort reconnaît.
-* audacieux | En faire une forteresse que personne n'osera attaquer. -> ~sommet*2>a7_assassin ; aff ambition+1 courage+1 ; flag domaine_forteresse
-* compatissant | En faire un refuge pour ceux que les Clans rejettent. -> ~sommet*2>a7_assassin ; aff compassion+2 ; flag domaine_refuge
-* rusé | En faire un carrefour de commerce et d'informations. -> ~sommet*2>a7_assassin ; aff ruse+1 curiosite+1 ; flag domaine_carrefour
-* cruel | En faire un empire, en annexant les citadelles voisines. -> ~sommet*2>a7_assassin ; aff ambition+2 cruaute+1 ; flag domaine_empire
+@journal La charrette | On ne bâtit pas un Domaine, on se retrouve avec.
+?flag:camp_libres :: Tu reviens avec une charrette de clous, du sel, et un chat dans un panier. Corvin est assis devant le fémur. Il regarde la charrette. Il regarde le chat. « T'as pris ton temps », dit-il. Pim ne dit rien du tout. Elle a posé une main sur le panier, et elle a oublié de respirer.
+?!flag:camp_libres :: Tu cherches un endroit dont personne ne veut. Il y en a un, au nord de la plaine, dans un os de cuisse : la Citadelle des Sans-Clan. Le vieil homme à la jambe de bois qui garde la porte s'appelle Corvin. À côté de lui, une gamine en chaussettes, Pim, essaie d'apprivoiser un chat errant. Il t'écoute parler de murs, de bannières, d'avenir. « T'as des clous ? » demande-t-il. Tu as des clous.
+?flag:camp_propre :: Tes gens ont suivi, avec leur bannière trouée. On l'a posée contre un mur en attendant de décider. Le lendemain, quelqu'un en avait fait des rideaux.
+Ils étaient huit cents avant la guerre. Ils sont quatre mille. Des déserteurs, des veuves, des cuisiniers des deux camps qui se battent à propos du bouillon. Tous les jours, il en arrive. Ils ont entendu dire qu'il y avait {un Saint|une Sainte|quelqu'un} qui ne demandait pas de quel côté on était.
+Il n'y a pas assez d'eau. Il n'y a pas de latrines. Il y a une dispute toutes les vingt minutes. Tu as tué des Tyrans, et tu passes ta journée à répartir des couvertures.
+---
+Le soir, Corvin fait venir un plan. C'est un drap, avec du charbon dessus.
+« Un Domaine », dit-il, « j'ai vu comment ça se fait. On appelle ça un territoire, mais c'est quelqu'un. Tu dis à la terre : je suis toi. Elle dit : ah bon. Et après, chaque fois que quelqu'un y plante une fourchette, tu le sens. » Il se gratte la barbe. « Je ne te le conseille pas. Mais si on n'est à personne, on sera à quelqu'un d'ici l'hiver. »
+Il te tend le charbon.
+« Alors dessine », dit-il. « Dis-nous ce que c'est. Avant qu'on y habite. »
+Quatre mille personnes ne regardent pas de votre côté, avec beaucoup d'application.
+* audacieux | Des murs. Hauts comme la peur que tu as eue. -> a7_domaine_lien ; aff ambition+1 courage+1 ; flag domaine_forteresse
+* compatissant | Une porte. Grande, et qui ne ferme pas. -> a7_domaine_lien ; aff compassion+2 ; flag domaine_refuge
+* rusé | Un marché. Personne ne brûle l'endroit où il fait ses affaires. -> a7_domaine_lien ; aff ruse+1 curiosite+1 ; flag domaine_carrefour
+* cruel | Un cercle, beaucoup plus grand que la citadelle. Tout ce qu'il y a dedans est à nous. -> a7_domaine_lien ; aff ambition+2 cruaute+1 ; flag domaine_empire
+
+=== a7_domaine_lien
+@lieu citadelle_libre
+@combat
+@journal Le lien | Tu as dit à la terre : je suis toi.
+?flag:domaine_forteresse :: Des murs, donc. On commence dès le matin. On les monte avec ce qu'il y a, des vertèbres, des chariots, des boucliers fondus. Un maçon de Song et un maçon de Valor ne se parlent que par niveaux à bulle.
+?flag:domaine_refuge :: Une porte sans battant. Corvin a regardé ton dessin longtemps. « Les courants d'air », a-t-il dit. Puis il a pris le charbon, et il a écrit au-dessus : « Essuyez vos pieds. »
+?flag:domaine_carrefour :: Le premier étal ouvre au bout de deux jours. Un homme y vend un seul article, un tabouret, très cher. Le troisième jour, il a de la concurrence.
+?flag:domaine_empire :: Il y avait trois petites citadelles, dans ton cercle. Tu es allé{|e} les voir. Tu n'as pas eu besoin de hausser la voix. L'un des seigneurs t'a tendu ses clés avec un sourire si doux que tu t'es retourné{|e} deux fois sur le chemin.
+Pour le lien, il faut descendre. Il y a une cave, sous le fémur, une vieille fissure dans la moelle, et tout au bout, la craie nue. Tu t'agenouilles. Tu poses les deux mains.
+« Je suis toi », dis-tu.
+Tu as l'air idiot{|e}. Il fait froid. Une goutte tombe.
+« Ah bon », dit la terre.
+---
+Ça monte par les poignets. Tu sens d'abord les pas, là-haut, quatre mille personnes, comme des doigts sur un ventre. Tu sens les racines, les puits. Tu sens les morts, bien rangés, et ils sont très nombreux, et ils sont presque tous à l'aise.
+Et puis tu sens l'autre.
+Il est dessous. Il dormait là avant les os, avant les dieux. Il avait pris cette terre pour lui, et il la rêvait, tranquillement, depuis si longtemps qu'il avait oublié qu'il avait un corps. Tu viens de t'asseoir sur ses genoux.
+La craie s'ouvre comme une paupière.
+[[Le Rêveur sous la Craie. Tyran Maudit, endormi.]]
+Là-haut, tout le monde s'arrête de parler. Quatre mille personnes viennent d'avoir la même pensée, et ce n'est pas la leur. « À moi », pensent-elles.
+?dtag:sommeil :: Il t'invite à dormir avec lui. {defaut} trouve que c'est une excellente idée.
+* audacieux | Lui prendre la place. De force, ici, dans le noir. -> a7_domaine_loi ; aff courage+2 ambition+1 ; compte affront+1 ; compte meurtre+1 ; test aff:courage>=68 / aff:ambition>=28 / aff:survie>=78 sinon a7_lien_blesse ; flag reveur_vaincu ; flag exploit_sommet
+* rusé | Lui raconter une histoire. La plus ennuyeuse que tu connaisses. -> a7_domaine_loi ; aff ruse+3 ; test aff:ruse>=46 / aff:curiosite>=50 sinon a7_lien_blesse ; flag reveur_rendort
+* compatissant | Lui demander si on peut partager. -> a7_domaine_loi ; aff compassion+2 loyaute+1 ; compte epargne+1 ; test aff:compassion>=76 / aff:loyaute>=54 / famille:parole / famille:esprit / famille:soin sinon a7_lien_blesse ; flag reveur_partage
+* prudent | Laisser {capa} couler dans la craie, et le recouvrir. -> a7_domaine_loi ; aff survie+2 ; si famille:garde / famille:element / famille:force / famille:ombre / famille:mort ; compte affront+1 ; flag reveur_recouvert
+* rusé | Trouver avec {capa} l'endroit où son rêve s'arrête, et tracer ta frontière là. -> a7_domaine_loi ; aff curiosite+2 ; si famille:perception / famille:mouvement ; flag reveur_frontiere
+
+=== a7_lien_blesse
+@lieu citadelle_libre
+@effets blessure mains_craie Mains de craie :: Tes mains ont fondu dans la terre de ton Domaine. Tu les as récupérées, mais elles s'effritent quand tu serres. ; flag reveur_mord
+@journal À moi | Le Rêveur ne voulait pas partager ses genoux.
+« À moi », dit-il avec ta bouche.
+Il est très lourd. Il entre par les mains, il remonte, il s'installe. Il est curieux. Il ouvre des tiroirs. Il trouve une file d'attente, un bol, un hiver, il ne voit pas l'intérêt, il les jette par-dessus son épaule. Tu tires. Tes mains ne viennent pas. Elles sont blanches jusqu'aux poignets, et on ne voit plus où elles finissent.
+Ce serait simple. Tu dormirais. Tu serais une plaine.
+Et puis quelque chose te mord la cheville.
+C'est un chat. Il est tombé par la fissure, ou bien on l'a envoyé. Il est furieux, il est trempé, et derrière lui, il y a une petite voix qui crie, dans le noir : « C'est notre chat ! Rendez-le ! »
+---
+Le Rêveur s'arrête. Il considère la chose. Il n'avait jamais rien rêvé d'aussi petit et d'aussi en colère.
+« C'est quoi ? » demande-t-il.
+« Un chat », dit Pim. Elle a sept ans, elle est couverte de craie, elle a une louche. « Et ça », ajoute-t-elle en te montrant, « c'en est un aussi. Ça compte double. »
+Il y a un long, long silence géologique.
+« Bon », dit la terre.
+Il se tourne sur le côté. Il laisse une place. Elle n'est pas grande. Tes mains reviennent, avec un bruit de meringue.
+* prudent | Remonter, un chat sous chaque bras, plus ou moins. -> a7_domaine_loi ; aff survie+2 loyaute+1
+* compatissant | Promettre à Pim que c'est elle qui choisira le nom de l'endroit. -> a7_domaine_loi ; aff compassion+2 ; flag domaine_pim
+
+=== a7_domaine_loi
+@lieu citadelle_libre
+@journal Le premier jugement | On t'a demandé de trancher.
+?flag:reveur_vaincu :: Tu l'as étranglé dans son sommeil. C'était long, il était grand. Il a ouvert un œil, à la fin. Il n'a pas compris. Depuis, la terre t'obéit, et quand tu dors, tu rêves de craie, et du bruit que ça a fait.
+?flag:reveur_rendort :: Tu lui as récité le règlement de la file d'attente du dispensaire des Périphéries, alinéas compris. Il a tenu jusqu'à l'article neuf. Il ronfle. On le sent dans les verres, à table, un petit cercle qui tremble.
+?flag:reveur_partage :: « Partager ? » a-t-il répété. Il a réfléchi deux jours. Tu avais les mains dans la craie, on te donnait à manger à la cuillère. « D'accord », a-t-il dit. « Mais vous faites moins de bruit le matin. »
+?flag:reveur_recouvert :: Il est dessous. Tu es dessus. Certaines nuits, il pousse un peu, et tu pousses aussi, et les murs craquent. Ça tiendra. Il faudra seulement que tu ne t'éloignes jamais trop longtemps.
+?flag:reveur_frontiere :: Son rêve s'arrête à un ruisseau à sec. Au-delà, la terre n'était à personne. Tu y as planté tes piquets. Il t'en reste moins que prévu. Mais ce qu'il y a est à toi, et il dort toujours.
+?flag:reveur_mord :: On t'a bandé les mains avec des nappes. Quand tu serres un gobelet, il reste de la poudre dessus.
+Maintenant, chaque pas, chaque fourchette, chaque baiser derrière la réserve de bois : tu les sens. Tu as appris très vite à penser à autre chose.
+Et le dixième jour, on t'amène un homme.
+---
+Il s'appelle Luc Arnal. Il répare les roues. Il est arrivé avec les premiers, il a deux filles, il chante juste. Et ce matin, au puits, une veuve l'a reconnu.
+Pendant la guerre, il commandait six hommes. On lui a dit de brûler une grange. Il a demandé s'il y avait quelqu'un dedans. On lui a répondu : « Brûlez la grange. » Il l'a brûlée. Il y en avait douze.
+« J'ai demandé », dit Luc Arnal. Il ne pleure pas. Il est à genoux dans la poussière de sa propre forge. « J'ai demandé une fois. J'aurais dû demander deux fois. J'y pense tous les jours. Je ne sais pas ce que ça change. »
+Les veuves sont trois. Elles se tiennent par le bras. Derrière elles, il y a une moitié de la place. Derrière lui, il y a deux petites filles, et l'autre moitié.
+« C'est ton cercle », te dit Corvin, tout bas. « C'est toi qu'on a dessiné{|e} au milieu. »
+* cruel | La corde. Que tout le monde sache ce que vaut la loi, ici. -> a7_domaine_nuit ; aff cruaute+2 ambition+1 ; compte meurtre+1 ; compte commande+1 ; flag loi_corde ; bloque dtag:tuer :: {defaut} : tu ouvres la bouche pour le dire, et l'aînée te regarde.
+* prudent | L'exil. Dehors, il n'y a que la plaine. -> a7_domaine_nuit ; aff survie+1 loyaute+1 ; compte commande+1 ; flag loi_exil
+* compatissant | Le gracier. Devant elles. -> a7_domaine_nuit ; aff compassion+3 ; compte epargne+1 ; compte commande+1 ; flag loi_grace ; bloque dtag:epargner :: {defaut} : le mot « grâce » ne sort pas. Il n'est jamais sorti.
+* rusé | Demander aux trois veuves ce qu'elles veulent. Vraiment. Et s'y tenir. -> a7_domaine_nuit ; aff ruse+1 curiosite+2 ; flag loi_veuves
+
+=== a7_domaine_nuit
+@lieu citadelle_libre
+@journal La nuit du jugement | Il n'y avait pas de bonne réponse, et tu en as donné une.
+?flag:loi_corde :: On a fait ça au matin, à la poulie du puits. Il a demandé qu'on emmène les petites. On ne les avait pas trouvées. Elles étaient sur le toit. Depuis, il n'y a plus une dispute au marché. Personne ne chante, non plus. Les roues grincent.
+?flag:loi_exil :: Il est parti avec une gourde et ses outils. Ses filles ont voulu le suivre. Tu les as senties passer la frontière, un petit poids, puis un autre petit poids, comme deux dents. À la quatrième heure, dans la craie, à la limite de ce que tu sens, ils se sont arrêtés tous les trois. Et puis tu n'as plus rien senti.
+?flag:loi_grace :: Les veuves n'ont pas crié. Elles ont fait leur paquet. Elles sont parties toutes les trois, bras dessus, bras dessous, sur la plaine, et la moitié de la place les a regardées partir, et t'a regardé{|e} ensuite. Luc Arnal est resté à genoux jusqu'au soir. Il ne répare plus rien de travers. Il ne chante plus.
+?flag:loi_veuves :: Elles se sont concertées longtemps. « Qu'il les dise », a répondu la plus vieille. « Tous les matins. Les douze noms, au puits, à voix haute. Tant qu'il vivra. » C'est ce qu'il fait. La première semaine, ça a été insupportable. Maintenant, des enfants les savent par cœur, et ils les disent en sautant à la corde. Tu ne sais pas ce que tu as fait.
+Le soir, Corvin apporte une bouteille. Il s'assoit à côté de toi sur la dernière marche.
+« C'est pour ça que j'ai jamais voulu du charbon », dit-il.
+---
+Il y a de la lumière à des fenêtres qui n'existaient pas le mois dernier. Quelqu'un tousse. Quelqu'un rit. Tu les sens tous, posés sur toi, comme des oiseaux sur un fil.
+« Tu sais ce qu'ils racontent ? » reprend Corvin. « Qu'on ne peut rien leur faire, vu que t'es là. » Il boit. « J'en ai connu cinq, des comme toi, sur mon mur. Je ne dis pas ça pour te vexer. Mais si on te crève dans ton lit, il se passe quoi, pour eux, le lendemain ? »
+Tu y penses. La montagne et la forêt ne se penchent plus au-dessus de ton toit, depuis trois nuits. Tu croyais que c'était le Domaine. Tu croyais que ça les tenait à distance.
+« Ils ont arrêté de me regarder », dis-tu.
+Corvin repose la bouteille.
+« Ah », dit-il. « C'est pour bientôt, alors. »
+* compatissant | Lui apprendre à tenir le lien, un petit bout, au cas où. -> ~sommet*2>a7_assassin ; aff loyaute+2 compassion+1 ; rel Corvin+15 allié "Il tient un petit bout du lien de ton Domaine. Il dit que ça lui chatouille la jambe qu'il n'a plus."
++ Il pose sa main dans la craie, à côté de la tienne. Il sursaute. « Oh, la vache », dit-il. « Y a quelqu'un qui pleure, au troisième. » Il se lève, il prend sa béquille, il y va. Tu restes là, avec un poids en moins, à te demander pourquoi tu n'y étais pas allé{|e} toi-même.
+* prudent | Déplacer ton lit au milieu de la place, loin de tout le monde. -> ~sommet*2>a7_assassin ; aff survie+2
++ S'il doit y avoir du sang, que ce ne soit que le tien. On te regarde installer ton matelas entre deux étals. Au matin, il y a neuf lits autour. Au bout d'une semaine, il y en a deux cents, et tu renonces à expliquer.
+* cruel | Faire doubler la garde, et goûter tes plats par quelqu'un d'autre. -> ~sommet*2>a7_assassin ; aff survie+2 cruaute+1 ; compte commande+1
++ Le goûteur s'appelle Alix. Il a quinze ans. Il est fier. Il dit : « Un peu trop salé », avec un sérieux de médecin. Tu ne le regardes pas dans les yeux. Il a pris trois kilos, il n'avait jamais aussi bien mangé.
+
+# ---------------------------------------------------------------------
+# VOIE C : NEPHIS
+# ---------------------------------------------------------------------
 
 === a7_nephis
 @lieu plaine_dieux
-@journal Ensemble | Nephis et toi contre les Souverains.
-Nephis t'attend au sommet d'un os de dieu, au-dessus de la plaine encore fumante. Elle aussi est Sainte maintenant. Tu sens sa présence comme une flamme blanche qui ne vacille jamais.
-« Ils ont peur de nous », dit-elle. « C'est la première fois depuis des décennies qu'ils ont vraiment peur de quelqu'un. Ça veut dire qu'on peut gagner. »
-?!statut:Cassie=mort :: Cassie est là, assise sur un fragment d'os. « Il y a un chemin », dit-elle. « Je ne le vois pas en entier. Je vois seulement qu'il passe par un quatrième Cauchemar. Pour chacun de vous. »
-?rel:Sunny>=30 :: Sunny sort de l'ombre d'une côte. « Je viens aussi », dit-il. « Pas parce que je vous aime bien. Parce que je n'aime pas les gens qui envoient les autres mourir à leur place. Enfin, si, un peu parce que je vous aime bien. Ne le répétez pas. »
-* audacieux | « Alors on y va. Tous ensemble. » -> ~sommet*2>a7_assassin ; aff loyaute+2 courage+1 ; flag alliance_finale ; rel Nephis+15 allié "Vous avez juré d'affronter les Souverains ensemble."
-* rusé | « D'abord, on se renforce. Un Domaine, des alliés, des preuves. » -> ~sommet*2>a7_assassin ; aff ruse+1 curiosite+1 ; flag alliance_finale ; flag batit_domaine ; flag domaine_refuge
-* compatissant | « Et après ? Qui protégera les gens quand les Souverains seront tombés ? » -> ~sommet*2>a7_assassin ; aff compassion+2 ; flag alliance_finale ; flag cherche_paix ; rel Nephis+10 "Ta question l'a fait réfléchir longtemps."
+@journal Ensemble | Nephis a commencé sans toi. Elle t'a gardé une place.
+Elle est au sommet d'un os de dieu, assise en tailleur, avec une carte sur les genoux. La plaine fume encore, par endroits. Elle ne lève pas les yeux.
+« Tu as mis onze jours », dit-elle.
+« Il y avait un défilé. »
+« C'était bien ? »
+« Non. »
+Elle hoche la tête. Elle est Sainte, elle aussi, depuis la guerre. Ça se sent à cent pas. Une flamme blanche, très droite, sans un tremblement, et l'on se dit que l'on n'aimerait pas être un papillon.
+?flag:promesse_bataille :: Le vieux bonbon est posé à côté d'elle, dans son papier, sur une pierre plate, comme un petit dieu. Elle a vu que tu l'avais vu. « Je le mangerai après », dit-elle. Elle n'a pas dit après quoi.
+?!statut:Cassie=mort :: Cassie est là, un peu plus loin, le visage tourné vers un soleil qu'elle ne voit pas. « Il y a un chemin », dit-elle. « Il monte. Il y a beaucoup de marches. Et tout en haut, il y a un banc. » Elle frissonne. « Ne vous asseyez pas sans réfléchir. »
+?rel:Sunny>=30 :: L'ombre d'une côte s'étire, et Sunny en sort, les mains dans les poches. « Je viens aussi », dit-il. « Pas parce que je vous aime bien. Parce que je n'aime pas les gens qui envoient les autres mourir à leur place. » Il grimace, comme si on lui avait marché sur le pied. « Si. Un peu parce que je vous aime bien. Personne n'a entendu. »
+---
+Elle tourne la carte vers toi. C'est la plaine, vue d'en haut. Il y a une croix, à l'extrême nord, là où il ne pousse même plus d'os.
+« On l'appelle la Glacière », dit Nephis. « Les deux Clans la paient. Moitié-moitié. J'ai suivi les factures. Du charbon, de la viande, des gardes, et du silence, beaucoup. » Son doigt reste posé sur la croix. « Tous ceux qui montent trop haut ne meurent pas. C'est du gâchis, de les tuer. On ne sait jamais, ça peut servir. Alors on les range. »
+« Combien ? »
+« Je ne sais pas. J'ai compté les couvertures. Quarante. » Elle replie la carte, elle la replie encore. « Il y a des couvertures d'il y a onze ans. »
+Tu comprends pourquoi elle a la voix si égale. Onze ans. Elle en avait sept.
+« Il est probablement mort », dit-elle. « Je le sais très bien. Je voudrais que tu me le répètes, sur le chemin, chaque fois que je marcherai trop vite. »
+* audacieux | « On y va. Tous ensemble. Et après, on monte. » -> a7_nephis_raid ; aff loyaute+2 courage+1 ; flag alliance_finale ; flag raid_front ; rel Nephis+15 allié "Vous avez juré d'affronter les Souverains ensemble."
+* rusé | « On y va avec une charrette de charbon. Et une facture. » -> a7_nephis_raid ; aff ruse+2 ; compte mensonge+1 ; flag alliance_finale ; flag raid_facture ; rel Nephis+15 allié "Vous êtes alliés contre les Souverains. Elle a trouvé que la facture était une bonne idée." ; bloque dtag:mensonge :: {defaut} : au premier poste de garde, tu dirais que c'est une fausse.
+* compatissant | « Et ceux qu'on va sortir, on en fait quoi ? Il faut des lits. » -> a7_nephis_raid ; aff compassion+2 ; flag alliance_finale ; flag cherche_paix ; flag raid_lits ; rel Nephis+15 allié "Vous êtes alliés contre les Souverains. Elle n'avait pas pensé aux lits."
+* prudent | « Il est probablement mort. » -> a7_nephis_raid ; aff loyaute+3 ; flag alliance_finale ; flag raid_repete ; rel Nephis+20 allié "Vous êtes alliés contre les Souverains. Tu lui as répété ce qu'elle t'avait demandé de répéter."
+
+=== a7_nephis_raid
+@lieu glaciere
+@effets decouvre glaciere
+@combat
+@journal La Glacière | On n'y tue personne. On y range.
+?flag:raid_front :: Vous arrivez par la grande porte, en plein jour. Il y a cent vingt gardes. Nephis marche au même pas que toi. « La grande porte », dit-elle, avec une sorte de gourmandise. Il y a cent vingt gardes, puis il y en a beaucoup moins, et les autres ont eu une idée.
+?flag:raid_facture :: « Charbon », dis-tu. « Signez là. » Le garde signe. Nephis est sous le charbon. Quand elle sort, toute noire, avec ses cheveux d'argent, il a un petit cri de souris, et il lui rend le stylo.
+?flag:raid_lits :: Vous êtes venus à trente, avec des traîneaux, des couvertures, de la soupe dans des bidons. Ça a pris quatre jours de plus. Nephis n'a rien dit. Le deuxième soir, tu l'as vue vérifier la température de la soupe.
+?flag:raid_repete :: Tu le lui as dit onze fois. « Il est probablement mort. » « Merci », répondait-elle, et elle ralentissait. À la douzième, tu n'as pas pu. Elle a ralenti quand même.
+Derrière la dernière porte, il y a un escalier, et le froid.
+C'est un puits, creusé dans un glacier. Tout autour, sur dix étages, il y a des niches. Elles sont fermées par une vitre de glace bien propre. On les époussette. Et dedans, assis, les mains sur les genoux, il y a des gens. Ils ont les yeux ouverts.
+Sous chaque niche, une étiquette. Un nom, une date, une appréciation. « Très prometteuse. » « À ne pas réveiller sans l'autre. » « Dommage. »
+---
+« Vous n'êtes pas sur la liste des visites », dit une voix.
+Elle est au fond du puits, avec un plumeau. Une petite femme voûtée, en tablier gris, avec du givre sur les cils. Elle a l'air d'une gouvernante. Elle a l'air de quelqu'un qui fait bien son travail.
+[[Hedda, la Gardienne du Froid. Sainte. Humaine.]]
+« Il faut refermer la porte », dit-elle. « Ils vont prendre chaud. C'est très mauvais pour eux. » Elle pose son plumeau. « Je vous ai fait de la place, vous savez. À tous les deux. Au septième étage. C'est bien exposé. »
+Elle ouvre les bras, et le froid se lève derrière elle comme une vague, et il a des mains.
+Nephis s'enflamme. Le glacier craque. Et du haut en bas du puits, quarante niches se mettent à pleurer.
+« Si je brûle, je les noie », dit Nephis entre ses dents. « C'est toi. »
+?dtag:froid :: {defaut} se réveille d'un coup. Il avait attendu cet endroit toute sa vie.
+* audacieux | Traverser la vague, et la prendre au corps. -> a7_nephis_feu ; aff courage+3 ; compte affront+1 ; compte meurtre+1 ; test aff:courage>=69 / aff:survie>=78 sinon a7_raid_blesse ; flag hedda_tuee ; flag exploit_sommet ; bloque dtag:froid :: {defaut} : au premier pas dans le givre, tes jambes ne sont plus là.
+* rusé | Aller au septième étage. T'asseoir dans ta niche. Attendre qu'elle vienne épousseter. -> a7_nephis_feu ; aff ruse+3 ; test aff:ruse>=47 / aff:curiosite>=51 sinon a7_raid_blesse ; flag hedda_niche
+* compatissant | Lui lire les étiquettes. Les noms, sans les appréciations. -> a7_nephis_feu ; aff compassion+3 ; compte epargne+1 ; test aff:compassion>=77 / famille:parole / famille:esprit sinon a7_raid_blesse ; flag hedda_noms ; bloque dtag:runes / dtag:voix :: {defaut} : les étiquettes dansent, et rien ne vient.
+* prudent | Tenir le froid avec {capa}, le temps que Nephis vide les niches. -> a7_nephis_feu ; aff survie+1 loyaute+2 ; si famille:garde / famille:element / famille:soin / famille:force ; flag hedda_tenue ; blessure gel_glaciere Gelures profondes :: Tu as tenu le froid de la Glacière à bout de bras. Trois doigts ont noirci. Ils n'ont pas mal, et c'est ce qui t'inquiète.
+* rusé | Passer derrière elle avec {capa}, et casser le plumeau. -> a7_nephis_feu ; aff ruse+2 curiosite+1 ; si famille:ombre / famille:mouvement / famille:perception / famille:mort ; flag hedda_plumeau
+
+=== a7_raid_blesse
+@lieu glaciere
+@effets blessure coeur_gele Cœur gelé :: La Gardienne t'a rangé{|e} dans une niche, neuf minutes. Il reste de la glace autour de ton cœur. Il bat, mais il réfléchit avant. ; flag hedda_range
+@journal Neuf minutes | On t'a rangé{|e}.
+C'est très bien fait. Tu ne sens rien. Il y a une vague, puis il y a une vitre, et tu es derrière, assis{|e}, les mains sur les genoux.
+Tu vois tout. C'est ça, la trouvaille. Tu vois Nephis, en bas, qui recule, une manche en glace. Tu vois Hedda qui remet une mèche en place. Elle monte les sept étages en se tenant la hanche. Elle sort une étiquette de son tablier. Elle réfléchit, elle mouille le crayon. Elle écrit à l'envers, pour toi, et tu mets un moment à lire.
+« Appliqué{|e}. »
+Tu essaies de cligner des yeux. En face, de l'autre côté du puits, une jeune femme te regarde. Elle te regarde vraiment. Elle est là depuis neuf ans, dit son étiquette. Elle fait quelque chose avec sa pupille. Elle la serre, elle la relâche. Bonjour, bonjour, bonjour.
+---
+La chaleur vient d'en bas. Blanche. Nephis a cessé de faire attention.
+Le glacier hurle. Ta vitre éclate. Tu tombes sur la passerelle, tu vomis de l'eau. Il y a de l'eau partout, de la vapeur, des gens qui dégringolent, qui toussent, qui crient avec des voix de rouille.
+« J'en ai noyé quatre », dit Nephis. Elle est à genoux à côté de toi, elle frotte tes mains dans les siennes, elle les brûle. « Quatre. J'ai compté. C'était quatre ou toi. » Elle frotte plus fort. « Je n'ai même pas réfléchi. J'aurais dû réfléchir. »
+En bas, un plumeau flotte sur l'eau noire.
+* compatissant | Lui dire de te montrer les quatre. Y aller avec elle. -> a7_nephis_feu ; aff compassion+3 loyaute+1 ; flag raid_quatre
+* prudent | Chercher la jeune femme d'en face. -> a7_nephis_feu ; aff curiosite+1 loyaute+1 survie+1 ; flag raid_bonjour
+
+=== a7_nephis_feu
+@lieu glaciere
+@journal Le neuvième étage | Il y avait une niche à son nom.
+?flag:hedda_tuee :: Elle ne pesait rien. Elle s'est brisée contre le mur, en entier, avec son tablier. Son dernier mot a été : « Attention, ça glisse. »
+?flag:hedda_niche :: Elle est venue. Évidemment. Il y avait un grain de poussière sur ton épaule, et elle ne l'a pas supporté. Tu lui as pris le poignet. « Oh », a-t-elle dit. « Ce n'est pas l'heure du réveil. » Elle est assise au septième, maintenant. C'est bien exposé.
+?flag:hedda_noms :: Tu as lu. Les quarante, de bas en haut. Au trentième, elle a posé une main sur la rampe. « Elle aimait les cerises, celle-là », a-t-elle dit. « Elle m'en a demandé, la première semaine. » Elle a regardé son plumeau. Elle a ouvert les niches elle-même, une par une, avec une petite clé, en s'excusant du dérangement.
+?flag:hedda_tenue :: Tu as tenu. Nephis montait, descendait, un corps sur chaque épaule. La Gardienne ne t'en voulait pas. Elle te disait, par-dessus le vent : « Vous allez vous abîmer. » Elle est tombée d'épuisement une minute avant toi.
+?flag:hedda_plumeau :: Il s'est cassé avec un tout petit bruit. C'est là que tout tenait. Elle a regardé les deux morceaux, et le froid est retombé d'un coup, et il n'y avait plus qu'une vieille dame dans une cave. « Qui va faire les vitres ? » a-t-elle demandé.
+?flag:raid_quatre :: Vous les avez allongés ensemble. Nephis a retenu leurs noms du premier coup. Elle les a ajoutés à ceux qu'elle dit le soir. Tu ne savais pas qu'elle disait des noms, le soir.
+?flag:raid_bonjour :: Elle s'appelle Noor. Elle ne sait plus se servir de ses jambes. Elle a mis sa main sur ta joue, et elle a dit, avec une voix de porte : « Bonjour. »
+Ils sont dehors, maintenant, sous les couvertures, une trentaine. Ils regardent le ciel avec méfiance.
+Nephis est remontée seule. Tu la trouves au neuvième étage, debout devant une niche. La vitre est intacte. Il n'y a personne derrière. L'étiquette porte un nom, une date d'il y a onze ans, et une ligne.
+« Non livré. Voir O. Haldane. »
+---
+« Je connais ce nom », dit Nephis.
+Elle ne se retourne pas.
+« Il était vieux. Il avait deux manteaux. Il est venu à la maison, le lendemain de la fête. Il s'est accroupi pour être à ma hauteur, et ça lui a fait mal aux genoux, et il m'a donné un bonbon. » Elle passe un doigt sur l'étiquette. « J'ai toujours cru que c'était le seul qui avait été gentil. »
+Sa flamme est toute petite. Tu ne l'avais jamais vue comme ça. On pourrait l'éteindre en soufflant.
+?flag:haldane_epargne :: Tu sais. Il te l'a dit, dans la craie, en te bordant avec ses manteaux. Le onzième. « Elle m'a dit merci. »
+?flag:haldane_vaincu / flag:haldane_capa / flag:haldane_partout / flag:haldane_bouclier :: Il est mort. C'est toi qui étais en face, sur la plaine. Tu ne savais pas qui tu tuais. Tu ne savais pas à qui tu le prenais.
+?flag:haldane_question / flag:haldane_rentre :: Il est vivant, quelque part, avec des poules. C'est toi qui l'as laissé partir. Tu revois le dos de sa chemise.
+« Dis-moi ce que tu penses », dit-elle. « Tout de suite. Avant que je pense quelque chose, moi. »
+* compatissant | « Il l'a tué. Et il a eu honte. Les deux sont vrais. » -> ~sommet*2>a7_assassin ; aff compassion+2 courage+1 ; flag nephis_deux ; rel Nephis+15 allié "Tu lui as dit la vérité sur Haldane, devant la niche vide."
++ Elle reste longtemps sans bouger. Puis elle décolle l'étiquette, très proprement, avec l'ongle. « Les deux », répète-t-elle. Elle la glisse dans sa poche, avec le papier du bonbon. « C'est plus lourd », dit-elle dans l'escalier. « Mais ça tient mieux. »
+* prudent | « C'est une étiquette. Ça ne prouve rien. » -> ~sommet*2>a7_assassin ; aff ruse+1 loyaute+1 ; compte mensonge+1 ; flag nephis_etiquette ; rel Nephis+5 ; bloque dtag:mensonge :: {defaut} : ta bouche refuse de dire « ça ne prouve rien ».
++ « Tu mens », dit Nephis doucement. « C'est gentil. » Elle a l'air très fatiguée. « Lui aussi, c'était gentil. » Elle descend devant toi, et pendant trois jours, elle te parle comme on parle à quelqu'un de poli.
+* audacieux | Casser la vitre. Toutes les vitres. Tout l'étage. -> ~sommet*2>a7_assassin ; aff courage+2 ; flag nephis_vitres ; rel Nephis+15 allié "Vous avez cassé la Glacière ensemble, étage par étage."
++ Au premier éclat, elle sursaute. Au deuxième, elle prend une barre. Vous descendez comme ça, dans le vacarme, les dix étages, et elle crie, et tu cries aussi. À la fin, il n'y a plus rien à casser. Elle a de la glace dans les cheveux. « Merci », dit-elle. Elle a la voix cassée. « Je ne savais pas que ça servait à quelque chose. »
+* cruel | « Demande-toi plutôt qui lui a signé l'ordre. Garde ta colère pour là-haut. » -> ~sommet*2>a7_assassin ; aff ambition+2 cruaute+1 ; flag nephis_colere ; rel Nephis+10 allié "Tu lui as montré où ranger sa colère. Elle l'y a rangée."
++ Sa flamme remonte d'un coup, blanche, droite, sans un tremblement. C'est magnifique. Elle ne reparlera plus de Haldane. Elle ne parle plus de grand-chose, d'ailleurs. Elle affûte. Tu te demandes si tu viens de l'aider, ou de t'en servir.
+
+# ---------------------------------------------------------------------
+# VOIE D : LE MARCHÉ
+# ---------------------------------------------------------------------
 
 === a7_marche
 @lieu residence_song
 @journal Le marché | Un Souverain t'a reçu{|e} en secret.
-?flag:camp_valor / flag:faction_valor :: C'est le Souverain de Valor qui accepte de te recevoir, dans une salle d'armes vide, à minuit. Tu ne vois pas son visage : seulement une armure, et une présence si lourde que tes genoux plient.
-?!flag:camp_valor & !flag:faction_valor :: C'est la Souveraine de Song qui accepte de te recevoir, dans un jardin de racines au cœur de son Domaine. Tu ne vois pas son visage : seulement un trône vivant, et une présence qui te fait oublier ton propre nom.
-« Tu es dangereu{x|se} », dit la présence. « Les dangereux ont deux destins : servir ou disparaître. Lequel veux-tu ? »
-* cruel | Servir, et grimper. Un jour, tu prendras sa place. -> ~sommet*2>a7_assassin ; aff ambition+3 cruaute+1 ; flag pacte_souverain
-+ ?flag:pacte_souverain & !flag:double_souverain :: Même avec ton pacte, ils viennent. Les Souverains ne font confiance à personne, surtout pas à ceux qui leur ressemblent.
-* rusé | Servir en apparence, et préparer sa chute. -> ~sommet*2>a7_assassin ; aff ruse+3 ; flag pacte_souverain ; flag double_souverain ; compte mensonge+1
-+ ?flag:pacte_souverain & !flag:double_souverain :: Même avec ton pacte, ils viennent. Les Souverains ne font confiance à personne, surtout pas à ceux qui leur ressemblent.
-* audacieux | « Ni l'un ni l'autre. » -> ~sommet*2>a7_assassin ; aff courage+3 ; flag defi_souverain
+La réponse arrive en une heure. Une adresse, une heure, et : « Venez comme vous êtes. »
+?flag:camp_valor / flag:faction_valor / flag:valor_loyal :: C'est une salle d'armes, vide, à minuit. Il y a des râteliers jusqu'au plafond. Au bout, contre le mur, une armure est debout. Tu la salues. Rien ne bouge. Puis tu t'aperçois que ce n'est pas une armure debout contre un mur. C'est un mur qui a une armure. Il commence là, et il ne finit pas.
+?!flag:camp_valor & !flag:faction_valor & !flag:valor_loyal :: C'est un jardin, sous une verrière, à minuit. Ça sent la terre et la fleur coupée. Au bout de l'allée, il y a un trône en racines. Tu cherches quelqu'un dessus. Puis les racines se déplient, avec beaucoup de grâce, et tu comprends que le trône te regardait depuis la porte.
+Tes genoux plient. Ce n'est pas de la peur. C'est de la météo.
+« Asseyez-vous », dit la présence. Il y a une chaise. Elle est à ta taille. Elle a été faite pour toi, tu le vois à l'accoudoir gauche, un peu plus bas que l'autre, là où tu as une vieille douleur dont tu n'as jamais parlé à personne.
+---
+« Vous montez bien », dit la voix. Elle parle tout bas, avec une courtoisie parfaite. « Nous vous suivons depuis les Périphéries, vous savez. Ou depuis ailleurs, peu importe. Vous aviez mal lacé votre botte droite. J'ai dit : celui-là, on verra. »
+Tu ne réponds pas. Tu te rappelles cette botte.
+« On nous prend pour des tyrans », reprend la présence. « C'est reposant. La vérité, c'est que nous avons peur. Il y a quelque chose, sous le Concile. Moins nous sommes nombreux à nous tenir au-dessus, moins ça bouge. Alors nous tenons le compte. » Un silence. « Vous ne me croyez pas. Vous avez raison. Vous verrez bien. »
+Une tasse de thé apparaît sur l'accoudoir. Elle est à la bonne température.
+« Les gens comme vous ont deux avenirs. Une vitre, ou un siège. Servez, et je vous garde un siège. »
+« Et si je refuse les deux ? »
+« Oh », dit la voix, avec une vraie tristesse. « Alors il y a quelqu'un que j'enverrai. Il est très bien. Vous ne sentirez rien. »
+?dtag:confiance :: {defaut} te souffle de tout croire, y compris le thé.
+* cruel | Servir, et grimper. Un jour, tu prendras sa place. -> a7_marche_liste ; aff ambition+3 cruaute+1 ; flag pacte_souverain ; bloque dtag:loyaute :: {defaut} : tu as déjà promis à d'autres. Tes genoux se verrouillent.
+* rusé | Servir en apparence, et préparer sa chute. -> a7_marche_liste ; aff ruse+3 ; flag pacte_souverain ; flag double_souverain ; compte mensonge+1 ; bloque dtag:mensonge / dtag:bluff :: {defaut} : « Je vous trahirai », dit ta bouche avec beaucoup de naturel.
+* audacieux | Boire le thé. « Ni l'un ni l'autre. » -> a7_marche_liste ; aff courage+3 ; compte affront+1 ; flag defi_souverain
+* prudent | Demander ce qu'il y a, sous le Concile. -> a7_marche_liste ; aff curiosite+3 ; flag marche_question
+
+=== a7_marche_liste
+@lieu ville
+@combat
+@journal Celle-ci, s'il vous plaît | Tu as trouvé un papier dans ta poche.
+?flag:pacte_souverain & !flag:double_souverain :: « Bien », a dit la voix. Il n'y a pas eu de cérémonie. Dans la rue, tu as mis la main dans ta poche, et il y avait un papier plié en deux.
+?flag:double_souverain :: « Bien », a dit la voix. Un temps de trop. Tu as souri, tu t'es incliné{|e}, tu es sorti{|e} à reculons. Dans la rue, tu as mis la main dans ta poche. Il y avait un papier plié en deux.
+?flag:defi_souverain :: « Quel dommage », a dit la voix. On t'a raccompagné{|e}. On t'a rendu ton manteau. Dans la poche, il y avait un papier plié en deux. « Au cas où vous changeriez d'avis », avait-on écrit au dos.
+?flag:marche_question :: « Une main », a dit la voix. Rien d'autre. Elle semblait regretter d'avoir répondu. En sortant, tu as trouvé dans ta poche un papier plié en deux, et tu as compris que la réponse était payante.
+« Celle-ci, s'il vous plaît. »
+Dessous, un nom. Iseut Varenne. Dix-neuf ans, Maîtresse depuis trois semaines. Une adresse.
+C'est une petite école, dans les Périphéries. Elle est dans la cour. Elle apprend à trente gosses à tomber. « Pas comme ça, tu te casses le poignet. Roule. Voilà. Oh, c'est beau, ça ! » Elle a les cheveux attachés avec une ficelle. Elle a mal lacé sa botte droite.
+---
+Elle te voit. Elle voit ton rang, elle voit ta figure. Elle n'est pas sotte. Tout son visage change, et se remet en place, très vite, parce qu'il y a trente enfants.
+« La récréation est finie », dit-elle. « Tout le monde en classe. On roule jusqu'à la porte. »
+Ils roulent. Ils rient. Ça prend une éternité. Quand le dernier est rentré, elle ferme la grille, elle revient se placer au milieu de la cour, bien en vue des fenêtres, puis elle change d'avis, elle se décale, pour qu'on ne la voie pas.
+« On m'avait dit que ça arrivait », dit-elle. « Je croyais que j'aurais le temps d'être un peu plus importante. »
+[[Iseut Varenne. Maîtresse. Humaine.]]
+Elle sort deux dagues. Ses mains tremblent. Elle regarde ses mains, elle leur dit un mot, et elles ne tremblent plus. Elle est bonne. Elle est très bonne. Tu vois exactement ce qu'ils ont vu, et tu vois jusqu'où elle serait montée.
+« Je vous préviens », dit Iseut. « Je mords. »
+* cruel | Faire ce qu'on te demande. Vite. -> a7_marche_prix ; aff cruaute+3 ambition+2 ; compte meurtre+1 ; compte cruaute+1 ; flag iseut_tuee ; flag trahi ; div Tu as tué Iseut Varenne, dix-neuf ans, dans la cour d'une école, parce qu'un papier le demandait. ; bloque dtag:tuer / dtag:humains :: {defaut} : trente visages se sont collés aux vitres. Ton bras retombe.
+* rusé | La tuer aux yeux de tous, et de tous seulement. -> a7_marche_prix ; aff ruse+3 ; compte mensonge+1 ; test aff:ruse>=47 / flag:double_souverain & aff:ruse>=43 / famille:ombre / famille:esprit sinon a7_liste_blesse ; flag iseut_cachee
+* compatissant | T'agenouiller, et relacer sa botte. -> a7_marche_prix ; aff compassion+3 ; compte epargne+1 ; test aff:compassion>=76 / aff:loyaute>=55 / famille:parole / famille:soin sinon a7_liste_blesse ; flag iseut_prevenue ; bloque dtag:epargner :: {defaut} : ton genou ne plie pas.
+* audacieux | La laisser venir, et encaisser avec {capa}, jusqu'à ce qu'elle comprenne que tu ne frapperas pas. -> a7_marche_prix ; aff courage+2 loyaute+1 ; si famille:garde / famille:force / famille:element / famille:mouvement / famille:mort / famille:perception ; compte epargne+1 ; flag iseut_encaisse
+* prudent | Lui montrer le papier. Et t'asseoir sur la balançoire. -> a7_marche_prix ; aff survie+1 loyaute+1 ; test aff:survie>=74 / aff:curiosite>=48 sinon a7_liste_blesse ; flag iseut_papier
+
+=== a7_liste_blesse
+@lieu ville
+@effets blessure gorge_mordue Gorge mordue :: Iseut Varenne avait prévenu qu'elle mordait. Il te manque un morceau, sous l'oreille. Ta voix siffle un peu. ; flag iseut_mord
+@journal Elle mord | Elle avait prévenu.
+Tu n'as pas le temps de t'expliquer. Elle est déjà là.
+La première dague te prend sous les côtes, la deuxième dans la cuisse, elle est partout, elle roule. Elle roule vraiment, comme elle leur apprend. Tu veux lui dire d'attendre. Tu ouvres la bouche. Elle a perdu ses deux lames, alors elle fait ce qu'elle a dit.
+Tu es Saint{|e}. Tu pourrais la casser en deux. Tes mains le savent, elles commencent, et tu dois te battre contre elles, en plus du reste. Tu la tiens à bout de bras, par la veste, avec ton sang qui te coule dans le col.
+« Je ne veux pas », essaies-tu de dire. Ça siffle.
+Elle s'arrête. Elle a du rouge jusqu'au menton. Elle halète.
+---
+« Quoi ? »
+« Je ne veux pas. »
+Elle te regarde. Puis elle regarde ta gorge, et son visage de dix-neuf ans devient très jeune. « Oh, mince », dit Iseut. « Oh non. Attendez. Appuyez là. Pas là, là. »
+Aux fenêtres, il y a trente figures collées aux vitres. L'une d'elles applaudit, puis s'arrête, ne sachant pas si c'est ce qu'il faut faire.
+Elle déchire sa manche, elle te bande le cou, trop serré. Elle voit le papier, qui dépasse de ta poche. Elle le lit.
+« C'est poli », dit-elle au bout d'un moment. « Je ne pensais pas que ce serait poli. »
+* prudent | Lui dire de courir, et ne plus jamais dire son nom. -> a7_marche_prix ; aff survie+1 loyaute+2
+* audacieux | Lui dire que tu en fais ton affaire. -> a7_marche_prix ; aff courage+2 ; flag iseut_protegee
+
+=== a7_marche_prix
+@lieu ville
+@journal Le prix | Le papier suivant était déjà dans ta poche.
+?flag:iseut_tuee :: Elle a mordu, comme prévu. Ça n'a rien changé. En partant, tu as vu les enfants, derrière les vitres. Ils ne pleuraient pas. Ils étaient en train de rouler, par terre, dans la classe, l'un après l'autre, avec une application terrible, pour s'entraîner.
+?flag:iseut_cachee :: C'était du grand art. Il y a eu du sang, un corps, une oraison funèbre. Elle vit sous une boutique de chapeaux. Elle s'ennuie. Elle t'écrit des lettres pleines de fautes, où elle demande si la petite Lou sait enfin tomber.
+?flag:iseut_prevenue :: Tu as fait un double nœud. Elle regardait le sommet de ton crâne, les dagues en l'air, sans savoir où les mettre. « Vous vous relevez, ou je dois faire quelque chose ? » a-t-elle fini par demander. Elle est partie le soir même, avec les trente. Leurs parents aussi. Tout le quartier.
+?flag:iseut_encaisse :: Quarante minutes. Elle a tout essayé. À la fin, elle s'est assise par terre, en nage, et elle t'a tendu sa gourde. « Vous êtes vraiment très nul{|le}, comme assassin », a-t-elle dit.
+?flag:iseut_papier :: Vous vous êtes balancés. Elle a relu le papier, trois fois, en poussant du pied. « Il y a une faute de frappe à Varenne », a-t-elle dit. Elle est partie avec. Elle voulait le garder, pour quand elle serait importante.
+?flag:iseut_mord :: Elle est partie. Il t'est resté une cicatrice, en demi-lune, avec un petit écart à l'endroit de l'incisive.
+?flag:iseut_protegee :: « Votre affaire », a-t-elle répété. Elle a remis ses dagues. « Alors, c'est la mienne aussi. Vous m'appelez. » Tu as compris que tu venais de recruter quelqu'un, et que tu ne l'avais pas fait exprès.
+Tu rentres. Tu suspends ton manteau. Tu ne regardes pas dans la poche. Tu fais du thé, tu le laisses refroidir, tu regardes la pluie.
+Tu regardes dans la poche.
+« Merci. Celui-ci, maintenant. »
+---
+Il y a un nom. Tu ne le connais pas. Dessous, une adresse, un âge. Il y a de la place, sur le papier, pour beaucoup d'autres.
+Voilà donc comment ça marche. Tu avais imaginé des chambres secrètes, des serments de sang. C'est du courrier. Il y a quelqu'un, dans chaque ville, qui trouve des papiers dans sa poche. Il est Saint, il est respecté, il aime ses enfants ou ses poules. Il ne sait pas qu'il y en a d'autres. Il se dit : si ce n'est pas moi, ce sera quelqu'un de pire.
+?flag:pacte_souverain & !flag:double_souverain :: Tu l'as signé, ce marché. Tu te rappelles pourquoi. C'était une bonne raison. Tu la cherches.
+?flag:double_souverain :: Tu ranges les papiers dans une boîte. Un jour, ce seront des preuves. En attendant, ce sont des gens, et ils ont une adresse, et tu ne peux pas en cacher un par semaine sous une boutique de chapeaux.
+?flag:defi_souverain / flag:marche_question :: Tu n'as rien signé. Ils font comme si. C'est très habile. Tu te surprends à avoir noté l'adresse.
+Cette nuit-là, il n'y a personne au-dessus du toit. Ni montagne, ni forêt. Pour la première fois depuis des mois, on ne te regarde pas dormir.
+Tu te redresses dans le noir.
+* rusé | Mettre les papiers en sûreté, chez quelqu'un qu'on ne soupçonnerait pas. -> ~sommet*2>a7_assassin ; aff ruse+2 ; flag cherche_preuves ; flag marche_papiers
++ La marchande de soupe du coin. Elle les range sous le couvercle de la grande marmite, sans poser de question. « C'est des factures ? » « En quelque sorte. » « Ah, les factures », dit-elle en hochant la tête. « Ça finit toujours par tomber. »
+* compatissant | Aller prévenir ce nom-là aussi. Et le suivant. -> ~sommet*2>a7_assassin ; aff compassion+3 loyaute+1 ; flag marche_previent
++ Tu voyages beaucoup, cette semaine-là. Un vieux pêcheur, deux jumelles, un homme qui te claque la porte au nez, et que l'on retrouve le lendemain dans son puits. Sur les cinq, tu en sauves quatre. Tu n'arrives à te rappeler que le visage du cinquième, dans l'embrasure, agacé, une serviette autour du cou.
+* cruel | Répondre au dos : « C'est fait. » Et ne rien faire. -> ~sommet*2>a7_assassin ; aff ruse+1 cruaute+1 survie+1 ; compte mensonge+1 ; flag marche_fait ; bloque dtag:mensonge :: {defaut} : ta main écrit « Je n'en ferai rien », d'une belle écriture.
++ Tu trouves ça malin pendant six jours. Le septième, dans le journal, il y a le nom, dans une petite colonne. On n'avait pas envoyé le papier qu'à toi. On vérifie, voilà tout. On vérifie qui répond quoi.
+
+# ---------------------------------------------------------------------
+# 2. LE MASQUE D'ARGENT
+# ---------------------------------------------------------------------
 
 === a7_assassin
 @lieu ?
-@journal L'assassin | Les Souverains ont envoyé quelqu'un.
-Ils viennent une nuit, comme tu savais qu'ils viendraient.
-Un seul assassin. Pas besoin de plus. Un Saint, en armure noire sans emblème, avec un masque d'argent. Le même genre de masque que portait l'émissaire de la plaine. Il traverse tes défenses comme si elles n'existaient pas et se dresse au pied de ton lit.
-« Rien de personnel », dit-il. « Les Souverains ne supportent pas qu'on monte trop haut. »
-* audacieux | Te battre. -> a7_assassin_combat ; aff courage+2 ; test aff:courage>=26 / flag:exploit_guerre & aff:courage>=20 sinon a7_assassin_blesse
-* rusé | Le retourner : lui proposer ce que les Souverains ne lui donneront jamais. -> a7_assassin_retourne ; aff ruse+2 ambition+1 ; test aff:ruse>=22 / flag:emissaire_ecoute sinon a7_assassin_blesse
-* compatissant | Lui demander son nom, celui d'avant le masque. -> a7_assassin_nom ; aff compassion+2 curiosite+1
-* prudent | Fuir par une ombre, une fenêtre, n'importe quoi. -> a7_assassin_fuite ; aff survie+2
+@combat
+@journal Le Masque d'argent | On a fini par t'envoyer quelqu'un.
+C'est le silence qui te réveille. Pas un bruit : un bruit en moins. La gouttière, dehors, gouttait depuis des heures. Elle a cessé.
+Tu n'ouvres pas les yeux tout de suite. Tu écoutes. Il y a ta respiration. Il y en a une autre, exactement en même temps.
+« Vous pouvez regarder », dit quelqu'un. « Je préfère. »
+Il est assis au pied du lit. Il a une armure noire, sans emblème, et un masque d'argent tout lisse. Une goutte d'eau est posée sur le bout de son gant. Il la tient en équilibre. Il a traversé tes gardes, tes murs, ton sommeil de Saint{|e}, et il a arrêté la gouttière pour ne pas te gêner.
+[[Le Masque. Saint. Humain, probablement.]]
+« Rien de personnel », dit le Masque. « Il y a une marche, au-dessus de vous. Ils ne veulent plus personne dessus. »
+?flag:pacte_souverain :: « J'ai un pacte », dis-tu. « Oui », répond-il. « Moi aussi. »
+?flag:emissaire_ecoute :: Tu reconnais le masque. Tu avais déplié un papier dans sa bouche, sur la plaine. « Vous m'aviez écouté jusqu'au bout », dit-il. « C'est rare. J'en ai tenu compte. Je suis venu quand vous dormiez. »
+?flag:emissaire_chasse :: Il y a une bosse, sur la bouche du masque. La forme de ton poing. « On ne m'a pas donné de quoi le remplacer », dit-il en suivant ton regard.
+---
+Il se lève. Il ôte ses bottes. Il les range, côte à côte, contre la plinthe. C'est ce geste-là qui te glace. Il ne veut pas salir.
+« J'en ai fait trente et un », dit-il. « On me demande d'être bref, alors je le suis. Mais je laisse toujours une question. C'est une habitude que j'ai prise. Ça me permet de me souvenir de chacun. »
+Il a une lame dans la main. Tu ne l'as pas vue arriver. Elle est mince comme un trait de crayon, et la goutte d'eau, maintenant, est posée dessus.
+« Allez-y », dit le Masque. « Une question. »
+?dtag:danger :: {defaut} te hurle de bouger depuis dix minutes. Tu avais cru à un mauvais rêve.
+* audacieux | « Tu es prêt ? » Et lui jeter le lit dessus. -> a7_assassin_combat ; aff courage+3 ; compte affront+1 ; test aff:courage>=73 / aff:survie>=82 / flag:exploit_guerre & aff:courage>=65 sinon a7_assassin_blesse ; flag masque_lit
+* audacieux | Ne rien demander. {capa}, tout de suite, à bout portant. -> a7_assassin_combat ; aff courage+2 ambition+1 ; si famille:force / famille:element / famille:mort / famille:garde / famille:mouvement ; compte affront+1 ; test aff:courage>=62 / aff:survie>=74 sinon a7_assassin_blesse ; flag masque_capa
+* rusé | « Et le jour où tu auras fini, ils enverront qui ? » -> a7_assassin_retourne ; aff ruse+3 ; test aff:ruse>=49 / flag:emissaire_ecoute / famille:parole & aff:ruse>=41 / famille:esprit & aff:ruse>=41 sinon a7_assassin_blesse ; bloque dtag:voix :: {defaut} : la question reste dans ta gorge. Il attend poliment. Puis il n'attend plus.
+* compatissant | « Comment tu t'appelles ? » -> a7_assassin_nom ; aff compassion+2 curiosite+1 ; test aff:compassion>=74 / aff:curiosite>=52 / famille:perception / famille:soin sinon a7_mort_masque
+* prudent | Passer par la fenêtre. Fermée. -> a7_assassin_fuite ; aff survie+2 ; compte recul+1 ; bloque dtag:fuite :: {defaut} : la fenêtre est à deux pas. Tes pieds ne sont pas d'accord.
+* cruel | « Combien ils te paient ? » Et regarder le masque, longtemps, avec envie. -> a7_fin_masque ; aff ambition+3 cruaute+2 ; si flag:pacte_souverain & !flag:double_souverain / flag:emissaire_ecoute / aff:ambition>=36
+
+=== a7_mort_masque
+@lieu ?
+@special mort
+« Comment tu t'appelles ? » demandes-tu.
+Le Masque s'immobilise.
+« Vous êtes le quatrième à me le demander », dit-il au bout d'un moment. « C'est toujours la même chose. Je cherche. Je vous promets que je cherche. »
+Tu y crois. Pendant une seconde, tu y crois vraiment. Tu vois sa main qui hésite, et tu te dis que tu as gagné. Tu te penches un peu vers lui, pour l'aider.
+La goutte d'eau tombe de la lame.
+---
+Tu ne sens rien. On te l'avait promis.
+Il te recouche. Il remonte la couverture. Il s'assoit au bord du lit, et il reste là longtemps, les mains sur les genoux, la tête penchée.
+« Je crois que ça commençait par un V », dit-il.
+Il remet ses bottes. Dehors, la gouttière se remet à goutter.
+[[Le Saint a péri.]]
 
 === a7_assassin_blesse
 @lieu ?
-@journal La blessure | L'assassin a failli te tuer.
-Il est plus rapide que toi. Plus vieux, plus froid, plus entraîné à tuer des gens comme toi. Sa lame entre sous ton bras et ressort de l'autre côté.
-Tu survis. Parce que tu es Saint{|e}, parce que ton corps refuse de mourir de quelque chose d'aussi bête qu'une lame, et parce qu'au dernier moment, quelqu'un s'interpose.
-?rel:Sunny>=30 :: Une ombre se lève de ton propre corps et frappe l'assassin à la gorge. Sunny. « Je te l'ai dit », souffle-t-il, « je tiens une comptabilité. »
-?rel:Sunny<30 & rel:Nephis>=30 :: Une flamme blanche traverse la pièce. Nephis. L'assassin fuit par la fenêtre.
-?rel:Sunny<30 & rel:Nephis<30 :: Ton Défaut, ton Aspect, quelque chose en toi que tu ne contrôles pas, se déchaîne. L'assassin fuit, à moitié brûlé. Toi, tu restes à terre jusqu'à l'aube.
-* prudent | Continuer. -> a7_appel ; flag blesse_assassin
+@effets blessure poumon_masque Poumon percé :: La lame du Masque est entrée sous ton bras et ressortie de l'autre côté. Un trou très fin. Il siffle quand il va pleuvoir. ; flag blesse_assassin
+@journal Le trait de crayon | Le Masque t'a manqué{|e} de deux doigts.
+Il est plus rapide que toi. Il est plus vieux, plus froid, et il a fait ça trente et une fois. Sa lame entre sous ton bras et elle ressort de l'autre côté, et la goutte d'eau est toujours dessus, à peine rose.
+Tu regardes la goutte. Tu te dis que c'est du beau travail.
+Tu tombes entre le lit et le mur. Il se penche. Il va falloir finir, et tu vois bien que cette partie-là, il ne l'aime pas.
+?rel:Sunny>=30 :: Alors ton ombre se lève. Pas toi : ton ombre. Elle prend le Masque à la gorge, avec des mains maigres. « Je tiens une comptabilité », dit la voix de Sunny, tremblante de colère. « Et cette personne-là me doit encore un repas. »
+?rel:Sunny<30 & rel:Nephis>=30 :: Alors la fenêtre devient blanche. Il n'y a pas d'autre mot. Nephis est debout dans la chambre, pieds nus, en chemise de nuit, avec une épée. Elle a couru. Tu ne sauras jamais comment elle a su.
+?rel:Sunny<30 & rel:Nephis<30 :: Alors quelque chose, en toi, refuse. Ce n'est pas du courage. C'est très bas, très vieux, ça vient des Périphéries, des poubelles, de l'hiver. Ça montre les dents. {capa} sort d'un coup, sans qu'on le lui demande, et la moitié de la chambre s'en va avec.
+---
+Quand la poussière retombe, il y a un trou dans le mur, et la nuit derrière. Il est parti. Il a oublié ses bottes.
+Elles sont là, côte à côte, contre la plinthe. Elles sont ressemelées. À l'intérieur de la gauche, quelqu'un a brodé deux initiales, au fil rouge, comme on le fait pour les enfants qui partent en colonie. L.V.
+Tu respires. Ça siffle. Tu regardes les initiales jusqu'au matin.
+* prudent | Garder les bottes. Il finira par avoir froid. -> a7_appel ; aff survie+2 ; flag bottes_gardees
+* compatissant | Les poser dehors, sur le rebord. -> a7_appel ; aff compassion+3 ; flag bottes_rendues
 
 === a7_assassin_combat
 @lieu ?
+@effets flag assassin_vaincu ; flag exploit_sommet
 @journal Le combat nocturne | Tu as vaincu l'assassin des Souverains.
-Le combat dure moins d'une minute. Il détruit la pièce, la moitié du bâtiment, et une bonne partie de ce qui restait de ta patience.
-{capa}. Ton Aspect au rang de Saint{|e} ne ressemble plus à rien de ce que tu as connu. L'assassin le comprend trop tard. Il tombe à genoux, son masque fendu en deux.
-* audacieux | Arracher le masque et regarder son visage. -> a7_appel ; flag assassin_vaincu ; flag exploit_sommet ; souvenir Masque Fendu :: Le masque d'argent d'un assassin des Souverains, fendu par ta main.
+?flag:masque_lit :: « Prêt ? » répète-t-il, pris de court, et il reçoit quatre-vingts kilos de chêne dans la figure. Il coupe le lit en deux. Tu es derrière la moitié gauche. Vous passez à travers le mur, puis à travers celui des voisins, qui sont heureusement en vacances.
+?flag:masque_capa :: Il attendait une question. Il a eu {capa}, à bout portant, à travers les draps. Tu vois l'argent rougir, tu vois sa main se lever pour finir le geste, par conscience professionnelle, et te manquer.
+Ça dure moins d'une minute. Ça suffit pour l'étage, une partie du toit, et tout ce qui restait de ta patience. Il est meilleur que toi. Mais il a appris à tuer des gens qui dorment, et toi, tu as appris à ne pas mourir. Ce n'est pas le même métier.
+Il tombe à genoux dans les plumes d'oreiller. Le masque est fendu de haut en bas.
+---
+Tu l'enlèves.
+Tu connais ce visage. Tout le monde le connaît. Il est sur un timbre. Lars Vikander, le Saint des ponts, tombé à la bataille des Os. Il y a eu trois jours de deuil. Tu as vu passer le cercueil.
+« Ils ne gaspillent rien », dit Vikander. Du sang lui coule du nez. Il cligne des yeux, à la lumière, comme un homme que l'on tire d'une cave. « Pas même nous. Vous mourez, et puis on vous réveille, et on vous dit : maintenant que c'est fait, vous allez pouvoir servir. » Il cherche quelque chose dans ta figure. « Vous avez vu mon enterrement ? C'était comment ? »
+* compatissant | « Il y avait du monde. Un petit garçon a pleuré tout le long. » -> a7_appel ; aff compassion+3 ; flag vikander_enterrement ; souvenir Masque Fendu :: Le masque d'argent d'un assassin des Souverains, fendu par ta main.
+* cruel | Finir. Il a déjà eu ses trois jours de deuil. -> a7_appel ; aff cruaute+2 survie+1 ; compte meurtre+1 ; flag vikander_tue ; souvenir Masque Fendu :: Le masque d'argent d'un assassin des Souverains, fendu par ta main. ; bloque dtag:tuer :: {defaut} : il te regarde avec des yeux de timbre-poste. Tu ne peux pas.
+* rusé | « Combien d'autres, comme vous ? » -> a7_appel ; aff curiosite+2 ruse+1 ; flag vikander_autres ; flag cherche_preuves ; souvenir Masque Fendu :: Le masque d'argent d'un assassin des Souverains, fendu par ta main.
 
 === a7_assassin_retourne
 @lieu ?
-@journal L'assassin retourné | L'assassin a changé de camp.
-Tu ne lèves pas d'arme. Tu parles. De ce que les Souverains lui ont promis et ne lui donneront jamais. De la façon dont ils traitent ceux qui ont fini de servir. De la plaine des os.
-L'assassin hésite. Puis il retire son masque. Dessous, un visage fatigué, celui d'un homme qui n'a pas dormi depuis des années. « Ils me tueront », dit-il. « Peut-être », réponds-tu. « Mais pas pour eux. »
-* rusé | Continuer. -> a7_appel ; flag assassin_allie ; rel Masque+20 allié "Un ancien assassin des Souverains, passé à ton service." ; flag cherche_preuves
+@effets flag assassin_allie ; flag cherche_preuves
+@journal La question | Le Masque n'avait pas de réponse.
+« Ils enverront qui ? » répète le Masque.
+C'est une question de bon sens. Il ouvre la bouche pour y répondre, et tu vois, à la façon dont ses épaules descendent, qu'il ne se l'était jamais posée. Il en a fait trente et un. Il y en avait bien un autre, avant lui. Il se rappelle une paire de bottes, contre une plinthe, à sa pointure.
+« C'étaient les siennes », dit-il lentement.
+La goutte d'eau tremble sur la lame, puis elle roule, puis elle tombe sur ton drap.
+---
+Il s'assoit. Il défait la boucle, derrière sa tête. Ça prend du temps, elle n'avait pas été défaite depuis la guerre.
+Dessous, il y a un visage que tout le monde connaît. Il est sur un timbre. Lars Vikander, le Saint des ponts, tombé à la bataille des Os. On lui a fait trois jours de deuil.
+« Ils me tueront », dit-il.
+« Peut-être. Mais tu l'auras décidé. »
+Il te regarde comme si tu lui parlais dans la langue d'un pays où il aurait passé ses vacances, enfant. « J'ai une femme », dit-il. « Elle touche une pension. Elle s'est remise à la peinture. » Il pose la lame par terre, il la pousse du pied sous le lit. « Je peux dormir ici ? Une heure ? Je n'ai plus l'habitude. Je ne sais plus par quel côté on commence. »
+* compatissant | Lui laisser le lit, et prendre la chaise. -> a7_appel ; aff compassion+2 loyaute+1 ; flag vikander_lit ; rel Vikander+20 allié "Un Saint mort à la guerre, sur le papier. L'ancien Masque des Souverains. Il a dormi chez toi quatorze heures."
+* rusé | Une heure par nom. Il en a trente et un à te dire. -> a7_appel ; aff ruse+2 cruaute+1 ; flag vikander_noms ; rel Vikander+15 allié "Un Saint mort à la guerre, sur le papier. L'ancien Masque des Souverains. Il t'a tout dit, nom par nom."
 
 === a7_assassin_nom
 @lieu ?
+@effets flag assassin_epargne ; compte epargne+1
 @journal Le nom | Tu as demandé son nom à l'assassin.
-« Ton nom », dis-tu. « Celui d'avant. »
-Il s'arrête. La lame tremble. Personne ne lui a posé cette question depuis des décennies. Il réfléchit, longtemps, comme quelqu'un qui cherche un objet dans une maison qu'il a habitée enfant.
-« Je ne m'en souviens plus », dit-il enfin. Et il pose sa lame au sol, et il s'en va par la fenêtre, et tu ne le revois jamais.
-* compatissant | Continuer. -> a7_appel ; flag assassin_epargne
+« Comment tu t'appelles ? » demandes-tu.
+Le Masque s'immobilise.
+« On me l'a déjà demandé », dit-il. « Je ne trouve jamais. » Mais il ne lève pas la lame. Tu ne bouges pas non plus. Tu le regardes chercher. C'est comme regarder quelqu'un entrer dans la maison où il a grandi, toutes lumières éteintes, les mains en avant.
+« Il y avait de l'eau », dit-il. « Je construisais des choses au-dessus. »
+« Des ponts ? »
+« Des ponts. » Sa voix a changé. « Il y avait une fille, sur le premier. Elle le peignait. Elle me l'a fait tout bleu, et il était gris. J'ai dit : il est gris. Elle a dit : attends ce soir. »
+La lame s'incline. La goutte glisse jusqu'à la garde, et reste là.
+« Le soir », dit le Masque, « il était bleu. »
+---
+« Lars », dit-il.
+Il a l'air stupéfait. Il le répète. Il le dit comme on goûte un plat. Il enfile ses bottes, il se trompe de pied, il recommence. Ses mains tremblent.
+« Il faut que j'y aille », dit-il. « Elle doit avoir... Je ne sais pas quel âge elle doit avoir. » À la fenêtre, il se retourne. Tu ne vois que l'argent, et ton propre reflet dedans, tout petit, assis dans un lit.
+« Ils en enverront un autre », dit Lars Vikander. « Demandez-lui aussi. »
+Dehors, la gouttière se remet à goutter.
+* compatissant | Lui souhaiter bonne route. -> a7_appel ; aff compassion+2 ; flag vikander_route
+* rusé | Lui demander de laisser le masque. -> a7_appel ; aff ruse+1 curiosite+1 ; flag vikander_masque ; souvenir Masque d’Argent :: Un masque lisse, sans attache apparente. Quand on le porte, on oublie pourquoi on l'a mis.
 
 === a7_assassin_fuite
+@lieu ville
+@effets blessure verre_fenetre Éclats de verre :: Tu es passé{|e} par la fenêtre fermée. Il y a du verre un peu partout, et tu en trouves encore en te grattant. ; flag masque_fui
+@journal La fuite | Trois semaines à dormir comme un rat.
+Tu n'as pas posé de question. Tu es déjà dehors, dans une gerbe de verre, au-dessus de la rue, et le Masque, à la fenêtre, a l'air sincèrement déçu.
+« Vous me gâchez la statistique », dit-il.
+Et il te suit. Il court sur les toits, en chaussettes, sans un bruit. Tu passes par une verrière, une cuisine, un mariage. Tu passes par les égouts. À chaque fois que tu te retournes, il est là, à la même distance, la lame le long de la jambe, et la goutte d'eau dessus. À l'aube, il s'arrête, il regarde le soleil, il te salue. Il a des horaires.
+La nuit suivante, il recommence.
+---
+Trois semaines. Tu dors dans une cuve, dans un clocher, dans un camion de choux. Tu manges ce qu'on jette. Tu es {un des Saints les plus puissants|une des Saintes les plus puissantes|une des personnes les plus puissantes} du monde, et tu as retrouvé, sans les chercher, tous les gestes. Comment on se roule en boule autour de sa chaleur. Quelles poubelles. Quelles grilles.
+Tu n'as rien oublié. C'est ça qui te fait le plus peur. On croit que l'on a monté des étages. On n'a fait que mettre des tapis sur la trappe.
+La vingtième nuit, il ne vient pas. Tu attends dans ton clocher, jusqu'au matin. Il y a une paire de bottes, posée en bas de l'échelle, bien rangée, et un mot. « Vous les méritez plus que moi. »
+Tu ne sauras jamais ce que ça voulait dire. Elles te vont.
+* prudent | Les mettre. -> a7_appel ; aff survie+2 ; flag bottes_mises
+* rusé | Les faire examiner avant. -> a7_appel ; aff ruse+2 ; flag bottes_examinees
+
+=== a7_fin_masque
 @lieu ?
-@journal La fuite | Tu as fui l'assassin.
-Tu fuis. Par la fenêtre, par les toits, par les ombres. Il te poursuit jusqu'à l'aube, puis renonce, ou fait semblant.
-Tu passes trois semaines à changer de cachette toutes les nuits. Un{|e} Saint{|e}, réduit{|e} à se cacher comme un rat des Périphéries. Ça te rappelle quelque chose. Ça te rappelle d'où tu viens.
-* prudent | Continuer. -> a7_appel ; aff survie+1
+@special fin Le Masque d'Argent
+@journal Le Masque d'Argent | Tu as demandé combien ils payaient.
+« Combien ils te paient ? » demandes-tu.
+Il y a un silence. Le Masque penche la tête. Tu vois ton visage, dans l'argent, et tu le trouves bien.
+« C'est la première fois qu'on me pose celle-là », dit-il. Sa voix a changé. Il y a dedans quelque chose que tu mets un moment à reconnaître. Un espoir atroce. « Ils ne paient pas. Ils vous laissent monter. Pas tout en haut. Mais personne ne monte plus à côté. » Il hésite. « On dort bien. On ne rêve plus. »
+Tu penses à la file d'attente. Tu penses à la marche, au-dessus de ta tête, et à tout ce monde qui pousse derrière. Tu tends la main.
+Il te le donne à deux mains, comme on tend un nouveau-né. Dessous, il y a un homme gris, avec un visage de timbre-poste. Il se touche la joue. « Il fait frais », dit-il. Il se met à pleurer.
+« Et vous, vous allez faire quoi ? » demandes-tu, par politesse.
+« C'est la règle », répond-il. « On commence toujours par celui d'avant. »
+Il enlève ses bottes. Il les range contre la plinthe. Il s'allonge sur ton lit, il ferme les yeux, et il sourit.
+---
+C'est ta pointure.
+On t'a enterré{|e} un jeudi. Il y avait du monde. On a fait un timbre.
+?flag:alliance_finale :: Nephis est restée debout devant la tombe trois jours et trois nuits. On ne l'a jamais vue pleurer. Sur la pierre, il y avait un bonbon, ou un papier de bonbon.
+?flag:batit_domaine :: Au nord de la plaine, un vieil homme à la jambe de bois a ajouté une ligne sur un mur, au charbon. Il a longtemps hésité à la barrer.
+Il y a une marche, au-dessus de toi. Tu ne la regardes plus. Tu as de très bons horaires. Tu laisses toujours une question, c'est une habitude que tu as prise. Quelquefois, l'un d'eux te demande ton nom. Alors, tu cherches. Tu promets que tu cherches.
+Et une nuit, au pied d'un lit, quelqu'un ouvre les yeux, regarde le masque longtemps, avec envie, et demande combien ils te paient.
+[[Le Saint est mort à la guerre. Le Masque n'a pas de rang.]]
+
+# ---------------------------------------------------------------------
+# 3. L'APPEL, ET LE RETOUR
+# ---------------------------------------------------------------------
 
 === a7_appel
 @lieu ?
 @journal L'appel du sommet | Le Quatrième Cauchemar t'appelle.
-?flag:assassin_vaincu :: Sous le masque fendu, un visage que tu connais : un Saint célèbre, mort officiellement pendant la guerre. Les Souverains ne gaspillent rien, pas même leurs morts.
-?flag:assassin_allie :: L'ancien assassin te dit tout ce qu'il sait. Les noms. Les ordres. Les Saints qu'il a tués pour eux. Tu as tes preuves, maintenant.
-Ton âme est pleine. Plus pleine que jamais. Tu le sens comme une pression derrière les yeux, une chaleur dans les os : ton Aspect ne peut plus grandir sans briser la coquille qui le contient.
-Ceux qui deviennent Suprêmes le font par un Quatrième Cauchemar. Très peu en reviennent. Ceux qui en reviennent deviennent des Souverains, et le monde change autour d'eux.
-?flag:alliance_finale :: Nephis va affronter le sien en même temps que toi. « On se retrouve en haut », dit-elle. Ce n'est pas une prière. C'est un rendez-vous.
-Cette nuit, tu ne t'endors pas. Tu n'en as pas besoin. Le Sort vient te chercher les yeux ouverts.
-* audacieux | Y aller. -> q7_01
+?flag:vikander_enterrement :: « Un petit garçon », a répété Vikander. « Tiens. Je ne sais pas qui c'était. » Il a souri à cette idée. Il est mort un peu avant l'aube, assis contre ton lit, en essayant de deviner. Tu gardes le masque fendu dans un tiroir, tourné vers le fond.
+?flag:vikander_tue :: Tu l'as fini. Il a eu l'air soulagé, et tu lui en as voulu. Le lendemain, tu as acheté des timbres, sans y penser, et c'était lui.
+?flag:vikander_autres :: « Neuf », a dit Vikander. « On ne se parle pas. On se reconnaît aux bottes. » Il t'a donné neuf noms, neuf tombes. Tu es allé{|e} voir. Les neuf cercueils étaient vides. Lui, on l'a retrouvé pendu à sa cravate, dans une cellule où personne n'était entré.
+?flag:vikander_lit :: Il a dormi quatorze heures. Au réveil, il a réparé la gouttière. Il parle peu. Il dit des noms, en épluchant les légumes, et tu les notes. Tu as tes preuves, maintenant. Elles sentent un peu la carotte.
+?flag:vikander_noms :: Trente et un noms. Au vingtième, il ne tenait plus assis. Tu as continué. Tu as tes preuves, maintenant. Il dort dans l'entrée, comme un chien, en travers de la porte, et tu n'arrives pas à le regarder.
+?flag:vikander_route :: Une semaine plus tard, tu as reçu une carte postale. Il n'y avait rien d'écrit. C'était un pont. Quelqu'un l'avait repeint à la main, tout en bleu.
+?flag:vikander_masque :: Il l'a posé sur le rebord, et il a respiré comme quelqu'un qui sort de l'eau. Le masque est dans un tiroir. Tu l'as mis une fois, pour voir. Tu t'es retrouvé{|e} dans l'entrée, une heure plus tard, à ranger tes bottes.
+?flag:bottes_gardees :: Les bottes sont sous ton lit. Toutes les nuits, tu écoutes la gouttière.
+?flag:bottes_rendues :: Au matin, elles n'étaient plus sur le rebord. À la place, il y avait une goutte d'eau, ronde, parfaite, qui ne coulait pas. Il n'est pas revenu.
+?flag:bottes_mises :: Elles sont confortables. Elles ne font aucun bruit. Tu te surprends à les ranger contre la plinthe.
+?flag:bottes_examinees :: Il n'y avait rien dedans. Seulement deux initiales brodées, « L.V. », et sous la semelle, un nom de rue, celui d'une maison avec un grand atelier. Tu les as fait porter là-bas. On t'a renvoyé un petit tableau. C'est un pont.
+Et puis, un soir, ça commence à pousser.
+C'est derrière les yeux, d'abord. Puis dans les os. Ton âme est pleine. Elle l'est depuis des semaines, et tu continuais à verser. {capa} déborde quand tu éternues. Les ampoules éclatent à ton passage. Un matin, tu as pleuré, et la larme a fait un trou dans la table.
+---
+On devient Suprême par un Quatrième Cauchemar. Tout le monde le sait. Il y a peut-être dix personnes, depuis le début, qui en sont revenues, et l'on n'a jamais bien pu les interroger : ce sont elles, les Souverains.
+?flag:alliance_finale :: Nephis pose sa main sur la tienne, au-dessus de la table trouée. Elle est brûlante. Elle déborde aussi. « On se retrouve en haut », dit-elle. Ce n'est pas une prière. C'est un rendez-vous.
+?flag:batit_domaine :: Tu fais le tour de ton Domaine, une dernière fois. Tu les sens, tous, sur ta peau. Tu dis à la terre : « Garde-les-moi. » « Oui, oui », répond-elle, à moitié endormie.
+?flag:verite_publique :: Dans la rue, c'est l'heure des photos. Tu les regardes, de la fenêtre, une par porte, à perte de vue. Quelqu'un lève les yeux. Tu te dis qu'ils auront bientôt la tienne, peut-être, et que la blanchisseuse trouvera un joli cadre.
+?flag:pacte_souverain :: Tu mets la main dans ta poche. Le papier est là. Il n'y a pas de nom, cette fois. Il y a écrit : « Bonne chance. » Tu cherches l'ironie. Tu crois qu'il n'y en a pas.
+Tu avais imaginé que tu t'endormirais. Tu t'allonges, tu croises les mains. Tu attends.
+Tu n'en as pas besoin. Le Sort vient te chercher les yeux ouverts. Le plafond s'éloigne, tranquillement, et il continue de s'éloigner. Et il y a des fenêtres dessus.
+* audacieux | Y aller. -> q7_01 ; aff courage+1
+* prudent | Lacer tes chaussures, bien serré. Puis y aller. -> q7_01 ; aff survie+1
 
 === a7_supreme
-@lieu ?
-@effets rang supreme ; cauchemar+1
+@lieu plaine_dieux
+@effets rang supreme ; cauchemar+1 ; guerit tout
 @journal La Suprématie | Tu es devenu{|e} Suprême.
 [[Saint{|e}. Ton Quatrième Cauchemar est accompli.]]
 [[Tu es désormais Suprême.]]
@@ -133,64 +671,235 @@ Cette nuit, tu ne t'endors pas. Tu n'en as pas besoin. Le Sort vient te chercher
 {capa_desc}
 [[Ton Défaut, lui, demeure : {defaut}.]]
 ?flag:trone_cede :: [[Le trône n'était pas pour toi. Le sommet, si.]]
-?flag:trone_brise :: [[Tu n'as pas pris de trône. Tu n'en as pas besoin.]]
+?flag:trone_brise :: [[Tu n'as pas pris de trône. Le Sort cherche encore dans quelle case te mettre.]]
 ?flag:trone_pris :: [[Mille rois vivent désormais en toi. Ils parlent, parfois.]]
-Tu te réveilles. Pas dans un lit : debout, au milieu de la Plaine des Dieux Morts. Et la plaine te reconnaît. L'herbe grise se couche. Les os des dieux résonnent. Ton Domaine, si tu en as un, s'étend d'un coup sur des kilomètres, comme une tache d'encre sur un papier buvard.
-Il y a dans tout le monde éveillé une poignée de Suprêmes. Les Souverains. Tu en es un{|e}, maintenant.
-* audacieux | Continuer. -> a7_concile
+?flag:tour_combat :: [[Le trône est toujours vide. Il attendra.]]
+Tu te réveilles debout, au milieu de la Plaine des Dieux Morts. Il fait nuit. Tu n'as plus mal nulle part. Tes blessures se sont refermées sans te demander ton avis. Tu en cherches une, une vieille, sur le genou, celle de tes sept ans. Elle est partie aussi. Tu ne t'attendais pas à ce qu'elle te manque.
+Tu fais un pas, et la plaine s'écarte.
+Ce n'est pas comme Saint{|e}. Saint{|e}, le monde te cédait le passage. Maintenant, il attend que tu parles. L'herbe grise se couche en cercle autour de toi, à perte de vue. Les os des dieux résonnent, très bas, comme des verres que l'on frotte du doigt. Tu penses : il fait froid. Et il fait moins froid. Tu arrêtes de penser, tout de suite, par prudence.
+?flag:batit_domaine :: Au nord, il y a une petite lumière. Tu la sens arriver vers toi, ou bien c'est toi qui t'étends. Ton Domaine s'ouvre d'un coup, comme une tache d'encre sur un buvard, sur vingt lieues. Quatre mille personnes se redressent dans leur lit. « C'est rien », dit la voix de Corvin, au creux de ton oreille. « Rendormez-vous. C'est {lui|elle|l'autre}. »
+---
+?flag:trone_cede :: Nephis est là. Elle est debout dans l'herbe couchée, et ses pieds nus font fumer la craie. Vous êtes deux au milieu d'une plaine vide, et vous pourriez, en vous concentrant un peu, déplacer la lune. « J'ai faim », dit-elle. Vous éclatez de rire tous les deux, et des oiseaux s'envolent, à dix kilomètres.
+?flag:ceder_pieds :: « Et tes pieds ? » demande-t-elle encore. « Ça va mieux », réponds-tu.
+?flag:ceder_pourquoi :: « Je crois que j'ai compris, pour le pourquoi », ajoute-t-elle, sans te regarder. « J'ai fini par trouver la question idiote. »
+?flag:trone_brise :: Dans ta main, il y a un petit marteau d'apprenti. Il est usé à ta forme. Quelque part, tu le sais, mille royaumes sont en train de prendre leur petit déjeuner.
+?flag:macon_nom :: Il s'appelait Émile. Il avait dû réfléchir. « Émile », avait-il répété, les sourcils pleins de plâtre. « Ça fait un drôle d'effet. Ça tient bien, comme nom. »
+?flag:trone_porte :: À l'intérieur, tu as laissé une porte ouverte, et la lumière du couloir. Il s'est endormi. Il parle en dormant. Il a gagné à cache-cache.
+?flag:trone_macon :: « Je travaille mieux quand on me laisse tranquille », murmure en toi une voix d'artisan. Les neuf cent quatre-vingt-dix-neuf autres voudraient savoir quand on mange.
+?flag:tour_combat :: Tu as du plâtre sous les ongles. Tu passes un moment à te le retirer. Puis tu cesses, et tu le gardes. Il en avait sauvé onze mille, et c'est toi qu'on va appeler Suprême.
+?flag:dalle_ostrel / flag:dalle_bras / flag:dalle_renvoi :: Autour de ton cou, il y a une ficelle, et un oignon. Il est sec, il est tout à fait réel.
+?flag:conseil_corde :: Autour de ton cou, il y a un collier d'oignons. Tu l'enlèves. Le matin, il est revenu.
+Et tu lèves les yeux.
+D'habitude, il y a la montagne à l'est, la forêt à l'ouest. Elles y sont. Mais tu ne lèves plus la tête pour les voir. Elles sont à ta hauteur.
+Elles te regardent, et pour la première fois, elles ont l'air de se demander ce que tu vas faire.
+* audacieux | Les saluer de la main. -> a7_concile ; aff courage+2 ; flag supreme_salue
+* prudent | T'asseoir dans l'herbe, et réapprendre à respirer sans rien casser. -> a7_concile ; aff survie+2 ; flag supreme_respire
+
+# ---------------------------------------------------------------------
+# 4. LE CONCILE
+# ---------------------------------------------------------------------
 
 === a7_concile
 @lieu concile
 @effets decouvre concile
-@journal Le Concile des Souverains | Les Souverains t'ont convoqué{|e}.
-Ils te convoquent dans les jours qui suivent. Pas dans le monde éveillé : dans un lieu du Royaume des Rêves qui n'apparaît sur aucune carte, une salle ronde suspendue au-dessus d'un gouffre, où chaque siège est un trône.
-Les Souverains sont là. Valor. Song. Et d'autres, dont tu ne connaissais que les noms. Tous te regardent comme on regarde une pièce qui vient de bouger toute seule sur un échiquier.
-?flag:trone_cede & flag:alliance_finale :: Nephis est là aussi. Suprême, elle aussi, par le trône que tu lui as cédé. Elle s'assoit à côté de toi. Elle ne regarde pas les autres Souverains. Elle les mesure.
-?flag:alliance_finale & !flag:trone_cede :: Nephis est là aussi. Elle a atteint le sommet par un autre chemin. Elle s'assoit à côté de toi.
-?flag:verite_publique :: Les Souverains savent ce que tu as dit au monde. Ils ne le mentionnent pas. Leur silence en dit long.
-« Bienvenue parmi nous », dit le Souverain de Valor. « Il y a des règles, ici. La première : on ne se fait pas la guerre directement. La deuxième : on ne parle pas de la première au monde éveillé. »
-* audacieux | Accuser les Souverains de la purge, ici et maintenant. -> a7_accusation ; aff courage+3 ; flag accuse_concile
-* rusé | Accepter les règles, et préparer leur chute de l'intérieur. -> a7_infiltre ; aff ruse+3 ; flag concile_infiltre ; compte mensonge+1
-* compatissant | Proposer un nouveau pacte : plus de purges, plus de guerres, des Domaines ouverts. -> a7_pacte ; aff compassion+2 loyaute+1 ; flag pacte_ouvert
-* cruel | Accepter les règles, et en proposer une troisième : c'est toi qui décides qui monte. -> a7_ambition ; aff ambition+4 cruaute+1 ; flag concile_domine
+@journal Le Concile des Souverains | Il y avait un siège à ton nom.
+?flag:supreme_salue :: La forêt a eu un frémissement. La montagne n'a pas bougé. Mais le lendemain, il y avait une invitation.
+?flag:supreme_respire :: Ça t'a pris trois jours. Le premier, tu as éternué, et il a neigé. Le troisième, tu as su tenir une tasse. Il y avait une invitation dessous.
+Le lieu n'est sur aucune carte. On y tombe, en quelque sorte. C'est une salle ronde, en pierre noire, sans plafond et sans murs. Elle est suspendue au-dessus d'un gouffre. Elle se balance un peu. Tu cherches ce qui la tient, et tu vois une chaîne, au centre, qui sort du sol, qui monte dans le noir, et dont chaque maillon est grand comme une maison. Personne ne la regarde. Ils ont tous très soigneusement tourné leur siège.
+Il y a treize sièges. Neuf sont occupés.
+Valor est une armure dans laquelle il fait nuit. Song est un trône qui respire. Les autres, tu ne connaissais que leur nom. Une petite vieille en tricot, Souveraine des Lagunes. Un homme sans âge, celui de Cendregris, qui se ronge les ongles. Un enfant, ou ce qui en a l'air, qui dessine sur la table.
+?flag:trone_cede :: Nephis entre à côté de toi. Elle ne les salue pas. Elle les mesure, l'un après l'autre, comme pour des vêtements. Au onzième siège, il y a un nom, le sien. En dessous, on lit encore celui de son père, mal gratté.
+?flag:alliance_finale & !flag:trone_cede :: Nephis est déjà là. Elle a atteint le sommet par un autre escalier. Elle a les cheveux courts, à présent, et une cicatrice grise jusqu'au coude. Elle a gardé la main sur le siège à côté du sien. Elle a menacé quelqu'un pour ça, tu le vois à la façon dont il est assis.
+---
+« Bienvenue », dit Valor. On dirait une porte de prison qui ferait un effort.
+« Vous avez bonne mine », dit Song.
+?flag:verite_publique :: Personne ne mentionne l'émission. La petite vieille des Lagunes te fait seulement un clin d'œil, et elle sort de son tricot un cadre minuscule, avec un jeune homme dedans. Elle le range aussitôt.
+?flag:pacte_souverain & !flag:double_souverain :: « Je vous avais dit que je vous garderais un siège », ajoute la voix. C'est vrai. L'accoudoir gauche est un peu plus bas.
+?flag:defi_souverain :: « Ni l'un ni l'autre, disiez-vous », ajoute la voix, avec un certain respect. « Vous avez fini par prendre le siège. On finit tous par s'asseoir. »
+?flag:vikander_lit / flag:vikander_noms / flag:vikander_autres :: Dans ta manche, il y a une liste. Trente et un noms, ou neuf tombes. Elle pèse plus lourd que la salle.
+?flag:iseut_tuee :: L'enfant te montre son dessin. C'est une cour d'école. Il a très bien fait la ficelle, dans les cheveux.
+« Il y a deux règles », reprend Valor. « La première : entre nous, pas de guerre directe. La deuxième : en bas, on ne parle pas de la première. »
+« Et en bas ? » demandes-tu. « Les guerres, en bas ? »
+« C'est de l'entretien », dit Song.
+Quelqu'un tousse. L'enfant change de crayon. Sous tes pieds, la salle se balance, et la chaîne, au centre, fait un petit bruit. Neuf Souverains regardent leurs mains.
+On attend que tu t'assoies.
+* audacieux | Rester debout. Et dire les noms. Tous, un par un. -> a7_accusation ; aff courage+3 ; compte affront+1 ; flag accuse_concile
+* rusé | T'asseoir, sourire, et apprendre. -> a7_infiltre ; aff ruse+3 ; flag concile_infiltre ; compte mensonge+1 ; bloque dtag:mensonge / dtag:bluff :: {defaut} : tu t'assois, tu souris, et tu leur dis exactement ce que tu penses d'eux.
+* compatissant | Demander qui a peur, ici. Et proposer autre chose. -> a7_pacte ; aff compassion+2 loyaute+1 ; flag pacte_ouvert
+* cruel | T'asseoir sur la table. « Une troisième règle : c'est moi qui décide qui monte. » -> a7_ambition ; aff ambition+4 cruaute+1 ; compte affront+1 ; flag concile_domine
 
 === a7_accusation
 @lieu concile
-@journal L'accusation | Tu as accusé les Souverains en face.
-Tu nommes les morts. Un par un. Les Saints de la Plaine. Le père de Nephis. Ceux que l'assassin au masque d'argent a tués. Ceux dont tu ne connais pas les noms mais dont tu connais les places vides.
-La salle se tait. Puis le Souverain de Valor se lève. Puis la Souveraine de Song. Et pour la première fois depuis des générations, deux Souverains se tiennent du même côté de la salle. Contre toi.
-?flag:alliance_finale :: Nephis se lève aussi. De ton côté.
-?rel:Sunny>=40 :: Et dans l'ombre derrière ton siège, quelque chose se lève aussi, qui a la forme d'un garçon maigre des Périphéries.
-* audacieux | Continuer. -> a7_fin ; flag guerre_souverains
+@effets flag guerre_souverains
+@journal L'accusation | Tu as dit les morts devant ceux qui les ont faits.
+Tu restes debout.
+« Dorne. Les jumeaux Asch. » Tu les dis. Ceux que tu as vus tomber, ceux dont tu as lu le nom sur une pierre, ou sur un papier plié en deux. Tu dis Haldane, aussi, parce qu'il était des deux côtés de la liste. Tu dis ceux dont tu ne sais que la place vide. Au bout d'un moment, tu entends que tu parles tout seul, dans un silence de cathédrale, et que ça résonne en bas, dans le gouffre, avec un petit retard, comme si l'on répétait.
+?flag:alliance_finale :: Nephis dit le dernier. C'est celui de son père. Elle le dit très bien. Elle a dû s'entraîner.
+L'homme de Cendregris a cessé de se ronger les ongles. L'enfant a posé son crayon.
+« Vous avez fini ? » demande Valor.
+« Non », dis-tu. « Mais je vous écoute. »
+---
+Le Souverain de Valor se lève. C'est long, il y en a beaucoup. Puis la Souveraine de Song se déplie. Et pour la première fois depuis des générations, devant témoins, la montagne et la forêt font un pas l'une vers l'autre, et se tiennent du même côté de la table.
+On voit que ça leur est naturel. On voit qu'ils ont l'habitude.
+« Vous croyez que nous aimons ça », dit Song. « Vous croyez que c'est du pouvoir. Demandez-vous plutôt pourquoi il y a treize sièges et neuf Souverains. »
+?rel:Sunny>=40 :: L'ombre de ton siège se redresse. Elle est maigre, elle a les mains dans les poches. « Dix, si on compte ceux qui n'ont pas été invités », dit Sunny.
+« Demandez-vous », achève Valor, « ce qui se passe quand il y en a dix. »
+Sous vos pieds, la chaîne grince.
+* audacieux | « Je me demande surtout qui vous tuerez ensuite. » -> a7_gouffre ; aff courage+2 ; flag accuse_suite
+* rusé | Te taire, et regarder la chaîne. -> a7_gouffre ; aff curiosite+2 ; flag accuse_chaine
 
 === a7_infiltre
 @lieu concile
-@journal L'infiltration | Tu as accepté les règles du Concile.
-Tu t'inclines. Tu acceptes. Tu souris au Souverain de Valor, tu complimentes la Souveraine de Song, tu écoutes les autres comme un élève attentif.
-Et tu retiens tout. Qui craint qui. Qui doit quoi à qui. Quel Domaine est fragile, quelle alliance est fausse. Le Concile est un nid de serpents, et les serpents ne se méfient jamais de ceux qui sifflent comme eux.
-* rusé | Continuer. -> a7_fin ; flag secrets_concile
+@effets flag secrets_concile
+@journal L'infiltration | Tu t'es assis{|e} parmi eux, et ils ont fini par t'oublier.
+Tu t'assois. Tu dis qu'il est naturel qu'il y ait des règles. Tu complimentes Song sur son feuillage. Tu demandes à Valor l'âge de son armure, et il te répond, et ça dure vingt minutes, et tu hoches la tête.
+C'est effrayant, comme c'est facile. Tu as appris ça dans les files d'attente. On se fait petit, on écoute, on a l'air reconnaissant. Au bout de deux heures, ils parlent devant toi comme devant un meuble.
+Tu ranges. La petite vieille des Lagunes déteste tout le monde, elle a perdu un fils. Cendregris doit quelque chose à Song, et il ne dort plus. L'enfant a trois cents ans, et il n'écoute jamais, sauf quand on se tait. Valor vote toujours après Song. Song regarde toujours Valor avant de voter. Ils se haïssent. Ils ont dû s'aimer.
+---
+Et puis tu ranges autre chose.
+Toutes les dix minutes, à peu près, il y a un bruit en dessous. Un grincement. Et toutes les dix minutes, sans s'interrompre, tous les Souverains posent la main à plat sur la table. Comme on tient ses affaires, dans un train.
+La quatrième fois, tu poses la main aussi. Tu sens la pierre tirer. Vers le bas.
+« Vous apprenez vite », dit Song sans tourner la tête.
+« Qu'est-ce que c'est ? »
+« Le nombre », répond-elle. « Neuf, ça va. Dix, ça tire. Vous êtes dix. »
+?flag:alliance_finale :: « Onze », corrige Nephis, très calme. Et l'on entend l'homme de Cendregris se remettre à ronger.
+* rusé | Sourire, et demander combien de temps on a tenu, la dernière fois qu'on était dix. -> a7_gouffre ; aff ruse+2 ; flag infiltre_dix
+* cruel | Regarder les neuf autres, et te demander lequel est de trop. -> a7_gouffre ; aff cruaute+1 ambition+2 ; flag infiltre_trop
 
 === a7_pacte
 @lieu concile
-@journal Le pacte ouvert | Tu as proposé une autre façon de régner.
-Tu proposes un pacte. Plus de purges. Plus d'Éveillés envoyés mourir pour que les Souverains dorment tranquilles. Des Domaines ouverts aux Sans-Clan. Des Cauchemars affrontés librement.
-Les Souverains rient. Pas tous. Deux d'entre eux, des Souverains de petits Domaines lointains, ne rient pas. Ils te regardent longuement. Après le Concile, ils viennent te voir. « Nous avons peur, nous aussi », dit l'un. « De ceux qui sont plus forts. Ton pacte nous intéresse. »
-* compatissant | Continuer. -> a7_fin ; flag allies_souverains ; flag cherche_paix
+@effets flag allies_souverains ; flag cherche_paix
+@journal Le pacte ouvert | Tu as demandé qui avait peur.
+« Qui a peur, ici ? » demandes-tu.
+On te regarde comme si tu avais retiré tes chaussures.
+Tu t'assois par terre. Il n'y a pas de tapis, la pierre est glacée. De là, tu vois le dessous de la table. Il y a des marques d'ongles. Des centaines, du côté de chaque siège.
+« Moi, j'ai peur », dis-tu. « Alors je propose qu'on arrête. Plus de papiers dans les poches. Plus de guerres d'entretien. On ouvre les Domaines, on laisse monter ceux qui montent, et quand il y aura quelque chose à tenir, on sera plus nombreux pour le tenir. »
+Valor a un rire de casseroles. Song sourit de toutes ses fleurs. L'enfant ricane parce que les autres ricanent.
+---
+Il y en a deux qui ne rient pas.
+La petite vieille des Lagunes a posé son tricot. « Mon fils avait dit pareil », dit-elle. « Mot pour mot. J'ai voté contre lui. » Elle regarde ses aiguilles. « C'était à main levée. »
+« Moi, j'ai peur tout le temps », dit très vite l'homme de Cendregris. Il a l'air épouvanté de s'entendre. « Tout le temps. De ceux qui sont plus forts. De ceux qui vont le devenir. De ce qu'il y a dessous. Je ne dors plus depuis quarante ans. Est-ce que, dans votre pacte, on dort ? »
+Le rire de Valor s'est arrêté.
+« Ne faites pas ça », dit Song, tout bas. Ce n'est pas une menace. Pour la première fois, sa voix a un âge. « Vous ne savez pas ce que ça coûte, d'être nombreux. Demandez à la chaîne. »
+Deux Souverains se sont levés. Ils font le tour de la table. Ils viennent s'asseoir par terre, à côté de toi, l'une avec son tricot, l'autre avec ses ongles. La salle penche de votre côté.
+* compatissant | « Oui. Dans mon pacte, on dort. » -> a7_gouffre ; aff compassion+2 ; flag pacte_dort
+* audacieux | Regarder Song. « Alors, dites-moi ce que ça coûte. » -> a7_gouffre ; aff courage+1 curiosite+2 ; flag pacte_cout
 
 === a7_ambition
 @lieu concile
-@journal L'ambition | Tu as revendiqué le droit de décider.
-« Une troisième règle », dis-tu. « Désormais, c'est moi qui décide qui monte. »
-Le silence est total. Puis la Souveraine de Song éclate de rire, un rire de racines qui craquent. « Enfin quelqu'un d'intéressant », dit-elle. Le Souverain de Valor, lui, ne rit pas. Il pose la main sur la garde de son épée.
-Le Concile se termine sans vote. Mais tout le monde a compris : un nouveau prédateur est entré dans la pièce.
-* cruel | Continuer. -> a7_fin ; flag guerre_souverains ; flag pretendant_empire
+@effets flag guerre_souverains ; flag pretendant_empire
+@journal L'ambition | Tu t'es assis{|e} sur la table du Concile.
+Il y avait un ordre du jour. Tu es assis{|e} dessus.
+« C'est moi qui décide qui monte », répètes-tu, parce qu'il te semble que tout le monde n'a pas entendu.
+Le silence a une qualité particulière. Tu as connu des silences de peur, des silences de respect. Celui-là est un silence de cuisine, quand quelque chose vient de tomber, et que personne ne sait encore si c'est cassé.
+Puis la Souveraine de Song éclate de rire. C'est un vrai rire, plein de sève. « Enfin », dit-elle en s'essuyant une feuille. « Enfin quelqu'un d'intéressant. Vous savez depuis combien de temps je m'ennuie ? »
+Valor ne rit pas. Il a posé la main sur son épée, et l'on sent, dans la salle, une odeur de fer chaud.
+---
+?flag:trone_pris :: Neuf cent quatre-vingt-dix-neuf rois se redressent en toi. Ils connaissent ces réunions par cœur. « À gauche », conseille un vieux duc. « Celui qui se ronge les ongles. Il tombera le premier. »
+Tu les regardes, un par un. L'homme de Cendregris baisse les yeux. L'enfant baisse les yeux. La petite vieille des Lagunes, elle, soutient ton regard, elle le soutient longtemps, avec une sorte de pitié.
+« J'étais assise là », dit-elle, « sur cette table, à cette place, il y a deux cents ans. J'ai dit la même phrase. » Elle fait une maille. « Demandez-moi donc ce que j'ai décidé, depuis. »
+Tu ne demandes pas. Tu balances un peu les jambes. Tu es très haut, plus haut que tu n'as jamais rêvé de l'être.
+La table grince. Ce n'est pas la table.
+* cruel | « Vous, vous n'aviez pas faim. » -> a7_gouffre ; aff ambition+2 cruaute+1 ; flag ambition_faim
+* rusé | Descendre de la table, l'air de rien. Quelque chose vient de bouger. -> a7_gouffre ; aff ruse+1 survie+1 ; flag ambition_descend
+
+# ---------------------------------------------------------------------
+# 5. LE GOUFFRE
+# ---------------------------------------------------------------------
+
+=== a7_gouffre
+@lieu concile
+@combat
+@journal Ce qu'il y a dessous | La salle du Concile est pendue à une chaîne. Quelque chose tire.
+?flag:accuse_suite :: « Qui nous tuerons ensuite ? » répète Valor. Il a l'air épuisé. « Celui de trop. Toujours celui de trop. » Il n'a pas le temps d'en dire plus.
+?flag:accuse_chaine :: Tu regardes la chaîne. Tu es {le seul|la seule|la seule personne}. Tu vois donc, avant tout le monde, le maillon qui s'ouvre.
+?flag:infiltre_dix :: « Onze minutes », dit Song. Elle a sorti une petite montre d'entre deux racines. Elle la regarde. Elle la referme.
+?flag:infiltre_trop :: Tu en es à Cendregris quand tu t'aperçois qu'ils sont tous en train de faire la même chose que toi. Neuf regards, qui passent d'un visage à l'autre, et qui comptent. Ils finissent tous sur le tien.
+?flag:pacte_dort :: « On dort », répète l'homme de Cendregris, et il ferme les yeux, une seconde, avec un sourire d'enfant. C'est à cette seconde-là que ça commence.
+?flag:pacte_cout :: « Ça », dit Song.
+?flag:ambition_faim :: « Non », dit la petite vieille. « Ce n'est pas nous qui avons faim, ici. » Elle range son tricot dans son sac. Elle ferme bien le sac.
+?flag:ambition_descend :: Tu poses un pied par terre. Tous les autres ont déjà les deux mains à plat sur la pierre.
+La salle tombe d'un mètre.
+Les tasses se renversent. La chaîne hurle, un son si grave que tu le sens dans les dents. Elle se tend, vers le bas, comme une ligne quand ça mord. Et du gouffre, dans une odeur de fer et de très vieille pluie, quelque chose remonte.
+C'est une main.
+Elle est de la taille d'une ville. Elle est grise, elle est maigre. Au poignet, il y a un anneau d'argent noir, et un bout de chaîne brisée qui pend. Elle monte à tâtons. Elle cherche. Tu penses à quelqu'un qui se réveille dans le noir, et qui voudrait trouver l'interrupteur.
+[[...]]
+Tu attends le nom, le rang. Il n'y a rien. Pour la première fois de ta vie, tu regardes une chose, et le Sort ne te dit pas ce que c'est.
+---
+« Trop nombreux », crie Valor. « Il nous sent ! Il en faut un de moins ! »
+Et tu les vois se tourner, tous, les uns vers les autres. Tu vois l'épée sortir. Tu comprends que c'est comme ça depuis toujours, qu'il y a treize sièges, et qu'à chaque fois, on a jeté quelqu'un. C'est toute leur sagesse. C'est tout ce qu'il y a au sommet.
+L'enfant de trois cents ans est le plus léger. Song l'a déjà pris par le bras. Il ne crie pas. Il serre son crayon.
+Un doigt gris se pose sur le bord de la salle. La pierre s'effrite comme du pain.
+?flag:derriere_trone / flag:macon_maillon / flag:trone_cede :: Tu connais ce métal. Tu en as vu un maillon, derrière un trône, tout en haut d'une tour. C'était l'autre bout.
+?dtag:eau / dtag:peur :: {defaut} regarde en bas, et tu dois t'accrocher à la table pour ne pas suivre ton regard.
+* audacieux | Sauter sur la main, et frapper le doigt. -> a7_fin ; aff courage+3 ; compte affront+1 ; test aff:courage>=86 / aff:survie>=92 / flag:trone_pris / flag:exploit_cauchemar4 & aff:courage>=76 sinon a7_mort_gouffre ; flag gouffre_frappe ; flag exploit_sommet
+* compatissant | Arracher l'enfant à Song, et te mettre devant. -> a7_fin ; aff compassion+3 ; compte affront+1 ; flag gouffre_enfant ; blessure bras_song Bras de racines :: Les racines de Song t'ont traversé le bras quand tu lui as pris l'enfant. Il en reste une dedans. Au printemps, elle bourgeonne.
+* prudent | Prendre la chaîne à pleines mains avec {capa}, et tirer dans l'autre sens. -> a7_fin ; aff loyaute+2 survie+1 ; si famille:force / famille:garde / famille:element / famille:mouvement / famille:soin / famille:mort ; flag gouffre_chaine ; blessure paumes_chaine Paumes marquées :: Tu as tiré sur la chaîne du Concile. Un maillon est imprimé dans chacune de tes paumes, en noir. Il est froid.
+* rusé | Tendre {capa} vers la main, et écouter ce qu'elle cherche. -> a7_fin ; aff curiosite+3 ; si famille:perception / famille:esprit / famille:parole / famille:ombre ; flag gouffre_ecoute ; flag vision_audela
+* cruel | Il en faut un de moins ? Pousser Cendregris. -> a7_fin ; aff cruaute+3 survie+2 ; compte meurtre+1 ; compte cruaute+1 ; flag gouffre_pousse ; flag sacrifie ; div Tu as jeté un Souverain dans le gouffre pour que le Concile tienne. ; bloque dtag:tuer / dtag:humains :: {defaut} : il se ronge les ongles, les yeux fermés. Tu ne peux pas le toucher.
+* rusé | Dire à tout le monde de ne plus bouger. De ne plus être là. De se taire, comme dans une cachette. -> a7_fin ; aff ruse+2 survie+1 ; compte commande+1 ; test aff:ruse>=54 / aff:curiosite>=58 / flag:pacte_ouvert sinon a7_gouffre_blesse ; flag gouffre_silence
+
+=== a7_mort_gouffre
+@lieu concile
+@special mort
+Tu sautes.
+C'est un beau saut. Tu as le temps de penser qu'il ferait un bon timbre. Tu atterris sur une phalange, à deux genoux, sur une peau froide et fine comme du papier. Tu lèves le poing. Tout ce que tu es descend dedans, les Périphéries, la Tour, chaque hiver.
+Tu frappes.
+La main s'arrête.
+Elle ne s'était pas aperçue que tu étais là. Elle se retourne, avec précaution. Tu te retrouves au creux de la paume, et tu te rends compte qu'elle tremble. Elle est si maigre. Elle se referme sur toi, elle te serre. Elle te serre comme on serre la première chose que l'on trouve, dans le noir, quand on cherche depuis des siècles.
+---
+Ce n'était pas de la haine. Tu tiens à le savoir, et tu as juste le temps de le savoir.
+En haut, la salle a cessé de se balancer. Quelqu'un relève une tasse.
+« Neuf », dit Valor, au bout d'un moment.
+« Neuf », dit Song.
+La petite vieille des Lagunes a ressorti son tricot. Elle compte ses mailles, elle se trompe, elle recommence.
+[[Le Suprême a péri.]]
+
+=== a7_gouffre_blesse
+@lieu concile
+@effets blessure jambe_gouffre Jambe effritée :: Un doigt immense s'est posé sur ta jambe. Elle est toujours là. Elle a l'air très vieille. ; flag gouffre_rate
+@journal Taisez-vous | Ils n'ont jamais su se taire.
+« Taisez-vous », dis-tu. « Ne bougez plus. Ne soyez plus là. »
+La petite vieille des Lagunes t'a compris{|e}. Elle s'efface d'un coup, comme une bougie. L'enfant aussi : il a l'habitude des cachettes.
+« Personne ne me donne d'ordre », dit Valor.
+Il le dit fort. Il le dit avec tout son Domaine derrière. Et la main, qui hésitait, se tourne vers lui.
+Le doigt descend. Tu te jettes sur le côté, pas assez vite. Il ne t'écrase pas. Il t'effleure, à la cuisse, avec une curiosité d'aveugle, et tu sens passer les années, des centaines, toutes par le même endroit. Quand il se retire, tu as une jambe de vieillard.
+---
+La main tâte la table. Elle trouve une tasse. Elle la retourne, longtemps, entre deux doigts grands comme des tours, et elle la repose, à l'endroit, exactement sur la soucoupe.
+C'est ce geste-là qui te restera.
+Puis la chaîne se tend, quelque part, plus loin, plus bas, et elle est tirée en arrière, d'un coup, comme un chien par sa laisse. Elle s'accroche au bord. Ses ongles creusent quatre sillons dans la pierre.
+Et elle disparaît.
+« Vous voyez », dit Valor. Sa voix sort d'une armure cabossée. « Vous voyez bien. »
+« Oui », dis-tu. Tu tiens ta jambe. Tu regardes la tasse. « Mais je ne crois pas qu'on ait vu la même chose. »
+* prudent | Demander une canne. -> a7_fin ; aff survie+2 ; flag rate_canne
+* compatissant | Garder la tasse. -> a7_fin ; aff compassion+2 curiosite+1 ; flag rate_tasse ; flag vision_audela
 
 === a7_fin
 @lieu concile
 @special fin_acte 7
 @suite a8_debut
-@journal Fin de l'Acte VII | Suprême, au sommet du monde.
-Tu es Suprême. Tu es Souverain{|e}. Tu as un Domaine, des ennemis, des alliés, et un monde entier qui retient son souffle en attendant de voir ce que tu vas faire.
-Mais quelque chose te trouble depuis ton retour. Une sensation que les autres Souverains ne semblent pas partager, ou qu'ils cachent. Une pression, au-delà du sommet. Comme si le sommet n'était pas le sommet. Comme si, au-dessus du rang de Suprême, il y avait encore quelque chose.
-Le Sort, depuis ton Quatrième Cauchemar, ne parle plus. Pour la première fois de ta vie, il se tait.
-Et ce silence-là ressemble à une porte.
+@journal Fin de l'Acte VII | Le Sort s'est tu.
+?flag:gouffre_frappe :: Tu as frappé, et le doigt s'est retiré, vivement, comme quand on se pique. Tu as eu honte, un quart de seconde, sans savoir de quoi. Tu es remonté{|e} par la chaîne, à la force des bras. Neuf Souverains t'ont regardé{|e} poser le pied sur la dalle, et pas un n'a osé parler le premier.
+?flag:gouffre_enfant :: Il pèse trente kilos, et trois cents ans. Tu l'as tenu contre toi, avec une racine dans le bras, dos au gouffre. Le doigt est passé tout près. Il t'a touché les cheveux. Puis il est reparti. « Elle fait toujours ça », a chuchoté l'enfant contre ton épaule. « Elle ne prend jamais personne. C'est nous qui jetons. »
+?flag:gouffre_chaine :: Tu as tiré. Ce n'était pas une question de force. C'était comme tenir la main de quelqu'un au bord d'un toit. Derrière toi, on a pris la chaîne aussi : la petite vieille des Lagunes, avec ses moufles. Puis Cendregris. Personne n'avait jamais essayé. Elle s'est calmée tout de suite.
+?flag:gouffre_ecoute :: Tu as écouté. Tu t'attendais à de la faim. Il y avait un mot, un seul, répété depuis si longtemps qu'il n'avait presque plus de bords. Ce n'était pas une menace. C'était une question. « Encore ? » demandait la main. « Encore ? »
+?flag:gouffre_pousse :: Il n'a pas crié. Il est tombé en se rongeant les ongles. La main l'a pris au vol, très doucement, et elle est redescendue avec lui. « Neuf », a dit Valor. On a remis les tasses sur les soucoupes. On t'a regardé{|e} avec une sorte de soulagement. Tu étais des leurs.
+?flag:gouffre_silence :: Ils se sont tus. Dix Souverains, accroupis derrière une table, sans un souffle, comme des gosses. La main a tâtonné un moment. Elle a trouvé une tasse, elle l'a remise droite, et elle est repartie. « Quatre siècles », a murmuré la petite vieille. « Quatre siècles qu'on jette des gens, et il suffisait de se taire. »
+?flag:rate_canne :: On t'en a trouvé une. Elle est en bois clair, très simple. L'un d'eux l'avait gardée. C'était celle de quelqu'un.
+?flag:rate_tasse :: Tu as emporté la tasse. Il y a une trace de doigt dessus, sur toute la largeur, comme un ciel nuageux.
+Le Concile est levé. On ne se dit pas au revoir. Chacun rentre dans son Domaine, et ferme la porte, et reste derrière.
+?flag:guerre_souverains :: On ne te déclare pas la guerre. On n'en a pas parlé. On a seulement déplacé, d'un cran, dans l'ordre du jour, une ligne qui porte ton nom.
+?flag:allies_souverains & flag:gouffre_pousse :: La petite vieille des Lagunes fait route avec toi, jusqu'à la sortie. Elle ne parle pas de l'autre, celui qui voulait dormir. Elle te donne une écharpe, elle est ratée, elle est interminable. « Pour votre pacte », dit-elle. Elle attend que tu baisses les yeux.
+?flag:allies_souverains & !flag:gouffre_pousse :: Il y a deux Souverains qui font route avec toi, jusqu'à la sortie. La petite vieille te donne une écharpe. Elle est ratée. Elle est interminable. « Pour votre pacte », dit-elle. « S'il faut attacher quelque chose. »
+?flag:secrets_concile :: Tu as un carnet plein. Qui doit quoi à qui, qui craint qui. Tu te demandes si ça compte encore.
+?flag:iseut_cachee / flag:iseut_prevenue / flag:iseut_encaisse / flag:iseut_papier / flag:iseut_protegee :: Dans une ville, en bas, une fille de dix-neuf ans apprend à des gosses à tomber. Tu penses à elle. Tu te dis que, pour tenir une chaîne, il faudrait des gens comme ça. Tu te dis qu'on les a presque tous tués.
+---
+Tu marches longtemps. Tu es Suprême. Il n'y a personne au-dessus de toi. Tu as attendu ce moment toute ta vie, depuis un auvent, depuis une file d'attente.
+Au-dessus, il y a encore quelque chose. Tu l'as senti quand la salle est tombée. Le sommet n'est pas le sommet. C'est un palier.
+Tu te tournes vers le Sort. Tu ne lui as jamais vraiment parlé. On ne parle pas au temps qu'il fait.
+« Qu'est-ce que c'était ? » demandes-tu.
+Tu attends les mots. Ils sont toujours venus, froids, précis, au moment où tu t'y attendais le moins. La nuit du Premier Cauchemar. Dans la craie, dans la Tour, à la mort de chacun.
+Il n'y a rien.
+Tu attends toute la nuit. Tu tues une petite chose grise, au matin, un peu par acquit de conscience. Aucune annonce. Elle est morte, c'est tout. Elle n'a pas de nom.
+Pour la première fois de ta vie, le Sort se tait.
+Et ce silence-là ressemble à quelqu'un qui retient une porte, à deux mains, et qui n'a plus de souffle pour parler.

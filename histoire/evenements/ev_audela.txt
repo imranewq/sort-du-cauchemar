@@ -1,0 +1,45 @@
+# Réserve « audela » (Acte VIII)
+
+=== ev_audela_enfant
+@pool audela
+@lieu ?
+@journal L'enfant qui rêve | Une enfant rêve de la chaîne.
+Une petite fille du monde éveillé, à peine six ans, dessine la même chose tous les jours depuis trois mois : une chaîne, une porte, et quelqu'un qui tient la chaîne. Ses parents te l'amènent, terrifiés. Sur le dessin, la personne qui tient la chaîne a ton visage.
+* compatissant | Lui demander ce que fait la personne du dessin. -> @retour ; aff compassion+1 curiosite+1 ; flag vision_audela
+* prudent | Rassurer les parents, et garder le dessin. -> @retour ; aff loyaute+1 ; souvenir Dessin d’Enfant :: Un dessin d'enfant : une chaîne, une porte, et toi.
+
+=== ev_audela_sunny
+@pool audela
+@lieu ?
+@condpool rel:Sunny>=20
+@journal La confidence de Sunny | Sunny t'a dit la vérité sur lui.
+Sunny te rejoint une nuit, sans blague, sans sarcasme. « Tu sais pourquoi je ne mens jamais ? » demande-t-il. « Parce que je ne peux pas. Mon Défaut. Depuis le début. » Il te regarde. « Tu le savais. Tu as toujours su. Tu ne l'as jamais utilisé contre moi. »
+* compatissant | « Tu es mon ami. Ça ne se fait pas. » -> @retour ; aff loyaute+2 ; rel Sunny+25 allié "Il t'a confié son Défaut. Tu le savais depuis longtemps."
+* rusé | « Je préfère les amis qui ne peuvent pas me mentir. » -> @retour ; aff ruse+1 loyaute+1 ; rel Sunny+20 allié "Il a ri. Vraiment ri."
+
+=== ev_audela_nephis
+@pool audela
+@lieu ?
+@condpool !statut:Nephis=ennemi
+@journal La flamme de Nephis | Nephis t'a montré ce qu'elle cache.
+Nephis te montre sa main. Une flamme blanche y danse, mais elle ne regarde pas la flamme : elle te regarde toi. « Chaque fois que je guéris quelqu'un, ça me brûle », dit-elle. « Chaque fois. Je ne l'ai jamais dit à personne. »
+* compatissant | Lui prendre la main, malgré la flamme. -> @retour ; aff compassion+2 loyaute+1 ; rel Nephis+20 allié "Tu as pris sa main brûlante."
+* audacieux | Lui dire que c'est pour ça qu'elle est la plus forte. -> @retour ; aff courage+1 ; rel Nephis+15 allié
+
+=== ev_audela_porte
+@pool audela
+@lieu ?
+@journal La Porte de l'école | Une Porte s'est ouverte dans une école.
+Une Porte s'ouvre dans une école du monde éveillé, en pleine journée. Tu es le seul Suprême à des centaines de kilomètres.
+* audacieux | Y aller seul{|e}, immédiatement. -> @retour ; aff courage+2 compassion+1 ; flag exploit_sommet
+* rusé | Étudier la Porte en la refermant : elle t'apprendra quelque chose sur la chaîne. -> @retour ; aff curiosite+2 ; flag etude_chaine
+* compatissant | Évacuer les enfants d'abord, la Porte ensuite. -> @retour ; aff compassion+3
+
+=== ev_audela_souverain
+@pool audela
+@lieu ?
+@journal Le Souverain qui a peur | Un Souverain t'a demandé de l'aide.
+Un Souverain, un de ceux qui t'auraient fait assassiner il y a un an, vient te voir seul, sans escorte. Les Portes s'ouvrent dans son Domaine. Il ne sait pas les arrêter. Il te supplie.
+* compatissant | L'aider, sans conditions. -> @retour ; aff compassion+2 ; flag allies_souverains
+* cruel | L'aider, contre son Domaine. -> @retour ; aff ambition+3 ; flag domaine_empire
+* rusé | L'aider, contre tout ce qu'il sait sur les purges. -> @retour ; aff ruse+2 ; flag cherche_preuves

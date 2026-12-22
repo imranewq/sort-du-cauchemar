@@ -89,6 +89,7 @@ export const LIEUX = {
   domaine_valor:  { nom: 'Le Domaine de Valor', monde: 'reves', amb: 'neige', x: 370, y: 210 },
   domaine_song:   { nom: 'Le Domaine de Song', monde: 'reves', amb: 'temple', x: 370, y: 280 },
   citadelle_libre:{ nom: 'La Citadelle des Sans-Clan', monde: 'reves', amb: 'brume', x: 330, y: 220 },
+  glaciere:       { nom: 'La Glacière', monde: 'reves', amb: 'neige', x: 335, y: 180 },
   concile:        { nom: 'Le Concile des Souverains', monde: 'reves', amb: 'temple', x: 250, y: 290 },
   couture:        { nom: 'La Couture', monde: 'reves', amb: 'ruines', x: 350, y: 247 },
   // Deuxièmes Cauchemars
