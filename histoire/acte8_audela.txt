@@ -1,96 +1,796 @@
 # =====================================================================
-# ACTE VIII — AU-DELÀ DU SORT (rang Sacré)
-# Le Cinquième Cauchemar est dans cauchemars/5_voix.txt,
-# les fins dans epilogue.txt.
+# ACTE VIII : AU-DELÀ DU SORT (version longue)
+#  1. a8_debut : le Sort se tait, les Dormeurs meurent sans consigne.
+#  2. Quatre voies de trois scènes : le silence (archives), les Souverains
+#     (Valor et Song), les amis (la Flèche), le Domaine (la main).
+#     Chacune a un combat et une blessure.
+#  3. La Nuit des Portes (a8_nuit, a8_nuit_*), l'aube (a8_aube).
+#  4. La Première Porte (a8_porte), le seuil (a8_seuil), qui mène au
+#     Cinquième Cauchemar (cauchemars/5_voix.txt).
+#  5. Retour : a8_choix, puis six directions (a8_voie_*), qui mènent aux
+#     22 fins de epilogue.txt. Chaque direction a au moins une fin
+#     toujours ouverte.
+# Avant le Cauchemar, personne ne sait que l'Enchaîné est un enfant, ni que
+# le Sort est sa voix : ne pas le dire ici avant a8_choix.
+# Réserve « audela » (evenements/ev_audela.txt).
 # =====================================================================
 
 === a8_debut
 @lieu ?
 @acte acte8
 @journal Le silence du Sort | Le Sort ne parle plus.
-Trois mois. Trois mois que le Sort ne t'a pas adressé la parole. Pas un murmure, pas une rune, pas une annonce quand tu tues une créature. Rien.
-Et pendant ces trois mois, le monde se défait. Les Portes s'ouvrent partout, plus nombreuses chaque semaine, en chaîne, exactement comme dans le Quadrant Sud. Des villes entières sont évacuées. Les Souverains se renvoient la faute.
-?flag:guerre_souverains :: Les autres Souverains préparent une guerre contre toi. Tu le sais. Ils le savent. Personne n'a encore porté le premier coup.
-?flag:secret_porte / flag:rapport_chaine :: Tu te souviens de la forme enchaînée, derrière la Porte des Périphéries, puis dans le Quadrant Sud. Elle ne poussait pas pour entrer. Elle fuyait. Maintenant, tu te demandes ce qu'elle fuyait.
-?flag:fin_veilleur :: La phrase dans ta tête, celle de la Flèche Écarlate, s'est mise à brûler. Elle brûle un peu plus chaque fois qu'une Porte s'ouvre.
-* rusé | Chercher pourquoi le Sort s'est tu. -> a8_silence ; aff curiosite+3
-* audacieux | Affronter les Souverains avant qu'ils ne t'affrontent. -> a8_guerre ; aff courage+2 ambition+1
-* compatissant | Réunir ceux en qui tu as confiance. -> a8_amis ; aff loyaute+2
-* prudent | Protéger ton Domaine et ceux qui y vivent. -> a8_domaine ; aff survie+1 compassion+1
+Trois mois.
+On ne remarque pas tout de suite que quelqu'un s'est tu. Il y a d'abord une gêne. On tue une créature, et on attend une seconde, l'arme basse. On se dit que ça va venir. Puis on essuie la lame, et on a l'impression de voler quelque chose.
+Au bout d'une semaine, les gens en parlaient en riant. Au bout d'un mois, ils ne riaient plus. On s'est aperçu que les Dormeurs, eux, continuaient à s'endormir.
+C'est ça, le pire. On les couche, on les veille. Ils ont seize ans, ils ont la rune à la main, ils partent. Et là-bas, personne ne les accueille. Il n'y a pas de rôle. Il n'y a pas d'épreuve. Ils se réveillent quelque part, dans la neige ou dans le noir, et ils attendent qu'on leur dise quoi faire. Ils sont bien élevés. Ils attendent jusqu'à la fin.
+Avant, il en revenait quatre sur dix. Il en revient un.
+On avait tellement haï cette voix. Des mères l'avaient maudite à genoux. Maintenant, elles dorment par terre, à côté des lits, et elles supplient le plafond de dire quelque chose. N'importe quoi. Une menace.
+---
+Et puis il y a les Portes. Elles s'ouvrent en ligne, d'un bout à l'autre du monde, l'une après l'autre, comme sautent les boutons d'une veste trop serrée. On évacue des villes entières. On ne sait plus vers où.
+?flag:rapport_chaine :: Tu avais tracé cette ligne-là, dans le Sud, sur une carte mouillée. On t'avait dit que c'était une coïncidence.
+?flag:secret_porte :: Tu penses à la forme que tu as vue derrière une Porte, dans un marché, il y a longtemps. Elle ne voulait pas entrer. Elle reculait. Tu n'avais jamais pensé à te demander devant quoi.
+?flag:guerre_souverains :: Les Souverains t'accusent. C'est écrit dans tous les journaux, en termes choisis. Dix, à la table, c'était un de trop, et le ciel est tombé. Leurs armées sont massées à trois jours de chez toi. Personne n'a encore osé commencer.
+?!flag:guerre_souverains :: Les Souverains s'accusent les uns les autres. Ils se renvoient des lettres cachetées. Aucun ne met plus le pied dans la salle du Concile, et la nuit, dit-on, on entend les tasses.
+?flag:verite_publique :: Dans les rues, sur les seuils, il y a toujours des photos. On en a ajouté. Ce ne sont plus des Saints. Ce sont des enfants couchés.
+?flag:fin_veilleur :: Et dans ta tête, la phrase de la Flèche s'est mise à brûler. Elle brûle un peu plus à chaque Porte. On dirait un mot que l'on a sur le bout de la langue, et que quelqu'un attend.
+Tu es Suprême. On te regarde. Tu n'as jamais su quoi faire des gens qui te regardent, et ils sont quelques milliards.
+* rusé | Chercher pourquoi le Sort s'est tu. Quelqu'un, quelque part, a dû prendre des notes. -> a8_silence ; aff curiosite+3
+* audacieux | Aller trouver les Souverains, chez eux, un par un. -> a8_guerre ; aff courage+2 ambition+1
+* compatissant | Réunir ceux qui restent. Là où tout a commencé. -> a8_amis ; aff loyaute+2
+* prudent | Rentrer. Il y a des gens derrière tes murs. -> a8_domaine ; aff survie+1 compassion+1
+
+# ---------------------------------------------------------------------
+# VOIE A : LE SILENCE
+# ---------------------------------------------------------------------
 
 === a8_silence
-@lieu ?
-@journal Les archives du silence | Tu as cherché pourquoi le Sort s'est tu.
-Tu fouilles les archives des Clans, celles du gouvernement, celles que personne n'a ouvertes depuis l'apparition du Sort. Tu interroges des Saints très vieux, des Maîtres fous, des Dormeurs qui rêvent trop.
-Tous disent la même chose, à leur façon : le Sort ne s'est jamais tu. Jamais. Pas une fois depuis qu'il est apparu, il y a des décennies.
-?flag:vision_audela :: Tu te rappelles ce que l'on t'a laissé entrevoir, au-delà : quelqu'un qui tient, et qui est fatigué. Tu commences à comprendre qu'il ne s'agissait pas d'un lieu.
-Dans un vieux livre, tu trouves un dessin : une chaîne immense, tendue entre deux mondes, et au milieu, une forme enchaînée. Sous le dessin, une phrase, dans une langue que personne ne parle plus.
-?flag:fin_veilleur :: C'est ta phrase. Celle de la Flèche. Mot pour mot.
-* rusé | Continuer. -> ~audela*2>a8_porte ; flag comprend_chaine
-+ Tu comprends enfin. Le Sort n'est pas un fléau. C'est une chaîne. Et les Cauchemars en sont les maillons : ils forgent des gardiens assez forts pour tenir. Il en a forgé pendant des décennies. Il n'en a pas forgé assez.
+@lieu archives_silence
+@effets decouvre archives_silence
+@journal Les archives du silence | Quelqu'un avait enregistré le Sort, depuis le début.
+Quelqu'un avait pris des notes. C'est Varga qui t'y emmène.
+Elle a vieilli de dix ans en trois mois. Elle a un badge qui ouvre des portes que les autres badges ne voient pas. Vous descendez longtemps, dans un ascenseur qui sent le café froid. « Je ne suis jamais venue ici », dit-elle. « J'ai signé des papiers pour dire que ça n'existait pas. »
+C'est une cave. Il y a des milliers de rouleaux de papier, et une machine, au milieu, avec une aiguille. L'aiguille a noté chaque mot que le Sort a prononcé dans la tête de chaque Éveillé qu'on a bien voulu leur prêter. Un vieil homme s'en occupe. Il a les ongles noirs d'encre.
+« Il s'est tu », dis-tu.
+« C'est ce qu'ils disent tous », répond l'archiviste. Il tire un rouleau, le plus récent, il le déplie sur la table. « Vous lisez les mots. C'est normal. Moi, ça fait quarante ans que je regarde entre. »
+---
+Entre les mots, il y a une ligne. Elle est presque droite. Elle tremble.
+« C'est quoi ? » demande Varga.
+« Ça monte, ça descend. Ça monte, ça descend. » L'archiviste passe le doigt dessus avec beaucoup de douceur. « Quarante ans qu'on me demande une note de synthèse. Je la leur ai faite. Une page. Ils l'ont classée. »
+Tu regardes la ligne. Elle est calme, sur les vieux rouleaux. Sur les récents, elle se hache. Elle s'arrête, parfois, une seconde. Et elle repart, d'un coup, beaucoup trop haut.
+« Il respire », dis-tu.
+« Il est essoufflé », corrige le vieil homme.
+?flag:gouffre_ecoute :: Tu penses à un mot, sous le Concile. « Encore ? » Tu demandes à voir le rouleau de ce jour-là. L'aiguille a crevé le papier.
+Varga s'est assise sur une caisse. Elle regarde ses mains. « J'envoyais des enfants à une voix », dit-elle. « Je me disais que c'était comme la météo. » Elle ne finit pas.
+* rusé | Demander à l'aiguille ce qu'elle dit des Dormeurs de cette nuit. -> a8_silence_reve ; aff curiosite+3 ; flag archives_aiguille
+* compatissant | Poser la main sur l'épaule de Varga. Puis demander où dorment les enfants. -> a8_silence_reve ; aff compassion+2 ; flag archives_varga ; rel Varga+15 "Dans la cave aux rouleaux, tu as posé ta main sur son épaule."
+* cruel | « Vous le saviez. Tous les deux. Vous avez classé la page. » -> a8_silence_reve ; aff cruaute+1 courage+1 ; compte affront+1 ; flag archives_reproche ; rel Varga-10 "Tu lui as dit ce qu'elle se disait déjà."
+
+=== a8_silence_reve
+@lieu archives_silence
+@combat
+@journal Le Cauchemar sans maître | Tu es entré{|e} dans le rêve d'une enfant que personne n'avait accueillie.
+?flag:archives_aiguille :: L'aiguille tremble. Il y a quarante lignes, cette nuit, quarante Dormeurs, quarante silences. Une des lignes gratte, très faiblement, toujours le même petit trait. « Celle-là appelle », dit l'archiviste.
+?flag:archives_varga :: Elle a couvert ta main de la sienne, une seconde. Puis elle s'est levée, elle a rajusté son badge, et elle a dit d'une voix presque normale : « Deuxième sous-sol. Il y en a quarante. »
+?flag:archives_reproche :: « Oui », a dit Varga. Le vieil homme n'a rien dit. Il a roulé son papier, bien serré, comme on remonte une couverture. « Deuxième sous-sol », a-t-elle ajouté. « Allez voir. Moi, je n'y arrive plus. »
+Ils sont couchés sur deux rangs, sous une lumière verte. La petite s'appelle Lise. Elle a treize ans. Elle dort depuis neuf jours, les poings fermés. Tu t'assois au bord du lit, tu prends un de ces poings dans ta main. Tu es Suprême : il y a des portes que tu sais ouvrir de l'extérieur.
+C'est une plage, la nuit. Il n'y a pas de rôle. Il n'y a pas de runes. Lise est assise sur un seau renversé, très droite, avec un écriteau qu'elle s'est fabriqué toute seule. Elle y a écrit : « CANDIDATE ».
+« C'est vous, le Sort ? » demande-t-elle.
+---
+Elle a attendu neuf jours. Elle n'a pas été la seule. Un Cauchemar que personne ne tient, ça tourne. Le méchant de l'histoire est venu voir s'il n'y avait pas quelqu'un pour lui donner la réplique. Il a attendu, lui aussi. Il s'est ennuyé. Il a mangé les autres personnages, puis le décor.
+Il sort de la mer. Il a les costumes de tout le monde les uns par-dessus les autres. Il a une vingtaine de bouches, et elles récitent, toutes ensemble, des textes différents.
+[[...]]
+« C'est à moi ? » demande la créature. « C'est à qui de parler ? C'est à moi ? »
+?blessure:nombre>=1 :: Tu te lèves, et ta blessure se lève avec toi, un peu plus tard.
+Lise a levé son écriteau devant elle, à deux mains, comme un bouclier.
+* audacieux | Te mettre entre eux, et finir l'histoire à coups de poing. -> a8_silence_livre ; aff courage+3 ; compte meurtre+1 ; compte affront+1 ; test aff:courage>=78 / aff:survie>=86 sinon a8_silence_blesse ; flag reve_poing
+* rusé | Faire la grosse voix. Annoncer un rôle, une épreuve, une fin. -> a8_silence_livre ; aff ruse+3 ; compte mensonge+1 ; test aff:ruse>=55 / aff:curiosite>=58 / famille:parole sinon a8_silence_blesse ; flag reve_voix ; bloque dtag:mensonge / dtag:voix :: {defaut} : la grosse voix ne sort pas, il n'y a que la tienne.
+* prudent | Refermer {capa} autour de l'enfant, et la ramener sans te battre. -> a8_silence_livre ; aff survie+2 compassion+1 ; si famille:garde / famille:ombre / famille:mouvement / famille:soin / famille:element ; compte recul+1 ; flag reve_ramene
+* compatissant | Avec {capa}, rendre leurs textes à toutes ces bouches, une par une. -> a8_silence_livre ; aff compassion+3 ; si famille:esprit / famille:perception / famille:mort / famille:force ; compte epargne+1 ; flag reve_bouches
+* cruel | Ne pas t'occuper d'elle. Étudier la chose pendant qu'elle approche. -> a8_silence_mort ; aff cruaute+2 curiosite+2
+
+=== a8_silence_blesse
+@lieu archives_silence
+@effets blessure texte_dos Réplique dans le dos :: La créature t'a récité quelque chose entre les omoplates. Ça revient la nuit. Tu connais le texte par cœur, et ce n'est pas le tien. ; flag reve_blesse
+@journal La mauvaise réplique | Elle attendait qu'on lui parle. Tu n'as pas dit ce qu'il fallait.
+Les vingt bouches se ferment ensemble. Elles réfléchissent.
+« Non », dit la créature. « Ce n'est pas la suite. »
+Elle est déçue. C'est terrible, cette déception, elle avait tellement attendu. Elle te prend par les épaules, avec une vingtaine de mains, elle te retourne, et elle t'écrit la bonne réplique dans le dos, pour que tu t'en souviennes, en appuyant fort.
+Tu hurles. Lise crie avec toi. Puis elle s'arrête. Elle descend de son seau. Elle a treize ans, elle a froid depuis neuf jours, elle s'avance vers la chose, et elle lit, tout haut, d'une voix d'écolière, ce qui est écrit sur ton dos.
+« Et ils rentrèrent chez eux », lit Lise. « Et ce fut la fin. »
+---
+La créature reste immobile. Un costume tombe, puis un autre. « Oh », dit-elle avec une seule bouche. « C'était ça. » Il n'y a plus qu'un tas de vieux habits sur le sable, et la mer, par-dessus, qui les range.
+« C'était l'épreuve ? » demande la petite.
+Tu es à quatre pattes. Tu saignes de l'encre.
+« Oui », dis-tu. « Tu as été parfaite. »
+* compatissant | La porter jusqu'au réveil. -> a8_silence_livre ; aff compassion+2
+* prudent | Lui demander, à elle, de te porter un peu. -> a8_silence_livre ; aff loyaute+2
+
+=== a8_silence_mort
+@lieu archives_silence
+@special mort
+Tu veux comprendre. Tu as toujours voulu comprendre. Tu restes où tu es, la tête un peu penchée, et tu regardes comment c'est fait.
+C'est fait de gens. Un pêcheur, une sorcière, trois soldats, un roi. Ils ont encore leur texte dans la bouche. C'est passionnant. Tu te dis que si le Sort se tait, les histoires pourrissent. Tu te dis qu'il faut noter ça.
+« Et vous », demande la créature, « vous jouez qui ? »
+Tu réfléchis à la question une seconde de trop.
+---
+Dans un sous-sol, sous une lumière verte, une petite fille ouvre les yeux en criant. Personne ne saura comment elle est revenue. Elle dira qu'il y avait quelqu'un, et que la chose était occupée.
+Au bord du lit, il y a un corps assis, le menton sur la poitrine. Il lui tient toujours la main. Il faudra lui ouvrir les doigts.
+L'aiguille, dans la cave, fait un grand trait. L'archiviste le regarde longtemps. À côté, au crayon, il écrit l'heure.
+Aucune voix n'annonce rien.
+
+=== a8_silence_livre
+@lieu archives_silence
+@journal Le livre | Une chaîne, une porte, et quelqu'un entre les deux.
+?flag:reve_poing :: Tu as fini l'histoire. C'était une fin courte, et tout le monde y mourait. Lise a regardé le sable, les costumes vides, tes mains. « Ça compte quand même ? » a-t-elle demandé.
+?flag:reve_voix :: « CANDIDATE », as-tu tonné. Ta voix déraillait. « TU ES LA GARDIENNE DU SEAU. ÉPREUVE : LE RAPPORTER À LA MAISON. » La créature s'est arrêtée net. Elle avait les larmes aux yeux. Elle s'est poussée, avec une révérence, pour laisser passer Lise et son seau.
+?flag:reve_ramene :: Tu l'as sortie de là, roulée dans {capa} comme dans une couverture. Sur la plage, vingt bouches continuaient de demander à qui c'était. Tu les entends encore. Il y a trente-neuf autres lits.
+?flag:reve_bouches :: Le pêcheur a retrouvé sa réplique. Puis la sorcière. À la fin, le roi a dit la dernière, celle où il pardonnait, il l'a dite très bien, et il a salué, et Lise a applaudi, toute seule, sur son seau.
+?flag:reve_blesse :: Vous vous êtes portés l'un l'autre, comme deux ivrognes. Au réveil, elle a demandé un verre d'eau, et elle en a pris un deuxième, pour toi.
+Elle est revenue. Elle mange de la compote, assise dans son lit. Elle a la rune ouverte dans la paume. Mais elle n'a pas d'Aspect. Il n'y avait personne pour lui en donner un.
+« Il n'a rien dit ? » demandes-tu. « Pas une fois ? »
+Elle suce sa cuillère. « Si », dit Lise. « Au début, quand je suis arrivée. Il a dit : pardon. »
+---
+L'archiviste t'attendait. Il a sorti d'un placard un livre que personne n'a enregistré. Il est plus vieux que l'écriture, il est relié dans quelque chose de tiède.
+Il n'y a qu'une page. C'est un dessin au charbon. Une chaîne, qui part d'une porte et qui y revient. Dessous, une silhouette, de dos, les bras écartés. On ne sait pas si elle est attachée, ou si elle s'accroche.
+« On a toujours cru qu'il était enfermé », dit le vieil homme. « On a écrit des thèses. L'Enchaîné. Le Prisonnier. » Il tourne le livre vers la lampe. « Regardez les pieds. »
+Tu regardes les pieds. Ils poussent.
+?flag:fin_veilleur :: Sous le dessin, il y a une phrase, dans une langue morte. C'est la tienne. Celle de la Flèche. Mot pour mot. « Vous savez ce que ça veut dire ? » demande l'archiviste. Tu voudrais tellement pouvoir répondre.
+?flag:derriere_trone / flag:macon_maillon :: Tu as vu l'autre bout de cette chaîne, derrière le trône d'une tour. Quelqu'un avait bâti cent étages par-dessus, pour ne plus l'entendre.
+Tout tient sur cette page. Le Sort, les Portes, le silence. Il y a une porte. Il y a quelqu'un qui la tient. Et il n'en peut plus.
+* rusé | Emporter le livre. -> ~audela*3>a8_nuit ; aff curiosite+3 ; flag comprend_chaine ; souvenir Le Livre d'une Page :: Une chaîne, une porte, quelqu'un entre les deux. Regardez les pieds.
++ « Il n'est pas empruntable », proteste l'archiviste. Puis il va chercher du papier d'emballage, et de la ficelle. Il fait un nœud très soigné. « Quarante ans », dit-il en te le tendant. « Dites-lui qu'il y avait quelqu'un, en bas, qui écoutait. »
+* compatissant | Demander à Varga de faire la lecture aux Dormeurs. Toutes les nuits. Qu'ils aient au moins une voix. -> ~audela*3>a8_nuit ; aff compassion+3 ; flag comprend_chaine ; flag varga_lit ; rel Varga+15 allié "Elle lit à voix haute, la nuit, à quarante enfants qui dorment."
++ « Lire quoi ? » a-t-elle dit. « N'importe quoi. » Elle a commencé par le règlement intérieur, elle n'avait que ça sur elle. Le lendemain, il en est revenu trois. Ils racontaient tous la même chose : une voix, dans le noir, très loin, qui leur interdisait de courir dans les couloirs.
+
+# ---------------------------------------------------------------------
+# VOIE B : LES SOUVERAINS
+# ---------------------------------------------------------------------
 
 === a8_guerre
-@lieu concile
-@journal La guerre des Souverains | Tu as frappé le premier.
-Tu frappes le premier. Pas avec une armée : avec ta présence. Tu te rends seul{|e} dans le Domaine de Valor, puis dans celui de Song, et tu te tiens debout au milieu de leurs citadelles jusqu'à ce que leurs Souverains viennent à toi.
-?flag:alliance_finale :: Nephis fait la même chose, de l'autre côté du monde. Deux flammes, dans deux Domaines.
-Ils viennent. Ils ne combattent pas. Quelque chose les en empêche, et ce n'est pas toi. C'est la peur. La même que la tienne, depuis que le Sort s'est tu.
-« Les Portes », dit le Souverain de Valor, d'une voix qui a perdu son assurance. « Elles s'ouvrent même dans nos Domaines. Même là où nous sommes. Rien ne les arrête. »
-* audacieux | Continuer. -> ~audela*2>a8_porte ; flag souverains_ebranles
+@lieu domaine_valor
+@effets decouvre domaine_valor
+@journal Chez Valor | Tu es allé{|e} trouver le premier Souverain chez lui.
+Tu n'emmènes pas d'armée. Tu prends la grande route, à pied, au milieu.
+Les chevaliers de Valor se mettent en rang pour t'arrêter. Il y en a trente mille. Ils sont très beaux. Tu continues à marcher, et à cent pas, le premier rang s'écarte. Ce n'est pas de la peur, ou pas seulement. Ils ont l'air de gens qui attendaient un médecin.
+« Il ne sort plus », te dit un capitaine. Il a oublié de se raser. « Depuis un mois. On lui porte ses repas. On les retrouve devant la porte. »
+La citadelle est magnifique et vide. Des salles, des salles, des étendards sur les murs, et sur chaque étendard, la même épée, la même devise : « Je tiens ». Tes pas résonnent. Plus tu montes, plus il fait froid.
+La porte de la salle du trône est fermée de l'intérieur. Tu frappes. C'est idiot, mais tu frappes.
+« Pas maintenant », dit une voix.
+Tu ouvres.
+---
+Il est debout au fond, les bras en croix, le dos plaqué contre un mur. L'armure est cabossée. Elle est ouverte à la poitrine, et la nuit dont elle est pleine s'écoule sur les dalles, goutte à goutte. Il ne se retourne pas. Il ne peut pas.
+Derrière lui, il n'y a pas de mur. Il y a une Porte. Elle est ouverte du sol au plafond. Il la bouche avec son corps.
+« Un mois », dit le Souverain de Valor. « Je n'ai appelé personne. Ne le dites pas aux hommes. »
+?flag:guerre_souverains :: « Vous venez m'achever, je suppose », ajoute-t-il. « C'est dans l'ordre des choses. Je vous demanderais seulement d'attendre que quelqu'un prenne ma place. »
+?flag:allies_souverains :: « Vous aviez dit : s'il faut attacher quelque chose », grince-t-il. « Vous n'auriez pas un bout d'écharpe ? » Tu mets un instant à comprendre que c'est de l'humour. C'est peut-être le premier en trois siècles.
+Quelque chose, de l'autre côté, le frappe dans le dos. Il ne crie pas. Il glisse d'une main.
+« Elle vient d'elle, celle-ci », souffle-t-il. « De chez Song. Elle a dû lâcher la sienne. Elle n'a jamais voulu demander d'aide non plus. »
+* compatissant | Mettre ton épaule à côté de la sienne. -> a8_guerre_porte ; aff compassion+2 loyaute+1 ; flag valor_epaule
+* rusé | « Trois siècles que vous vous faites la guerre, et vous tenez la même porte. » -> a8_guerre_porte ; aff ruse+1 curiosite+2 ; flag valor_meme
+* cruel | Le laisser tenir encore un peu. Lui poser quelques questions. -> a8_guerre_porte ; aff ambition+2 cruaute+2 ; compte cruaute+1 ; flag valor_questions
+
+=== a8_guerre_porte
+@lieu domaine_valor
+@combat
+@journal La brèche | Quelque chose est entré dans la salle du trône.
+?flag:valor_epaule :: Il a tourné la tête vers toi, dans un grincement. Personne ne s'était jamais mis à côté de lui. Devant, derrière, à genoux, oui. « Un peu plus à gauche », a-t-il dit enfin.
+?flag:valor_meme :: Il n'a rien répondu. Mais tu as entendu, dans l'armure, quelque chose qui tombait, un objet minuscule, une bague peut-être, et qui roulait longtemps.
+?flag:valor_questions :: Il a répondu à tout. Où, combien, qui avait voté quoi. Il répondait vite, en haletant, comme on vide ses poches. À la septième question, sa main a glissé. Tu avais encore deux questions.
+Et la Porte passe.
+Ça commence par l'emporter, lui. Il vole à travers la salle, il crève un pilier, il reste dessous. Ça a la forme d'une bête, mais c'est surtout une panique. Mille corps soudés par la course, sabots, ailes, becs, qui tous regardent en arrière.
+[[...]]
+Tu connais assez le Royaume des Rêves pour savoir ce que c'est. Ce n'est pas une attaque. C'est un troupeau, et il fuit.
+Il fuit droit sur toi. Derrière toi, il y a l'escalier, et au bout, trente mille hommes qui ne savent pas.
+---
+?flag:exploit_guerre / flag:exploit_cauchemar3 :: Tu as déjà arrêté pire. Tu t'en souviens comme on se souvient d'une chute.
+?dtag:tuer :: Tous ces yeux regardent en arrière. {defaut} te tord le ventre : ils ont peur, c'est tout ce qu'ils ont fait.
+* audacieux | L'arrêter. De face. -> a8_guerre_song ; aff courage+3 ; compte meurtre+1 ; compte affront+1 ; test aff:courage>=86 / aff:survie>=92 sinon a8_guerre_mort ; flag troupeau_arrete
+* rusé | Ouvrir les grandes baies, et casser la muraille du nord. Qu'il passe. -> a8_guerre_song ; aff ruse+3 ; test aff:ruse>=54 / aff:curiosite>=58 / famille:perception sinon a8_guerre_blesse ; flag troupeau_passe
+* prudent | Dresser {capa} en digue, et le détourner vers le vide. -> a8_guerre_song ; aff survie+2 ; si famille:garde / famille:element / famille:force / famille:ombre / famille:mouvement ; flag troupeau_digue
+* compatissant | Calmer la bête avec {capa}. Mille cœurs, un par un. -> a8_guerre_song ; aff compassion+3 ; si famille:soin / famille:esprit / famille:parole / famille:mort / famille:perception ; compte epargne+1 ; flag troupeau_calme
+* cruel | Le laisser passer, et refermer derrière. Il y a trente mille hommes, en bas, c'est leur métier. -> a8_guerre_song ; aff survie+2 cruaute+3 ; compte cruaute+1 ; compte meurtre+1 ; flag troupeau_hommes ; bloque dtag:humains :: {defaut} : trente mille respirations montent par l'escalier, et tu restes devant.
+
+=== a8_guerre_blesse
+@lieu domaine_valor
+@effets blessure cotes_pietinees Côtes piétinées :: Un troupeau entier t'est passé dessus en regardant derrière lui. Chaque respiration a la forme d'un sabot. ; flag troupeau_blesse
+@journal Sous les sabots | Tu n'as pas ouvert assez vite.
+Tu fais tomber la première baie. Tu fais tomber la deuxième. La troisième est coincée. C'est une citadelle de guerrier : personne n'a jamais ouvert une fenêtre.
+Le troupeau t'atteint.
+Il ne te veut aucun mal. C'est l'impression la plus étrange. Mille bêtes te passent sur le corps, et pas une ne te regarde. Tu vois leurs yeux, au-dessus de toi, par éclairs. Ils sont blancs. Tu entends tes côtes, l'une après l'autre, avec un bruit de branches.
+Une main d'armure t'attrape par la cheville et te tire derrière un pilier.
+« Je tiens », dit Valor.
+Il est en morceaux. Il te couvre de ce qui reste. La dernière bête passe, la baie cède enfin, et tout se jette dans le ciel, par-dessus les remparts, dans un grand bruit d'ailes et de chute.
+« C'est la première fois », dit-il au bout d'un long moment, « que je tiens quelqu'un. »
+* compatissant | Rire. Ça fait un mal de chien. -> a8_guerre_song ; aff compassion+2
+* prudent | Lui demander de ne plus appuyer. -> a8_guerre_song ; aff survie+2
+
+=== a8_guerre_mort
+@lieu domaine_valor
+@special mort
+Tu plantes tes pieds. Tu ouvres les bras. Tu es Suprême, et il n'y a que toi.
+C'est comme arrêter un hiver.
+La première bête se brise sur toi. La dixième, la centième. Tu recules d'un pas. Tu entends quelqu'un crier « Laissez-les passer ! » dans une armure, sous un pilier. Mais tu as passé ta vie à ne pas laisser passer les choses.
+Elles ne t'écrasent même pas exprès. Elles ont si peur. Dans la dernière seconde, tu vois ce qu'elles voient, au fond de leurs yeux, ce qui court derrière elles, et qui n'a pas de forme. Tu voudrais prévenir quelqu'un.
+---
+En bas, les trente mille se mettent en rang. Ils tiennent vingt minutes. On dira que c'était magnifique.
+Valor, au milieu de la salle, relève la dalle où tu étais debout. Il y a deux empreintes, dans la pierre. Il y met les pieds. Elles sont petites.
+« Dites à Song », commence-t-il. Il n'y a personne à qui le dire.
+
+=== a8_guerre_song
+@lieu domaine_song
+@effets decouvre domaine_song
+@journal Chez Song | Trois siècles de guerre, et une lettre jamais envoyée.
+?flag:troupeau_arrete :: Tu l'as arrêté. Il y a une montagne de bêtes mortes dans la salle du trône de Valor. Elles ont toutes la tête tournée vers la Porte. Il a posé sa main sur le flanc de la plus petite. « Elles demandaient seulement à passer », a-t-il dit.
+?flag:troupeau_passe :: Par les baies, par la muraille éventrée, le troupeau s'est jeté dans le ciel. Il est passé au-dessus des trente mille, un long ruban de sabots et d'ailes. Les chevaliers ont levé la tête, la bouche ouverte. Quelques-uns ont salué.
+?flag:troupeau_digue :: Le troupeau s'est ouvert sur {capa} comme un fleuve sur une pile de pont. La moitié est tombée dans le ravin. Tu les as entendus tomber longtemps. L'autre moitié court toujours.
+?flag:troupeau_calme :: Mille cœurs. Au dernier, tu t'es rendu{|e} compte que la salle était silencieuse. Les bêtes étaient couchées partout, jusque sur le trône. L'une d'elles avait posé la tête sur les genoux de l'armure, et l'armure n'osait plus bouger.
+?flag:troupeau_hommes :: Tu as refermé la Porte. En bas, ça a duré vingt minutes. Quand vous êtes descendus, il restait onze mille hommes. Valor a passé les rangs en revue, comme chaque matin. Il ne t'a pas adressé un regard. Il a dit : « Je vous dois la citadelle. » On aurait dit un crachat.
+?flag:troupeau_blesse :: On t'a bandé les côtes avec un étendard. « Je tiens », lit-on, en travers de ta poitrine.
+« Il faut aller chez elle », a dit Valor. Il ne peut plus marcher. Il a défait son gantelet, il a fouillé dans la nuit qui lui sert de poitrine, et il en a sorti une feuille pliée en quatre. « C'est en retard », a-t-il précisé.
+---
+Chez Song, il pleut des pétales. Ils sont noirs. Le palais a poussé dans tous les sens, et il est en train de pourrir. La Souveraine est au milieu, prise dans son trône de racines. Elle en est sortie, autrefois. Maintenant, on ne voit plus où elle s'arrête. Les racines passent dans une Porte, et elles tirent, elles tirent.
+?flag:pacte_ouvert / flag:cherche_paix :: « Encore vous », murmure-t-elle. « Vous et votre paix. »
+?!flag:pacte_ouvert & !flag:cherche_paix :: « Vous », murmure-t-elle. « Je vous avais fait mettre sur une liste. »
+Tu lui donnes la feuille. Elle n'a plus de mains. Tu la lui tiens devant les yeux.
+Tu ne lis pas. Tu vois seulement la date. Elle a trois cent sept ans. C'est court, quatre lignes. À la troisième, le palais entier cesse de bruisser.
+« L'imbécile », dit Song. « L'imbécile. J'avais écrit la même. »
+Les pétales qui tombent sont toujours noirs. Puis il y en a un qui est rouge.
+« Nous allons vous dire ce que nous savons », reprend-elle. « Il y a une première Porte. Toutes les autres sont ses fissures. Nous l'avons trouvée quand nous étions jeunes, lui et moi. Nous avons vu ce qui était devant. Et nous avons décidé de n'en parler à personne, et de tuer tous ceux qui pourraient aller y voir. » Elle ferme les yeux. « C'était plus simple que de se dire qu'on avait eu peur. »
+* compatissant | Lui demander si elle veut répondre à la lettre. -> ~audela*3>a8_nuit ; aff compassion+3 ; flag souverains_ebranles ; flag lettre_reponse
++ Elle a mis une nuit entière à dicter une phrase. Tu l'as portée toi-même. Valor l'a lue debout, contre un mur, et il a demandé à son capitaine d'ouvrir les fenêtres. Le lendemain, un convoi de Song est entré en Valor avec des vivres. Personne n'avait donné l'ordre de tirer. Tout le monde a eu l'air un peu perdu.
+* audacieux | « Vous me montrerez le chemin. Tous les deux. » -> ~audela*3>a8_nuit ; aff courage+2 loyaute+1 ; compte commande+1 ; flag souverains_ebranles ; flag souverains_chemin
++ « Oui », a dit Song. Il n'y avait plus aucune majesté dans ce oui. Il a fallu scier les racines. Elle regardait faire, les dents serrées. On l'a sortie de là sur une civière, une vieille femme minuscule en robe de feuilles, et elle a demandé un miroir, et elle l'a rendu tout de suite.
+* cruel | Leur faire payer chaque nom de la liste. Les Domaines sont à prendre. -> ~audela*3>a8_nuit ; aff ambition+4 cruaute+1 ; flag souverains_ebranles ; flag domaine_empire ; div Tu as pris Valor et Song pendant qu'ils tenaient leurs Portes à bout de bras.
++ Ils n'avaient plus de quoi refuser. Tu as fait accrocher ton étendard sur deux palais en une semaine. Au bas de l'acte, Valor a signé, puis Song, l'un sous l'autre. Leurs deux noms se touchaient. C'est la seule chose qu'ils ont regardée.
+
+# ---------------------------------------------------------------------
+# VOIE C : LES AMIS
+# ---------------------------------------------------------------------
 
 === a8_amis
+@lieu fleche_ecarlate
+@journal En haut de la Flèche | Tu as réuni ceux qui restaient, là où tout avait commencé.
+Tu as envoyé des lettres. Tu n'as pas su quoi mettre dedans. Tu as fini par écrire : « La Flèche, à la nouvelle lune. J'apporte à manger. »
+La Cité Sombre n'a pas changé. Le sable gris, les murs qui penchent, cette absence de ciel. Vous étiez cent, une nuit, à dormir en tas les uns contre les autres, là en bas. Tu vois encore la place. Tu montes les marches de la Flèche avec un sac de provisions sur l'épaule, et tu arrives trop tôt, et tu attends en te demandant si quelqu'un va venir.
+?!statut:Nephis=ennemi :: Nephis est la première. Elle a marché depuis l'autre bout du monde. Elle s'arrête en haut des marches, elle regarde le sac. « J'ai apporté du sel », dit-elle. Elle en tient un paquet, bien droit, devant elle.
+?statut:Nephis=ennemi :: Nephis ne viendra pas. Tu le savais en écrivant l'adresse. Tu as quand même pris du sel pour elle.
+?!statut:Cassie=mort :: Cassie arrive au bras de personne, en comptant les marches à voix basse. « Trois cent douze », annonce-t-elle. « J'avais dit trois cent douze. » Elle sourit dans la mauvaise direction, puis dans la bonne.
+?statut:Cassie=mort :: Tu as mis une place pour Cassie. C'est idiot. Tu l'as mise près de la fenêtre, pour qu'on lui décrive.
+?rel:Sunny>=20 :: Une ombre s'assoit avant son propriétaire. « Je passais », dit Sunny. « C'est à onze jours de tout, mais je passais. »
+?!statut:Effie=mort & rel:Effie>=10 :: Effie pose par terre une marmite, un jambon, un deuxième jambon. « Quoi ? » dit-elle. « On est combien ? »
+?!statut:Kai=mort & rel:Kai>=10 :: Kai est monté par l'extérieur, en volant, parce que l'escalier est mauvais pour ses chaussures. Il s'est recoiffé avant d'entrer. Tu l'as vu faire.
+---
+Et puis il y a ceux que tu n'avais pas invités. Ils sont arrivés à la nuit, par petits groupes, gênés. Des gens de ton Domaine. Le boulanger, une sentinelle, deux sœurs qui font les lessives. Ils n'ont pas d'Aspect. Ils ont traversé le Royaume des Rêves avec des fourches.
+« On a vu la lettre partir », explique le boulanger. « On s'est dit que s'il fallait se réunir, c'est que c'était grave. Et que vous oublieriez le pain. »
+Tu avais oublié le pain.
+?rel:Sunny>=20 :: « Ils ont failli me tuer », dit Sunny, l'air impressionné. « Avec une fourche. »
+Vous mangez. Personne ne parle du Sort. On parle d'un cheval, d'une chute, d'un type qui ronflait. On rit trop fort. Il y a, au milieu du cercle, à la place du feu, tous ceux qui ne sont pas là. On les contourne sans y penser, en se passant le sel.
+* compatissant | Dire leurs noms. Tous. -> a8_amis_dessous ; aff compassion+2 loyaute+2 ; flag fleche_noms
+* rusé | Laisser parler les autres, et écouter ce qu'ils n'osent pas dire. -> a8_amis_dessous ; aff curiosite+2 ruse+1 ; flag fleche_ecoute
+* audacieux | Poser la question tout de suite. « Qui vient avec moi ? » -> a8_amis_dessous ; aff courage+2 ; compte commande+1 ; flag fleche_question
+
+=== a8_amis_dessous
+@lieu fleche_ecarlate
+@combat
+@journal Ce qui dormait dessous | La Cité Sombre s'est réveillée d'un coup.
+?flag:fleche_noms :: Tu en as dit trente-deux. À chaque nom, quelqu'un ajoutait quelque chose. « Il trichait aux dés. » « Elle avait peur des mouettes. » À la fin, il y avait beaucoup de monde, dans cette pièce.
+?flag:fleche_ecoute :: Tu as entendu que tous avaient fait le même rêve, cette semaine : une porte de grange, et du vent dessous. Personne ne l'a dit. Ils ont juste parlé, l'un après l'autre, du froid qu'il fait la nuit.
+?flag:fleche_question :: Il y a eu un silence. « Finis ton assiette », a dit quelqu'un. Et tu as vu qu'ils avaient tous, déjà, leur sac contre la cuisse.
+C'est vers trois heures que la Flèche penche.
+Tu es debout avant d'être réveillé{|e}. Par la fenêtre, tu vois le désert onduler. Les ruines glissent. Ce que vous aviez pris pour une ville, il y a des années, ce que vous aviez arpenté, fouillé, défendu maison par maison, se soulève lentement au milieu, comme un dos.
+Elle dormait. Vous aviez vécu dessus pendant des mois.
+[[...]]
+Un œil s'ouvre, là où il y avait un marché. Une avenue se plie, c'est un doigt. Elle ne vous a pas vus. Elle regarde l'horizon, avec une terreur de bête de ferme avant l'orage. Elle va se lever, et partir. Et vous êtes dans une tour plantée entre ses épaules.
+---
+« Elle a peur », dit une des lavandières.
+« Oui, ben », répond l'autre, accrochée à un pilier, « elle pourrait avoir peur assise. »
+Des pans entiers de mur tombent dans le vide. En bas, tu vois courir des petites lumières : il y a encore des Dormeurs dans la Cité Sombre. Cent, comme chaque année. Elle ne sait pas qu'ils sont là non plus.
+?blessure:nombre>=2 :: Tu te redresses, et tout ce qui a cassé cette année te rappelle son nom.
+* audacieux | Sauter sur sa nuque. L'obliger à rester couchée. -> a8_amis_promesse ; aff courage+3 ; compte affront+1 ; test aff:courage>=80 / aff:survie>=88 sinon a8_amis_blesse ; flag cite_nuque
+* rusé | Faire tenir les cordes par tout le monde, et descendre les cent avant qu'elle ne se lève. -> a8_amis_promesse ; aff loyaute+3 ; compte commande+1 ; test aff:loyaute>=58 / aff:ruse>=58 sinon a8_amis_blesse ; flag cite_cordes ; bloque dtag:commander / dtag:voix :: {defaut} : personne ne saisit la corde, tu cries et ça ne donne rien.
+* prudent | Étendre {capa} jusqu'en bas, et porter les cent à bout de bras. -> a8_amis_promesse ; aff survie+1 compassion+2 ; si famille:garde / famille:force / famille:ombre / famille:mouvement / famille:element ; flag cite_portes
+* compatissant | Lui parler avec {capa}, au creux de l'oreille. Lui chanter quelque chose. -> a8_amis_promesse ; aff compassion+3 ; si famille:parole / famille:esprit / famille:soin / famille:perception / famille:mort ; compte epargne+1 ; flag cite_chante
+* cruel | Quitter la tour, tous, tout de suite. Les cent d'en bas feront comme vous aviez fait. -> a8_amis_promesse ; aff survie+3 cruaute+2 ; compte recul+1 ; compte cruaute+1 ; flag cite_fuite ; bloque dtag:fuite / dtag:humains :: {defaut} : les petites lumières courent, en bas, et tes pieds ne quittent pas la tour.
+
+=== a8_amis_blesse
+@lieu fleche_ecarlate
+@effets blessure bassin_fleche Hanche écrasée :: Un morceau de la Flèche Écarlate t'est tombé dessus. Tu marches en crabe. Il paraît que ça s'entend venir. ; flag cite_blesse
+@journal La chute de la Flèche | Elle s'est levée quand même.
+Elle se lève.
+Tu ne sens pas la chute. Tu sens l'arrivée. La Flèche Écarlate, que l'on avait mis des mois à atteindre et une nuit à prendre, se casse en trois comme un sucre, et le deuxième morceau est pour toi.
+Il fait noir. Tu as la bouche pleine de brique rouge. Tu ne sens plus rien au-dessous de la ceinture, puis tu sens tout.
+Au-dessus, on gratte. On gratte avec des casseroles, avec des fourches. « Plus à droite », dit une voix. « Il y a une main. »
+« C'est la sienne ? »
+« Je ne sais pas, elle est sale. »
+---
+Ils ont mis quatre heures. Le boulanger a perdu deux ongles et n'a pas arrêté. On te sort en te tirant par les aisselles, sous une aube couleur de cendre. La Cité Sombre n'est plus là. Il y a un trou grand comme une mer, et des empreintes de mains qui s'éloignent vers l'est.
+Des cent Dormeurs, il en est descendu soixante et onze. Ils sont assis en rond, muets. Il y en a un qui te demande si c'est ça, l'épreuve.
+* compatissant | Leur dire que c'est fini, et qu'ils ont gagné. -> a8_amis_promesse ; aff compassion+2
+* prudent | Leur donner le pain qui reste. -> a8_amis_promesse ; aff loyaute+2
+
+=== a8_amis_promesse
 @lieu ?
-@journal Les anciens compagnons | Tu as réuni ceux qui comptent.
-Tu les réunis, un soir, dans la Cité Sombre, au sommet de la Flèche Écarlate, là où tout a commencé. Ceux qui sont encore vivants. Ceux qui te font encore confiance.
-?!statut:Nephis=ennemi :: Nephis, Suprême ou presque, droite comme une lame.
-?!statut:Cassie=mort :: Cassie, qui ne voit rien et qui voit tout.
-?rel:Sunny>=20 :: Sunny, qui fait semblant de ne pas être content d'être là.
-?!statut:Effie=mort & rel:Effie>=10 :: Effie, qui a apporté à manger pour vingt.
-?!statut:Kai=mort & rel:Kai>=10 :: Kai, qui chante très doucement, pour que personne ne l'entende.
-Vous parlez toute la nuit. Du Sort qui se tait. Des Portes qui s'ouvrent. De ce qu'il faudrait faire. À l'aube, il n'y a qu'une conclusion : quelqu'un doit aller voir ce qu'il y a de l'autre côté.
-Ils te regardent tous.
-* compatissant | Continuer. -> ~audela*2>a8_porte ; flag compagnons_reunis
+@journal Le tour du feu | Chacun a dit ce qu'il voulait faire après.
+?flag:cite_nuque :: Tu es resté{|e} sur sa nuque jusqu'au matin, les deux bras autour d'une vertèbre. Elle tremblait. Vous avez tremblé ensemble. À l'aube, les cent étaient loin, et tu as ouvert les bras, et elle s'est levée avec d'infinies précautions, comme on se lève quand il y a un chat sur ses genoux.
+?flag:cite_cordes :: Quarante mains sur chaque corde. Le boulanger comptait. Les cent sont descendus un par un, et le dernier avait encore un pied dans le vide quand la Cité Sombre s'est mise debout. Elle est partie vers l'est. Elle a fait attention à ne marcher sur personne.
+?flag:cite_portes :: Cent Dormeurs, à bout de bras, au-dessus d'un gouffre qui marche. Quand tu as posé le dernier, tes mains ne se refermaient plus. Il t'a dit merci, monsieur, madame, il ne savait pas. Il pleurait.
+?flag:cite_chante :: Tu lui as chanté ce que tu connaissais. Une berceuse à qui il manque un couplet. L'œil s'est tourné vers toi, grand comme une place de marché. Elle s'est recouchée. « Une heure », avait-elle l'air de dire. « Pas plus. » Une heure a suffi.
+?flag:cite_fuite :: Vous étiez dehors en deux minutes. Personne ne t'a rien reproché. Des cent d'en bas, il en est sorti dix-neuf. Ils se sont assis un peu à l'écart. Le boulanger est allé leur porter du pain, et il n'est pas revenu s'asseoir avec vous.
+?flag:cite_blesse :: On t'a taillé une béquille dans un manche de fourche. Tu t'es assis{|e} là où l'on t'a posé{|e}.
+Vous avez fait un feu, à l'écart du trou. Personne n'a envie de dormir. Quelqu'un demande ce que chacun fera, après. On parle toujours de l'après, avant les choses dont on ne revient pas.
+?!statut:Nephis=ennemi :: « Rien », dit Nephis. Elle réfléchit longtemps. « Je voudrais essayer rien. »
+?rel:Sunny>=20 :: « Moi, je veux une maison », dit Sunny. « Avec une porte. Que je pourrai fermer. Et que personne, jamais, ne m'oblige à ouvrir. » Il a dit ça légèrement. Tu as vu Nephis baisser les yeux.
+?!statut:Cassie=mort :: Cassie a la tête penchée. « J'ai essayé de regarder », dit-elle. « Après. Il n'y a rien. Ce n'est pas noir. C'est vide, comme une page. » Elle sourit. « C'est la première fois que je ne sais pas. C'est très reposant. »
+?!statut:Effie=mort & rel:Effie>=10 :: « Un restaurant », dit Effie. « Et je ne servirai personne. »
+« Moi, le pain », dit le boulanger.
+---
+On te regarde. Tu ouvres la bouche. Tu avais toujours une réponse, avant : manger, dormir au sec, être assez fort pour qu'on te laisse tranquille. Tu as tout ça.
+« Il y a une Porte », dis-tu à la place. « Une première. Quelqu'un doit aller voir ce qu'il y a derrière. »
+« On s'en doutait », dit une des lavandières. « Vous avez mangé comme quelqu'un qui ne mangera pas demain. »
+* compatissant | Leur demander de venir jusqu'à la Porte. Pas plus loin. -> ~audela*3>a8_nuit ; aff loyaute+3 ; flag compagnons_reunis ; flag fleche_viennent
++ Personne n'a dit oui. On a seulement commencé à plier les couvertures. Le boulanger a demandé s'il y avait de quoi faire un four, là-bas. Tu as répondu que tu ne savais pas. « On prendra les briques », a-t-il dit. Il y en avait beaucoup, des rouges.
+* prudent | Leur faire promettre de ne pas te suivre. -> ~audela*3>a8_nuit ; aff survie+1 compassion+2 ; flag compagnons_reunis ; flag fleche_promesse
++ Ils ont promis, l'un après l'autre, la main sur le cœur. Ils mentaient tous. Il n'y en avait qu'un qui ne savait pas mentir, et il regardait très attentivement ses chaussures. Tu as fait semblant d'être rassuré{|e}.
+* rusé | Mettre en commun ce que chacun sait de la chaîne. Tout, jusqu'aux rêves. -> ~audela*3>a8_nuit ; aff curiosite+3 ; flag compagnons_reunis ; flag comprend_chaine
++ Une porte de grange, du vent dessous. Des Portes en ligne. Une main maigre. Un mot : encore. Vous avez dessiné tout ça dans la cendre. À l'aube, il y avait un cercle, une corde, un bonhomme, et l'une des lavandières a dit : « Il est de quel côté, lui ? » C'était la bonne question. Personne n'avait la réponse.
+
+# ---------------------------------------------------------------------
+# VOIE D : LE DOMAINE
+# ---------------------------------------------------------------------
 
 === a8_domaine
 @lieu citadelle_libre
-@journal Le Domaine assiégé | Les Portes s'ouvrent dans ton Domaine.
-Les Portes s'ouvrent dans ton propre Domaine. Trois en une semaine. Tu les fermes une par une, de tes mains, avec ton Aspect, avec tout ce que tu as.
-?flag:domaine_refuge :: Les réfugiés de ton Domaine se battent à tes côtés. Ils n'ont pas d'Aspect pour la plupart. Ils se battent quand même.
-?flag:domaine_empire :: Tes vassaux se battent parce qu'ils te craignent plus que les créatures. Ça marche. Pour l'instant.
-?flag:domaine_forteresse :: Tes murs tiennent. Ce qui sort des Portes n'a pas besoin de murs.
-À la quatrième Porte, tu vois quelque chose à travers la déchirure : la forme enchaînée, immense, qui te regarde. Elle ne fuit plus. Elle t'appelle.
-* prudent | Continuer. -> ~audela*2>a8_porte ; flag appel_enchaine
+@journal Le Domaine assiégé | Les Portes s'ouvrent chez toi.
+La première s'est ouverte dans le lavoir. La deuxième, dans la tour des cloches. La troisième, dans un berceau. Il était vide. On n'a rien dit aux parents.
+Tu les fermes l'une après l'autre. Tu ne dors plus. Tu as appris à dormir debout, contre la quatrième, en attendant la cinquième.
+?flag:domaine_refuge :: Il y a onze mille réfugiés derrière tes murs. Ils ont fait un tableau. Chacun a son tour de veille, deux heures, avec une cloche et un seau de chaux. Il y a des enfants sur le tableau, et des vieux, et une femme sans bras qui tient la cloche entre ses dents. Aucun n'a jamais manqué son tour.
+?flag:domaine_forteresse :: Tes murs sont les plus hauts du Royaume. On les avait construits contre tout ce qui vient du dehors. Les Portes s'ouvrent dedans. Tu as fait abattre une aile entière pour y voir plus clair.
+?flag:domaine_carrefour :: Tout passe par chez toi, c'était l'idée. Les marchands, les nouvelles, les fuyards. Maintenant, les Portes. Un cartographe t'a montré : elles suivent les routes. Tes routes.
+?flag:domaine_empire :: Tes vassaux tiennent leurs postes, le dos raide. Ils ont plus peur de toi que de ce qui sort. Ça marche. Tu as vu un homme mourir plutôt que de te dire qu'il était fatigué.
+?!flag:domaine_refuge & !flag:domaine_forteresse & !flag:domaine_carrefour & !flag:domaine_empire :: Ton Domaine n'a jamais été grand. Quelques toits, un puits, des gens qui sont restés parce que personne ne leur a dit de partir. Ils ont mis des casseroles sur leur tête. Ils font des rondes.
+---
+?flag:camp_libres :: Corvin commande la porte sud, sur une chaise. Il a peint des croix à la chaux sur chaque dalle où il s'est passé quelque chose. On ne voit presque plus la pierre.
+Une nuit, dans la cour, tu trouves une petite de cinq ou six ans, en chemise, plantée devant un mur.
+« Il ne faut pas rester là », dis-tu.
+« Il y a quelqu'un », répond-elle.
+Tu regardes. Il y a une fissure dans le mur. Une Porte qui commence. Tu connais, il en faut dix minutes. Mais celle-ci ne s'élargit pas. Elle s'ouvre d'un doigt, elle tremble, elle se referme. Elle s'ouvre. Elle se referme.
+« Il la tient », dit la petite. « De l'autre côté. Il a mal aux mains. »
+* rusé | Coller ton œil à la fissure. -> a8_domaine_porte ; aff curiosite+3 ; flag fissure_oeil
+* prudent | Renvoyer la petite au lit, et sonner la cloche. -> a8_domaine_porte ; aff survie+2 ; flag fissure_cloche
+* compatissant | Poser ta main à plat, là où ça pousse, et pousser aussi. -> a8_domaine_porte ; aff compassion+2 loyaute+1 ; flag fissure_main
+
+=== a8_domaine_porte
+@lieu citadelle_libre
+@combat
+@journal Le mur de la cour | Ce qui fuyait est passé par ta cour.
+?flag:fissure_oeil :: Il y a un autre œil, de l'autre côté. Il est gris, il est immense, il est tout près. Il cligne. Tu recules d'un bond. Quand tu regardes à nouveau, il n'y a plus que du noir, et quelque chose qui galope.
+?flag:fissure_cloche :: La cloche sonne. Des volets claquent. En trois minutes, il y a deux cents personnes dans la cour, en chemise, avec des seaux. La petite n'est pas allée au lit. Elle tient ta manche.
+?flag:fissure_main :: Tu as poussé. De l'autre côté, on s'est arrêté, étonné. Puis on a poussé avec toi. Vous avez tenu comme ça, paume contre paume, à travers la pierre, le temps d'une chanson. Puis quelque chose, de son côté, l'a tiré en arrière.
+Le mur éclate.
+Ce sont des hommes, au premier coup d'œil. Ils courent. Ils ont des lances, des bannières, des visages. Au second coup d'œil, tu vois à travers. C'est une armée de verre, un de ces peuples du fond du Royaume que personne n'a jamais vus ailleurs que sur des mosaïques. Ils sont une légion, ils fuient quelque chose, et ta cour est sur le chemin.
+[[...]]
+Tu attends encore les runes. On ne se défait pas de ces habitudes-là.
+---
+Ils ne voient pas les gens. Ils ne voient pas les seaux. La première lance traverse la cloche. La deuxième traverse le sonneur.
+?flag:domaine_refuge / flag:domaine_carrefour :: Et derrière toi, deux cents personnes en chemise font ce qu'elles ont écrit sur le tableau. Elles se prennent par le bras. Elles font un mur.
+?dtag:epargner / dtag:defi :: {defaut} tend le cou, très intéressé.
+* audacieux | Charger dans l'autre sens. -> a8_domaine_main ; aff courage+3 ; compte meurtre+1 ; compte affront+1 ; test aff:courage>=80 / aff:survie>=88 sinon a8_domaine_blesse ; flag verre_charge
+* rusé | Leur crier où est la sortie, dans la seule langue qu'ils aient l'air de comprendre : la leur, celle des bannières. -> a8_domaine_main ; aff ruse+3 ; test aff:ruse>=55 / aff:curiosite>=60 / famille:parole sinon a8_domaine_blesse ; flag verre_banniere
+* prudent | Couvrir la cour avec {capa}, et laisser la légion se casser dessus. -> a8_domaine_main ; aff survie+2 loyaute+1 ; si famille:garde / famille:element / famille:force / famille:ombre / famille:mort ; flag verre_casse
+* compatissant | Avec {capa}, leur faire voir les gens. -> a8_domaine_main ; aff compassion+3 ; si famille:esprit / famille:perception / famille:soin / famille:mouvement ; compte epargne+1 ; flag verre_voient
+* cruel | Laisser les deux cents tenir la ligne, et prendre l'ennemi à revers. -> a8_domaine_main ; aff ruse+1 cruaute+3 ; compte cruaute+1 ; flag verre_ligne ; bloque dtag:humains / dtag:tuer :: {defaut} : ils se tiennent par le bras, en chemise, et tu ne vas nulle part.
+
+=== a8_domaine_blesse
+@lieu citadelle_libre
+@effets blessure verre_poumon Verre dans le poumon :: Une lance de verre s'est cassée dedans. Quand tu parles, ça tinte. ; flag verre_blesse
+@journal Le verre | Il en reste toujours un morceau dedans.
+Tu en casses beaucoup. C'est très beau, un homme de verre qui se casse, ça fait un bruit de fête.
+Puis il y en a un qui se casse dans toi.
+Tu regardes la hampe. Tu souffles, et il sort de la buée rose. Tu tombes sur un genou au milieu de la légion, et ils te contournent, poliment, comme un arbre.
+Et tu sens un bras sous le tien. Un autre, de l'autre côté. C'est la femme sans bras, qui t'a calé{|e} contre son épaule, et un gamin avec une casserole sur la tête. « On ne reste pas là », dit-elle. « C'est à nous, le tour. Vous, vous êtes de deux à quatre. »
+---
+Ils tiennent jusqu'à l'aube. Ce n'est pas un miracle. Il y a trente-six draps par terre, au matin, bien alignés, et sous chacun, quelqu'un que tu saluais.
+Un médecin t'ouvre, te retire onze éclats, te recoud. « Il en reste un », dit-il. « Si je le touche, vous mourez. Évitez de tousser. »
+Tu essaies de dire quelque chose. Tu tintes.
+* prudent | Demander où l'on a mis le tableau. Regarder qui il faut remplacer. -> a8_domaine_main ; aff loyaute+3
+* compatissant | Passer devant les trente-six draps, et soulever chaque coin. -> a8_domaine_main ; aff compassion+3
+
+=== a8_domaine_main
+@lieu citadelle_libre
+@journal La main dans la cour | Elle a refermé la Porte derrière eux.
+?flag:verre_charge :: Tu as chargé. On marche sur du verre dans toute la cour. On en trouvera encore dans dix ans, dans les pieds des enfants. Au milieu des éclats, il y a une bannière intacte. On y voit une famille à table.
+?flag:verre_banniere :: Tu as agité la chemise de quelqu'un, au bout d'une perche. Trois coups à droite. C'était sur une mosaïque. Leur capitaine a tourné la tête, il a compris, il a levé le bras. Toute la légion est partie par la porte sud. Corvin, ou celui qui la garde, a juste eu le temps d'ouvrir. Le dernier rang a salué la petite en chemise.
+?flag:verre_casse :: Ils se sont cassés sur {capa}, rang après rang, avec un bruit de fête. Aucun n'a ralenti. Tu as compris, à la fin, qu'ils avaient préféré ça à ce qu'il y avait derrière.
+?flag:verre_voient :: Le premier rang s'est arrêté si brusquement que le deuxième lui est rentré dedans. Ils ont vu les seaux, les chemises, le sonneur par terre. L'un d'eux s'est agenouillé, et il a essayé, avec ses mains de verre, de lui refermer la poitrine. Ils ont attendu l'aube avec vous. Ils sont partis sans un bruit.
+?flag:verre_ligne :: La ligne a tenu, juste assez. Tu as pris la légion à revers, c'était propre, c'était intelligent. Il y a quatre-vingt-deux draps dans la cour. On a retiré ton nom du tableau. Personne ne te l'a annoncé. La case est blanche.
+?flag:verre_blesse :: Tu es assis{|e} contre le puits. Tu respires avec précaution, par le haut. À chaque souffle, il y a un petit grelot.
+Et la Porte est toujours là, au milieu du mur, grande ouverte. Personne ne s'en approche. On a froid, rien qu'à la regarder.
+C'est alors que la main entre.
+Elle passe lentement. Elle est plus haute que les toits. Il y a des cris, puis plus un cri. Elle est maigre, avec un bout de chaîne au poignet, argent noir, cassé net. Elle se pose à plat dans la cour. Elle tâtonne, elle trouve un seau renversé. Elle le remet debout.
+---
+La petite en chemise a marché jusqu'à elle avant que quiconque ait pu la retenir. Elle a mis ses deux mains sur l'ongle.
+« Tu as froid », constate-t-elle.
+La main ne bouge plus. On n'entend rien. Et tu te surprends à penser, très clairement, que toute la cour a tort depuis le début, et tout le Concile, et tous les livres. On n'entre pas chez les gens comme ça, du bout des doigts, en relevant leurs seaux, quand on vient les dévorer.
+Puis elle se retire. Elle prend le bord de la Porte, de chaque côté, entre le pouce et l'index. Et elle la ferme derrière elle, soigneusement, comme on ferme une chambre où quelqu'un dort.
+« Il a dit merci », affirme la petite.
+« Il parle ? »
+« Non. »
+* compatissant | Lui demander ce qu'il voulait. -> ~audela*3>a8_nuit ; aff compassion+2 curiosite+1 ; flag appel_enchaine ; flag vision_audela
++ « Que tu viennes », a dit la petite, comme si c'était évident. Puis elle a bâillé, et elle est rentrée se coucher. Le lendemain, elle ne se souvenait de rien. Elle a seulement demandé pourquoi il y avait une trace de doigt dans la cour, et si l'on pouvait y faire une mare.
+* rusé | Mesurer la trace, la tension du maillon, l'angle du bras. Trouver d'où il vient. -> ~audela*3>a8_nuit ; aff curiosite+3 ; flag appel_enchaine ; flag comprend_chaine
++ Tu y as passé trois nuits, avec de la ficelle et de la craie. Toutes les lignes mènent au même point, au-delà de la Plaine, au-delà de tout. Et l'angle du bras ne va pas. Tu as refait le calcul. Ce n'est pas l'angle de quelqu'un qui tire. C'est celui de quelqu'un qui se retient.
+* audacieux | Faire effacer la trace. Les gens ont besoin de dormir. -> ~audela*3>a8_nuit ; aff loyaute+2 ; flag appel_enchaine ; flag trace_effacee
++ On a repavé en une journée. Les gens ont dormi. Au matin, quelqu'un avait posé un seau, tout seul, à l'endroit exact, bien droit, avec de l'eau propre dedans. Tu n'as jamais su qui. On le change tous les jours.
+
+# ---------------------------------------------------------------------
+# LA NUIT DES PORTES
+# ---------------------------------------------------------------------
+
+=== a8_nuit
+@lieu ?
+@journal La Nuit des Portes | Elles se sont toutes ouvertes en même temps.
+Tu te souviendras de l'heure. Deux heures dix du matin.
+Tu es à une fenêtre. Il y a de la lune. Un chien aboie, quelque part, et puis il n'aboie plus, et tu remarques que tout s'est tu. Le vent, les tuyaux. Tu as le temps de penser : quelqu'un a lâché.
+Et le ciel se fend.
+Pas une Porte. Toutes. Une ligne blanche, d'un horizon à l'autre, comme une couture qui craque. Il s'en ouvre une au-dessus de chaque ville, dans chaque Domaine. Cent quatorze, dira-t-on plus tard. On ne saura jamais, pour les endroits où il n'est resté personne pour compter.
+Ton communicateur s'allume. Puis celui de la table. Puis la radio. Ce sont des voix. Elles se couvrent les unes les autres, elles donnent des noms de rues. Elles ne crient pas, au début. Elles disent bonsoir. Elles disent : excusez-nous, on nous a donné ce numéro.
+---
+Tu es la personne la plus forte du monde, ou presque. Tu peux traverser un continent en une heure. Tu peux fermer une Porte avec tes mains, si on te laisse vingt minutes.
+Cent quatorze Portes, vingt minutes chacune. Tu fais le calcul. Tu le refais. Il n'y a pas d'erreur. C'est une nuit et demie de trop.
+?!statut:Nephis=ennemi :: « Je prends l'est », dit la voix de Nephis, dans le grésillement. Elle n'ajoute rien. Tu entends sa flamme.
+?rel:Sunny>=20 :: « Je suis déjà quelque part », dit Sunny, essoufflé. « Ne me demande pas où. C'est moche. Choisis, et n'écoute pas les autres. C'est le seul moyen. »
+Tu ne peux être qu'à un endroit.
+« Allô ? » dit une voix de petite fille, très polie, dans la radio. « Allô, est-ce qu'il y a quelqu'un ? »
+* compatissant | Chez toi. Là où tu es né{|e}. -> a8_nuit_ville ; aff compassion+2 loyaute+1 ; flag nuit_ville
+* prudent | Ton Domaine. Tu leur as promis des murs. -> a8_nuit_citadelle ; aff loyaute+3 ; flag nuit_citadelle
+* audacieux | Là d'où vient la voix. Personne d'autre n'ira. -> a8_nuit_hopital ; aff courage+2 compassion+1 ; flag nuit_hopital
+
+=== a8_nuit_ville
+@lieu ville
+@si orig:peripherie :: lieu peripherie
+@si orig:orphelinat :: lieu orphelinat
+@si orig:vassal :: lieu quartier_haut
+@combat
+@journal La nuit chez toi | Tu es rentré{|e} au pays par le toit.
+?orig:peripherie :: L'auvent brûle. La Porte s'est ouverte au bout de la rue, au-dessus du terrain vague où tu jouais. Le gamin aux gamelles est monté sur le tabouret de Nan, et il tape sur les choses avec une louche. Il a mis tous les petits derrière lui.
+?orig:ville :: Tu reconnais l'immeuble. Il n'a plus de façade. On voit les cuisines, les unes sur les autres, comme une maison de poupée. Au quatrième, dans vingt-deux mètres carrés, ta mère tient un balai à deux mains. Ton père est devant elle avec un couteau à pain.
+?orig:orphelinat :: L'Orphelinat n° 9 n'a plus de toit. Tomas a barricadé le dortoir avec tous les matelas neufs. Il est debout devant, les bras écartés, il a du sang plein les yeux. « Y a personne là-dedans ! » hurle-t-il à la chose. « Y a que moi ! »
+?orig:vassal :: La petite maison est entourée. Ton père est sorti dans le potager en uniforme, le vieux, celui du Clan, qui ne ferme plus. Il se tient très droit entre les choses et la porte. Il a une bêche. Il ne tremble pas du tout.
+Ce qui est sorti de la Porte n'a pas de nom. Tu en as vu mille. Mais tu ne les avais jamais vues là, dans cette rue, sous ce lampadaire. Tu les avais tuées si loin, pour qu'elles ne viennent jamais ici.
+---
+Elles sont une trentaine, et il y a une grande, au milieu. Elle a un corps de nourrice, des bras sans fin. Elle ramasse les gens. Elle les berce. Elle ne sait pas qu'elle serre.
+[[...]]
+Elle lève la tête. Elle te voit. Elle ouvre les bras.
+?blessure:nombre>=1 :: Tu boites, tu saignes, tu n'as pas dormi. Elle a l'air de trouver que tu as besoin d'un câlin.
+* audacieux | Entrer dans ses bras. Et les ouvrir de l'intérieur. -> a8_aube ; aff courage+3 ; compte meurtre+1 ; test aff:courage>=82 / aff:survie>=88 sinon a8_nuit_mort ; flag nuit_bras
+* prudent | D'abord les gens. {capa} sur la rue, et tout le monde à la cave. -> a8_aube ; aff loyaute+2 survie+1 ; si famille:garde / famille:ombre / famille:mouvement / famille:element / famille:soin / famille:force ; flag nuit_cave
+* rusé | Lui donner autre chose à bercer. -> a8_aube ; aff ruse+3 ; compte mensonge+1 ; test aff:ruse>=55 / famille:esprit / famille:perception sinon a8_nuit_blesse ; flag nuit_berce
+* compatissant | Lui apprendre, avec {capa}, à serrer moins fort. -> a8_aube ; aff compassion+3 ; si famille:parole / famille:esprit / famille:mort / famille:perception / famille:soin ; compte epargne+1 ; flag nuit_nourrice
+* cruel | Prendre les tiens. Seulement les tiens. Et partir. -> a8_aube ; aff survie+3 cruaute+2 ; compte cruaute+1 ; compte recul+1 ; flag nuit_les_tiens ; bloque dtag:fuite / dtag:humains / dtag:epargner :: {defaut} : il y a les voisins, à la fenêtre d'en face, et tu ne peux pas ne pas les voir.
+
+=== a8_nuit_citadelle
+@lieu citadelle_libre
+@combat
+@journal La nuit des murs | Tu as tenu tes murs, ou ils t'ont tenu{|e}.
+Il y en a neuf, autour de ton Domaine. Neuf Portes, en couronne, et la plaine est noire de ce qui en sort.
+On t'attendait. On n'a pas crié en te voyant arriver, on n'a pas agité de drapeau. Quelqu'un t'a tendu une tartine. « Vous êtes de deux à quatre », t'a dit un gamin avec une casserole sur la tête, en suivant du doigt une ligne sur un tableau. « Vous avez dix minutes d'avance. »
+?flag:camp_libres :: Corvin est sur le rempart, assis sur un baril, son fusil sur les genoux. Il a dévissé sa jambe de bois pour caler la porte. « Ça tient mieux qu'avec moi dessus », dit-il.
+?flag:assassin_allie :: Lars Vikander est là aussi, sans masque, parmi les autres. Le Saint des ponts tient le pont. Une vieille lui a demandé un autographe avant l'assaut, et il a écrit son nom comme s'il l'essayait.
+?flag:iseut_cachee / flag:iseut_prevenue / flag:iseut_encaisse / flag:iseut_protegee / flag:iseut_papier :: « Je vous avais dit que je mordais », dit une voix. Iseut Varenne est arrivée à la nuit, avec trente gosses qui savent tomber. Elle a une cicatrice neuve et l'air ravi.
+?flag:domaine_empire & !flag:camp_libres :: Tes vassaux sont à leur poste. Ils ne te regardent pas. Ils regardent la plaine, ils te regardent, et tu les vois faire la comparaison.
+---
+Et ça commence.
+Tu avais imaginé une bataille. C'est du travail. On porte des pierres, on porte des seaux, on porte des gens. Une chose passe le mur, on la tue, on la jette, on se rassoit. Vers trois heures, tu ne sais plus si tu te bats, ou si tu répares.
+Vers quatre heures, les neuf Portes s'ouvrent d'un cran, ensemble, et ce qui sort alors est à la taille des murs.
+[[...]]
+C'est un rempart. C'est exactement ton rempart, avec tes tours, avec tes créneaux. Il marche. Il y a des gens dessus. Ils ont vos visages, et rien dans les yeux.
+« Ah non », dit le gamin à la casserole. « Ça, c'est de la triche. »
+* audacieux | Descendre dans la plaine, et abattre ton propre mur. -> a8_aube ; aff courage+3 ; compte affront+1 ; test aff:courage>=82 / aff:survie>=88 sinon a8_nuit_mort ; flag nuit_mur
+* prudent | Verser {capa} dans chaque pierre. Que l'un des deux murs soit vivant. -> a8_aube ; aff loyaute+3 ; si famille:garde / famille:element / famille:force / famille:soin / famille:mort ; flag nuit_pierre
+* rusé | Ouvrir les portes, éteindre les feux, laisser le reflet sans modèle. -> a8_aube ; aff ruse+3 ; test aff:ruse>=55 / aff:curiosite>=60 / famille:ombre / famille:perception / famille:esprit sinon a8_nuit_blesse ; flag nuit_reflet
+* compatissant | Faire chanter tout le monde. Les reflets ne savent pas chanter. -> a8_aube ; aff compassion+2 loyaute+2 ; compte commande+1 ; test aff:loyaute>=60 / aff:compassion>=94 / famille:parole / famille:mouvement sinon a8_nuit_blesse ; flag nuit_chant ; bloque dtag:voix / dtag:commander :: {defaut} : la première note reste coincée, et personne ne reprend.
+* cruel | Sacrifier le quartier bas, et faire sauter le pont avec ceux qui s'y trouvent. -> a8_aube ; aff ruse+1 cruaute+3 survie+1 ; compte cruaute+1 ; compte meurtre+1 ; flag nuit_pont ; div La Nuit des Portes, tu as fait sauter le pont de ton Domaine avec ceux qui étaient dessus. ; bloque dtag:tuer / dtag:humains :: {defaut} : il y a encore des lanternes sur le pont.
+
+=== a8_nuit_hopital
+@lieu centre_sommeil
+@combat
+@journal L'hôpital des Dormeurs | La petite voix dans la radio s'appelait Alma.
+C'est un hôpital de province. Personne n'en a jamais entendu parler. Il y a trois cent quarante lits. Dans chaque lit, un Dormeur. Et debout sur une chaise, au standard, une fille de sept ans, avec un casque trop grand pour elle.
+« Bonsoir », dit-elle. « Vous êtes le premier qui vient. Vous êtes la première personne, je veux dire. Les docteurs sont partis chercher de l'aide. »
+Tu regardes la cour. Les docteurs sont dans la cour.
+« Mon frère dort au deuxième », explique Alma. « Il n'a pas le droit de se réveiller tout seul. »
+La Porte s'est ouverte au-dessus du bâtiment. Elle est petite. Mais trois cent quarante enfants rêvent dessous, sans personne pour les guider, et leurs Cauchemars ont senti l'air frais. Ils sortent. Tu les vois descendre l'escalier, un par un, sages, comme à la récréation : une vague, un incendie, un loup, un père.
+---
+Ce ne sont pas de grandes créatures. Ce sont des peurs de seize ans. Il y en a trois cent quarante.
+[[...]]
+« Il ne faut pas les tuer », dit Alma derrière toi. « J'ai essayé, avec l'extincteur. Quand on en tue un, il y en a un qui meurt, en haut. »
+?blessure:nombre>=2 :: Tu t'appuies au comptoir. Elle te propose une chaise.
+Le père est en tête. Il a retiré sa ceinture. Il lève les yeux vers toi, et il attend, comme tous les autres, que quelqu'un lui dise quoi faire.
+* audacieux | Les prendre sur toi, tous, à mains nues, sans en frapper un seul. -> a8_aube ; aff courage+2 compassion+2 ; test aff:survie>=84 / aff:courage>=84 sinon a8_nuit_mort ; flag nuit_epaules
+* rusé | Prendre le micro du standard. Faire la voix du Sort dans trois cent quarante chambres. -> a8_aube ; aff ruse+2 curiosite+1 ; compte mensonge+1 ; test aff:ruse>=54 / aff:curiosite>=58 / famille:parole sinon a8_nuit_blesse ; flag nuit_micro ; bloque dtag:voix / dtag:mensonge :: {defaut} : le micro grésille, tu ouvres la bouche, et trois cent quarante chambres attendent.
+* prudent | Les contenir dans l'escalier avec {capa}, jusqu'au matin. -> a8_aube ; aff survie+3 ; si famille:garde / famille:force / famille:element / famille:ombre / famille:mouvement / famille:mort ; flag nuit_escalier
+* compatissant | Avec {capa}, reconduire chaque peur jusqu'à son lit. -> a8_aube ; aff compassion+3 ; si famille:soin / famille:esprit / famille:perception / famille:parole ; compte epargne+1 ; flag nuit_reconduite
+* cruel | En tuer la moitié. Il en restera l'autre moitié. -> a8_aube ; aff cruaute+3 survie+2 ; compte meurtre+1 ; compte cruaute+1 ; flag nuit_moitie ; div La Nuit des Portes, dans un hôpital de province, tu as choisi cent soixante-dix enfants endormis sur trois cent quarante. ; bloque dtag:tuer / dtag:humains :: {defaut} : le premier, c'est un incendie de poupée, avec une petite chaise dedans, et ta main retombe.
+
+=== a8_nuit_blesse
+@lieu ?
+@effets blessure nuit_dos Dos brisé, debout :: Tu as porté quelque chose toute la nuit. Ton dos a cassé vers cinq heures. Tu ne l'as posé qu'à six. ; flag nuit_blessee
+@journal Cinq heures du matin | Ton idée était bonne. Elle n'a pas suffi.
+C'était une bonne idée. Elle a marché presque une heure.
+Puis quelque chose a compris, et tout t'est tombé dessus à la fois. Tu ne te souviens pas bien. Tu te souviens d'un poids, et de t'être mis dessous. Il y avait des gens, derrière. Tu n'as pas compté. Tu as mis ton dos entre eux et le reste, et tu as poussé.
+Vers cinq heures, il y a eu un craquement. Tu as cherché ce qui venait de casser, autour de toi. Une poutre, un mur.
+C'était toi.
+---
+Tu es resté{|e} debout. Tu ne sais pas comment. On te dira que c'était de la volonté. La vérité, c'est que tu étais coincé{|e}.
+Vers six heures, une main te tapote le bras. « C'est bon », dit quelqu'un. « Ils sont passés. Tous ceux qui pouvaient. Vous pouvez lâcher. »
+Tu voudrais bien. Tu ne sais plus comment on fait. Tu restes là, arc-bouté{|e} contre rien, avec le soleil qui se lève, et il faut trois personnes pour te déplier.
+Il te vient une idée étrange, pendant qu'on te couche. Tu te demandes si quelqu'un, quelque part, est dans cette position-là depuis plus longtemps que toi.
+* compatissant | Demander combien sont passés. -> a8_aube ; aff compassion+2
+* prudent | Ne pas demander combien ne sont pas passés. -> a8_aube ; aff survie+2
+
+=== a8_nuit_mort
+@lieu ?
+@special mort
+Tu tiens jusqu'à cinq heures moins dix.
+On a calculé, après. C'est très long. Il y a des gens qui sont vivants à cause de quatre heures et demie, et d'autres à cause de cinq heures moins le quart. Ils ne le savent pas tous.
+Tu ne tombes pas. Tu t'arrêtes. Tu es encore debout, au milieu, les bras ouverts, et les choses passent de chaque côté de toi, et il te faut un moment pour comprendre qu'elles ne t'évitent plus. Elles t'ont déjà traversé{|e}.
+---
+Tu penses que tu aurais dû aller ailleurs. Puis tu penses que tu l'aurais pensé ailleurs aussi.
+Il y a une voix, dans une radio, quelque part. Elle demande s'il y a quelqu'un.
+« Oui », dis-tu. Tu ne sais pas si le son sort. « Oui, je suis là. »
+La ligne grésille. Au matin, il reste soixante et une Portes ouvertes, et personne pour les fermer.
+Nul n'annonce rien. Mais, au même moment, d'un bout du monde à l'autre, tous ceux qui portent une rune ont entendu quelqu'un renifler.
+
+=== a8_aube
+@lieu ?
+@journal L'aube | On a compté.
+?flag:nuit_bras :: Tu es ressorti{|e} de ses bras. Elle, non. Ta rue est debout, à peu près. On t'a donné un bol de quelque chose de chaud, et tu le tiens, et tu ne sais plus à quoi ça sert. Tu as encore l'impression qu'on te berce.
+?flag:nuit_cave :: Tout le monde a tenu dans la cave, assis sur les tuyaux. Elle a passé la nuit à caresser {capa}, au-dessus, avec ses longs bras, en cherchant l'ouverture. Au jour, elle s'est lassée. Vous êtes remontés. La rue n'était plus là, et vous y étiez tous.
+?flag:nuit_berce :: Tu lui as donné un sac de farine, avec un bonnet. Elle l'a pris contre elle. Elle s'est assise dans la Porte, elle s'est mise à fredonner, et la Porte s'est refermée sur elle, sans un bruit. Tu as menti à beaucoup de gens. C'est de ce mensonge-là que tu te souviendras.
+?flag:nuit_nourrice :: Elle est assise au milieu de la rue. Elle a compris. Elle a posé tous ceux qu'elle tenait, l'un après l'autre, et elle a regardé ses mains. Depuis, elle pousse un landau vide, d'avant en arrière. Personne n'ose le lui prendre.
+?flag:nuit_les_tiens :: Tu as sauvé les tiens. Ils sont assis dans une pièce, au chaud, à trois cents kilomètres de là. Aucun ne parle. Au bout d'un moment, l'un d'eux a demandé des nouvelles de la voisine d'en face. Tu as regardé tes chaussures.
+?flag:nuit_mur :: Tu connaissais chaque pierre, tu savais où taper. Le faux rempart est tombé par la tour nord, comme serait tombé le vrai. Le gamin à la casserole est assis sur une marche, le tableau sur les genoux. Il raye des noms, à la règle, avec beaucoup de soin.
+?flag:nuit_pierre :: Les deux murs se sont heurtés vers cinq heures. Il n'y en avait qu'un de vivant. Il est encore tiède, ce matin. Les gens posent la main dessus en passant. Une vieille lui a dit merci. On jurerait qu'il s'est tenu un peu plus droit.
+?flag:nuit_reflet :: Vous avez éteint tous les feux. Vous vous êtes couchés par terre, dans le noir, dix mille personnes sans un souffle. Le faux rempart est arrivé devant le vide. Il a hésité. Il ne savait plus à quoi ressembler. Il s'est effondré vers cinq heures, avec un soupir de soulagement.
+?flag:nuit_chant :: Tu as commencé, faux. Le gamin a repris, puis un vieux, puis le rempart entier. En face, sur l'autre mur, les reflets ouvraient et fermaient la bouche. On a vu leur visage se tordre. Au troisième couplet, ils se sont mis à pleurer, et leur mur a fondu.
+?flag:nuit_pont :: Le Domaine a tenu. Il y avait cent six personnes sur le pont. On a repêché des lanternes toute la matinée. Il y en a une qui brûlait encore.
+?flag:nuit_epaules :: Tu les as pris sur toi, tous. La vague, le loup, la ceinture. Tu n'as pas levé la main. Vers six heures, ils se sont fatigués, comme des enfants, et ils sont remontés se coucher. Trois cent quarante lits, trois cent quarante souffles. Alma t'a mis une compresse sur ce qu'elle a pu atteindre.
+?flag:nuit_escalier :: Ils ont passé la nuit assis dans l'escalier, derrière {capa}, à te regarder. Tu n'as pas dormi, eux non plus. Au jour, ils ont pâli, marche après marche. Trois cent quarante lits, trois cent quarante souffles. Alma s'est endormie sur le standard, le casque sur les oreilles.
+?flag:nuit_micro :: « Candidats », as-tu dit dans le micro. « Vous êtes attendus. » Dans l'escalier, les peurs se sont mises en rang par deux. Tu as parlé jusqu'au matin. Tu as donné trois cent quarante rôles. Quand ta voix a lâché, Alma a pris le relais. Elle faisait très bien la grosse voix.
+?flag:nuit_reconduite :: Tu les as pris par la main. La vague au premier, l'incendie au deuxième. Le père, tu l'as gardé pour la fin. Tu l'as fait asseoir au bord du lit. Tu lui as confisqué la ceinture. Le frère d'Alma a poussé un grand soupir, dans son sommeil, et il s'est tourné de l'autre côté.
+?flag:nuit_moitie :: Cent soixante-dix. Tu n'as pas pris de liste. Tu as fait un lit sur deux, pour ne pas avoir à choisir. Au deuxième étage, tu es passé{|e} devant une porte avec un prénom écrit au feutre. Tu n'as pas demandé à Alma celui de son frère.
+?flag:nuit_blessee :: On t'a mis une planche dans le dos et une sangle autour. Tu entends tout, tu ne peux pas tourner la tête. Alors les gens passent devant toi, un par un, pour que tu voies qu'ils sont là.
+La couture blanche est toujours dans le ciel. Elle s'est resserrée. Pas refermée.
+---
+Au matin, on compte. On compte d'abord les Portes : cinquante-trois ont été fermées. Soixante et une ne l'ont pas été.
+Ensuite, on compte les gens. On s'arrête à midi. Celui qui lisait les chiffres à la radio a dit « excusez-moi », il a retiré ses lunettes, et on a mis de la musique.
+Tu écoutes. Tu penses à la carte. Tu mets un nom sur chaque point où tu n'étais pas.
+?flag:souverains_ebranles :: Sur les cinquante-trois, il y en a six que personne ne t'a expliquées tout de suite. Valor avait envoyé ses hommes chez Song. Song avait envoyé ses bêtes chez Valor. Ils avaient eu la même idée à la même minute.
+?flag:comprend_chaine :: Tu sais ce qui s'est passé. Il tenait à deux mains, et il a glissé.
+Tu sais surtout une chose. Ça va recommencer. Quelqu'un s'est rattrapé, cette fois, de justesse, au bord. La prochaine fois, il n'y aura pas de matin.
+?flag:souverains_ebranles :: Une lettre arrive de Valor, sur papier de Song. Il y a un plan dedans, vieux de trois siècles, et deux signatures. « Voici le chemin. Nous aurions dû. »
+?flag:compagnons_reunis :: Ils sont tous là, dans l'embrasure. Sales, gris. Ils ont leur sac.
+?flag:appel_enchaine :: Au creux de ta main, il y a une chaleur. Elle tire, doucement, dans une direction.
+?!flag:souverains_ebranles & !flag:compagnons_reunis & !flag:appel_enchaine :: Tu déplies le dessin de la chaîne. Tu suis le trait du doigt. Il sort de la page, et tu sais où il va.
+Il y a une Première Porte. Il faut y aller.
+* audacieux | Partir maintenant. Avant d'avoir dormi. -> ~audela*2>a8_porte ; aff courage+3 ; flag depart_maintenant
++ Si tu dors, tu comprendras ce qui s'est passé, et tu ne te lèveras plus. Tu as lacé tes bottes dans l'escalier. Quelqu'un avait glissé une pomme dans la droite. Tu l'as trouvée en marchant dessus.
+* compatissant | Enterrer les morts, d'abord. Ils ont attendu toute la nuit. -> ~audela*2>a8_porte ; aff compassion+3 ; flag depart_morts
++ Ça a pris trois jours. La terre était gelée. Personne n'a dit que tu perdais du temps, sauf toi. Au bout du troisième, une femme t'a retiré la pelle des mains. « Allez-y », a-t-elle dit. « On sait faire, maintenant. »
+* prudent | Écrire ce qu'il faudra faire, si tu ne reviens pas. -> ~audela*2>a8_porte ; aff loyaute+2 survie+1 ; flag depart_papier
++ Tu avais prévu dix pages. Il y en a eu une. « Prenez des tours. Deux heures, pas plus. Ne laissez personne tenir tout seul. » Tu l'as relue. Tu as failli la jeter, elle ne parlait de rien d'important.
+
+# ---------------------------------------------------------------------
+# LA PREMIÈRE PORTE
+# ---------------------------------------------------------------------
 
 === a8_porte
 @lieu porte_premiere
 @effets decouvre porte_premiere
-@journal La Première Porte | Le lieu d'où partent toutes les Portes.
-Tous les chemins mènent au même endroit. Tu le comprends quand tu le trouves : au cœur du Royaume des Rêves, plus loin que la Plaine des Dieux Morts, plus loin que tous les Domaines, il y a une Porte qui n'a jamais été ouverte.
-Elle est immense, faite de lumière blanche, et une chaîne la traverse. Une chaîne d'argent noir, épaisse comme une rivière, qui part de la Porte et s'enfonce dans le ciel. La chaîne vibre. Elle craque. Elle va céder.
-De l'autre côté de la Porte, quelque chose tire sur la chaîne. Et de ce côté-ci, il n'y a personne pour tenir.
-?flag:compagnons_reunis / flag:alliance_finale :: Tes compagnons sont avec toi. Ils regardent la chaîne. Personne ne parle.
-* audacieux | Franchir la Porte. -> c8_01 ; aff courage+2
-* rusé | Étudier la chaîne avant d'agir. -> c8_01 ; aff curiosite+2 ; flag etude_chaine
-* compatissant | Demander à tes compagnons de tenir la chaîne pendant que tu passes. -> c8_01 ; aff loyaute+2 ; si flag:compagnons_reunis / flag:alliance_finale ; flag compagnons_chaine
+@journal La Première Porte | Le lieu dont toutes les Portes sont les fissures.
+On marche longtemps après la fin des cartes.
+Il y a la Plaine des Dieux Morts, et l'on passe entre leurs côtes. Tu ne l'avais jamais traversée jusqu'au bout. Personne ne le fait. On remarque alors qu'ils sont tous couchés dans le même sens, à plat ventre, la main tendue. Ils ne se sont pas battus ici. Ils couraient. Ils allaient vers quelque chose, et ils ne sont pas arrivés.
+Tu vas dans la même direction qu'eux.
+Après la dernière main, il n'y a plus rien. Une terre blanche, une lumière sans soleil. Et la chaîne. Elle sort de l'horizon, épaisse comme une rivière, à hauteur de poitrine. Elle est en argent noir. Elle vibre si vite que l'air, autour, a l'air mouillé.
+Tu la suis deux jours, et tu arrives.
+---
+C'est là. Tu avais pensé à des piliers, à des anges, à un gouffre. C'est une lumière debout. Un rectangle blanc, haut comme une montagne, planté dans le vide. La chaîne entre dedans.
+Et autour, il y a des affaires. On met un moment à comprendre. Des sacs, des bâtons de marche, une gourde. Une paire de lunettes. Elles sont là depuis des siècles, bien rangées, sur le bord. D'autres sont venus. Ils ont posé leurs affaires.
+Il y en a quatre tas. Aucun n'est très grand.
+?flag:poules_noms / flag:poules_nourries / flag:poule_onze :: Sur le dernier, il y a un manteau clair, plié, et dans la poche, quelques grains de maïs.
+?flag:souverains_chemin / flag:lettre_reponse :: Valor et Song sont venus. On les a portés. Ils sont assis côte à côte, sur une caisse, l'armure cabossée et la vieille femme en robe de feuilles. Ils ne se parlent pas. Ils se tiennent la main avec une maladresse épouvantable.
+?flag:allies_souverains :: La petite vieille des Lagunes est arrivée avant tout le monde. Elle a posé un pliant devant l'éternité, et elle tricote.
+?flag:guerre_souverains & !flag:souverains_ebranles :: Il y a des étendards, au loin. Les Souverains ont suivi. Ils se tiennent à bonne distance. Ils sont venus voir si tu mourrais, et ils ont l'air de ne plus savoir s'ils l'espèrent.
+?flag:fin_veilleur :: La phrase ne brûle plus. Elle est devant tes dents. Elle attend que tu ouvres la bouche.
+?dtag:portes :: {defaut} regarde le rectangle blanc. Il s'est couché par terre, et il fait le mort.
+Un maillon craque. Ça résonne dans tes genoux. Une main invisible, là-bas, se rattrape.
+Il ne faudra pas longtemps.
+* rusé | Étudier la chaîne. Compter les maillons, écouter où ça cède. -> a8_seuil ; aff curiosite+3 ; flag etude_chaine ; flag seuil_etude
+* compatissant | Regarder les quatre tas. Lire ce qu'ils ont laissé. -> a8_seuil ; aff compassion+2 loyaute+1 ; flag seuil_tas
+* audacieux | Poser ton sac à côté des leurs. -> a8_seuil ; aff courage+3 ; flag seuil_sac
+
+=== a8_seuil
+@lieu porte_premiere
+@journal Le seuil | Avant d'entrer, il a fallu décider qui tiendrait.
+?flag:seuil_etude :: Trois cent douze maillons, jusqu'à la lumière. Il y en a sept qui sont fendus. Le tremblement vient de l'autre côté, et il a un rythme. Quatre temps forts, un temps faible. Quelqu'un qui pousse, et qui reprend son souffle.
+?flag:seuil_tas :: Une lettre à une mère. Une liste de courses. Un carnet où l'on a écrit, sur la dernière page : « J'ai entendu quelqu'un pleurer derrière. Je n'ai pas eu le courage d'aller voir qui. » Et le quatrième n'a rien laissé, sauf ses gants, posés à plat, comme deux mains.
+?flag:seuil_sac :: Ça fait cinq tas. Le tien est le plus lourd. Tu le regardes. C'est tout ce que tu as, et tu te rends compte que la moitié, ce sont des choses qu'on t'a données.
+Tu restes debout devant la lumière. Elle ne chauffe pas. Elle ne fait pas de bruit.
+Tu essaies de te souvenir de la première fois. Tu avais seize ans, ou pas tout à fait. Il pleuvait, ou non. Une voix avait dit qu'un candidat avait été trouvé, et tu n'avais eu le temps de rien. On t'avait pris{|e}. Tu n'étais pas entré{|e} quelque part.
+Là, il n'y a pas de voix. Personne ne te prend. Tu pourrais très bien faire demi-tour. Tu regardes derrière toi, pour vérifier, et c'est vrai, il y a un chemin.
+---
+?flag:compagnons_reunis :: Ils sont là. Ils font semblant de regarder ailleurs. Le boulanger a commencé à monter un four avec des briques rouges. « On ne sait pas combien de temps vous en avez », explique-t-il.
+?flag:compagnons_reunis & !statut:Nephis=ennemi :: Nephis s'approche. Elle te tend quelque chose. C'est le paquet de sel. « Tu avais raison », dit-elle. « Pour le sel, je ne sais pas. Mais tu avais raison. » Elle n'a jamais su dire au revoir.
+?flag:compagnons_reunis & rel:Sunny>=20 :: « Si tu meurs », dit Sunny, « je te préviens, je vais raconter n'importe quoi sur toi. » Il ne peut pas mentir. Il l'a dit en te regardant dans les yeux. Il a l'air d'avoir trouvé ça tout seul, et d'en être très malheureux.
+?flag:alliance_finale & !flag:compagnons_reunis & !statut:Nephis=ennemi :: Nephis est venue seule. Elle a traversé la Plaine sans s'arrêter. « Je tiens la chaîne », dit-elle. Ce n'était pas une question.
+?!flag:compagnons_reunis & !flag:alliance_finale :: Il n'y a personne à qui dire quelque chose. Tu le dis quand même, à voix basse. Le vent l'emporte vers la Plaine, vers les grandes mains ouvertes.
+?compte:meurtre>=8 :: Tu penses à ceux que tu as tués. Ils sont nombreux. Tu ne leur demandes pas pardon. Tu leur dis où tu vas. Ça te paraît être la moindre des choses.
+Un deuxième maillon craque.
+* audacieux | Entrer. Seul{|e}, comme les autres. -> c8_01 ; aff courage+3 ; flag seuil_seul
+* compatissant | Leur demander de tenir la chaîne. De ce côté-ci, personne n'a jamais essayé. -> c8_01 ; aff loyaute+3 ; si flag:compagnons_reunis / flag:alliance_finale ; flag compagnons_chaine
+* rusé | Faire venir les Souverains. Tous. Leur mettre la chaîne dans les mains. -> c8_01 ; aff ruse+1 ambition+1 loyaute+1 ; compte commande+1 ; si flag:souverains_ebranles / flag:allies_souverains / flag:concile_domine ; flag souverains_chaine
+* prudent | Attacher une corde à ta ceinture, et l'autre bout à quelque chose qui tient. -> c8_01 ; aff survie+3 ; flag seuil_corde
+
+# ---------------------------------------------------------------------
+# LE CHOIX
+# ---------------------------------------------------------------------
 
 === a8_choix
 @lieu porte_premiere
 @journal Le choix | Ce que tu feras de ce que tu es devenu{|e}.
-Tu reviens de l'autre côté de la Porte, Sacré{|e}, avec la chaîne vibrant dans ton âme. Le monde t'attend. Le monde entier, sans le savoir.
-?flag:compagnons_chaine :: Tes compagnons tiennent encore la chaîne, les mains en sang. Ils ont tenu pendant tout le temps où tu étais de l'autre côté. Nephis te regarde. « Alors ? »
-Tu sais ce que tu pourrais faire. Plusieurs choses. Une seule à la fois.
-* audacieux | Avec Nephis et Sunny, renverser les Souverains et refonder le monde autour de la chaîne. -> e8_etoile ; aff loyaute+2 courage+2 ; si rel:Nephis>=40 & rel:Sunny>=25 & !flag:trahi
-* compatissant | Régner sur ton Domaine en Souverain{|e} juste, et faire de la chaîne la responsabilité de tous. -> e8_juste ; aff compassion+2 loyaute+2 ; si flag:domaine_refuge / flag:pacte_ouvert / flag:allies_souverains / flag:citadelle_hopital
-* cruel | Prendre le contrôle de la chaîne, et donc de tous les Souverains. -> e8_empereur ; aff ambition+4 ; si flag:concile_domine / flag:domaine_empire / flag:trone_pris / aff:ambition>=30
-* prudent | Devenir le nouveau Gardien de la chaîne, seul{|e}, pour toujours. -> e8_gardien ; aff loyaute+3 ; si flag:comprend_chaine / flag:secret_porte / flag:rapport_chaine / flag:vision_audela / flag:etude_chaine
-* rusé | Briser la chaîne et le Sort avec elle, en affrontant l'Enchaîné toi-même. -> e8_briseur ; aff curiosite+4 courage+2 ; si flag:fin_veilleur & (flag:phrase_prononcee / flag:trone_brise) ; test aff:curiosite>=30 / flag:nature_divine sinon e8_mort_briseur
-* compatissant | Offrir ta puissance pour forger une paix entre tous les Domaines, et redevenir simplement toi. -> e8_paix ; aff compassion+4 ; si flag:cherche_paix
-* cruel | Accepter l'offre de l'Enchaîné. -> e8_chute ; aff cruaute+4 ambition+2 ; si flag:ecoute_enchaine / flag:sacrifie & aff:cruaute>=20
-* prudent | Tenir la chaîne le temps qu'il faut, puis rentrer chez toi et vivre. -> e8_survivant ; aff survie+3
+Tu reviens par où tu étais entré{|e}. Tu as laissé la porte entrouverte. Celle-ci, tu en as le droit.
+Il s'est passé une heure. C'est ce qu'on te dit. Tu ne discutes pas.
+?flag:compagnons_chaine :: Ils tiennent encore. Ils sont assis par terre, les pieds calés, la chaîne en travers des genoux. Ils n'ont plus de peau aux mains. En te voyant, aucun ne lâche. Ils n'ont pas compris qu'ils pouvaient. « Alors ? » demande quelqu'un, d'une voix cassée.
+?flag:compagnons_chaine & !statut:Nephis=ennemi :: Nephis est en tête. Elle compte encore, tout bas, les yeux fermés.
+?flag:souverains_chaine :: Neuf Souverains tiennent une chaîne. Il y a une armure, une vieille avec des moufles, un enfant de trois cents ans que l'on a mis au milieu. Ils sont en nage. Aucun n'avait travaillé de ses mains depuis des siècles. « On ne savait pas », dit Valor, « que ça se tenait par là. »
+?flag:seuil_corde :: La corde est toujours à ta ceinture. À l'autre bout, il y avait un rocher. Le rocher a labouré la terre sur cent mètres, et il s'est arrêté contre un des sacs.
+?flag:seuil_seul :: Il n'y a que les cinq tas. Tu reprends ton sac. Il te paraît plus léger. Puis tu t'aperçois que c'est toi qui l'es moins.
+Tu racontes. Tu racontes mal. Une porte de grange, un petit garçon, une paille cassée. Il a neuf ans. C'est lui, le Sort. C'est lui, la voix, les runes, les Cauchemars. Il cherchait quelqu'un. Il ne savait pas comment demander.
+Il y a un très long silence.
+?!statut:Nephis=ennemi & (flag:compagnons_reunis / flag:alliance_finale) :: « Neuf ans », répète Nephis. Elle en avait à peu près autant, elle aussi, quand on l'a oubliée quelque part.
+---
+La lumière tremble. Tu le sens, maintenant, jusque dans les dents : tu sens tout. La chaîne d'un bout à l'autre, chaque Porte, chaque dormeur. Et lui, là-bas, assis en tailleur, le dos contre le bois. Il tient encore un peu. Il a promis. Il chantonne.
+Et sous le bois, la Faim.
+[[Il n'y a pas d'urgence]], dit la voix. Elle est toute petite. Elle n'essaie plus d'impressionner personne. [[Enfin. Il y en a une. Mais prends ton temps.]]
+Tu es Sacré{|e}. Il n'y a rien au-dessus de toi. Personne ne te donnera l'épreuve, cette fois, personne ne te dira le rôle. On t'a appris à survivre, à frapper, à te taire. On ne t'a jamais demandé ce que tu voulais.
+Le monde entier attend, et il ne le sait pas. Quelque part, un gamin compte ses clients.
+Tu ne pourras faire qu'une chose.
+* compatissant | Quelqu'un doit prendre sa place. -> a8_voie_tenir ; aff loyaute+2 compassion+1
+* audacieux | Quelqu'un doit décider pour tous. -> a8_voie_regner ; aff ambition+3
+* compatissant | Pas quelqu'un. Tout le monde. -> a8_voie_ensemble ; aff loyaute+3
+* rusé | Plus de porte, plus de chaîne, plus de Sort. -> a8_voie_briser ; aff courage+2 curiosite+1
+* prudent | Tu as tout donné. Tu voudrais rentrer. -> a8_voie_partir ; aff survie+3
+* cruel | Il y a une voix, sous la porte. Elle t'a fait une offre. -> a8_voie_faim ; aff cruaute+2 ambition+1
+
+=== a8_voie_tenir
+@lieu ad_veilleur
+@journal La relève | Tu es retourné{|e} auprès de lui.
+Tu y retournes. Cette fois, tu connais le chemin.
+Il est là où tu l'avais laissé, le dos au bois, les genoux remontés. Il dessine dans le blanc avec son doigt. Il a dessiné un chien. Quand il te voit, il efface vite, comme s'il n'avait pas le droit.
+« Tu as oublié quelque chose ? » demande-t-il.
+« Non. »
+Tu t'assois à côté de lui. Tu mets ton dos contre la porte. C'est froid, c'est lourd, et ça ne s'arrêtera jamais. Tu le sais parfaitement. Il y a pire, comme endroit. Tu as dormi dans des fosses.
+« Tu n'es pas obligé{|e} », dit l'enfant. Il a l'air terrifié. Il a l'air terrifié que tu dises que non, en effet.
+---
+?flag:offre_gardee :: Contre ton omoplate, quelqu'un gratte. Trois offres, tu te souviens ? Tu te cales un peu mieux.
+?flag:rate_tasse :: Tu fouilles dans ton sac. Tu poses entre vous la tasse, celle du Concile, avec sa trace de doigt. Il la reconnaît. Il devient tout rouge.
+?flag:pain_quignon / flag:pain_raconte :: « Il reste du pain ? » demande-t-il, l'air de rien.
+Il y a plusieurs façons de tenir une porte. Tu y as réfléchi, en chemin. Tu peux la tenir en silence, comme un mur. Tu peux la tenir en parlant, comme lui. On peut être deux. On peut aussi se lever, et le prendre par la main, et voir ce qui se passe.
+L'enfant attend. Ses lèvres comptent quelque chose.
+* prudent | Prendre sa place. Seul{|e}. Le renvoyer jouer. -> e8_gardien ; aff loyaute+3
+* compatissant | Ne pas être seul{|e} : quelqu'un t'a suivi{|e} jusqu'ici, et refuse de repartir. -> e8_deux ; aff loyaute+3 ; si (rel:Nephis>=40 & !statut:Nephis=ennemi / rel:Sunny>=40 & !statut:Sunny=ennemi) & !flag:trahi
+* rusé | Prendre sa place, et sa voix avec. Il y a des enfants qui dorment, et personne ne leur parle. -> e8_voix ; aff curiosite+3 ; si aff:curiosite>=68 / flag:brouillon_garde / flag:nuit_micro / flag:reve_voix / flag:varga_lit
+* audacieux | L'appeler par son nom, et lui dire de rentrer à la maison. -> e8_encore ; aff compassion+3 ; si flag:nom_cadet / flag:porte_fermee & flag:coeur_parle / flag:chaise_couverture & flag:vision_audela / flag:pain_quignon & flag:gouffre_ecoute
+
+=== a8_voie_regner
+@lieu concile
+@journal La table des Souverains | Tu as convoqué le Concile, et tout le monde est venu.
+Tu convoques le Concile. Tu n'envoies pas de lettre. Tu dis « venez », tout haut, au milieu de la Plaine, et dans neuf palais, neuf personnes se lèvent et cherchent leur manteau.
+La salle est là, pendue à sa chaîne. Les treize sièges. On a remis une nappe. Au-dessous, le gouffre est vide. Il n'y a plus de main. Il y a quelqu'un, très loin, qui se repose un peu, et tu sais pour combien de temps.
+Ils sont debout. Aucun n'ose s'asseoir avant toi.
+?flag:gouffre_pousse :: Il y a un siège vide, avec, sur l'accoudoir, des marques d'ongles rongés. Personne ne le regarde. Tout le monde sait où il est.
+?flag:guerre_souverains :: Il y a trois mois, ils voulaient ta tête. Il y en a un qui a encore l'ordre de marche plié dans sa poche. Tu lui demandes de le lire tout haut. Il le lit. Il s'étrangle à la troisième ligne.
+« Vous savez ce qu'il y a derrière la porte », dis-tu. « Vous savez qui la tient. Vous savez ce que ça coûte. Alors on va parler de ce que ça va vous coûter, à vous. »
+---
+Tu n'as jamais eu autant de pouvoir. Personne n'en a jamais eu autant. Tu pourrais faire taire la mer. Tu pourrais faire entrer cette salle dans ta poche. Ils le savent, ils t'observent, et tu lis la même question sur neuf visages, celle qu'on posait à voix basse, dans ta rue, chaque fois qu'un nouveau chef arrivait avec ses hommes.
+Est-ce que ce sera pire ?
+Tu regardes les treize sièges. Tu te demandes lequel est le tien. Ou s'il en faut encore.
+* prudent | T'asseoir sur le treizième, celui qu'on n'a jamais expliqué. Et n'en plus bouger. -> e8_treizieme ; aff loyaute+2 curiosite+1
+* compatissant | Mettre la chaîne sur la table, au milieu, et une loi à côté. La même pour tous. -> e8_juste ; aff compassion+2 loyaute+2 ; si flag:domaine_refuge / flag:pacte_ouvert / flag:allies_souverains / flag:citadelle_hopital / flag:lettre_reponse
+* cruel | Prendre la chaîne en main. Celui qui la tient tient le monde. -> e8_empereur ; aff ambition+4 ; si flag:concile_domine / flag:domaine_empire / flag:pretendant_empire / aff:ambition>=44
+* audacieux | Laisser parler les mille rois que tu portes. Ils ont un avis. -> e8_heritier ; aff ambition+2 ; si flag:trone_pris
+
+=== a8_voie_ensemble
+@lieu porte_premiere
+@journal Du monde | Tu es allé{|e} frapper aux portes.
+Tu fais une chose que personne n'avait jamais faite. Tu demandes.
+Tu ne lèves pas d'armée. Tu vas à pied, tu frappes, on t'ouvre. Tu dis : « Il y a une porte à tenir. C'est lourd. C'est pour longtemps. Il faudrait du monde. » On te regarde. On regarde tes mains vides. On te demande si c'est payé.
+« Non », dis-tu.
+Il y a des gens qui referment. Tu t'y attendais. Tu ne t'attendais pas aux autres. Un homme, à qui tu as tué un frère, t'écoute jusqu'au bout sur le pas de sa porte. Il enfile ses bottes. « C'est pour la porte », précise-t-il. « Pas pour toi. »
+---
+Au bout d'un mois, il y a une file, devant la Première Porte. Elle traverse la Plaine. Les gens ont apporté des pliants. Ils se sont installés à l'ombre des dieux morts, et ils discutent.
+?flag:quai_rentrer / flag:quai_tour :: Et parmi eux, il y en a qui ont de la neige sur les épaules et des manteaux trop minces. On leur a fait de la place. Une mère a reconnu sa fille. On a détourné les yeux, tous, pendant une heure.
+?flag:depart_papier :: Quelqu'un a recopié ta page. Elle est clouée sur un piquet. « Prenez des tours. Deux heures, pas plus. »
+?flag:quai_verite & !flag:quai_rentrer & !flag:quai_tour :: La nuit, on entend chanter, de l'autre côté du blanc. Une petite voix de fille donne la mesure. Ceux du quai s'exercent.
+?flag:iseut_cachee / flag:iseut_prevenue / flag:iseut_encaisse / flag:iseut_protegee :: Iseut Varenne apprend à une rangée de notaires à tomber sans se faire mal.
+Ils te regardent. Ils ne savent pas très bien ce qu'ils attendent de toi, un discours peut-être. Tu n'en as pas. Il te reste seulement à décider comment on s'organise. C'est drôle. C'est ça, la fin du monde. Il faut faire un planning.
+* compatissant | Des tours de deux heures. Tout le monde. Toi comme les autres. -> e8_garde ; aff loyaute+4 ; si flag:compagnons_chaine / flag:souverains_chaine / flag:forge_poignees / flag:quai_vu / flag:depart_papier / flag:secret_cauchemar5
+* prudent | Commencer petit. Ceux que tu aimes, une table, et on verra. -> e8_tablee ; aff compassion+2 loyaute+1
+* audacieux | Avec Nephis et Sunny. Renverser ce qu'il reste à renverser, et refonder. -> e8_etoile ; aff loyaute+2 courage+2 ; si rel:Nephis>=40 & rel:Sunny>=25 & !flag:trahi & !statut:Nephis=ennemi & !statut:Sunny=ennemi
+* rusé | Que chaque Domaine donne un maillon, et sa parole. La paix, ou la porte. -> e8_paix ; aff compassion+3 ; si flag:cherche_paix
+
+=== a8_voie_briser
+@lieu ad_table
+@journal Plus rien à tenir | Tu as décidé que ça devait finir.
+Tu y as pensé toute ta vie. Toute ta vie, tu t'es endormi{|e} avec cette pensée-là, comme d'autres avec une prière : qu'un jour, quelqu'un arrête ça.
+Plus de runes. Plus de candidats. Plus de mères par terre à côté des lits.
+Tu es debout à la table des dieux. Tu as redressé la dernière chaise. Le blanc tremble. Tu as la chaîne dans une main. Elle est tiède. Tu sens, de l'autre côté du monde, tout ce qui pend au bout : le Royaume des Rêves, ses villes, ses Citadelles, des centaines de milliers de gens qui y vivent, et toutes les choses qui les mangent.
+« Si ça casse », demande l'enfant, « ça fait quoi ? »
+« Ça s'arrête. »
+Il réfléchit. « Tout ? »
+---
+Tu ne sais pas. C'est la vérité. Tu sais seulement qu'une chaîne a deux bouts, et que si l'on veut la lâcher, il faut savoir de quel côté on se tient.
+?flag:forge_eclat :: Tu as l'éclat d'os dans ta manche. Il coupe les serments. Il a commencé à chauffer.
+?flag:trone_brise :: Tu as déjà cassé un trône. Mille rois étaient assis dessus. Ça avait fait un bruit d'œuf.
+?flag:phrase_faim :: Tu repenses à son visage, dans la fente. La Faim, les bras ballants. Elle poussait parce qu'on retenait.
+?flag:macon_nom / flag:secret_cauchemar4 :: Tu penses à Émile, à sa truelle, à ses sourcils pleins de plâtre. « Une porte », disait-il, « c'est un mur qui n'a pas su choisir. »
+L'enfant a posé sa main sur la chaîne, à côté de la tienne. Il ne te retient pas. Il tient, par habitude.
+* cruel | Couper le Royaume des Rêves. Tout ce qui est dedans, avec. -> e8_sans_reves ; aff cruaute+2 courage+2
+* audacieux | Ouvrir la porte en grand, et lâcher. Les deux bouts à la fois. -> e8_briseur ; aff courage+3 curiosite+2 ; si flag:fin_veilleur & (flag:phrase_prononcee / flag:trone_brise / flag:table_verite) ; test flag:phrase_prononcee / aff:curiosite>=74 / flag:nature_divine & aff:curiosite>=60 sinon e8_mort_briseur
+* rusé | Ne rien casser. Aller chercher un maçon. -> e8_muree ; aff ruse+2 loyaute+1 ; si flag:macon_nom / flag:secret_cauchemar4
+
+=== a8_voie_partir
+@lieu porte_premiere
+@journal Rentrer | Tu as demandé à rentrer.
+« Je voudrais rentrer », dis-tu.
+C'est une toute petite phrase. Tu ne l'avais jamais prononcée. Tu l'as eue dans la gorge dans la neige, dans des cales, au fond d'une tour. Tu l'as toujours avalée, parce qu'il n'y avait personne à qui la dire, et qu'il fallait avancer.
+[[D'accord]], dit la voix.
+Tu attendais un reproche. Tu t'étais préparé{|e}.
+[[Tu m'as laissé dormir une heure, ou presque]], reprend-elle. [[Ça faisait longtemps. Je peux tenir encore. Pas toujours. Mais encore. Il y en aura d'autres qui viendront, maintenant qu'on sait que c'est ouvert.]] Un silence. [[Tu leur diras ? Que je ne suis pas méchant ?]]
+« Je leur dirai. »
+---
+Tu lui donnes ce que tu peux. Tu verses, dans la chaîne, la moitié de ce que tu es. Ça le soulage, tu le sens se redresser. Ça durera cinquante ans, cent peut-être. Ce n'est pas une solution. C'est ce qu'on fait pour quelqu'un de fatigué, quand on l'est aussi.
+Puis tu te retournes.
+?compte:meurtre>=8 :: Il y a une longue file de morts, sur le chemin du retour. Ils te laissent passer.
+Le chemin est là. Il descend. Pour la première fois, il n'y a rien au bout, ni rang, ni épreuve, ni sommet. Il y a quelques endroits où l'on t'attend, peut-être. Il y en a un où tu voudrais aller d'abord.
+* prudent | Chez toi. -> e8_survivant ; aff survie+3
+* compatissant | Au Domaine, voir une petite qui compte sur ses doigts. -> e8_chat ; aff compassion+3 ; si flag:pim_promesse
+* rusé | Chercher Sunny. Il voulait une maison, avec une porte. -> e8_ombre ; aff loyaute+3 ; si rel:Sunny>=25 & !statut:Sunny=ennemi & !flag:trahi
+* compatissant | Rejoindre Nephis. Elle gardait un vieux bonbon, pour « après ». -> e8_bonbon ; aff loyaute+3 ; si flag:promesse_bataille & !statut:Nephis=ennemi & !flag:trahi
+* rusé | Là où tu as vu la neige pour la première fois. Il y a un vieil homme, une chanson, un nom que tu leur dois. -> e8_royaumes ; aff curiosite+3 ; si flag:secret_cauchemar5 & (flag:secret_mine / flag:secret_col / flag:secret_nav / flag:secret_vau / flag:secret_clo)
+
+=== a8_voie_faim
+@lieu ad_veilleur
+@journal Sous la porte | Tu es allé{|e} t'accroupir devant la fente.
+L'enfant dort. Tu l'enjambes avec précaution.
+Tu t'accroupis devant la porte. Tu approches ton visage du sol. Il y a une fente, en bas, de la largeur d'un doigt. Il en sort un petit vent, qui ne sent rien.
+« Je savais que tu viendrais », dit ta voix.
+« Tu dis ça à tout le monde. »
+« Oui », admet la Faim. « Mais ils viennent. »
+?flag:ecoute_enchaine :: Elle a gardé ta place. Elle se rappelle exactement où vous en étiez.
+?flag:offre_gardee :: « La troisième, n'est-ce pas ? » demande-t-elle. « Tu as une tête à prendre la troisième. »
+?flag:faim_main :: « Tu n'avais pas retiré ta main », ajoute-t-elle. « J'y pense tout le temps. Je n'arrive pas à la manger. »
+Tu ne dis rien. Tu penses à ceux qui t'ont tout pris. Tu penses à un bol, à une vitre. Aux Souverains, à leurs treize sièges. À toute cette souffrance, bien rangée, dans onze millions de boîtes. On pourrait dire que c'est de la colère. Ce n'en est pas. C'est plus vieux.
+---
+« Il ne faut pas grand-chose », dit-elle. « Tu soulèves le loquet. Après, plus personne n'a faim, plus personne n'a froid. Personne ne meurt, puisqu'il n'y a personne. Je ne garde rien pour moi. Je ne sais pas garder. »
+Tu regardes le loquet. Il est usé. Une main d'enfant l'a poli pendant dix mille ans.
+Tu regardes l'enfant. Il dort la bouche ouverte. Il a une dent en moins.
+« Et toi », demandes-tu, « ça te ferait quoi ? »
+La Faim ne répond pas tout de suite.
+« Je ne sais pas », dit-elle. « On ne m'a jamais demandé. »
+* cruel | Soulever le loquet. -> e8_chute ; aff cruaute+4 ambition+2
+* compatissant | Passer ta main dessous, avec quelque chose à manger. -> e8_repas ; aff compassion+4 ; si flag:faim_main / flag:enchaine_vu / flag:phrase_faim / flag:pain_quignon / flag:faim_nourrie / flag:veilleur_miroir / flag:veilleur_parole
+* prudent | Boucher la fente avec ton manteau. Et t'asseoir devant. -> a8_voie_tenir ; aff survie+1 loyaute+2 ; flag faim_refus
 
 === e8_mort_briseur
-@lieu au_dela
+@lieu ad_veilleur
 @special mort
-Tu retournes de l'autre côté. Tu affrontes l'Enchaîné. Tu frappes la chaîne de l'intérieur, de toute ta puissance Sacrée.
-Elle cède. Mais c'est toi qui cèdes en premier. Ce qui reste de toi se disperse dans le blanc, et le Sort, avec ses dernières forces, retient la chaîne une seconde de plus, en murmurant ton nom.
-[[Le Sacré a péri. La chaîne tient encore. Pour combien de temps ?]]
+Tu ouvres la porte en grand. Tu lâches les deux bouts.
+C'était presque ça. Tu avais compris presque tout. Il manquait un mot, une toute petite chose, qu'il fallait dire avant. L'enfant te regarde, il attend. Il l'attend depuis si longtemps. Tu cherches dans ta tête, dans cette langue morte que tu as portée partout. Tu l'as sur le bout de la langue.
+« Ce n'est pas grave », dit-il.
+Et la Faim est entrée.
+---
+Tu es ce qu'il y a de plus grand au monde. Tu dures six secondes. À la septième, il s'est jeté sur la porte, avec ses pieds, avec ses dents, avec tout ce que tu lui avais rendu de forces, et il l'a refermée sur toi, parce qu'il n'y avait pas moyen de faire autrement, et il l'a su avant toi.
+[[Le Sacré a péri]], dit la voix. Elle ne dit plus rien pendant neuf jours.
+Puis, une nuit, une fille de seize ans s'endort, au bout du monde, la rune à la main. Quelqu'un se racle la gorge.
+[[Bienvenue dans ton Premier Cauchemar, candidat.]] Un temps. [[N'aie pas trop peur. Je t'expliquerai.]]

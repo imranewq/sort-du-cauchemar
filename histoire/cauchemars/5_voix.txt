@@ -364,13 +364,13 @@ Elle n'est plus une tache. Elle n'est plus une petite voix enrouée. Elle a la t
 [[...]]
 « C'est ouvert », dit-elle. Elle est émerveillée. « C'est enfin ouvert. »
 De l'autre côté du monde, dans un marché, dans une citadelle, dans une chambre d'enfant, il y a des gens qui lèvent la tête. Ils ne savent pas pourquoi. Ils ont froid, tout à coup.
-?flag:compagnons_chaine :: Dans ton dos, la chaîne se tend si fort qu'elle chante. Ils ont compris. Ils tirent. Tu entends Nephis, à travers tout ce blanc, dire un seul mot, le tien.
+?flag:compagnons_chaine :: Dans ton dos, la chaîne se tend si fort qu'elle chante. Ils ont compris. Ils tirent. Tu entends, à travers tout ce blanc, quelqu'un crier un seul mot, le tien.
 Il y a une porte. Il y a toi. Et il n'y a personne d'autre.
 ?blessure:nombre>=2 :: Tu as laissé des morceaux de toi partout. Tu penses, bizarrement, que ça fera moins à manger.
-* audacieux | Mettre ton dos contre la porte. Et pousser. -> c8_08_dos ; aff courage+3 loyaute+2 ; test aff:courage>=86 / aff:loyaute>=66 / aff:survie>=92 / flag:compagnons_chaine sinon c8_mort_porte ; flag veilleur_dos
+* audacieux | Mettre ton dos contre la porte. Et pousser. -> c8_08_dos ; aff courage+3 loyaute+2 ; test aff:courage>=90 / aff:loyaute>=72 / aff:survie>=94 / flag:compagnons_chaine sinon c8_mort_porte ; flag veilleur_dos
 * prudent | Prendre l'enfant par la main, avec {capa}, et tenir à deux. -> c8_08_dos ; aff survie+2 loyaute+1 ; si famille:garde / famille:force / famille:soin / famille:element / famille:mouvement ; flag veilleur_deux
 * rusé | Prononcer la phrase de la Flèche Écarlate. -> c8_08_phrase ; aff curiosite+3 ; si flag:fin_veilleur ; flag phrase_prononcee
-* rusé | Treize poignées. Un quart de tour. Appeler tous ceux qui sont sur le quai. -> c8_08_quai ; aff compassion+2 curiosite+2 ; si flag:forge_poignees / flag:quai_vu ; compte commande+1 ; test aff:compassion>=88 / aff:loyaute>=60 / aff:curiosite>=60 / famille:parole sinon c8_mort_porte ; flag veilleur_quai
+* rusé | Treize poignées. Un quart de tour. Appeler tous ceux qui sont sur le quai. -> c8_08_quai ; aff compassion+2 curiosite+2 ; si flag:forge_poignees / flag:quai_vu ; compte commande+1 ; test aff:compassion>=104 / aff:loyaute>=70 / aff:curiosite>=68 / famille:parole sinon c8_mort_porte ; flag veilleur_quai
 * cruel | « Assieds-toi », lui dire. « On va parler, toi et moi. » -> c8_08_parole ; aff ambition+3 ruse+1 ; test aff:ambition>=36 / flag:ecoute_enchaine / flag:trone_pris / flag:enchaine_vu sinon c8_mort_porte ; flag veilleur_parole
 * rusé | Tourner {capa} vers elle, et lui montrer ce qu'elle est. -> c8_08_parole ; aff curiosite+2 courage+1 ; si famille:esprit / famille:perception / famille:ombre / famille:parole / famille:mort ; flag veilleur_miroir
 

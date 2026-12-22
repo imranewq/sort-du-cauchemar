@@ -113,6 +113,7 @@ export const LIEUX = {
   tour_mendiant:  { nom: 'Le Niveau du Mendiant', monde: 'cauchemar4', groupe: 'tour', amb: 'brume', x: 120, y: 110 },
   tour_sommet:    { nom: 'Le Sommet des Mille Rois', monde: 'cauchemar4', groupe: 'tour', amb: 'neige', x: 220, y: 50 },
   // Acte VIII et Cinquième Cauchemar
+  archives_silence: { nom: 'Les Archives du Silence', monde: 'eveil', amb: 'interieur', x: 330, y: 215 },
   porte_premiere: { nom: 'La Première Porte', monde: 'audela', amb: 'temple', x: 120, y: 200 },
   au_dela:        { nom: "L'Autre Côté", monde: 'cauchemar5', groupe: 'voix', amb: 'neant', x: 220, y: 140 },
   ad_maillons:    { nom: 'Le Long de la Chaîne', monde: 'cauchemar5', groupe: 'voix', amb: 'neant', x: 160, y: 190 },

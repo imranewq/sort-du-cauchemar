@@ -1,104 +1,641 @@
 # =====================================================================
-# ÉPILOGUE — LES FINS
+# ÉPILOGUE : 22 FINS (version longue)
+# On y arrive par les six directions de a8_choix (acte8_audela.txt).
+#  tenir    : e8_gardien (toujours), e8_deux, e8_voix, e8_encore (secrète)
+#  régner   : e8_treizieme (toujours), e8_juste, e8_empereur, e8_heritier
+#  ensemble : e8_tablee (toujours), e8_garde, e8_etoile, e8_paix
+#  briser   : e8_sans_reves (toujours), e8_briseur (secrète),
+#             e8_muree (secrète)
+#  partir   : e8_survivant (toujours), e8_chat (secrète), e8_ombre,
+#             e8_bonbon, e8_royaumes (secrète)
+#  la Faim  : e8_chute (toujours), e8_repas
+# Chaque fin répond à la même question : qui tient la porte, maintenant ?
 # =====================================================================
 
-=== e8_etoile
+# ---------------------------------------------------------------------
+# TENIR
+# ---------------------------------------------------------------------
+
+=== e8_gardien
+@lieu ad_veilleur
+@acte epilogue
+@effets flag fin_gardien_chaine
+@special fin Le Gardien de la Chaîne
+@journal Le Gardien de la Chaîne | Tu as pris sa place, seul{|e}, et pour toujours.
+« Montre-moi », dis-tu.
+Il te montre. Il est très sérieux. Il y a une façon de placer les talons. Il y a un nœud dans le bois, à hauteur d'omoplate, qu'il faut éviter. Quand ça pousse fort, on expire. Quand ça parle, on compte. « Moi, je vais jusqu'à mille, et je recommence », dit-il. « On s'y fait. Non. On ne s'y fait pas. Mais on sait compter. »
+Il recule d'un pas. Il a encore les bras tendus, au cas où.
+Tu tiens.
+« Va », dis-tu.
+Il ne sait pas où. Il fait dix mètres, il se retourne. Vingt mètres. Il te fait un signe de la main. Au bout d'un moment, il court. Tu ne savais pas qu'un dieu pouvait courir comme ça, avec les genoux qui se cognent.
+---
+On t'oublie assez vite. C'est normal. Il y a une statue, sur une place, elle ne te ressemble pas. Les Portes se sont refermées l'une après l'autre, la même nuit. Des gens ont dansé. Le Sort s'est remis à parler, au début, un peu, d'une voix que personne ne connaissait. Puis il n'a plus eu besoin.
+Les Dormeurs ne s'endorment plus. Il naît des enfants qui ne savent pas ce que veut dire le mot « candidat ». Ils demandent, à table, et l'on change de sujet.
+?orig:peripherie :: Il y a un auvent, dans une rue où il pleut, avec un deuxième tabouret vide.
+?orig:ville :: Il y a une chaise, dans une cuisine de vingt-deux mètres carrés, qu'on ne tire jamais.
+?orig:orphelinat :: Il y a un lit, près d'une fenêtre. Tomas remonte la couverture, le soir.
+?orig:vassal :: Il y a un rang de poireaux que l'on ne mange pas. « C'est pour quand on aura du monde », dit ton père.
+Et toi, tu comptes.
+?flag:compagnons_chaine :: Une fois par an, la chaîne vibre. Trois petits coups. Puis deux. Puis, chaque année, un peu moins de mains.
+{defaut} s'est assis par terre à côté de toi. Il est tout ce qui te reste de la maison. Vous ne vous disputez plus.
+Un jour, très tard, bien après que le dernier qui savait ton nom a disparu, tu entends un pas dans le blanc. Un pas de sabots, ou de chaussures dépareillées. Quelqu'un s'arrête, essoufflé.
+« Pardon », dit une petite voix. « Il y a quelqu'un ? »
+Tu es à sept cent douze. Tu perds le compte.
+Tu souris. Tu as préparé une chaise.
+
+=== e8_deux
+@lieu ad_veilleur
+@acte epilogue
+@effets flag fin_deux
+@special fin Les Deux Veilleurs
+@journal Les Deux Veilleurs | Quelqu'un a refusé de te laisser seul{|e}.
+« Tu m'as suivi{|e} », dis-tu sans te retourner.
+« Non », répond une voix. « J'allais dans la même direction. »
+?rel:Nephis>=40 & !statut:Nephis=ennemi :: Nephis pose son épée. Elle la pose vraiment, par terre, comme on pose un sac après un voyage. Elle s'assoit à ta gauche, elle met son dos contre le bois. Elle a l'air de quelqu'un qui a cherché toute sa vie un mur contre lequel s'appuyer. « C'est droit », dit-elle, satisfaite.
+?rel:Sunny>=40 & !statut:Sunny=ennemi & !(rel:Nephis>=40 & !statut:Nephis=ennemi) :: Sunny s'assoit à ta droite, en râlant. « Je tiens à dire que c'est une idée stupide. Je tiens à dire que je suis contre. » Il cale son dos. « Bouge un peu. Tu prends toute la porte. » Son ombre, elle, s'est mise de l'autre côté. Elle pousse des deux mains.
+« C'est pour toujours », dis-tu.
+« Je sais ce que veut dire toujours. »
+« Tu ne voulais pas... »
+« Si », dit la voix. « Je voulais ça. Pas la porte. Le reste. »
+---
+L'enfant vous regarde l'un et l'autre. Il compte sur ses doigts. Un, deux. Ses lèvres tremblent.
+« Je ne savais pas qu'on avait le droit d'être deux », dit-il.
+Il part, à reculons, sans vous quitter des yeux. Il trébuche. Vous riez tous les deux en même temps.
+Alors vous tenez. Il y a des siècles difficiles. Il y en a de très beaux. Vous vous disputez trois cents ans sur une question de sel. Quand l'un s'endort, l'autre pousse un peu plus fort. La Faim parle, parfois, avec la voix de l'un, pour tromper l'autre. Ça n'a jamais marché. Vous vous connaissez trop.
+« Tu regrettes ? » demande-t-on un jour, d'un côté ou de l'autre.
+Il se passe environ dix ans.
+« Je réfléchis », dit-on.
+En bas, dans le monde, on raconte qu'il y a deux étoiles, au nord, qui ne se couchent pas. Elles sont très proches. Quand on les regarde longtemps, on jurerait qu'elles se poussent du coude.
+On apprend aux enfants à les trouver. On leur dit : si tu te perds, marche vers celles-là. On ne sait plus pourquoi. On sait seulement qu'elles n'ont jamais bougé.
+« Deux heures », dit une voix dans le blanc. « À toi de dormir. »
+Et tu dors. Tu dors, l'épaule contre une épaule, avec toute la nuit du monde dans le dos.
+
+=== e8_voix
+@lieu ad_maillons
+@acte epilogue
+@effets flag fin_voix
+@special fin La Nouvelle Voix
+@journal La Nouvelle Voix | Tu es devenu{|e} le Sort.
+Tu prends sa place. Et comme il se lève, en se frottant les reins, tu lui demandes encore une chose.
+« La voix », dis-tu. « Laisse-la-moi. »
+Il hésite. « Elle n'est pas drôle », prévient-il. « Il faut dire des choses horribles. »
+« On verra. »
+Il se penche à ton oreille, et il te la donne. Ça fait comme quand on a de l'eau dans la tête. Puis tu les entends. Tous. Ils sont neuf mille, cette nuit. Ils ont seize ans. Il y a une fille, dans un pays de montagnes, qui s'est endormie avec ses chaussures, au cas où il faudrait courir.
+Tu te racles la gorge.
+---
+Tu avais pensé tout arrêter. C'est la première chose que tu as essayée. Mais les Cauchemars sont là, et ils sont ce qui reste d'un monde, et les Portes seront encore fragiles pendant mille ans. Il faudra des gens solides. Tu le sais mieux que personne. Tu détestes le savoir.
+Alors, tu fais ce que tu peux. Tu relis les brouillons. Tu ouvres la première boîte.
+[[Bonsoir]], dis-tu. [[Tu rêves. C'est dangereux, et je suis avec toi. Il va faire froid. Garde tes chaussures, c'était une bonne idée.]]
+Il y a un silence stupéfait, à l'autre bout du monde.
+?flag:varga_lit :: Dans un sous-sol, une vieille femme qui lisait un règlement à voix haute s'arrête au milieu d'une phrase. Elle retire ses lunettes. Elle pleure un bon coup. Puis elle va se coucher, pour la première fois depuis longtemps.
+La fille aux chaussures meurt quand même. Au quatrième jour. Tu lui as parlé jusqu'au bout. Tu ouvres une boîte, tu écris son nom, tu cherches ce que tu as raté. Tu ne trouves pas. Il n'y avait rien à rater. C'est ça qui est insupportable. Tu comprends pourquoi il faisait la grosse voix.
+Le lendemain, il y en a huit mille. Tu te racles la gorge.
+Il en revient cinq sur dix, la première année. Puis six. Une nuit, il en revient neuf. Tu fais trembler toutes les vitres du monde en criant de joie, et les gens sortent dans la rue en chemise, terrifiés.
+Un garçon te pose une question, un soir, au milieu d'une tempête de neige. Il a un seau à la main.
+« Vous êtes qui ? » demande-t-il.
+Tu cherches. Tu avais un nom. Tu l'as rangé quelque part, dans une boîte.
+[[Quelqu'un qui est passé par là]], dis-tu. [[Attention à la troisième marche.]]
+
+=== e8_encore
+@lieu ?
+@si orig:peripherie :: lieu peripherie
+@si orig:ville :: lieu ville
+@si orig:orphelinat :: lieu orphelinat
+@acte epilogue
+@effets flag fin_encore
+@special fin Encore
+@journal Encore | Tu as ramené l'enfant à la maison.
+?flag:nom_cadet :: Tu l'appelles par son nom.
+?flag:nom_cadet :: Quatre lettres, un nom de petit frère. Il lève la tête si vite qu'il se cogne au bois. Personne ne l'a prononcé depuis qu'on l'a gratté sur un cahier. Il porte la main à sa bouche, comme pour le rattraper, et le garder.
+?!flag:nom_cadet :: « Comment tu t'appelles ? » demandes-tu. Il ouvre la bouche. Il ne sait plus. Il cherche, affolé, il se tape le front. « Ce n'est rien », dis-tu. « On va t'en trouver un. » Tu en essaies plusieurs. Au sixième, il sourit.
+« C'est fini », dis-tu. « On rentre. »
+« Et la porte ? »
+« Quelqu'un d'autre. »
+« Qui ? »
+Tu ne réponds pas. Tu as versé, dans le bois, tout ce qui te restait. Ton rang, ton Aspect, chaque Porte que tu as passée, chaque hiver. Tu l'as cloué là, comme une planche en travers. Tu ne savais pas que l'on pouvait. On ne peut qu'une fois. Ça tiendra, tu crois, un peu plus longtemps que le monde.
+Tu n'es plus Sacré{|e}. Tu n'es plus rien du tout. Tu as mal au dos. Il te vient une faim terrible, une bonne faim ordinaire.
+Tu prends sa main. Elle rapetisse dans la tienne. Quand vous sortez de la lumière blanche, il t'arrive à la ceinture.
+---
+C'est très compliqué, un enfant.
+Il a peur des chiens et n'a pas peur du feu. Il connaît le nom de onze millions de morts et ne sait pas lacer ses chaussures. Il demande la permission pour s'asseoir. La nuit, il se lève, et tu le trouves debout contre la porte de la chambre, le dos au bois, endormi. Tu le recouches. Tu le recouches pendant deux ans.
+?orig:peripherie :: Le gamin à l'auvent l'a embauché. Il sert les bouillons. Il ne sait pas faire payer les gens.
+?orig:ville :: Ta mère lui a donné ta chaise. « Tu manges ? » lui a-t-elle dit. C'était réglé.
+?orig:orphelinat :: Tomas l'a inscrit sans poser de questions. À la ligne « né le », il a mis une date au hasard. Il y a eu un gâteau. Il a fallu lui expliquer pourquoi.
+?orig:vassal :: Ton père lui apprend les poireaux. Il se tient droit. L'enfant aussi. De dos, on les confondrait.
+Il goûte le pain. Le premier matin, au coin de ta rue. Il a mis le nez dedans. Il est resté comme ça, sans bouger, le visage dans la mie, et le boulanger a cru qu'il était malade.
+Et puis un jour, il y a de la neige. Il est dehors, avec les autres. Il a perdu un gant. Il fait nuit, il fait froid, il est temps de rentrer. Tu ouvres la fenêtre. Tu l'appelles.
+Il se retourne. Il est tout rouge. Il a une dent neuve, à la place de l'autre.
+« Encore ? » crie-t-il. « Une heure ? »
+Tu regardes la neige. Tu regardes ce gamin qui a tenu le ciel.
+« Encore », dis-tu. « Tant que tu veux. »
+
+# ---------------------------------------------------------------------
+# RÉGNER
+# ---------------------------------------------------------------------
+
+=== e8_treizieme
 @lieu concile
 @acte epilogue
-@effets flag fin_etoile ; div Nephis, Sunny et toi avez renversé les Souverains et refondé le monde.
-@special fin L'Étoile et l'Ombre
-@journal L'Étoile et l'Ombre | Vous avez refondé le monde ensemble.
-Vous entrez ensemble dans le Concile. Nephis à ta droite, flamme blanche. Sunny à ta gauche, ombre vivante. Toi au milieu, Sacré{|e}, avec la chaîne dans l'âme.
-Les Souverains ne se battent pas. Ils comprennent avant même que vous ayez parlé. Le monde qu'ils tenaient par la peur n'existe plus.
-Les années qui suivent sont difficiles, bruyantes, imparfaites. Les Domaines s'ouvrent. Les Cauchemars restent, parce que la chaîne a besoin de gardiens, mais plus personne n'y est envoyé pour mourir. On y va en sachant pourquoi.
-?!statut:Cassie=mort :: Cassie devient la voix du nouveau Concile. Elle voit l'avenir. Pour la première fois, l'avenir lui sourit un peu.
-Un soir, sur un toit des Périphéries, Sunny te demande si tu regrettes quelque chose. Tu réfléchis longtemps. « Non », dis-tu. Il hoche la tête. Il sait que tu ne mens pas. Il a toujours su reconnaître les gens qui ne mentent pas.
+@effets flag fin_treizieme
+@special fin La Treizième Chaise
+@journal La Treizième Chaise | Tu t'es assis{|e} à la place dont personne ne parlait.
+Le treizième siège est plus haut que les autres. Tu ne l'avais jamais remarqué. Il est fait pour quelqu'un de petit. On l'avait copié, sans savoir, sur une autre table.
+Tu t'assois. Tes pieds ne touchent pas le sol.
+Un frisson fait le tour des Souverains. Tu sens la chaîne passer juste derrière ta nuque, et monter le long du dossier, et s'enrouler, doucement, autour de ton poignet. C'était donc ça. Celui qui s'assoit là tient le bout. Ils avaient toujours su qu'il ne fallait pas s'asseoir là. Ils avaient oublié pourquoi.
+« La séance est ouverte », dis-tu.
+---
+Tu ne gouvernes pas. Tu présides. C'est bien pire.
+Tu ne quittes plus la salle. Tu ne peux pas, la chaîne est courte. De là, tu tiens un peu du poids, assez pour que l'enfant dorme une heure sur deux. Et eux, tu les tiens aussi. Ils viennent tous les mois. Il y a un ordre du jour.
+« Point un », dis-tu. « La purge. » Il n'y a plus de purge. « Point deux. Vos Domaines. » Ils rendent des terres, en marmonnant. « Point trois. Qui a pris de ses nouvelles ? »
+On se regarde. On toussote.
+« Je lui ai fait une écharpe », dit la petite vieille des Lagunes.
+« C'est noté. »
+Ils vieillissent. Ils se remplacent. Ceux qui arrivent sont moins mauvais, ou bien tu t'es habitué{|e}. Ils te craignent, comme on craint une horloge. On ne te demande plus ton avis, on te demande si tu es encore là. Personne n'a jeté qui que ce soit dans le gouffre depuis si longtemps que l'on a installé une rambarde, puis des fleurs.
+Tu as le temps de regarder. En bas, dans le noir, une main se lève, parfois, et elle ne cherche plus rien. Elle salue.
+Tu n'es jamais redescendu{|e}. On t'a raconté que ta rue avait changé de nom. On t'a apporté une photo. Il y avait des arbres.
+Une nuit, un nouveau Suprême entre dans la salle, en sueur, l'arme au poing. Il a dix-neuf ans. Il a grimpé jusque-là pour tuer le tyran de la treizième chaise. On lui en avait dit beaucoup de mal.
+Tu le regardes. Il tremble. Tu lui montres un siège, et une assiette de biscuits.
+« Point quatre », dis-tu. « Les jeunes. Asseyez-vous. Qu'est-ce qui ne va pas ? »
+Il ne s'y attendait pas. Il garde son arme à la main pendant une heure entière. Puis il te le dit.
 
 === e8_juste
-@lieu citadelle_libre
+@lieu concile
 @acte epilogue
 @effets flag fin_juste
 @special fin Le Souverain Juste
-@journal Le Souverain Juste | Tu as régné avec justice.
-Tu rentres dans ton Domaine et tu fais ce que personne n'avait fait avant toi : tu expliques. À tout le monde. Ce qu'est le Sort, ce qu'est la chaîne, pourquoi les Cauchemars existent.
-La vérité change tout. Les Éveillés ne sont plus des armes. Ce sont des gardiens. Les Dormeurs ne sont plus des victimes. Ce sont des recrues. Ça ne rend pas les Cauchemars moins cruels. Ça leur donne un sens.
-Ton Domaine devient le cœur d'un nouveau monde. Pas un empire. Un refuge qui a grandi.
-Des années plus tard, un{|e} jeune Dormeur{|euse} des Périphéries arrive à ta porte, fiévreu{x|se}, terrifié{|e}. Tu lui dis ce que personne ne t'avait dit à son âge : « Tu n'es pas seul{|e}. » Et tu le penses.
+@journal Le Souverain Juste | Tu as fait une loi, et tu t'y es soumis{|e} le premier jour.
+Tu poses la chaîne sur la table. Elle prend toute la place. Les tasses tombent, et cette fois, personne ne les ramasse.
+« Voilà », dis-tu. « C'est lourd. Ça se partage. »
+La loi tient sur une page. Chaque Domaine doit un maillon. Chaque Domaine envoie des gens, à tour de rôle, et les Souverains en font partie. On ne tue plus ceux qui montent, on leur apprend à tenir. On ne vend plus les Dormeurs. On ne ferme plus une porte à quelqu'un qui a froid.
+« Et si nous refusons ? » demande Valor.
+« Alors je le tiendrai pour vous », dis-tu. « Et je vous regarderai, tous les jours, le faire à votre place. »
+Il y a des silences qui durent plus longtemps que des guerres. Song signe la première.
+---
+Ce n'est pas un conte. Ils trichent. La première année, trois Domaines envoient des prisonniers. Tu y vas toi-même, tu prends la place des prisonniers, et tu attends. Au bout de neuf jours, un Souverain arrive, à pied, furieux, honteux. Il s'assoit à côté de toi. Il pose les mains sur la chaîne. « On fait comment ? » grogne-t-il.
+Tu règnes quarante ans. Tu apprends que la justice, c'est surtout des papiers. Des puits, des écoles, des frontières déplacées de six mètres. Tu écoutes des gens se disputer un âne avec la même attention qu'un traité. Tu te trompes souvent. Il y a, dans ton bureau, une armoire où tu ranges tes erreurs, avec le nom de ceux qui les ont payées. Tu l'ouvres le premier de chaque mois.
+?flag:domaine_refuge :: Le tableau des tours de garde est toujours dans ta cour. On l'a mis sous verre. Ton nom y est, entre un cordonnier et une nourrice, de deux à quatre.
+?flag:citadelle_hopital :: L'hôpital a gardé ses rideaux dépareillés. On y soigne tout le monde. Il y a eu, une nuit, un lit de libre, et on a fait une fête.
+?flag:trahi :: Il y a des gens qui n'oublient pas. Ils ont raison. Une femme vient chaque année, elle reste debout devant toi, elle ne dit rien, et elle repart. Tu la reçois avant les ambassadeurs.
+Vers la fin, on veut t'élever une statue. Tu fais fondre le bronze, on en tire deux cents marmites.
+Un matin, tu te lèves pour ton tour de garde. Tu as mal partout. Un gamin t'arrête à l'entrée. Il a une liste, il la suit du doigt, il fronce les sourcils.
+« Vous êtes rayé{|e} », dit-il. « C'est écrit : a assez fait. » Il se penche. « C'est signé par tout le monde. »
+Tu regardes la page. Il y en a pour des heures, à lire tous les noms.
+Tu t'assois au soleil, et tu commences.
 
 === e8_empereur
 @lieu concile
 @acte epilogue
-@effets flag fin_empereur ; div Tu as pris le contrôle de la chaîne et soumis tous les Souverains.
+@effets flag fin_empereur
 @special fin L'Empereur des Rêves
-@journal L'Empereur des Rêves | Tu as soumis tous les Souverains.
-Tu prends la chaîne. Et avec elle, tout le reste. Ceux qui tiennent la chaîne tiennent le monde : sans toi, les Portes s'ouvrent partout. Les Souverains le comprennent. Ils s'agenouillent, un par un.
-Ton règne est long. Ordonné. Efficace. Les Portes ne s'ouvrent plus que là où tu le permets. Les Cauchemars ne forgent plus que les gardiens que tu choisis. Le monde est sûr, comme une prison est sûre.
-Tu es l'Empereur des Rêves. Personne ne te défie. Personne ne t'aime. Tu t'y habitues.
-Parfois, la nuit, tu entends l'Enchaîné rire, très loin, de l'autre côté de la chaîne. Il n'a pas besoin d'être libre, finalement. Il a juste besoin que quelqu'un lui ressemble de ce côté-ci.
+@journal L'Empereur des Rêves | Tu as pris la chaîne en main, et le monde avec.
+Tu ne discutes pas. Tu prends la chaîne à pleine main, au milieu de la table, et tu tires.
+Pas très fort. Juste assez. Neuf Domaines s'inclinent d'un degré. Neuf Souverains tombent à genoux, non par respect, mais parce que le sol s'est penché.
+« Bien », dis-tu. « Maintenant que tout le monde est installé. »
+Personne n'y avait pensé, ou personne n'avait osé. Celui qui tient la chaîne tient les Portes. Il en ouvre une où il veut. Il en ferme une quand on l'a bien demandé. Il n'a pas besoin d'armée.
+---
+C'est un bel empire. On ne peut pas dire le contraire. Il n'y a plus de guerre : avec qui ? On mange. Les routes sont droites. Les criminels sont peu nombreux, et ils le restent peu de temps. Des délégations viennent de partout, et il y a toujours, dans le discours, au même endroit, un petit silence, celui où l'on vérifie que tu souris.
+Tu avais eu froid, tu avais eu faim, on t'avait marché dessus. Plus personne ne te marche dessus. Plus personne ne marche, d'ailleurs, quand tu es dans la pièce.
+?flag:lettre_reponse :: Valor et Song ont demandé la permission de se marier. Tu l'as accordée. Ils t'ont remercié{|e} si longtemps que tu as fini par quitter la salle.
+?flag:guerre_souverains :: L'ordre de marche contre toi est encadré dans l'antichambre. On fait attendre les ambassadeurs devant.
+L'enfant, là-bas, tient toujours. Tu avais dit que tu t'en occuperais. C'est dans la pile. Tu lui envoies des choses : des couvertures, une garde d'honneur, un titre. Un jour, il te demande, par la voix, si tu pourrais venir. Pas pour la porte. Juste venir.
+[[C'est que je suis très occupé{|e}]], réponds-tu. Tu te sers de sa voix. Tu trouves qu'elle porte bien.
+[[Oui]], dit-il. [[Je comprends. On m'avait dit une heure, aussi.]]
+Tu restes éveillé{|e}, cette nuit-là. {defaut} est assis au pied de ton lit d'apparat, et vous vous regardez.
+Le lendemain, il y a une réception. Dans la foule, contre le mur, tu remarques quelqu'un. Seize ans, maigre, avec une rune à la main et un manteau trop mince. Ça ne baisse pas les yeux. Ça te regarde, toi, le trône, la chaîne, en prenant des mesures.
+Tu connais ce regard. Tu l'as eu devant une vitrine.
+Tes gardes ont déjà fait un pas. Tu lèves la main.
+Tu ne sais pas encore si c'est pour les arrêter.
 
-=== e8_gardien
+=== e8_heritier
+@lieu tour_sommet
+@acte epilogue
+@effets flag fin_heritier
+@special fin L'Héritier des Mille Rois
+@journal L'Héritier des Mille Rois | Tu as laissé parler ceux que tu portais.
+Tu avais pris le trône. Tu t'étais assis{|e} dessus une seconde, en haut de la Tour, et ils étaient entrés. Mille rois. Depuis, ils parlent bas, derrière tes yeux. Ils commentent.
+« Laissez-nous faire », disent-ils. « Nous savons régner. »
+Tu regardes les neuf visages autour de la table. Tu es si fatigué{|e} de décider. Tu ouvres la bouche, et tu les laisses sortir.
+Le premier demande la mer. Le deuxième demande la tête du premier. Le troisième pleure, il voudrait revoir un jardin. Il y en a mille. Ils se lèvent, l'un après l'autre, dans ta voix, ils réclament ce qu'ils n'ont pas eu, et les Souverains écoutent, blêmes, comme on écoute la lecture d'un testament où l'on figure.
+---
+Ça dure onze jours. Tu ne manges pas. À la fin, il en reste un.
+« Et toi ? » lui demandes-tu.
+« Moi, j'étais maçon », dit la voix. « On m'avait compté avec, par erreur. » Elle réfléchit. « Vous avez entendu ? Ils ont tous dit la même chose. »
+C'est vrai. Tu avais la réponse depuis le début. Mille rois, mille règnes, et pas un qui n'aurait échangé le tout contre une journée où personne ne l'aurait attendu nulle part.
+Alors tu règnes comme quelqu'un que mille morts regardent. Tu connais chaque erreur, elles ont toutes déjà été faites. Quand tu t'apprêtes à en commettre une, il y a toujours un vieux roi, quelque part, qui se racle la gorge. Tu abolis les couronnes en premier. On les fond. On en fait un seul maillon, très gros, très laid, que l'on met à la chaîne là où elle s'usait.
+Il tient bien. L'enfant dit que ça chatouille.
+Tu fais bâtir la Tour à l'envers. Un étage par an, on la démonte. Les pierres servent à faire des maisons. Au bout de cent ans, on arrive au rez-de-chaussée. Il y a une porte, une petite, que personne n'avait vue. Derrière, il y a une cour, du soleil, un vieux fil à plomb sur un clou.
+Les mille rois sortent. Tu les sens passer, un par un, avec la gêne des gens qui quittent une fête trop tard. L'un d'eux s'arrête.
+« C'était un beau règne », dit-il. « On n'a presque rien remarqué. »
+Il n'y a plus personne derrière tes yeux. C'est grand. C'est silencieux. Tu t'assois sur la dernière marche, et tu ne sais pas du tout quoi faire de ta journée.
+
+# ---------------------------------------------------------------------
+# ENSEMBLE
+# ---------------------------------------------------------------------
+
+=== e8_garde
 @lieu porte_premiere
 @acte epilogue
-@effets flag fin_gardien_chaine
-@special fin Le Gardien de la Chaîne
-@journal Le Gardien de la Chaîne | Tu tiens la chaîne, pour toujours.
-Tu prends la chaîne dans tes mains. Pas pour la contrôler : pour la tenir. Le Sort s'efface doucement, soulagé, comme un vieux veilleur qui passe enfin le relais.
-Les Portes cessent de s'ouvrir. Le monde respire. Personne ne sait pourquoi. Personne ne saura jamais.
-Toi, tu restes devant la Première Porte. Des années. Des siècles, peut-être. Tu ne vieillis plus. Tu ne dors plus. Tu tiens.
-?rel:Nephis>=30 :: Nephis vient te voir, parfois. Elle s'assoit à côté de toi, et vous ne dites rien. Elle n'en gaspille pas.
-?rel:Sunny>=30 :: Sunny aussi. Il arrive par ton ombre, sans prévenir, avec des nouvelles du monde. Il fait semblant de passer par hasard. Il passe toutes les semaines.
-Un jour, peut-être, quelqu'un viendra te relayer. En attendant, tu tiens. C'est ce que tu fais de mieux. Ça l'a toujours été.
+@effets flag fin_garde
+@special fin Le Tour de Garde
+@journal Le Tour de Garde | Tout le monde a tenu la porte. Chacun deux heures.
+Il y a treize poignées. On en ajoute. Un forgeron de Valor et une tisseuse de Song passent un hiver dessus, ils s'insultent dans deux langues, et au printemps, il y en a mille.
+Le premier tour est pour toi. C'est la moindre des choses. Tu as à ta gauche un notaire, à ta droite une fille de seize ans, qui claque des dents. Derrière, il y a Valor, entre deux lavandières. Tu cries : « À trois ! »
+Et l'enfant lâche.
+Il lâche doigt après doigt. Il a les yeux fermés. Il attend le bruit, l'horreur, la fin de tout. Il ouvre un œil.
+Mille personnes tiennent la porte. Le notaire est écarlate. Ça ne bouge pas d'un cheveu.
+« C'est tout ? » souffle la fille. « Il fallait juste ça ? »
+---
+Deux heures. Puis on siffle, et mille autres prennent la place.
+Au début, on compte les jours. Puis on arrête. Ça devient une chose que l'on fait, comme les moissons. On y va une fois par an, avec des sandwichs. Il y a une buvette. On a rencontré son mari là-bas. On s'est fâché avec son frère, on s'est retrouvés par hasard sur la même poignée, et comme on ne pouvait pas lâcher, il a bien fallu se parler.
+?flag:quai_tour / flag:quai_rentrer :: Ceux du quai ont le tour de nuit. Ils y tiennent. La petite fille aux chevaux a gardé la liste. On n'a jamais vu un retard.
+?flag:souverains_chaine :: Il y a une poignée où l'on lit encore, gravé : « Souverains ». On y met les nouveaux, pour leur apprendre.
+?!statut:Nephis=ennemi :: Nephis vient plus souvent qu'à son tour. Elle dit que c'est reposant, un ennemi qui ne se cache pas.
+?rel:Sunny>=20 & !statut:Sunny=ennemi :: Sunny vient à la place des autres, contre de l'argent, et on n'a jamais réussi à lui faire dire qu'il aimait ça. Il ne répond pas. Il ne peut pas.
+La Faim a essayé. Elle a parlé avec mille voix. Mais c'est difficile de convaincre quelqu'un qu'il est seul, quand son voisin lui demande de se pousser un peu.
+L'enfant a dormi un an. Puis il s'est levé, il est venu voir. Il a passé la première journée à marcher le long des rangs, à regarder les mains. À la fin, il a tiré la manche d'un vieil homme.
+« Je peux ? » a-t-il demandé.
+On lui a fait une place, entre un boulanger et une sentinelle. On lui a trouvé une caisse, pour qu'il soit à la bonne hauteur. Il a tenu deux heures. On a sifflé. Il n'a pas compris tout de suite.
+« C'est fini », lui as-tu dit. « Quelqu'un d'autre prend la suite. »
+Il a regardé ses mains vides. Il a regardé la porte, qui tenait.
+« Et maintenant ? »
+« Maintenant, on mange. »
 
-=== e8_briseur
-@lieu au_dela
+=== e8_tablee
+@lieu citadelle_libre
 @acte epilogue
-@effets rang divin ; flag fin_briseur ; flag nature_divine ; div Tu as brisé la chaîne et le Sort du Cauchemar.
-@special fin Celui qui a Brisé le Sort
-@journal Celui qui a Brisé le Sort | Tu as mis fin au Sort du Cauchemar.
-Tu retournes de l'autre côté. Tu affrontes l'Enchaîné, pas avec ta force, mais avec la phrase, et avec tout ce que tu as compris en chemin. Elle ne veut pas dire « je t'enchaîne ». Elle veut dire « je te libère ». Les dieux ne l'avaient jamais prononcée. Ils avaient trop peur.
-Tu la prononces. La chaîne se dissout. L'Enchaîné aussi. Il n'était qu'une faim qu'on avait trop longtemps empêchée de finir. Libéré, il s'éteint, comme une flamme qu'on cesse de protéger du vent.
-Et le Sort, sans rien à garder, s'éteint avec lui.
-[[Merci.]]
-C'est le dernier mot qu'il prononce.
-Dans le monde éveillé, cette nuit-là, des millions de Dormeurs se réveillent pour de bon. Plus de Cauchemars. Plus de Portes. Les Éveillés gardent leurs Aspects, mais plus personne n'en recevra de nouveaux.
-Toi, tu n'es plus Sacré{|e}. Tu es quelque chose qui n'a pas de nom, que le Sort aurait appelé Divin s'il était encore là pour le dire. Tu marches dans un monde qui ne sait pas encore qu'il est libre. Tu as tout le temps de le lui apprendre.
+@effets flag fin_tablee
+@special fin La Tablée
+@journal La Tablée | Tu as mis une table devant la fin du monde.
+Il y a une file, elle est longue, et une file, ça attend. Personne n'ose être le premier. Tu n'as pas de grande idée. Tu as une planche et deux tréteaux.
+Tu les installes devant la Première Porte. Tu mets une nappe, elle est trouée. Tu mets du pain. Et tu dis : ceux qui veulent bien tiennent la chaîne, ceux qui ne la tiennent pas mangent, et on échange.
+Le premier soir, vous êtes onze à vous asseoir. Les autres regardent.
+?!statut:Nephis=ennemi & rel:Nephis>=20 :: Nephis coupe le pain en parts exactement égales. Elle vérifie. Elle recommence.
+?rel:Sunny>=20 & !statut:Sunny=ennemi :: Sunny a pris la place contre le mur. Il a passé quinze ans à surveiller les portes. Au dessert, il s'aperçoit qu'il a tourné le dos à celle-ci.
+?!statut:Effie=mort & rel:Effie>=10 :: Effie a repris de tout. Elle a posé sa chaise sur la chaîne, avec elle dessus. « Voilà », dit-elle. « Je tiens. Passe-moi le gras. »
+?!statut:Kai=mort & rel:Kai>=10 :: Kai chante. Il chante enfin à pleine voix, il a demandé d'abord si ça ne dérangeait personne.
+?!statut:Cassie=mort :: Cassie met les couverts, à tâtons, sans jamais se tromper. Elle en met toujours un de plus. « C'est pour après », dit-elle.
+?statut:Cassie=mort :: Il y a un couvert pour Cassie. Personne ne l'a décidé. Il est là, tous les soirs.
+---
+C'est dérisoire, et vous le savez. Onze personnes et un ragoût. La chaîne tient quand même un peu mieux. L'enfant, de l'autre côté, sent qu'on tire avec lui. Il sent autre chose aussi, il ne sait pas ce que c'est. Il demande.
+[[C'est quoi, l'odeur ?]]
+« Du thym », dis-tu.
+Alors, on lui en garde. On pose une assiette devant la lumière blanche. Le matin, elle est vide, et rincée. Un matin, dedans, il y a un dessin.
+Le mois suivant, vous êtes trente. L'année d'après, il faut une deuxième planche. Il y a des gens que tu ne connais pas. Il y a une veuve avec des cicatrices, assise en face d'un homme qui en a de semblables. Ils se sont regardés tout un hiver avant de se demander le sel.
+Vous ne sauvez pas le monde. Vous l'empêchez de finir, un repas après l'autre, ce qui n'est pas si différent. Il y a des Portes qui s'ouvrent encore, il y a des Dormeurs qui ne reviennent pas. Ces soirs-là, on mange en silence, et on met leurs assiettes.
+Un jour, tu comptes les places, par habitude. Tu arrives au bout, tu t'arrêtes. Il y a quelqu'un sur la dernière chaise. Il est immense, il a rentré la tête dans les épaules pour ne pas gêner. Il a un bras passé derrière lui, dans la lumière, et il pousse encore, sans y penser. De l'autre main, il tient une fourchette.
+Il ne sait pas s'en servir. Il regarde comment font les autres.
+Personne ne dit rien. Quelqu'un lui passe le pain.
+
+=== e8_etoile
+@lieu fleche_ecarlate
+@acte epilogue
+@effets flag fin_etoile ; div L'Étoile, l'Ombre et toi avez refondé le monde. Dans le roman, tu n'existais pas.
+@special fin L'Étoile et l'Ombre
+@journal L'Étoile et l'Ombre | À trois, vous avez refait le monde.
+Ça commence par une dispute.
+« On les renverse tous », dit Nephis.
+« On les vole d'abord », dit Sunny.
+« On leur demande d'abord », dis-tu.
+Ils te regardent comme si tu avais proposé de chanter. Puis vous faites les trois, dans l'ordre inverse. Vous demandez. Sept refusent. Sunny vole. Il est très bon : un matin, sept Souverains se réveillent sans armée, sans trésor, sans une seule lettre de chantage, et avec un petit mot sur l'oreiller. Alors Nephis entre par la porte, sa flamme à la main, et elle leur dit, sans élever la voix, que c'est fini.
+Trois sont morts ce jour-là. Quatre se sont assis par terre. Elle est restée longtemps à regarder ses mains. « Je croyais que ça ferait quelque chose », a-t-elle dit. « Quand le dernier serait tombé. »
+Sunny lui a donné son mouchoir. Il était propre. C'était tellement inattendu qu'elle a ri.
+---
+Après, il faut refaire le monde. Personne ne prévient à quel point c'est ennuyeux.
+Vous êtes mal assortis. Elle voit loin, et elle ne voit pas les gens. Il voit les gens, et il s'attend au pire. Tu passes tes journées entre les deux, à traduire. Vous avez mis la chaîne au milieu, on la tient par roulement, vous comme les autres. Les Clans protestent, puis ils font la queue. On ouvre les archives, toutes, on accroche les pages dans les rues, et pendant un an, les gens lisent debout sous la pluie.
+Vous vous fâchez, une fois. Sérieusement. Elle a voulu brûler quelque chose qu'il ne fallait pas brûler. Vous ne vous êtes pas parlé pendant un an. Puis, un soir, chacun de son côté, vous êtes montés en haut de la Flèche Écarlate, à la date où cent Dormeurs dormaient en tas dans le sable. Vous étiez tous les trois en avance.
+« J'avais tort », dit Nephis.
+« Je sais », dit Sunny. Il ne peut pas dire autre chose. « Moi aussi, un peu. »
+?!statut:Cassie=mort :: Cassie était déjà là. Elle avait mis quatre assiettes.
+L'enfant joue en bas, dans les ruines, avec un chien qu'il a fini par oser toucher. Il est à vous trois. Il a la patience de l'une et les mauvaises manières de l'autre. Il ment très mal.
+Vous êtes assis au bord, les pieds dans le vide. Il y a une étoile blanche au-dessus de vous, une seule. Elle fait trois ombres. Il y en a une qui bouge toute seule, et qui te tape sur l'épaule.
+« C'est quoi, maintenant ? » demande Sunny. « Le plan ? »
+Tu cherches. Tu regardes Nephis. Elle a l'air de chercher aussi.
+« Je crois », dit-elle lentement, « que c'est ça. »
 
 === e8_paix
-@lieu concile
+@lieu plaine_dieux
 @acte epilogue
-@effets flag fin_paix ; div Tu as donné ta puissance pour forger une paix entre tous les Domaines.
+@effets flag fin_paix
 @special fin La Paix des Cendres
-@journal La Paix des Cendres | Tu as tout donné pour la paix.
-Tu fais quelque chose qu'aucun Souverain n'a jamais fait. Tu donnes ta puissance. Pas toute : assez pour forger, avec ton âme Sacrée, un pacte que personne ne peut briser. Un pacte entre tous les Domaines, scellé dans la chaîne elle-même.
-Plus de purges. Plus de guerres de Domaines. Les Souverains qui le violent sentent la chaîne se resserrer autour d'eux.
-Tu redescends au rang de Saint{|e}. Puis de Maître. Tu continues de perdre ta puissance, doucement, au fil des années, jusqu'à n'être plus qu'un{|e} Éveillé{|e} parmi d'autres, avec un Aspect ordinaire et un Défaut qui ne change pas.
-Tu vis dans les Périphéries. Tu cultives un petit jardin sous la pluie acide. Les enfants du quartier ne savent pas qui tu es. Tu ne le leur dis pas.
+@journal La Paix des Cendres | Tu as eu ta paix. Elle a coûté tout ce que tu étais.
+Tu as toujours le papier. Onze signatures, sous la cire. « Nous nous engageons à ne pas commencer. » Tu l'avais gardé pour faire rire quelqu'un.
+Tu le remets sur la table, au milieu de la Plaine des Dieux Morts. Tu as fait venir tout le monde. Valor à l'est, Song à l'ouest, les autres entre les deux, sur ce que l'on appelait « le terrain ».
+« Celui-là était honnête », dis-tu. « Il manquait la contrepartie. »
+Et tu poses, à côté, ta puissance Sacrée. Tu l'enlèves comme on enlève un manteau. C'est horrible à voir. Elle brille sur la table, entre les tasses. Neuf mains se tendent. Neuf mains s'arrêtent.
+« Un morceau pour chacun », dis-tu. « Il vous permettra de tenir la porte à tour de rôle. Il ne permet rien d'autre. Et il s'éteint, partout, le jour où l'un d'entre vous attaque l'un d'entre vous. »
+---
+Ils ont signé. Il fallait les voir. Chacun surveillait la main du voisin.
+Ce n'est pas une belle paix. Elle est tissée de peur et d'intérêts. On se déteste toujours, on se déteste à travers des douanes. Mais les cuisiniers de Valor et les bêtes de Song creusent les mêmes puits, parce qu'il y a une clause sur les puits. Les enfants du terrain sont allés chercher les épées dans la craie. Ils en ont fait des tuteurs à tomates.
+?flag:verite_publique :: On a retiré les photos des seuils. Pas toutes. Dans chaque rue, on en a gardé une, sous verre, et l'on dit bonjour en passant.
+?flag:lettre_reponse :: Valor et Song habitent une maison trop petite, au milieu. Ils ont trois siècles de choses désagréables à se dire. On les entend de loin.
+Toi, tu es redevenu{|e} quelqu'un. Tu as froid quand il fait froid. Il te faut une minute pour monter un escalier. {defaut}, qui n'a plus rien à retenir, est resté quand même. Il dort sur tes pieds.
+On ne te reconnaît pas toujours. Un jour, à un poste de douane, un soldat te fait vider ton sac. Il est jeune, il fait du zèle. Il sort un quignon, une paire de gants. Un papier, tout usé, plié en huit.
+« C'est quoi ? »
+« La paix », dis-tu.
+Il le déplie. Il lit, en bougeant les lèvres. Il ne trouve pas ça très bien écrit. Il le replie, et il te le rend.
+« Ça a l'air vieux », dit-il.
+Il a vingt ans. Il n'a jamais vu de guerre. Il te regarde avec ennui, et c'est le plus beau visage du monde.
 
-=== e8_chute
-@lieu au_dela
+# ---------------------------------------------------------------------
+# BRISER
+# ---------------------------------------------------------------------
+
+=== e8_sans_reves
+@lieu ad_table
 @acte epilogue
-@effets flag fin_chute ; div Tu as accepté l'offre de l'Enchaîné et tu es devenu{|e} une Créature du Cauchemar.
-@special fin La Chute
-@journal La Chute | Tu as accepté l'offre de l'Enchaîné.
-Tu retournes de l'autre côté, et tu tends la main à l'Enchaîné. Il la prend.
-Il ne te donne pas son pouvoir. Il te donne sa faim. Elle entre en toi par la main, par les yeux, par la bouche, et tu sens ton Aspect se tordre, ton âme se retourner comme un gant, ton nom se défaire lettre par lettre.
-[[Non.]]
-C'est le Sort. Il essaie de te retenir. Trop tard.
-Quand tu reviens dans le Royaume des Rêves, les créatures s'écartent devant toi. Les Éveillés qui te voient fuient en hurlant. Sur leur vue, des runes s'impriment, que tu ne peux plus lire toi-même.
-[[{nom}. Terreur Impie.]]
-Tu es la plus grande Créature du Cauchemar que le monde ait connue. Et tu as faim.
+@effets flag fin_sans_reves
+@special fin Le Monde sans Rêves
+@journal Le Monde sans Rêves | Tu as coupé la chaîne, et tout ce qui pendait au bout.
+Tu les préviens. Tu y tiens. Tu fais dire, dans chaque Citadelle, dans chaque trou du Royaume des Rêves : vous avez neuf jours.
+Il y a trois cent mille personnes, là-bas. Il y en a qui y sont nées. En neuf jours, on fait passer ce qu'on peut. On passe des enfants par-dessus des têtes. Il y a des bousculades. Il y a des gens qui s'assoient sur leur seuil, et qui refusent de partir. « Et on ira où ? » dit une vieille. « Je suis d'ici. »
+Au neuvième jour, il en reste quarante mille. Tu as le chiffre. Tu l'as demandé.
+L'enfant te regarde.
+« Et moi ? » dit-il.
+Tu avais espéré qu'il ne poserait pas la question.
+« Tu es de l'autre côté », dis-tu.
+« Ah oui », dit-il. Il hoche la tête. « Mais ce sera fini ? »
+« Ce sera fini. »
+« Alors ça va », dit l'enfant. Il se recale contre le bois. « Vas-y. Je tiens pendant que tu coupes. »
+---
+Ça ne fait presque pas de bruit.
+Dans le monde éveillé, on lève la tête. Il y a quelque chose de changé. On met un moment. Les runes s'éteignent, dans les paumes, comme des braises. Un Saint qui volait tombe dans un champ. Partout, des gens très puissants regardent leurs mains.
+Personne n'est plus jamais parti en dormant. Il n'y a plus de Portes, plus de Sort, plus de monstres. C'est ce que tu voulais. On t'a embrassé{|e} dans la rue. Des femmes t'ont apporté leur nouveau-né, pour que tu le touches.
+On s'est aperçu, au bout d'un mois, que l'on ne rêvait plus.
+Du tout. On ferme les yeux, il fait noir, on les rouvre. Les médecins ont dit que ce n'était pas grave. Les enfants dessinent des maisons. Très bien, très ressemblantes. Ils ne dessinent rien d'autre.
+?orig:peripherie :: Dans ta rue, on mange. On a refait les trottoirs. Le gamin aux gamelles a un vrai restaurant. Il ne raconte plus d'histoires aux clients. Il dit qu'il ne lui en vient pas.
+?!orig:peripherie :: Tu as une maison, une rue calme. Le soir, les voisins te saluent.
+Tu as sauvé tout le monde. Tu as fait le compte : des milliards, contre quarante mille, et un. N'importe qui aurait choisi pareil. On te l'a dit souvent. Tu l'as dit toi-même, à voix haute, dans une cuisine vide.
+La nuit, tu te réveilles vers deux heures dix. Tu vas à la fenêtre. Il n'y a rien dans le ciel, qu'un ciel.
+Tu tends l'oreille. Tu écoutes le silence, très attentivement, au cas où quelqu'un y tiendrait encore.
+
+=== e8_briseur
+@lieu ad_veilleur
+@acte epilogue
+@effets rang divin ; flag fin_briseur ; flag nature_divine
+@special fin Celui qui a Brisé le Sort
+@journal Celui qui a Brisé le Sort | Tu as dit : tu peux lâcher.
+Tu ouvres la porte en grand.
+L'enfant pousse un cri. Tu poses la main sur son épaule. Tu te penches, et tu dis la phrase, celle de la Flèche, dans la langue que ses frères et ses sœurs lui avaient apprise. C'est l'heure. Et tu ajoutes ce qu'ils n'avaient pas eu le courage d'ajouter.
+« Tu peux lâcher. »
+« Mais elle va... »
+« Je sais. Lâche quand même. »
+Il te regarde. Dix mille ans tiennent dans ce regard. Puis ses doigts s'ouvrent. Tu ouvres les tiens. La chaîne glisse, maillon après maillon, elle file vers le blanc avec un bruit d'eau. Personne ne tient plus rien.
+La Faim se tient sur le seuil.
+---
+Elle avait poussé pendant dix mille ans. Il n'y a plus rien à pousser. Elle fait un pas, et elle trébuche. Elle avait tout mangé, de son côté. Il ne restait qu'une porte, et quelqu'un derrière, et cette envie. C'est tout ce qui la faisait tenir debout. Elle avait une forme parce qu'on lui résistait.
+« Ce n'est pas... », dit-elle avec ta voix. « Je croyais que ce serait... »
+Elle avance encore. Elle est grande comme une montagne, comme une maison, comme quelqu'un. Elle arrive devant l'enfant. Elle a sa taille. Elle n'a plus de visage à personne.
+« J'ai faim », dit-elle, tout bas, comme on avoue.
+« Je sais », dit l'enfant. « Moi aussi. »
+Et comme il est bien élevé, il lui tend la main.
+Tu n'as pas tout vu. Il y a eu une lumière. Il n'y a plus eu de Faim. Il n'y a plus eu d'enfant non plus. Il y a eu, une seconde, quelqu'un d'autre, debout, très grand, très calme, qui avait l'air d'avoir bien dormi.
+[[Merci]], a dit le Sort.
+C'était son dernier mot. Il l'a dit dans toutes les têtes à la fois. Il y a des gens qui, sans savoir pourquoi, ont répondu : « De rien. »
+Les Cauchemars se sont ouverts comme des fenêtres. Tout ce qu'il avait gardé si soigneusement s'est envolé, les mines, les navires, un garçon qui jouait mal de la flûte. Ça n'a pas disparu. Ça a neigé. Une neige tiède, sur le monde entier, pendant trois jours. Les enfants en ont mangé.
+Les runes se sont effacées. Les Portes aussi. Les gens rêvent, la nuit, de choses bêtes, d'escaliers et d'examens.
+Toi, il t'en reste un peu. Tu ne sais pas comment on appelle ce que tu es. Il n'y a plus de Sort pour le dire. {defaut} t'a serré la main, et il est parti avec sa valise.
+Tu rentres à pied. Il neige. Il n'y a pas de voix. Il n'y a pas de rôle. Il n'y a pas d'épreuve.
+Il y a une longue route blanche, et personne ne t'a dit où elle allait.
+
+=== e8_muree
+@lieu ad_veilleur
+@acte epilogue
+@effets flag fin_muree
+@special fin La Porte Murée
+@journal La Porte Murée | Tu es allé{|e} chercher un maçon.
+Il est mort depuis des milliers d'années, c'est un détail. Tu es Sacré{|e}, et il est resté dans la Tour, avec son fil à plomb, parce que personne ne lui avait dit que le chantier était fini.
+« C'est pour quoi ? » demande Émile.
+« Une porte. »
+« Je connais les portes », dit-il. « Quelle épaisseur ? »
+Il vient. Il a mis une chemise propre. Il fait le tour, il tape sur le bois avec le manche de sa truelle, il siffle entre ses dents. L'enfant le regarde avec des yeux ronds. La Faim, derrière, s'est tue. Elle n'avait encore jamais eu affaire à un artisan.
+« Qui c'est qui a posé ça ? » demande Émile.
+« Des dieux », dit l'enfant.
+« Ça se voit. »
+---
+Il faut de la pierre. Tu en as. Tu fais démonter la Tour des Mille Rois. Tu fais démonter la salle du Concile, avec ses treize sièges. Chaque Souverain apporte son trône, et Émile les retourne pour voir ce qu'il y a dessous. « Celui-là, on peut en tirer quelque chose », dit-il. « Celui-là, c'est du plâtre. »
+Les gens viennent avec ce qu'ils ont. Une marche d'escalier. Une pierre de foyer. Une femme apporte la dalle de son fils. Émile la prend, il la pèse longuement dans ses mains, et il la met au milieu, bien au milieu, à hauteur des yeux.
+Quarante jours. L'enfant tient, pendant ce temps. On monte le mur autour de lui, rang après rang. Il se fait tout petit. Il commence à respirer bizarrement.
+« Vous allez me mettre dedans ? » demande-t-il.
+Émile s'arrête, la truelle en l'air. Il a l'air profondément choqué.
+« J'ai fait ça une fois », dit-il. « Bâtir autour de quelqu'un, et ne pas poser de questions. J'ai eu le temps de le regretter. » Il s'essuie les mains. Il s'accroupit. « Passe là-dessous, petit. Je t'ai laissé un trou. »
+L'enfant regarde le trou. Il est juste à sa taille.
+Il lâche. Il passe à quatre pattes. Derrière lui, le bois craque, la Faim se jette de tout son poids, et elle rencontre quarante jours de pierre, de trônes, de seuils et de tombes, montés d'aplomb.
+Ça ne bouge pas.
+Émile pose la dernière. Il gratte le joint. Il recule de trois pas, il ferme un œil.
+« Ça travaillera un peu l'hiver », dit-il. « C'est normal. »
+[[Tu as découvert un secret.]]
+On n'a plus jamais eu besoin de tenir. Il y a un mur, au bout du monde. On y va en promenade. Il est un peu de travers, sur la gauche. Tout le monde le remarque, et personne n'ose rien dire.
+En bas, dans le ciment, il y a deux empreintes. Une grosse main de maçon. Et une petite, à côté, avec les doigts bien écartés.
+
+# ---------------------------------------------------------------------
+# PARTIR
+# ---------------------------------------------------------------------
 
 === e8_survivant
 @lieu ?
+@si orig:peripherie :: lieu peripherie
+@si orig:ville :: lieu ville
+@si orig:orphelinat :: lieu orphelinat
 @acte epilogue
 @effets flag fin_survivant
 @special fin Le Dernier Survivant
 @journal Le Dernier Survivant | Tu as tenu, puis tu es rentré{|e} vivre.
-Tu tiens la chaîne. Une semaine. Un mois. Le temps qu'il faut pour que le Sort retrouve assez de forces pour tenir seul encore un peu. Ce n'est pas une solution. C'est un répit.
-Puis tu rentres chez toi.
-?orig:peripherie :: Dans les Périphéries, la pluie tombe toujours. Tu t'achètes un bol de bouillon sous un auvent qui ressemble beaucoup à celui de la vieille Nan.
-?orig:ville :: Dans les quartiers centraux, l'appartement fait toujours vingt-deux mètres carrés. Tu en achètes un plus grand pour tes parents. Ils le trouvent trop grand.
-?orig:orphelinat :: À l'Orphelinat n° 9, Tomas te sert un café imbuvable et te raconte les dernières bêtises des petits.
-?orig:vassal :: Tu achètes une maison au bord de la mer. Tu n'as jamais vu la mer, avant. Enfin, pas une vraie.
-Tu as été Dormeur{|euse}, Éveillé{|e}, Maître{|sse}, Saint{|e}, Suprême, Sacré{|e}. Tu as survécu à tout. Ce soir, tu t'endors sans peur, pour la première fois depuis une nuit d'hiver où une voix t'a dit qu'un candidat avait été trouvé.
-Le Sort ne vient pas te chercher. Il te laisse dormir. Tu l'as bien mérité.
+Tu es rentré{|e} par la route. Ça a pris l'automne.
+?orig:peripherie :: Dans les Périphéries, il pleut. L'auvent a été refait. Le gamin aux gamelles a dix-sept ans, et il ne porte pas de rune. Il te sert un bouillon sans te demander qui tu es. Il a posé son bol sur le tabouret de la vieille Nan. Tu hésites. « Allez-y », dit-il. « Elle a dit que ce serait vous. »
+?orig:ville :: L'appartement fait toujours vingt-deux mètres carrés. Tu en as acheté un plus grand pour tes parents. Ils l'ont trouvé trop grand. Ta mère y a mis des plantes, et ils sont revenus dans l'ancien. Le radiateur fait son bruit de casserole. Tu dors sur le canapé, les pieds dans le vide. Tu n'as jamais aussi bien dormi.
+?orig:orphelinat :: À l'Orphelinat n° 9, la plaque à ton nom est de travers. Tu la dévisses. Dessous, le mur est plus clair. Tomas te sert un café imbuvable. « Tu restes ? » demande-t-il. Tu regardes la file de morveux, les fenêtres qui ferment mal. « Vous avez un tournevis ? » dis-tu.
+?orig:vassal :: Tes parents t'attendaient. Ils ne se sont pas inclinés. Ta mère t'a mis un torchon dans les mains. Le mois suivant, vous êtes allés voir la mer. Une vraie. Ton père a retiré ses chaussures, il les a alignées sur le sable, et il est entré dans l'eau jusqu'aux genoux, bien droit, et il a dit : « Ah. »
+---
+Il faut réapprendre. Tu te réveilles debout, au milieu de la pièce, une arme à la main. Tu ne t'assois jamais dos à une porte. Dans les magasins, tu comptes les issues, puis tu t'aperçois que l'on te demande si tu veux un sac.
+Ce n'est pas réglé. Tu le sais. Quelque part, un petit garçon pousse, avec la moitié de tes forces dans les bras. Il en a pour cent ans. Tu l'as dit à qui voulait l'entendre : il y a une porte, il y a un chemin, et il n'est pas méchant. Il y en a qui prennent des notes. Une fille de douze ans t'a demandé, l'autre jour, si on pouvait y aller à plusieurs. Tu as failli tomber de ta chaise.
+?compte:meurtre>=8 :: Il y a des noms qui reviennent, le soir. Tu ne les chasses plus. Tu leur fais de la place.
+Tu es la personne la plus puissante du quartier. Ça sert à ouvrir des bocaux.
+Et une nuit d'hiver, tu te couches. Il neige. Tu as mangé, tu as chaud. Tu écoutes la maison. Tu te souviens d'une autre nuit, il y a longtemps. Tu avais seize ans, tu luttais contre le sommeil, tu savais qu'une voix viendrait, et que tu ne te réveillerais sans doute pas.
+Tes yeux se ferment.
+[[Bonne nuit]], dit quelqu'un, très loin, très doucement.
+« Bonne nuit », réponds-tu.
+Et tu dors.
+
+=== e8_chat
+@lieu citadelle_libre
+@acte epilogue
+@effets flag fin_chat
+@special fin Les Neuf Vies du Chat
+@journal Les Neuf Vies du Chat | Les chats reviennent toujours. Tu l'avais promis.
+Elle est assise sur le mur, les jambes dans le vide. Elle a grandi. Elle a les genoux écorchés, un couteau à la ceinture. Elle ne descend pas en te voyant. Elle plisse les yeux.
+« Combien ? » demande Pim.
+Tu ne comprends pas tout de suite. Puis tu poses ton sac. Tu réfléchis sérieusement, c'est une question sérieuse.
+« Il y a eu le Premier Cauchemar », dis-tu. « Ça fait une. La Cité Sombre, deux. »
+« La guerre », dit-elle.
+« La guerre. Le Troisième. La Tour. Le gouffre, ça compte ? »
+« Tu es tombé{|e} dedans ? »
+« Un peu. »
+« Ça compte. »
+Vous faites le calcul ensemble. La Nuit des Portes. L'autre côté. Tu lèves les doigts à mesure. Il y en a huit en l'air. Tu regardes celui qui reste. Il est un peu tordu.
+« Une », dit Pim.
+« Une », dis-tu.
+---
+Elle saute du mur. Elle se plante devant toi, les poings sur les hanches. Elle a exactement la tête de Corvin quand il refuse une livraison.
+« Alors celle-là, tu la gardes ici », dit-elle.
+Et c'est réglé. Personne ne te demande ton avis. Tu avais franchi cinq Portes, tu avais parlé avec le Sort, tu avais regardé la fin de tout dans les yeux. On te donne une chambre sous les toits, avec une lucarne, et un balai.
+?flag:assassin_allie :: Lars Vikander tient le pont. C'est un pont pour les chèvres. Il en est très fier.
+?flag:domaine_refuge :: Tu as ton nom sur le tableau, le jeudi.
+Tu vis. C'est long, une vie, quand on n'en a plus qu'une. Tu fais attention sur les échelles. Tu mets une écharpe. Il y a un chat dans la cour, un vrai, un borgne, qui te méprise. Le soir, tu racontes à Pim des histoires où tout le monde rentre. Elle sait que c'est faux. Elle corrige les détails.
+Corvin est mort dans son lit, ce qui l'aurait vexé. On l'a mis avec les quarante et un. Pim a gravé la ligne. Elle a recompté deux fois.
+C'est elle qui commande la porte sud, maintenant. Un matin, elle part, avec trente autres. Il y a une chaîne à tenir, à l'autre bout de la carte, et ils ont décidé de prendre des tours. Elle a son sac, elle a son couteau. Elle ne veut pas que tu fasses d'histoires.
+Tu descends quand même jusqu'au portail. Tu as un manteau sur ta chemise de nuit.
+« Combien ? » demandes-tu.
+Elle lève les deux mains, tous les doigts sauf un. Neuf. Elle sourit.
+« Je n'ai pas encore commencé », dit Pim.
+
+=== e8_ombre
+@lieu ?
+@acte epilogue
+@effets flag fin_ombre
+@special fin L'Ombre Libre
+@journal L'Ombre Libre | Tu as aidé Sunny à avoir une porte à lui.
+Tu mets six mois à le trouver. Il est très fort. Tu finis par t'asseoir au milieu d'un carrefour, à midi, et par dire tout haut : « J'ai trouvé une maison. »
+« Combien de pièces ? » demande ton ombre.
+Elle est en bas d'une côte, face à une mer grise. Le toit fuit. Il y a un pommier mort. Sunny en fait le tour trois fois. Il regarde les fenêtres, les angles, la ligne de fuite vers les rochers. Puis il s'arrête devant la porte. Une porte en bois, avec une clé.
+Il ne la touche pas.
+« Qui a le double ? » demande-t-il.
+« Personne. »
+« Toi ? »
+« Non. »
+Il ne peut pas mentir, et il a passé sa vie à surveiller ceux qui le peuvent. Il te regarde longtemps. Tu te laisses faire. Tu vois le moment où il te croit. Ça lui fait presque peur.
+---
+Il entre. Il ferme. Tu entends la clé tourner. Tu restes dehors, dans le vent, et tu te rends compte que tu souris comme un imbécile.
+Il a rouvert au bout de quatre jours. Il n'était pas rasé, il avait dormi. « J'avais envie de voir », dit-il, « si on pouvait ne pas ouvrir. »
+« Et ? »
+« On peut. » Il s'est poussé. « Tu veux du thé ? Il est mauvais. »
+Tu es resté{|e} dans le coin. Tu as retapé une cabane, à distance raisonnable. Vous réparez le toit. Il parle, un peu plus chaque année. Des choses d'avant. Un nom. Une petite sœur. Quelqu'un lui a donné des ordres, autrefois, auxquels il ne pouvait pas désobéir, et il ne raconte pas ça avec des blagues.
+?flag:secret_sunny :: Tu connais ce secret-là depuis longtemps. Tu ne le lui as jamais rappelé. Un soir, sans lever les yeux de sa tasse, il dit : « Je sais que tu sais. Je sais aussi depuis quand. » Et puis : « Merci. »
+De temps en temps, quelqu'un arrive par le chemin. Des gens importants, avec des dossiers. On aurait besoin de lui. On aurait besoin de vous deux. La chaîne, les Portes, l'état du monde.
+Il les écoute, sur le pas de la porte. Il hoche la tête. Il dit : « Non. » Et il referme.
+Puis, presque chaque fois, à la nuit tombée, tu vois une ombre se glisser sous le bois, et filer vers la route. Elle revient à l'aube, elle a l'air crevée. Le lendemain, on apprend qu'une Porte s'est fermée toute seule quelque part.
+« Tu avais dit non », fais-tu remarquer.
+« J'ai dit que je n'ouvrirais pas », répond Sunny. « Nuance. C'est moi qui sors. »
+Il a replanté le pommier. Il prétend que c'est pour se cacher derrière.
+
+=== e8_bonbon
+@lieu ?
+@acte epilogue
+@effets flag fin_bonbon
+@special fin Après
+@journal Après | Nephis avait gardé un bonbon, pour après.
+« Je le mangerai après », avait-elle dit. Elle n'avait pas dit après quoi. Tu crois qu'elle ne le savait pas. Il y avait toujours eu quelque chose.
+Tu la trouves dans la maison de son enfance. Il n'y a plus de toit. Il reste un bout de mur, avec des traits au crayon, à la hauteur d'une petite fille. Elle est assise dessous, son épée en travers des genoux. Elle a l'air d'attendre qu'on lui dise d'y aller.
+« C'est où ? » demande-t-elle en te voyant. « La prochaine. »
+« Il n'y en a pas. »
+« Alors les Souverains ? »
+« Ils ont peur de leur ombre. Ça va durer un moment. »
+« Alors quoi ? » dit Nephis.
+Tu t'assois à côté d'elle. Tu ne dis rien. Tu attends, et tu vois l'idée faire son chemin, très lentement, sur ce visage qui n'a jamais servi qu'à regarder devant.
+« Oh », dit-elle.
+---
+Elle fouille dans sa poche. Elle le sort. Il a presque vingt ans. Le papier est si vieux qu'il s'en va tout seul. Le bonbon a pris la forme du pli. Il est gris. C'est celui d'un vieil homme à deux manteaux, qui s'était accroupi pour être à sa hauteur, le lendemain.
+Elle le regarde comme elle a regardé des armées.
+« Et s'il n'est pas bon ? » demande-t-elle.
+« Il ne sera pas bon. »
+Elle hoche la tête. Elle le casse en deux, avec l'ongle, exactement au milieu. Elle t'en donne la moitié.
+C'est immonde. Ça a un goût de poche, de poussière, et tout au fond, très loin, de citron. Vous mâchez avec application, le regard fixé sur l'horizon. Tu l'entends avaler.
+Puis il y a un bruit. Tu tournes la tête. Elle a la main sur la bouche. Ses épaules tremblent. Tu crois d'abord qu'elle pleure, et c'est vrai, et elle rit aussi, et elle ne sait visiblement pas comment on fait les deux, elle s'y prend très mal.
+« C'est dégoûtant », hoquette Nephis.
+Sa flamme s'est allumée toute seule, au bout de ses doigts. Elle est petite, elle est jaune. Elle la regarde avec méfiance.
+« Ça ne brûle pas », dit-elle au bout d'un moment.
+Vous avez passé l'été à remettre le toit. Elle pose les tuiles comme on range une armure. Elle a appris à dormir le matin. Elle a planté des choses qui sont mortes, et elle en a replanté d'autres. Un jour, sur le mur, en dessous du dernier trait de crayon, tu l'as surprise à se mesurer.
+Il y a une chaîne, au bout du monde. Vous irez, à l'automne. Il y a un petit garçon à qui elle a deux mots à dire sur le sucre.
+Mais pas aujourd'hui.
+« On fait quoi, aujourd'hui ? » demande-t-elle tous les matins, avec le même sérieux.
+Et tous les matins, tu réponds : « Rien. »
+« D'accord », dit Nephis. Elle s'assoit dans l'herbe, le dos bien droit, et elle s'y applique.
+
+=== e8_royaumes
+@lieu ?
+@si cauchemar:mine :: lieu mine_cage
+@si cauchemar:vaudrenne :: lieu vau_ossuaire
+@si cauchemar:cloches :: lieu clo_cloitre
+@acte epilogue
+@effets flag fin_royaumes
+@special fin Les Royaumes Rendus
+@journal Les Royaumes Rendus | Tu es retourné{|e} dans ton Premier Cauchemar, et tu as laissé la porte ouverte.
+« Est-ce qu'on peut y retourner ? » as-tu demandé au Sort. « Dans le premier. »
+[[Pourquoi ?]] a dit la voix, étonnée. [[Personne ne veut jamais.]]
+« J'ai oublié de dire au revoir. »
+?cauchemar:col :: Il neige. Il neige toujours. Mais tu as un bon manteau, et tu en portes un autre sur le bras. Le vieil esclave est à son poste, sur le rempart, la barbe gelée. Il te regarde approcher. Il ne te reconnaît pas, tu n'es pas encore arrivé{|e}. Tu lui mets le manteau sur le dos. Tu descends dans la crypte, tu restes un moment devant la fresque, et tu dis au Seigneur Pâle le nom qu'il attendait.
+?cauchemar:nav :: Le pont est mouillé. La brume est toute noire. Delia regarde l'eau. Tu te mets à côté d'elle, au bastingage. « Je sais ce qu'il y a dessous », lui dis-tu. « Ce sont des gens. Ils ont froid. Il faut les appeler. » Elle serre la lisse à s'en blanchir les doigts. Puis elle crie un nom, dans le noir. Et le noir répond.
+?cauchemar:vaudrenne :: La charrette grince sous la pluie. Tu montes à côté du vieil Ancel. Tu prends la bride. « Poussez-vous », lui dis-tu. « Je connais la route. » Dans l'ossuaire, tu trouves la Grise, et tu lui dis ce que tu avais promis de lui dire. Elle avait un nom. Le saint aussi en avait un. Elle s'assoit par terre, d'un coup, comme quelqu'un à qui l'on ôte un sac.
+?cauchemar:cloches :: Il n'y a pas un bruit. Le vieux moine a déjà le doigt sur les lèvres. Tu le lui prends, très doucement, et tu l'abaisses. Il est terrifié. Alors tu chantes, tout haut, au milieu du cloître, le chant qui manquait. Dans la falaise, quelque chose d'immense retient son souffle. Puis Wulfran, l'Écoutant, se met à pleurer sans un son, et toutes les cloches sonnent.
+?cauchemar:mine :: Il fait noir. Tu entends la voix d'avant, puis le trou, là où tu devrais être. Tu chantes ta note. Une petite voix s'arrête, stupéfaite : elle allait la faire pour deux. Tu marches jusqu'à la source, celle qu'on avait murée, tu poses la main dans l'empreinte des Anciens, et le mur se couche comme un chien. De l'air entre. Il sent l'herbe.
+---
+Et tu ne rentres pas. Tu laisses la porte ouverte derrière toi.
+[[Qu'est-ce que tu fais ?]] demande le Sort. [[Ils vont sortir.]]
+« Oui. »
+[[Mais ce sont des souvenirs.]]
+« Demande-leur. »
+Il y a un long silence. Sur le seuil, quelqu'un s'est arrêté. Il a la main en visière. Il n'avait jamais vu le jour, celui-là, pas depuis dix mille ans. Il regarde la Plaine, le vent, une fourmi. Il se tourne vers les autres. Il leur fait signe.
+Tu fais tous les maillons. Ça prend le reste de ta vie. Un royaume après l'autre, tu entres, tu cherches celui qui tient depuis trop longtemps, et tu lui dis qu'il peut s'arrêter. Puis tu ouvres. Ils sortent avec leurs casseroles, leurs bêtes, leurs accents impossibles. Ils ont des dieux que personne ne connaît, et une recette de soupe.
+[[Tu as découvert un secret.]]
+On dit que le Royaume des Rêves n'a plus de monstres. C'est faux, il en reste. Mais il y a tellement de monde, maintenant, tellement de fenêtres allumées. Et chaque maillon vidé pèse un peu moins. L'enfant dit qu'il pourra bientôt tenir la porte avec un pied.
+Un soir, dans une auberge, un garçon te demande une chanson. Il joue de la flûte. Il joue très mal.
+Tu l'écoutes jusqu'au bout. Tu applaudis debout.
+
+# ---------------------------------------------------------------------
+# LA FAIM
+# ---------------------------------------------------------------------
+
+=== e8_chute
+@lieu ad_veilleur
+@acte epilogue
+@effets flag fin_chute
+@special fin La Chute
+@journal La Chute | Tu as soulevé le loquet.
+Il est tout petit, ce loquet. Il y a un coup de pouce à donner, vers le haut.
+Tu regardes l'enfant une dernière fois. Il dort la bouche ouverte. Tu te dis que c'est mieux. Tu te dis que tu lui rends service. Tu te dis beaucoup de choses, très vite, et tu remarques que c'est toi qui parles, et que la Faim, elle, se tait.
+Tu soulèves.
+Il ouvre les yeux. Il voit ta main. Il ne crie pas. Il a l'air de chercher ce qu'il a fait de mal.
+« Ce n'était pas encore l'heure », dit-il.
+C'est tout. Il n'y a pas de reproche. Elle l'a pris en premier, elle attendait depuis si longtemps.
+---
+Tu avais pensé que ce serait un incendie, un hurlement. C'est comme quand on éteint les lumières, dans une grande maison, pièce après pièce.
+Les étoiles, d'abord. Puis la Plaine, et les douze mains tendues. Puis les Domaines. Des gens lèvent la tête, dans une rue, sous la pluie. Il y a un gamin avec une louche. Il plisse les yeux. Il te reconnaît, tu crois. Il lève la main pour te dire bonjour.
+Elle ne t'avait pas menti. Il n'y a plus de froid. Plus personne n'a faim. Il n'y a plus de vitre, ni de quelqu'un derrière.
+Elle t'a gardé{|e} pour la fin, parce que tu avais été gentil{|le}.
+« Alors ? » demandes-tu. Il ne reste que vous deux, et le loquet, par terre.
+Elle est immense. Elle est tout. Elle se tourne d'un côté, puis de l'autre. Il n'y a rien à regarder. Elle pose les mains sur son ventre. Et tu vois, sur ta propre figure, une chose que tu connais très bien.
+« J'ai encore faim », dit la Faim.
+Elle a l'air si perdue. Tu voudrais lui répondre. Tu cherches quelque chose à lui donner, et tu trouves, au fond de ta mémoire, un bol, dans des mains froides. C'est tout ce qu'il reste du monde. Il est encore un peu chaud.
+Elle te regarde. Elle regarde le bol.
+Tu le lui tends. Tu as toujours su que tu finirais par le tendre.
+Il n'y a plus personne pour compter. Onze millions, douze milliards. Et un.
+
+=== e8_repas
+@lieu ad_veilleur
+@acte epilogue
+@effets flag fin_repas
+@special fin Le Repas
+@journal Le Repas | Tu as donné à manger à la Faim.
+?flag:faim_main :: « Tu n'arrives pas à la manger », répètes-tu. « Ma main. Pourquoi ? »
+?flag:faim_main :: « Tu ne l'avais pas retirée », dit la Faim. « Alors je l'ai. Je n'ai pas besoin de la prendre. »
+Tu réfléchis à ça un bon moment, accroupi{|e} dans le blanc.
+Tout le monde l'a repoussée. Tout ce qu'elle a jamais eu, elle l'a pris. On ne peut pas être rassasié de ce qu'on a volé. Tu le sais. Tu avais volé un pain, une fois, tu l'avais mangé en trois bouchées, en courant, et tu avais eu plus faim après.
+Tu ouvres ton sac. Il reste un quignon, dur comme une pierre. Un fond de sel. Tu le romps en deux. Tu passes la main sous la porte, jusqu'au coude, la paume ouverte.
+« Tiens », dis-tu.
+« C'est un piège ? » demande la Faim.
+« Non. C'est du pain. »
+---
+Il y a un silence interminable. Tu as le bras dans le néant. Tu ne sens plus tes doigts. L'enfant s'est réveillé, il s'est redressé sur un coude, blanc comme un linge.
+Puis quelque chose te frôle la paume. Tout doucement. C'est très petit. Ça prend le pain, et ça ne prend que le pain.
+Tu entends mâcher.
+Ça dure. Tu n'avais pas idée que l'on pouvait mettre si longtemps à manger un quignon. Tu l'entends chercher les miettes. Tu entends un drôle de bruit, un hoquet.
+« C'est à moi ? » demande-t-elle. « Vraiment ? »
+« Vraiment. »
+La porte ne pousse plus. Tu le sens dans la chaîne, dans le bois, dans tes dents. Pour la première fois, il n'y a rien, de l'autre côté, que quelqu'un d'assis.
+« Demain ? » dit la Faim.
+C'est là que tu comprends dans quoi tu viens de t'engager. Tu regardes l'enfant. Il te regarde. Il pose la main sur son ventre, lui aussi, l'air de dire qu'à la réflexion.
+« Demain », dis-tu.
+Tu as fait construire une cuisine. Il a fallu convaincre des gens. Il y a une fente, sous la porte, on l'a un peu agrandie, on a mis une petite étagère. Chaque jour, quelqu'un vient, avec une assiette. Il s'assoit. On ne pousse pas l'assiette avec un bâton, c'est la seule règle. On la tend.
+Elle a des goûts. Elle n'aime pas le navet. Elle a demandé, une fois, le nom de la personne qui avait fait la soupe, et le lendemain, elle l'a remerciée par son nom, avec une voix que personne ne connaissait. On s'est regardés. C'était la sienne.
+?flag:lettre_reponse :: Valor et Song ont pris le mardi. Il épluche, elle sale. Ils ont trois siècles de retard.
+Elle a rendu quelque chose, l'autre jour. C'était sur l'étagère, au matin, dans l'assiette propre. Un soleil. Un tout petit. Il y avait encore la marque de ses dents. Dessous, il y avait un mot, plein de fautes.
+« Je n'en avés plus besouin. »

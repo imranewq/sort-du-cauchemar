@@ -2,7 +2,7 @@
 
 À lire en premier à chaque nouvelle session. Voir ensuite `docs/AVANCEMENT.md` (où on en est), `docs/PLAN.md` (plan validé) et `docs/DSL.md` (langage des scènes).
 
-**Où on en est (22 décembre)** : code relu, étape 4 commencée, Actes V, VI et VII, Deuxièmes Cauchemars, Troisième (le Brasier) et Quatrième (la Tour) terminés en version longue. Lire d'abord `docs/AVANCEMENT.md`, section « Étape 4 ». Prochaine étape : Acte VIII, le Cinquième Cauchemar et l'Épilogue.
+**Où on en est (22 décembre)** : l'histoire principale est entièrement en version longue (Prologue, Actes I à VIII, Épilogue et ses 22 fins), avec 10 Cauchemars sur 15. Lire d'abord `docs/AVANCEMENT.md`, section « Étape 4 », et surtout « La vérité de l'histoire » (Acte VIII). Prochaine étape : les 5 Cauchemars manquants, en commençant par Le Bois des Lanternes Mortes (2e).
 
 ## Le projet
 

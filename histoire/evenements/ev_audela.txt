@@ -1,45 +1,193 @@
-# Réserve « audela » (Acte VIII)
+# Réserve « audela » (Acte VIII) : tirée après la voie choisie (3) et
+# avant la Première Porte (2). Personne ne sait encore que l'Enchaîné est
+# un enfant : le laisser deviner, sans le dire.
 
 === ev_audela_enfant
 @pool audela
 @lieu ?
-@journal L'enfant qui rêve | Une enfant rêve de la chaîne.
-Une petite fille du monde éveillé, à peine six ans, dessine la même chose tous les jours depuis trois mois : une chaîne, une porte, et quelqu'un qui tient la chaîne. Ses parents te l'amènent, terrifiés. Sur le dessin, la personne qui tient la chaîne a ton visage.
-* compatissant | Lui demander ce que fait la personne du dessin. -> @retour ; aff compassion+1 curiosite+1 ; flag vision_audela
-* prudent | Rassurer les parents, et garder le dessin. -> @retour ; aff loyaute+1 ; souvenir Dessin d’Enfant :: Un dessin d'enfant : une chaîne, une porte, et toi.
+@journal L'enfant qui dessine | Une petite fille dessine la même chose depuis trois mois.
+Les parents ont fait le voyage en train, avec la petite entre eux deux et un carton à dessin sur les genoux. Ils ne savent pas à qui montrer ça. Ils ont l'air de s'excuser.
+Il y a quatre-vingt-dix feuilles. C'est toujours la même : une grande porte, une chaîne, et un bonhomme contre la porte, les bras en croix. Au début, il avait un sourire. Vers la trentième, elle a cessé de dessiner la bouche.
+« Au début, on trouvait ça mignon », dit la mère.
+Sur la dernière, il y a un deuxième bonhomme. Il arrive par la gauche, tout petit. Elle a mis beaucoup de soin à ses chaussures. Tu regardes les tiennes.
+« C'est toi », dit la petite, au cas où tu n'aurais pas compris. « Tu es en retard. »
+* compatissant | Lui demander ce que fait l'autre, contre la porte. -> @retour ; aff compassion+1 curiosite+2 ; flag vision_audela
++ « Il compte », dit-elle. « Jusqu'à combien ? » Elle hausse les épaules : elle ne sait compter que jusqu'à vingt. Elle a repris un crayon. Elle a dessiné, à côté du bonhomme, une chaise. « Pour toi », a-t-elle précisé.
+* prudent | Rassurer les parents, et leur demander un dessin. -> @retour ; aff loyaute+2 ; souvenir Dessin d'Enfant :: Une porte, une chaîne, un bonhomme les bras en croix. Un autre arrive, par la gauche, avec tes chaussures.
++ « C'est de son âge », leur as-tu dit. Ils ont eu tellement envie de te croire. La petite a choisi elle-même la feuille. Au dos, elle avait écrit, avec des lettres à l'envers : « DÉPÊCHE ».
+* cruel | Lui dire que ce n'est qu'un cauchemar. -> @retour ; aff survie+1 cruaute+1 ; compte mensonge+1
++ « Je sais », répond-elle avec patience. « C'est le sien. » Elle a rangé ses crayons un par un dans la boîte. Elle n'a plus rien dessiné du tout. La mère t'a écrit pour te remercier, et tu as gardé la lettre sans l'ouvrir pendant une semaine.
 
 === ev_audela_sunny
 @pool audela
 @lieu ?
-@condpool rel:Sunny>=20
-@journal La confidence de Sunny | Sunny t'a dit la vérité sur lui.
-Sunny te rejoint une nuit, sans blague, sans sarcasme. « Tu sais pourquoi je ne mens jamais ? » demande-t-il. « Parce que je ne peux pas. Mon Défaut. Depuis le début. » Il te regarde. « Tu le savais. Tu as toujours su. Tu ne l'as jamais utilisé contre moi. »
-* compatissant | « Tu es mon ami. Ça ne se fait pas. » -> @retour ; aff loyaute+2 ; rel Sunny+25 allié "Il t'a confié son Défaut. Tu le savais depuis longtemps."
-* rusé | « Je préfère les amis qui ne peuvent pas me mentir. » -> @retour ; aff ruse+1 loyaute+1 ; rel Sunny+20 allié "Il a ri. Vraiment ri."
+@condpool rel:Sunny>=20 & !statut:Sunny=ennemi
+@journal La confidence de Sunny | Sunny t'a dit la vérité, et il ne peut pas faire autrement.
+Il te rejoint sur un toit, vers trois heures. Il s'assoit à deux mètres. Il n'a pas fait de blague en arrivant, et ça t'inquiète.
+« Tu sais pourquoi je ne mens jamais ? » demande Sunny.
+Le vent passe. En bas, une sirène.
+« Parce que je ne peux pas. C'est mon Défaut. Depuis le premier jour. On me pose une question, et si je ne réponds pas, ça me déchire la tête. Alors je fais le malin. Je parle beaucoup. Je réponds à côté. » Il lance un gravier dans le vide. « Tu imagines, là où j'ai grandi. Un gosse des rues qui ne peut pas mentir. »
+Tu ne dis rien.
+« Tu le savais », dit-il.
+Ce n'est pas une question. Il ne pose pas de question. Il te laisse la place d'en poser une, n'importe laquelle, et il serre un peu les mâchoires.
+* compatissant | Ne rien demander. Jamais. -> @retour ; aff loyaute+3 ; flag secret_sunny ; rel Sunny+25 allié "Il t'a donné son Défaut, et tu n'as pas posé de question."
++ Vous avez regardé la ville jusqu'au matin. Tu as parlé du temps. Uniquement par affirmations. Au bout d'une heure, il s'en est rendu compte, et il s'est mis à rire, sans bruit, la tête dans les genoux. « C'est la conversation la plus reposante de ma vie », a-t-il dit.
+* rusé | « Je préfère les amis qui ne peuvent pas me mentir. » -> @retour ; aff ruse+1 loyaute+1 ; flag secret_sunny ; rel Sunny+15 allié "Tu as pris son Défaut pour une qualité. Il n'avait jamais vu ça comme ça."
++ « C'est une façon de voir », a-t-il admis. Son ombre a eu l'air plus convaincue que lui. Il est resté encore un peu. En partant, il a dit : « Moi, je préfère les amis qui savent se taire. Tu fais des progrès. »
+* cruel | Poser une question. Une seule. Celle qui te travaille. -> @retour ; aff curiosite+2 cruaute+2 ; compte cruaute+1 ; flag secret_sunny ; rel Sunny-30 rival "Il t'avait donné son Défaut. Tu t'en es servi dans la minute."
++ Il a répondu. Il n'avait pas le choix. La réponse était pire que ce que tu imaginais, et elle ne te concernait même pas. Il s'est levé. « Voilà », a dit Sunny. « Comme ça, c'est fait. » Tu n'as vu, sur le toit, que ton ombre à toi.
 
 === ev_audela_nephis
 @pool audela
 @lieu ?
-@condpool !statut:Nephis=ennemi
-@journal La flamme de Nephis | Nephis t'a montré ce qu'elle cache.
-Nephis te montre sa main. Une flamme blanche y danse, mais elle ne regarde pas la flamme : elle te regarde toi. « Chaque fois que je guéris quelqu'un, ça me brûle », dit-elle. « Chaque fois. Je ne l'ai jamais dit à personne. »
-* compatissant | Lui prendre la main, malgré la flamme. -> @retour ; aff compassion+2 loyaute+1 ; rel Nephis+20 allié "Tu as pris sa main brûlante."
-* audacieux | Lui dire que c'est pour ça qu'elle est la plus forte. -> @retour ; aff courage+1 ; rel Nephis+15 allié
+@condpool !statut:Nephis=ennemi & rel:Nephis>=10
+@journal La flamme de Nephis | Elle t'a montré ce que coûte sa lumière.
+Nephis soigne des gens dans un gymnase. Il y a des matelas jusqu'au fond. Elle passe de l'un à l'autre, elle pose la main, une flamme blanche court sur les plaies, et ça se referme. Elle a le visage tout à fait calme. Elle en est au soixantième.
+Tu remarques ses pieds. Ils sont crispés dans ses bottes, si fort que le cuir plisse.
+« Ça te fait mal », dis-tu.
+« Oui. »
+« Depuis quand ? »
+« Depuis toujours », dit Nephis. « Ma flamme brûle. Quand je soigne, c'est moi qu'elle brûle. Entièrement. Chaque fois. » Elle a dit ça comme on donne l'heure. Elle regarde la rangée suivante. « Je ne l'ai jamais dit. On m'aurait demandé d'arrêter. Ou alors on ne me l'aurait pas demandé. »
+Il reste cent quarante matelas.
+* compatissant | Lui tenir l'autre main, jusqu'au dernier. -> @retour ; aff compassion+3 loyaute+1 ; flag secret_nephis ; rel Nephis+20 allié "Tu lui as tenu la main pendant deux cents matelas."
++ Tu as senti ce que c'était. Une petite partie. Tu n'as pas crié, parce qu'elle ne criait pas. Vers la fin, elle a serré, une fois, très fort, comme quelqu'un qui rate une marche. « Merci », a-t-elle dit au deux centième. Tu ne pouvais plus parler.
+* audacieux | L'arrêter à cent. L'emmener dehors, de force s'il le faut. -> @retour ; aff courage+2 loyaute+1 ; flag secret_nephis ; rel Nephis+5 "Tu l'as sortie de là de force. Elle ne sait pas encore si elle t'en veut."
++ Elle s'est débattue. Puis elle s'est assise sur le trottoir, et elle a dormi onze heures, droite, contre ton épaule. Il en est mort trois, dans le gymnase, pendant ce temps. Elle a demandé le chiffre en se réveillant. Tu le lui as donné.
+* rusé | Aller chercher tout ce que la ville compte de médecins, d'aiguilles et de fil. -> @retour ; aff ruse+2 compassion+1 ; compte commande+1 ; rel Nephis+15 allié "Tu lui as rappelé qu'il existait des médecins."
++ Ils étaient neuf, en pyjama. Ils n'osaient pas, avec elle dans la pièce. Tu leur as mis le fil dans les mains. Nephis les a regardés recoudre un petit vieux, avec une fascination de spectatrice. « Ça marche aussi », a-t-elle dit. « C'est lent. » Elle a eu l'air infiniment soulagée.
 
-=== ev_audela_porte
+=== ev_audela_ecole
 @pool audela
 @lieu ?
-@journal La Porte de l'école | Une Porte s'est ouverte dans une école.
-Une Porte s'ouvre dans une école du monde éveillé, en pleine journée. Tu es le seul Suprême à des centaines de kilomètres.
-* audacieux | Y aller seul{|e}, immédiatement. -> @retour ; aff courage+2 compassion+1 ; flag exploit_sommet
-* rusé | Étudier la Porte en la refermant : elle t'apprendra quelque chose sur la chaîne. -> @retour ; aff curiosite+2 ; flag etude_chaine
-* compatissant | Évacuer les enfants d'abord, la Porte ensuite. -> @retour ; aff compassion+3
+@combat
+@journal La Porte de l'école | Elle s'est ouverte dans la cour, à l'heure de la récréation.
+Une école. Il est dix heures vingt. La Porte s'est ouverte au-dessus de la marelle.
+Tu arrives en même temps que la chose. C'est haut, c'est maigre, ça a des mains comme des râteaux, et ça avance en ratissant. Elle ramasse les cartables. Elle les secoue, pour voir s'il y a quelque chose dedans.
+[[...]]
+L'instituteur a mis les trois classes contre le mur du préau. Il a une règle en fer à la main. Il a une soixantaine d'années, et il a mouillé son pantalon, et il ne bouge pas d'un pouce.
+« On fait comme pour l'incendie », répète-t-il aux petits. « On se tient par la main, et on ne se retourne pas. »
+Un garçon se retourne.
+?blessure:nombre>=1 :: Tu saignes sur la marelle. Une petite te montre la case où c'est écrit « Ciel ».
+* audacieux | La prendre aux poignets, et la clouer dans le bitume. -> @retour ; aff courage+3 ; compte meurtre+1 ; compte affront+1 ; test aff:courage>=76 / aff:survie>=86 sinon ev_audela_ecole_blesse ; flag exploit_sommet
++ Elle ratissait encore, le visage dans le goudron, quand tu l'as finie. Le garçon qui s'était retourné avait tout vu. Il t'a regardé{|e} comme il avait regardé la chose. L'instituteur lui a mis la main sur les yeux, un peu tard, et il t'a dit merci sans te regarder non plus.
+* prudent | Mettre {capa} entre le préau et elle, et refermer la Porte. -> @retour ; aff survie+2 loyaute+1 ; si famille:garde / famille:ombre / famille:element / famille:force / famille:mouvement ; flag etude_chaine
++ Vingt minutes, comme prévu. Vingt minutes de râteaux sur {capa}, à trente centimètres de leur nez. L'instituteur leur a fait réciter les tables. Ils en étaient à celle de neuf quand la déchirure s'est cousue. Tu as senti, sous tes doigts, quelqu'un d'autre qui tirait sur le fil.
+* compatissant | Avec {capa}, comprendre ce qu'elle cherche dans les cartables. -> @retour ; aff compassion+3 ; si famille:esprit / famille:perception / famille:parole / famille:soin / famille:mort ; compte epargne+1 ; flag vision_audela
++ Un goûter. Elle avait perdu quelqu'un, il y a très longtemps, qui emportait un goûter. Tu lui as montré la Porte. Un des petits s'est détaché du rang avant que tu aies pu le retenir, et il lui a donné une pomme. Elle l'a prise entre deux griffes, avec une précaution de dentellière. Elle est repartie en la tenant devant elle.
+* cruel | La laisser à son ratissage. Fermer la Porte d'abord, il en viendra d'autres. -> @retour ; aff survie+2 cruaute+2 ; compte cruaute+1 ; flag etude_chaine ; bloque dtag:humains / dtag:fuite :: {defaut} : le garçon s'est retourné, il te regarde, toi, et tu ne peux plus regarder ailleurs.
++ Tu l'as fermée. C'était la bonne décision, il y en avait onze autres derrière. Quand tu t'es retourné{|e}, l'instituteur était assis contre le mur, sa règle tordue en travers des genoux. Il avait tenu. Il avait tenu presque tout le monde. « On se tient par la main », disait-il encore.
+
+=== ev_audela_ecole_blesse
+@lieu ?
+@effets blessure ratisse Visage ratissé :: Quatre lignes, de la tempe au menton. Les enfants les comptent, quand ils croient que tu ne les vois pas.
+@journal Le râteau | Elle t'a pris{|e} pour un cartable.
+Tu tiens un poignet. Tu tiens l'autre. Elle en a un troisième.
+Il te passe sur la figure, sans méchanceté, de haut en bas, comme on ouvre un sac. Tu sens quatre lignes de froid, puis quatre lignes de feu. Elle se penche. Elle regarde ce qu'il y a dedans. Elle a l'air intéressée.
+Tu ne vois plus d'un œil. Tu entends la règle en fer. L'instituteur s'est mis à taper sur la jambe de la chose, à deux mains, en pleurant de peur, et il lui crie qu'elle est punie, qu'elle ira au coin.
+Elle s'arrête. Elle recule d'un pas. Il y a, quelque part au fond d'elle, un très vieux souvenir de coin.
+Il te faut cette seconde-là. Tu l'as.
+* prudent | Refermer la Porte sur elle, pendant qu'elle hésite. -> @retour ; aff survie+2 ; flag etude_chaine
++ Elle est repassée par où elle était venue, poussée par un petit homme et une règle. Tu as cousu derrière elle en jurant. L'infirmière scolaire t'a mis quatre pansements avec des animaux. Il n'y avait que ça.
+* compatissant | Serrer la main de l'instituteur. Lui demander son nom. -> @retour ; aff compassion+2 loyaute+1
++ « Monsieur Béraud », a-t-il dit, par réflexe, comme aux inspecteurs. Puis il a regardé sa règle, et ses jambes ont cédé. Les petits se sont assis autour de lui. Tu as raconté ça, plus tard, à des Saints et à des Suprêmes. Tu leur as dit : voilà, c'est ça, tenir.
 
 === ev_audela_souverain
 @pool audela
 @lieu ?
-@journal Le Souverain qui a peur | Un Souverain t'a demandé de l'aide.
-Un Souverain, un de ceux qui t'auraient fait assassiner il y a un an, vient te voir seul, sans escorte. Les Portes s'ouvrent dans son Domaine. Il ne sait pas les arrêter. Il te supplie.
-* compatissant | L'aider, sans conditions. -> @retour ; aff compassion+2 ; flag allies_souverains
-* cruel | L'aider, contre son Domaine. -> @retour ; aff ambition+3 ; flag domaine_empire
-* rusé | L'aider, contre tout ce qu'il sait sur les purges. -> @retour ; aff ruse+2 ; flag cherche_preuves
+@journal Le Souverain qui a peur | L'un d'eux est venu te voir, seul, la nuit.
+On gratte à ta porte. C'est un Souverain. Il a mis un manteau de domestique, qui lui va très mal. Il dirige onze villes et un désert. L'an dernier, il a voté ta mort, avec une correction sur l'orthographe de ton nom.
+« Je peux m'asseoir ? » demande-t-il.
+Il y a trois Portes dans son palais. Une dans la chambre de sa fille. Il ne sait pas les fermer. Il n'a jamais appris. Il a régné quatre-vingts ans, il a tué ceux qui savaient, et maintenant il est là, avec ses mains sur ses genoux, comme quelqu'un qui attend chez le dentiste.
+« Je n'ai pas de quoi vous convaincre », dit-il. « J'ai cherché, tout le trajet. »
+* compatissant | Prendre ton manteau. « Quel âge a-t-elle ? » -> @retour ; aff compassion+3 ; compte epargne+1 ; flag allies_souverains ; flag souverain_fille
++ Elle a six ans, elle s'est cachée dans un coffre à jouets, elle n'a pas pleuré parce qu'une fille de Souverain ne pleure pas. Quand tu as ouvert le coffre, elle a pleuré. Il est resté dans l'embrasure. « Je ne savais pas que c'était permis », a-t-il dit. Tu ne sais pas de quoi il parlait.
+* cruel | L'aider, contre ses onze villes. -> @retour ; aff ambition+3 cruaute+1 ; flag domaine_empire ; div Tu as fait payer onze villes à un père, pour fermer la Porte dans la chambre de sa fille.
++ Il a signé tout de suite. Il n'a même pas lu. Il regardait la porte, il disait : « Oui, oui, vite. » Tu as fermé les trois. La petite te regardait depuis un coffre à jouets. En partant, tu as vu les onze villes, de nuit, avec leurs lumières. Elles étaient très belles. Tu avais un goût de papier dans la bouche.
+* rusé | L'aider, contre la liste. Tous les noms de ceux qu'ils ont fait tuer. -> @retour ; aff ruse+2 curiosite+1 ; flag cherche_preuves ; flag souverain_liste
++ Il la savait par cœur. C'est ça que tu n'as pas oublié. Il te les a récités dans la voiture, dans l'ordre, avec les dates, en fixant la route. Il y en avait cent quarante et un. « On croit qu'on ne les retient pas », a-t-il dit. Puis vous êtes arrivés, et il a couru.
+* prudent | Le renvoyer. Tu as tes propres Portes. -> @retour ; aff survie+2 ; compte recul+1 ; flag souverain_renvoye
++ Il s'est levé tout de suite. « Bien sûr », a-t-il dit. « À votre place. » Il a eu du mal avec le bouton du manteau. Tu as écouté ses pas dans l'escalier. Il était descendu tout doucement, comme pour ne réveiller personne.
+
+=== ev_audela_iseut
+@pool audela
+@lieu ?
+@condpool !flag:iseut_tuee
+@journal L'école de tomber | Une école où l'on apprend à tenir, pas à frapper.
+C'est un ancien entrepôt de meubles. Il y a des matelas par terre, et sur les matelas, une cinquantaine d'enfants qui tombent.
+« Encore ! » crie la fille qui dirige. « Tomber, c'est la moitié. L'autre moitié, c'est tomber sur quelqu'un qui ne vous laisse pas par terre. »
+Elle a dix-neuf ans. Elle s'appelle Iseut Varenne. On avait écrit son nom sur un papier, l'année dernière, parmi ceux à qui l'on ne laisserait pas le temps de devenir quelqu'un.
+?flag:iseut_mord :: Elle regarde ta gorge. Elle rougit jusqu'aux oreilles. « Ça a bien cicatrisé », dit-elle. Tu siffles un peu en répondant que oui.
+Elle leur montre un exercice. Un cercle, trente gosses, les bras croisés, chacun la main dans celle du voisin d'après. On met un gros au milieu. Il se jette de toutes ses forces contre le cercle.
+Le cercle plie. Il ne lâche pas. Personne ne tient très fort. C'est juste qu'ils sont trente.
+Tu restes là, ton chapeau à la main. Tu as l'impression d'avoir vu quelque chose de très important, et tu ne sais pas encore quoi.
+* compatissant | Entrer dans le cercle. -> @retour ; aff compassion+2 loyaute+2 ; flag cercle_dedans ; rel Iseut+15 allié "Tu es entré{|e} dans le cercle. Tu as failli le casser. Il a tenu."
++ Une petite main à gauche, une moite à droite. On t'a dit de ne pas forcer. C'est ça qui est difficile. Tu es Suprême, tu as tout tenu tout seul, toujours, et là, il fallait ne porter que ta part. Tu as mis une heure à y arriver. « Voilà », a dit Iseut. « C'est lourd, hein ? De ne pas en faire trop. »
+* audacieux | Te mettre au milieu, et pousser pour de bon. -> @retour ; aff courage+2 ; compte affront+1 ; flag cercle_pousse ; rel Iseut+5 "Tu as poussé pour de bon. Elle n'a pas demandé que tu te retiennes."
++ Tu as poussé. Un peu. Beaucoup. Le cercle a reculé jusqu'au mur, puis jusqu'à la rue, avec des cris de mouettes. Il ne s'est pas ouvert. Vous avez fini tous par terre, au milieu des voitures. Il y avait un bras cassé, et le propriétaire du bras était absolument ravi.
+* rusé | Lui demander où elle a appris ça. -> @retour ; aff curiosite+3 ; flag cercle_origine ; flag comprend_chaine
++ « Je l'ai rêvé », dit-elle. « Quand j'étais Dormeuse. Il n'y avait pas de monstre, dans le mien. Il y avait une porte, et j'étais toute seule, et elle s'ouvrait. J'ai réessayé onze fois. » Elle hausse les épaules. « Je n'ai pas réussi. Je suis revenue quand même. Je me suis dit que l'énoncé était mal posé. »
+
+=== ev_audela_derniere
+@pool audela
+@lieu ?
+@journal Une journée | Il ne s'est rien passé.
+Ce jour-là, il ne se passe rien.
+On n'y croit pas, d'abord. On regarde le ciel. À midi, quelqu'un met une table dehors. À deux heures, il y a une corde à linge entre deux barricades, et des draps dessus. Un homme repeint un volet. La maison n'a plus de toit, il repeint le volet, en vert, il se recule, il revient faire les coins.
+Tu marches sans but. Tu n'avais pas marché sans but depuis si longtemps que tu ne sais plus où regarder. Une fille te vend une glace. Tu la manges. Il y a des amandes dedans.
+On joue au ballon contre une tourelle antiaérienne. Une vieille dame gronde un Saint, parce qu'il a posé ses pieds sur un banc. Il s'excuse.
+Tu penses : c'est donc ça. C'est ça qu'on tient.
+* prudent | T'asseoir sur le banc, à côté de la vieille dame. -> @retour ; aff loyaute+2 survie+1 ; flag journee_banc
++ Elle t'a parlé de son genou, de son gendre, du prix des poires. Elle ne savait pas qui tu étais. À un moment, elle t'a remis ton col en place, sans s'interrompre. Le soir est tombé. Tu avais tout écouté, et tu aurais pu passer un examen sur les poires.
+* compatissant | Aider l'homme à finir son volet. -> @retour ; aff compassion+3 ; flag journee_volet
++ « Une couche de plus », a-t-il décidé. Vous n'avez pas parlé du toit. Il t'a offert le pinceau. « Pour le prochain », a-t-il dit. Tu as traversé le reste de l'histoire avec un pinceau vert dans ta sacoche, et tu ne l'as jamais regretté.
+* cruel | Rentrer, et dormir. Ça ne durera pas. -> @retour ; aff survie+3 ; guerit tout
++ Tu as dormi quatorze heures. C'était raisonnable. On t'a raconté, après, qu'on avait dansé sur la place jusqu'à minuit, que quelqu'un avait sorti un accordéon, que l'on t'avait cherché{|e}. Le lendemain, ça a recommencé. Il n'y a pas eu d'autre journée comme celle-là.
+
+=== ev_audela_masque
+@pool audela
+@lieu ?
+@combat
+@journal Le dernier masque | Quelqu'un n'avait pas reçu le contre-ordre.
+Il est dans ta chambre. Il est assis au bord du lit, très poli, ses gants sur les genoux. Le masque est lisse, argenté, sans bouche. Il en reste donc un.
+« Je suis désolé pour l'heure », dit-il.
+Il a un papier. Il te le montre. C'est ton nom, c'est ta description, et tout en bas, une signature en retard de trois mois. On l'a envoyé te tuer dans un autre monde, un monde où il y avait encore un Concile, des ordres du jour, et un avenir où tu aurais gêné quelqu'un.
+« On ne m'a pas dit d'arrêter », explique-t-il. « J'ai demandé. Personne ne répond plus. » Sa voix est jeune. « Je ne sais pas faire autre chose. »
+La lame est déjà sortie. Il a l'air de ne pas savoir par quel bout la reprendre.
+* rusé | Prendre le papier, et écrire en travers : « Annulé ». Signer. -> @retour ; aff ruse+2 ; compte mensonge+1 ; test aff:ruse>=54 / aff:ambition>=34 / famille:parole sinon ev_audela_masque_blesse ; flag masque_annule
++ Il lit. Il relit. « Vous avez l'autorité ? » demande-t-il. « Oui », dis-tu, avec toute la mauvaise foi du monde. Il s'affaisse. Il plie le papier, il le range, il enlève ses gants. Il a des taches de rousseur sur les mains. « Alors je fais quoi, demain ? » dit-il.
+* audacieux | Lui prendre la lame. Par la lame. -> @retour ; aff courage+3 ; compte affront+1 ; test aff:courage>=78 / aff:survie>=88 / famille:force sinon ev_audela_masque_blesse ; flag masque_lame
++ Tu as serré. Il a tiré, par habitude, une fois. Il y avait ton sang entre vous, sur l'argent. « Lâche », as-tu dit. C'était la voix que tu prends pour les chiens et pour les enfants. Il a lâché. Il avait dix-sept ans. Il a demandé où était la cuisine.
+* prudent | {capa} avant sa main. Le masque se fend, et on regarde dessous. -> @retour ; aff survie+2 ; si famille:esprit / famille:ombre / famille:perception / famille:mouvement / famille:garde / famille:element ; flag masque_fendu
++ Dessous, il y avait une fille aux cheveux ras. Elle a cligné des yeux. Elle a regardé ses mains, ton lit, le papier. Elle a cherché longtemps comment elle s'appelait. À l'aube, elle a trouvé la première syllabe, et vous avez essayé, tous les deux, les suivantes.
+* cruel | Le tuer. Il y a des ordres qui ne s'annulent pas. -> @retour ; aff cruaute+2 survie+2 ; compte meurtre+1 ; flag masque_tue ; bloque dtag:tuer / dtag:humains :: {defaut} : il a posé ses gants sur ses genoux, bien à plat, l'un sur l'autre.
++ Il ne s'est presque pas défendu. Il a eu l'air de trouver ça normal. Tu as retiré le masque. Tu as fait changer les draps, tu as gardé les gants. Ils étaient reprisés au pouce, avec du fil bleu. Quelqu'un, quelque part, les lui avait reprisés.
+
+=== ev_audela_masque_blesse
+@lieu ?
+@effets blessure lame_argent Lame d'argent :: Le dernier Masque avait un métier, et il l'a fait, une fois, par réflexe. Le métal est resté froid, sous les côtes.
+@journal Le métier | Il ne voulait pas. Sa main, si.
+« Ce n'est pas la bonne signature », dit-il, ou bien il ne dit rien. Tu vois la lame partir. Tu vois qu'il la voit partir aussi.
+Elle entre sous les côtes, à gauche, propre, un travail d'école. Il a fait le geste trois mille fois dans un sous-sol. Son corps l'a terminé sans lui.
+Vous restez face à face. Tu as mis ta main sur la sienne, sur le manche. Aucun de vous deux ne bouge. Tu es Suprême : on ne te tue pas comme ça. On peut te faire très mal.
+« Pardon », dit le masque. « Pardon, pardon. Je ne sais pas comment on fait pour ne pas finir. »
+* compatissant | « On s'arrête. C'est tout. On s'arrête au milieu. » -> @retour ; aff compassion+3 ; compte epargne+1
++ Il a retiré sa main, doigt après doigt. Il t'a aidé{|e} à t'asseoir. Il savait très bien où appuyer, c'était son métier aussi, à l'envers. Il a retiré le masque pour mieux voir ce qu'il faisait. Il pleurait dans les bandages. Le lendemain, il a rendu les gants.
+* cruel | Finir le geste à sa place. Dans l'autre sens. -> @retour ; aff cruaute+2 survie+1 ; compte meurtre+1
++ Tu as retourné la lame. C'était facile, il ne tenait plus rien. Il est tombé assis contre le lit, comme un enfant fatigué. « Ah », a-t-il dit. « D'accord. » Tu as recousu ton côté toute la nuit, face à lui, parce que tu n'arrivais pas à lui tourner le dos.
+
+=== ev_audela_metier
+@pool audela
+@lieu ?
+@journal Le banc des endormis | Un homme a trouvé quoi faire de ses nuits.
+On l'appelle le bonhomme du couloir. Il vient tous les soirs au dortoir des Dormeurs, avec un pliant et une bouteille thermos. Il n'a pas d'enfant là-dedans. Le sien est mort il y a six ans, dans un Cauchemar de rien du tout, un premier.
+« À l'époque, on ne pouvait pas entrer », t'explique-t-il. « Je suis resté sur le trottoir. »
+Il s'assoit au bout d'un lit. Il prend un pied, à travers la couverture. Pas la main, il trouve ça trop. Le pied. Il le tient. Et il parle, tout bas, de la rue, du chien de la voisine.
+« Il paraît qu'ils n'entendent pas », dit-il. « Le docteur est formel. »
+Les courbes, sur l'écran, sont plus calmes. Pas toutes. Celles du lit où il est assis.
+Il te regarde, un peu gêné. « Il y a soixante lits », ajoute-t-il. « Je n'ai que deux mains. »
+* compatissant | Prendre un pliant. -> @retour ; aff compassion+3 ; flag banc_pliant
++ Tu avais une guerre sur les bras, trois messages urgents, la fin du monde. Tu as pris un pied, dans une chaussette à rayures. Tu as raconté ta première soupe. Vers quatre heures, les orteils ont bougé. L'homme t'a tendu le gobelet du thermos, sans un mot. Tu y es retourné{|e} le lendemain.
+* rusé | Faire annoncer, dans tout le quartier, que l'on cherche des gens qui ne dorment pas. -> @retour ; aff ruse+1 loyaute+2 ; compte commande+1 ; flag banc_annonce
++ Il en est venu deux cents. Des veilleurs de nuit, des veuves, des insomniaques. Un boxeur. On n'imaginait pas qu'il y avait tant de gens éveillés, chacun chez soi, à regarder le plafond. Il a fallu faire des tours. Quelqu'un a écrit les heures sur un carton.
+* prudent | Lui dire que ce n'est pas lui, qui n'est pas entré. C'est le trottoir qui était trop loin. -> @retour ; aff loyaute+2 compassion+1 ; flag banc_trottoir
++ Il a gardé la tête baissée un bon moment. « C'est gentil », a-t-il dit. Il n'y croyait pas. Il a changé de lit. Il a pris un autre pied. Et tu as pensé que s'il y avait une seule personne, en ce monde, qui aurait su quoi répondre au Sort, c'était probablement lui.

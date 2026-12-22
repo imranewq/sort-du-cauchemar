@@ -6,14 +6,14 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 830 (Prologue, Actes I à VII, les 5 Premiers, les 2 Deuxièmes, 1 Troisième et 1 Quatrième Cauchemar en version longue ; Acte VIII, Cinquième Cauchemar et Épilogue encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
+| Scènes écrites | 904 (Prologue, Actes I à VIII, Épilogue et les 10 Cauchemars écrits, tous en version longue) | environ 1 200 à 1 300, en version longue |
 | Cauchemars | 10 (5 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
-| Fins (définitives) | 21 (dont 5 de Premier Cauchemar, 2 de Deuxième, 1 de Troisième et 1 de Quatrième) | environ 50 |
+| Fins (définitives) | 36 (dont 22 d'Épilogue, 5 de Premier Cauchemar, 2 de Deuxième, 1 de Troisième, 1 de Quatrième et 1 de Cinquième) | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
 | Défauts | 31 (tous obtenables) | environ 30 |
-| Événements tirés au hasard | 156 (19 réserves) | au moins 150 |
-| Longueur d'une partie terminée | moyenne 98 scènes, max 239 (69 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24, Acte V 33, Acte VI 32, Acte VII 31 (événements compris) | 150 à 250 |
+| Événements tirés au hasard | 168 (20 réserves) | au moins 150 |
+| Longueur d'une partie terminée | moyenne 96 scènes, max 262 (70 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24, Acte V 33, Acte VI 32, Acte VII 31, Acte VIII 29 avant l'Épilogue (événements compris) | 150 à 250 |
 
 ## Étape 1 : terminée
 
@@ -167,7 +167,7 @@ Ordre de travail conseillé. Pousser après chaque point.
 - Un flag posé avant un `test` ne doit pas faire raconter une réussite après un échec : protéger avec `& !flag:échec` ou poser le flag après le test.
 - Vérifier avec `npm run valider -- --parties 2000 --detail` (aucun « récit décalé » ni « récit sauté » dans ses propres scènes) et `node outils/recits.js`.
 
-**Avertissements restants** : aucun. La réserve du prototype `ev_audela` n'a pas encore de lignes `+`.
+**Avertissements restants** : aucun.
 
 ## Étape 4 : en cours
 
@@ -203,10 +203,27 @@ Ordre de travail conseillé. Pousser après chaque point.
 - Affinités médianes en arrivant à l'Acte VIII : courage 77, ruse 53, compassion 87, cruauté 41, ambition 30, loyauté 56, curiosité 54, survie 80. Les seuils de l'Acte VIII (20 à 30) sont donc à relever.
 - Vérifié : validateur sur 2 graines (0 erreur, 0 avertissement), 6 tests navigateur.
 
-**Prochaine étape** : Acte VIII (`acte8_audela.txt`), le Cinquième Cauchemar (`5_voix.txt`), l'Épilogue et la réserve `audela` (`ev_audela.txt`), avec la même méthode. Il manque 5 Cauchemars pour atteindre les 15 prévus : Le Bois des Lanternes Mortes (2e), Les Îles Suspendues et La Bibliothèque des Morts (3e), Le Cœur du Dieu Mort (4e), Le Dernier Jour des Dieux (5e).
+### Acte VIII, Cinquième Cauchemar et Épilogue (22 décembre)
+- [x] **La Voix du Sort** (`5_voix.txt`, réserve `voix` de 8 événements dans `ev_voix.txt`) : 15 scènes par partie (10 et 5), environ 5 000 mots. L'autre côté, le premier maillon (le Premier Cauchemar vu par l'envers, un texte par Cauchemar), la Faim (combat, 7 choix), la table des dieux, un lieu au choix (tiroirs, forge, quai, chaise), le Veilleur, la porte (6 choix, 4 issues), le Sacre. 2 morts, le secret `secret_cauchemar5` (la phrase, ou les treize poignées) et la fin définitive « La Place Vide ».
+- [x] **Acte VIII** (`acte8_audela.txt`, réserve `audela` réécrite, 10 événements dans `ev_audela.txt`) : 14 scènes par partie en plus du Cauchemar. Quatre voies de trois scènes (les archives du silence et Lise, Valor et Song, les amis et la Cité Sombre qui se lève, le Domaine et la main), chacune avec un combat et une blessure ; la Nuit des Portes (trois lieux, on ne peut être que dans un) ; l'aube ; la Première Porte ; le seuil. 3 morts.
+- [x] **Épilogue** (`epilogue.txt`) : après `a8_choix`, six directions (`a8_voie_*`) mènent à **22 fins**, dont 5 secrètes. Chaque direction a au moins une fin toujours ouverte :
+  - tenir : Le Gardien de la Chaîne (toujours), Les Deux Veilleurs, La Nouvelle Voix, Encore (secrète) ;
+  - régner : La Treizième Chaise (toujours), Le Souverain Juste, L'Empereur des Rêves, L'Héritier des Mille Rois ;
+  - ensemble : La Tablée (toujours), Le Tour de Garde, L'Étoile et l'Ombre, La Paix des Cendres ;
+  - briser : Le Monde sans Rêves (toujours), Celui qui a Brisé le Sort (secrète), La Porte Murée (secrète) ;
+  - partir : Le Dernier Survivant (toujours), Les Neuf Vies du Chat (secrète), L'Ombre Libre, Après, Les Royaumes Rendus (secrète) ;
+  - la Faim : La Chute (toujours), Le Repas.
+- **La vérité de l'histoire** (à respecter dans les prochains Cauchemars) : la Faim a dévoré le monde des dieux. Les treize dieux ont fermé la porte et ont tiré à la courte paille, en trichant, qui la tiendrait de l'intérieur : c'est tombé sur le plus jeune, un enfant de neuf ans. « On revient dans une heure. » Ils sont morts en route (la Plaine des Dieux Morts, douze corps, la main tendue). L'Enchaîné, c'est lui, et le Sort est sa voix. Les Cauchemars sont ses souvenirs du monde mort, et des essais pour trouver la relève. « Encore ? » veut dire « encore une heure ? ». La phrase de la Flèche est celle de la relève : « C'est l'heure. »
+- Nouveaux lieux : `archives_silence`, `ad_maillons`, `ad_table`, `ad_veilleur`.
+- Affinités médianes au choix final : courage 92, ruse 63, compassion 107, cruauté 46, ambition 37, loyauté 70, curiosité 63, survie 88.
+- « Celui qui a Brisé le Sort », « Après » et « Les Royaumes Rendus » ne sortent presque jamais au hasard. La recherche ciblée du validateur les trouve.
+- Vérifié : validateur sur 3 graines (0 erreur, 0 avertissement), 6 tests navigateur.
+
+**Prochaine étape** : l'histoire principale est maintenant entièrement en version longue. Il manque 5 Cauchemars pour atteindre les 15 prévus : Le Bois des Lanternes Mortes (2e), Les Îles Suspendues et La Bibliothèque des Morts (3e), Le Cœur du Dieu Mort (4e), Le Dernier Jour des Dieux (5e). Commencer par Le Bois des Lanternes Mortes. Chaque nouveau Cauchemar apporte sa fin définitive et sa réserve ; il faudra encore une dizaine de fins pour approcher de 50.
 
 - [x] Acte VI et Troisième Cauchemar du Brasier
 - [ ] Les deux autres Troisièmes Cauchemars, et le troisième Deuxième Cauchemar
 - [x] Acte VII et Quatrième Cauchemar de la Tour
 - [ ] Le deuxième Quatrième Cauchemar (Le Cœur du Dieu Mort)
-- [ ] Acte VIII, Cinquièmes Cauchemars, Épilogue et toutes les fins
+- [x] Acte VIII, Cinquième Cauchemar de la Voix, Épilogue (22 fins)
+- [ ] Le deuxième Cinquième Cauchemar (Le Dernier Jour des Dieux)
