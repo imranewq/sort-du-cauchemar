@@ -519,11 +519,11 @@ Autour d'elle, le verre se bombe, se fendille. Les petits arrivent.
 Tu l'as menée jusqu'à la Cité Promise. C'était l'épreuve. Le Sort ne dit rien. Il attend. Il manque quelque chose, et tu sais quoi : on n'est pas arrivé quelque part tant qu'on n'y est pas à l'abri.
 ?dtag:peur :: Tu es le seul point fixe pour quinze cents hommes, et tes genoux s'entrechoquent. {defaut}. Le tissu tremble au bout de la hampe. Ils croient que c'est le vent.
 * audacieux | Lever l'étendard, et charger. Tous. -> r5_09_assaut ; aff courage+2 loyaute+1 ; compte commande+1 ; si flag:commande_legion ; test flag:legion_intacte & (flag:leg_abreuvee / flag:leg_ensemble / flag:veille_plan) / aff:courage>=48 sinon r5_09_assaut_cher
-* rusé | Laisser le corps. Courir au centre de la place, et frapper là où elle dort. -> r5_09_coeur ; aff ruse+1 courage+2 ; si flag:coeur_reine / flag:oeil_creve ; test aff:courage>=39 / aff:ruse>=30 / flag:secret_cauchemar2 sinon r5_mort_reine ; flag exploit_cauchemar2
-* compatissant | Envoyer la Légion dans les tours, et attirer la Reine sur toi. -> r5_09_diversion ; aff compassion+2 courage+2 ; compte affront+1 ; flag reine_cours ; test aff:courage>=43 / aff:survie>=56 sinon r5_mort_reine ; bloque blessure:flanc_verre / blessure:epaule_mandibule :: Tu ne tiendrais pas cent pas, blessé{|e} comme tu l'es.
-* rusé | Lui faire voir, avec {capa}, une Légion qui n'existe pas. -> r5_09_diversion ; aff ruse+2 ; si famille:esprit / famille:ombre / famille:element ; flag reine_mirage ; test aff:ruse>=29 / aff:curiosite>=35 sinon r5_mort_reine
-* audacieux | Grimper sur sa carapace, et frapper entre les boucliers avec {capa}. -> r5_09_diversion ; aff courage+2 ; si famille:force / famille:mouvement / famille:mort ; compte affront+1 ; flag reine_dos ; test aff:courage>=40 / aff:survie>=54 sinon r5_mort_reine ; blessure eclats_verre Éclats de verre rouge :: Des fragments de sa carapace se sont plantés dans tes paumes. Certains sont trop profonds pour être retirés.
-* prudent | Couvrir l'entrée des tours avec {capa}, et faire passer tout le monde derrière toi. -> r5_09_diversion ; aff loyaute+2 ; si famille:garde / famille:soin ; flag reine_garde ; test aff:loyaute>=34 / aff:survie>=50 sinon r5_mort_reine
+* rusé | Laisser le corps. Courir au centre de la place, et frapper là où elle dort. -> r5_09_coeur ; aff ruse+1 courage+2 ; si flag:coeur_reine / flag:oeil_creve ; test aff:courage>=44 / aff:ruse>=33 / flag:secret_cauchemar2 sinon r5_mort_reine ; flag exploit_cauchemar2
+* compatissant | Envoyer la Légion dans les tours, et attirer la Reine sur toi. -> r5_09_diversion ; aff compassion+2 courage+2 ; compte affront+1 ; flag reine_cours ; test aff:courage>=47 / aff:survie>=60 sinon r5_mort_reine ; bloque blessure:flanc_verre / blessure:epaule_mandibule :: Tu ne tiendrais pas cent pas, blessé{|e} comme tu l'es.
+* rusé | Lui faire voir, avec {capa}, une Légion qui n'existe pas. -> r5_09_diversion ; aff ruse+2 ; si famille:esprit / famille:ombre / famille:element ; flag reine_mirage ; test aff:ruse>=31 / aff:curiosite>=36 sinon r5_mort_reine
+* audacieux | Grimper sur sa carapace, et frapper entre les boucliers avec {capa}. -> r5_09_diversion ; aff courage+2 ; si famille:force / famille:mouvement / famille:mort ; compte affront+1 ; flag reine_dos ; test aff:courage>=45 / aff:survie>=58 sinon r5_mort_reine ; blessure eclats_verre Éclats de verre rouge :: Des fragments de sa carapace se sont plantés dans tes paumes. Certains sont trop profonds pour être retirés.
+* prudent | Couvrir l'entrée des tours avec {capa}, et faire passer tout le monde derrière toi. -> r5_09_diversion ; aff loyaute+2 ; si famille:garde / famille:soin ; flag reine_garde ; test aff:loyaute>=39 / aff:survie>=57 sinon r5_mort_reine
 * prudent | Lire son poids, ses pattes, ses silences avec {capa}, et guider la Légion entre deux pas. -> r5_09_diversion ; aff curiosite+2 loyaute+1 ; si famille:perception / famille:parole ; compte commande+1 ; flag reine_lue
 * cruel | Lancer une cohorte contre elle, pour l'occuper, et courir planter l'étendard au sommet de la plus haute tour. -> r5_09_sommet ; aff cruaute+2 ambition+2 ; compte trahison+1 ; flag sacrifie
 * prudent | Laisser Kassa mener l'assaut, et tenir son flanc. -> r5_09_kassa ; aff loyaute+2 ; si !flag:commande_legion & !statut:Kassa=mort
@@ -569,7 +569,7 @@ Elles disent que certaines nuits, ses pieds bougent. Gauche, droite.
 
 === r5_09_assaut
 @lieu arm_cite
-@effets flag exploit_cauchemar2
+@effets flag leg_fin_assaut ; flag exploit_cauchemar2
 @journal L'assaut | La Neuvième Légion a abattu la Reine.
 Tu ne fais pas de discours. Tu lèves l'étendard, et tu cours.
 Pendant dix pas, tu n'entends que ton souffle. Puis le sol se met à vibrer, et la clameur te rattrape, te dépasse, te porte : la Neuvième charge, sur trois avenues, comme une vague de bronze contre un rocher.
@@ -584,12 +584,12 @@ Elle se couche comme une montagne.
 Et derrière elle, quelque chose bouge dans le ciel. Le soleil descend. Il touche l'horizon, il rougit, il disparaît. Il fait nuit. Les hommes s'assoient où ils sont, le visage levé. La plupart n'avaient jamais remarqué qu'il y avait autant d'étoiles.
 [[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* audacieux | Lever ce qui reste de l'étendard, et écouter le Sort. -> a5_ascension ; aff courage+1 ; flag leg_fin_assaut ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
-* compatissant | T'asseoir parmi eux, dans le noir, et regarder les étoiles. -> a5_ascension ; aff loyaute+2 ; flag leg_fin_assaut ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* audacieux | Lever ce qui reste de l'étendard, et écouter le Sort. -> a5_ascension ; aff courage+1 ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* compatissant | T'asseoir parmi eux, dans le noir, et regarder les étoiles. -> a5_ascension ; aff loyaute+2 ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
 
 === r5_09_assaut_cher
 @lieu arm_cite
-@effets blessure eclats_verre Éclats de verre rouge :: Des fragments de carapace se sont plantés dans tes paumes quand la hampe s'est brisée. Certains sont trop profonds pour être retirés.
+@effets flag leg_fin_cher ; blessure eclats_verre Éclats de verre rouge :: Des fragments de carapace se sont plantés dans tes paumes quand la hampe s'est brisée. Certains sont trop profonds pour être retirés.
 @journal L'assaut sanglant | La Reine est tombée. La Légion aussi, presque.
 Tu lèves l'étendard, et tu cours, et ils te suivent. Ils te suivent parce que c'est toi. Ils n'en ont pas la force, et tu le sais, et eux aussi.
 La première patte prend la première centurie. Il n'y a pas de deuxième vague : c'était la même. Les cordes cassent. Les lances plient. Des hommes qui n'ont pas bu depuis deux jours essaient d'escalader une cathédrale.
@@ -602,11 +602,12 @@ Quatre cents hommes, debout, au milieu des autres. Ils se tournent vers toi. Ils
 Tu voudrais qu'ils te maudissent. Ils te saluent.
 [[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* prudent | Leur rendre leur salut. -> a5_ascension ; aff loyaute+2 ; flag leg_fin_cher ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
-* compatissant | Leur demander pardon. À voix haute. -> a5_ascension ; aff compassion+2 ; flag leg_fin_cher ; flag leg_pardon ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* prudent | Leur rendre leur salut. -> a5_ascension ; aff loyaute+2 ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* compatissant | Leur demander pardon. À voix haute. -> a5_ascension ; aff compassion+2 ; flag leg_pardon ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
 
 === r5_09_coeur
 @lieu arm_cite
+@effets flag leg_fin_coeur
 @journal Le cœur de la Reine | Tu as frappé la Reine là où elle rêvait.
 Elle s'attend à ce que tu charges. Tout le monde charge. Tu cours, mais pas vers elle. Tu cours entre ses pattes, dans son ombre, vers le centre exact de la place, là où il n'y a rien.
 Tu le sens dans tes talons. Un battement. Lent, énorme, tranquille, sous trois mètres de verre. Elle a mis son cœur là où elle dormait, au milieu de la ville qu'elle s'était faite. Elle ne l'a jamais dit à personne. Il n'y avait personne à qui le dire.
@@ -620,12 +621,12 @@ Autour de vous, la Cité se défait. Les tours s'effeuillent, les dômes coulent
 Le soleil descend. La Légion lève la tête, à découvert, dans un désert de sable. De vrai sable. Frais. Quelqu'un creuse avec sa main, et l'eau monte dans le trou.
 [[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* audacieux | Arracher l'étendard, et écouter le Sort. -> a5_ascension ; flag leg_fin_coeur ; echo Reine des Sables (fragment) :: Un Écho brûlant qui rêve des mirages à ta place.
-* compatissant | Laisser l'étendard planté là. Pour eux, et pour elle. -> a5_ascension ; aff compassion+2 ; flag leg_fin_coeur ; flag leg_etendard_laisse ; echo Reine des Sables (fragment) :: Un Écho brûlant qui rêve des mirages à ta place.
+* audacieux | Arracher l'étendard, et écouter le Sort. -> a5_ascension ; echo Reine des Sables (fragment) :: Un Écho brûlant qui rêve des mirages à ta place.
+* compatissant | Laisser l'étendard planté là. Pour eux, et pour elle. -> a5_ascension ; aff compassion+2 ; flag leg_etendard_laisse ; echo Reine des Sables (fragment) :: Un Écho brûlant qui rêve des mirages à ta place.
 
 === r5_09_diversion
 @lieu arm_cite
-@effets flag legion_sauvee
+@effets flag leg_fin_diversion ; flag legion_sauvee
 @journal La diversion | Tu as occupé la Reine pour sauver la Légion.
 « Dans les tours ! » cries-tu. « Tous ! Ne regardez pas ! »
 ?flag:reine_cours :: Et tu pars dans l'autre sens. Tu cours au milieu de la place, en hurlant, l'étendard brandi comme une torche. Tu insultes sa ville, ses toits, ses oiseaux sans bec. Le grand visage se tourne vers toi. Tout son poids suit.
@@ -641,11 +642,12 @@ Elle n'a jamais vu la nuit. Elle lève vers le ciel son visage presque humain, e
 Dans l'embrasure de la plus haute tour, un soldat se met à compter. Il va jusqu'au bout. Il manque dix-neuf hommes. Dix-neuf.
 L'épreuve est accomplie. Elle disait : mène la Légion. Elle ne disait pas : tue quoi que ce soit.
 [[Le Deuxième Cauchemar est accompli.]]
-* compatissant | Demander les dix-neuf noms. -> a5_ascension ; aff compassion+1 loyaute+1 ; flag leg_fin_diversion ; flag leg_dix_neuf ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
-* audacieux | T'écrouler sur les marches, et rire. -> a5_ascension ; aff courage+1 ; flag leg_fin_diversion ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* compatissant | Demander les dix-neuf noms. -> a5_ascension ; aff compassion+1 loyaute+1 ; flag leg_dix_neuf ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
+* audacieux | T'écrouler sur les marches, et rire. -> a5_ascension ; aff courage+1 ; souvenir Étendard de la Neuvième :: Un étendard en lambeaux. Ceux qui combattent sous lui ne fuient pas.
 
 === r5_09_sommet
 @lieu arm_cite
+@effets flag leg_fin_sommet
 @journal Le sommet | Tu as planté l'étendard au sommet de la Cité.
 « Troisième cohorte », dis-tu. « De front. Tenez-la jusqu'à ce que je lève l'étendard. »
 Cinq cents hommes. Le centurion te regarde. C'est un gros homme calme, avec un accent de la côte. Il comprend tout de suite. Il pourrait te cracher au visage, et personne ne lui donnerait tort. Il rajuste son casque. « Jusqu'à l'étendard », répète-t-il. Il fait demi-tour, et ils y vont. Au pas.
@@ -657,12 +659,12 @@ En bas, le cercle est devenu un point. Un gros homme, debout. Il lève la tête.
 Puis il n'y a plus de point.
 [[L'épreuve est accomplie. Le Deuxième Cauchemar est accompli.]]
 [[Le Sort a pris note de la manière.]]
-* cruel | Ne pas rendre le salut. Il ne le verrait pas. -> a5_ascension ; aff cruaute+1 ambition+1 ; flag leg_fin_sommet ; div Tu as sacrifié une cohorte entière pour planter l'étendard au sommet de la Cité Promise.
-* prudent | Rendre le salut. Trop tard. -> a5_ascension ; aff loyaute+1 ; flag leg_fin_sommet ; flag leg_salut_tard ; div Tu as sacrifié une cohorte entière pour planter l'étendard au sommet de la Cité Promise.
+* cruel | Ne pas rendre le salut. Il ne le verrait pas. -> a5_ascension ; aff cruaute+1 ambition+1 ; div Tu as sacrifié une cohorte entière pour planter l'étendard au sommet de la Cité Promise.
+* prudent | Rendre le salut. Trop tard. -> a5_ascension ; aff loyaute+1 ; flag leg_salut_tard ; div Tu as sacrifié une cohorte entière pour planter l'étendard au sommet de la Cité Promise.
 
 === r5_09_kassa
 @lieu arm_cite
-@effets rel Kassa+20 allié "Il t'a souri à la Cité Promise. Une fois."
+@effets flag leg_fin_kassa ; rel Kassa+20 allié "Il t'a souri à la Cité Promise. Une fois."
 @journal Kassa | Kassa a mené l'assaut, et tu l'as couvert.
 Kassa étudie la Reine comme il étudierait une palissade. « Elle est lourde du côté gauche », dit-il. « Une ancienne blessure. On va lui faire porter son poids dessus. »
 Il ne crie pas une seule fois. Il lève un doigt, et deux cents hommes courent. Il en lève deux, et trois cents reculent. Toi, tu es sur son flanc, avec l'étendard, au pire endroit, là où la ligne va plier. Il t'a dit : « Ne bougez pas de là. Quoi qu'il arrive. S'ils vous voient bouger, tout s'en va. »
@@ -676,5 +678,5 @@ Il sourit. Ça ne lui va pas du tout.
 « Vous n'avez pas bougé », dit-il.
 [[Tu as vaincu un Tyran Corrompu : la Reine des Sables Rouges.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* prudent | Lui tendre l'étendard. -> a5_ascension ; aff loyaute+2 ; flag leg_fin_kassa ; souvenir Agrafe de Kassa :: L'agrafe de manteau d'un lieutenant sans humour. Tant que tu la portes, tes jambes ne reculent pas toutes seules.
-* rusé | « Vous m'aviez dit de ne pas bouger. » -> a5_ascension ; aff ruse+1 loyaute+1 ; flag leg_fin_kassa ; souvenir Agrafe de Kassa :: L'agrafe de manteau d'un lieutenant sans humour. Tant que tu la portes, tes jambes ne reculent pas toutes seules.
+* prudent | Lui tendre l'étendard. -> a5_ascension ; aff loyaute+2 ; souvenir Agrafe de Kassa :: L'agrafe de manteau d'un lieutenant sans humour. Tant que tu la portes, tes jambes ne reculent pas toutes seules.
+* rusé | « Vous m'aviez dit de ne pas bouger. » -> a5_ascension ; aff ruse+1 loyaute+1 ; souvenir Agrafe de Kassa :: L'agrafe de manteau d'un lieutenant sans humour. Tant que tu la portes, tes jambes ne reculent pas toutes seules.

@@ -27,7 +27,7 @@ for (const g of [7, 42]) {
     await page.click('#validerNom');
 
     let morts = 0, pas = 0, fin = null, ouvertPanneau = false;
-    while (pas++ < 900) {
+    while (pas++ < 1500) {
       if (await page.locator('#ecranMort').isVisible()) {
         morts++;
         expect(morts, 'trop de morts').toBeLessThan(80);

@@ -537,6 +537,7 @@ Puis, un soir, tu t'aperçois que tu as faim.
 
 === c5_07_masque
 @lieu cour_salle
+@effets flag cour_fin_masque
 @journal Le masque brisé | Tu as brisé le Roi Sans Visage.
 La seconde s'ouvre devant toi, immense. Il boit encore. Quand il boit, il ne regarde pas.
 ?flag:cour_felure :: Tes doigts connaissent l'endroit mieux que tes yeux. Tu frappes sans viser, comme on trouve un interrupteur dans le noir d'une chambre d'enfance.
@@ -554,12 +555,12 @@ Autour de vous, trois cents corps de cire s'affaissent doucement sur leurs chais
 [[Celui qui voulait tuer le Roi a été trouvé.]]
 [[Tu as vaincu une Terreur Corrompue : le Roi Sans Visage.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* audacieux | Ramasser un morceau du masque, et écouter le Sort. -> a5_ascension ; flag cour_fin_masque ; echo Masque de Porcelaine (fragment) :: Un Écho silencieux qui porte les visages de ceux qu'il a vus mourir.
-* compatissant | Répéter son geste : toucher ton propre visage, et te souvenir de lui. -> a5_ascension ; aff compassion+2 ; flag cour_fin_masque ; souvenir Poussière du Roi :: Une pincée de poussière blanche dans un mouchoir. Certaines nuits, elle sent les cloches et la neige.
+* audacieux | Ramasser un morceau du masque, et écouter le Sort. -> a5_ascension ; echo Masque de Porcelaine (fragment) :: Un Écho silencieux qui porte les visages de ceux qu'il a vus mourir.
+* compatissant | Répéter son geste : toucher ton propre visage, et te souvenir de lui. -> a5_ascension ; aff compassion+2 ; souvenir Poussière du Roi :: Une pincée de poussière blanche dans un mouchoir. Certaines nuits, elle sent les cloches et la neige.
 
 === c5_07_poison
 @lieu cour_salle
-@effets rel Iseult+0 mort "Elle a eu son trône, ou presque, et elle s'est brisée."
+@effets flag cour_fin_poison ; rel Iseult+0 mort "Elle a eu son trône, ou presque, et elle s'est brisée."
 @journal Le poison | La Larme d'Argent a fait son œuvre.
 Un. Deux. Trois. Les convives sans visage repoussent leurs chaises. Quatre. Cinq. Le Roi descend une marche, la main tendue vers la longue table. Six.
 À sept, il s'arrête.
@@ -575,12 +576,12 @@ Dans le silence, quelqu'un marche. Iseult monte vers le trône, ses talons claqu
 [[Tu as vaincu une Terreur Corrompue : le Roi Sans Visage.]]
 [[Le Deuxième Cauchemar est accompli.]]
 Tu as versé le poison de la Chancelière, et tu crois tenir ton coupable. Le Sort ne te corrige pas. Mais tu repenses, sans savoir pourquoi, à la voix qui t'a dit merci.
-* rusé | Garder le flacon vide, et écouter le Sort. -> a5_ascension ; flag cour_fin_poison ; souvenir Fiole d’Argent :: Une fiole vide qui garde l'odeur d'un poison capable de tuer une Terreur.
-* compatissant | Reposer la main brisée du Roi à côté de la robe rouge. -> a5_ascension ; aff compassion+2 ; flag cour_fin_poison ; souvenir Gant de la Chancelière :: Un gant noir, pour la main gauche. Ce qu'il couvre ne sent plus la douleur, ni le reste.
+* rusé | Garder le flacon vide, et écouter le Sort. -> a5_ascension ; souvenir Fiole d’Argent :: Une fiole vide qui garde l'odeur d'un poison capable de tuer une Terreur.
+* compatissant | Reposer la main brisée du Roi à côté de la robe rouge. -> a5_ascension ; aff compassion+2 ; souvenir Gant de la Chancelière :: Un gant noir, pour la main gauche. Ce qu'il couvre ne sent plus la douleur, ni le reste.
 
 === c5_07_revolte
 @lieu cour_salle
-@effets rel Bertil+10 allié "Il a frappé le dernier coup, avec son hachoir."
+@effets flag cour_fin_revolte ; rel Bertil+10 allié "Il a frappé le dernier coup, avec son hachoir."
 @journal La révolte | Les domestiques ont renversé le Roi.
 Tu lèves le bras.
 Pendant un instant, rien ne se passe, et tu as le temps de penser qu'ils ont eu peur, et que tu ne leur en veux pas.
@@ -597,12 +598,12 @@ Quand la fumée se lève, le masque est en deux morceaux, et sous le masque, il 
 Par terre, il y a des tabliers. On les compte. On les couvre. La vieille aux navets est assise sur une marche, noire de suie, vivante. « Maintenant », dit-elle, « on va voir s'il y a un dehors. »
 [[Le Roi Sans Visage est tombé.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* compatissant | Embrasser Bertil, et écouter le Sort. -> a5_ascension ; aff loyaute+2 ; flag cour_fin_revolte ; souvenir Tablier de Bertil :: Un tablier taché, ridicule, qui protège étonnamment bien du feu.
-* audacieux | Ouvrir toi-même les grandes portes, pour leur montrer le ciel. -> a5_ascension ; aff courage+1 compassion+1 ; flag cour_fin_revolte ; flag cour_portes_ouvertes ; souvenir Tablier de Bertil :: Un tablier taché, ridicule, qui protège étonnamment bien du feu.
+* compatissant | Embrasser Bertil, et écouter le Sort. -> a5_ascension ; aff loyaute+2 ; souvenir Tablier de Bertil :: Un tablier taché, ridicule, qui protège étonnamment bien du feu.
+* audacieux | Ouvrir toi-même les grandes portes, pour leur montrer le ciel. -> a5_ascension ; aff courage+1 compassion+1 ; flag cour_portes_ouvertes ; souvenir Tablier de Bertil :: Un tablier taché, ridicule, qui protège étonnamment bien du feu.
 
 === c5_07_visage
 @lieu cour_salle
-@effets rel Bertil-50 mort "Tu l'as livré au Roi, avec toute la cour."
+@effets flag cour_fin_visage ; rel Bertil-50 mort "Tu l'as livré au Roi, avec toute la cour."
 @journal Le menu complet | Tu as servi toute la maison au Roi.
 Tu t'écartes, avec une petite révérence. Tu tends le bras vers la longue table.
 « Quarante couverts », dis-tu. « Comme demandé. »
@@ -617,12 +618,12 @@ Quand c'est fini, il y a quarante sourires de plus. Le Roi, repu pour un siècle
 L'aube se lève sur la centième nuit. Le Roi est vivant. Plus personne, dans ce palais, ne veut le tuer.
 [[L'épreuve est accomplie. Le Deuxième Cauchemar est accompli.]]
 [[Le Sort a pris note de la manière. Le Sort n'oublie jamais.]]
-* cruel | Poser ta cuillère, et écouter le Sort. -> a5_ascension ; flag cour_fin_visage ; div Tu as livré toute la cour vivante au Roi Sans Visage pour survivre à ton Deuxième Cauchemar.
-* prudent | Te répéter que c'était eux ou toi, jusqu'à ce que la voix t'emporte. -> a5_ascension ; aff survie+2 ; flag cour_fin_visage ; flag cour_eux_ou_toi ; div Tu as livré toute la cour vivante au Roi Sans Visage pour survivre à ton Deuxième Cauchemar.
+* cruel | Poser ta cuillère, et écouter le Sort. -> a5_ascension ; div Tu as livré toute la cour vivante au Roi Sans Visage pour survivre à ton Deuxième Cauchemar.
+* prudent | Te répéter que c'était eux ou toi, jusqu'à ce que la voix t'emporte. -> a5_ascension ; aff survie+2 ; flag cour_eux_ou_toi ; div Tu as livré toute la cour vivante au Roi Sans Visage pour survivre à ton Deuxième Cauchemar.
 
 === c5_07_force
 @lieu cour_salle
-@effets flag exploit_cauchemar2
+@effets flag cour_fin_force ; flag exploit_cauchemar2
 @journal L'affrontement | Tu as tenu tête à une Terreur.
 ?flag:roi_aspect_force :: Tu ne cherches ni faille ni plan. Tu rassembles tout ce que tu es, tout ce que tu as porté depuis ton Premier Cauchemar, et tu le jettes au milieu de ce visage vide. {capa} répond comme jamais. L'air se déchire. Dix rangées de bougies s'éteignent d'un coup.
 ?flag:roi_aspect_esprit :: Tu ne frappes pas le Roi. Tu fermes les yeux, et tu les vois : trois cents fils blancs, tendus de lui à ses convives, par où il les tient et par où il se nourrit. Tu les prends un par un. Tu coupes. Et à chaque fil, un trou noir se remplit, un nez revient, une bouche, un regard. Trois cents personnes se réveillent. Elles regardent l'habit qu'on leur a mis. Puis elles regardent le trône.
@@ -640,12 +641,12 @@ Le bruit dure longtemps après la chute des morceaux. La salle est à moitié d�
 En haut des marches, il y a une robe blanche, vide, et un peu de poussière que le courant d'air emporte. Tu as cru voir un visage. Tu as cru qu'il te remerciait. Tu as pris beaucoup de coups sur la tête.
 [[Tu as vaincu une Terreur Corrompue : le Roi Sans Visage.]]
 [[Le Deuxième Cauchemar est accompli.]]
-* audacieux | Te relever une dernière fois, pour écouter le Sort debout. -> a5_ascension ; flag cour_fin_force ; eclat Éclats du Roi Sans Visage :: Des fragments d'âme blancs et lisses. On ne voit pas son reflet dedans.
-* prudent | Rester assis{|e} dans les débris. Tu l'as mérité. -> a5_ascension ; aff survie+1 ; flag cour_fin_force ; eclat Éclats du Roi Sans Visage :: Des fragments d'âme blancs et lisses. On ne voit pas son reflet dedans.
+* audacieux | Te relever une dernière fois, pour écouter le Sort debout. -> a5_ascension ; eclat Éclats du Roi Sans Visage :: Des fragments d'âme blancs et lisses. On ne voit pas son reflet dedans.
+* prudent | Rester assis{|e} dans les débris. Tu l'as mérité. -> a5_ascension ; aff survie+1 ; eclat Éclats du Roi Sans Visage :: Des fragments d'âme blancs et lisses. On ne voit pas son reflet dedans.
 
 === c5_07_fuite
 @lieu cour_jardins
-@effets decouvre cour_jardins
+@effets flag cour_fin_fuite ; decouvre cour_jardins
 @journal L'aube | Tu as survécu à la centième nuit.
 ?flag:roi_fuite :: Tu ne réfléchis pas. Tu renverses la coupe, tu sautes les neuf marches, et tu cours. Derrière toi, le Roi ne court pas. Il n'en a pas besoin. Trois cents convives sans visage quittent la table pour lui.
 ?flag:roi_aspect_garde :: Tu descends les neuf marches à reculons, et tu te plantes entre les convives et le mur où les domestiques se serrent les uns contre les autres. Ton Aspect se dresse. « La porte de service », dis-tu sans te retourner. « Tous. Je ferme derrière vous. »
@@ -659,5 +660,5 @@ Là-haut, à la fenêtre du dernier étage, une silhouette blanche se tient debo
 ?flag:evacuation_cour / flag:roi_aspect_garde :: À côté de toi, la vieille aux navets a enlevé ses chaussures. Elle marche dans l'herbe qui reverdit. « Il y avait un dehors », dit-elle.
 ?!flag:evacuation_cour & !flag:roi_aspect_garde :: Tu sors de ta statue. Il n'y a personne d'autre dans les jardins. Tu attends un moment, au cas où. Personne ne vient.
 [[Le Deuxième Cauchemar est accompli.]]
-* prudent | Fermer les yeux, le visage au soleil, et écouter le Sort. -> a5_ascension ; flag cour_fin_fuite
-* compatissant | Lever la main vers la silhouette, à la fenêtre. -> a5_ascension ; aff compassion+1 ; flag cour_fin_fuite ; flag cour_salue_roi
+* prudent | Fermer les yeux, le visage au soleil, et écouter le Sort. -> a5_ascension
+* compatissant | Lever la main vers la silhouette, à la fenêtre. -> a5_ascension ; aff compassion+1 ; flag cour_salue_roi

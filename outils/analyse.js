@@ -9,6 +9,9 @@
                         (fins, morts, dernière scène vue du fichier).
                         Les événements tirés pendant le passage sont comptés
                         à part, puis dans le total.
+   trajet <de> <à>      Scènes jouées et mots entre deux scènes (un acte entier
+                        avec ses Cauchemars : trajet a5_debut a6_debut), et
+                        où les autres parties s'arrêtent.
    affinites <scène>    Répartition des affinités (quartiles) quand on arrive
                         à <scène>. Sert à régler les seuils des « test ».
    aspect <id>          Joue en visant l'Aspect <id> (même politique que la
@@ -25,7 +28,7 @@ import { compilerEffet } from '../src/moteur/effets.js';
 import { atomesCond } from '../src/moteur/conditions.js';
 import { DEPARTS, ORIGINES } from '../src/moteur/constantes.js';
 
-const [cmd, arg] = process.argv.slice(2);
+const [cmd, arg, arg2] = process.argv.slice(2);
 const N = 4000;
 const h = chargerHistoire();
 const m = creerMoteur(h, donnees);
@@ -71,6 +74,31 @@ if (cmd === 'longueur' && arg) {
   console.log('Parties qui traversent « ' + arg + ' » jusqu\'au bout : ' + nb.length);
   if (nb.length) { console.log('Scènes du fichier : ' + quartiles(nb)); console.log('Événements tirés : ' + quartiles(ne)); console.log('Total : ' + quartiles(nb.map((x, j) => x + ne[j]))); console.log('Mots : ' + quartiles(nm)); }
   console.log('Issues :'); Object.entries(issues).sort((a, b) => b[1] - a[1]).slice(0, 25).forEach(([k, v]) => console.log('  ' + String(v).padStart(5) + '  ' + k));
+}
+else if (cmd === 'trajet' && h.scenes[arg] && h.scenes[arg2]) {
+  const nb = [], nm = [], pertes = {}, jouees = {};
+  let entrees = 0;
+  for (let i = 0; i < N; i++) {
+    let n = 0, w = 0, actif = false, vu = -1;
+    const { s, r } = partie(i, auHasard, (s, sc) => {
+      if (s.nbScenes === vu) return false;
+      vu = s.nbScenes;
+      if (sc.id === arg2 && actif) return true;
+      if (sc.id === arg) { actif = true; entrees++; }
+      if (actif) {
+        n++; w += sc.paras.filter(p => !p.cond).reduce((t, p) => t + p.texte.split(/\s+/).length, 0);
+        jouees[sc.id] = (jouees[sc.id] || 0) + 1;
+      }
+      return false;
+    });
+    if (!actif) continue;
+    if (r.type === 'arret') { nb.push(n); nm.push(w); }
+    else { const cle = r.type + ' : ' + s.scene; pertes[cle] = (pertes[cle] || 0) + 1; }
+  }
+  console.log('Parties entrées dans « ' + arg + ' » : ' + entrees + ' · arrivées à « ' + arg2 + ' » : ' + nb.length);
+  if (nb.length) { console.log('Scènes : ' + quartiles(nb)); console.log('Mots (sans les paragraphes conditionnels) : ' + quartiles(nm)); }
+  console.log('Parties arrêtées avant :'); Object.entries(pertes).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log('  ' + String(v).padStart(5) + '  ' + k));
+  console.log('Scènes jouées :'); Object.entries(jouees).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log('  ' + String(v).padStart(5) + '  ' + k));
 }
 else if (cmd === 'affinites' && arg) {
   const vals = {};
@@ -119,6 +147,6 @@ else if (cmd === 'aspect' && arg && donnees.aspects[arg]) {
   console.log('Meilleur écart : ' + best.toFixed(2) + '  (' + info + ')');
 }
 else {
-  console.log('Usage : npm run analyse -- longueur <motif> | affinites <scène> | aspect <id>');
+  console.log('Usage : npm run analyse -- longueur <motif> | trajet <scène> <scène> | affinites <scène> | aspect <id>');
   process.exit(1);
 }

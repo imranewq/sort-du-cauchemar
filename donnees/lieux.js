@@ -89,6 +89,7 @@ export const LIEUX = {
   domaine_song:   { nom: 'Le Domaine de Song', monde: 'reves', amb: 'temple', x: 370, y: 280 },
   citadelle_libre:{ nom: 'La Citadelle des Sans-Clan', monde: 'reves', amb: 'brume', x: 330, y: 220 },
   concile:        { nom: 'Le Concile des Souverains', monde: 'reves', amb: 'temple', x: 250, y: 290 },
+  couture:        { nom: 'La Couture', monde: 'reves', amb: 'ruines', x: 350, y: 247 },
   // Deuxièmes Cauchemars
   cour_salle:     { nom: 'La Salle du Trône Doré', monde: 'cauchemar2', groupe: 'cour', amb: 'temple', x: 200, y: 130 },
   cour_cuisines:  { nom: 'Les Cuisines du Palais', monde: 'cauchemar2', groupe: 'cour', amb: 'interieur', x: 110, y: 220 },

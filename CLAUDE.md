@@ -2,7 +2,7 @@
 
 À lire en premier à chaque nouvelle session. Voir ensuite `docs/AVANCEMENT.md` (où on en est), `docs/PLAN.md` (plan validé) et `docs/DSL.md` (langage des scènes).
 
-**Où on en est (22 décembre)** : étape 3 terminée (Actes II, III et IV en version longue) et bugs de récit corrigés. Lire d'abord `docs/AVANCEMENT.md`, section « Point de reprise ». Prochaine étape à confirmer avec l'utilisateur : Acte V et les Deuxièmes Cauchemars.
+**Où on en est (22 décembre)** : code relu, étape 4 commencée, Acte V et Deuxièmes Cauchemars terminés en version longue. Lire d'abord `docs/AVANCEMENT.md`, section « Étape 4 ». Prochaine étape : Acte VI et le Troisième Cauchemar.
 
 ## Le projet
 
@@ -86,6 +86,7 @@ npm run analyse -- aspect etendard
 - `npm run valider -- --parties 2000 --detail` est la version rapide, avec tous les avertissements.
 - `npm run test:e2e` lance Playwright 1.63.0 : une partie complète sur PC et une sur téléphone. Les navigateurs sont dans `/opt/pw-browsers`.
 - `npm run analyse -- longueur <motif>` : scènes jouées par partie dans les fichiers dont le nom contient `<motif>` (événements tirés comptés à part), mots, et issues. Sert à vérifier la longueur d'un acte ou d'un Cauchemar.
+- `npm run analyse -- trajet <de> <à>` : scènes jouées et mots entre deux scènes, et où les autres parties s'arrêtent (un acte entier : `trajet a5_debut a6_debut`).
 - `npm run analyse -- affinites <scène>` : quartiles des affinités en arrivant à une scène. Sert à régler les seuils des `test`.
 - `npm run analyse -- aspect <id>` : qui gagne quand on vise cet Aspect, et le meilleur écart de score. Sert à rééquilibrer un Aspect « impossible à obtenir ».
 

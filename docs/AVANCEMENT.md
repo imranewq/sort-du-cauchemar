@@ -6,14 +6,14 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 685 (Prologue, Acte I, les 5 Premiers Cauchemars, les Actes II, III et IV en version longue ; actes V à VIII encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
+| Scènes écrites | 738 (Prologue, Actes I à V, les 5 Premiers et les 2 Deuxièmes Cauchemars en version longue ; actes VI à VIII encore en texte du prototype) | environ 1 200 à 1 300, en version longue |
 | Cauchemars | 10 (5 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
-| Fins (définitives) | 15 (dont 5 fins définitives de Premier Cauchemar) | environ 50 |
+| Fins (définitives) | 17 (dont 5 de Premier Cauchemar et 2 de Deuxième Cauchemar) | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
 | Défauts | 31 (tous obtenables) | environ 30 |
-| Événements tirés au hasard | 121 (17 réserves) | au moins 150 |
-| Longueur d'une partie terminée | médiane 97 scènes, max 190 (62 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24 (événements compris) | 150 à 250 |
+| Événements tirés au hasard | 135 (18 réserves) | au moins 150 |
+| Longueur d'une partie terminée | médiane 95 scènes, max 208 (65 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24, Acte V 33 (événements compris) | 150 à 250 |
 
 ## Étape 1 : terminée
 
@@ -149,11 +149,11 @@ Ordre de travail conseillé. Pousser après chaque point.
 - [x] Deuxième passe (9 décembre, nouveau signalement) : « récit sauté ». Un choix menait à une scène qui ne le racontait pas (souvent une scène plus tardive, comme « Le dernier matin »), puis venaient les événements, et c'est seulement la scène d'après qui racontait le choix. 7 cas déplacés dans le choix lui-même (Col jours 2 et 3, Lamentation, Vaudrenne, Cour). Le validateur signale désormais aussi ce motif (« récit sauté »).
 - [x] Numéro de version affiché en bas de l'écran titre (date de construction), pour vérifier qu'on ne joue pas une ancienne version gardée en cache.
 - [x] Deux choix du Col qui recevaient le même récit : chacun a maintenant le sien.
-- [x] Récits immédiats ajoutés aux choix d'événements des réserves en version longue (Prologue, 5 Premiers Cauchemars, Académie, Rivage, Cité, monde éveillé, Sud) : 316 récits. Restent sans récit les réserves du prototype (`ev_cauchemars_2_3`, `ev_sommet_audela`), à traiter quand ces actes seront réécrits.
+- [x] Récits immédiats ajoutés aux choix d'événements des réserves en version longue (Prologue, 5 Premiers Cauchemars, Académie, Rivage, Cité, monde éveillé, Sud) : 316 récits. Restent sans récit les réserves du prototype (`ev_guerre_brasier`, `ev_sommet_audela`), à traiter quand ces actes seront réécrits.
 
 ## Point de reprise (22 décembre)
 
-**État** : tout est commité et poussé sur `main` (dernier commit : « Récits sautés… »). `npm run valider` sans erreur, `npm run test:e2e` : 6 tests passent. Le jeu est en ligne sur https://imranewq.github.io/sort-du-cauchemar/ (dépôt public, Pages activé, publication automatique à chaque envoi). L'écran titre affiche la date de version.
+**État** : tout est commité et poussé sur `main` . `npm run valider` sans erreur, `npm run test:e2e` : 6 tests passent. Le jeu est en ligne sur https://imranewq.github.io/sort-du-cauchemar/ (dépôt public, Pages activé, publication automatique à chaque envoi). L'écran titre affiche la date de version.
 
 **Ce qui a été fait depuis l'étape 2** :
 - Actes II, III, IV réécrits en version longue, avec 4 nouvelles réserves ou réserves étoffées (`aca`, `rivage`, `cite`, `eveil`, `sud`).
@@ -167,9 +167,26 @@ Ordre de travail conseillé. Pousser après chaque point.
 - Un flag posé avant un `test` ne doit pas faire raconter une réussite après un échec : protéger avec `& !flag:échec` ou poser le flag après le test.
 - Vérifier avec `npm run valider -- --parties 2000 --detail` (aucun « récit décalé » ni « récit sauté » dans ses propres scènes) et `node outils/recits.js`.
 
-**Avertissements restants connus** (texte du prototype, à régler en réécrivant ces Cauchemars) : `2_cour.txt` (2 récits décalés qui sont de vraies conséquences, 4 avertissements de cohérence), `3_brasier.txt` (1). Les réserves du prototype `ev_cauchemars_2_3` et `ev_sommet_audela` n'ont pas encore de lignes `+`.
+**Avertissement restant connu** (texte du prototype, à régler en réécrivant ce Cauchemar) : `3_brasier.txt` (1, `t6_01`). Les réserves du prototype `ev_guerre_brasier` (`guerre`, `brasier`) et `ev_sommet_audela` n'ont pas encore de lignes `+`.
 
-**Prochaine étape (à confirmer avec l'utilisateur)** : Acte V (`acte5_maitre.txt`) et les deux Deuxièmes Cauchemars (`2_cour.txt`, `2_legion.txt`, réserves `cour` et `armee`), en version longue, avec la même méthode (voir `CLAUDE.md`).
+## Étape 4 : en cours
 
-### Ensuite
-- [ ] Étape 4 selon `docs/PLAN.md` : Actes V à VIII et les Cauchemars suivants, en version longue (à confirmer avec l'utilisateur).
+### Relecture du code (22 décembre)
+- [x] Moteur : le coût d'un Défaut se calcule après le résultat du `test` (un essai raté ne coûte plus comme une réussite) ; accords dans les noms de Souvenirs, d'Échos, de rangs et de titres ; sauvegardes abîmées remises d'aplomb au chargement.
+- [x] Interface : plus de bouton mort si une scène est introuvable, clavier (1 à 9 pour choisir, Espace pour afficher tout le texte), carte qui suit le héros, panneau latéral qui se souvient de son état, animations et son arrêtés ou allégés quand ils ne servent pas.
+- [x] Outils : le validateur vérifie aussi les accords des objets et des blessures ; `recits.js` donne beaucoup moins de faux positifs ; nouvelle commande `npm run analyse -- trajet <de> <à>` (scènes et mots d'un acte entier).
+- [x] Récit : au Col des Mille Lames, un vol raté ne donne plus le couteau.
+
+### Acte V et Deuxièmes Cauchemars (22 décembre)
+- [x] **La Cour du Roi Sans Visage** (`2_cour.txt`, réserve `cour` de 8 événements) : 17 scènes par partie (12 du fichier et 5 événements), environ 6 000 mots. 3 morts, 6 issues, et la fin définitive « Le Roi au Visage Neuf ».
+- [x] **La Neuvième Légion** (`2_legion.txt`, réserve `armee` de 8 événements) : 18 scènes par partie (13 et 5), environ 5 600 mots. Nouveaux : la tempête de verre (combat), le choix des outres (sans bonne issue), la dernière halte, le boss à 9 choix. 2 morts, 6 issues, et la fin définitive « La Légion qui ne s'Arrête Pas ».
+- [x] **Acte V** (`acte5_maitre.txt`, réserve `maitre` de 6 événements) : 14 scènes par partie après le Cauchemar. Le réveil, la mission, la route, la Couture (combat contre un Maître, l'Homme aux Deux Manteaux), le garçon aux deux manteaux (6 choix, aucun bon), la veille (Sunny, Nephis, le mur ou l'armurier).
+- Acte V complet : 32 à 35 scènes par partie (médiane 33).
+- Fil à reprendre dans l'Acte VI : les deux Souverains sont d'accord pour que la guerre ait lieu. Flags posés : `cherche_paix`, `observe_guerre`, `prepare_guerre`, `conseil_echelles`, `milan_*` (valor, song, verite, fuite, tue, garde), `pacte_sunny`, `promesse_nephis`, `armurier_*`, `cherche_jana`, `gaspard_*`, `couture_*`.
+- Affinités médianes en arrivant à la Couture : courage 45, ruse 32, compassion 48, cruauté 26, ambition 17, loyauté 38, curiosité 36, survie 55. Les seuils de l'Acte VI (20) sont donc à relever.
+
+**Prochaine étape** : Acte VI (`acte6_guerre.txt`), le Troisième Cauchemar du Brasier (`3_brasier.txt`) et leurs réserves (`ev_guerre_brasier.txt`), avec la même méthode. Il manque aussi 5 Cauchemars pour atteindre les 15 prévus.
+
+- [ ] Acte VI et Troisièmes Cauchemars
+- [ ] Acte VII et Quatrièmes Cauchemars
+- [ ] Acte VIII, Cinquièmes Cauchemars, Épilogue et toutes les fins
