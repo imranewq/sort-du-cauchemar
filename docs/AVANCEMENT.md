@@ -230,7 +230,7 @@ Ordre de travail conseillé. Pousser après chaque point.
 - Vérifié : validateur sur 3 graines (0 erreur, 0 avertissement), 6 tests navigateur.
 
 ### Deuxième Troisième Cauchemar : Les Îles Suspendues (22 décembre)
-- [x] **Les Îles Suspendues** (`3_iles.txt`, préfixe `i6_`, réserve `iles` de 8 événements) : 17 scènes par partie (12 et 5), environ 5 900 mots. 3 combats, 2 morts, 6 issues, et la fin définitive « Les Mains Pleines ».
+- [x] **Les Îles Suspendues** (`3_iles.txt`, préfixe `i6_`, réserve `iles` de 8 événements) : 17 scènes par partie (12 et 5), environ 5 900 mots. 3 combats, 2 morts, 5 issues, et la fin définitive « Les Mains Pleines ».
 - L'histoire : des îles pendues à des chaînes. Quand le fer touche le trait rouge, il faut jeter du poids, et quand il n'y a plus de meubles, quelqu'un. « Un berceau, un départ. »
 - La vérité (`i6_07`) : une géante, Celle-Qui-Tient, a soulevé le pays pour le sauver. Le danger est passé depuis neuf cents ans, elle voulait reposer les îles. Les Fondateurs, terrifiés, lui ont rivé les doigts. Les secousses sont sa question (« Je pose ? »), et ce sont les rivets qui font casser les chaînes.
 - Le choix sans bonne issue (`i6_05`) : Odon, Firmin, le grain ou le trait repeint.

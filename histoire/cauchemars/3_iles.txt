@@ -6,7 +6,7 @@
 #  2. Une piste (i6_04_*) : Odon, Maelis, la Prieure, le dessous
 #  3. Le berceau (i6_05) : un choix sans bonne issue (i6_05_*)
 #  4. La montée (i6_06, combat), la Main (i6_07), la nuit (i6_07_nuit)
-#  5. Celle-Qui-Tient (i6_08, combat), six issues (i6_09_*), une mort et la
+#  5. Celle-Qui-Tient (i6_08, combat), cinq issues (i6_09_*), une mort et la
 #     fin définitive « Les Mains Pleines » (i6_fin_mains).
 # Retour commun aux Troisièmes Cauchemars : t6_saint (3_brasier.txt).
 # La vérité (secret) : une géante a soulevé le pays pour le sauver de ce qui
