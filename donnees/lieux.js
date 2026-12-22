@@ -114,5 +114,8 @@ export const LIEUX = {
   tour_sommet:    { nom: 'Le Sommet des Mille Rois', monde: 'cauchemar4', groupe: 'tour', amb: 'neige', x: 220, y: 50 },
   // Acte VIII et Cinquième Cauchemar
   porte_premiere: { nom: 'La Première Porte', monde: 'audela', amb: 'temple', x: 120, y: 200 },
-  au_dela:        { nom: "L'Autre Côté", monde: 'cauchemar5', groupe: 'voix', amb: 'neant', x: 220, y: 140 }
+  au_dela:        { nom: "L'Autre Côté", monde: 'cauchemar5', groupe: 'voix', amb: 'neant', x: 220, y: 140 },
+  ad_maillons:    { nom: 'Le Long de la Chaîne', monde: 'cauchemar5', groupe: 'voix', amb: 'neant', x: 160, y: 190 },
+  ad_table:       { nom: 'La Table des Dieux', monde: 'cauchemar5', groupe: 'voix', amb: 'neant', x: 270, y: 200 },
+  ad_veilleur:    { nom: 'La Porte du Veilleur', monde: 'cauchemar5', groupe: 'voix', amb: 'neant', x: 330, y: 130 }
 };

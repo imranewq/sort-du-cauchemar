@@ -1,58 +1,507 @@
 # =====================================================================
-# CINQUIÈME CAUCHEMAR A : LA VOIX DU SORT
-# Le blanc absolu, la chaîne, l'Enchaîné.
+# CINQUIÈME CAUCHEMAR A : LA VOIX DU SORT (version longue)
+#  1. L'autre côté (c8_01), le premier maillon (c8_02) : le Premier
+#     Cauchemar, vu par l'envers.
+#  2. La Faim (c8_03, combat), blessure ou mort.
+#  3. La table des dieux (c8_04), un lieu au choix (c8_05_registre, forge,
+#     quai, chaise) et la fin définitive « La Place Vide » (c8_fin_place).
+#  4. Le Veilleur (c8_06), la rupture (c8_07, combat), cinq issues
+#     (c8_08_*), le Sacre (c8_09), qui mène à a8_choix.
+# La vérité (à garder partout dans l'Acte VIII et l'Épilogue) :
+#  - la Faim a dévoré le monde des dieux ;
+#  - les treize dieux ont fermé la porte, et il fallait que quelqu'un la
+#    tienne de l'intérieur. Ils ont tiré à la courte paille, en trichant :
+#    c'est tombé sur le plus jeune, le Cadet. « On revient dans une heure. »
+#    Ils sont morts dehors (la Plaine des Dieux Morts) ;
+#  - l'Enchaîné, c'est lui. Il ne pousse pas les Portes : il recule sous le
+#    poids, et ça craque. Sa main, sous le Concile, cherche la relève.
+#    « Encore ? » veut dire « encore une heure ? » ;
+#  - le Sort, c'est sa voix. Il parle pour ne pas s'endormir. Les
+#    Cauchemars sont ses souvenirs du monde mort, et des essais : il cherche
+#    qui saurait tenir ;
+#  - la phrase de la Flèche (fin_veilleur) est le mot de la relève : « C'est
+#    l'heure. » On lui a dit de ne pas lâcher avant de l'avoir entendue.
+# Réserve « voix » (evenements/ev_voix.txt).
+# Flags lus plus loin : phrase_prononcee, ecoute_enchaine, enchaine_vu,
+# reproche_sort, veilleur_* (voir l'Épilogue).
 # =====================================================================
 
 === c8_01
 @lieu au_dela
 @effets decouvre au_dela ; flag cauchemar5
 @journal L'autre côté | Tu as franchi la Première Porte.
-De l'autre côté, il n'y a rien. Un blanc absolu, sans haut ni bas. Et au milieu du blanc, une voix. Pas la voix froide et ironique que tu connais depuis l'enfance. Une voix fatiguée. Très vieille.
-[[Tu es venu{|e}.]]
-[[Je ne savais pas si quelqu'un viendrait.]]
-Le Sort. Le Sort lui-même, qui te parle comme on parle à quelqu'un, pas comme on annonce une épreuve.
-[[Je suis ce qui reste de ceux qui ont construit la chaîne. Les dieux de ton Royaume des Rêves. Ils sont morts en la forgeant. Je suis leur dernière volonté.]]
-[[De l'autre côté, il y a ce qu'ils ont enchaîné. Ce qui a dévoré leur monde. J'ai besoin de gardiens pour tenir la chaîne. Les Cauchemars les forgent. Ils sont durs. Ils doivent l'être.]]
-[[Je me suis tu parce que je n'ai plus la force de parler et de tenir en même temps.]]
-* compatissant | Lui demander ce qu'il attend de toi. -> c8_02 ; aff loyaute+2 compassion+1
-* audacieux | Lui reprocher tous ceux qui sont morts dans ses Cauchemars. -> c8_02 ; aff courage+2 ; flag reproche_sort
-* rusé | Lui demander ce qu'il y a vraiment de l'autre côté. -> c8_02 ; aff curiosite+3
-* cruel | Lui demander ce que tu gagnes, toi. -> c8_02 ; aff ambition+3
+Il n'y a pas de chute. Il n'y a pas de sol non plus, pour tomber dessus.
+Il y a du blanc. Tu lèves la main, et tu la vois, très nette, posée sur rien. Tu marches, et tu ne sais pas si tu avances. Tu parles, pour essayer. Le son sort de ta bouche et s'arrête à deux doigts, comme s'il ne voyait pas l'intérêt d'aller plus loin.
+Tu attends les mots. Il y a toujours eu des mots, à ce moment-là. Ton rôle. Ton épreuve. Une petite phrase cruelle, bien tournée.
+La seule chose qui existe, avec toi, c'est la chaîne. Elle passe à ta gauche, à hauteur d'épaule. De près, elle n'est pas d'argent. Elle est usée. Quelqu'un a tenu chaque maillon, si longtemps, que le métal a gardé la forme de la paume.
+Tu poses ta main dans l'empreinte. Elle est beaucoup trop grande. Et sous tes doigts, le métal se met à trembler.
+[[Tu...]]
+Tu ne bouges plus.
+[[Tu es ven...]]
+Ça vient de la chaîne. Ça vient de partout. C'est la voix que tu connais depuis l'enfance. Elle a annoncé ta mort probable cinq fois, sans jamais élever le ton. Elle est méconnaissable. On dirait quelqu'un qui parle en portant une armoire.
+---
+[[Attends. Je change... de main.]]
+Il y a un choc, très loin. Tout le blanc penche, puis se redresse.
+[[Voilà. Tu es venu{|e}. Excuse-moi. D'habitude, je prépare.]]
+« Vous êtes le Sort », dis-tu.
+[[C'est vous qui m'appelez comme ça. Je trouvais que ça faisait sérieux.]] Un souffle. [[Je n'ai pas de rôle pour toi. Je n'ai pas eu le temps. L'épreuve, c'est... tu suis la chaîne. Jusqu'au bout. Et tu regardes. C'est tout. Il faut seulement que quelqu'un regarde.]]
+« Pourquoi vous êtes-vous tu ? »
+[[Parce que je ne peux plus faire les deux. Parler et tenir.]] La voix baisse encore. [[J'ai choisi tenir. Mais c'est long, quand on ne parle pas. Tu n'imagines pas comme c'est long.]]
+Tu penses à toutes ces nuits où tu l'as haï. Tu avais imaginé un juge, un bourreau, une machine. Pas quelqu'un d'essoufflé.
+?flag:compagnons_chaine :: Derrière toi, la chaîne se tend d'un petit coup, puis d'un autre. Ils sont là. Ils tirent. Tu reconnais, dans la vibration, une façon très précise de ne pas trembler.
+?dtag:voix / dtag:secret :: Il y aurait mille choses à lui dire. {defaut} fait le tri à ta place, et n'en laisse passer aucune entière.
+* compatissant | Lui dire de se taire, et de garder son souffle. Tu parleras pour deux. -> c8_02 ; aff compassion+3 ; flag sort_souffle
+* audacieux | « Vous avez tué des millions de gens. » -> c8_02 ; aff courage+2 loyaute+1 ; flag reproche_sort
+* rusé | Lui demander ce qu'il porte. -> c8_02 ; aff curiosite+3 ; flag sort_porte
+* cruel | Lui demander ce que tu y gagnes, toi. -> c8_02 ; aff ambition+3 ; flag sort_gagne
 
 === c8_02
-@lieu au_dela
-@journal L'Enchaîné | Tu as vu ce que la chaîne retient.
-?flag:reproche_sort :: [[Je sais. Je les compte tous. Je n'oublie jamais.]] Pour la première fois, la voix du Sort tremble.
-Le blanc se déchire. Et tu la vois. La forme enchaînée, de près. Elle n'est pas un monstre. Elle n'a pas de forme du tout. Elle est une absence, un trou dans le monde, une faim qui a pris la place de tout ce qu'elle a mangé.
-Elle te parle, elle aussi. Avec ta voix.
-« Il te ment. Il ne protège rien. Il garde pour lui. Libère-moi, et je te donnerai tout ce qu'il t'a refusé. Le pouvoir de ne plus jamais avoir peur. Le pouvoir de décider seul{|e}. »
-?flag:sacrifie / aff:cruaute>=25 :: Une part de toi l'écoute. Une part de toi a toujours écouté ce genre de voix.
-* audacieux | La défier. Tu ne seras jamais à elle. -> c8_03 ; aff courage+3 ; test aff:courage>=32 / flag:exploit_cauchemar4 / flag:compagnons_chaine sinon c8_mort ; compte affront+1
-* compatissant | L'ignorer, et te tourner vers le Sort. -> c8_03 ; aff loyaute+3
-* rusé | Lui répondre en prononçant la phrase de la Flèche Écarlate. -> c8_03 ; aff curiosite+3 ; flag phrase_prononcee ; si flag:fin_veilleur
-* prudent | Laisser {capa} te montrer ce qu'elle est vraiment, derrière ta propre voix. -> c8_03 ; aff curiosite+2 ; si famille:perception / famille:esprit ; flag enchaine_vu
-* cruel | L'écouter jusqu'au bout. -> c8_03 ; aff ambition+2 cruaute+2 ; flag ecoute_enchaine
+@lieu ad_maillons
+@effets decouvre ad_maillons
+@journal Le premier maillon | Tu as revu ton Premier Cauchemar, de l'autre côté.
+?flag:sort_souffle :: Tu parles. De n'importe quoi. Du prix du pain, d'une chanson. Le Sort ne répond pas. Mais la chaîne, sous ta main, tremble un peu moins, et tu continues, et tu t'aperçois que tu es en train de lui raconter ta vie, à lui qui était là.
+?flag:reproche_sort :: [[Onze millions quatre cent mille deux cent six]], répond-il aussitôt. [[Sept. Pardon. Sept, à l'instant.]] Et comme tu ne dis rien : [[Je les compte tous. Je n'ai pas le droit de perdre le compte. C'est la seule politesse qui me reste.]]
+?flag:sort_porte :: [[Une porte]], dit-il. [[Je tiens une porte fermée. Du mauvais côté.]] Et il ne dit plus rien pendant longtemps. Tu te demandes lequel des deux côtés est le mauvais.
+?flag:sort_gagne :: [[Ah]], fait-il. Il a l'air presque soulagé. [[Une vraie question de candidat. Je ne sais pas. On ne m'a rien promis non plus. Une heure, on m'a dit. Et du gâteau.]]
+Tu suis la chaîne. Chaque maillon est grand comme une maison. Dans chacun, comme dans un cadre, il y a quelque chose qui bouge.
+Dans le premier, il y a toi.
+?cauchemar:col :: Tu as un seau à la main, et un anneau à la cheville. Il neige. Tu avais oublié combien tu étais maigre. Derrière toi, sur le rempart, un vieil esclave à la barbe gelée te regarde, inquiet, et il ne te regarde pas comme un personnage. Il te regarde comme quelqu'un.
+?cauchemar:nav :: Tu es pieds nus sur un pont, une brosse à la main. La brume est là, toute noire. Delia, le second, crie un ordre. Entre deux ordres, quand elle croit que personne ne la voit, elle regarde l'eau. Elle regarde l'eau chaque nuit. Tu ne l'avais pas su.
+?cauchemar:vaudrenne :: Tu es dans une charrette, sous la pluie, parmi les morts. Le vieil Ancel tient la bride. Il se retourne, et il remonte la bâche sur tes épaules, avant que tu te réveilles. Tu ne l'avais pas su.
+?cauchemar:cloches :: Tu dors dans une cellule de pierre, le crâne rasé. Un vieux moine est debout sur le seuil. Il a déjà posé un doigt sur ses lèvres. Il s'entraîne. Il ne sait pas comment l'annoncer, à toi non plus. Il a dû l'annoncer à beaucoup de monde.
+?cauchemar:mine :: Il fait noir. Il n'y a que des voix, l'une après l'autre. Et puis un trou, un silence, à l'endroit où tu dors. Et une petite voix d'enfant qui chante deux notes au lieu d'une, la sienne et la tienne, pour qu'on ne te laisse pas.
+---
+[[Celui-là, je m'en souviens bien]], dit le Sort. [[C'étaient de vraies gens. Je les ai connus. J'habitais au-dessus.]]
+« Ils existaient ? »
+[[Avant. Tout existait, avant. Il y avait des villes, des mines, un garçon qui jouait mal de la flûte. Tout a été mangé. Il ne reste que ce que j'en ai gardé. Alors je le repasse. Dans l'ordre, dans le désordre. Et je mets quelqu'un dedans. Pour voir.]]
+« Pour voir quoi ? »
+[[Si quelqu'un fait autrement.]]
+Dans le maillon, l'image arrive au bout. Elle tremble, et elle recommence. Tu te vois ouvrir les yeux. Tu as si peur. Tu voudrais lui crier quelque chose, à cet enfant. Tu cherches quoi. Il n'y a rien d'utile.
+* compatissant | Regarder les autres, cette fois. Pas toi. Les autres. -> ~voix*2>c8_03 ; aff compassion+3 ; flag maillon_autres
++ Tu restes jusqu'à la fin. Puis tu regardes encore. Tu apprends les noms de ceux que tu n'avais pas eu le temps de remarquer. Un cuisinier, une veuve, un type qui riait trop fort. À la troisième fois, l'un d'eux lève la tête, au bord du cadre, comme quelqu'un qui sent un regard sur sa nuque. Il a l'air content.
+* audacieux | Frapper le maillon. Que ça s'arrête. Qu'on les laisse dormir. -> ~voix*2>c8_03 ; aff courage+2 loyaute+1 ; compte affront+1 ; flag maillon_frappe
++ Ça sonne, très longtemps. L'image se fige. Dans le silence, tu entends le Sort retenir sa respiration. [[Ne fais pas ça]], dit-il doucement. [[Si je les laisse dormir, plus personne ne se souvient d'eux.]] L'image repart. Tu avais entaillé le métal. Il se referme sous tes yeux, péniblement, comme une vieille peau.
+* rusé | Chercher, dans l'image, ce que lui avait essayé de te montrer. -> ~voix*2>c8_03 ; aff curiosite+3 ; flag maillon_indice
++ Il y a toujours quelqu'un qui reste. Tu le vois, maintenant. Dans celui-là, dans tous ceux que tu as traversés. Quelqu'un, au fond, qui tient quelque chose depuis trop longtemps, et que personne n'est venu relever. Un seigneur, un capitaine, un abbé, un maçon. [[Tu as mis du temps]], dit le Sort, sans reproche. [[J'ai essayé de le dire de toutes les façons.]]
+* cruel | Dépasser le cadre. Tu as déjà donné. -> ~voix*2>c8_03 ; aff survie+2 cruaute+1 ; compte recul+1 ; flag maillon_passe
++ Tu allonges le pas. Dans les maillons suivants, il y a encore toi, à d'autres âges, dans d'autres neiges, et tu regardes droit devant. À un moment, du coin de l'œil, tu en vois un qui court le long du cadre, à ta hauteur, pour ne pas te perdre. Il court longtemps.
 
-=== c8_mort
-@lieu au_dela
-@special mort
-Tu la défies. Elle rit, avec ta voix, avec toutes les voix que tu as jamais entendues.
-Elle n'a pas besoin de te frapper. Elle t'avale, simplement, comme elle a avalé les dieux. Et la chaîne, quelque part, cède d'un maillon de plus.
-[[Le Suprême a péri. Le Sort se souviendra de ton nom. Il n'y aura bientôt plus personne pour s'en souvenir avec lui.]]
+# ---------------------------------------------------------------------
+# 2. LA FAIM
+# ---------------------------------------------------------------------
 
 === c8_03
-@lieu au_dela
-@effets rang sacre ; cauchemar+1
+@lieu ad_maillons
+@combat
+@journal La Faim | Quelque chose a passé la tête par-dessous la porte.
+Le blanc a une tache.
+Elle est petite, au début. On dirait une miette. Tu clignes des yeux, et elle est grande comme une assiette. Il n'y a rien dedans. Ce n'est pas du noir. Le noir est une couleur. Là, simplement, à cet endroit, il n'y a plus d'endroit.
+[[Ne lui réponds pas]], dit le Sort très vite. [[Il y en a toujours un peu qui passe sous la porte. Je n'ai que deux mains. Ne lui réponds...]]
+« Bonsoir », dit la tache.
+C'est ta voix. Pas celle que tu as maintenant. Une voix plus petite, un peu enrouée. Celle d'un soir où tu n'avais pas mangé, et où tu disais que ça allait.
+[[...]]
+Il n'y a pas de rang. Le Sort n'a jamais trouvé de mot assez bas.
+« Il t'a dit que j'étais méchante ? » demande la Faim. Elle s'approche. Elle marche avec tes jambes. « Je ne suis pas méchante. Je suis comme toi. J'ai commencé par avoir faim, et personne n'a rien donné, alors j'ai pris. Et après, j'avais encore faim. Tu te rappelles ? Ça ne se remplit pas. On croit que oui. »
+---
+Tu recules, et le blanc, derrière toi, est plus mince.
+?flag:sacrifie / aff:cruaute>=46 :: Tu l'écoutes. Il y a une part de toi qui a toujours écouté cette voix-là. Elle lui fait même un peu de place, sur le banc.
+« Je ne veux pas te manger tout de suite », dit-elle. « Je voudrais juste goûter. »
+Elle tend ta main. Elle te touche le front.
+Et il te manque quelque chose. Tu ne sais pas quoi. C'était là il y a une seconde, c'était un visage, ou une odeur de cuisine. Il y a un bord, et le bord est très propre. Elle ferme les yeux. Elle mâche.
+« Oh », dit-elle avec ta voix d'enfant. « Quelqu'un t'aimait. »
+?dtag:faim :: {defaut} se lève en toi, d'un bond. Il l'a reconnue. C'est sa mère.
+?dtag:memoire :: Pour une fois, {defaut} t'a protégé{|e} : il y avait déjà des trous partout, elle a l'air un peu perdue.
+* audacieux | La frapper. Tant pis si ta main ne revient pas. -> c8_04 ; aff courage+3 ; compte affront+1 ; test aff:courage>=84 / aff:survie>=90 / flag:exploit_cauchemar4 & aff:courage>=74 sinon c8_mort ; flag faim_frappee ; blessure main_mangee Main effacée :: Tu as frappé la Faim. Il te manque deux doigts, et tu ne te rappelles pas les avoir eus. Tes gants, eux, s'en souviennent.
+* rusé | Lui donner à manger ce que tu voudrais oublier. -> c8_04 ; aff ruse+3 ; test aff:ruse>=57 / aff:curiosite>=58 / famille:esprit sinon c8_blesse ; flag faim_nourrie ; bloque dtag:souvenirs :: {defaut} : tout ce que tu voudrais lui jeter te colle aux doigts.
+* prudent | Mettre {capa} entre elle et toi, et reculer le long de la chaîne, sans un mot. -> c8_04 ; aff survie+3 ; si famille:garde / famille:ombre / famille:mouvement / famille:element / famille:soin ; compte recul+1 ; flag faim_tenue
+* rusé | Laisser {capa} te montrer ce qu'il y a derrière ta propre voix. -> c8_04 ; aff curiosite+3 ; si famille:perception / famille:esprit / famille:parole / famille:mort ; flag enchaine_vu
+* audacieux | La repousser sous la porte avec {capa}, à deux mains, comme on repousse la mer. -> c8_04 ; aff courage+2 ; si famille:force / famille:element / famille:mort ; compte affront+1 ; test aff:courage>=74 / aff:survie>=82 sinon c8_blesse ; flag faim_repoussee
+* compatissant | Lui dire que toi aussi, tu as eu faim. Et ne pas retirer ta main. -> c8_04 ; aff compassion+3 ; test aff:compassion>=93 / aff:loyaute>=62 / famille:parole & aff:compassion>=80 / famille:soin & aff:compassion>=80 sinon c8_blesse ; flag faim_main
+* cruel | L'écouter jusqu'au bout. -> c8_04 ; aff ambition+2 cruaute+2 ; flag ecoute_enchaine
+
+=== c8_blesse
+@lieu ad_maillons
+@effets blessure trou_nom Trou au milieu :: La Faim a mangé un souvenir de toi, un gros. Autour, tout tient encore. Au milieu, il y a du vent. ; flag faim_mord
+@journal Une bouchée | La Faim a pris quelqu'un.
+Elle ne goûte plus. Elle mord.
+Ça ne fait pas de bruit, et ça ne fait pas mal, et tu voudrais que ça fasse mal. Tu sens passer des choses. Elles s'en vont l'une derrière l'autre, comme une famille qu'on expulse, avec leurs petites valises. Un été. Un chien. La manière exacte dont quelqu'un disait ton prénom.
+?orig:peripherie :: Il y avait une vieille femme, avec un auvent. Elle te demandait toujours quelque chose. Tu as la question sur le bout de la langue. C'était une question toute simple.
+?orig:ville :: Il y avait une femme dans une cuisine de vingt-deux mètres carrés. Tu vois la cuisine. Tu vois le tablier. Le tablier est vide.
+?orig:orphelinat :: Il y avait un lit, à côté du tien. Quelqu'un ronflait dedans. Tu te souviens très bien du ronflement.
+?orig:vassal :: Il y avait un homme qui se tenait très droit, avec un plateau. Tu vois le plateau.
+Tu cries. Tu te jettes dessus, tu arraches, tu ne sais même pas ce que tu essaies de reprendre.
+---
+[[Lâche-la !]] hurle le Sort. Tu ne savais pas qu'il pouvait hurler. [[Lâche cet enfant !]]
+La chaîne claque comme un fouet. Tout le blanc bascule. La tache s'écrase, se déchire, elle file sous quelque chose, très loin, avec un bruit de rat.
+Puis il y a un craquement. Long, sourd. Il vient d'en face, de là où va la chaîne. Quelqu'un vient de lâcher une seconde pour te venir en aide, et quelqu'un le paie.
+[[Ce n'est rien]], halète la voix. [[Ce n'est rien. J'ai rattrapé. Tu l'as encore ? Celle que tu cherches ?]]
+Tu cherches. Il y a un bord très propre.
+[[Moi, je l'ai]], dit le Sort au bout d'un moment. [[J'ai tout gardé. Je te la raconterai, si on a le temps.]]
+* prudent | Avancer. En te tenant à la chaîne, comme un aveugle. -> c8_04 ; aff survie+2
+* compatissant | « Merci. » C'est la première fois que tu le lui dis. -> c8_04 ; aff compassion+3 ; flag sort_merci
+
+=== c8_mort
+@lieu ad_maillons
+@special mort
+Tu frappes, et ton poing entre.
+Il entre sans rencontrer de résistance, et ton bras le suit. Tu ne sens rien. Tu regardes ton épaule avec étonnement. À quoi servait-elle ? Tu avais quelque chose à faire, avec. Un métier, une promesse.
+« Merci », dit la Faim, très poliment, la bouche pleine.
+[[Non]], dit une voix. [[Non, non, pas toi, tu y étais presque.]]
+---
+Il reste de toi un moment encore. Une façon de se tenir. Une vieille colère. Un bol, dans des mains froides. Elle le garde pour la fin.
+Et quand il n'y a plus de bol, il n'y a plus de mains.
+Quelque part, un fonctionnaire cherche un dossier. Il y a la chemise, il y a l'étiquette. Il retourne l'étiquette. Il se demande pourquoi il s'est levé.
+[[Onze millions quatre cent mille deux cent huit]], dit le Sort. Il essaie de se rappeler ton nom. Il est le seul à l'avoir encore, et ses mains tremblent si fort.
+[[Le Suprême a péri.]]
+
+# ---------------------------------------------------------------------
+# 3. LA TABLE DES DIEUX
+# ---------------------------------------------------------------------
+
+=== c8_04
+@lieu ad_table
+@effets decouvre ad_table
+@journal La table des dieux | Treize couverts, treize chaises, et des pailles.
+?flag:faim_frappee :: Elle s'est enfuie en se tenant la joue. Elle avait l'air vexée, comme une enfant que l'on n'avait encore jamais giflée. Tu as remis ton gant. Il flotte.
+?flag:faim_nourrie :: Tu lui as donné ta pire nuit. Elle l'a mangée debout. Elle a fait une drôle de figure. « C'est amer », a-t-elle dit, et elle s'est éloignée en s'essuyant la langue. Tu te sens plus lég{er|ère}. Tu as le sentiment d'avoir jeté quelque chose qui te tenait debout.
+?flag:faim_tenue :: Tu as reculé une heure, ou un siècle. Elle grignotait {capa}, par les bords, avec patience. « Tu es triste, comme compagnie », a-t-elle fini par dire. Elle est retournée se coucher sous la porte.
+?flag:enchaine_vu :: Tu as regardé derrière la voix. Tu t'attendais à une bête. Il n'y avait rien. Ni dents, ni ruse, ni colère : un trou, qui répète ce qu'on y a crié. Elle s'est tue quand tu as compris. Elle attendait que tu parles, pour savoir quoi dire.
+?flag:faim_repoussee :: Tu l'as repoussée jusqu'au bas de la porte, et tu as bouché la fente avec ton manteau. [[Tiens]], a dit le Sort. [[Je n'y avais jamais pensé, au manteau.]]
+?flag:faim_main :: Elle a mangé un peu de ta main. Puis elle s'est arrêtée. Elle regardait tes doigts dans les siens. « Pourquoi tu ne l'enlèves pas ? » a-t-elle demandé. Tu n'as pas su quoi répondre. Elle est partie à reculons.
+?flag:ecoute_enchaine :: Tu l'as écoutée jusqu'au bout. « Il garde tout pour lui », a-t-elle dit. « Ouvre, et tu n'auras plus jamais faim. Il n'y aura plus rien à vouloir. » C'était très raisonnable. Elle t'a laissé son adresse. Elle est à l'intérieur.
+?flag:faim_mord :: Tu marches avec un courant d'air au milieu de la poitrine. De temps en temps, tu te retournes pour voir si quelqu'un te suit. Tu ne sais plus qui.
+Au milieu du blanc, il y a une table.
+Elle est ronde, elle est immense. On y a mis une nappe. Il y a treize chaises, et devant chacune, une assiette, un verre, une serviette pliée en forme d'oiseau. Il y a un gâteau, au milieu, avec une part découpée, et la part est encore là, sur la pelle.
+Douze serviettes sont dépliées. On a bu dans douze verres. On est parti vite : trois chaises sont renversées.
+---
+À la treizième place, la chaise est plus haute que les autres. C'est une chaise pour quelqu'un de petit.
+[[C'est là]], dit le Sort. [[C'est le dernier soir. Je le repasse souvent. Je connais les répliques.]]
+Devant l'assiette, il y a une poignée de pailles. Douze longues, une courte. Tu les prends. Tu regardes la courte. Elle n'a pas été coupée au couteau, comme on fait pour un tirage. Elle est pliée, mordue. Quelqu'un l'a cassée, après, dans sa main fermée. Quand il a vu à qui c'était le tour de tirer.
+Tu penses à une autre table ronde, au-dessus d'un gouffre. Treize sièges. On y jette toujours le plus léger.
+« Ils ont triché », dis-tu.
+Il y a un silence.
+[[Ah]], dit le Sort.
+Ça dure. Le blanc est parfaitement immobile.
+[[Je me disais, aussi]], reprend-il. [[J'ai eu un peu de temps pour y réfléchir. Je me disais : ils étaient très pressés que je tire.]] Puis, très vite : [[Mais ils avaient dit qu'ils revenaient. Dans une heure. Ils l'ont tous dit.]]
+Tu as marché sur eux. Tu as campé dans leurs côtes. Tu as vu une plaine grise où douze géants étaient couchés, tournés vers le même point, la main tendue. Personne n'avait jamais compris vers quoi.
+* compatissant | « Ils revenaient. Ils sont tombés en route. Tous les douze, la main tendue vers toi. » -> c8_05 ; aff compassion+3 ; flag table_revenaient
+* audacieux | « Ils ne revenaient pas. Et tu as tenu quand même. » -> c8_05 ; aff courage+2 loyaute+1 ; flag table_verite
+* rusé | Ne rien dire, et mettre la paille cassée dans ta poche. -> c8_05 ; aff ruse+1 curiosite+2 ; flag table_paille ; souvenir La Courte Paille :: Une paille cassée dans une main fermée, il y a très longtemps. Le premier mensonge du monde, ou le premier dont on ait la preuve.
+* prudent | T'asseoir une minute. Tu es si fatigué{|e}. -> c8_fin_place ; aff survie+1 ; flag table_assis
+
+=== c8_fin_place
+@lieu ad_table
+@special fin La Place Vide
+@journal La Place Vide | Tu t'es assis{|e} à la table des dieux, une minute.
+Une minute. Tu prends une chaise, n'importe laquelle. Elle est à la bonne hauteur.
+[[Pas là]], dit le Sort. [[Ne t'assois pas là, s'il te plaît. Ils vont revenir. C'est leur place.]]
+« Je sais », dis-tu. « Je la garde. »
+Le gâteau est au miel. Il a le goût qu'avaient les choses quand tu étais petit{|e}, et que tu les imaginais derrière une vitre. Tu en manges une part. Il en reste autant.
+On est bien. Il n'y a personne. Tu n'avais jamais remarqué comme tu étais fatigué{|e}. Ça remonte de très loin, ça s'assoit à côté de toi, et ça pose la tête sur ton épaule.
+---
+[[Il faut te lever]], dit la voix.
+« Dans une heure. »
+[[C'est ce qu'ils disaient.]]
+Tu hoches la tête. Tu plies ta serviette. Tu essaies d'en faire un oiseau, ça ne marche pas, tu recommences. Tu as tout le temps. Tu as oublié ce que tu tenais, en arrivant, et devant quelle porte on t'attend, et combien ils sont à tirer.
+?flag:compagnons_chaine :: Il y a un petit coup, sur la chaîne, quelque part. Puis un autre. Ils sont têtus. Ça fait tinter les verres. Au bout d'un moment, ça ne les fait plus tinter.
+Le blanc s'assombrit, par le bord. Quelqu'un dit bonsoir avec ta voix, et tire la chaise d'à côté.
+« Je peux finir ? » demande-t-elle en montrant ton assiette.
+Tu la pousses vers elle. Tu as été bien élevé{|e}, finalement.
+[[Quatorze couverts]], murmure le Sort. Il n'y a plus que lui pour compter.
+[[Le Suprême est à table. Il ne se lèvera plus.]]
+
+=== c8_05
+@lieu ad_table
+@journal La chaîne, plus loin | Il ne reste plus beaucoup de maillons.
+?flag:table_revenaient :: [[Tournés vers moi ?]] a demandé le Sort. [[Tous ?]] Et tu les as décrits, un par un. Celui sur le flanc. Celle dont la main fait de l'ombre à mille tentes. Il les reconnaissait. [[C'est Ouma]], disait-il. [[Elle avait mal au genou.]] À la fin, il a dit : [[Alors ce n'était pas la peine d'être fâché.]] Tu ne lui as pas parlé de la paille.
+?flag:table_verite :: [[Oui]], a dit le Sort. [[Bon.]] Un temps. [[Je crois que je le savais vers la quatre centième année. Mais à ce moment-là, il y avait vous, de l'autre côté. Vous veniez d'inventer le pain. Je ne pouvais pas lâcher sur des gens qui venaient d'inventer le pain.]]
+?flag:table_paille :: [[Tu as pris quelque chose ?]] a demandé le Sort. « Non », as-tu dit. Il n'a pas insisté. Il est très poli. Tu as la paille dans la poche, et elle te brûle la cuisse.
+Tu quittes la table. En partant, tu as redressé les trois chaises. On ne sait jamais.
+Le blanc a changé. Il est rayé. Il y a des ombres, dessous, des formes, comme derrière un drap. Le tremblement, dans la chaîne, est devenu si fort que tes dents claquent. Il vient de là-bas, tout au bout. Tu commences à entendre une respiration.
+[[Tu y es presque]], dit la voix. [[Je suis un peu... Je ne suis pas très présentable. Tu peux prendre ton temps. Il y a d'autres choses à voir. Il y a le bureau.]]
+« Tu ne veux pas que j'arrive ? »
+[[Si]], dit le Sort. [[J'ai seulement peur que tu sois déçu{|e}.]]
+---
+La chaîne se sépare en plusieurs fils, à cet endroit, avant de se rejoindre plus loin. Tu as le temps d'en suivre un.
+Le premier passe dans une pièce tapissée de tiroirs. Le deuxième rougeoie : une forge, et des marteaux abandonnés. Au bout du troisième, il y a un quai, avec des gens debout, beaucoup de gens, et des valises. Et le quatrième passe simplement derrière une chaise vide, tournée vers toi, avec une couverture sur le dossier.
+* rusé | Les tiroirs. Il doit y en avoir un à ton nom. -> c8_05_registre ; aff curiosite+2
+* audacieux | La forge. Voir comment on fait une chaîne, et comment on la défait. -> c8_05_forge ; aff courage+1 curiosite+1
+* compatissant | Le quai. Ce sont ceux qui ne se sont pas réveillés. -> c8_05_quai ; aff compassion+2
+* prudent | La chaise. Quelqu'un l'a préparée. -> c8_05_chaise ; aff loyaute+2
+
+=== c8_05_registre
+@lieu ad_maillons
+@journal Le bureau | Onze millions de tiroirs, et une seule écriture.
+Ce ne sont pas des tiroirs. Ce sont des boîtes à chaussures, à perte de vue, avec des étiquettes. Au milieu, un petit bureau, une lampe. Des crayons mâchés.
+[[Ne regarde pas trop le désordre.]]
+Tu ouvres une boîte, au hasard. « MARTHE K., quatorze ans, morte au deuxième jour. » Dedans, il y a une feuille. Le rôle, l'épreuve. Et en dessous, d'une écriture appliquée : « A partagé son eau. A dit une blague au garde. Peur des chevaux. Je n'aurais pas dû mettre les chevaux. »
+Tu en ouvres une autre. « N'a pas eu le temps. Aimait dessiner. » Une autre. « Très méchant. A tué trois candidats. A pleuré la nuit. Je ne sais pas quoi en penser. » Il y en a onze millions. Il a écrit quelque chose dans chacune.
+---
+La tienne est sur le bureau. Elle est ouverte. Il devait la relire quand tu es arrivé{|e}.
+Elle est pleine à craquer. Tu lis ton Premier Cauchemar. Il y a trois versions de la même phrase, raturées : « Bienvenue dans ton Premier Cauchemar, candidat. » À côté, dans la marge : « Trop froid ? » Et dessous : « Laisser froid. S'il me déteste, il tiendra mieux debout. »
+?compte:meurtre>=6 :: Plus loin, il y a une page avec une colonne de noms. Tu les reconnais. Il a mis, tout en bas : « Je continue à chercher ce que j'ai raté. »
+?compte:epargne>=4 :: Plus loin, il y a une liste de noms. Ceux que tu avais au bout de ta lame, et qui sont vivants. Il a souligné chaque nom. Deux fois.
+Et sur la dernière feuille, il n'y a qu'une ligne, récente, tremblée :
+« Et si c'était toi ? »
+[[Tu ne devais pas voir ça]], dit le Sort.
+* compatissant | Prendre un crayon, et écrire quelque chose dans la boîte de Marthe. -> ~voix*3>c8_06 ; aff compassion+3 ; flag registre_marthe
++ « N'avait plus peur, à la fin. » Tu n'en sais rien. Tu refermes la boîte. [[C'est vrai ?]] demande le Sort. « Oui », dis-tu. Il ne répond pas, mais la lampe, sur le bureau, brille un peu plus fort, et tu l'entends répéter la phrase, tout bas, pour l'apprendre.
+* cruel | Déchirer la dernière feuille. Personne ne t'a demandé ton avis. -> ~voix*3>c8_06 ; aff ambition+1 courage+1 ; compte affront+1 ; flag registre_dechire
++ En deux, en quatre. [[Je comprends]], dit-il. Tu as fait trente pas quand tu entends un petit bruit, derrière. Un bruit de papier que l'on défroisse, et que l'on recolle, avec beaucoup de soin, sans rien dire, au cas où.
+* rusé | Chercher les boîtes de ceux que tu connais. -> ~voix*3>c8_06 ; aff curiosite+3 ; flag registre_amis
++ Il y a celle de Nephis. Une seule ligne : « Ne me doit rien. » Celle de Sunny est fermée par une ficelle, avec un mot : « A demandé que personne ne regarde. » Tu la remets en place. Il y en a une, tout au bout, très vieille, sans nom. Dedans, un dessin d'enfant : treize bonshommes, qui se tiennent par la main. Le plus petit est au milieu.
+
+=== c8_05_forge
+@lieu ad_maillons
+@journal La forge des dieux | Ils ont fait la chaîne avec ce qu'ils avaient.
+Il fait chaud. Les marteaux sont grands comme des clochers, et on les a jetés là, n'importe comment. Sur l'enclume, il reste un maillon à moitié fermé.
+Tu cherches le métal. Il n'y a pas de minerai, pas de creuset. Il y a, le long du mur, douze grandes silhouettes découpées dans la suie, chacune avec un trou, à la place des côtes.
+[[Ils en ont pris chacun une]], dit le Sort. [[Une côte. C'est solide. Ouma pleurait, elle disait que c'était le genou.]]
+C'est donc ça, l'argent noir. Tu poses la main dessus. C'est de l'os.
+---
+Tu regardes le maillon ouvert, et tu comprends quelque chose. Tu as vu une tour, un trône, un concile. Partout où passe cette chaîne, des gens se sont assis dessus, en ont fait un pouvoir, un prix, un secret. Personne n'a jamais essayé de voir comment elle était faite.
+Elle est faite pour être tenue à plusieurs.
+Ça crève les yeux. Il y a treize poignées, sur le premier maillon. Treize, disposées en cercle. Douze sont neuves. On n'a jamais mis la main dessus. La treizième est usée jusqu'à la corde.
+?flag:gouffre_chaine :: Tu te rappelles tes paumes sur la chaîne du Concile. La petite vieille avec ses moufles. Elle s'était calmée tout de suite.
+?flag:secret_cauchemar4 / flag:macon_nom :: Tu penses au maçon de la Tour. « On m'a dit de bâtir autour », disait-il, « et de ne pas poser de questions. » Tu te demandes s'il avait compté les poignées, lui aussi.
+« Pourquoi ils ne sont pas restés ? » demandes-tu. « Il y avait treize places. »
+[[Ils ont dit qu'ils allaient chercher de l'aide]], répond le Sort.
+* rusé | Compter les poignées. Retenir comment elles tournent. -> ~voix*3>c8_06 ; aff curiosite+3 ; flag forge_poignees ; flag etude_chaine
++ Un quart de tour à gauche, et le maillon s'ouvre. Un quart de tour à droite, il se ferme. Il faut être treize, et tourner ensemble. C'est enfantin. Tu recommences les yeux fermés jusqu'à ce que tes poignets le sachent. Personne, en des milliers d'années, ne lui a simplement demandé le mode d'emploi.
+* audacieux | Prendre un marteau, et finir le maillon ouvert. -> ~voix*3>c8_06 ; aff courage+2 loyaute+1 ; flag forge_maillon
++ Le marteau te dépasse de quarante mètres. Tu le soulèves. Tu es Suprême, ça doit servir à quelque chose. Trois coups. Le maillon se ferme en chantant, et au bout de la chaîne, tu entends quelqu'un prendre une grande inspiration, comme lorsqu'on vous desserre un col. [[Oh]], dit le Sort. [[Oh, ça fait du bien.]]
+* cruel | Emporter un éclat de cet os. Un bout de dieu, ça peut couper beaucoup de choses. -> ~voix*3>c8_06 ; aff ambition+2 survie+1 ; flag forge_eclat ; souvenir Éclat de Côte Divine :: Un éclat d'argent noir, qui est de l'os. Il coupe les serments, les couronnes et la plupart des certitudes.
++ Il a la forme de ta main avant même que tu le ramasses. [[C'est à Ouma]], dit le Sort. Puis : [[Garde-le. Elle prêtait tout.]] Tu le glisses dans ta manche. Il est tiède. Tu marches un moment avec le sentiment désagréable d'avoir volé quelqu'un qui t'a dit merci.
+
+=== c8_05_quai
+@lieu ad_maillons
+@journal Le quai | Ceux qui ne se sont pas réveillés attendent quelque chose.
+C'est un quai de gare. Il n'y a pas de rails. Ils sont des milliers, debout, avec des manteaux trop minces, et chacun a, dans la paume, une rune éteinte. Ils ont tous l'âge que tu avais.
+« C'est toi qui viens nous chercher ? » demande un garçon.
+Il a une valise en carton. Il a de la neige sur les épaules. Il est mort d'un froid qui n'existait plus depuis dix mille ans, dans une forteresse dont il n'a jamais su le nom.
+« Je ne sais pas », dis-tu.
+« Ah », dit-il. Il se serre un peu, pour te faire une place. « On nous a dit d'attendre là. »
+?flag:disciple_porte :: Un peu plus loin, il y en a un avec des chaussures dépareillées. Il tousse. Il te voit. Il cache vite ses pieds l'un derrière l'autre, et il te fait un petit signe, comme pour dire que ce n'est pas grave, qu'il avait seulement voulu demander.
+---
+[[Je ne savais pas où les mettre]], dit le Sort. Sa voix est toute petite. [[Je ne pouvais pas les renvoyer, il n'y avait plus de corps. Je ne pouvais pas les laisser partir, il y a la Faim, dehors. Alors je leur ai dit d'attendre. Je leur ai dit : une heure.]]
+Il s'arrête. Tu entends qu'il s'entend.
+[[Oh non]], dit-il.
+Sur le quai, on commence à te regarder. Le bruit court, d'un manteau à l'autre. Quelqu'un est venu. Quelqu'un de vivant. On rajuste un col, on se recoiffe avec les doigts. Une petite fille tend sa valise à un grand, pour avoir les mains libres.
+« On part ? » demande le garçon.
+* compatissant | Leur dire que oui. Bientôt. Et rester jusqu'à ce que tu aies serré toutes les mains du premier rang. -> ~voix*3>c8_06 ; aff compassion+3 ; flag quai_promis ; flag quai_vu
++ Il y en a neuf cents, au premier rang. Elles sont glacées. Tu fais le rang entier. À chaque main, tu dis ton nom, et on te dit le sien, et tu découvres que c'est la seule chose qu'ils voulaient. À la fin, tu ne sens plus tes doigts. Derrière, le deuxième rang avance d'un pas.
+* audacieux | Leur apprendre la vérité. Qui les a mis là, et pourquoi. -> ~voix*3>c8_06 ; aff courage+2 loyaute+1 ; flag quai_verite ; flag quai_vu
++ Ils t'écoutent. Il y a de la colère, un peu, qui passe comme un coup de vent. Puis le garçon à la valise demande : « Il est tout seul ? » « Oui », dis-tu. « Depuis longtemps ? » Ils se consultent du regard. « On pourrait aller l'aider », dit la petite fille. « On ne fait rien, là. »
+* prudent | Repartir sans promettre. Tu as trop vu ce que valaient les promesses, ici. -> ~voix*3>c8_06 ; aff survie+1 loyaute+1 ; flag quai_silence ; flag quai_vu
++ « Je ne peux rien vous jurer », dis-tu. Le garçon hoche la tête avec gravité. « C'est la première fois qu'on nous le dit », répond-il. Il ouvre sa valise. Dedans, il n'y a rien, évidemment. Il en sort quand même quelque chose, et il te le met dans la main. Tu fermes les doigts dessus.
+
+=== c8_05_chaise
+@lieu ad_maillons
+@journal La chaise | On l'a préparée pour toi, et pour beaucoup d'autres.
+C'est une chaise de cuisine, paillée, avec un pied recollé. La couverture est tricotée. Elle a un trou, qu'on a reprisé d'une autre couleur.
+[[C'est pour quand quelqu'un vient]], explique le Sort. [[Je me suis dit qu'il serait fatigué.]]
+Tu fais le tour. Au dos, sur le bois, il y a des encoches. Tu les comptes. Quatre. À côté de chacune, un mot. « N'est pas entré. » « A eu peur, a bien fait. » « A crié. » Et le dernier, il y a longtemps : « S'est assis. Est resté tout un après-midi. M'a parlé de ses poules. N'a pas pu. A demandé pardon. »
+« Il s'appelait comment ? »
+[[Oberon. Il était jeune. Il avait deux manteaux.]]
+---
+Tu t'assois. C'est une chaise. Il ne se passe rien. D'ici, on voit la chaîne filer jusqu'au bout, et au bout, une masse sombre, penchée, qui bouge à peine. Tu devines un dos.
+Voilà ce qu'il a vu, Haldane. Il est venu jusqu'à cette chaise. Il a vu ce dos. Il est reparti, et il a dit aux Souverains qu'il n'avait jamais monté la dernière marche. Et on lui a demandé de tuer ceux qui la monteraient, et il s'est dit, peut-être, que c'était leur rendre service.
+[[Tu n'es pas obligé{|e}, tu sais]], dit le Sort. [[Je tiens encore. Je le dis à tout le monde. Je tiens très bien.]]
+La chaîne fait un bruit affreux.
+* compatissant | Te lever, et plier la couverture sur ton bras. Il doit avoir froid. -> ~voix*3>c8_06 ; aff compassion+3 ; flag chaise_couverture
++ Elle est lourde, elle sent la laine et la poussière d'étoile. [[C'est pour toi]], proteste le Sort. « J'ai chaud », dis-tu. Tu l'as sur le bras, et tu avances, et la masse sombre, là-bas, a cessé tout à fait de bouger, comme quelqu'un qui essaie d'avoir l'air naturel.
+* prudent | Rester assis{|e}, un moment. Lui raconter ta journée. -> ~voix*3>c8_06 ; aff loyaute+3 ; flag chaise_journee
++ Tu parles de la pluie. Tu parles d'un type qui t'a bousculé{|e} dans la rue. Au milieu d'une phrase, il rit. C'est un son rouillé, incrédule, un son d'enfant. Quelque part dans le monde éveillé, pendant trois secondes, toutes les Portes ont cessé de trembler. Personne n'a jamais su pourquoi.
+* audacieux | Graver une cinquième encoche. « Est allé{|e} au bout. » -> ~voix*3>c8_06 ; aff courage+3 ; flag chaise_encoche
++ [[Tu ne le sais pas encore]], dit-il. « Si », réponds-tu. Tu souffles sur les copeaux. Il ne dit plus rien. Mais, sur les cent pas suivants, tu as l'impression très nette que la chaîne, devant toi, se redresse un peu, comme on se tient mieux quand on attend quelqu'un.
+
+# ---------------------------------------------------------------------
+# 4. LE VEILLEUR
+# ---------------------------------------------------------------------
+
+=== c8_06
+@lieu ad_veilleur
+@effets decouvre ad_veilleur
+@journal Le Veilleur | Tu es arrivé{|e} au bout de la chaîne.
+D'abord, tu vois la porte.
+Elle n'a rien d'une porte de légende. Elle est en bois. Elle est haute comme le ciel, avec une traverse, des planches, un loquet, une porte de grange. Et elle est ouverte. De la largeur d'un bras, pas plus. Dans l'entrebâillement, il n'y a rien. Tu détournes les yeux.
+Puis tu vois celui qui la tient.
+Il a le dos contre le battant. Ses pieds ont creusé deux tranchées dans le blanc, longues comme des fleuves, à force de reculer. La chaîne lui fait douze fois le tour. Il l'a passée sur ses épaules, autour de ses bras, il s'est attaché lui-même, pour les moments où il s'endormirait. L'anneau de son poignet droit est cassé. C'est ce bras-là qui passe à travers le sol, à tâtons, de temps en temps.
+Il est immense. Il est très maigre. Et il a neuf ans.
+Pas neuf ans depuis longtemps. Il a neuf ans. Il a les genoux sales. Il a une dent qui bouge.
+[[...]]
+« Bonjour », dit l'Enchaîné.
+---
+C'est la même voix. Mais sans les crochets, sans le métal, sans toute cette belle cruauté qu'il y mettait. Une voix d'enfant qui a pris froid.
+« Je faisais une grosse voix », explique-t-il, gêné. « Je me disais que les gens écouteraient mieux. »
+?flag:porte_fermee :: Il regarde ta main. « Je te connais », dit-il. « Tu m'as tenu les doigts, une fois. À travers une Porte, dans un marché. J'ai serré trop fort. J'étais content. »
+?flag:gouffre_ecoute :: « Encore ? » avait demandé la main, sous le Concile. Tu comprends, maintenant. Encore combien de temps. Encore une heure ?
+?flag:rate_tasse / flag:gouffre_silence :: « Je n'avais pas voulu renverser la tasse », dit-il encore. « Ils criaient tous. »
+?flag:gouffre_frappe :: Il a un pansement au doigt. Une petite entaille, qui n'a jamais guéri. Tu sais très bien qui l'a faite. Il s'aperçoit que tu regardes. Il cache sa main derrière son dos, et la porte s'ouvre de deux doigts.
+« Tu as vu tout le chemin ? » reprend-il. Il pousse, il souffle, il se recale. « Alors je peux te demander. On m'a dit de ne pas lâcher avant la relève. On m'a dit : il y aura une phrase. Je l'attends. Je l'ai cachée un peu partout, chez vous, des fois que quelqu'un l'aurait oubliée. »
+Il te regarde. Il a des yeux gris, grands comme des lacs, avec des cernes.
+« C'est toi, la relève ? » demande l'enfant.
+Derrière lui, avec ta voix, quelqu'un rit doucement.
+* compatissant | « Oui. » -> c8_07 ; aff loyaute+3 compassion+1 ; flag veilleur_oui
+* audacieux | « Je ne sais pas. Mais je suis là. » -> c8_07 ; aff courage+2 loyaute+1 ; flag veilleur_la
+* rusé | « Il ne devrait pas y avoir de relève. Il devrait y avoir du monde. » -> c8_07 ; aff curiosite+2 compassion+1 ; flag veilleur_monde
+* cruel | « Non. Je suis venu{|e} voir si ça valait la peine. » -> c8_07 ; aff ambition+2 cruaute+1 ; flag veilleur_non
+
+=== c8_07
+@lieu ad_veilleur
+@combat
+@journal La porte | L'enfant a tenu dix mille ans. Il vient de lâcher.
+?flag:veilleur_oui :: Il ferme les yeux. Tu vois ses épaules descendre, d'un coup, comme un mur qui s'écroule. « Oh », dit-il. « Oh, d'accord. » Il n'aurait pas dû se détendre. Personne ne lui avait appris à le faire progressivement.
+?flag:veilleur_la :: « C'est bien aussi », dit-il après réflexion. Il te sourit. Il y a un trou, à la place d'une dent. Et la dent d'à côté tombe, là, juste à ce moment, et il est si étonné qu'il porte la main à sa bouche. La main qui tenait la porte.
+?flag:veilleur_monde :: « Du monde ? » répète-t-il. Il essaie d'imaginer. Tu le vois chercher : treize chaises, des rires, une nappe. Il l'imagine si fort qu'il oublie, le temps d'un battement de cœur, où il est.
+?flag:veilleur_non :: « Ah », dit-il. Il hoche la tête plusieurs fois. « Non mais c'est normal. C'est normal. » Il renifle. Il veut s'essuyer le nez, et il n'a que deux mains, et il lève celle qu'il ne fallait pas.
+La porte s'ouvre.
+Ça ne fait pas de bruit. Le blanc, simplement, se met à couler dans l'autre sens. La chaîne casse à trois endroits. L'enfant est jeté en avant, il roule, il se rattrape au loquet, à une main, les jambes dans le vide.
+« Pardon », crie-t-il. « Pardon, pardon ! J'ai pas fait exprès ! »
+---
+Et elle entre.
+Elle n'est plus une tache. Elle n'est plus une petite voix enrouée. Elle a la taille de tout ce qu'elle a mangé. Tu vois des villes tourner dedans, des mers, des soleils éteints, et chacun a gardé, sur le bord, la marque des dents. Elle porte ta figure. Elle l'a mise pour te faire plaisir.
+[[...]]
+« C'est ouvert », dit-elle. Elle est émerveillée. « C'est enfin ouvert. »
+De l'autre côté du monde, dans un marché, dans une citadelle, dans une chambre d'enfant, il y a des gens qui lèvent la tête. Ils ne savent pas pourquoi. Ils ont froid, tout à coup.
+?flag:compagnons_chaine :: Dans ton dos, la chaîne se tend si fort qu'elle chante. Ils ont compris. Ils tirent. Tu entends Nephis, à travers tout ce blanc, dire un seul mot, le tien.
+Il y a une porte. Il y a toi. Et il n'y a personne d'autre.
+?blessure:nombre>=2 :: Tu as laissé des morceaux de toi partout. Tu penses, bizarrement, que ça fera moins à manger.
+* audacieux | Mettre ton dos contre la porte. Et pousser. -> c8_08_dos ; aff courage+3 loyaute+2 ; test aff:courage>=86 / aff:loyaute>=66 / aff:survie>=92 / flag:compagnons_chaine sinon c8_mort_porte ; flag veilleur_dos
+* prudent | Prendre l'enfant par la main, avec {capa}, et tenir à deux. -> c8_08_dos ; aff survie+2 loyaute+1 ; si famille:garde / famille:force / famille:soin / famille:element / famille:mouvement ; flag veilleur_deux
+* rusé | Prononcer la phrase de la Flèche Écarlate. -> c8_08_phrase ; aff curiosite+3 ; si flag:fin_veilleur ; flag phrase_prononcee
+* rusé | Treize poignées. Un quart de tour. Appeler tous ceux qui sont sur le quai. -> c8_08_quai ; aff compassion+2 curiosite+2 ; si flag:forge_poignees / flag:quai_vu ; compte commande+1 ; test aff:compassion>=88 / aff:loyaute>=60 / aff:curiosite>=60 / famille:parole sinon c8_mort_porte ; flag veilleur_quai
+* cruel | « Assieds-toi », lui dire. « On va parler, toi et moi. » -> c8_08_parole ; aff ambition+3 ruse+1 ; test aff:ambition>=36 / flag:ecoute_enchaine / flag:trone_pris / flag:enchaine_vu sinon c8_mort_porte ; flag veilleur_parole
+* rusé | Tourner {capa} vers elle, et lui montrer ce qu'elle est. -> c8_08_parole ; aff curiosite+2 courage+1 ; si famille:esprit / famille:perception / famille:ombre / famille:parole / famille:mort ; flag veilleur_miroir
+
+=== c8_mort_porte
+@lieu ad_veilleur
+@special mort
+Tu mets ton dos contre la porte. Le bois est froid. Tu pousses.
+Tu es la personne la plus forte que ton monde ait produite. On a forgé ton âme cinq fois. Tu pousses, et la porte s'arrête.
+Elle s'arrête une seconde. Deux. Tu sens, à travers les planches, le poids de ce qu'il y a derrière. Tu penses : il a tenu ça. Il a neuf ans, et il a tenu ça.
+Trois.
+---
+« Lâche ! » crie l'enfant. « Lâche, tu vas te faire mal ! »
+À la quatrième seconde, tu n'as plus de dos. À la cinquième, tu n'as plus de nom. Mais la porte s'est refermée d'une main, et une main, ça lui suffit. Il a repris le loquet. Il a remis ses pieds dans les tranchées. Il pleure de rage et il pousse, et il pousse, et ça tient.
+Cinq secondes. Dans toute l'histoire du monde, personne ne lui en avait offert autant.
+[[Le Suprême a péri]], dit le Sort. Il n'essaie même plus de faire la grosse voix. [[C'était presque l'heure.]]
+
+=== c8_08_dos
+@lieu ad_veilleur
+@journal Le dos contre la porte | Tu as tenu. Une heure entière.
+?flag:veilleur_dos :: Tu mets ton dos contre la porte. Tu enfonces tes talons dans les tranchées. Elles sont trop grandes. Tu pousses.
+?flag:veilleur_deux :: Tu attrapes l'enfant par le poignet, tu le ramènes, tu plaques vos deux dos contre le bois. {capa} vous prend tous les deux, comme une sangle. « On pousse avec les jambes », dis-tu. « Je sais », répond-il, vexé. « Depuis dix mille ans. »
+Tu avais cru que ce serait un combat. Il n'y a rien à combattre. Il y a un poids. Il ne te hait pas. Il ne se fatigue pas. Il est là, contre tes épaules, et il pousse, et il te parle avec ta propre voix, très gentiment, de toutes les raisons que tu as de t'arrêter.
+Et tu les connais. Tu te les es toutes dites. Dans la neige, dans une file d'attente, au fond d'une fosse.
+Tu ne t'arrêtes pas. Ce n'est pas de l'héroïsme. Tu n'as jamais su faire autrement. On t'a appris ça très tôt, et on ne t'a jamais appris le contraire.
+---
+Au bout d'une minute, tu ne sens plus tes jambes. Au bout de dix, tu cries. Au bout de trente, tu ne cries plus, tu comptes. L'enfant te regarde. Il a les bras ballants. Il ne sait pas quoi en faire. Il les lève, il les baisse. Il fait un pas. Il en fait un autre. Il tourne sur lui-même, tout doucement, les bras écartés.
+?flag:compagnons_chaine :: Les autres tirent toujours. Tu les entends s'encourager. Quelqu'un a commencé à compter à voix haute, et les autres reprennent, et vous comptez tous ensemble, sans vous voir, des deux côtés du monde.
+« C'est grand », dit-il. « Je ne me rappelais pas que c'était grand. »
+Il se couche par terre. Il s'endort instantanément.
+Une heure. Tu tiens une heure, exactement. Tu lui dois bien ça, et ils la lui devaient tous.
+La porte se referme avec un petit déclic. Contre ton dos, la Faim soupire, et se rassoit. L'enfant ouvre un œil.
+« Déjà ? » dit-il.
+* prudent | Remettre le loquet. Souffler. -> c8_09 ; aff survie+2 ; flag heure_loquet
+* compatissant | « Dors encore cinq minutes. » -> c8_09 ; aff compassion+3 ; flag heure_cinq
+
+=== c8_08_phrase
+@lieu ad_veilleur
+@effets flag secret_cauchemar5
+@journal La phrase | Tu as dit les mots qu'il attendait depuis dix mille ans.
+Tu l'as portée si longtemps. Tu l'as écrite sur un mur d'hôpital. Tu l'as murmurée devant des Portes. Tu ne savais pas ce que c'était, une menace, une clé, un nom de dieu. Tu la sais par cœur, dans une langue que personne ne parle plus.
+Tu la dis.
+Elle est très courte. Et en la disant, ici, tu la comprends, tout bêtement, comme si tu l'avais toujours comprise. Ce n'est pas une formule. C'est ce que se disent les sentinelles, au milieu de la nuit, quand l'une vient taper sur l'épaule de l'autre.
+« C'est l'heure. »
+[[Tu as découvert un secret.]]
+---
+Tout s'arrête.
+La Faim a la bouche ouverte. Elle ne bouge plus. Elle regarde l'enfant, puis toi. Elle a l'air de quelqu'un qui s'appuyait contre un mur, et à qui l'on vient de dire que le mur s'en va.
+Et lui, il est accroché à son loquet, les jambes dans le vide. Il te fixe. Son visage se défait lentement.
+« Redis-le », souffle-t-il.
+« C'est l'heure. »
+Il éclate en sanglots. De gros sanglots de neuf ans, morveux, énormes, et sur toute la surface de ton monde, il se met à pleuvoir. Il pleut une eau tiède, qui ne brûle pas, et dans les Périphéries, les gens sortent sur les trottoirs sans leur imperméable.
+« Personne ne l'avait dit », hoquette-t-il. « Je l'avais mise partout. Personne ne savait que c'était à eux de la dire. »
+La Faim n'entre pas. C'est le plus étrange. Elle poussait parce qu'on retenait. Maintenant que personne ne retient plus rien, elle reste sur le seuil, les bras ballants, et elle a l'air, pour la première fois, de ne pas savoir quoi faire.
+Tu refermes la porte devant elle. Doucement. Du bout du pied.
+* compatissant | Le prendre dans tes bras. La partie que tu peux atteindre. -> c8_09 ; aff compassion+3 ; flag phrase_bras
+* rusé | Regarder la Faim, par la fente, une dernière fois. Retenir son air perdu. -> c8_09 ; aff curiosite+3 ; flag phrase_faim
+
+=== c8_08_quai
+@lieu ad_veilleur
+@effets flag secret_cauchemar5
+@journal Treize poignées | Tu as appelé ceux qui attendaient.
+Tu ne pousses pas. Tu te retournes, tu mets tes mains en porte-voix, et tu cries.
+Tu ne cries pas un ordre. Tu cries : « On a besoin de monde ! »
+Il y a un silence. La Faim avance d'un pas. Tu te dis que c'était une idée idiote, et que tu auras été la dernière personne à en avoir une.
+Et puis tu entends un bruit de valises qu'on pose.
+Ils arrivent en courant. Ils courent mal, ils ont des manteaux trop longs, des sabots, des chaussures de ville. Un garçon avec de la neige sur les épaules. Une gamine qui a peur des chevaux. Ils sont morts gelés, noyés, mangés, à quatorze ans, à seize ans, tout seuls, sans savoir pourquoi. Ils sont onze millions.
+« On tire ou on pousse ? » demande le garçon, hors d'haleine.
+[[Tu as découvert un secret.]]
+---
+« Les poignées ! » cries-tu. « Un quart de tour à droite ! »
+Il y en a treize. Ils se mettent à trente sur chacune. Ceux qui n'ont pas de place poussent ceux qui en ont. Ceux qui sont derrière poussent derrière. Quelqu'un compte. Quelqu'un chante, une vieille chanson de mine, une note chacun.
+Et ça tourne.
+L'enfant est toujours accroché à son loquet. Il a la bouche ouverte. « Ils ne sont pas fâchés ? » dit-il.
+« Si », répond la petite fille aux chevaux, toute rouge, arc-boutée sur le fer. « Très. On en parlera après. Pousse. »
+La porte se referme. Elle se referme comme se ferment les portes, avec un claquement, et de la poussière. De l'autre côté, on frappe une fois. On attend. On ne frappe plus.
+Il y a onze millions de personnes assises par terre, qui soufflent dans leurs doigts. Quelqu'un ricane. Quelqu'un d'autre s'y met. L'enfant les regarde tous, l'un après l'autre, et ses lèvres bougent. Il dit leurs noms. Il les sait.
+* compatissant | Leur demander s'ils veulent rentrer. -> c8_09 ; aff compassion+3 ; flag quai_rentrer
+* audacieux | Leur demander qui prend le premier tour. -> c8_09 ; aff loyaute+2 courage+1 ; flag quai_tour
+
+=== c8_08_parole
+@lieu ad_veilleur
+@journal La conversation | Tu as fait asseoir la Faim.
+?flag:veilleur_parole :: « Assieds-toi », dis-tu. Elle s'arrête, interdite. En dix mille ans, on l'a repoussée, enchaînée, maudite. On ne lui avait jamais proposé de chaise. Tu lui en donnes une. C'est la petite, la haute, celle du treizième.
+?flag:veilleur_miroir :: {capa} s'ouvre devant elle comme une vitre. Elle s'approche, curieuse. Elle se penche. Elle a mis ta figure pour l'occasion, et elle s'attend à la voir. Il n'y a rien. Elle se touche la joue. Elle se touche l'autre. « Où je suis ? » demande-t-elle. Elle s'assoit par terre, d'un coup.
+De près, elle est moins grande. Tout ce qu'elle a mangé tourne en elle, et ne sert à rien. Rien ne l'a jamais nourrie.
+« Qu'est-ce que tu veux ? » demandes-tu.
+« Tout », dit-elle aussitôt.
+« Et après ? »
+Elle ouvre la bouche. Elle ne trouve pas. Tu connais cette tête. Tu l'as faite, en haut d'une tour, ou devant une vitrine.
+---
+Vous parlez longtemps. Tu ne diras jamais à personne tout ce que vous vous êtes dit. Elle est intelligente, elle est drôle, elle est d'une tristesse sans fond. Elle te fait trois offres. La troisième est très bonne. Tu y réfléchis plus longtemps qu'il ne faudrait.
+?flag:trone_pris :: Les mille rois, en toi, écoutent en silence. À la troisième offre, il y en a un qui dit : « C'est ce qu'elle m'avait proposé aussi. »
+?flag:ecoute_enchaine :: « Tu m'avais écoutée », te rappelle-t-elle. « Tu es {le seul|la seule|la seule personne}. » C'est vrai. Il faudra vivre avec ça.
+Pendant ce temps, derrière elle, sans un bruit, un enfant de neuf ans remonte le long du loquet. Il a compris. Il pose un pied, puis l'autre. Il pousse la porte, millimètre par millimètre, la langue entre les dents.
+« Tu m'as fait parler », dit soudain la Faim.
+« Oui. »
+Elle regarde la porte, qui se referme sur elle. Elle ne se jette pas en avant. Elle a l'air presque amusée. « Reviens », dit-elle avec ta voix. « Quand tu auras tout. Quand tu verras que ça ne remplit pas. Je serai là. »
+Le loquet tombe.
+* cruel | Garder ses trois offres dans un coin de ta tête. -> c8_09 ; aff ambition+3 ; flag offre_gardee
+* prudent | Ne jamais y repenser. Essayer. -> c8_09 ; aff survie+2 loyaute+1 ; flag offre_oubliee
+
+=== c8_09
+@lieu ad_veilleur
+@effets rang sacre ; cauchemar+1 ; guerit tout
 @journal Le Sacre | Tu es devenu{|e} Sacré{|e}.
-?flag:phrase_prononcee :: Tu prononces la phrase. L'Enchaîné se tait d'un coup, comme une bête qui entend le nom de son maître. Le Sort, lui, retient son souffle. [[Tu la connais. Je l'ai cachée dans la Flèche il y a très longtemps. Pour celui qui viendrait.]]
-?flag:enchaine_vu :: Ton Aspect a regardé derrière la voix. Il n'y avait rien. Pas de faim, pas de promesse : un vide qui imite. Elle s'est tue dès que tu as compris.
-?flag:ecoute_enchaine :: Tu as écouté l'Enchaîné jusqu'au bout. Ses promesses résonnent encore en toi, douces et terribles.
-Le Sort fait quelque chose qu'il n'a jamais fait pour personne. Il ne te donne pas une épreuve. Il te donne une partie de lui-même.
+?flag:heure_loquet :: Tu as remis le loquet. Il t'a montré comment. Il y a un petit coup de pouce à donner, vers le haut.
+?flag:heure_cinq :: Tu lui as donné cinq minutes de plus. Puis cinq encore. Quand il s'est réveillé, il avait la marque de sa manche sur la joue.
+?flag:phrase_bras :: Tu as tenu un de ses doigts. C'est tout ce que tu pouvais atteindre. Il a pleuré jusqu'à ne plus avoir d'eau, et il s'est mouché dans la couverture d'une étoile éteinte.
+?flag:phrase_faim :: Par la fente, elle te regardait. « Et moi ? » a-t-elle demandé. « On me relève quand ? » Tu n'avais pas de réponse. Personne ne s'était jamais posé la question.
+?flag:quai_rentrer :: « Rentrer ? » a dit le garçon à la valise. Le mot a fait le tour des onze millions. Il y a eu un très long silence. « On peut ? » a demandé quelqu'un.
+?flag:quai_tour :: Ils ont levé la main. Tous. Il a fallu faire une liste. La petite fille aux chevaux s'en occupe. Elle est impitoyable.
+?flag:offre_gardee :: Trois offres. Tu les ranges bien au fond. Tu sens leur poids quand tu tournes la tête.
+?flag:offre_oubliee :: Tu essaies de ne pas y repenser. Tu y penses.
+La porte est fermée. Pas pour toujours. Le bois travaille, on l'entend. Mais pour la première fois depuis que le monde est monde, il n'y a personne qui pousse.
+L'enfant s'est assis en tailleur. Il est encore immense, mais ça a l'air de l'encombrer. Il se frotte les poignets. Il te regarde avec une timidité soudaine.
+?flag:chaise_couverture :: Tu montes sur une pierre, et tu lui poses enfin la couverture sur les épaules. Elle lui fait une écharpe. Il ne dit rien pendant un moment. Son menton tremble.
+?flag:chaise_encoche :: « Tu es allé{|e} au bout », dit-il, émerveillé. « C'était écrit sur la chaise. »
+?flag:forge_maillon :: « C'est toi qui avais réparé le maillon », dit-il. « Je l'ai senti dans le dos. Je n'ai pas osé demander. »
+?flag:quai_vu & !flag:veilleur_quai :: « Ils sont fâchés ? » demande-t-il très bas. « Ceux du quai ? » Tu réponds que tu ne sais pas. Qu'il faudra aller les voir, et le leur demander.
+« J'ai quelque chose pour toi », dit-il. « D'habitude, je le dis de loin. Là, c'est bête, tu es à côté. » Il se racle la gorge. Il se redresse. Il reprend sa grosse voix, par égard pour toi, et elle déraille au milieu.
+---
 [[Suprême. Tu as franchi la dernière Porte.]]
 [[Tu es désormais Sacré{|e}.]]
 [[Ton Aspect devient ce que tu es : {aspect}, rang Sacré.]]
 [[Capacité Sacrée reçue : {capa}.]]
 {capa_desc}
-[[Ton Défaut, lui, demeure. Il est ce qui te garde humain{|e} : {defaut}.]]
-Tu sens la chaîne. Toute la chaîne, d'un bout à l'autre, comme tu sentirais tes propres veines. Elle va céder. Tu peux faire quelque chose. Mais pas tout. Il faut choisir.
-* audacieux | Choisir. -> a8_choix
+[[Ton Défaut, lui, demeure : {defaut}.]]
+« Je pourrais l'enlever, maintenant », ajoute-t-il avec sa voix à lui. « Mais je crois que tu tomberais. C'est lui qui te tient de l'autre côté. »
+Ça vient sans bruit. Ce n'est pas une force. C'est que tout devient proche. Tu sens la chaîne d'un bout à l'autre, comme on sent ses propres bras. Tu sens chaque Porte, chaque Dormeur, chaque cœur. Tu entends une femme, dans une ville que tu n'as jamais vue, qui cherche ses clés.
+« Voilà », dit l'enfant. Il est tout pâle. Il t'a donné la moitié de ce qui lui restait. « Elle ne tiendra pas toute seule, tu sais. La porte. Il faut décider quelque chose. »
+Il baisse les yeux.
+« Moi, je ne sais pas décider », dit-il. « On ne m'a jamais demandé. »
+* compatissant | « On va y réfléchir. Toi, tu ne bouges pas, tu te reposes. » -> a8_choix ; aff compassion+2 ; flag sacre_repos
+* audacieux | « J'ai déjà décidé. » -> a8_choix ; aff courage+2 ; flag sacre_decide

@@ -1,0 +1,175 @@
+# Réserve « voix » : la Voix du Sort (Cinquième Cauchemar)
+# Tirée deux fois : après le premier maillon (2) et avant le Veilleur (3).
+# Le héros ne sait pas encore que le Sort est un enfant : ne pas le dire ici.
+
+=== ev_voix_defaut
+@pool voix
+@lieu ad_maillons
+@journal Ton Défaut | Il t'attendait, assis sur une valise.
+Quelqu'un est assis sur une valise, au bord de la chaîne. Il a ta carrure, et il est de dos. Quand tu arrives à sa hauteur, il se pousse pour te faire de la place.
+« Tu ne me reconnais pas », dit-il. « C'est normal. On ne se voit jamais en face. »
+[[{defaut}]], murmure la chaîne, comme on fait les présentations.
+Tu le regardes. Il est gris, un peu râpé. Il a l'air d'un vieux chien sur qui l'on a beaucoup crié. Tu avais imaginé un monstre. Tu l'avais maudit dans toutes les langues.
+« J'ai essayé de bien faire », dit ton Défaut. « On m'a dit : tu te mets entre lui et le bord. Ou entre elle et le bord, je ne regarde pas les détails. On m'a dit : il faut qu'il en reste quelque chose, à la fin. Quand on devient très fort, on oublie qu'on peut tomber. » Il tripote la poignée de la valise. « Je sais que je t'ai coûté cher. J'ai la liste. »
+* compatissant | T'asseoir à côté de lui. -> @retour ; aff compassion+2 loyaute+1 ; flag defaut_assis
++ Vous ne dites rien. Il sent un peu le renfermé. Au bout d'un moment, il pose sa tête grise contre ton épaule, d'un air de demander la permission. Tu penses à toutes les fois où il t'a arrêté{|e}. Tu en trouves deux où il a eu raison. C'est deux de plus que ce matin.
+* cruel | Le laisser là, et partir sans lui. -> @retour ; aff ambition+2 cruaute+1 ; flag defaut_laisse
++ Tu marches vite. Tu te sens merveilleusement lég{er|ère}. Au bout de cent pas, tu ne sais plus très bien pourquoi tu marches. Au bout de deux cents, tu ne sais plus ce qu'est un pas. Une main grise te rattrape par le col. « Tu vois », dit-il, essoufflé, en reprenant sa valise.
+* audacieux | Exiger la liste. Et la lire en entier. -> @retour ; aff courage+2 curiosite+1 ; flag defaut_liste
++ Elle est longue. Des batailles perdues, des amis blessés, des mots que tu n'as pas pu dire. En face de chaque ligne, dans une autre colonne, il a noté ce qui serait arrivé sans lui. Tu lis la deuxième colonne. Tu lui rends la feuille sans un mot. Il la plie en quatre.
+
+=== ev_voix_brouillons
+@pool voix
+@lieu ad_maillons
+@journal Les brouillons | Le Sort jetait beaucoup de papier.
+Tu marches dans quelque chose. Ça crisse. Tu baisses les yeux : des boulettes de papier, des milliers, le long de la chaîne. Tu en déplies une.
+« Bienvenue, candidat. N'aie pas... » Barré.
+Une autre. « Bonjour. Je sais que c'est difficile. » Barré, trois fois, avec rage.
+« Épreuve : sois heureux un moment. » Barré. À côté, en petit : « Ça ne forge rien. »
+« Tu as tué un Dormeur du Cauchemar. Est-ce que ça va ? » Barré.
+Il y en a jusqu'aux genoux. Tu en lis vingt, cinquante. Tu as entendu toutes ces phrases, dans leur version propre, froide, définitive. Tu ne savais pas qu'il y en avait eu d'autres dessous.
+[[Ce sont des essais]], dit la voix, très gênée. [[Au début, j'étais gentil. Ils mouraient tous. Ils me faisaient confiance.]]
+* compatissant | En garder un. « Est-ce que ça va ? » -> @retour ; aff compassion+2 ; flag brouillon_garde ; souvenir Brouillon du Sort :: Une boulette de papier dépliée. « Tu as tué un Dormeur du Cauchemar. Est-ce que ça va ? » La question est barrée.
++ Tu le plies dans ta poche de poitrine. [[Il est raté, celui-là]], proteste le Sort. « Non », dis-tu. Tu marches un moment. Puis tu réponds à la question, tout haut, avec des années de retard. Ça prend un bon bout de chaîne.
+* cruel | « Il fallait laisser la version gentille. » -> @retour ; aff courage+1 cruaute+1 ; compte affront+1 ; flag brouillon_reproche
++ [[Peut-être]], dit-il. Et un peu plus loin : [[J'y pense à chaque fois.]] Et encore plus loin, alors que tu avais oublié : [[Il y en a une qui avait survécu, avec la version gentille. Une seule. Elle est devenue cruelle toute seule. Je n'ai jamais compris le mécanisme.]]
+* rusé | Chercher le brouillon de ta dernière épreuve. -> @retour ; aff curiosite+2 ruse+1 ; flag brouillon_cherche
++ Il est sur le dessus, à peine froissé. « Épreuve : viens. » Barré. « Épreuve : aide-moi. » Barré. « Épreuve : » et plus rien, un trait, qui descend jusqu'au bas de la feuille, comme si le crayon avait glissé d'une main qui servait à autre chose.
+
+=== ev_voix_fenetre
+@pool voix
+@lieu ad_maillons
+@journal La fenêtre | De là, on voit tout le monde.
+Il y a une vitre, dans le blanc. Une petite vitre carrée, avec un rideau à fleurs. Il y a des traces de nez dessus, à une hauteur impossible.
+[[C'est là que je regarde]], dit le Sort. [[Quand j'ai une minute.]]
+Tu approches ton visage. Tu vois ta rue.
+?orig:peripherie :: Un auvent, sous la pluie. Un gamin compte ses clients. Il a posé un bol sur un tabouret vide, à côté de lui, et il ne laisse personne le prendre.
+?orig:ville :: Une cuisine. Ta mère essuie un verre déjà sec. Elle regarde la chaise d'en face. Elle lui parle, un peu, comme on parle à quelqu'un qui est en retard.
+?orig:orphelinat :: Un dortoir. Tomas passe entre les lits et remonte les couvertures. Au dernier, celui de la fenêtre, il n'y a personne. Il remonte la couverture quand même.
+?orig:vassal :: Un potager, la nuit. Ton père est debout au milieu des poireaux, en chemise, une lanterne à la main. Il regarde le ciel. Il se tient très droit.
+Ils n'ont pas l'air de savoir que le monde est en train de finir. Ou bien ils le savent, et ils ont des choses à faire.
+* compatissant | Taper au carreau. -> @retour ; aff compassion+2 loyaute+1 ; flag fenetre_tape
++ Trois petits coups. Là-bas, une tête se tourne, cherche, ne trouve rien. Puis quelqu'un sourit, tout seul, sans raison, et se remet au travail un peu plus vite. [[Ça ne marche jamais, quand c'est moi]], dit le Sort.
+* prudent | Regarder jusqu'à ce que tu connaisses chaque détail. -> @retour ; aff loyaute+2 ; flag fenetre_regarde
++ La fissure du mur. Le bruit que doit faire le robinet. S'il faut tout oublier, tout à l'heure, autant savoir quoi. Quand tu te détournes enfin, tu as la marque du cadre sur le front. Tu laisses une trace de nez sur la vitre, bien plus bas que les autres.
+* cruel | Tirer le rideau. Ça ne t'aidera pas. -> @retour ; aff survie+2 ; compte recul+1 ; flag fenetre_rideau
++ Les fleurs se referment. Tu te sens plus solide, et plus froid{|e}. [[Moi aussi, je fais ça, des fois]], dit la voix. [[Les mauvais jours.]] Derrière toi, sans que personne y touche, le rideau se rouvre d'un doigt.
+
+=== ev_voix_miettes
+@pool voix
+@lieu ad_maillons
+@combat
+@journal Les Miettes | Ce que la Faim a laissé au bord de son assiette.
+Il y a des choses, le long de la chaîne, qui ne devraient pas tenir debout. Une moitié de cheval. Un escalier, sans rien en haut. Une femme qui n'a plus de devant.
+Ils ont été mangés à moitié. Elle a été interrompue, ou elle n'avait plus envie. Ils errent, en cherchant le reste. Quand ils te voient, ils s'arrêtent, et ce qui leur sert de visage s'éclaire. Tu es d'une seule pièce. Tu es si complet{|e}. Il doit bien y avoir, en toi, un morceau qui irait.
+[[Les Miettes. Ce fut un peuple.]]
+« Ne bougez pas », te dit très gentiment une bouche. « On ne prendra que ce qui manque. »
+Il leur manque presque tout.
+?dtag:humains :: Il y a un demi-enfant, parmi eux, qui te sourit. {defaut} a déjà baissé ta garde.
+* audacieux | Te frayer un passage. Ils ne souffriront pas plus. -> @retour ; aff courage+2 cruaute+1 ; compte meurtre+1 ; compte affront+1 ; test aff:courage>=82 / aff:survie>=90 sinon ev_voix_miettes_blesse
++ Ils se cassent comme du pain sec. Tu traverses. Tu t'interdis de regarder ce que tu piétines, et tu regardes. La moitié de cheval est la dernière à te laisser passer. Elle hennit, d'un seul côté. Derrière, le blanc est plein de poussière blonde.
+* rusé | Leur montrer qu'à deux, ils font un entier. -> @retour ; aff ruse+2 compassion+1 ; test aff:ruse>=56 / aff:curiosite>=58 sinon ev_voix_miettes_blesse
++ Tu prends la femme sans devant, tu la places derrière un homme sans dos. Ils se cherchent, ils s'ajustent. « Ah », disent-ils ensemble. En une heure, tu maries tout un peuple. L'escalier mène au cheval. Le cheval a l'air ravi. Tu t'en vas sur la pointe des pieds.
+* prudent | Passer sous la protection de {capa}. -> @retour ; aff survie+2 ; si famille:garde / famille:ombre / famille:mouvement / famille:element / famille:force ; flag miettes_capa
++ Ils tapotent autour de toi, du bout de ce qu'ils ont. Ils ne sont pas méchants. « On demandait seulement », dit la bouche, déçue. Tu passes. Longtemps après, tu les entends encore demander à la chaîne, à l'escalier, les uns aux autres.
+* compatissant | Leur rendre, avec {capa}, le souvenir de ce qu'ils étaient. -> @retour ; aff compassion+3 ; si famille:soin / famille:esprit / famille:parole / famille:perception / famille:mort ; compte epargne+1 ; flag miettes_rendues
++ Un boulanger. Une juge. Un cheval nommé Colère. À mesure que tu les dis, ils se tiennent plus droit, et ils deviennent transparents. La femme retrouve son visage la dernière. Elle avait un grain de beauté sous l'œil. Elle le touche, elle rit, et il n'y a plus personne.
+
+=== ev_voix_miettes_blesse
+@lieu ad_maillons
+@effets blessure cote_pris Côté emprunté :: Les Miettes t'ont pris un peu de ton côté gauche. Tu le vois encore. Tu ne le sens plus à toi.
+@journal Ce qui manquait | On t'a emprunté un morceau.
+Ils sont trop nombreux, et si doux. Ils te retiennent par la manche. Ils te demandent pardon.
+Une main sans bras se pose sur ton flanc. Elle tâte, comme on tâte un fruit. « Celui-là irait », dit-elle à quelqu'un. Et tu sens un fil qu'on tire. Ça se découd, tout le long du côté gauche, proprement, et tu vois un vieil homme, en face de toi, qui se redresse, et qui respire à fond.
+Il pleure. « Je peux lever le bras », dit-il. « Regardez. Regardez ! »
+Il lève ton bras.
+Tu devrais le lui reprendre. Tu le regardes qui montre à sa demi-femme comment il lève le bras. Puis tu recules, avant que les autres aient fini d'applaudir, et ton côté gauche te suit avec un petit temps de retard.
+* compatissant | Le lui laisser. -> @retour ; aff compassion+3
++ « Il est un peu raide le matin », lui dis-tu. « Il faut le frotter. » Il te remercie avec une dignité de notaire. Tu marches de travers. Tu te demandes combien de morceaux on peut donner, avant que ce soit eux, la personne.
+* cruel | Le reprendre. -> @retour ; aff cruaute+1 survie+2 ; compte cruaute+1
++ Il ne se défend pas. « Bien sûr », dit-il. « Bien sûr, c'est à vous. » Il te le tend avec ce qui lui reste. Tu le recouds en marchant, à grands points. Il est tiède. Il a gardé, dans l'épaule, le geste de quelqu'un qui salue.
+
+=== ev_voix_maillon
+@pool voix
+@lieu ad_maillons
+@combat
+@journal Le maillon | Un anneau s'ouvre, juste devant toi.
+Tu l'entends avant de le voir. Un petit bruit sec, comme un os. Un maillon, devant toi, vient de se fendre.
+[[Oh]], dit le Sort. [[Oh non. Pas celui-là. Je ne peux pas, je n'ai pas de main.]]
+La fente s'élargit. De chaque côté, la chaîne se met à filer. Tu vois les empreintes de paumes défiler, dix mille ans d'empreintes. Dans l'ouverture, il y a une image : une petite ville, un soir de fête, des lampions. Ils ne se doutent de rien. Une fille lève les yeux, et voit le ciel se découdre.
+Si le maillon lâche, le reste tiendra peut-être. Mais ce qu'il y avait dedans, personne ne s'en souviendra plus. Ni elle, ni les lampions, ni la chanson.
+Tu as une seconde.
+* audacieux | Attraper les deux bouts. Et tirer. -> @retour ; aff courage+3 ; test aff:courage>=82 / aff:survie>=90 / aff:loyaute>=64 sinon ev_voix_maillon_blesse
++ Tes bras s'ouvrent comme pour embrasser quelqu'un de trop grand. Tu hurles. Le métal hurle. Les deux bords se touchent, se reconnaissent, se soudent. Dans l'image, la fille cligne des yeux. Le ciel est entier. Elle hausse les épaules, et elle retourne danser.
+* prudent | Faire de {capa} un maillon. -> @retour ; aff loyaute+2 survie+1 ; si famille:garde / famille:element / famille:force / famille:soin / famille:ombre / famille:mort ; flag maillon_capa
++ Tu en laisses un morceau là, refermé sur le vide, bien serré. Il y restera. Tu te sens un peu plus petit{|e}, et quelque part en toi, il y a désormais un air de fanfare, très lointain, et une odeur de beignets.
+* rusé | Entrer dans l'image avec {capa}, et prévenir la fille. -> @retour ; aff curiosite+2 compassion+1 ; si famille:perception / famille:esprit / famille:parole / famille:mouvement ; flag maillon_fille
++ « Quoi ? » crie-t-elle par-dessus la musique. « Retiens la chanson ! » lui cries-tu. Elle ne comprend pas, elle rit, elle te prend les mains, elle te la chante, tout entière. Puis il n'y a plus de ville. Il y a toi, debout dans le blanc, avec une chanson que personne d'autre ne connaît.
+* cruel | Le laisser partir. Il y en a d'autres. -> @retour ; aff survie+2 cruaute+1 ; flag maillon_perdu
++ Ça ne dure rien. Les deux bouts se rattrapent plus loin. La chaîne est plus courte d'un anneau. « C'était quoi ? » demandes-tu. [[Quoi donc ?]] répond le Sort. Vous attendez, tous les deux, une seconde, avec le sentiment d'avoir perdu le fil.
+
+=== ev_voix_maillon_blesse
+@lieu ad_maillons
+@effets blessure epaules_maillon Épaules démises :: Tu as voulu refermer un maillon à la main. Tes bras ne savent plus très bien par où ils tenaient.
+@journal Trop large | Tu as tenu les deux bouts trop longtemps, ou pas assez.
+Tu les as. Un dans chaque main. Ils pèsent chacun le poids d'un monde, et ils ne vont pas dans la même direction.
+Il y a un claquement, à droite. Puis un autre, à gauche. Tu regardes tes épaules avec surprise : elles ne sont plus en face de tes bras. Tu tiens encore. Tu tiens avec les dents, avec une espèce de colère, tu tiens parce qu'une fille, là-dedans, a levé les yeux vers toi.
+Elle te voit. Elle te voit vraiment. Elle secoue la tête.
+« Lâchez », dit-elle. Tu ne l'entends pas, tu le lis sur ses lèvres. « Ce n'est pas grave. On a bien dansé. »
+Tes doigts s'ouvrent tout seuls.
+Quand tu reprends tes esprits, tu es à genoux, la figure contre la chaîne. Il y a un lampion, à côté de toi. Un petit lampion en papier, allumé.
+[[Je ne sais pas d'où il vient]], dit le Sort. [[Tu le sais, toi ?]]
+* compatissant | Le prendre, et l'accrocher à ta ceinture. -> @retour ; aff compassion+3 ; souvenir Lampion :: Un lampion en papier, allumé, qui vient d'une fête dont personne ne se souvient. Même toi.
++ Il ne chauffe pas. Il balance un peu quand tu marches. Par moments, tu te surprends à avancer en rythme, trois temps, une petite valse. Tu ne connais pas cet air.
+* prudent | Te remettre les épaules en place. Contre un maillon. -> @retour ; aff survie+2
++ Une, puis l'autre. Tu vois blanc, ce qui ne change pas grand-chose. Le lampion s'éteint pendant que tu ne regardais pas. Tu restes un moment à te demander ce que tu étais en train de faire, à genoux, avec les bras ouverts.
+
+=== ev_voix_garcon
+@pool voix
+@lieu ad_maillons
+@journal Le numéro deux | Il y a eu une première personne à recevoir le Sort.
+Un homme est assis contre un maillon, les jambes allongées. Il porte des vêtements comme on n'en fait plus depuis des générations, et il fume quelque chose qui ne se consume pas.
+« Tu es le combien ? » demande-t-il.
+Tu ne sais pas.
+« Moi, j'étais le premier », dit-il. « Un mardi. Je vendais des assurances. Une voix me dit : candidat. J'ai cru que c'était pour un emploi. » Il rit, la fumée lui sort par les trous qu'il a dans la poitrine. « Il n'était pas au point, à l'époque. Il m'a mis dans un incendie. Il n'avait pas dit que c'était un incendie. Il s'est excusé tout le long. »
+« Vous lui en voulez ? »
+Il réfléchit. Il tapote sa cigarette.
+« Il m'a demandé conseil, après », dit-il. « Pour les suivants. Je lui ai dit : préviens-les, donne-leur un rôle. Les gens aiment bien savoir quel est leur rôle. » Il lève les yeux vers toi. « Alors, je me demande. Est-ce que c'est lui, ou est-ce que c'est moi ? »
+* compatissant | « Vous avez dû en sauver beaucoup. » -> @retour ; aff compassion+2 ; flag premier_sauve
++ « Tu crois ? » Il n'y avait pas pensé dans ce sens-là. Il se redresse contre son maillon. Il te demande comment ça s'est passé, toi, ton premier. Il écoute, en hochant la tête, comme un artisan. « Le rôle, ça aidait, hein ? » dit-il à la fin.
+* cruel | « C'était vous. » -> @retour ; aff cruaute+2 ; compte cruaute+1 ; flag premier_accuse
++ Il encaisse. Il ne discute pas. « Je m'en doutais », dit-il. Il écrase sa cigarette avec soin. Tu es déjà loin quand tu entends qu'il s'est mis à parler tout seul, ou à la chaîne. « Et si on ne leur donnait rien du tout », propose-t-il. « Et si on demandait, d'abord. »
+* rusé | Lui demander comment on refuse. -> @retour ; aff ruse+2 curiosite+1 ; flag premier_refuse
++ Il éclate de rire, il s'étouffe. « C'est la première chose que j'ai demandée ! » dit-il. « Il m'a répondu : je ne sais pas, personne ne m'a laissé le faire. » Son rire s'arrête. Il répète la phrase, plus lentement. Vous vous regardez.
+
+=== ev_voix_langue
+@pool voix
+@lieu ad_table
+@journal Les leçons | Quelqu'un s'est donné beaucoup de mal pour parler ta langue.
+Il y a un pupitre, un encrier. Des cahiers d'écolier, empilés plus haut que toi.
+Tu ouvres le premier. Une page de bâtons. Puis des lettres, énormes, maladroites. « pin. pain. Le pain est bon. » Le mot « bon » est entouré. À côté : « demander ce que c'est ».
+« Bonjour je m'apèle. » La suite est grattée. On voit qu'il y avait un nom, et qu'on l'a gratté jusqu'à trouer la page.
+Il y a un cahier par langue. Il y en a des centaines. Il les a toutes apprises, par la petite fenêtre, en regardant bouger les lèvres. Dans les derniers, l'écriture devient dure, élégante. Il y a des listes de mots : « péril, épreuve, périr ». En face, au crayon : « fait peur. bien. »
+À la dernière page du dernier cahier, il a copié cent fois la même ligne, comme une punition.
+« Je ne dois pas leur dire que je suis fatigué. »
+* compatissant | Ajouter une ligne en dessous. -> @retour ; aff compassion+3 ; flag cahier_ligne
++ « Tu peux. » Tu poses la plume. Tu ne sais pas s'il a vu. Il ne dit rien. Un peu plus loin, le long de la chaîne, tu entends quelqu'un épeler, tout bas, avec application. T, u. P, e, u, x.
+* rusé | Tenir la page grattée devant la lumière, et chercher son nom. -> @retour ; aff curiosite+3 ; flag cahier_nom ; flag nom_cadet
++ Il a appuyé fort. On lit encore le creux. Quatre lettres. C'est un nom tout simple, un nom de tous les jours, que l'on donnerait à un petit frère. Tu ne le prononces pas. Tu te dis que ça doit faire bizarre, d'entendre son nom, après si longtemps. Tu le gardes pour le bon moment.
+* prudent | Remettre les cahiers en ordre, et ne rien dire. -> @retour ; aff loyaute+2 ; flag cahier_ordre
++ Tu les ranges par année. Tu alignes les bords. Tu souffles la poussière de l'encrier. [[Tu as fouillé dans mes affaires ?]] demande la voix, plus loin. « Non », dis-tu. [[Ah]], fait-il. Un temps. [[C'est bien rangé. C'est drôle.]]
+
+=== ev_voix_souhait
+@pool voix
+@lieu ad_table
+@journal La recette | Le Sort t'a demandé un service.
+[[Je peux te demander quelque chose ?]] dit la voix. [[Ce n'est pas l'épreuve. C'est autre chose.]]
+Tu t'arrêtes. Il n'a jamais rien demandé.
+[[Le pain]], dit le Sort. [[Je vous ai vus l'inventer. J'étais tellement content. Je vous ai vus en faire pendant des milliers d'années, j'ai vu la tête des gens. Mais par la fenêtre, on ne sent pas.]] Il hésite. La chaîne vibre. [[C'est comment ?]]
+Tu ouvres la bouche. Tu avais oublié qu'on pouvait ne pas savoir. Tu es dans le blanc absolu, au bout de tous les mondes, il y a une porte qui cède, et celui qui t'a envoyé{|e} mourir cinq fois voudrait savoir quel goût a le pain.
+* compatissant | Prendre le temps. Lui raconter la croûte. -> @retour ; aff compassion+3 ; flag pain_raconte
++ Le bruit, d'abord. Puis la chaleur, dans les doigts, et l'odeur qui arrive avant qu'on ait tourné le coin de la rue. Celui qu'on a volé, qui est meilleur. Celui qu'on partage, qui est meilleur encore, et l'on ne sait pas pourquoi. Il ne dit rien. À la fin, il demande : [[Et quand on a eu très faim ?]] Tu lui dis.
+* prudent | Fouiller ta besace. Il te reste un quignon. -> @retour ; aff loyaute+2 ; flag pain_quignon
++ Il est dur, il a pris la poussière. Tu ne sais pas où le mettre. Tu le poses dans une des empreintes, sur la chaîne, au creux de la paume. Tu te retournes, dix pas plus loin. Il n'y est plus. [[Ça croustille]], dit le Sort, d'une voix étranglée. Et il ne parle plus pendant très longtemps.
+* cruel | « Tu n'avais qu'à en laisser à ceux qui n'en avaient pas. » -> @retour ; aff cruaute+1 courage+1 ; compte affront+1 ; flag pain_refuse
++ [[Oui]], dit-il après un silence. C'est tout. Tu as raison, et tu continues ton chemin avec ça. Le quignon te bat la hanche, au fond du sac, à chaque pas. Tu finis par le manger. Il n'a aucun goût.
