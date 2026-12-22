@@ -1,0 +1,153 @@
+# Réserve « brasier » : la Ville qui Brûle Chaque Nuit (Troisième Cauchemar)
+# Tirée deux fois : après le premier matin (2 événements) et après Nino
+# (3 événements). Ne pas faire mourir ni décrire Aurel, Hélène, Musette ou
+# Clarisse ici : le joueur ne les a peut-être pas rencontrés.
+
+=== ev_brasier_flute
+@pool brasier
+@lieu brasier_place
+@journal La gamme | Quelqu'un rate la même note tous les soirs.
+Tu finis par chercher d'où elle vient. Troisième étage, au-dessus du cordonnier, une fenêtre avec des géraniums. Un garçon de douze ans, roux, la langue entre les dents. Do, ré, mi, fa, et là, à chaque fois, le même canard.
+Son professeur est assis à côté, un vieux monsieur aux yeux fermés. Il souffre en silence. Il a promis au père de tenir jusqu'à six heures.
+Le garçon te voit sur le pas de la porte. « C'est le sol », explique-t-il. « J'y arrive juste avant le souper, et après, je sais plus. »
+Tu sais pourquoi il ne sait plus. Chaque soir, il réussit sa gamme, une seule fois, parfaitement. Il court le dire à sa mère. Il n'a jamais eu le temps d'arriver en bas de l'escalier.
+* compatissant | Aller chercher la mère, et la faire monter avant six heures. -> @retour ; aff compassion+2 ; flag bra_flute_mere
++ Elle grogne, elle a une soupe sur le feu. Elle monte. Elle est là, les mains dans son tablier, quand la note sort, ronde, propre, et qu'il se retourne. Tu y retournes chaque jour, ensuite. Elle grogne chaque jour. Elle monte chaque jour.
+* rusé | Lui montrer que le doigt du milieu est trop haut. -> @retour ; aff ruse+1 curiosite+1 ; flag bra_flute_doigt
++ Il réussit à trois heures de l'après-midi. Il regarde sa flûte, puis toi, comme si tu avais fait un tour. Le lendemain, il a tout oublié. Tu remontes les trois étages. Au bout d'une semaine, tu t'aperçois que tu sais jouer de la flûte.
+* cruel | Lui prendre la flûte, et la casser. Un soir de silence. -> @retour ; aff cruaute+2 ; compte cruaute+1 ; flag bra_flute_cassee
++ Le silence, à six heures, est insupportable. Tu n'avais pas pensé que toute la ville s'en servait pour savoir l'heure. Des gens s'arrêtent dans la rue, inquiets, la tête levée. Le lendemain, il recommence sa gamme, et tu ne l'as jamais trouvée aussi belle.
+
+=== ev_brasier_portes
+@pool brasier
+@lieu brasier_place
+@journal Les portes de la ville | On sort, on marche, et on arrive.
+Une famille t'arrête, au petit matin, avec une charrette. Un père, une mère, deux grands-parents, un canari. Ils ont tout chargé en silence.
+« Vous, vous n'êtes pas d'ici », dit le père. « Peut-être que si vous marchez devant, ça s'ouvrira. »
+Ils ont essayé à pied, de nuit, en se tenant par une corde, les yeux bandés, à reculons. Ils n'ont pas l'air fous. Ils ont l'air de gens qui cherchent leurs clés.
+Tu passes les portes devant eux. Une route blanche, des champs de blé, des alouettes. Vous marchez une heure. C'est beau. La grand-mère chantonne. Et puis la route tourne, et il y a des murs, et des portes ouvertes, et le même garde, qui vous salue avec un sourire : « Bienvenue ! Vous venez de loin ? »
+Le père s'assoit sur le marchepied. Personne ne dit rien.
+* compatissant | Leur proposer de déjeuner là, dans le blé. -> @retour ; aff compassion+2 ; flag bra_dejeuner
++ On étale une nappe. On libère le canari, qui revient. Le grand-père raconte une histoire que les autres connaissent, et ils rient aux bons endroits. « On ne s'était jamais arrêtés », dit la mère. À la nuit, ils sont encore dans le champ. Le feu les y trouve. Mais tu les revois le lendemain, avec un panier.
+* rusé | Marcher de nouveau, mais en semant du sel derrière vous. -> @retour ; aff curiosite+2 ; flag bra_sel
++ Au bout d'une heure, vous retrouvez votre sel, devant vous. Il fait une ligne presque droite. Presque. À un endroit, sur trois pas, il n'y en a pas. Tu restes longtemps accroupi{|e} au-dessus de ces trois pas. Il en vient un petit vent frais, qui sent l'herbe d'une autre saison.
+* prudent | Leur conseiller de ne plus essayer. L'espoir les use plus que le feu. -> @retour ; aff survie+1 loyaute+1 ; flag bra_plus_essayer
++ Le père hoche la tête. Il décharge la charrette. Il remet chaque chose à sa place, l'horloge, les draps, les casseroles, et il le fait lentement, comme s'il emménageait. Le lendemain, la charrette n'est pas devant la porte. Tu ne sais pas si tu as bien fait.
+
+=== ev_brasier_chiens
+@pool brasier
+@lieu brasier_canaux
+@combat
+@effets decouvre brasier_canaux
+@journal Les chiens de suie | Ce que le feu oublie, il l'envoie chercher.
+Tu t'es attardé{|e}. Le dernier rayon est passé, et tu cours, et une grille d'égout est la seule porte ouverte de la rue. Tu tombes dans un canal à sec, sur un tas de feuilles.
+Quelque chose respire, à côté de toi, à l'odeur de cheminée.
+Ils sont cinq. Ce sont des chiens, à peu près. Des chiens dessinés au charbon par quelqu'un qui n'en a pas vu depuis longtemps. Trop de pattes, pas d'yeux. Ils laissent une traînée noire sur tout ce qu'ils frôlent. Quand le premier ouvre la gueule, il y a un four dedans.
+[[Chiens de Suie. Bêtes Déchues.]]
+Ils cherchent ceux que le feu a manqués. Ils n'en trouvent jamais. Tu es la première chose intéressante qui leur arrive depuis des siècles.
+* audacieux | Attraper le premier par les mâchoires, et s'en servir comme d'une torche contre les autres. -> @retour ; aff courage+2 ; compte affront+1 ; compte meurtre+1 ; test aff:courage>=52 / aff:survie>=64 sinon ev_brasier_chiens_blesse
++ Il se débat, il s'allume, et les autres reculent devant l'un des leurs. Tu les reconduis comme ça jusqu'au fond du canal, à bout de bras, les cils roussis. Puis tu lâches. Celui-là te suivra de loin pendant des jours, l'air vexé.
+* rusé | Reculer jusqu'à la flaque que tu as sentie sous ton talon. Et ne plus bouger. -> @retour ; aff ruse+2 ; flag chiens_flaque ; test aff:ruse>=36 / flag:bra_canaux sinon ev_brasier_chiens_blesse
++ De l'eau, jusqu'aux chevilles. Ils tournent autour, ils y trempent une patte, et la patte s'efface. Vous passez la nuit comme ça. À l'aube, ils se couchent en rond et s'éparpillent au premier courant d'air. Il ne reste que cinq taches, et des empreintes.
+* prudent | Laisser {capa} répondre à ta place. -> @retour ; aff survie+1 ; si famille:force / famille:garde / famille:element / famille:ombre / famille:mouvement / famille:mort ; compte meurtre+1 ; flag chiens_capa
++ Tu ne te souviens pas bien. Il y a eu un bruit de sac qu'on secoue. Quand tu rouvres les yeux, tu es debout au milieu d'un grand nuage noir qui retombe, et tu as de la suie jusque dans les dents.
+* compatissant | En siffler un. -> @retour ; aff compassion+2 ; flag chiens_siffle ; test aff:compassion>=62 / famille:parole / famille:esprit sinon ev_brasier_chiens_blesse
++ Les oreilles se dressent. Il y en avait, finalement. Le plus petit s'approche, il renifle ta main, et quelque chose lui revient, très loin, une odeur, une caresse. Il s'assoit. Les autres le regardent. Ils s'assoient aussi. Tu passes la nuit la plus sale de ta vie, avec cinq incendies endormis contre toi.
+
+=== ev_brasier_chiens_blesse
+@lieu brasier_canaux
+@effets blessure avant_bras_suie Avant-bras mordu :: Un chien de suie t'a mordu{|e}. Les marques de dents sont noires, chaudes, et elles fument un peu quand tu as peur.
+@journal La morsure noire | Les chiens de suie t'ont eu{|e}.
+Il y en avait un sixième. Il était derrière, et il n'avait pas grogné.
+La morsure ne fait pas mal tout de suite. Elle chauffe. Puis elle entre, comme de l'encre dans un buvard, et tu vois les veines de ton bras se dessiner en noir, une par une, vers le coude.
+Tu te jettes en arrière. Tu frappes, tu roules, tu trouves une conduite, tu t'y enfonces les pieds devant. Elle est trop étroite pour eux. À peine assez large pour toi. Toute la nuit, une gueule vient se coller à l'ouverture, et elle souffle, et il fait clair, puis noir, puis clair.
+À l'aube, il n'y a plus rien. Tu ressors avec un bras de charbonnier. Un balayeur te regarde passer. « Faut mettre du beurre », dit-il.
+* prudent | Mettre du beurre. -> @retour ; aff survie+1
++ Ça ne sert à rien. Ça sent bon. Tu as l'avant-bras noir et luisant comme un poisson fumé, et tu ris tout{|e} seul{|e} sur les marches de la fontaine, pour la première fois depuis longtemps.
+* audacieux | Redescendre la nuit suivante, avec un seau. -> @retour ; aff courage+2 ; compte affront+1
++ Un seau par chien. Ils n'avaient rien prévu contre les seaux. Le sixième s'enfuit, la queue entre toutes ses pattes. Ton bras reste noir, mais il te fait moins honte.
+
+=== ev_brasier_corde
+@pool brasier
+@lieu brasier_cachot
+@journal À l'aube, la corde | On doit te pendre tous les matins.
+Tu avais oublié un détail. Tu es condamné{|e}.
+Ce matin, tu n'es pas parti{|e} assez vite du cachot. Quatre gardes, un greffier et un aumônier te cueillent sur les marches. Ils sont très embarrassés. Le greffier lit l'acte d'accusation, et la ligne du crime est vide. Il la relit. Il tourne la feuille.
+« Il doit y avoir une erreur », dit-il. « Vous avez fait quoi ? »
+La potence est dressée dans la petite cour. Le bois est tout neuf. Il a toujours été tout neuf : on n'a jamais pendu personne, ici, la nuit arrive toujours avant. Le bourreau est un gros garçon qui n'a pas dormi. Il a vomi dans un seau. C'est sa première fois. C'est sa première fois depuis des siècles.
+Un{|e} Maître{|sse} ne meurt pas d'une corde. Eux ne le savent pas.
+* compatissant | Dire au bourreau que tu ne lui en veux pas, et monter. -> @retour ; aff compassion+2 ; flag bra_corde_montee
++ La corde casse. Tu y as un peu aidé. Il y a un silence, puis l'aumônier crie au miracle, avec un soulagement immense, et le bourreau s'assoit sur l'échafaud et pleure dans sa cagoule. On t'offre du café. On te relâche. Le lendemain, il faut tout recommencer, et tu y retournes, parce que sinon il passe la journée à vomir.
+* rusé | Dicter au greffier un crime ridicule. -> @retour ; aff ruse+2 ; compte mensonge+1 ; flag bra_corde_crime
++ « Vol de lune », écrit-il, très appliqué. « Avec escalade. » L'aumônier tousse. L'un des gardes a les épaules qui tremblent. On décide de renvoyer l'affaire à un tribunal supérieur, qui siège en automne. Il n'y aura pas d'automne. Tout le monde a l'air content.
+* cruel | Faire l'échange : passer la corde au greffier, pour qu'il sache ce qu'il signe. -> @retour ; aff cruaute+2 courage+1 ; compte cruaute+1 ; flag bra_corde_greffier
++ Tu l'enlèves avant la fin. Il est assis par terre, violet, les mains autour du cou. Il te regarde sans comprendre. Le lendemain matin, il lit l'acte d'accusation comme d'habitude, et au milieu d'une phrase, il porte la main à sa gorge, et il ne sait pas pourquoi.
+
+=== ev_brasier_amoureux
+@pool brasier
+@lieu brasier_place
+@journal Six mille premières fois | Un homme tombe amoureux de sa femme tous les matins.
+Il achète des pivoines à neuf heures. Il les choisit une par une. À neuf heures dix, il entre dans la mercerie, et il rencontre sa femme.
+Elle ne le connaît pas. C'est comme ça. Lui se souvient, elle non. Le soir du premier feu, ils ne s'étaient encore jamais parlé. Alors, depuis, chaque matin, il pousse la porte, la clochette tinte, elle lève les yeux.
+« J'ai essayé d'être drôle », t'explique-t-il sur le trottoir, en arrangeant ses fleurs. « J'ai essayé d'être mystérieux. Une fois, je suis entré en pleurant. C'est ce jour-là qu'elle m'a embrassé le plus vite. » Il sourit. « J'ai jusqu'à sept heures du soir. Des fois, j'arrive à la demander en mariage. Elle a dit oui neuf cent quatre fois. »
+Il ajuste son col. Sa main tremble un peu.
+« Aujourd'hui, j'ai envie de ne pas y aller », dit-il. « Je suis tellement fatigué. Et si je n'y vais pas, elle passera une bonne journée quand même. Elle ne saura même pas. »
+* compatissant | Lui dire d'y aller, et de se taire. De juste acheter du fil. -> @retour ; aff compassion+2 ; flag bra_amoureux_fil
++ Il achète du fil bleu. Il reste un moment. Elle lui demande s'il va bien, il répond que non, pas très, et elle va chercher deux chaises. Le soir, tu les vois passer sur la place, sans fleurs, sans bague, qui discutent du prix des boutons. Il n'a jamais eu l'air aussi heureux.
+* prudent | Lui accorder un jour de repos. Le premier. -> @retour ; aff survie+1 loyaute+1 ; flag bra_amoureux_repos
++ Il dort jusqu'à midi. Il va pêcher. Vers cinq heures, la mercière sort sur le pas de sa porte et regarde à droite, puis à gauche, en fronçant les sourcils, comme quelqu'un qui a l'impression d'avoir oublié un rendez-vous.
+* audacieux | Entrer à sa place, et tout raconter à sa femme. -> @retour ; aff courage+2 ; flag bra_amoureux_dit ; bloque dtag:secret :: {defaut} : au moment de parler, ta langue se colle à ton palais.
++ Elle t'écoute, un ruban à la main. Elle ne crie pas. Elle demande : « Six mille ? » Elle enlève son tablier, elle traverse la rue, elle se plante devant lui. « C'est à moi de choisir les fleurs, aujourd'hui », dit-elle. Tu ne sais pas s'il a pu répondre.
+
+=== ev_brasier_ambroise
+@pool brasier
+@lieu brasier_place
+@journal Le collectionneur | Un homme tue parce que ça ne compte pas.
+C'est l'odeur qui t'attire, derrière la porte cochère. Il est assis dans la cour, les manches retroussées, et il note quelque chose dans un cahier. À ses pieds, une jeune femme. Elle est morte depuis une heure.
+« Elle sera au marché demain matin », dit-il sans se lever. « Elle vend des œufs. »
+Il s'appelle Ambroise. Il était notaire. Il se souvient de tout, lui aussi. Au début, il a pleuré, il a prié, il a aidé des vieilles dames. Puis il s'est ennuyé. Un jour, il a voulu voir. Il a vu. Le lendemain, elle vendait des œufs. « Il n'y a pas de victime », t'explique-t-il avec patience. « Il n'y a pas de crime. Vérifiez. »
+Il te montre le cahier. L'encre s'efface tous les matins, alors il le recommence de mémoire. Il est à trois mille et quelques. Il a une très bonne mémoire.
+« Elles ne s'en souviennent pas », ajoute-t-il.
+Tu penses à la marchande d'œufs. Tu lui en as acheté, avant-hier. Elle avait sursauté quand tu avais tendu la main.
+* cruel | Le tuer. Et revenir demain. Et le tuer. -> @retour ; aff cruaute+2 courage+1 ; compte meurtre+1 ; flag bra_ambroise_tue ; bloque dtag:tuer :: {defaut} : tes doigts s'ouvrent à une main de son cou.
++ Le premier matin, il est surpris. Le deuxième, indigné. Le cinquième, il te supplie, dans sa cour, avant même que tu aies refermé la porte. « Il n'y a pas de victime », dis-tu. Au neuvième, tu t'aperçois que tu as commencé à compter, toi aussi, et tu t'arrêtes. Lui aussi, semble-t-il.
+* rusé | L'enfermer dans une cave avant le lever du feu, chaque soir, pour qu'il meure le dernier. -> @retour ; aff ruse+2 cruaute+1 ; flag bra_ambroise_cave
++ Le feu met longtemps à descendre à la cave. Il fait sombre, on l'entend venir. La journée, il se réveille libre, dans son lit, et il a beau courir se cacher, à cinq heures, tu es là. Au bout d'une semaine, il ne quitte plus son étude. Il a repris les testaments en retard.
+* compatissant | Prévenir la marchande d'œufs, tous les matins. -> @retour ; aff compassion+2 ; flag bra_ambroise_oeufs
++ Il y a une phrase qui marche. Il t'a fallu du temps pour la trouver. Tu lui achètes six œufs, et tu lui dis : « Votre cousin vous attend au lavoir. » Elle y va. Elle y passe la journée. Il en trouvera une autre, tu le sais. Alors tu apprends d'autres phrases.
+* prudent | Lui demander à voir le cahier, et le lire jusqu'au bout. -> @retour ; aff curiosite+2 ; flag bra_ambroise_cahier
++ Trois mille noms, avec l'heure. Tu lis tout. À la fin, tu dis : « Vous n'avez pas écrit le vôtre. » Il rit. Il s'arrête. Le lendemain, on l'a trouvé dans sa cour, son cahier sur les genoux, ouvert à une page neuve. Le surlendemain aussi. Il y revient tous les jours. Il n'a jamais dépassé la première ligne.
+
+=== ev_brasier_berceau
+@pool brasier
+@lieu brasier_palais
+@effets decouvre brasier_palais
+@journal La chambre aux volets clos | Dans le palais, une pièce que personne ne nettoie.
+Tu cherchais une sortie. Tu as trouvé une chambre.
+Tout le palais est chaud, sauf elle. Les volets sont fermés. Il y a un tapis épais, une chaise basse, un berceau de bois clair. Sur le berceau, quelqu'un a sculpté un soleil, maladroitement, avec un vrai couteau de soldat. Un des rayons est raté.
+Le matelas n'a jamais servi.
+Sur la chaise, une lettre, pliée et dépliée si souvent qu'elle tient par miracle. La boucle la remet à neuf chaque matin, mais elle a dû être déjà dans cet état. « Ma mie », dit la première ligne. « On me dit que ce sera pour les moissons. J'y serai. Garde la ville au chaud. »
+C'est tout. Il n'avait pas une belle écriture.
+?dtag:runes :: Tu mets longtemps à la lire. Ce ne sont pas des runes, pourtant. C'est seulement que tes yeux se brouillent.
+* compatissant | Finir le rayon raté, avec la pointe de ton couteau. -> @retour ; aff compassion+2 ; flag bra_berceau_rayon
++ C'est un travail de quelques minutes. Au matin, il aura disparu. Le lendemain, tu montes vérifier : il a disparu. Mais sous le rayon raté, tout petit, quelqu'un a commencé à en sculpter un autre, avec l'ongle.
+* rusé | Emporter la lettre, le temps d'une journée. -> @retour ; aff curiosite+2 ; flag bra_lettre_roi ; flag secret_bannieres
++ Tu la lis à la lumière. Au dos, il y a une liste : grain, chevaux, bannières à recoudre. Des bannières bleues, avec un soleil. Tu connais ce soleil : il est peint sur toutes les portes de la ville. « Les moissons », penses-tu. Tu regardes les champs. Le blé est mûr. Il est mûr depuis des siècles.
+* prudent | Refermer la porte, et n'en parler à personne. -> @retour ; aff survie+1 loyaute+1 ; flag bra_berceau_porte
++ Tu la fermes sans bruit, comme si quelqu'un dormait. Au bout du couloir, il y a une femme en robe grise, immobile. Elle regarde la porte, puis ta main sur la poignée. Elle te laisse partir.
+
+=== ev_brasier_horloger
+@pool brasier
+@lieu brasier_place
+@journal L'horloger | Il construit une montre qui veut arriver à demain.
+La boutique est pleine de pendules, et elles disent toutes la même heure, sauf une. Elle est posée au milieu de l'établi, grosse comme un melon, ouverte, avec ses entrailles qui brillent. Elle retarde. Elle retarde de plusieurs siècles.
+« Touche pas », dit l'horloger. Il a une loupe vissée dans l'œil. « Celle-là, je la remonte avec ça. » Il montre sa poitrine. Tu crois à une image. Il ouvre sa chemise. À l'endroit du cœur, il y a un trou de serrure, tout petit, avec des bords usés.
+« Elle s'arrête tous les soirs. Mais chaque soir, une seconde plus tard que la veille. » Il est très fier. « Une seconde. Tu te rends compte ? Quand elle dépassera l'aube, il y aura une aube. »
+Tu calcules, malgré toi. Il lui en faudrait encore pour quatre mille ans.
+« Je sais », dit-il. « J'ai compté aussi. T'as mieux à faire, toi ? »
+* compatissant | Lui tenir la lampe. -> @retour ; aff compassion+1 loyaute+1 ; flag bra_horloge_lampe
++ Tu la tiens jusqu'au soir. Il parle de ressorts. Quand le feu entre dans la rue, il ne lève pas la tête, il a l'oreille sur le cadran, un doigt en l'air. « Deux », dit-il, stupéfait. « Deux secondes ! » C'est la dernière chose qu'il dit, et il a un sourire d'enfant.
+* audacieux | Lui donner un peu de ta force, dans la clé. -> @retour ; aff courage+1 compassion+1 ; flag bra_horloge_force ; souvenir Montre qui Retarde :: Une grosse montre remontée avec un bout d'âme. Quand tout s'arrête autour de toi, elle continue une seconde de plus.
++ Tu poses la main sur la sienne et tu tournes. Tu sens quelque chose partir. La montre se met à battre comme un petit animal. Il la regarde longtemps. Puis il la referme et te la tend. « Elle ira plus loin avec toi », dit-il. « Moi, je vais en commencer une autre. »
+* rusé | Lui demander à quelle heure exacte le feu commence. -> @retour ; aff curiosite+2 ; flag observe_feu
++ « Sept heures quarante et une, onze secondes », dit-il sans réfléchir. « Et ça descend de la terrasse à la fontaine en six minutes. » Il hésite. « Mais entre onze et vingt-deux, il se passe un truc. Ça s'arrête. Le feu, il attend. Comme si elle reprenait son souffle. »

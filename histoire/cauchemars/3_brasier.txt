@@ -1,143 +1,568 @@
 # =====================================================================
-# TROISIÈME CAUCHEMAR A : LA VILLE QUI BRÛLE CHAQUE NUIT
-# Boucle temporelle, cendres, la Reine-Bûcher.
+# TROISIÈME CAUCHEMAR A : LA VILLE QUI BRÛLE CHAQUE NUIT (version longue)
+#  1. Le cachot (t6_01), la première nuit (t6_02, combat), le matin (t6_03)
+#  2. Une piste (t6_04_*) : Aurel, les Veilleurs, le palais, les canaux
+#  3. Nino, quatre ans (t6_05) : un choix sans bonne issue
+#  4. L'émeute des Veilleurs (t6_06, combat), le dernier jour (t6_07)
+#  5. La Reine-Bûcher (t6_08, combat), sept issues (t6_09_*), une mort et
+#     la fin définitive « La Trois Cent Treizième Nuit » (t6_fin_garde).
+# Règle du lieu : la ville renaît chaque matin, le héros non. Ses blessures
+# restent, et sa mort est vraie.
+# La vérité (secret) : il n'y avait pas d'ennemi. L'armée aux torches, à
+# l'horizon, c'était celle de la ville, avec le roi, qui rentrait. Aurel,
+# guetteur, a crié « l'ennemi ». Ysmé a brûlé la ville, a vu les bannières à
+# l'aube, et recommence depuis pour ne jamais arriver à ce matin-là.
+# Réserve « brasier » (evenements/ev_brasier.txt, 8 événements).
+# Flags lus plus loin : bra_fin_*, exploit_cauchemar3, secret_cauchemar3.
 # =====================================================================
 
 === t6_01
 @lieu brasier_cachot
 @effets decouvre brasier_cachot ; flag cauchemar3
 @journal Le Troisième Cauchemar | La Ville qui Brûle Chaque Nuit.
-Le Sort ne t'emporte pas pendant ton sommeil, cette fois. Il t'emporte en plein jour, au milieu d'une phrase, comme une main qui t'attrape par le col.
-[[Maître. Ton Troisième Cauchemar commence.]]
-[[Rôle : Prisonnier condamné de la Cité Impériale.]]
+Le Sort ne t'emporte pas pendant ton sommeil, cette fois. Il t'emporte debout, au milieu d'une phrase, comme une main qui t'attrape par le col. Tu tombes à travers la fin de ton propre mot.
+[[Maître{|sse}. Ton Troisième Cauchemar commence.]]
+[[Le premier voulait savoir si tu pouvais survivre. Le deuxième, à quoi tu servais. Le troisième veut savoir ce que tu es prêt{|e} à finir.]]
+[[Rôle : Prisonni{er|ère} condamné{|e} de la Cité Impériale.]]
 [[Épreuve : brise la boucle.]]
-Tu te réveilles enchaîné{|e} dans un cachot humide, sous une cité qui sent la fumée. Par la lucarne, tu vois le ciel rouge du crépuscule. Un garde passe et te crache dessus. « À l'aube, la corde. Si tu vis jusqu'à l'aube. »
-Dans la cellule d'en face, un vieil homme aux yeux brillants te regarde avec une drôle d'expression. « Tu es nouveau », dit-il. « Moi, je me souviens. Ça fait trois cent douze fois. Ce soir, la ville va brûler. Demain matin, elle sera neuve. Et nous serons encore là. »
-* rusé | Lui demander tout ce dont il se souvient. -> t6_02 ; aff curiosite+2 ; rel Aurel+15 allié "Le vieux prisonnier qui se souvient de chaque nuit." ; flag memoire_aurel
-* audacieux | Briser tes chaînes avec ton Aspect, tout de suite. -> t6_02 ; aff courage+2 ; flag evasion_force
-* prudent | Attendre le feu et observer comment il commence. -> t6_02 ; aff survie+2 ; flag observe_feu
-* compatissant | Demander au vieil homme son nom, et comment il tient encore. -> t6_02 ; aff compassion+2 ; rel Aurel+20 allié "Aurel, prisonnier depuis trois cent douze nuits. Il t'a souri." ; flag memoire_aurel
+Du fer autour des poignets. Une pierre humide contre la joue. Tu ouvres les yeux dans un cachot à peine plus long que toi, et la première chose que tu remarques, c'est l'odeur : la fumée froide. Elle est dans la paille, dans tes cheveux, dans le mortier. Pourtant, rien n'a brûlé ici. Les murs sont blancs, comme passés à la chaux ce matin.
+---
+Par la lucarne, tu vois le ciel. Il est rouge, d'un beau rouge de fin d'été. Des cloches sonnent l'heure du souper, des volets claquent, une femme appelle des enfants par leur nom. Quelque part, quelqu'un rate une gamme à la flûte, et recommence.
+Un garde passe et te crache dessus sans méchanceté particulière. « À l'aube, la corde », dit-il. « Si tu vis jusqu'à l'aube. » Il s'arrête, l'air troublé, comme si la phrase lui avait laissé un goût bizarre. Puis il reprend sa ronde.
+« Il dit ça tous les soirs », murmure une voix. « Il ne sait pas pourquoi c'est drôle. »
+Dans la cellule d'en face, un vieillard est assis en tailleur. Il est maigre comme un fagot. Il a une barbe jusqu'à la ceinture, et des yeux très vifs, qui te détaillent avec une gourmandise d'enfant devant un paquet.
+« Tu es nouveau », dit-il. « Il n'y a jamais personne, dans cette cellule. Trois cent douze fois que je la regarde, et il n'y a jamais personne. » Sur le mur, derrière lui, il n'y a aucune marque. Il compte dans sa tête. « Trois cent douze depuis que j'ai recommencé. Avant, j'étais arrivé à cent mille et quelque, et puis j'ai éternué. »
+?dtag:runes :: Au-dessus de la porte, quelque chose est gravé en runes. {defaut} : la pierre reste muette pour toi, et le vieux voit que tu ne sais pas lire ton propre arrêt de mort.
+« Écoute la flûte », dit-il. « Elle va réussir la gamme. Voilà. Dans une heure, tout va brûler. Demain matin, tout sera neuf. Et moi, je serai encore là. »
+Il penche la tête. « Toi, je me demande. »
+* rusé | Lui demander tout ce qu'il sait du feu, avant que l'heure soit passée. -> t6_02 ; aff curiosite+2 ; rel Aurel+15 allié "Le vieux prisonnier qui se souvient de chaque nuit." ; flag memoire_aurel ; flag bra_heure
+* compatissant | Lui demander son nom, et comment il tient encore. -> t6_02 ; aff compassion+2 ; rel Aurel+20 allié "Aurel. Il se souvient de chaque nuit. Il t'a souri." ; flag memoire_aurel ; flag bra_nom
+* audacieux | Briser tes chaînes, tout de suite, et sortir voir. -> t6_02 ; aff courage+2 ; flag bra_evasion
+* prudent | Monter à la lucarne, et regarder d'où vient le feu. -> t6_02 ; aff survie+2 ; flag observe_feu
 
 === t6_02
 @lieu brasier_place
 @combat
 @effets decouvre brasier_place
 @journal La première nuit | La ville brûle.
-?flag:evasion_force :: Les chaînes cèdent sous {capa}. Le garde n'a même pas le temps de crier. Tu remontes l'escalier quatre à quatre, et tu débouches dans la ville au moment exact où le feu commence.
-?flag:memoire_aurel :: Aurel parle toute l'heure qui reste. Le feu commence au Palais de Braise. Une femme l'allume, chaque soir. Personne ne l'a jamais vue de près. Personne ne s'est jamais approché assez sans mourir.
-?flag:observe_feu :: Tu observes par la lucarne. Le feu ne commence pas au hasard. Il part du Palais de Braise, sur la colline, et descend dans les rues comme une rivière, toujours par le même chemin.
-Le feu se répand. Les gens hurlent, courent, brûlent. Et pourtant, certains d'entre eux, tu le remarques, ne courent pas. Ils restent immobiles et regardent le feu venir, comme s'ils l'attendaient.
-* audacieux | Courir vers le Palais de Braise, à contre-courant du feu. -> t6_03 ; aff courage+2 ; test aff:courage>=18 / flag:observe_feu sinon t6_mort_feu ; flag palais_vu
-* compatissant | Sauver autant de gens que possible, même s'ils renaîtront demain. -> t6_03 ; aff compassion+3 ; flag sauve_brasier
-* rusé | Suivre ceux qui ne fuient pas. Pourquoi attendent-ils le feu ? -> t6_03 ; aff curiosite+3 ; flag suivi_immobiles
-* prudent | Te cacher dans les canaux et survivre à cette première nuit. -> t6_03 ; aff survie+2 ; decouvre brasier_canaux ; flag canaux_caches ; bloque dtag:eau :: {defaut} : l'eau noire des canaux te paralyse avant que tu y descendes.
-* audacieux | Traverser le feu à l'abri de {capa}, jusqu'au Palais. -> t6_03 ; aff courage+2 ; si famille:garde / famille:element ; flag palais_feu_aspect ; blessure brulures_brasier Brûlures du Brasier :: Ton Aspect a tenu le feu, mais pas tout. Ta nuque et tes avant-bras sont couverts de cloques.
-* rusé | Courir sur les toits avec {capa}, au-dessus des flammes, jusqu'au Palais. -> t6_03 ; aff ruse+1 courage+1 ; si famille:mouvement / famille:ombre ; flag palais_toits ; test aff:ruse>=12 / aff:survie>=14 sinon t6_mort_feu
-* compatissant | Soigner les brûlés qui se traînent dans les rues avec {capa}. -> t6_03 ; aff compassion+3 ; si famille:soin ; flag soins_brasier
+?flag:bra_evasion :: Le fer se tord sous tes doigts comme du pain chaud. C'est nouveau, ça. Le garde te regarde sortir, la bouche ouverte, et il s'écarte pour te laisser passer. Tu débouches sur une place, en haut d'un escalier, au moment exact où la flûte s'arrête.
+?flag:bra_heure :: « Il vient d'en haut », t'a dit le vieux. « Du Palais de Braise. Une femme l'allume, sur la terrasse, au dernier rayon. Ceux qui montent la voir ne redescendent pas. Ils renaissent, remarque. Mais ils ne remontent plus. » Il a tendu un doigt vers ta serrure. « Elle est pourrie, au fait. Tire vers le bas. » Tu as tiré vers le bas.
+?flag:bra_nom :: « Aurel », a-t-il répondu. Il a dû le dire deux fois : la première, sa voix s'était trompée. « J'étais guetteur. Je tiens parce que je me raconte la journée, le soir, en changeant un détail. Aujourd'hui, le détail, c'est toi. » Il t'a montré comment ouvrir la porte. Il n'a pas voulu te suivre. « J'ai vu. »
+?flag:observe_feu :: Tu l'as vu naître. Une étincelle, tout en haut de la colline, sur une terrasse. Puis elle a coulé. Elle a pris une rue, puis l'autre, toujours en descendant, comme de l'eau, et tu as pu la suivre des yeux jusqu'aux gonds de ta porte, qui étaient pourris.
+Tu connais les incendies. Celui-ci n'en est pas un. Il n'a pas de fumée. Il descend de la colline sans se presser, haut comme les maisons, d'un orange presque doux, et il ne fait pas de bruit. C'est la ville qui en fait.
+---
+La place des Bûchers est pleine. On court, on se piétine, on jette des enfants d'un balcon dans des draps tendus. Un homme sort de chez lui avec une chaise, une seule, et regarde autour de lui sans savoir où la poser. Quand la première flamme lèche la fontaine, la pierre fond.
+Et puis tu les remarques. Il y en a peut-être un sur cinquante. Ils ne courent pas. Ils ont sorti des bancs devant leur porte, ils se sont assis en famille, dans leurs beaux habits, et ils regardent le feu venir, comme on regarde passer une procession. L'un d'eux te fait signe : il reste une place.
+Ton cœur bat contre tes côtes. Tu cherches un matin, au bout de tout ça, un matin où l'on te réveillera, neuf{|ve} comme les murs. Et tu ne le trouves pas. Quelque chose en toi le sait, avec une certitude d'animal. Eux, ils recommencent. Toi, tu es de passage.
+[[Ce qui n'est pas d'ici ne renaît pas.]]
+?dtag:peur :: Le feu tourne au coin de la rue, et ton ventre se vide. {defaut} te cloue les pieds au pavé pendant trois secondes entières. Tu les sentiras passer.
+* audacieux | Remonter le feu, à contre-courant, jusqu'au palais. -> t6_03 ; aff courage+3 ; compte affront+1 ; test aff:courage>=53 / aff:survie>=68 / flag:observe_feu & aff:courage>=42 sinon t6_02_brule ; flag bra_vu_palais
+* compatissant | Vider une maison. Une seule. Et tenir la porte jusqu'à ce qu'ils soient tous sortis. -> t6_03 ; aff compassion+3 ; flag sauve_brasier ; blessure epaule_poutre Épaule écrasée :: Tu as tenu une poutre en feu pendant qu'une famille passait dessous. L'épaule ne monte plus au-dessus de la poitrine.
+* rusé | T'asseoir sur le banc, à la place libre, et leur demander ce qu'ils attendent. -> t6_03 ; aff curiosite+3 ; test aff:curiosite>=40 / aff:ruse>=37 sinon t6_02_brule ; flag bra_banc
+* prudent | Sauter dans la première bouche d'égout, et descendre. -> t6_03 ; aff survie+2 ; compte recul+1 ; decouvre brasier_canaux ; flag bra_canaux ; bloque dtag:eau :: {defaut} : l'eau noire, au fond du trou, t'arrête net.
+* audacieux | Marcher dans le feu à l'abri de {capa}, jusqu'au pied de la terrasse. -> t6_03 ; aff courage+2 ; si famille:garde / famille:element / famille:mort ; compte affront+1 ; flag bra_feu_aspect ; blessure brulures_brasier Brûlures du Brasier :: Ton Aspect a tenu le feu, mais pas tout. Ta nuque et tes avant-bras sont couverts de cloques.
+* rusé | Passer par les toits avec {capa}, plus vite que les flammes. -> t6_03 ; aff ruse+1 courage+1 ; si famille:mouvement / famille:ombre / famille:force ; test aff:ruse>=36 / aff:survie>=62 / aff:courage>=50 sinon t6_02_brule ; flag bra_toits
+* compatissant | Rester sur la place, et soulager ceux qui brûlent avec {capa}. -> t6_03 ; aff compassion+3 ; si famille:soin / famille:parole / famille:esprit ; flag bra_soins
+* rusé | Lire le feu avec {capa} : il a une source, un fil, une volonté. -> t6_03 ; aff curiosite+2 ; si famille:perception ; flag bra_lu_feu
+* cruel | Prendre le drap mouillé qu'une femme tient sur la tête de son fils, et courir avec. -> t6_03 ; aff survie+3 cruaute+2 ; compte cruaute+1 ; flag bra_drap ; bloque dtag:epargner / dtag:humains :: {defaut} : tes doigts se referment sur le drap, et refusent de tirer.
+* audacieux | Boire à la fontaine en flammes. S'il faut comprendre ce feu, autant le goûter. -> t6_03 ; aff courage+1 curiosite+3 ; flag bra_bu ; test aff:survie>=72 / aff:courage>=66 sinon t6_mort_feu
 
 === t6_mort_feu
 @lieu brasier_place
 @special mort
-Tu cours à contre-courant d'une rivière de feu. Tu es Maître. Le feu n'est qu'un feu.
-Ce n'est pas qu'un feu. C'est une Capacité, celle de quelque chose qui a bien plus de rang que toi, et elle te traverse comme si tu n'étais qu'une feuille de papier.
-Le matin, la ville renaît, neuve et propre. Toi, tu ne renais pas.
+Ça n'a pas de goût. Tu as le temps de t'en étonner.
+Ça descend dans ta gorge comme une gorgée de soleil. Ça ne fait pas mal. Ça éclaire, à travers ta peau, tes os, un par un, et les gens du banc se penchent pour mieux voir, avec un murmure d'admiration.
+Ce n'est pas du feu. C'est du chagrin, et il a beaucoup plus de rang que toi.
+---
+Au matin, la ville renaît. La fontaine coule. La flûte cherche sa gamme. Sur la place, un balayeur s'arrête devant une petite tache de cendre, et il fronce les sourcils, parce qu'elle n'était pas là hier, ni aucun des autres jours.
+Il la pousse dans le caniveau.
+Dans sa cellule, un vieil homme regarde la porte ouverte, en face. Il attend toute la journée. « Trois cent treize », dit-il le soir.
 [[Le Maître a péri.]]
 
-=== t6_03
-@lieu ?
-@journal La boucle | Tu as compris la nature de la boucle.
-Le matin revient. La ville est neuve. Les murs noircis sont blancs, les morts sont vivants, et toi, tu te réveilles enchaîné{|e} dans ton cachot, avec le souvenir de tout.
-?flag:suivi_immobiles :: Ceux qui ne fuyaient pas sont des citoyens qui ont compris : la Reine-Bûcher brûle la ville parce qu'elle refuse qu'elle meure. Il y a des siècles, une armée allait la prendre. Elle a préféré la brûler elle-même, avec tout le monde dedans. Et chaque soir, elle recommence, pour que personne ne puisse jamais la lui prendre.
-?flag:palais_feu_aspect :: Tu as marché dans le feu, et ton Aspect a tenu. Presque. Tu as vu le Palais de Braise de près, et la femme qui pleurait au sommet.
-?flag:palais_toits :: Tu as couru sur les toits au-dessus des flammes, jusqu'au mur du palais. Tu as vu la femme au sommet. Elle t'a vu{|e} aussi.
-?flag:soins_brasier :: Toute la nuit, tu as soigné des brûlés qui mouraient quand même, un peu plus tard, un peu moins seuls. Au matin, ils se souviennent de toi. Ils sont les seuls, avec toi, à se souvenir.
-?flag:canaux_caches :: Tu as passé la nuit dans l'eau noire des canaux, avec le feu au-dessus de toi comme un ciel rouge.
-?flag:palais_vu :: Tu as vu le Palais de Braise. Au sommet, une femme couronnée de flammes, qui pleurait en allumant le feu.
-?flag:sauve_brasier :: Tu as sauvé une famille entière. Ce matin, ils sont vivants, comme tout le monde. Mais eux, tu le vois à leurs yeux, se souviennent de toi.
-Il faut briser la boucle. Pour ça, il faut que la ville meure vraiment, une fois, ou que la Reine accepte de la laisser mourir.
-* prudent | Passer plusieurs nuits à préparer ton plan. -> ~brasier>t6_04 ; aff survie+1 curiosite+1
-* audacieux | Y aller dès ce soir. -> t6_04 ; aff courage+2
+=== t6_02_brule
+@lieu brasier_place
+@effets blessure flanc_brule Flanc brûlé :: Le feu de la Reine t'a léché le côté, de l'aisselle à la hanche. La peau y est lisse et blanche, et elle brûle encore, en dedans, tous les soirs à la même heure.
+@journal Le feu | Le feu t'a touché{|e}.
+Tu avais mal jugé la distance. Il n'y a pas de distance. Il est là-bas, au coin de la rue, et l'instant d'après il est dans ta manche.
+Tu as déjà été brûlé{|e}. Tu crois savoir. Ce n'est pas ça. Il ne te mord pas, il te cherche. Il passe sous la peau, très attentif, comme une main qui fouille des poches, et tu entends une voix de femme demander tout bas : « Et toi ? Et toi, tu me la prendras aussi ? »
+Tu cours. Tu ne sais pas vers quoi. Tu traverses une boutique, un jardin, une fontaine. L'eau bout. Quelqu'un t'attrape par la ceinture et te jette dans une cave, et une trappe se referme, et c'est noir.
+---
+C'est un garde. Celui du cachot. Il a perdu son casque. Il souffle sur tes habits, il tape dessus avec ses paumes, il pleure de fatigue.
+« Je sais pas pourquoi j'ai fait ça », dit-il. « D'habitude, je crois que je rentre chez moi. »
+Le feu passe au-dessus de vous, avec un froissement de robe. Les fentes de la trappe s'allument. Il fait clair, dans la cave, et tu vois qu'il a vingt ans, et qu'il s'est mis entre la trappe et toi.
+Ce n'est pas suffisant. Pas pour lui. Vers le milieu de la nuit, il cesse de parler. Toi, tu vis. Tu as le côté gauche comme un drap repassé, et tu vis.
+* prudent | Serrer les dents, et attendre le matin. -> t6_03 ; aff survie+2 ; flag bra_cave
+* compatissant | Lui demander son nom avant qu'il s'endorme. -> t6_03 ; aff compassion+2 ; flag bra_cave_nom
 
-=== t6_04
+=== t6_03
+@lieu brasier_place
+@journal La boucle | Au matin, la ville est neuve. Pas toi.
+Le jour se lève d'un coup, comme on tire un rideau. Une seconde, il y a la cendre. La seconde d'après, il y a la ville, blanche, lavée, avec ses volets bleus et ses pots de basilic. Les cloches sonnent. Une femme appelle des enfants par leur nom, et ils répondent.
+?flag:bra_vu_palais :: Tu as remonté le feu. Il t'arrivait au front, tu t'es courbé{|e}, tu as avancé une épaule après l'autre. Tu as vu la terrasse. Au bord, une femme en robe grise, une torche à la main. Elle ne regardait pas la ville. Elle regardait l'horizon. Et elle pleurait. Tes cheveux ont une odeur de corne.
+?flag:sauve_brasier :: Six personnes sont passées sous ton épaule. Le père, la mère, les vieux, deux filles. Vous avez fini la nuit dans un lavoir. Ce matin, tu les croises sur la place. Ils sont neufs, propres, pressés. Et la plus petite des filles s'arrête, regarde ton épaule, et porte la main à la sienne.
+?flag:bra_banc :: « On attend que ça passe », a répondu l'homme au banc, en te tendant une assiette de noix. Ils se souviennent. Pas tout de suite : au début, c'est un rêve, puis une habitude, et un jour on sait. Ils s'appellent les Veilleurs. « La première fois, on court », t'a dit la grand-mère. « La millième, on met une robe. » Elle t'a poussé{|e} dans la cave juste à temps, avec le reste des noix.
+?flag:bra_canaux :: Tu as passé la nuit dans l'eau jusqu'au menton, sous une voûte de briques, avec le feu au-dessus des grilles, comme un ciel. Il n'est pas descendu. Il s'est penché, une fois. Puis il s'est retiré, comme quelqu'un qui n'aime pas mouiller ses manches.
+?flag:bra_feu_aspect :: Tu as marché au milieu, {capa} serré autour de toi comme un manteau trop court. De l'intérieur, le feu a une voix. Il répète un nom d'homme, sans arrêt. Tu es allé{|e} jusqu'au pied de la terrasse, et la femme qui était dessus a baissé les yeux vers toi, et tu as vu qu'elle avait peur.
+?flag:bra_toits :: De tuile en tuile, avec la rue en fusion dessous. Du dernier toit, tu as vu la terrasse, et la femme, et la torche. Tu as vu aussi ce qu'elle regardait : loin, dans la plaine, une ligne de petites lumières. Des centaines. Elles avançaient.
+?flag:bra_soins :: Tu es resté{|e}. Tu as pris des mains. Tu as fait que ça fasse moins mal, c'est tout ce qu'on peut faire, et le feu t'a contourné{|e}, comme s'il avait un peu honte. Ce matin, sur la place, des inconnus te regardent passer, et se frottent le poignet sans savoir pourquoi.
+?flag:bra_lu_feu :: Il a un fil. Il part de la torche, il passe par la main, et il descend jusqu'à un cœur. Ce feu n'a pas été allumé contre la ville. Il a été allumé autour. Comme on referme les bras.
+?flag:bra_drap :: Le drap t'a sauvé{|e}. Tu l'as encore. Ce matin, le garçon est à sa fenêtre, vivant, les cheveux mouillés. Il ne se souvient pas de toi. Il te regarde, et il se met à hurler.
+?flag:bra_cave :: Tu sors de la cave. Le garde n'y est plus. Il est à son poste, en haut de l'escalier, son casque sur la tête, vingt ans. Il te crache dessus. Il a l'air de le regretter.
+?flag:bra_cave_nom :: Il s'appelait Renaud. Il s'appelle Renaud. Tu le retrouves en haut de l'escalier, son casque sur la tête. « À l'aube, la corde », commence-t-il. « Bonjour, Renaud », dis-tu. Il en oublie de cracher.
+?flag:bra_bu :: Tu as bu. Tu ne sais pas comment tu es encore là. Toute la nuit, tu as vu avec d'autres yeux : une chambre, un berceau vide, un homme en armure qui dit « je rentrerai avant les moissons ». Ce matin, quand tu respires, il y a une petite lueur au fond de ta gorge.
+---
+Toi, tu ne t'es pas réveillé{|e} neuf{|ve}. Tu as les mains noires. Ce que la nuit t'a pris, elle l'a gardé.
+Tu retrouves Aurel dans sa cellule, porte ouverte, assis à la même place. Il voit la suie sur ton visage, et ses yeux se remplissent. « Trois cent treize », dit-il. « Et tu es sale. Personne n'est jamais sale. »
+Il t'explique, avec les mots simples de quelqu'un qui a eu le temps de choisir. Il y a très longtemps, une armée est arrivée devant la ville. La Reine a préféré brûler la ville que la rendre. Et comme elle n'a pas supporté le matin d'après, elle a recommencé la veille. Depuis, elle recommence.
+« Pour que ça s'arrête, il faudrait que la ville meure pour de bon. Une fois. Avec tout le monde dedans. » Il hausse ses épaules de fagot. « Ou qu'elle accepte de voir le matin. Je ne sais pas lequel est le plus difficile. »
+Par la porte, tu entends vingt mille personnes qui ouvrent leurs volets.
+* compatissant | Passer tes journées avec Aurel. Il y a quelque chose qu'il ne dit pas. -> ~brasier*2>t6_04_aurel ; aff compassion+1 loyaute+1
++ « Reviens demain », dit-il, chaque fois que tu approches trop près d'une certaine question. Tu reviens. Les nuits, tu descends dans la cave du lavoir, là où le feu ne regarde pas, et tu apprends la ville par cœur, une rue par jour.
+* rusé | Trouver les Veilleurs, ceux qui se souviennent. -> ~brasier*2>t6_04_veilleurs ; aff curiosite+1 ruse+1
++ Il faut du temps. On les reconnaît à de petites choses : ils n'achètent jamais de provisions, ils ne disent jamais « demain ». Tu les suis de loin, plusieurs jours, et tu dors dans la cave du lavoir, là où le feu ne regarde pas.
+* audacieux | Te faire engager au palais. On y cherche toujours des porteurs de bois. -> ~brasier*2>t6_04_palais ; aff courage+1 ambition+1
++ On t'engage sans te demander ton nom. Chaque matin, il faut recommencer : l'intendant ne t'a jamais vu{|e}, tu te présentes, il t'examine les mains. Au bout de quelques matins, tu connais la réponse à toutes ses questions. Chaque soir, tu redescends à temps vers la cave du lavoir.
+* prudent | Explorer les canaux. Le feu n'aime pas l'eau. -> ~brasier*2>t6_04_canaux ; aff survie+1 curiosite+1 ; bloque dtag:eau :: {defaut} : tu descends trois barreaux, et tu les remontes.
++ Tu les cartographies au charbon, sur l'envers d'une nappe. Il y en a des lieues. La nuit, tu y restes, et tu écoutes la ville brûler au-dessus de ta tête, et tu t'habitues, et ça te fait peur de t'habituer.
+
+# ---------------------------------------------------------------------
+# 2. LES PISTES
+# ---------------------------------------------------------------------
+
+=== t6_04_aurel
+@lieu brasier_cachot
+@journal Le guetteur | Aurel t'a dit ce qu'il a fait.
+Ça vient un après-midi, sans prévenir, pendant que vous épluchez une orange. Il a toujours la même orange, tous les jours, dans sa poche. Il t'en donne la moitié.
+« J'avais de bons yeux », dit Aurel. « C'est pour ça qu'on m'avait mis à la tour. J'avais dix-neuf ans, et les meilleurs yeux de la ville. »
+Il sépare un quartier. Il ne le mange pas.
+« C'était le soir. J'ai vu des torches, dans la plaine. Des centaines. Le Roi était parti à la guerre au printemps, avec l'armée. On n'avait pas de nouvelles. On disait qu'ils étaient tous morts, et que ceux d'en face allaient venir. Alors j'ai vu des torches. Et j'ai crié. »
+---
+« J'ai crié "l'ennemi". »
+Un chariot passe dans la rue. La flûte cherche sa gamme.
+« Elle est montée sur la terrasse. Elle m'a demandé : tu es sûr ? Je me souviens de ses mains. J'ai dit oui. J'avais dix-neuf ans, on me demandait si j'étais sûr. » Il essaie de rire. « Elle savait ce qu'ils faisaient, dans les villes prises. On savait tous. Alors elle a allumé. Pour qu'ils n'aient rien. Pour qu'ils n'aient personne. »
+Il pose l'orange sur la paille, très soigneusement.
+« Moi, j'étais en haut de la tour. Le feu a mis du temps à monter. J'ai vu l'aube. J'ai vu les bannières. »
+Il n'ajoute rien. Ce n'est pas la peine. Tu connais ce silence-là : c'est celui de quelqu'un qui tient une porte fermée avec son dos depuis des siècles.
+« C'étaient les nôtres », dit Aurel. « C'était le Roi. Ils rentraient pour les moissons. »
+[[Tu as découvert un secret.]]
+« Elle l'a vu aussi. De la terrasse. Une minute, peut-être. Et tout de suite après, c'était de nouveau le soir. » Il te regarde. « Je ne l'ai jamais dit à personne. Tu crois qu'elle sait que c'était moi ? »
+* compatissant | « Tu avais dix-neuf ans. » -> t6_05 ; aff compassion+2 ; rel Aurel+20 allié "Le guetteur qui a crié « l'ennemi ». Tu ne l'as pas condamné." ; flag secret_bannieres ; flag bra_aurel_pardon
+* cruel | « Vingt mille personnes, Aurel. Chaque nuit. » -> t6_05 ; aff cruaute+2 ; rel Aurel-10 "Tu lui as dit le chiffre qu'il connaissait déjà." ; flag secret_bannieres ; flag bra_aurel_dur
+* audacieux | « Alors viens le lui dire. Avec moi. » -> t6_05 ; aff courage+2 loyaute+1 ; rel Aurel+10 allié "Le guetteur qui a crié « l'ennemi ». Il montera peut-être." ; flag secret_bannieres ; flag bra_aurel_monte
+
+=== t6_04_veilleurs
+@lieu brasier_place
+@journal Les Veilleurs | Ceux qui se souviennent ne veulent pas tous que ça s'arrête.
+Ils se réunissent dans une arrière-boutique de chapelier, entre midi et deux. Une soixantaine. Il y a des juges, des laveuses, un évêque, trois enfants. Ici, personne ne dit « monsieur ». Au bout de cent mille soirs, on a tout échangé, y compris les chapeaux.
+La femme qui préside s'appelle Hélène Corne. Elle était chapelière. Elle l'est encore. Elle a un visage large, tranquille, et elle coud en parlant.
+« On m'a dit que tu étais sale », dit-elle. « Montre tes mains. » Elle les retourne, elle passe le pouce sur la suie, et un frisson parcourt la salle. « Donc c'est vrai. Il peut arriver quelque chose. »
+Ils te racontent ce qu'ils ont essayé. Fuir : passé les portes, on marche, et on arrive aux portes. Tuer la Reine : quarante sont montés, un soir, il y a longtemps. Le lendemain, ils sont renés comme les autres, mais ils ne parlaient plus. Prévenir tout le monde : un jour, ils ont réussi. Les vingt mille savaient. « Ce jour-là a été le pire », dit l'évêque. « Plus jamais. »
+---
+« Alors on a appris à vivre », reprend Hélène. « On a chaque jour. C'est toujours le même, mais on en fait ce qu'on veut. J'ai appris quatorze langues avec des gens qui ne savaient pas qu'ils me les apprenaient. Lui, là-bas, il est tombé amoureux de sa femme six mille fois. »
+Elle coupe son fil.
+« Si tu casses la boucle, qu'est-ce qu'il se passe pour nous ? »
+Tu le sais. Tu l'as lu dans ses yeux avant qu'elle pose la question. Ils sont morts. Ils sont tous morts, il y a des siècles, un soir de fin d'été. Il n'y a que la boucle qui les tient debout.
+La salle attend. On entend l'aiguille se planter dans la pelote.
+* compatissant | Le dire. « Vous mourrez. Pour de bon. » -> t6_05 ; aff compassion+1 loyaute+2 ; flag bra_dit_vrai ; rel Hélène+15 inconnu "La chapelière qui préside les Veilleurs. Tu ne lui as pas menti."
+* rusé | « Vous serez libres. » C'est presque vrai. -> t6_05 ; aff ruse+2 ; compte mensonge+1 ; flag bra_dit_libre ; rel Hélène+5 inconnu "La chapelière qui préside les Veilleurs. Elle a remarqué que tu avais choisi tes mots." ; bloque dtag:mensonge :: {defaut} : le mot que tu cherches se change en « morts » dans ta bouche.
+* audacieux | « Qu'est-ce que vous feriez, à ma place ? » -> t6_05 ; aff courage+1 curiosite+2 ; flag bra_dit_question ; rel Hélène+20 allié "La chapelière qui préside les Veilleurs. Tu lui as demandé son avis."
+
+=== t6_04_palais
+@lieu brasier_palais
+@effets decouvre brasier_palais
+@journal Le bois de la Reine | Tu as porté du bois jusqu'à la terrasse.
+Le Palais de Braise est fait d'une pierre rouge qui ne refroidit jamais. On y vit pieds nus. Tu montes des fagots par l'escalier de service, deux cent douze marches, et personne ne te regarde, parce que personne ne regarde les gens qui portent du bois. Il n'y a qu'une cheminée au bout. Elle est toujours éteinte. Le bois s'entasse.
+Le sixième jour, elle est là.
+Tu t'attendais à une reine. C'est une femme d'une quarantaine d'années, en robe de cendre, assise par terre contre le parapet, les genoux dans les bras. Elle a les cheveux courts, brûlés aux pointes. Il y a une torche éteinte à côté d'elle, posée comme on pose un parapluie.
+« Laisse ça là », dit-elle sans te regarder. Tu poses le bois.
+---
+Elle parle toute seule. C'est l'habitude des gens qui ne croient plus qu'on les entende.
+« Il y a une petite, rue des Tanneurs, qui a perdu une dent ce matin », dit-elle. « Elle la perd tous les matins. Je me demande si elle ne va pas finir par en manquer. »
+Elle connaît leurs noms. Tous. Tu le comprends en l'écoutant. Elle connaît les disputes, les anniversaires, le prix du pain. Elle a passé des siècles à regarder vivre, pendant une journée, les vingt mille personnes qu'elle tue le soir.
+Tu suis son regard. Il ne va pas vers la ville. Il va au-delà des murs, vers la plaine, là où il n'y a rien encore. Le soleil est haut. Elle commence déjà à trembler.
+« Est-ce que tu les vois, toi ? » demande-t-elle. « Les torches ? »
+?dtag:humains :: C'est une femme assise par terre. Ce n'est qu'une femme assise par terre. {defaut} ricane doucement.
+* compatissant | T'asseoir à côté d'elle, et regarder la plaine. -> t6_05 ; aff compassion+2 ; flag bra_assis ; rel Ysmé+10 inconnu "La femme de la terrasse. Tu t'es assis{|e} à côté d'elle."
+* rusé | « Non. Qui est-ce ? » -> t6_05 ; aff curiosite+2 ; flag bra_demande_torches ; flag secret_bannieres ; rel Ysmé+5 inconnu "La femme de la terrasse. Elle a failli te répondre."
+* cruel | Prendre la torche, tout de suite, et la jeter dans le vide. -> t6_05 ; aff courage+1 cruaute+2 ; compte affront+1 ; flag bra_torche_jetee ; blessure paume_marquee Paume marquée :: Tu as touché la torche de la Reine. Sa hampe est imprimée en rouge dans ta paume droite, avec les veines du bois.
+
+=== t6_04_canaux
+@lieu brasier_canaux
+@effets decouvre brasier_canaux
+@journal Les vannes | Sous la ville, il y a de quoi noyer un incendie.
+La nappe est presque pleine. Tu as tout dessiné : les collecteurs, les puits, les escaliers qui ne mènent nulle part. La ville a été bâtie par des gens qui avaient peur du feu. Ils avaient creusé un lac entier sous la colline, au cas où. Puis ils l'ont oublié.
+Tu le trouves au bout d'un couloir si bas qu'il faut ramper. Une salle ronde, des piliers, de l'eau noire jusqu'à la voûte. Et, contre le mur, sept roues de bronze, grandes comme des roues de charrette. Des vannes. Au-dessus de chacune, un nom de fontaine. La septième est celle de la terrasse du palais.
+Elles sont grippées. Tu mets une journée entière à faire bouger la première d'un quart de tour. Le soir, tout là-haut, une fontaine crache un peu de rouille.
+Au matin, la roue est revenue à sa place.
+---
+Tu t'assois dans l'eau, et tu ris, parce que sinon. La boucle efface tout. Il faudrait ouvrir les sept le même jour, entre l'aube et le dernier rayon, et tu n'as que deux bras.
+« Tu les prends à l'envers », dit une voix.
+Une gamine est accroupie sur la margelle. Onze, douze ans, un pantalon de garçon, un rat sur l'épaule. Elle s'appelle Musette. Elle vit là. Le feu ne l'a jamais touchée : elle n'est jamais remontée un soir. Alors, elle ne sait pas trop si elle recommence, ou si elle continue.
+« Moi, j'ai toujours onze ans », dit-elle, en y réfléchissant. « Mais le rat, il est mort deux fois. »
+Elle te montre. On ne pousse pas, on tire, et l'eau fait le reste. À deux, si l'on court, on peut en ouvrir sept.
+* rusé | T'entraîner avec elle, jusqu'à le faire les yeux fermés. -> t6_05 ; aff ruse+2 curiosite+1 ; flag bra_vannes ; flag bra_vannes_course ; rel Musette+15 allié "Une gamine des canaux. Elle sait ouvrir les sept vannes."
+* compatissant | Lui dire de ne pas s'en mêler. Tu trouveras des bras ailleurs. -> t6_05 ; aff compassion+2 ; flag bra_vannes ; flag bra_vannes_seul ; rel Musette+5 "Une gamine des canaux. Tu as refusé son aide. Elle a boudé."
+* prudent | Lui demander par où l'on sort de la ville, sous terre. -> t6_05 ; aff survie+2 ; flag bra_vannes ; flag bra_sortie ; rel Musette+10 allié "Une gamine des canaux. Elle t'a montré le mur du fond."
+
+# ---------------------------------------------------------------------
+# 3. NINO
+# ---------------------------------------------------------------------
+
+=== t6_05
+@lieu brasier_place
+@journal Nino | Il a quatre ans tous les matins.
+?flag:bra_aurel_pardon :: Aurel n'a pas répondu. Il a mangé son quartier d'orange, enfin, en entier, avec la peau. « Dix-neuf ans et deux mois », a-t-il dit au bout d'un long moment.
+?flag:bra_aurel_dur :: « Je sais le chiffre », a dit Aurel. « C'est moi qui l'ai compté. » Il s'est tourné vers le mur. Tu es resté{|e} debout, avec ta moitié d'orange, et elle n'avait plus de goût.
+?flag:bra_aurel_monte :: Aurel a regardé la porte ouverte de sa cellule. Elle est ouverte depuis des siècles, tu t'en rends compte. « Il y a deux cent douze marches », a-t-il dit. « J'ai de mauvais genoux. » Il n'a pas dit non.
+?flag:bra_dit_vrai :: Il y a eu un très long silence. Un homme s'est levé et il est sorti, sans claquer la porte. « Merci », a dit Hélène Corne. « Ça fait longtemps qu'on se le disait sans se le dire. »
+?flag:bra_dit_libre :: « Libres », a répété Hélène Corne. Elle a passé le mot entre ses doigts, comme un tissu. « C'est du beau. C'est cousu avec quoi ? » Personne n'a ri.
+?flag:bra_dit_question :: L'aiguille s'est arrêtée. « À ta place ? » a dit Hélène Corne. Elle a regardé les trois enfants, puis la pelote. « On ne me l'avait jamais demandé. Laisse-moi un jour ou deux. J'en ai. »
+?flag:bra_assis :: Tu t'es assis{|e}. Le parapet était tiède. Elle n'a rien dit pendant une heure. Puis elle a poussé la torche un peu plus loin, du bout du pied, comme on éloigne un chien. « Va-t'en avant le soir », a-t-elle dit. « Toi, tu n'en reviendrais pas. » Elle savait.
+?flag:bra_demande_torches :: « Je croyais savoir », a-t-elle répondu. Ses lèvres ont formé un mot, et tu l'as lu : « les nôtres ». Puis elle a secoué la tête, très fort, comme pour faire tomber quelque chose de ses cheveux, et elle t'a crié de sortir.
+?flag:bra_torche_jetee :: La torche a tournoyé dans le vide, sur deux cent douze marches de hauteur. La Reine t'a regardé{|e}, presque avec espoir. Le soir, elle l'avait de nouveau à la main. « On a tous essayé », a-t-elle dit, et tu as couru.
+?flag:bra_vannes_course :: Vous avez fait l'exercice onze jours de suite. Musette tient le compte sur le mur, avec de la craie, et le mur l'efface, et elle le refait. Votre meilleur temps : une heure avant le dernier rayon.
+?flag:bra_vannes_seul :: « J'ai pas peur », a dit Musette. « Moi, si », as-tu répondu. Elle a boudé trois jours. Le quatrième, tu as trouvé les roues graissées, toutes les sept, avec quelque chose qui sentait la sardine.
+?flag:bra_sortie :: « Là », a dit Musette. Le dernier canal finit sur un mur. De l'autre côté, si l'on colle l'oreille, on entend de l'eau, du vent, des grillons. Un autre matin. « Il est tout mince », a-t-elle murmuré. « Mais moi, j'ose pas. »
+La femme t'attend à la sortie du lavoir. Elle s'appelle Clarisse. Elle tient un petit garçon par la main. Il a un pull rouge, un bâton, et une conversation importante avec un pigeon.
+---
+« C'est vous qui allez l'arrêter », dit-elle.
+Elle se souvient. Lui, non. Il n'a que quatre ans, il n'a jamais eu le temps de s'y habituer.
+« Il était malade », dit-elle. « Avant. Les poumons. Le médecin avait dit : une semaine, peut-être moins. » Le garçon explique au pigeon qu'il doit marcher au pas. « Et puis il y a eu cette nuit. Et le lendemain, il s'est réveillé. Et tous les lendemains. Il a mal cinq minutes, le soir. Le reste du temps, il court. Regardez-le. »
+Tu le regardes. Il s'appelle Nino.
+« Je sais ce que c'est », dit-elle. « Je sais qu'on est morts. Je ne vous demande pas de me mentir. Je vous demande ce que ça vous coûte, à vous, une journée de plus. »
+Nino vient vers toi. Il tend le bâton. C'est une épée, t'explique-t-il. Il te la prête, mais seulement jusqu'à ce soir.
+* compatissant | T'agenouiller, prendre l'épée, et jouer. Et lui dire à elle, tout bas, que tu vas le faire quand même. -> t6_05_suite ; aff compassion+3 courage+1 ; flag nino_joue
+* cruel | « Il est mort, madame. Vous promenez un souvenir. » -> t6_05_suite ; aff cruaute+3 ; compte cruaute+1 ; flag nino_dur ; bloque dtag:humains :: {defaut} : la phrase est prête, et le petit te regarde.
+* rusé | Lui promettre de trouver un moyen pour qu'il vive. -> t6_05_suite ; aff ruse+1 compassion+1 ; compte mensonge+1 ; flag nino_promesse ; bloque dtag:mensonge :: {defaut} : « Il n'y en a pas », répond ta bouche.
+* prudent | Lui accorder ce qu'elle demande. Un jour de plus. Un seul. -> t6_05_suite ; aff survie+1 compassion+2 ; flag nino_jour
+* audacieux | « Demandez-lui, à lui. » -> t6_05_suite ; aff courage+2 loyaute+1 ; flag nino_demande
+
+=== t6_05_suite
+@lieu brasier_place
+@journal Un jour de plus | La réponse que tu as donnée à Clarisse.
+?flag:nino_joue :: Vous avez pris un château. Vous avez délivré le pigeon. Tu es mort{|e} trois fois, avec beaucoup de bruit, et à la troisième, Nino s'est inquiété et il a posé sa main sur ton front pour vérifier. Clarisse vous regardait depuis le banc. « Je sais », a-t-elle dit quand tu lui as parlé. « Je voulais que vous l'ayez vu. »
+?flag:nino_dur :: Elle n'a pas crié. Elle a pris l'enfant dans ses bras, son bâton, son pull, et elle est partie d'un pas égal. Il te faisait au revoir par-dessus son épaule. Au coin de la rue, elle s'est mise à courir, et tu l'as entendue tomber.
+?flag:nino_promesse :: Elle t'a attrapé les mains, elle les a embrassées. Elle y a cru immédiatement, tout entière, comme on tombe dans l'eau. Tu ne savais pas qu'on pouvait mentir à quelqu'un aussi fort. Depuis, chaque matin, elle te fait un petit signe du balcon.
+?flag:nino_jour :: Un jour. Puis elle est revenue, le lendemain, et c'était encore un jour. Tu en as accordé neuf. Ils étaient beaux. Au dixième, tu ne t'es pas présenté{|e}, et tu l'as vue attendre sur la place, de loin, jusqu'au soir.
+?flag:nino_demande :: « Est-ce que tu es fatigué ? » lui a demandé Clarisse, accroupie devant lui. Nino a pris la question très au sérieux. « Le soir, oui », a-t-il dit. « Le soir, je suis fatigué tous les soirs. » Elle est restée accroupie longtemps. Elle n'a rien ajouté, et elle n'est plus revenue.
+Il n'y a pas que Clarisse. Maintenant que ça se sait, ils viennent tous. Un couple marié ce matin-là, qui n'a jamais eu de deuxième jour. Un condamné à mort. Un vieil homme qui voudrait seulement savoir si son fils, parti avec l'armée, est revenu. Une fille de seize ans, furieuse, qui te demande de te dépêcher.
+---
+Tu comptes. C'est devenu une habitude. Tous les soirs, vingt mille personnes meurent dans la terreur, et tous les matins, vingt mille personnes ouvrent leurs volets. D'un côté de la balance, une souffrance sans fin. De l'autre, une journée d'été, sans fin non plus. Tu cherches lequel des deux pèse le plus lourd, et tu t'aperçois que tu n'as pas le droit de tenir la balance, et que personne d'autre n'est là pour le faire.
+?blessure:flanc_brule :: Le soir, à la même heure, ton flanc se remet à brûler. Tu finis par t'en servir d'horloge.
+« Alors ? » demande Aurel, un soir.
+« Alors, je vais le faire », dis-tu. « Mais je ne sais pas encore comment. »
+Il hoche la tête. « Il y en a qui ne vont pas aimer ça », dit-il.
+* prudent | Dormir chaque nuit dans une cave différente. -> ~brasier*3>t6_06 ; aff survie+2 ; flag bra_caves
++ Tu ne dors jamais deux fois au même endroit. Ça n'est pas de trop. Un matin, tu trouves une croix tracée à la craie, fraîche, sur la porte de ta cave de l'avant-veille.
+* compatissant | Écrire leurs noms. Tous ceux qui viennent te voir. -> ~brasier*3>t6_06 ; aff compassion+2 loyaute+1 ; flag bra_noms ; bloque dtag:memoire :: {defaut} : au dixième nom, le premier s'est déjà effacé.
++ L'encre disparaît chaque matin. Alors tu les apprends. Tu les récites en marchant. Au bout de deux semaines, tu en sais huit cents, et des gens que tu n'as jamais vus t'arrêtent dans la rue pour que tu ajoutes leur mère.
+* audacieux | Le dire tout haut, sur la place, à midi. -> ~brasier*3>t6_06 ; aff courage+2 ; compte affront+1 ; flag bra_annonce ; bloque dtag:secret :: {defaut} : dès qu'il s'agit de parler devant tous, ta gorge se noue.
++ On te prend pour {un fou|une folle|quelqu'un de fou}. On te jette un chou. Mais un sur cinquante, dans la foule, est devenu très pâle, et le soir même, sur les bancs, on ne parle plus que de toi. Pas toujours avec amitié.
+
+# ---------------------------------------------------------------------
+# 4. L'ÉMEUTE ET LE DERNIER JOUR
+# ---------------------------------------------------------------------
+
+=== t6_06
+@lieu brasier_place
+@combat
+@journal La nuit des bancs | Des Veilleurs sont venus te tuer.
+Ils te prennent au retour du lavoir, à l'heure où les ombres s'allongent. Ils ont fermé la rue aux deux bouts, avec des bancs. Leurs bancs, ceux des soirs de feu.
+Ils sont trente. Tu en reconnais. L'homme qui tombe amoureux tous les matins. Le juge. La boulangère qui, hier encore, te glissait du pain. Ils ont des couteaux de cuisine, des marteaux, des broches. Ils n'ont pas l'air méchant. Ils ont mis leurs beaux habits.
+« On n'a rien contre toi », dit le juge. Il est essoufflé d'avoir porté le banc. « On a voté. »
+Derrière eux, il y a quelqu'un d'autre. Un homme en cotte noire, grand, trop calme. La suie s'écaille sur ses joues, et dessous, il n'y a pas de peau. Il y a des braises.
+[[Capitaine de la Garde de Suie. Démon Déchu.]]
+---
+« Sa Majesté sait que tu es là », dit le capitaine. Sa voix crépite. « Elle ne veut pas de mal aux gens de la ville. Mais tu n'es pas de la ville. »
+Les Veilleurs se regardent. Ils ne savaient pas qu'il viendrait. La boulangère fait un pas en arrière, et le capitaine, sans la regarder, pose une main sur son épaule pour la retenir, et la robe de la boulangère prend feu.
+« Avancez », dit-il aux autres.
+Ils avancent. Ils pleurent, certains, et ils avancent. Demain matin, ils seront neufs. Ils pourront se dire que c'était un rêve. Toi, si l'un de ces couteaux de cuisine trouve ton cœur, il n'y aura pas de matin.
+La lumière baisse. Tu as peut-être dix minutes avant le feu.
+?dtag:tuer :: Ce sont des boulangers et des juges. {defaut} desserre tes doigts un par un.
+* audacieux | Passer à travers eux, droit sur le capitaine, sans en tuer un seul. -> t6_06_tient ; aff courage+3 compassion+1 ; compte affront+1 ; compte epargne+1 ; flag suie_droit ; test aff:courage>=55 / aff:survie>=68 sinon t6_06_blesse ; bloque blessure:epaule_poutre / blessure:flanc_brule :: Blessé{|e} comme tu l'es, tu n'écarterais pas trois personnes.
+* cruel | Les tuer. Ils renaîtront demain. -> t6_06_tient ; aff cruaute+3 survie+2 ; compte meurtre+1 ; compte cruaute+1 ; flag suie_massacre ; bloque dtag:tuer / dtag:humains :: {defaut} : ce sont des voisins en habits du dimanche. Tu ne peux pas.
+* rusé | Attendre, reculer, gagner dix minutes. Et laisser le feu de la Reine arriver par-derrière. -> t6_06_tient ; aff ruse+3 ; flag suie_attente ; test aff:ruse>=39 / flag:observe_feu & aff:ruse>=33 / flag:bra_vannes & aff:ruse>=33 sinon t6_06_blesse
+* compatissant | Leur parler. Pas au capitaine. À eux, par leurs noms. -> t6_06_tient ; aff compassion+3 ; flag suie_noms ; test flag:bra_noms / flag:sauve_brasier / flag:bra_soins / aff:compassion>=66 sinon t6_06_blesse ; bloque dtag:voix / dtag:memoire :: {defaut} : les noms restent dans ta gorge.
+* audacieux | Fendre le capitaine en deux avec {capa}, avant qu'il en brûle un autre. -> t6_06_tient ; aff courage+2 ; si famille:force / famille:element / famille:mort / famille:mouvement ; compte affront+1 ; flag suie_capa ; test aff:courage>=48 / aff:cruaute>=33 / aff:survie>=62 sinon t6_06_blesse
+* prudent | Les enfermer, eux, derrière {capa}, et rester seul{|e} dehors avec lui. -> t6_06_tient ; aff loyaute+2 compassion+1 ; si famille:garde / famille:soin / famille:parole ; compte epargne+1 ; flag suie_mur ; blessure main_suie Main de suie :: La main du Capitaine s'est refermée sur la tienne. La peau est noire et craquelée, et il en tombe des paillettes quand tu serres le poing.
+* rusé | Leur montrer, avec {capa}, ce que cet homme est vraiment. -> t6_06_tient ; aff curiosite+1 ruse+2 ; si famille:esprit / famille:ombre / famille:perception ; flag suie_montre
+* prudent | Grimper à la gouttière, et fuir par les toits. -> t6_06_blesse ; aff survie+1 ; compte recul+1 ; flag suie_fuite
+
+=== t6_06_blesse
+@lieu brasier_place
+@effets blessure cuisse_broche Cuisse traversée :: Une broche à rôtir t'a traversé la cuisse. La boulangère s'est excusée. Tu boites, et l'escalier du palais a deux cent douze marches.
+@journal Les couteaux de cuisine | Tu t'en es sorti{|e} par une cave, en rampant.
+?flag:suie_droit :: Tu écartes le juge, l'épicier, un inconnu. Tu y es presque. Tu fais tellement attention à ne casser personne que tu ne vois pas la broche.
+?flag:suie_attente :: Tu recules, tu parlementes. Le dos contre un banc. Tu avais oublié le banc. Quelqu'un en profite, par-derrière, les yeux fermés.
+?flag:suie_noms :: Tu dis un nom. Tu te trompes. Tu le vois sur le visage de l'homme : ce n'est pas le sien. Et le charme, s'il y en avait un, se casse.
+?flag:suie_capa :: Ton Aspect passe à travers le capitaine comme à travers un poêle. Il se recompose. Dans ton dos, la boulangère a ramassé une broche.
+?flag:suie_fuite :: La gouttière tient. C'est toi qui n'es pas assez rapide. Tu as déjà un genou sur le toit quand on t'attrape l'autre jambe, et la douleur est si nette que tu lâches tout.
+Il y a un moment très laid, au sol. Des semelles, des genoux, une main qui cherche ta gorge et qui sent le levain. Tu mords. Tu griffes. Tu es Maître{|sse}, et tu te bats comme dans une cour d'école.
+---
+C'est le feu qui te sauve.
+Il descend la colline, silencieux, avec son froissement de robe. Les Veilleurs s'arrêtent. Par habitude, ils se lissent les cheveux. Certains vont s'asseoir sur les bancs. Le capitaine lui-même s'incline, un genou en terre, vers la lumière qui vient.
+Tu rampes. Il y a un soupirail. Il est étroit. Tu y laisses de la peau, et tu tombes sur du charbon, et au-dessus de toi, tout devient orange.
+Avant que la trappe se referme, tu vois la boulangère, assise très droite, les mains sur les genoux. Elle te regarde. Elle articule : « pardon ».
+Le lendemain matin, elle t'apporte du pain. Elle ne dit rien. Elle regarde ta jambe, et elle s'enfuit.
+* prudent | Manger le pain. -> t6_07 ; aff survie+2 ; flag bra_pain
+* cruel | Le lui jeter au visage. -> t6_07 ; aff cruaute+2 ; flag bra_pain_jete
+
+=== t6_06_tient
+@lieu brasier_place
+@effets flag exploit_cauchemar3
+@journal Le Capitaine de Suie | Tu as vaincu le Capitaine de la Garde.
+?flag:suie_droit :: Tu y vas tête baissée. Un marteau te rebondit sur le dos. Tu pousses, tu soulèves, tu poses le juge sur un banc comme un paquet. Et tu arrives devant lui, avec quatre coupures et pas un mort derrière toi, et il a l'air surpris, parce que ça ne se fait pas. Tu lui prends la tête entre les mains. Ça brûle. Tu tournes.
+?flag:suie_massacre :: C'est rapide. Ils ne savent pas se battre. Le juge lève les bras. L'homme amoureux dit un prénom. Tu te répètes que demain, ils ouvriront leurs volets. Quand tu arrives au capitaine, tu glisses, et tu vois sur quoi. Lui, il hoche la tête, presque avec estime. C'est la dernière chose qu'il fait.
+?flag:suie_attente :: Tu parles, tu recules, tu trouves encore une question. « Et vous, capitaine, vous étiez où, le premier soir ? » Il s'arrête. Il cherche. Derrière lui, le feu tourne au coin, haut comme une maison, et il ne le voit pas venir, parce que personne ne regarde venir ce qui est à soi. Vous vous jetez dans la cave, les trente et toi, les uns sur les autres.
+?flag:suie_noms :: « Mathurin », dis-tu au juge. « Votre fille s'appelle Rose. » Il baisse son marteau. « Agathe. Vous mettez trop de sel. » Un par un. Ça prend du temps. Le capitaine leur ordonne d'avancer, et ils se retournent, tous ensemble, et ils le regardent, et il y a un silence. Ils ont des couteaux de cuisine. Ils savent très bien s'en servir, finalement.
+?flag:suie_capa :: {capa}. L'air se plie. Le capitaine s'ouvre du crâne à la ceinture, et il n'y a dedans qu'un poêle, une porte de fonte, et un petit tas de cendre qui essaie de se relever. Tu fermes la porte.
+?flag:suie_mur :: Ton Aspect se referme sur la rue comme une cloche. Ils cognent dessus, de l'intérieur, avec leurs marteaux, puis ils arrêtent. Ils regardent. Dehors, il n'y a plus que le capitaine et toi. Il te prend la main. Tu ne la retires pas. Tu serres plus fort que lui, voilà tout.
+?flag:suie_montre :: Tu poses la vérité sur lui comme on pose un drap mouillé. La cotte noire, l'autorité, la voix, tout s'éteint. À la place, il y a un très jeune garde, brûlé, debout, mort depuis des siècles et qui n'a jamais été relevé de son poste. La boulangère met la main devant sa bouche. « Rentre chez toi, petit », dit-elle. Il s'effrite.
+---
+Les bancs sont renversés. La nuit tombe, le feu descend, et il faut courir.
+Hélène Corne est arrivée, avec sa pelote au poignet. Elle a vu la fin. Elle regarde ceux qui restent, puis toi.
+« Ils ont voté sans moi », dit-elle. « Je suis désolée. » Elle ramasse un chapeau, l'époussette. « Quand le feras-tu ? »
+« Demain. »
+« Bien », dit-elle, d'une voix presque normale. « Alors demain, je ferai les choses dans l'ordre. »
+* compatissant | Lui demander ce qu'elle veut faire de son dernier jour. -> t6_07 ; aff compassion+2 ; flag bra_helene_jour
+* audacieux | Lui demander de réunir les Veilleurs au pied du palais, demain soir. -> t6_07 ; aff courage+1 loyaute+1 ; compte commande+1 ; flag bra_veilleurs_prets
+
+=== t6_07
+@lieu brasier_place
+@journal Le dernier jour | Une journée de fin d'été, pour la dernière fois.
+?flag:bra_pain :: Le pain était encore chaud. Trop salé. Tu l'as mangé jusqu'à la croûte, dans l'escalier du lavoir, la jambe tendue devant toi.
+?flag:bra_pain_jete :: Le pain a roulé dans le caniveau. Un moineau s'est posé dessus. Tu as eu honte avant même que la porte se referme.
+?flag:bra_helene_jour :: « Finir un chapeau », a répondu Hélène Corne. « Je les commence depuis des siècles. Le soir arrive toujours avant le ruban. » Ce matin, tu l'as vue par la vitrine. Elle n'a pas levé la tête.
+?flag:bra_veilleurs_prets :: « Les réunir pour quoi faire ? » a demandé Hélène Corne. « Pour qu'elle les voie », as-tu dit. Elle a mis longtemps à répondre. « Elle ne nous a jamais regardés de près », a-t-elle admis.
+C'est la même journée. Les cloches, les volets, le basilic. La flûte cherche sa gamme. Un chien vole une saucisse au coin de la rue des Tanneurs, comme chaque matin, et pour la première fois, tu t'aperçois que le boucher la laisse toujours au bord.
+Tu as passé ici plus de temps que dans certaines maisons. Tu sais qui est fâché avec qui. Tu connais l'heure exacte où la lumière entre dans la fontaine. Ce soir, si tu réussis, il n'y aura plus personne pour le savoir, sauf toi.
+---
+Sur la place, un homme et une femme se marient. Ils se marient tous les jours. Aujourd'hui, il y a beaucoup de monde. Un sur cinquante, ça fait quatre cents personnes, et elles sont toutes venues, et elles jettent du riz en silence, avec une application étrange. Les mariés sont ravis. Ils ne connaissent pas la moitié des invités.
+?flag:nino_joue / flag:nino_jour :: Nino est sur les épaules d'un inconnu. Il a le bâton. Il te voit, il te salue, très officiel, l'épée contre le front.
+?flag:nino_promesse :: Clarisse te cherche des yeux par-dessus les têtes, et elle sourit. Elle a préparé un petit sac. Un pull, une pomme, un bâton. Pour le voyage.
+?flag:nino_dur :: Une fenêtre reste fermée, au-dessus de la place. Derrière le rideau, il y a une forme, et une autre, plus petite, dans ses bras.
+?flag:nino_demande :: Clarisse et Nino sont assis sur la margelle de la fontaine, les pieds dans l'eau. Elle lui raconte une histoire. Elle prend son temps. Il bâille déjà.
+Il te reste une après-midi. Le palais est là-haut, rouge, tranquille, avec ses deux cent douze marches.
+* compatissant | Danser à la noce. -> t6_08 ; aff compassion+2 ; flag dernier_noce
+* prudent | Faire soigner ce qui peut l'être, chez la vieille rebouteuse du lavoir. -> t6_08 ; aff survie+2 ; guerit tout ; flag dernier_soins
+* rusé | Monter tôt, et regarder la plaine avec les yeux d'un guetteur. -> t6_08 ; aff curiosite+2 ruse+1 ; flag dernier_plaine ; flag secret_bannieres
+* audacieux | Aller chercher Aurel, et le porter s'il le faut. -> t6_08 ; aff courage+1 loyaute+2 ; flag dernier_aurel ; si flag:memoire_aurel
+
+# ---------------------------------------------------------------------
+# 5. LA REINE-BÛCHER
+# ---------------------------------------------------------------------
+
+=== t6_08
 @lieu brasier_palais
 @combat
 @effets decouvre brasier_palais
-@journal La Reine-Bûcher | Le cœur du Troisième Cauchemar.
-Le Palais de Braise est fait de pierres rouges qui ne refroidissent jamais. Au sommet, sur une terrasse ouverte au-dessus de la ville, une femme en robe de cendres tient une torche. Elle ne t'attaque pas. Elle te regarde arriver avec une infinie fatigue.
+@journal La Reine-Bûcher | Le dernier soir, sur la terrasse.
+?flag:dernier_noce :: Tu as dansé avec la mariée, avec l'évêque, avec une enfant de six ans qui montait sur tes pieds. En partant, le marié t'a serré la main. « À demain ! » a-t-il dit.
+?flag:dernier_soins :: La rebouteuse n'a posé aucune question. Elle avait des mains comme des outils. « Ça tiendra la journée », a-t-elle dit en serrant le dernier bandage, et elle t'a regardé{|e} bien en face. « Ça suffit, non ? »
+?flag:dernier_plaine :: Tu les as vues avant elle. Une ligne de lumières, au bord de la plaine. Tu as mis tes mains en visière. Au-dessus des torches, dans le dernier soleil, il y avait des bannières, et sur les bannières, le même soleil bleu que sur toutes les portes de la ville.
+?flag:dernier_aurel :: Tu l'as porté sur les cent dernières marches. Il ne pesait rien. Il avait mis sa veste de guetteur. Il tremblait tellement que tu le sentais jusque dans tes dents. « Ne me lâche pas », disait-il. « Si tu me lâches, je redescends. »
+La terrasse est nue. Le bois est entassé d'un côté. Au bord du vide, la Reine est debout, la torche à la main, et en dessous, toute la ville s'allume pour le souper, fenêtre après fenêtre.
 [[La Reine-Bûcher. Diable Déchu.]]
-« Tu viens me prendre ma ville », dit-elle. « Comme les autres. Ils voulaient tous me la prendre. Je ne la donnerai à personne. Je préfère qu'elle brûle. »
-Derrière elle, le soleil se couche. Dans quelques instants, elle allumera le feu.
-?flag:memoire_aurel :: Aurel t'a dit son nom, celui d'avant. Elle s'appelait Ysmé. Personne ne l'a prononcé depuis des siècles.
-* compatissant | Lui dire que la ville peut mourir, et qu'elle peut la laisser partir. Prononcer son ancien nom. -> t6_05_paix ; aff compassion+3 curiosite+1 ; compte epargne+1 ; si flag:memoire_aurel ; flag exploit_cauchemar3
-* audacieux | L'affronter avant qu'elle n'allume le feu. -> t6_05_combat ; aff courage+3 ; compte affront+1 ; test aff:courage>=22 / flag:exploit_cauchemar2 & aff:courage>=16 sinon t6_mort_reine
-* rusé | Éteindre la torche avec l'eau des canaux, avant qu'elle ne touche le palais. -> t6_05_eau ; aff ruse+2 curiosite+1 ; si flag:observe_feu / flag:sauve_brasier ; test aff:ruse>=16 / aff:curiosite>=18 sinon t6_mort_reine
-* audacieux | Lui arracher la torche avec {capa} avant qu'elle touche la ville. -> t6_05_combat ; aff courage+2 ; si famille:force / famille:mouvement ; compte affront+1 ; flag reine_torche ; test aff:courage>=14 / aff:survie>=16 sinon t6_mort_reine ; blessure mains_brulees Mains brûlées :: La torche de la Reine t'a brûlé les paumes jusqu'à l'os. Tu ne fermes plus complètement les mains.
-* compatissant | Apaiser sa douleur avec {capa}, assez pour qu'elle t'écoute. -> t6_05_paix ; aff compassion+2 ; si famille:soin / famille:esprit / famille:parole ; compte epargne+1 ; flag reine_apaisee ; test aff:compassion>=14 / aff:curiosite>=16 sinon t6_mort_reine
-* rusé | Étouffer la flamme de sa torche avec {capa}. -> t6_05_eau ; aff ruse+2 ; si famille:element / famille:ombre ; flag torche_etouffee ; test aff:ruse>=12 / aff:curiosite>=14 sinon t6_mort_reine
-* cruel | Allumer le feu toi-même, et la jeter dedans. -> t6_05_flamme ; aff cruaute+3 ambition+1
-* prudent | Laisser la ville brûler une dernière fois, et tuer la Reine pendant qu'elle pleure. -> t6_05_combat ; aff survie+2 cruaute+1 ; test aff:survie>=18 / aff:cruaute>=14 sinon t6_mort_reine
+« Tu viens me prendre ma ville », dit-elle.
+Ce n'est pas la voix d'un monstre. C'est ça, le plus dur. Mais quand elle se tourne, il y a dans sa poitrine, derrière les côtes, un feu, et il a la taille d'une ville.
+---
+« Ils voulaient tous me la prendre. Les autres rois. La fièvre. Le temps. Je ne la donnerai à personne. » Elle serre la torche. « Ils ont chaud, le soir. Ils ont peur, un petit moment. Et puis ils se réveillent. Qui d'autre peut dire ça de son peuple ? »
+?flag:bra_assis :: Elle te reconnaît. « Je t'avais dit de partir avant le soir », ajoute-t-elle, beaucoup plus bas.
+?flag:bra_torche_jetee :: Elle regarde ta paume, là où le bois a laissé sa marque. Elle a la même. Elle n'a jamais dû voir quelqu'un d'autre l'avoir.
+?flag:bra_veilleurs_prets :: En bas, sur l'esplanade, ils arrivent. Quatre cents, en habits de fête. Ils lèvent la tête. Elle ne les a pas encore vus.
+Derrière elle, à l'horizon, une première torche s'allume. Puis une autre. Elle ne se retourne pas. Mais tout son corps sait. La sienne, de torche, commence à fumer toute seule.
+Le soleil touche la plaine. Tu as le temps d'un geste.
+?dtag:defi :: Elle te regarde comme on regarde un défi. {defaut} se réveille, au pire moment, comme toujours.
+* compatissant | « Ysmé. Retourne-toi. Ce sont les vôtres. » -> t6_09_matin ; aff compassion+3 curiosite+1 ; compte epargne+1 ; si flag:secret_bannieres ; test flag:dernier_aurel / flag:dernier_plaine / rel:Ysmé>=10 / aff:compassion>=64 sinon t6_mort_reine ; flag exploit_cauchemar3 ; flag secret_cauchemar3
+* compatissant | Lui dire que la ville a le droit de mourir. Et elle aussi. -> t6_09_paix ; aff compassion+3 ; compte epargne+1 ; flag reine_parle ; test aff:compassion>=66 / flag:bra_assis / flag:bra_noms sinon t6_mort_reine ; bloque dtag:voix :: {defaut} : il faudrait parler longtemps, et ta voix ne tiendra pas une phrase.
+* audacieux | L'affronter, maintenant, avant le dernier rayon. -> t6_09_combat ; aff courage+3 ; compte affront+1 ; flag reine_acier ; test aff:courage>=60 / flag:exploit_cauchemar3 & aff:courage>=52 sinon t6_mort_reine ; bloque blessure:cuisse_broche :: Ta jambe a déjà donné tout ce qu'elle avait dans l'escalier.
+* rusé | Donner le signal. Sous la colline, les sept vannes s'ouvrent. -> t6_09_eau ; aff ruse+3 ; si flag:bra_vannes ; flag reine_vannes
+* audacieux | Lui arracher la torche avec {capa}. -> t6_09_combat ; aff courage+2 ; si famille:force / famille:mouvement / famille:mort ; compte affront+1 ; flag reine_torche ; test aff:courage>=50 / aff:survie>=65 sinon t6_mort_reine ; blessure mains_torche Mains brûlées :: La torche de la Reine t'a brûlé les paumes jusqu'à l'os. Tu ne fermes plus complètement les mains.
+* rusé | Refermer {capa} sur la flamme, comme une main sur une bougie. -> t6_09_eau ; aff ruse+2 ; si famille:element / famille:ombre / famille:garde ; flag reine_etouffee ; test aff:ruse>=37 / aff:survie>=64 sinon t6_mort_reine
+* compatissant | Prendre sa douleur avec {capa}, juste assez pour qu'elle écoute. -> t6_09_paix ; aff compassion+2 ; si famille:soin / famille:esprit / famille:parole / famille:perception ; compte epargne+1 ; flag reine_apaisee ; test aff:compassion>=56 / aff:curiosite>=42 sinon t6_mort_reine
+* prudent | Laisser brûler une dernière fois, et la tuer pendant qu'elle pleure. -> t6_09_dos ; aff survie+2 cruaute+2 ; compte meurtre+1 ; flag reine_dos ; test aff:survie>=62 / aff:cruaute>=33 sinon t6_mort_reine ; bloque dtag:tuer :: {defaut} : on ne poignarde pas quelqu'un qui pleure. Toi, du moins, tu ne peux pas.
+* cruel | Lui prendre la torche, et finir son travail. Toute la ville. Une bonne fois. -> t6_09_flamme ; aff cruaute+3 ambition+2 ; compte cruaute+1 ; flag sacrifie ; bloque dtag:humains :: {defaut} : en bas, il y a vingt mille fenêtres allumées. Tu ne peux pas.
+* prudent | « Je peux la garder à votre place. Reposez-vous. » -> t6_fin_garde ; aff loyaute+2 compassion+1 ; si flag:nino_promesse / flag:nino_jour / flag:bra_noms
 
 === t6_mort_reine
 @lieu brasier_palais
 @special mort
-La Reine-Bûcher te regarde venir. Elle ne bouge pas. Elle abaisse simplement sa torche.
-Le feu qui jaillit n'est pas celui de la ville. C'est le sien, celui qu'elle garde depuis des siècles au fond de sa poitrine. Il te consume en un instant, toi, ton Aspect, ton nom.
-Le matin, la ville renaît. Pour la trois cent treizième fois.
+Elle te regarde venir. Elle ne bouge pas. Elle a l'air de te plaindre.
+Ce n'est pas la torche qui s'allume. C'est elle. Le feu qu'elle garde derrière les côtes, celui de tous les soirs, elle l'ouvre d'un coup, comme on ouvre un manteau, et pendant une fraction de seconde tu vois ce qu'il y a dedans. Des rues. Des fenêtres. Vingt mille personnes qui courent.
+Tu n'as pas le temps d'avoir mal. Tu as le temps de comprendre qu'elle, elle a mal à chaque fois.
+---
+Au matin, la ville ouvre ses volets. La flûte cherche sa gamme. On marie quelqu'un.
+Sur la terrasse, le vent disperse un peu de cendre qui n'est pas à la bonne place. La Reine la suit des yeux. Elle avait espéré, un peu. Elle ne le savait pas avant ce matin.
+Dans la plaine, il n'y a rien. Pas encore.
 [[Le Maître a péri.]]
 
-=== t6_05_paix
+=== t6_fin_garde
 @lieu brasier_palais
-@journal Ysmé | Tu as convaincu la Reine de laisser mourir sa ville.
-?flag:reine_apaisee :: Ton Aspect touche sa douleur, très doucement, comme on touche une brûlure. Elle tressaille. Pour la première fois depuis des siècles, elle a un peu moins mal. Assez pour écouter.
-?flag:memoire_aurel :: « Ysmé », dis-tu.
-?!flag:memoire_aurel :: Tu ne connais pas son nom. Tu lui demandes. Elle met longtemps à s'en souvenir. « Ysmé », dit-elle enfin, comme on ramasse un objet tombé il y a très longtemps.
-La torche tremble. La Reine te regarde comme si tu venais de la frapper. Personne n'a prononcé ce nom depuis que le premier feu a pris.
-Tu lui parles longtemps. De la ville qui a le droit de mourir. Des gens qui ont le droit de finir. D'elle, qui a le droit de se reposer. Elle pleure. Elle pleure sans flammes, pour la première fois.
-Puis elle pose la torche sur la pierre, et elle s'assoit, et la nuit tombe sans incendie. Au matin, la ville ne renaît pas. Elle est vieille, poussiéreuse, vide. Morte. Libre.
-[[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
-* compatissant | Écouter le Sort. -> t6_saint ; echo Ysmé (fragment) :: Un écho de cendres douces, qui garde la chaleur sans jamais brûler.
+@special fin La Trois Cent Treizième Nuit
+@journal Le gardien | Tu as pris la torche, pour qu'il y ait un lendemain.
+Elle met un moment à comprendre. Puis ses doigts s'ouvrent, l'un après l'autre. Ils craquent. Ça fait des siècles qu'ils sont fermés.
+« Vraiment ? » dit-elle.
+Tu prends la torche. Elle est légère. Elle est faite de tout petit bois, comme celui qu'on ramasse avec les enfants. Tu penses à un pull rouge, et à une liste de noms que personne d'autre ne sait plus.
+Ysmé s'assoit contre le parapet. Elle pose la tête sur ses genoux. Elle dort avant que son souffle soit retombé, et la robe se vide doucement, et il n'y a plus qu'un peu de gris sur la pierre.
+[[Maître{|sse}. Ton épreuve n'est pas accomplie.]]
+« Non », dis-tu.
+---
+En bas, les fenêtres s'allument. On met la table. À l'horizon, il y a des torches, et tu sais très bien ce que c'est, ou tu crois le savoir, et ça commence déjà à être un peu flou.
+Il suffit d'une seconde. C'est vite passé. Tu fermes les yeux au moment où ta main s'abaisse, et tu les rouvres sur un matin tout neuf, avec des cloches. Une femme appelle des enfants par leur nom, et ils répondent.
+Tu descends au marché. Tu apprends deux noms. Un garçon te prête une épée, seulement jusqu'à ce soir.
+Dans le monde éveillé, un corps est retrouvé un jour sur une plaine grise, debout, une main levée. On n'a jamais réussi à l'éteindre.
+Dans une cellule dont la porte est ouverte, un vieil homme pose une orange sur la paille. « Un », dit-il.
+[[Le Maître ne s'est jamais réveillé.]]
 
-=== t6_05_combat
+=== t6_09_matin
 @lieu brasier_palais
+@effets flag bra_fin_matin
+@journal Le matin | La Reine s'est retournée.
+Le nom d'abord. Il la touche comme une pierre. Personne ne l'a prononcé depuis que le premier feu a pris.
+« Ce sont les vôtres », répètes-tu. « C'est lui. Il rentrait pour les moissons. »
+« Tais-toi », dit-elle. La torche fume. « Tais-toi. C'est l'ennemi. On me l'a dit. On me l'a crié du haut de la... »
+?flag:dernier_aurel :: « C'est moi », dit Aurel.
+?flag:dernier_aurel :: Il est debout. Il tient tout seul. Il a une main au front, comme un guetteur au rapport. « C'est moi qui ai crié, Majesté. Je me suis trompé. J'avais les meilleurs yeux de la ville, et je me suis trompé. » Il pleure sans baisser la main. « Je voulais vous le dire. J'ai mis du temps. »
+?!flag:dernier_aurel :: « Je sais ce qu'on vous a crié », dis-tu. « Regardez quand même. Vous regardez cette plaine depuis des siècles, et vous n'avez jamais regardé les bannières. »
+La Reine-Bûcher ne se retourne pas. Pendant un long moment, il n'y a que son dos, que ses épaules, qui montent et qui descendent. Le soleil est une ligne. Puis il n'est plus.
+Il fait nuit. Il fait nuit, et rien ne brûle.
+---
+Personne, dans cette ville, n'avait jamais vu la nuit. En bas, les gens sortent sur les pas de porte, le nez en l'air. Quelqu'un montre une étoile. Dans la plaine, les torches grandissent, elles deviennent des hommes, des chevaux, des chariots, et un cor sonne, un peu faux, comme un cor qui a beaucoup voyagé.
+Ysmé se retourne.
+Tu ne vois pas son visage. Tu vois seulement la torche tomber, et rouler, et s'éteindre dans une flaque. Elle descend l'escalier. Elle court. Deux cent douze marches, pieds nus. Les portes de la ville s'ouvrent, et tout le monde crie des noms en même temps.
+Un homme en armure est descendu de cheval. Il a l'air épuisé. « Je suis en retard », dit-il.
+Tu n'entends pas ce qu'elle répond. Le jour se lève. Un vrai. Il traverse les gens comme il traverse la brume, et ils deviennent clairs, puis transparents, et ils ne s'en aperçoivent pas, ils sont trop occupés à s'embrasser. Un petit garçon en pull rouge bâille sur une épaule. Et puis il n'y a plus que de vieilles pierres, dans l'herbe, et des grillons.
+[[Tu as vu ce que personne n'avait regardé.]]
+[[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
+* compatissant | Rester dans l'herbe, un moment, et écouter les grillons. -> t6_saint ; aff compassion+2 ; echo Ysmé (fragment) :: Un écho de cendres douces, qui garde la chaleur sans jamais brûler. Parfois, il court pieds nus.
+* rusé | Ramasser la torche éteinte. -> t6_saint ; aff curiosite+1 ; souvenir Torche du Matin :: Une torche froide, faite de petit bois. Quand on la tient, on voit un peu mieux ce que l'on a devant soi.
+
+=== t6_09_paix
+@lieu brasier_palais
+@effets flag bra_fin_paix ; flag exploit_cauchemar3
+@journal Ysmé | La Reine a laissé mourir sa ville.
+?flag:reine_apaisee :: Ton Aspect touche sa douleur du bout des doigts, comme on touche une brûlure. Elle tressaille. Tu en prends une part, une toute petite part, et tu tombes à genoux. Elle, elle cligne des yeux. Pour la première fois depuis des siècles, elle a un peu moins mal. Assez pour t'entendre.
+?flag:reine_parle :: Tu ne cries pas. Tu parles comme on parle à quelqu'un sur le rebord d'une fenêtre. Tu lui racontes la petite de la rue des Tanneurs, et sa dent. Tu lui demandes si elle ne croit pas que cette enfant aimerait, une fois, voir pousser l'autre.
+« Ils ont le droit d'avoir fini », dis-tu. « Vous aussi. »
+« Si je m'arrête », dit-elle, « ils seront morts. »
+« Oui. »
+« Et c'est moi qui les aurai tués. »
+Tu voudrais dire non. Tu ne dis rien. Tu poses ta main sur la torche, à côté de la sienne. C'est brûlant. Tu la laisses.
+---
+Le soleil descend. Elle regarde la ville, rue par rue. Elle dit des noms. Elle les dit tous, et ça ne devrait pas tenir dans un coucher de soleil, mais le soleil attend.
+« Comment tu t'appelles ? » demande-t-elle à la fin. Tu lui dis. « Ysmé », répond-elle, comme on ramasse un objet tombé sous un meuble il y a très longtemps.
+Elle pose la torche par terre. La nuit vient. C'est une nuit ordinaire, avec un peu de vent. En bas, les lampes s'éteignent l'une après l'autre, à mesure que les gens vont se coucher. Tu entends une mère chanter. Puis tu ne l'entends plus.
+Au matin, il n'y a pas de cloches. La ville est vieille, grise, à demi couchée dans les ronces. Personne n'ouvre ses volets. Contre le parapet, il y a une robe de cendre, assise, les genoux dans les bras.
+Tu es seul{|e} à savoir l'heure où la lumière entre dans la fontaine. Tu descends la voir. Elle est à l'heure.
+[[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
+* compatissant | Poser un brin de basilic sur la margelle. -> t6_saint ; aff compassion+1 loyaute+1 ; echo Ysmé (fragment) :: Un écho de cendres douces, qui garde la chaleur sans jamais brûler.
+* prudent | Partir sans toucher à rien. -> t6_saint ; aff survie+1 ; echo Ysmé (fragment) :: Un écho de cendres douces, qui garde la chaleur sans jamais brûler.
+
+=== t6_09_combat
+@lieu brasier_palais
+@effets flag bra_fin_combat
 @journal Le combat de braise | Tu as abattu la Reine-Bûcher.
-?flag:reine_torche :: Tu bondis avant qu'elle abaisse la torche. Ta main se referme sur le bois, et le feu te mord jusqu'à l'os. Tu ne lâches pas. La torche est à toi. La Reine hurle.
-Le combat embrase la terrasse. La Reine se bat comme une forêt en feu, et chaque coup que tu portes s'enfonce dans une chaleur qui te dévore les mains.
-{capa} te répond. Ton Aspect se tend, s'étire, se dépasse. Au moment où la torche s'abaisse vers la ville, ton coup atteint la Reine au cœur. Elle tombe à genoux. La torche roule sur la pierre et s'éteint.
-« Enfin », murmure-t-elle. Et elle se défait en cendres froides.
+?flag:reine_torche :: Tu es sur elle avant qu'elle ait fini de se tourner. Tes mains se ferment sur le bois. Le feu te mord jusqu'à l'os, et tu ne lâches pas, et vous restez là, front contre front, à tirer chacun de votre côté, comme deux enfants. Elle hurle. Toi aussi. La torche cède la première.
+?flag:reine_acier :: Tu frappes. Elle pare avec la torche, et la terrasse s'embrase. Elle ne sait pas se battre. Elle n'a jamais appris. Elle se bat comme une forêt en feu : partout, sans plan, sans fin. Tu perds tes sourcils, ton manteau, un morceau d'oreille.
+Elle ouvre sa poitrine. Une ville en sort. Des rues entières, brûlantes, qui déferlent sur toi, avec les cris, avec les fenêtres. Tu vois passer des visages que tu connais. Il faut les traverser. Tu les traverses.
+{capa}. Ton Aspect se tend, s'étire, et quelque chose cède en lui, comme une porte qu'on croyait être un mur.
+Ton coup l'atteint sous le sein gauche. Il fait un bruit d'eau sur une plaque chaude.
+---
+Elle tombe assise. Elle regarde le trou, puis la ville, puis toi. Le feu s'en va d'elle par longs rubans, et ce qui reste est très petit, avec des cheveux courts et des pieds nus.
+« Tu leur diras », commence-t-elle. Elle cherche. « Tu leur diras qu'ils ont été… »
+Tu ne sauras jamais quoi. Il n'y a personne à qui le dire. En bas, une à une, les fenêtres s'éteignent. Il n'y a pas de cris. Seulement un silence qui descend la colline sans se presser, rue après rue, comme faisait le feu.
+Dans la plaine, des torches approchent. Elles arrivent jusqu'aux portes, elles s'arrêtent. Tu entends un cheval, une armure. Une voix d'homme appelle quelqu'un. Puis cela aussi s'éteint.
 [[Tu as vaincu un Diable Déchu : la Reine-Bûcher.]]
 [[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
-* audacieux | Écouter le Sort. -> t6_saint ; souvenir Torche Éteinte :: Une torche froide qui peut, une fois par jour, allumer un feu qu'aucune eau n'éteint.
+* audacieux | Ramasser la torche, et écouter le Sort. -> t6_saint ; aff courage+1 ; souvenir Torche Éteinte :: Une torche froide qui peut, une fois par jour, allumer un feu qu'aucune eau n'éteint.
+* compatissant | Lui fermer les yeux. -> t6_saint ; aff compassion+2 ; eclat Éclats de la Reine-Bûcher :: Des fragments d'âme encore tièdes. Dans chacun, si l'on regarde bien, il y a une fenêtre allumée.
 
-=== t6_05_eau
+=== t6_09_eau
 @lieu brasier_palais
-@journal L'eau des canaux | Tu as éteint le feu avant qu'il ne prenne.
-?!flag:torche_etouffee :: Tu as passé des nuits entières dans les canaux. Tu sais où ils passent sous le palais. Tu as ouvert les vannes avant de monter.
-?flag:torche_etouffee :: Tu n'as pas besoin des canaux. Ton Aspect se referme sur la flamme de sa torche comme une main sur une bougie.
-Au moment où la Reine abaisse la torche, l'eau jaillit des fontaines de la terrasse, des gouttières, des fissures. La torche s'éteint dans un sifflement. La Reine regarde sa main vide, incrédule.
-Sans le feu, elle n'est plus rien qu'une femme fatiguée. La nuit passe. Le feu ne vient pas. Au matin, la ville ne renaît pas, parce qu'elle n'est jamais morte. La boucle n'a plus de raison d'être.
+@effets flag bra_fin_eau ; flag exploit_cauchemar3
+@journal L'eau | Le feu n'a pas pris.
+?flag:reine_vannes & flag:bra_vannes_course :: Tu lèves le bras. En bas, tout en bas, une gamine de onze ans, un rat sur l'épaule, tire sur la septième roue.
+?flag:reine_vannes & flag:bra_vannes_seul :: Tu lèves le bras. Tu en as ouvert six toi-même, depuis l'aube. Pour la septième, tu as dû demander, finalement. Musette a dit : « Ah ! Tu vois ! »
+?flag:reine_vannes & flag:bra_sortie :: Tu lèves le bras. Sous la colline, sept inconnus tirent sur sept roues. Musette leur a montré. Ce sont les siens, ceux d'en bas, les égoutiers, les mendiants, ceux que même la Reine ne connaissait pas par leur nom.
+?flag:reine_etouffee :: La flamme jaillit, et ton Aspect est déjà autour. Tu la serres. Elle pousse, elle cherche une fente entre tes doigts, elle a la force d'une ville. Tu tiens. Le sang te coule du nez sur la bouche. Elle diminue. Une bougie. Une allumette. Un point rouge. Et quelque part sous la colline, comme si elles avaient attendu ce moment depuis toujours, de vieilles vannes cèdent toutes seules.
+La torche s'abaisse. Et la terrasse se met à gronder.
+L'eau sort de partout. Des gouttières, des fissures, des fontaines mortes. Elle est noire, glacée, elle a mille ans, elle jaillit à dix mètres de haut et retombe sur tout, sur le bois, sur la pierre rouge qui siffle, sur toi, sur elle. En quelques secondes, on n'y voit plus rien, dans la vapeur.
+---
+Quand elle se dissipe, la Reine-Bûcher est debout, trempée, les cheveux collés au front. Elle tient un bâton mouillé. Elle le secoue. Elle l'essaie encore. Elle fait trois fois le même geste.
+Puis elle éternue.
+C'est tellement inattendu que vous restez tous les deux à vous regarder. Sans son feu, elle a froid. Tu enlèves ton manteau. Il est trempé aussi. Tu le lui mets quand même.
+La nuit tombe sur une ville qui dégouline. On rit, dans les rues. Des enfants pataugent. Dans la plaine, des torches s'approchent, et derrière les torches, des bannières bleues, et tu sens qu'elle arrête de respirer.
+« Oh », dit Ysmé.
+Le matin vient. Il emporte les rires d'abord, puis l'eau, puis les murs. Tout au bout, la dernière chose à s'effacer, c'est un canal, où quelqu'un, dans le noir, pousse un mur très mince, et sort.
 [[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
-* rusé | Écouter le Sort. -> t6_saint ; flag exploit_cauchemar3
+* rusé | Écouter le Sort, trempé{|e} jusqu'aux os. -> t6_saint ; aff ruse+1 ; souvenir Roue de Bronze :: Une petite roue de vanne, qui tient dans la main. Là où on la tourne, l'eau se souvient du chemin.
+* compatissant | Tendre l'oreille, vers le canal. -> t6_saint ; aff compassion+1 curiosite+1 ; flag bra_musette_sortie ; souvenir Roue de Bronze :: Une petite roue de vanne, qui tient dans la main. Là où on la tourne, l'eau se souvient du chemin.
 
-=== t6_05_flamme
+=== t6_09_dos
 @lieu brasier_palais
-@journal La flamme volée | Tu as brûlé la Reine dans son propre feu.
-Tu lui arraches la torche. Tu l'abaisses toi-même. Le feu jaillit, comme chaque soir, mais cette fois c'est toi qui le tiens, et tu le diriges vers elle.
-La Reine-Bûcher brûle dans son propre feu. La ville brûle avec elle, une dernière fois, entièrement, sans personne pour la faire renaître. Au matin, il ne reste que des cendres et toi, debout au milieu, la torche à la main.
+@effets flag bra_fin_dos
+@journal Pendant qu'elle pleurait | Tu as tué la Reine par-derrière.
+Tu recules d'un pas. « Faites », dis-tu.
+Elle te regarde avec une gratitude qui te suivra longtemps. Elle se tourne vers la ville. Elle lève la torche. Tout le monde, en bas, commence à courir.
+Tu avais compté. Il lui faut onze secondes, après, pour s'apercevoir qu'elle n'est pas seule. Pendant onze secondes, chaque soir, elle ferme les yeux, et elle pleure, et son feu n'est plus en elle. Il est dans les rues. Elle est vide comme une lampe.
+Au sixième battement, tu y vas. Entre les côtes, à gauche, vers le haut. On t'a appris ça il y a longtemps.
+Elle ne crie pas. Elle prend ta main, celle qui tient la lame, et elle la serre, comme on serre la main de quelqu'un chez le dentiste.
+---
+Le feu, lui, ne sait pas. Il finit son travail. Tu restes sur la terrasse, avec elle sur les genoux, et tu regardes la ville brûler pour la dernière fois. Cette fois, ce n'est pas la peine de te cacher. Il n'y a plus personne pour s'intéresser à toi.
+Sur l'esplanade, il y a des bancs. Des gens en habits de fête. Ils tiennent des enfants sur leurs genoux. L'un d'eux a un pull rouge.
+Au matin, il ne se passe rien. Tu attends les cloches un peu plus longtemps que nécessaire.
+Vingt mille personnes sont mortes dans la peur, exactement comme la première fois. Tu aurais pu l'arrêter avant. Tu avais trouvé que c'était plus sûr.
+[[Tu as vaincu un Diable Déchu : la Reine-Bûcher.]]
 [[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
 [[Le Sort a pris note de la manière.]]
-* cruel | Écouter le Sort. -> t6_saint ; souvenir Torche de la Reine-Bûcher :: Une torche qui brûle encore. Ce qu'elle allume ne s'éteint qu'en mourant. ; div Tu as brûlé la Cité Impériale et tous ses habitants pour briser la boucle.
+* prudent | Reprendre ta lame, et écouter le Sort. -> t6_saint ; aff survie+2 ; div Tu as laissé la Cité Impériale brûler une dernière fois pour tuer sa Reine sans risque.
+* compatissant | Lui dire la fin de la phrase qu'elle répétait. « Il rentre. Il rentre pour les moissons. » -> t6_saint ; aff compassion+1 ; div Tu as laissé la Cité Impériale brûler une dernière fois pour tuer sa Reine sans risque.
+
+=== t6_09_flamme
+@lieu brasier_palais
+@effets flag bra_fin_flamme
+@journal La flamme volée | Tu as brûlé la ville à la place de la Reine.
+Elle te laisse la prendre. Tu crois d'abord que tu as été plus rapide. Puis tu vois son visage. Elle attendait que quelqu'un le fasse à sa place.
+« Merci », dit-elle.
+La torche est légère. C'est un drôle de pouvoir. Il suffit de la pencher. Le feu de la Reine revenait en arrière, chaque nuit, parce qu'elle le regrettait avant même de l'avoir allumé. Tu cherches en toi un regret. Tu en trouves plusieurs. Aucun n'est assez grand.
+Tu penches la torche.
+---
+Ça ne ressemble pas aux autres nuits. Ton feu a de la fumée. Il a du bruit. Il ne descend pas les rues comme une procession, il les prend par les deux bouts. Ceux qui s'étaient assis sur les bancs, dans leurs beaux habits, se lèvent. Ils ont compris que ce soir, ce n'est pas elle. Ils courent, pour la première fois depuis des siècles, et il n'y a nulle part où courir.
+Tu n'es pas obligé{|e} de regarder. Tu regardes.
+La Reine marche dedans, au milieu de la nuit, très simplement, comme on rentre chez soi.
+Au matin, il y a un rond noir dans la plaine. Une armée s'est arrêtée au bord. Des milliers d'hommes fatigués, avec des bannières bleues et des chariots de blé. Ils ne disent rien. L'un d'eux descend de cheval, enlève son casque, et cherche quelque chose des yeux, et te trouve, toi, debout au centre, la torche à la main.
+Il n'a pas le temps d'arriver jusqu'à toi.
+[[La boucle est brisée. Le Troisième Cauchemar est accompli.]]
+[[Le Sort a pris note de la manière.]]
+* cruel | Soutenir son regard jusqu'à ce qu'il s'efface. -> t6_saint ; aff cruaute+1 ambition+1 ; souvenir Torche de la Reine-Bûcher :: Une torche qui brûle encore. Ce qu'elle allume ne s'éteint qu'en mourant. ; div Tu as brûlé la Cité Impériale et tous ses habitants pour briser la boucle.
+* prudent | Baisser les yeux. -> t6_saint ; aff survie+1 ; souvenir Torche de la Reine-Bûcher :: Une torche qui brûle encore. Ce qu'elle allume ne s'éteint qu'en mourant. ; div Tu as brûlé la Cité Impériale et tous ses habitants pour briser la boucle.
+
+# ---------------------------------------------------------------------
+# LA TRANSCENDANCE
+# ---------------------------------------------------------------------
 
 === t6_saint
 @lieu ?
-@effets rang saint ; cauchemar+1
+@effets rang saint ; cauchemar+1 ; guerit tout
 @journal La Transcendance | Tu es devenu{|e} Saint{|e}.
-Le Cauchemar se retire, et quelque chose en toi ne se retire pas avec lui.
-[[Maître. Ton Troisième Cauchemar est accompli.]]
+?flag:bra_fin_matin / flag:bra_fin_paix / flag:bra_fin_eau :: Les vieilles pierres pâlissent. L'herbe aussi. Il reste une odeur de basilic, puis l'idée d'une odeur.
+?flag:bra_fin_combat / flag:bra_fin_dos :: La terrasse pâlit sous tes genoux. Tu as encore de la cendre dans les bras, et puis tes bras sont vides.
+?flag:bra_fin_flamme :: Le rond noir reste le dernier. Il tient bon, au milieu du blanc, comme une pupille.
+Le Cauchemar se retire. D'habitude, quelque chose en toi se retire avec lui. Cette fois, non. Ça reste. Ça s'ouvre.
+La première fois, on t'avait donné une arme. La deuxième, on avait refait ta maison. Cette fois, il n'y a plus de murs. Tu sens la forme de ton corps, et tu sens tout autour quelque chose d'autre, beaucoup plus grand, qui est toi aussi, et qui attendait poliment que tu le remarques.
+[[Maître{|sse}. Ton Troisième Cauchemar est accompli.]]
 [[Tu as Transcendé. Tu es désormais un{|e} Saint{|e}.]]
 [[Ton Aspect se transcende avec toi : {aspect}, rang Transcendant.]]
 [[Capacité Transcendante reçue : {capa}.]]
 {capa_desc}
 [[Ton Défaut, lui, demeure : {defaut}.]]
-Tu te réveilles sur la Plaine des Dieux Morts, au milieu de la bataille. Autour de toi, les combattants s'écartent sans comprendre pourquoi. Un Saint. Tu sens ta propre présence comme on sent la chaleur d'un feu : elle déforme l'air autour de toi.
-Il y a peut-être deux cents Saints dans tout le monde éveillé. Tu en fais partie.
-* audacieux | Te relever. -> a6_bataille
+?flag:exploit_cauchemar3 :: [[Tes actes dans ce Cauchemar ont été remarqués.]]
+?flag:secret_cauchemar3 :: [[Tu as regardé là où personne ne regardait. Quelqu'un t'a vu{|e} regarder.]]
+---
+Il y a peut-être deux cents Saints au monde. On dit qu'ils ne vieillissent plus. On dit que la pluie les évite, que les chiens se couchent quand ils passent, qu'il ne faut pas prononcer leur nom trop près du feu. Tu avais toujours cru que c'étaient des histoires.
+Avant de te laisser partir, la voix fait une chose qu'elle n'avait jamais faite. Elle hésite.
+[[Va.]]
+Il y a eu un mot, avant. Tu en jurerais. Tu n'as pas pu l'attraper. On aurait dit « pardon ».
+* audacieux | Ouvrir les yeux sur le bruit de la bataille. -> a6_bataille ; aff courage+1 ; flag saint_debout
+* compatissant | Garder un nom de là-bas. Un seul. Le garder bien. -> a6_bataille ; aff compassion+1 loyaute+1 ; flag saint_nom
+* rusé | Tendre l'oreille vers le mot que la voix a ravalé. -> a6_bataille ; aff curiosite+2 ; flag saint_mot
