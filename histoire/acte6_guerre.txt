@@ -1,6 +1,18 @@
 # =====================================================================
-# ACTE VI — LA GUERRE DES DOMAINES (le Troisième Cauchemar est dans
-# cauchemars/3_brasier.txt ; on y revient par t6_saint → a6_bataille)
+# ACTE VI : LA GUERRE DES DOMAINES (version longue)
+#  1. L'arrivée (a6_debut) et cinq voies : Valor (v6), Song (s6), Nephis
+#     (n6), la Citadelle des Sans-Clan (g6), sa propre bannière (o6).
+#     Chacune a un combat, avec blessure.
+#  2. La Mâchoire (a6_machoire, combat commun) et le matin d'après.
+#  3. Le Troisième Cauchemar (cauchemars/3_brasier.txt), qui revient par
+#     t6_saint vers a6_bataille.
+#  4. La bataille des Os : combattre, sauver, comprendre, assassiner.
+#  5. Le champ (a6_champ), une fin définitive (a6_fin_serment), a6_fin.
+# Réserve « guerre » (evenements/ev_guerre.txt), tirée deux fois.
+# Flags lus plus loin : camp_*, cherche_paix, cherche_preuves,
+# citadelle_hopital, emissaire_ecoute, exploit_guerre, preuves_purge,
+# serment_nephis2, song_loyal, valor_loyal, trahi.
+# Corvin doit survivre (il est là à l'Acte VII).
 # =====================================================================
 
 === a6_debut
@@ -8,254 +20,913 @@
 @acte acte6
 @effets decouvre plaine_dieux
 @journal La Plaine des Dieux Morts | La guerre des Domaines a commencé.
-La Plaine des Dieux Morts s'étend jusqu'à l'horizon : une étendue grise jonchée d'ossements si grands qu'on y a construit des forteresses. Des côtes de la taille de tours. Des crânes qui servent de citadelles. Personne ne sait quels dieux sont morts ici. Personne n'ose le demander au Sort.
-D'un côté, les armées de Valor : des rangs d'armures claires, des chevaliers par milliers, des Saints dont la seule présence fait plier l'herbe. De l'autre, les armées de Song : moins ordonnées, plus nombreuses, plus étranges, avec des créatures apprivoisées et des Éveillés aux Aspects que personne n'a jamais classés.
-Entre les deux, des citadelles de Dormeurs et d'Éveillés sans Clan, prises au piège.
-?flag:pacte_sunny :: Sunny est à côté de toi, adossé à un os de dieu. « Alors », dit-il. « On choisit un camp, ou on fait comme d'habitude ? »
-Tu es Maître. Tu ne peux plus te contenter de survivre. Ton choix pèsera.
-* audacieux | Rejoindre les rangs du Clan Valor. -> v6_01 ; aff loyaute+1 courage+1 ; flag camp_valor ; si flag:faction_valor / flag:serment_valor / aff:courage>=20
-* rusé | Rejoindre le Clan Song. -> s6_01 ; aff ruse+1 ambition+1 ; flag camp_song ; si flag:faction_song / flag:agent_song / aff:ruse>=20
-* compatissant | Suivre Nephis, qui refuse les deux Clans. -> n6_01 ; aff loyaute+2 ; flag camp_nephis ; si !flag:fin_traitre
-* prudent | Protéger les citadelles sans Clan prises entre les deux armées. -> g6_01 ; aff compassion+1 survie+1 ; flag camp_libres
-* cruel | Lever ta propre bannière et profiter du chaos. -> o6_01 ; aff ambition+3 ; flag camp_propre
+On te l'avait décrite. On t'avait dit : c'est plat, c'est gris, il y a des os. Personne n'avait trouvé les mots pour le reste.
+La Plaine des Dieux Morts va d'un bord du ciel à l'autre. La terre y est fine comme de la farine, et elle ne garde aucune empreinte. Dessus, ils sont couchés. Tu vois d'abord une forêt, puis tu comprends que ce sont des côtes. Une colline, et c'est un genou. On a bâti des villes dans les crânes, des routes sur les colonnes vertébrales. À midi, l'ombre d'une seule main couvre un campement de mille tentes. Personne ne sait quels dieux sont morts ici, ni de quoi. On évite de le demander au Sort.
+À l'est, il y a Valor. Des rangs, des armures claires, des cuisines à l'heure. Des chevaliers par milliers, qui chantent en marchant. À l'ouest, il y a Song. Ça ne chante pas. Ça bruisse. Des voiles de soie, des bêtes apprivoisées qui n'ont pas toutes le même nombre de pattes, des Éveillés aux Aspects que personne n'a jamais osé classer.
+Entre les deux, il y a une bande de terre large de six lieues. Des gens y habitent. On les appelle « le terrain ».
+---
+?flag:cherche_paix :: Tu as dans ta sacoche un papier signé par onze personnes importantes, qui s'engagent à ne pas commencer. Il est daté d'il y a trois semaines. Tu le gardes. On ne sait jamais, il fera peut-être rire quelqu'un.
+?flag:observe_guerre :: Tu as tes listes. En arrivant, tu as compté les chariots de Valor, puis ceux de Song. Ils viennent du même fabricant. Il a mis la même promotion sur les deux.
+?flag:prepare_guerre :: Tu t'étais préparé{|e}. Tu avais tout prévu, sauf l'odeur : la terre sent la craie et le fer, et on finit par l'avoir dans la bouche.
+?flag:milan_fuite :: À la lisière du terrain, un garçon porte de l'eau à des blessés. Il boite un peu. Il lève la tête, il te voit, et il se dépêche de la baisser. Milan est vivant. Il a l'air de vouloir le rester.
+?flag:milan_valor / flag:milan_song / flag:milan_tue :: Sur une palissade, quelqu'un a peint un prénom, en grand. MILAN. Le même prénom est peint en face, à l'autre bout du terrain. Les deux camps ont décidé qu'il était des leurs.
+?flag:pacte_sunny :: Ton ombre a une main de trop. « Bel endroit », dit Sunny, assis dans le creux d'une phalange. « Très aéré. On choisit un camp, ou on fait comme d'habitude, et ce sont les camps qui nous choisissent ? »
+?dtag:peur :: Quand la première corne sonne, {defaut} te remonte le long du dos. Tu regardes autour de toi. Tu n'es pas {le seul|la seule|la seule personne} dans ce cas, et ça n'aide pas.
+Le soir tombe. Les feux s'allument, d'un côté, puis de l'autre. On dirait un miroir.
+Tu es Maître{|sse}. Tu vaux une compagnie, on te l'a répété, avec un chiffre. Dans une heure, quelqu'un te demandera pour qui. Si tu ne réponds pas, on répondra à ta place.
+* audacieux | Passer à l'est. Valor a un code, et un code, c'est toujours ça. -> v6_01 ; aff loyaute+1 courage+1 ; flag camp_valor ; si flag:faction_valor / flag:serment_valor / aff:courage>=58
+* rusé | Passer à l'ouest. Song sait des choses, et tu veux les savoir aussi. -> s6_01 ; aff ruse+1 ambition+1 ; flag camp_song ; si flag:faction_song / flag:agent_song / aff:ruse>=39
+* compatissant | Chercher Nephis. Elle a refusé les deux, on ne parle que de ça. -> n6_01 ; aff loyaute+2 ; flag camp_nephis ; si !flag:fin_traitre
+* prudent | Rester au milieu, avec ceux qu'on appelle « le terrain ». -> g6_01 ; aff compassion+1 survie+1 ; flag camp_libres
+* cruel | Planter ta propre bannière. Une guerre, c'est une porte ouverte. -> o6_01 ; aff ambition+3 ; flag camp_propre ; bloque dtag:commander :: {defaut} : personne ne te suivrait plus loin que la prochaine tente.
 
-# ---------- Voie de Valor ----------
+# ---------------------------------------------------------------------
+# 1a. VALOR
+# ---------------------------------------------------------------------
 
 === v6_01
 @lieu domaine_valor
 @effets decouvre domaine_valor
-@journal Sous la bannière de Valor | Tu combats pour le Clan Valor.
-Le Domaine de Valor est un réseau de citadelles reliées par des routes pavées d'os blancs. Partout, l'ordre, la discipline, les armures polies. Dame Isolde, devenue Sainte depuis la chute du Quadrant Sud, t'accueille au sommet d'un crâne-forteresse.
-Ta première mission arrive dès le lendemain. Une citadelle de Dormeurs sans Clan, sur la frontière, a laissé passer des éclaireurs de Song. Le Clan ordonne de la « neutraliser ». Le mot est choisi avec soin.
-* prudent | Obéir, mais neutraliser au sens le plus doux : désarmer, pas tuer. -> v6_02 ; aff loyaute+1 compassion+1 ; flag valor_doux
-* cruel | Obéir à la lettre. Le Clan a ses raisons. -> v6_02 ; aff loyaute+2 cruaute+2 ; flag valor_brutal ; div Tu as rasé une citadelle de Dormeurs sans Clan sur ordre de Valor.
-* compatissant | Prévenir la citadelle en secret pour qu'elle évacue. -> v6_02 ; aff compassion+2 ruse+1 ; flag valor_trahison_douce ; compte mensonge+1
-* audacieux | Refuser l'ordre devant Dame Isolde. -> v6_02 ; aff courage+2 ; flag valor_refus ; rel Isolde-15 rival "Elle t'a vu{|e} refuser un ordre du Clan."
+@journal Neutraliser | Valor t'a donné un ordre, et un mot propre pour le dire.
+Le quartier général de Valor est un crâne, blanchi à la chaux deux fois par an. On y entre par une orbite. Il y a un tapis rouge, des porte-parapluies, des secrétaires. On t'attribue une chambre, un écuyer et un numéro de table.
+Dame Isolde te reçoit au sommet, là où l'os est si fin que la lumière passe au travers. Elle est devenue Sainte cet hiver. Il y a dans l'air, autour d'elle, une sorte de froid propre. Elle porte la même armure qu'avant, mais elle ne la remarque plus, comme on ne remarque plus sa peau.
+« Tu es venu{|e} », dit-elle. Elle semble chercher si elle est contente. Elle renonce. « J'ai quelque chose pour toi. Ce n'est pas glorieux. »
+---
+Elle pose un doigt sur la carte. Un point, dans le terrain. Fort-Sureau. Une vieille molaire creuse, trois cent dix habitants. Des Dormeurs, surtout. Le mois dernier, des éclaireurs de Song y ont dormi.
+« Il faut les neutraliser », dit Isolde.
+Tu attends la suite. Il n'y en a pas. Elle regarde la carte. Au bord du papier, quelqu'un a dessiné une petite maison, et l'a barrée d'un trait de règle, très droit.
+« Neutraliser comment ? » demandes-tu.
+« Le mot vient de plus haut que moi », répond-elle. « Je l'ai reçu comme je te le donne. » Un silence. « Je crois qu'il a été choisi pour que chacun y mette ce qu'il peut supporter. »
+Dehors, quarante chevaliers sont déjà en selle. Ils sont très jeunes. L'un d'eux a fait graver le nom de sa mère sur ses étriers. Ils attendent que tu leur dises ce que le mot veut dire.
+* prudent | Y aller, et désarmer. Pas une goutte de sang. -> v6_02 ; aff loyaute+1 compassion+1 ; compte epargne+1 ; flag valor_doux
+* cruel | Y aller, et faire ce que le mot veut dire. -> v6_02 ; aff loyaute+2 cruaute+2 ; compte cruaute+1 ; flag valor_brutal ; div Tu as rasé Fort-Sureau, trois cent dix Dormeurs, sur ordre de Valor. ; bloque dtag:humains / dtag:tuer :: {defaut} : il y a une corde à linge, sur la carte. Tu ne sais pas pourquoi, mais tu ne vois qu'elle.
+* compatissant | Envoyer quelqu'un les prévenir, et prendre la route la plus longue. -> v6_02 ; aff compassion+2 ruse+1 ; compte mensonge+1 ; flag valor_trahison_douce ; bloque dtag:mensonge :: {defaut} : tu dirais tout au premier chevalier qui te demanderait pourquoi l'on tourne à gauche.
+* audacieux | Rendre la carte. « Non. » -> v6_02 ; aff courage+2 ; compte affront+1 ; flag valor_refus ; rel Isolde-15 rival "Elle t'a vu{|e} refuser un ordre du Clan. Elle n'a pas baissé les yeux. Toi non plus."
 
 === v6_02
 @lieu plaine_dieux
-@journal Le champion de Song | Un champion de Song t'a défié{|e}.
-?flag:valor_refus :: Ton refus a fait le tour du Domaine. Certains chevaliers ne te saluent plus. D'autres te saluent plus bas qu'avant.
-Au troisième jour de bataille, un champion de Song s'avance seul entre les deux armées. Un Maître, comme toi, au visage couvert d'un voile de soie, armé d'une lance d'os. Il défie le meilleur de Valor. Dame Isolde te désigne.
-Le duel dure longtemps. Au bout du compte, ton adversaire est à genoux, désarmé, ta lame sur sa gorge. Les deux armées retiennent leur souffle.
-* cruel | L'achever. C'est la guerre. -> v6_03 ; aff cruaute+2 courage+1 ; flag champion_tue ; eclat Éclats du Champion de Song :: Des fragments d'âme d'un Maître, soyeux et froids.
-* compatissant | L'épargner devant les deux armées. -> v6_03 ; aff compassion+2 ; flag champion_epargne
-* rusé | Le faire prisonnier pour l'interroger. -> v6_03 ; aff ruse+2 curiosite+1 ; flag champion_prisonnier
-* audacieux | Lever son voile et regarder son visage. -> v6_03 ; aff curiosite+2 ; flag champion_visage
+@combat
+@journal Le champion voilé | Song a défié le meilleur de Valor. On t'a désigné{|e}.
+?flag:valor_doux :: À Fort-Sureau, ils ont posé leurs fourches en tas, sans un mot, et une vieille t'a remercié{|e}. Vous êtes repartis. Deux jours plus tard, des bêtes du désert ont trouvé la molaire. Il n'y avait plus une fourche pour les arrêter. Dans le rapport, à la case du résultat, un secrétaire a écrit : « neutralisé ».
+?flag:valor_brutal :: Il ne reste rien de Fort-Sureau. Ça a pris une heure et demie. Le garçon aux étriers n'a pas décroché un mot depuis. Il frotte ses étriers tous les soirs. On t'a donné un ruban, et le ruban est rouge, et personne n'a trouvé ça bizarre.
+?flag:valor_trahison_douce :: Fort-Sureau était vide. Les soupes étaient encore chaudes. Un sergent a goûté l'une d'elles, il t'a regardé{|e}, et il a dit : « On les a manqués de peu, hein. » Il souriait. Il en a repris.
+?flag:valor_refus :: Un autre y est allé à ta place. Il s'appelait Rainier, il était très poli. Il a tué tout le monde. Depuis, certains chevaliers ne te saluent plus. D'autres te saluent plus bas qu'avant, et ce sont ceux-là que tu ne supportes pas.
+Au neuvième jour, on ne se bat plus, on s'use. Alors Song envoie quelqu'un.
+Il traverse le terrain à pied. Un Maître, comme toi. Il a le visage couvert d'un voile de soie, et une lance taillée dans un seul os. Il la plante dans la craie, à mi-chemin, et il attend, les mains croisées, avec la patience d'un homme qui prend le bus.
+---
+« Il demande notre meilleur », dit un chevalier.
+Isolde ne regarde personne. « Toi », dit-elle.
+Les deux armées se taisent en même temps. Ça fait un bruit, trente mille personnes qui se taisent. Tu marches. La craie avale tes pas. De près, le voile bouge à peine, il respire calmement, et ses mains sont pleines d'engelures, et tu te demandes bêtement où il a pu attraper des engelures.
+[[Champion de Song. Maître. Humain.]]
+« Désolé », dit une voix jeune derrière la soie. « Ils m'ont dit que je pourrais rentrer, après. »
+Il arrache la lance du sol.
+?dtag:defi :: On t'a défié{|e} devant trente mille personnes. {defaut} jubile. Tu n'as jamais eu le choix.
+* audacieux | Entrer sous la lance, au contact, et ne plus en sortir. -> v6_02_genoux ; aff courage+3 ; compte affront+1 ; flag champion_contact ; test aff:courage>=55 / aff:survie>=66 sinon v6_02_blesse
+* rusé | Reculer, l'user, regarder ses pieds. Il a une habitude, tout le monde en a une. -> v6_02_genoux ; aff ruse+3 ; flag champion_habitude ; test aff:ruse>=36 / flag:valor_observe & aff:ruse>=30 sinon v6_02_blesse
+* prudent | Laisser {capa} parler, tôt, avant qu'il ait pris ta mesure. -> v6_02_genoux ; aff survie+1 courage+1 ; si famille:force / famille:element / famille:mouvement / famille:ombre / famille:mort ; flag champion_capa ; test aff:courage>=42 / aff:survie>=56 / aff:ruse>=32 sinon v6_02_blesse
+* rusé | Le lire avec {capa} : la peur, sous le voile, et l'instant où elle bouge. -> v6_02_genoux ; aff curiosite+2 ; si famille:esprit / famille:perception / famille:parole ; flag champion_lu
+* compatissant | Baisser ta garde, et lui dire que tu n'en as pas envie non plus. -> v6_02_blesse ; aff compassion+3 ; compte epargne+1 ; flag champion_parle ; bloque dtag:confiance :: {defaut} : baisser ta garde ? Tes bras refusent d'y croire.
+
+=== v6_02_blesse
+@lieu plaine_dieux
+@effets blessure hanche_os Hanche percée :: La lance d'os du champion de Song t'est entrée dans la hanche. Une esquille y est restée. Elle est froide, et elle remue quand il va pleuvoir. ; flag champion_grace
+@journal La lance d'os | Le champion de Song t'a battu{|e}, et il ne t'a pas achevé{|e}.
+?flag:champion_contact :: Tu passes sous la lance. C'est ce qu'il voulait. L'autre bout est taillé aussi.
+?flag:champion_habitude :: Il avait une habitude. Il s'en servait pour qu'on la remarque.
+?flag:champion_capa :: Ton Aspect mord dans la soie, et la soie n'est pas du tissu. Elle boit. Il vacille, mais la lance, elle, est déjà partie.
+?flag:champion_parle :: « Moi non plus », dit-il. Et il hésite, vraiment. Tu le vois. Puis il regarde par-dessus son épaule, vers la litière, là-bas, et sa main se remet à trembler, et il frappe.
+C'est entré par la hanche. Tu es assis{|e} dans la craie sans te souvenir de t'être assis{|e}. Trente mille personnes ont fait « oh ».
+La pointe est contre ta gorge. Elle est froide, et mal polie. Tu vois l'endroit où il a dû la refaire lui-même, avec un caillou, un soir.
+« Finissez », crie quelqu'un, à l'ouest. « Finissez », crie quelqu'un d'autre, et tu mets une seconde à comprendre que ça vient de l'est.
+---
+Il ne bouge pas. Le voile se soulève et retombe, très vite.
+« J'ai demandé si je pourrais rentrer, après », dit-il tout bas. « Ils ont répondu oui trop vite. »
+Il lève la main gauche, et il enlève le voile. C'est un garçon à peine plus vieux que toi, avec des boutons sur le menton et une dent cassée. Il a la tête des Périphéries. Tu en jurerais. Il a la tête de quelqu'un qui a fait la queue pour du pain.
+Il plante la lance dans la craie, à côté de ton oreille. Puis il tourne le dos aux deux armées, et il s'en va, vers le sud, là où il n'y a personne. Il fait peut-être deux cents pas.
+Tu n'as pas vu d'où la flèche est partie. Des deux côtés, tu crois. En même temps.
+* compatissant | Te traîner jusqu'à lui. -> v6_03 ; aff compassion+2 ; flag champion_veille
+* cruel | Rester où tu es. Il aurait dû finir. -> v6_03 ; aff cruaute+1 survie+2 ; flag champion_laisse
+
+=== v6_02_genoux
+@lieu plaine_dieux
+@journal À genoux | Le champion de Song est à ta merci, devant trente mille personnes.
+?flag:champion_contact :: Au contact, une lance n'est plus qu'un bâton. Vous vous êtes battus comme on se bat dans un escalier, avec les coudes, avec le front. Il sent le savon. Tu finis par lui casser le poignet, et vous criez tous les deux.
+?flag:champion_habitude :: Avant chaque coup, il inspire par le nez. Le voile se creuse. Tu as mis huit minutes et une estafilade à le voir. Au neuvième, tu étais déjà à l'intérieur.
+?flag:champion_capa :: {capa}. Il n'a pas le temps de comprendre. La lance tourne toute seule en l'air, très haut, et les deux armées la suivent des yeux, et quand elle retombe, il est à genoux.
+?flag:champion_lu :: Il a peur à gauche. C'est tout. Quelqu'un, un jour, l'a frappé de ce côté-là, longtemps, et tout son corps s'en souvient. Tu feins à gauche. Tu n'es pas très fi{er|ère|er·ère} de toi. Ça marche.
+Il est à genoux dans la craie, les bras ballants. Ta lame est sous le voile. Elle le soulève un peu. Tu vois un menton, une dent cassée, un duvet qui n'est même pas encore une barbe.
+Le silence te pèse sur les épaules comme un manteau mouillé.
+« Finissez », crie quelqu'un, à l'ouest. Tu mets une seconde à comprendre ce qui te gêne. C'est l'ouest. C'est son camp.
+---
+« Ils ont besoin que je sois mort », dit-il. Sa voix s'est cassée. « Une fois mort, je suis une raison. Vous savez ? » Il renifle. « On vous a dit la même chose, non ? »
+Tu tournes la tête. À l'est, Isolde est debout sur ses étriers. Elle te regarde, et pour une fois, tu lis très bien son visage. Elle attend. Mais elle n'attend pas que tu gagnes. Elle attend de voir lequel des deux va mourir, et ça ne semble pas faire une grande différence.
+Le vent soulève un peu de craie. Il a les mains pleines d'engelures.
+* cruel | L'achever. C'est la guerre, et elle regarde. -> v6_03 ; aff cruaute+2 courage+1 ; compte meurtre+1 ; flag champion_tue ; eclat Éclats du Champion de Song :: Des fragments d'âme d'un Maître, soyeux et froids. ; bloque dtag:tuer :: {defaut} : la lame descend d'un doigt, et elle s'arrête.
+* compatissant | Lui tendre la main, devant les deux armées. -> v6_03 ; aff compassion+2 ; compte epargne+1 ; flag champion_epargne
+* rusé | Le ramener prisonnier. Il a des choses à dire, et toi des questions. -> v6_03 ; aff ruse+2 curiosite+1 ; flag champion_prisonnier
+* audacieux | Lui arracher son voile, et le montrer à tout le monde. -> v6_03 ; aff courage+2 curiosite+1 ; compte affront+1 ; flag champion_visage
 
 === v6_03
 @lieu domaine_valor
-@journal Le serment du Saint | Valor exige ton âme.
-?flag:champion_visage :: Sous le voile, un garçon à peine plus vieux que toi, des Périphéries, comme beaucoup. Il te regarde sans peur. « On est les mêmes », dit-il. « Ils nous font juste porter des couleurs différentes. »
-?flag:champion_prisonnier :: Le prisonnier parle. Il raconte que Song n'a pas commencé la guerre. Que personne ne sait qui l'a commencée. Que les deux Souverains semblent presque soulagés qu'elle ait lieu.
-?flag:champion_tue :: Le Domaine de Valor t'acclame comme un héros. Tu as du sang sur les mains et des fleurs dans les bras.
-Dame Isolde te convoque. « Tu vas bientôt affronter ton Troisième Cauchemar », dit-elle. « Tu le sens, comme moi je l'ai senti. Si tu en reviens Saint{|e}, le Clan Valor veut ton serment éternel au Souverain. Pas à moi. À lui. » Elle hésite. « Ceux qui le prêtent ne sont plus tout à fait les mêmes après. »
-* prudent | Promettre de prêter serment au Souverain. -> ~guerre*2>t6_01 ; aff loyaute+2 ; flag valor_loyal
-* rusé | Promettre, sans intention de tenir. -> ~guerre*2>t6_01 ; aff ruse+2 ; compte mensonge+1 ; flag valor_feinte
-* audacieux | Lui demander ce qu'elle entend par « plus tout à fait les mêmes ». -> ~guerre*2>t6_01 ; aff curiosite+2 ; flag doute_souverains ; rel Isolde+10 "Elle t'a avoué que le serment l'avait changée."
-* compatissant | Refuser. Tu ne donneras ton âme à personne. -> ~guerre*2>t6_01 ; aff courage+1 loyaute-1 ; flag valor_rupture ; rel Isolde-10 rival
+@journal Le serment du Saint | Valor veut ton âme, et l'a demandée poliment.
+?flag:champion_tue :: On t'a porté{|e} en triomphe. Tu avais du sang jusqu'aux coudes et des fleurs plein les bras. À l'ouest aussi, on a chanté. On chantait son nom. Tu l'as appris comme ça. Il s'appelait Théo.
+?flag:champion_epargne :: Il a pris ta main. Tu l'as relevé. Il y a eu un silence, puis des applaudissements, quelques-uns, des deux côtés, vite étouffés. Il est rentré dans ses lignes. On l'a retrouvé pendu à une côte de dieu le lendemain. Son camp a annoncé que Valor l'avait assassiné pendant la nuit.
+?flag:champion_prisonnier :: Il s'appelle Théo. Il parle sans qu'on ait besoin d'insister. Song n'a pas commencé la guerre. On lui a dit que c'était Valor. Ici, on t'a dit que c'était Song. Vous comparez les dates, tous les deux, par terre, avec des cailloux. Personne n'a commencé. Le lendemain, sa cellule est vide, et propre.
+?flag:champion_visage :: La soie s'est déchirée. Un garçon de vingt ans, des boutons sur le menton. Tu l'as pris par l'épaule et tu l'as tourné vers l'est, puis vers l'ouest. « Voilà », as-tu dit. Tu avais pensé à une suite, et rien n'est venu. Mais dans les rangs, des gens se sont mis à regarder leur voisin.
+?flag:champion_veille :: Tu y es arrivé{|e}. Il avait deux flèches, une de chaque couleur. « Ils s'entendent bien », a-t-il murmuré, et il a trouvé ça drôle. Il s'appelait Théo. On vous a ramassés ensemble.
+?flag:champion_laisse :: Il a mis longtemps à mourir. Tu l'entendais. Tu aurais pu dire quelque chose. Isolde a envoyé une civière, pour toi, et elle a fait un détour pour ne pas passer près de lui.
+Une semaine plus tard, Isolde te fait appeler. C'est la nuit. Il n'y a pas de secrétaire. Elle est assise sur une marche, comme une fille ordinaire, et elle a retiré un gantelet pour regarder sa main.
+« Ton Troisième Cauchemar arrive », dit-elle. « Ça se sent. Ça fait une sorte de pli dans l'air. Tu vas y aller, et tu en reviendras, ou non. Si tu en reviens Saint{|e}, le Clan voudra ton serment. Pas à moi. À lui. »
+---
+Elle n'a pas besoin de dire le nom. Il est là-haut, au fond de la plaine, une présence, comme une montagne la nuit : on ne la voit pas, on voit les étoiles qui manquent.
+« J'ai prêté le mien en hiver », continue-t-elle. « C'est très simple. On dit une phrase. Il pose la main sur ta tête. Et ensuite... » Elle plie les doigts, un par un, avec attention. « Avant, j'aimais les poires. Je le sais, parce que je l'ai écrit quelque part. Je les ai goûtées, hier. Elles étaient très correctes. »
+Elle remet son gantelet.
+« On m'a chargée de te demander une promesse », dit-elle. « Voilà. Je te la demande. »
+* prudent | « Je la donnerai. » Il faut bien appartenir à quelque chose. -> ~guerre*2>a6_machoire ; aff loyaute+2 ; flag valor_loyal
++ Elle incline la tête. Elle note ta réponse dans un petit carnet, avec la date et l'heure. En sortant, tu trouves une poire sur la rambarde, avec une seule bouchée en moins.
+* rusé | « Bien sûr. » Et garder le mensonge au chaud. -> ~guerre*2>a6_machoire ; aff ruse+2 ; compte mensonge+1 ; flag valor_feinte ; bloque dtag:mensonge :: {defaut} : les deux mots sortent dans le mauvais ordre. « Sûr que non », dis-tu.
++ « Bien sûr », répète Isolde. Elle te regarde plus longtemps qu'il ne faudrait. « J'ai répondu exactement sur ce ton-là », dit-elle. « Ça n'a rien changé, à la fin. »
+* audacieux | « Et si je refuse ? » -> ~guerre*2>a6_machoire ; aff courage+2 loyaute-1 ; compte affront+1 ; flag valor_rupture ; rel Isolde-5 "Tu as refusé ton serment au Souverain. Elle a eu l'air, une seconde, de t'envier."
++ « Alors on te donnera des missions », dit-elle. « De plus en plus loin. » Elle se lève. Elle passe à côté de toi, et sa main se pose une seconde sur ton bras, lourde, froide. « Refuse bien », dit-elle. « Pas à moitié. »
+* compatissant | Lui demander ce qu'elle a écrit d'autre, dans ce carnet. -> ~guerre*2>a6_machoire ; aff compassion+2 curiosite+1 ; flag doute_souverains ; rel Isolde+20 allié "Elle t'a lu la liste de ce qu'elle aimait."
++ Elle te lit la liste. Elle a deux pages. Les poires, la pluie sur un casque, un chevalier nommé Bren. Elle lit bien, d'une voix claire. À la fin, elle te demande : « Tu peux me dire lesquelles étaient importantes ? » Tu fais de ton mieux.
 
-# ---------- Voie de Song ----------
+# ---------------------------------------------------------------------
+# 1b. SONG
+# ---------------------------------------------------------------------
 
 === s6_01
 @lieu domaine_song
 @effets decouvre domaine_song
-@journal Dans le Domaine de Song | Tu sers le Clan Song.
-Le Domaine de Song ne ressemble à aucune forteresse. Ce sont des jardins suspendus entre des côtes de dieux morts, des palais de soie et de verre, des fontaines qui coulent vers le haut. Le Sénéchal Orel t'y accueille comme un vieil ami.
-« Le Clan a besoin de vos yeux », dit-il. « Vous connaissez des gens chez Valor. Des gens qui vous font confiance. Il nous faut la position de leurs réserves d'éclats d'âme. »
-* rusé | Donner de fausses positions. Song n'a pas besoin de savoir que tu mens. -> s6_02 ; aff ruse+2 ; flag song_faux ; compte mensonge+1
-* cruel | Donner les vraies. La guerre se gagne avec des informations. -> s6_02 ; aff ambition+2 cruaute+1 ; flag song_vrai ; div Tu as livré les réserves de Valor au Clan Song.
-* prudent | Prétendre ne rien savoir. -> s6_02 ; aff survie+2 ; flag song_rien
-* audacieux | Demander à Orel ce que Song gagnera vraiment avec cette guerre. -> s6_02 ; aff curiosite+2 ; flag doute_souverains
+@journal Dans le Domaine de Song | Tu sers le Clan Song, et il te demande des adresses.
+Il n'y a pas de portes, chez Song. Il n'y a que des rideaux.
+Le Domaine est suspendu entre deux rangées de côtes, au-dessus du vide. Des jardins, des passerelles de verre, des fontaines qui coulent vers le haut parce que quelqu'un, un jour, a trouvé ça plus joli. On te donne une chambre où les murs respirent. Le matin, il y a sur ton oreiller des vêtements exactement à ta taille. Tu n'as jamais donné ta taille.
+Le Sénéchal Orel t'attend dans un kiosque, devant un thé. Il a toujours ses gants gris. Il se lève, il a l'air sincèrement heureux, et c'est ça qui fait peur, chez lui : il l'est peut-être.
+« Vous avez maigri », dit-il. « Asseyez-vous. On va dire du mal des gens. »
+---
+Il en dit très bien. Tu ris deux fois. À la troisième tasse, il pousse vers toi une carte de la plaine, sans rien dessus.
+« Valor nourrit ses chevaliers avec des éclats d'âme », dit-il. « Il en faut des tonnes. Ils les gardent quelque part, et ils sont devenus très discrets. Vous, vous connaissez des gens, là-bas. Des gens qui vous parlent, parce que vous avez ce visage. » Il pose un crayon à côté de la carte, bien parallèle. « Je vous demande une petite croix. »
+« Et les gardiens ? » demandes-tu.
+« Quels gardiens ? »
+« Il y en a forcément. »
+« Ah », dit Orel. Il souffle sur son thé. « Vous voyez, c'est pour ça que je préfère les petites croix. On ne dessine pas les gens. »
+Tu prends le crayon. Il est taillé parfaitement. Tu connais l'endroit. Un ossuaire, à l'est, sous une omoplate.
+* cruel | Faire la croix au bon endroit. -> s6_01_raid ; aff ambition+2 cruaute+1 ; compte trahison+1 ; flag song_vrai ; div Tu as livré les réserves de Valor au Clan Song.
+* rusé | Faire la croix trois lieues trop au nord, sur une ruine vide. -> s6_01_raid ; aff ruse+2 ; compte mensonge+1 ; flag song_faux ; bloque dtag:mensonge :: {defaut} : le crayon glisse tout seul vers l'est.
+* prudent | Rendre le crayon. « Je ne sais pas. » -> s6_01_raid ; aff survie+2 ; flag song_rien
+* audacieux | « D'abord, dites-moi ce que Song gagne, si Song gagne. » -> s6_01_raid ; aff curiosite+2 courage+1 ; flag doute_souverains ; flag song_question
+
+=== s6_01_raid
+@lieu plaine_dieux
+@combat
+@journal L'ossuaire | Le raid de Song a trouvé ce que Valor gardait dans ses caves.
+?flag:song_vrai :: Ta croix était juste, à dix pas près. Trois sentinelles, un chien. Les gens d'Orel n'ont pas fait de bruit. Le chien a remué la queue. « Beau travail », te dit une femme voilée en essuyant son aiguille, et tu ne sais pas si elle parle du sien ou du tien.
+?flag:song_faux :: Tu avais choisi une ruine au hasard. Elle devait être vide. Mais il y a des traces de roues devant l'entrée, et une chaîne neuve sur la porte. Tu sens le sang quitter ton visage. Tu as menti, et tu es tombé{|e} juste.
+?flag:song_rien :: Orel n'a pas insisté. Il a fait la croix lui-même. Il savait depuis le début. Il voulait seulement voir ce que tu ferais du crayon. « Vous les accompagnerez », a-t-il ajouté. « Puisque vous ne savez pas, vous serez surpris{|e}. »
+?flag:song_question :: Orel a ri, puis il a cessé de rire. « On ne m'a pas dit ce que c'était », a-t-il répondu. Il avait l'air de s'en apercevoir en même temps que toi. Il a fait la croix lui-même, et sa main n'était pas aussi sûre que d'habitude.
+Vous êtes douze. Vous descendez. Il fait froid, les murs sont des vertèbres empilées, et des caisses montent jusqu'au plafond. Par les fentes, une lumière bleue. Des éclats d'âme. Des milliers. Une femme voilée murmure quelque chose qui ressemble à une prière.
+Au milieu de la salle, il y a une balance. Une vraie, en cuivre, avec deux plateaux. Et derrière la balance, il y a quelqu'un d'assis.
+---
+Il est énorme. Il est fait de tous ceux qu'on a pesés ici, tassés les uns sur les autres, sous une peau de parchemin couverte de chiffres. Il a une plume dans une main. Il ne lève pas la tête.
+« Nom ? » demande-t-il.
+[[Le Peseur. Démon Corrompu.]]
+La première à répondre est la femme à l'aiguille. Par réflexe. Elle dit son prénom, et l'un des plateaux descend, et elle tombe sur place comme un vêtement qu'on lâche. Dans l'autre plateau, il y a un petit tas bleu qui brille.
+« Nom ? » demande le Peseur. Et il se lève.
+Ce n'est pas une réserve. C'est une usine. Tu comprends, d'un coup, d'où viennent les éclats que Valor donne à ses chevaliers. Et tu vois, sur le côté des caisses, tamponné à l'encre noire, un petit rouleau de soie. Le sceau de Song. Ils livrent.
+?dtag:secret :: « Nom ? » {defaut} te ferme la bouche à double tour. Pour une fois, c'est ce qu'il fallait.
+* audacieux | Lui prendre sa plume, et le poignarder avec. -> s6_02 ; aff courage+3 ; compte affront+1 ; compte meurtre+1 ; flag peseur_plume ; test aff:courage>=54 / aff:survie>=66 sinon s6_01_raid_blesse
+* rusé | Lui donner un nom. Le sien : il est écrit en haut de la page. -> s6_02 ; aff ruse+3 ; flag peseur_nom ; test aff:ruse>=36 / aff:curiosite>=42 sinon s6_01_raid_blesse ; bloque dtag:runes :: {defaut} : tu vois bien qu'il y a quelque chose d'écrit. Ça ne veut rien dire.
+* prudent | Lui opposer {capa}, et fermer la bouche. -> s6_02 ; aff survie+1 courage+1 ; si famille:force / famille:garde / famille:element / famille:ombre / famille:mort / famille:mouvement ; compte meurtre+1 ; flag peseur_capa ; test aff:courage>=42 / aff:survie>=56 / aff:ruse>=32 sinon s6_01_raid_blesse
+* compatissant | Appeler, avec {capa}, tous ceux qui sont dedans. -> s6_02 ; aff compassion+2 ; si famille:esprit / famille:parole / famille:soin / famille:perception ; flag peseur_appel
+* cruel | Lui donner les noms des onze autres. -> s6_02 ; aff cruaute+3 survie+2 ; compte trahison+1 ; compte cruaute+1 ; flag peseur_onze ; div Tu as donné onze noms au Peseur pour sortir vivant{|e} de sa cave. ; bloque dtag:humains / dtag:loyaute :: {defaut} : tu ouvres la bouche, tu vois leurs yeux au-dessus des voiles, et tu la refermes.
+
+=== s6_01_raid_blesse
+@lieu plaine_dieux
+@effets blessure poids_ame Âme allégée :: Le Peseur a pris quelque chose de toi avant que tu lui échappes. Tu ne sais pas quoi. Ta poitrine est trop légère, et tu te fatigues vite. ; flag raid_pese
+@journal Pesé{|e} | Le Peseur a eu la moitié de ton nom.
+?flag:peseur_plume :: La plume est à lui comme un doigt est à une main. Tu la tires, et c'est elle qui te tire.
+?flag:peseur_nom :: Tu lis le nom. Il lève la tête, intéressé. « Ancien titulaire », dit-il. « Et le remplaçant ? »
+?flag:peseur_capa :: Il pose ton Aspect sur la balance. Il attend que l'aiguille se fixe. Il note un chiffre.
+Et il dit « Nom ? » avec la voix de ta mère, ou avec celle que tu lui as toujours imaginée. Tu ne la connais même pas. Tu réponds avant de réfléchir.
+La moitié. Tu t'es mordu la langue au milieu. La moitié de ton nom, ça suffit pour que le plateau descende d'un cran, et que tu sentes partir, de derrière tes côtes, quelque chose que tu n'avais jamais remarqué, et qui servait à tout.
+---
+Ce sont les autres qui te tirent de là. Ils sont neuf, puis sept. Ils jettent des caisses sur la balance, ils renversent les lampes, la lumière bleue se répand par terre comme du lait, et le Peseur se penche et ramasse, éclat par éclat, en recomptant, et il en oublie de demander.
+Vous courez. Derrière vous, la salle s'effondre avec un bruit de vaisselle. Un garçon voilé te soutient par la ceinture. « Vous avez dit la moitié », répète-t-il, très excité. « Je l'ai entendu. La moitié seulement ! »
+Dehors, il y a des étoiles. Tu les regardes. Elles sont très bien. Tu essaies de te souvenir de ce que ça te faisait, avant.
+* prudent | Marcher. Un pied, puis l'autre. -> s6_02 ; aff survie+2 ; flag peseur_marche
+* audacieux | Dire ton nom en entier, à voix haute, aux étoiles. -> s6_02 ; aff courage+2 ; flag peseur_crie
 
 === s6_02
 @lieu domaine_song
-@journal La demande du Sénéchal | Song veut quelqu'un que tu connais.
-Le Sénéchal te convoque une nuit dans un pavillon de verre, au-dessus du vide.
-?!statut:Cassie=mort :: « La voyante », dit-il. « Cassie. Elle voit l'avenir de cette guerre. Si elle était avec nous, la guerre serait finie en une semaine. Moins de morts. Vous voyez ? Ce serait presque charitable. »
-?statut:Cassie=mort :: « Étoile Changeante », dit-il. « Elle frappe nos convois et ceux de Valor. Elle allonge la guerre. Si vous nous aidiez à l'arrêter, la guerre serait finie en une semaine. Moins de morts. Vous voyez ? Ce serait presque charitable. »
-Il ne te demande pas de la tuer. Il te demande de l'attirer dans un piège. Il appelle ça « une invitation ».
-* cruel | Accepter. La guerre finira plus vite. -> s6_03 ; aff ambition+2 cruaute+2 ; flag piege_song ; flag trahi
-* rusé | Accepter, et prévenir la cible en secret. -> s6_03 ; aff ruse+3 loyaute+1 ; flag song_double ; compte mensonge+1
-* audacieux | Refuser, et le dire en face. -> s6_03 ; aff courage+2 loyaute+1 ; flag song_refus ; rel Orel-20 ennemi "Tu as refusé de lui livrer quelqu'un. Il ne l'oubliera pas."
-* compatissant | Proposer une autre solution : des négociations, avec toi comme messager. -> s6_03 ; aff compassion+2 ; flag cherche_paix
+@journal L'invitation | Song veut quelqu'un que tu connais.
+?flag:peseur_plume & !flag:raid_pese :: Tu as encore de l'encre sur les mains. Quand tu lui as planté la plume dans la page, là où devait se trouver son cœur, il a écrit un dernier mot, très lisible : « soldé ».
+?flag:peseur_nom & !flag:raid_pese :: « Aubin Serre, comptable », as-tu lu. Il s'est assis. Il a posé la plume. Le plateau est descendu, tout doucement, et il s'est regardé partir avec l'air de quelqu'un qui trouve enfin l'erreur.
+?flag:peseur_capa & !flag:raid_pese :: Tu ne lui as pas donné ton nom. Tu lui as donné {capa}, et la balance n'était pas faite pour ça. Le cuivre a fondu. Il a essayé de noter le chiffre, et il n'y avait pas assez de place sur la page.
+?flag:peseur_appel :: Tu les as appelés. Ils ont tourné la tête, là-dedans, sous le parchemin, tous à la fois, et la peau a craqué comme une veste trop petite. Ils sont sortis en se tenant la main. Ils étaient quatre cents. Ils t'ont dit leurs noms, un par un, et aucun plateau n'a bougé.
+?flag:peseur_onze :: Tu as donné les noms. Il les a notés dans l'ordre. Quand il a eu fini, il t'a fait un petit signe de tête, comme à un collègue, et il s'est rassis. Tu es remonté{|e} seul{|e}. À Orel, tu as dit que tout le monde s'était très bien battu. Il a dit : « Je n'en doute pas. »
+?flag:peseur_marche / flag:peseur_crie :: Un médecin de Song t'a examiné{|e}. Il a posé son oreille contre ta poitrine, longtemps, puis il l'a retirée très vite. « Il y a un écho », a-t-il dit.
+?blessure:poids_ame :: Depuis, les gens te trouvent changé{|e}. Ils n'ont pas l'air de savoir en quoi.
+Trois nuits après, le Sénéchal te fait venir dans un pavillon de verre, au-dessus du vide. Il n'a pas servi de thé.
+---
+« Les caisses portaient notre sceau », dis-tu. C'est toi qui commences.
+« Oui », dit Orel. Il retire ses gants. Il a des mains de vieil homme. Tu ne les avais jamais vues. « On me l'a expliqué. On m'a dit que c'était provisoire. » Il les remet. « Parlons d'autre chose. Parlons d'une manière de finir cette guerre en une semaine. »
+?!statut:Cassie=mort :: Il pose un portrait sur la table. « Cassie. La voyante. Elle dîne avec vous, quelquefois. Elle voit où l'on frappera demain. Avec elle, plus de surprises, plus de batailles. Moins de morts. Presque charitable, vous voyez ? »
+?statut:Cassie=mort :: Il pose un portrait sur la table. « Étoile Changeante. Elle frappe nos convois, et ceux de Valor. Sans elle, on finirait en une semaine. Moins de morts. Presque charitable, vous voyez ? »
+Il ne te demande pas de tuer. Il te demande d'écrire une lettre. Trois lignes. Un lieu, une heure. Il a même apporté le papier, et il a choisi celui que tu utilises d'habitude.
+« Il appelle ça une invitation », penses-tu. Puis tu t'aperçois qu'il l'a dit aussi, en même temps, et que vous avez eu le même petit sourire.
+* cruel | Écrire la lettre. -> s6_03 ; aff ambition+2 cruaute+2 ; compte trahison+1 ; flag piege_song ; flag trahi ; bloque dtag:loyaute :: {defaut} : l'encre sèche sur la plume. Tu n'arrives pas à écrire le premier mot.
+* rusé | Écrire la lettre, avec une faute que seule une vraie amie remarquera. -> s6_03 ; aff ruse+3 loyaute+1 ; compte mensonge+1 ; flag song_double
+* audacieux | Déchirer le papier. -> s6_03 ; aff courage+2 loyaute+1 ; compte affront+1 ; flag song_refus ; rel Orel-20 ennemi "Tu as refusé de lui livrer quelqu'un. Il a ramassé les morceaux lui-même."
+* compatissant | Écrire une autre lettre, à Valor. Une offre de paix, avec toi comme messager. -> s6_03 ; aff compassion+2 ; flag cherche_paix ; flag song_messager
 
 === s6_03
 @lieu domaine_song
-@journal La Souveraine | Tu as été présenté{|e} à la Souveraine de Song.
-?flag:piege_song :: Le piège fonctionne. Tu ne veux pas savoir ce qui se passe ensuite. Tu le sauras quand même.
-?flag:song_double :: Le piège se referme sur du vide. La cible avait disparu une heure avant. Le Sénéchal te regarde longtemps, sans rien dire. Puis il sourit. Ça, c'est inquiétant.
-On te mène, les yeux bandés, jusqu'au cœur du Domaine. Quand on te retire le bandeau, tu es dans une salle sans murs, au milieu d'un jardin infini, face à une femme assise sur un trône de racines. Tu sens sa présence comme on sent la gravité. Une Suprême. Une Souveraine.
-Elle ne dit qu'une phrase. « Reviens Saint{|e}, et tu seras à moi. »
-* prudent | T'incliner. -> ~guerre*2>t6_01 ; aff survie+1 loyaute+1 ; flag song_loyal
-* rusé | T'incliner, en gardant ton âme pour toi. -> ~guerre*2>t6_01 ; aff ruse+2 ; flag song_feinte
-* audacieux | Lui demander pourquoi les Souverains veulent cette guerre. -> ~guerre*2>t6_01 ; aff courage+2 curiosite+1 ; flag doute_souverains
-* cruel | Lui offrir plus que ton âme : la tête de Valor. -> ~guerre*2>t6_01 ; aff ambition+3 cruaute+1 ; flag song_loyal ; flag ambition_song
+@journal La Souveraine | On t'a présenté{|e} à celle qui règne sur Song.
+?flag:piege_song & !statut:Cassie=mort :: Elle est venue. Elle est arrivée en avance, avec un gâteau. Elle t'a cherché{|e} de la main, dans le vide, et elle a dit ton nom, et c'est là qu'ils l'ont prise. On t'assure qu'elle est bien traitée. Une semaine après, elle s'est échappée, on ne sait comment. Elle ne t'a pas écrit.
+?flag:piege_song & statut:Cassie=mort :: Nephis est venue. Seule, sans armure, parce que c'était toi. Elle en est repartie en laissant onze morts, et une traînée de sang longue de deux lieues. Elle n'a rien fait dire. C'est comme si l'on t'avait effacé{|e} d'une liste.
+?flag:song_double :: Tu avais écrit « à bientôt » avec deux t. Le piège s'est refermé sur une table mise, une bougie allumée, et un mot : « Tu écris toujours aussi mal. » Orel l'a lu devant toi. Il l'a plié. Il a souri. C'était inquiétant, mais tu aurais juré qu'il était soulagé.
+?flag:song_refus :: Orel a ramassé les morceaux, un par un, et il les a mis dans sa poche. « Quelqu'un d'autre l'écrira », a-t-il dit. « Il écrira moins bien. » Depuis, il n'y a plus de vêtements sur ton oreiller.
+?flag:song_messager :: Tu l'as portée toi-même, à cheval, un mouchoir blanc au bout du bras. Valor t'a reçu{|e} avec beaucoup d'égards. On t'a répondu non en quatre pages. Dans la marge de la dernière, quelqu'un avait écrit au crayon : « Je voudrais bien. »
+On vient te chercher au milieu de la nuit. On te bande les yeux. Tu comptes les marches, puis tu cesses, parce qu'elles descendent, et que l'air, lui, monte.
+---
+Quand on te retire le bandeau, il n'y a pas de salle. Il y a un jardin, sans murs, sans ciel, aussi loin que l'on voit. Des racines, partout, grosses comme des corps. Au milieu, un trône qui a poussé là. Et sur le trône, une femme.
+Tu ne pourras pas la décrire, ensuite. Tu te souviendras d'une odeur de terre après l'orage. Tu te souviendras surtout du poids. Elle ne fait rien. Elle est là, et tes genoux trouvent le sol, et ce n'est pas du respect. C'est de la physique.
+Une Suprême. La Souveraine de Song.
+Elle te regarde comme on regarde un fruit, pour savoir s'il est mûr.
+« Tu vas partir », dit-elle. Elle a une voix très douce, et toutes les racines la disent avec elle. « Reviens Saint{|e}, et tu seras à moi. »
+Quelque chose, au fond de toi, a déjà commencé à dire oui.
+* prudent | T'incliner. -> ~guerre*2>a6_machoire ; aff survie+1 loyaute+1 ; flag song_loyal
++ Ton front touche la terre. Elle est tiède. Une racine te frôle la nuque, presque tendrement, et elle y laisse une marque fine, comme un pli d'oreiller. Le matin, elle n'est pas partie.
+* rusé | T'incliner, et garder un « non » bien plié sous la langue. -> ~guerre*2>a6_machoire ; aff ruse+2 ; compte mensonge+1 ; flag song_feinte ; bloque dtag:bluff :: {defaut} : elle lirait le « non » à travers tes joues.
++ « Il y a quelque chose dans ta bouche », dit la Souveraine. Tu ne réponds pas. Elle rit. C'est un son de feuilles. « Garde-le. Ils en ont tous un, au début. Ça fond. »
+* audacieux | « Pourquoi vos caisses étaient-elles chez Valor ? » -> ~guerre*2>a6_machoire ; aff courage+2 curiosite+1 ; compte affront+1 ; flag doute_souverains ; flag souveraine_caisses
++ Le jardin s'arrête de pousser. Tu ne savais pas que tu l'entendais pousser. « Quelle bonne question », dit la Souveraine, au bout d'un temps très long. Elle n'est pas en colère. C'est pire. Elle a l'air de chercher où te ranger.
+* cruel | Lui promettre plus que ton âme : la tête de Valor. -> ~guerre*2>a6_machoire ; aff ambition+3 cruaute+1 ; flag song_loyal ; flag ambition_song
++ « La tête de Valor », répète-t-elle, et pour la première fois, elle a l'air de te voir. « Non. Pas celle-là. J'en ai besoin. » Elle s'arrête, comme si elle en avait trop dit. Les racines te poussent gentiment vers la sortie.
 
-# ---------- Voie de Nephis ----------
+# ---------------------------------------------------------------------
+# 1c. NEPHIS
+# ---------------------------------------------------------------------
 
 === n6_01
 @lieu plaine_dieux
-@journal La troisième voie | Tu suis Nephis entre les deux armées.
-Nephis ne combat pour personne. Avec une poignée d'Éveillés sans Clan, elle frappe les convois des deux camps, détruit les réserves d'éclats d'âme, libère les prisonniers, et disparaît avant qu'on puisse la poursuivre.
-?!statut:Cassie=mort :: Cassie guide le groupe. Elle voit où seront les patrouilles une heure avant qu'elles n'y soient.
-?rel:Sunny>=30 :: Sunny vous accompagne, quand ça lui chante. Il apparaît sorti d'une ombre, livre une information, et repart.
-Ce soir, la cible est un convoi de Valor. Mais le convoi transporte aussi des blessés de Song capturés.
-* compatissant | Attaquer, mais libérer les blessés avant de détruire le convoi. -> n6_02 ; aff compassion+2 courage+1 ; flag blesses_liberes
-* audacieux | Attaquer de front, comme Nephis. -> n6_02 ; aff courage+2 loyaute+1 ; rel Nephis+10 "Vous avez frappé le convoi côte à côte."
-* rusé | Proposer de saboter plutôt que d'attaquer : moins de morts, autant d'effet. -> n6_02 ; aff ruse+2 compassion+1 ; flag sabotage
-* prudent | Proposer de laisser passer ce convoi-là. -> n6_02 ; aff survie+1 compassion+1 ; rel Nephis-5 "Elle n'a pas aimé ta prudence, mais elle t'a écouté{|e}."
+@journal La troisième voie | Tu as retrouvé Nephis entre les deux armées.
+On ne trouve pas Nephis. On marche dans le terrain, de nuit, sans armes visibles, et au bout de deux jours, quelqu'un te tape sur l'épaule.
+Ils vivent dans l'oreille d'un dieu. C'est profond, c'est sec, et l'on y entend tout ce qui se dit à dix lieues. Ils sont trente-deux. Des Éveillés sans Clan, un forgeron, deux déserteurs de Valor, une fille de Song qui ne veut pas dire pourquoi elle est partie. Ils attaquent les convois des deux camps. Ils brûlent les réserves. Ils ouvrent les cages. Puis ils disparaissent, et chaque camp accuse l'autre.
+Nephis est assise au fond, elle recoud une botte. Elle lève les yeux.
+?rel:Nephis>=40 :: Elle ne sourit pas. Elle se pousse un peu, sur le banc, pour te faire de la place. C'est beaucoup.
+?!rel:Nephis>=40 :: « Tu es venu{|e} », dit-elle. Elle a l'air de vérifier la phrase. « Bien. Tu sais recoudre ? »
+?!statut:Cassie=mort :: Cassie est là aussi. Elle tourne vers toi ses yeux blancs, une seconde avant que tu parles. « Tu vas dire que tu as faim », annonce-t-elle. « Il y a de la soupe. »
+?statut:Effie=mort :: Il y a un bol de trop, sur la table. Quelqu'un le pose tous les soirs. Personne ne se dévoue pour manger la part d'Effie.
+?rel:Sunny>=30 :: Dans un coin, une ombre joue aux cartes toute seule. Elle triche.
+---
+Le lendemain, elle te montre le plan. Un convoi de Valor, vingt chariots, passera à l'aube par la gorge du Coude. Dix-huit chariots d'éclats d'âme. Et deux chariots couverts.
+« Des blessés », dit la fille de Song, d'une voix blanche. « Des nôtres. Enfin, des leurs. Des prisonniers. Valor les emmène quelque part, et ils n'en reviennent pas. »
+« Si on attaque, l'escorte les tuera d'abord », dit le forgeron. « C'est la consigne. Je le sais, c'est moi qui les ferrais, leurs chevaux. »
+Tout le monde regarde Nephis. Nephis te regarde. Elle fait ça, depuis quelque temps. Elle pose la question à quelqu'un d'autre, pour entendre la réponse avant de la donner.
+* compatissant | Les prisonniers d'abord. Tant pis pour les éclats. -> n6_01_convoi ; aff compassion+2 courage+1 ; flag blesses_liberes
+* audacieux | Tout droit, elle et toi, devant. Personne n'aura le temps d'obéir à une consigne. -> n6_01_convoi ; aff courage+2 loyaute+1 ; flag convoi_front ; rel Nephis+10 "Vous avez frappé le convoi côte à côte."
+* rusé | Scier le pont du Coude, et attendre qu'ils viennent à vous. -> n6_01_convoi ; aff ruse+2 ; flag sabotage
+* prudent | Laisser passer ce convoi-là. Attaquer le prochain. -> n6_01_convoi ; aff survie+2 ; compte recul+1 ; flag convoi_passe ; rel Nephis-5 "Elle n'a pas aimé ta prudence, mais elle t'a écouté{|e}."
+
+=== n6_01_convoi
+@lieu plaine_dieux
+@combat
+@journal La gorge du Coude | Le convoi n'était pas seul.
+?flag:blesses_liberes :: Vous êtes dans les chariots couverts avant que le premier cheval ait henni. Ils sont soixante, là-dedans, attachés par la cheville. Tu coupes. Tu fais signe de se taire. Un homme te baise la main, et tu n'as pas le temps d'être gêné{|e}.
+?flag:convoi_front :: Vous descendez la pente ensemble. Elle ne court pas, elle brûle. L'escorte voit arriver deux silhouettes, une blanche et l'autre, et la moitié jette ses armes avant que tu aies dit un mot. Pendant dix secondes, tout marche. Tu trouves ça beau, et tu t'en méfieras toujours, ensuite.
+?flag:sabotage :: Le pont lâche sous le septième chariot, comme prévu. Ce qui n'était pas prévu, c'est que les chariots couverts étaient en huitième et en neuvième, attelés ensemble. Tu les entends glisser. Tu entends les gens, dedans. Tu es déjà en train de courir.
+?flag:convoi_passe :: Vous les regardez passer, à plat ventre. Vingt chariots. Dans l'avant-dernier, une main sort de sous la bâche, et cherche l'air. La fille de Song se lève. Elle se lève simplement, elle y va, et vous n'avez plus le choix.
+Et la gorge se met à sonner. Une cloche. Une toute petite cloche, comme celles qu'on accroche au cou des chèvres.
+L'escorte s'arrête. Un sergent de Valor regarde derrière lui et devient gris. « Non », dit-il. « Pas encore. On est à l'heure. »
+---
+Ça vient par le fond de la gorge. C'est grand, maigre, voûté sous un manteau de berger. Au lieu d'une tête, il y a une lanterne. Au bout de son bâton, la cloche. Derrière lui, en file, bien sages, marchent des gens. Des chevaliers, des Éveillés de Song, des Dormeurs. Ils ont les yeux ouverts et la mâchoire pendante, et ils se tiennent par le pan de la veste.
+[[Le Berger des Convois. Démon Corrompu.]]
+C'est donc là qu'allaient les prisonniers. Valor le nourrit. Song aussi, si l'on en croit les vestes.
+La cloche tinte. Le forgeron lâche son marteau. Il fait un pas vers la file. La fille de Song aussi. Nephis a un genou à terre, les deux mains sur les oreilles, et entre ses dents, une flamme.
+Toi, tu entends la cloche. C'est joli. Tu as très envie de poser ce que tu portes.
+?dtag:voix :: Le son n'a pas l'air de t'atteindre comme les autres. {defaut}, pour une fois, a pris toute la place.
+* audacieux | Marcher vers lui, tout droit, et arracher la cloche. -> n6_02 ; aff courage+3 ; compte affront+1 ; compte meurtre+1 ; flag berger_cloche ; test aff:courage>=54 / aff:survie>=66 sinon n6_01_blesse
+* rusé | Te glisser dans la file, l'œil vide, jusqu'à être à portée de la lanterne. -> n6_02 ; aff ruse+3 ; flag berger_file ; test aff:ruse>=36 / aff:curiosite>=42 sinon n6_01_blesse ; bloque dtag:discretion :: {defaut} : tu te ferais remarquer dans une foule de pierres.
+* compatissant | Relever Nephis, et mettre tes mains par-dessus les siennes. -> n6_02 ; aff compassion+2 loyaute+2 ; flag berger_nephis ; test aff:loyaute>=44 / rel:Nephis>=45 / aff:compassion>=57 sinon n6_01_blesse
+* prudent | Couvrir le son de la cloche avec {capa}. -> n6_02 ; aff survie+1 loyaute+1 ; si famille:parole / famille:esprit / famille:garde / famille:element / famille:soin ; flag berger_silence
+* audacieux | Souffler la lanterne avec {capa}, d'où tu es. -> n6_02 ; aff courage+2 ; si famille:force / famille:ombre / famille:mouvement / famille:perception / famille:mort ; compte meurtre+1 ; flag berger_lanterne ; test aff:courage>=42 / aff:ruse>=32 / aff:survie>=56 sinon n6_01_blesse
+
+=== n6_01_blesse
+@lieu plaine_dieux
+@effets blessure tympans Tympan crevé :: Tu t'es crevé un tympan pour ne plus entendre la cloche. De ce côté-là, il n'y a plus qu'un sifflement, et parfois, très loin, un tintement. ; flag berger_suivi
+@journal La cloche | Tu as marché dans la file du Berger.
+?flag:berger_cloche :: Tu marches vers lui. Tu tends la main. Et ta main, très naturellement, se pose sur le pan de la veste du dernier de la file.
+?flag:berger_file :: Tu fais semblant. Tu fais très bien semblant. À un moment, tu ne sais plus exactement lequel, tu ne fais plus semblant.
+?flag:berger_nephis :: Tu mets tes mains sur ses oreilles. Il ne te reste donc rien pour les tiennes. Tu n'y avais pas pensé. Elle te regarde, et tu la vois comprendre, et tu la vois crier, et tu te lèves, et tu t'en vas.
+?flag:berger_lanterne :: La flamme se couche, se tord, et se redresse. La lanterne se tourne vers toi. Elle a l'air touchée que tu aies essayé.
+C'est agréable. Il faut le dire. Tu marches, et rien n'est à toi, ni la faim, ni la guerre, ni ce que tu as fait. La veste que tu tiens est en laine. Le monde a la largeur d'un dos.
+Tu ne sais pas combien de temps ça dure. Il y a un caillou dans ta botte. Un tout petit caillou. Il te fait mal à chaque pas, et tu l'aimes, ce caillou, et tu ne sais pas pourquoi, et puis tu sais.
+---
+Tu ramasses la première chose pointue qui te tombe sous la main, et tu te l'enfonces dans l'oreille.
+Le monde revient en hurlant. Nephis est debout. Elle a fait pareil, avec ses doigts. Du feu blanc lui coule le long du cou. Elle traverse la file comme une porte qu'on enfonce, et elle atteint la lanterne au moment où tu tiens le bâton, et pendant une seconde vous êtes les deux seules personnes au monde à ne rien entendre.
+Le verre éclate. La file s'assoit. Ils pleurent, tous, comme des gens qu'on réveille trop tôt.
+Il manque onze des vôtres. Ils sont dans la file, tout devant. Ceux de devant ne se réveillent pas.
+* compatissant | Leur fermer la bouche, et les yeux. -> n6_02 ; aff compassion+2 ; flag berger_onze
+* audacieux | Attacher la petite cloche à ta ceinture, bourrée de laine. -> n6_02 ; aff courage+1 curiosite+1 ; flag berger_garde_cloche ; souvenir Cloche du Berger :: Une cloche de chèvre, bourrée de laine. Il ne faut pas la faire sonner. Il faut savoir qu'on le pourrait.
 
 === n6_02
 @lieu plaine_dieux
 @journal La vérité de Nephis | Nephis t'a dit ce qu'elle veut vraiment.
-Une nuit, près d'un feu caché au creux d'un crâne de dieu, Nephis parle. Ça ne lui arrive presque jamais.
-« Mon père était un Saint », dit-elle. « Les Souverains l'ont envoyé mourir dans un Cauchemar dont personne ne revient. Ils savaient. Ils l'ont fait parce qu'il devenait trop fort. » Elle regarde le feu. « Cette guerre, ce sont eux qui la veulent. Elle fait mourir les forts, ceux qui pourraient un jour les remplacer. Je veux qu'elle s'arrête. Ensuite, je veux qu'ils paient. »
-?flag:doute_souverains :: Tu repenses à ce que tu as entendu ailleurs. Tout concorde.
-* audacieux | « Alors on les fera payer ensemble. » -> n6_03 ; aff loyaute+2 courage+1 ; rel Nephis+20 allié "Tu as juré de l'aider à affronter les Souverains." ; flag serment_nephis2
-* compatissant | « Arrêtons d'abord la guerre. La vengeance peut attendre. » -> n6_03 ; aff compassion+2 ; rel Nephis+10 ; flag cherche_paix
-* rusé | « Il nous faut des preuves. Sans preuves, personne ne te suivra. » -> n6_03 ; aff curiosite+2 ruse+1 ; flag cherche_preuves ; rel Nephis+10
-* cruel | « Et si c'était toi qui prenais leur place ? » -> n6_03 ; aff ambition+2 ; rel Nephis-10 "Elle n'a pas aimé ta question. Elle y a réfléchi quand même."
+?flag:berger_cloche & !flag:berger_suivi :: Tu gardes les dents serrées depuis. La cloche n'a fait aucun bruit en se brisant. C'est lui qui en a fait. Un bêlement.
+?flag:berger_file & !flag:berger_suivi :: Personne ne s'est vanté du plan. Quand tu es sorti{|e} de la file pour casser la lanterne, tu avais vraiment les yeux vides, a dit le forgeron. Il te parle un peu moins, depuis.
+?flag:berger_nephis & !flag:berger_suivi :: Vous étiez à genoux dans la poussière, tes mains sur les siennes, front contre front, et elle a dit « compte », et vous avez compté ensemble, à voix haute, plus fort que la cloche. À cent douze, elle s'est levée. Elle n'a eu besoin que d'un coup.
+?flag:berger_silence :: Tu as tendu {capa} entre la cloche et le monde. On ne l'entendait plus. Le Berger a secoué son bâton, il l'a regardé, il l'a secoué encore. Il avait l'air perdu. Nephis a pris son temps.
+?flag:berger_lanterne & !flag:berger_suivi :: La lanterne s'est éteinte avec un petit « oh ». Sans elle, il n'y avait sous le manteau que des bâtons, de la laine, et un très vieux registre, avec deux signatures en bas de chaque page.
+?flag:berger_onze :: Vous avez enterré onze personnes. Nephis a creusé seule les trois dernières tombes. Elle ne t'entend plus de l'oreille gauche, tu n'entends plus de la droite. Vous avez trouvé comment vous asseoir.
+?flag:berger_garde_cloche :: La cloche est dans la laine, à ta ceinture. Certaines nuits, elle essaie. Nephis dort de l'autre côté, maintenant, sur sa bonne oreille.
+Une nuit, vous êtes de garde, tous les deux, sur le bord de l'oreille du dieu. Le terrain est noir. Elle a allumé une toute petite flamme, dans sa paume, pas plus grosse qu'une bille. Elle fait ça quand elle réfléchit.
+---
+« Mon père était un Saint », dit Nephis.
+Elle parle comme on descend un escalier dans le noir : une marche, une pause.
+« Il allait devenir Suprême. Tout le monde le disait. On l'a envoyé dans un Cauchemar. Un très beau, une mission pour un héros. Ils savaient que personne n'en revenait. Ils ont fait une fête, la veille. » La flamme vacille. « J'avais sept ans. L'un des deux m'a donné un bonbon. »
+« L'un des deux », répètes-tu.
+« Valor. Ou Song. Je n'arrive pas à me rappeler. C'est idiot, non ? J'ai tout le reste. »
+En bas, dans les deux camps, on souffle les lanternes à la même heure.
+« Ils se détestent », dit-elle. « C'est vrai, ça. Mais ils ont peur de la même chose. Quelqu'un qui monte. Alors, de temps en temps, ils font une guerre, et ils y envoient ceux qui montent. » Elle referme les doigts, et il fait nuit. « Je veux que ça s'arrête. Et après, je veux qu'ils paient. »
+?flag:doute_souverains :: Tu repenses à ce que tu as entendu ailleurs, à des listes, à des regards. Tout se met en place, avec un petit bruit sec.
+* audacieux | « Alors on les fera payer ensemble. » -> n6_03 ; aff loyaute+2 courage+1 ; rel Nephis+20 allié "Tu as juré de l'aider à affronter les Souverains." ; flag serment_nephis2 ; flag doute_souverains
+* compatissant | « Arrête-la d'abord, cette guerre. Le reste attendra. » -> n6_03 ; aff compassion+2 ; rel Nephis+10 ; flag cherche_paix ; flag nephis_paix ; flag doute_souverains
+* rusé | « Il faut des preuves. Le registre. Les signatures. » -> n6_03 ; aff curiosite+2 ruse+1 ; flag cherche_preuves ; flag nephis_preuves ; flag doute_souverains ; rel Nephis+10
+* cruel | « Et si tu prenais leur place ? » -> n6_03 ; aff ambition+2 ; flag nephis_place ; rel Nephis-10 "Elle n'a pas aimé ta question. Elle y a réfléchi quand même."
 
 === n6_03
 @lieu plaine_dieux
-@journal La vision de la guerre | Une vision sur la fin de la guerre.
-?!statut:Cassie=mort :: Cassie te prend la main, un matin, sans prévenir. Ses yeux aveugles fixent quelque chose que personne ne voit. « Je vois la fin de la guerre », dit-elle. « Je vois une ville qui brûle chaque nuit. Tu y es. Et tu en reviens… différent{|e}. »
-?statut:Cassie=mort :: Personne ne voit l'avenir pour toi, cette fois. Mais tu le sens quand même : ton Troisième Cauchemar approche. Quelque chose qui brûle. Quelque chose qui recommence.
-Nephis te regarde. Elle aussi le sent. « Si tu y vas maintenant, tu nous manqueras ici », dit-elle. « Mais si tu en reviens Saint{|e}, tout change. »
-* prudent | Te préparer au Troisième Cauchemar. -> ~guerre*2>t6_01 ; aff survie+1 loyaute+1
-* audacieux | Promettre de revenir à temps pour la dernière bataille. -> ~guerre*2>t6_01 ; aff loyaute+2 ; flag promesse_bataille
+@journal Ce qui brûle | Quelque chose t'attend, et ça brûle.
+?flag:serment_nephis2 :: « Ensemble », a répété Nephis. Elle n'a rien dit d'autre. Le lendemain matin, ta botte trouée était recousue. Elle recoud très mal.
+?flag:nephis_paix :: « Le reste attend depuis onze ans », a dit Nephis. « Il sait attendre. » Depuis, avant chaque attaque, elle envoie quelqu'un proposer à l'escorte de rentrer chez elle. Un convoi sur cinq accepte. Un sur cinq, c'est énorme.
+?flag:nephis_preuves :: Vous y retournez, tous les deux, chercher ce qu'il reste. Quelques pages. Des dates, des poids, des signatures. « Ce n'est pas assez », dit-elle. « C'est un début », réponds-tu. Elle plie les pages dans sa botte.
+?flag:nephis_place :: Elle n'a pas répondu. Deux jours plus tard, au milieu d'un repas, elle a dit : « Je serais pire. » Et comme personne ne comprenait de quoi elle parlait, elle a repris du pain.
+Les semaines passent. Vous n'êtes plus trente-deux. Vous êtes vingt-six, puis quarante, puis vingt-deux. Il en vient, il en meurt. La fille de Song s'appelait Line. Elle l'a dit à la fin, quand on lui a demandé s'il y avait quelqu'un à prévenir.
+Et puis, un matin, l'eau de ta gourde est chaude.
+---
+?!statut:Cassie=mort :: Cassie arrive en marchant très vite, une main sur le mur. Elle s'arrête devant toi. Ses yeux blancs sont grands ouverts.
+?!statut:Cassie=mort :: « Je vois une ville », dit-elle. « Elle brûle. Tous les soirs, elle brûle, et tous les matins, il y a du basilic aux fenêtres. Tu y es. » Elle cherche ta main, elle la trouve. « Il y a une femme qui regarde du mauvais côté. »
+?statut:Cassie=mort :: Il n'y a plus personne pour voir à ta place. Mais tu le sens. Tu dors, et tu sens la fumée. Tu te réveilles, et tu as les doigts chauds. Quelque chose, quelque part, brûle, et recommence, et t'attend.
+« Ton Troisième Cauchemar », dit Nephis. Elle l'a senti aussi. Elle regarde ailleurs. « Si tu y vas maintenant, tu nous manqueras. »
+Tu mets un moment à comprendre que ce n'est pas un reproche militaire.
+« Il y aura une grande bataille, ils se préparent tous les deux », reprend-elle, un peu trop vite. « Si tu en reviens Saint{|e} à temps, tout change. »
+* audacieux | « Je serai là pour la bataille. » -> ~guerre*2>a6_machoire ; aff loyaute+2 courage+1 ; flag promesse_bataille
++ « Ne promets pas », dit-elle. « Tout le monde m'a promis ça. » Puis elle te tend quelque chose, au creux de la main. Un vieux bonbon, dans un papier passé. Elle l'a gardé onze ans. « Rapporte-le-moi », dit-elle.
+* prudent | Lui dire ce qu'il faudra faire si tu ne reviens pas. -> ~guerre*2>a6_machoire ; aff survie+1 loyaute+1 ; flag consignes_nephis
++ Elle écoute tout. Les cartes, les noms, qui prévenir. Elle répète, sans se tromper. À la fin, elle dit : « J'ai tout retenu. Ce sera inutile. » Et elle a cette façon de le dire, comme si elle donnait un ordre au futur.
+* compatissant | Ne rien dire. T'asseoir du bon côté, celui où elle entend. -> ~guerre*2>a6_machoire ; aff compassion+2 ; flag nephis_silence ; rel Nephis+10
++ Vous restez là jusqu'au soir. Le terrain change de couleur. À un moment, elle pose sa tête contre l'os, pas contre ton épaule, à côté. Il reste un espace de la largeur d'une main. Tu n'as jamais vu quelqu'un se rapprocher autant.
 
-# ---------- Voie des citadelles libres ----------
+# ---------------------------------------------------------------------
+# 1d. LA CITADELLE DES SANS-CLAN
+# ---------------------------------------------------------------------
 
 === g6_01
 @lieu citadelle_libre
 @effets decouvre citadelle_libre
-@journal La Citadelle des Sans-Clan | Tu protèges ceux que personne ne protège.
-La Citadelle des Sans-Clan est une tour creusée dans le fémur d'un dieu, au milieu de la plaine, exactement entre les deux armées. Huit cents Dormeurs et Éveillés y vivent, sans Clan, sans protecteur, sans illusion.
-Le chef de la citadelle, un vieil Éveillé nommé Corvin, t'accueille sans enthousiasme. « Les Maîtres viennent ici pour recruter ou pour piller. Toi, tu viens pour quoi ? »
-* compatissant | « Pour vous protéger. Rien d'autre. » -> g6_02 ; aff compassion+2 ; rel Corvin+10 inconnu "Le chef de la Citadelle des Sans-Clan. Il ne croit pas encore en toi."
-* rusé | « Pour vous aider à négocier avec les deux Clans. » -> g6_02 ; aff ruse+1 compassion+1 ; flag negociateur ; rel Corvin+10 inconnu "Le chef de la Citadelle des Sans-Clan."
-* audacieux | « Pour faire de cette citadelle un endroit que personne n'osera toucher. » -> g6_02 ; aff ambition+2 courage+1 ; rel Corvin+5 inconnu "Il se méfie de ton ambition."
-* prudent | « Je ne sais pas encore. » -> g6_02 ; aff survie+1 curiosite+1 ; rel Corvin+15 inconnu "Il a apprécié ta franchise."
+@journal La Citadelle des Sans-Clan | Tu es allé{|e} vivre avec ceux qu'on appelle « le terrain ».
+C'est un fémur. Il est planté droit dans la plaine, haut comme une cathédrale, et on l'a creusé de l'intérieur, étage après étage, à la main. Huit cents personnes y vivent. Du linge sèche aux fenêtres. Sur la porte, en guise d'armoiries, quelqu'un a peint un doigt d'honneur, et quelqu'un d'autre, plus tard, l'a transformé en chandelle.
+Un vieil homme t'ouvre lui-même. Il a une barbe carrée, une jambe de bois et une cuillère à la main. Il regarde ton insigne de Maître comme on regarde une fuite au plafond.
+« Corvin », dit-il. « Les Maîtres viennent ici pour recruter ou pour piller. Toi, c'est pour quoi ? On est à table. »
+---
+On te fait asseoir. C'est une soupe claire, servie dans des casques. Autour de toi, on se tait, puis on recommence à parler. Il y a là des Dormeurs qui n'ont jamais trouvé la sortie, des Éveillés dont aucun Clan n'a voulu, des gens nés ici. Oui, ça arrive. Une gamine de six ans, Pim, te demande si c'est vrai qu'ailleurs, il y a des chats.
+Au mur, il y a une liste, écrite au charbon. Des noms de Clans, avec des dates. Chaque ligne est barrée.
+« Ceux qui nous ont promis leur protection », explique Corvin. « Valor deux fois. Song trois fois. Celui-là, c'était un type tout seul, comme toi. Très gentil. Il est parti avec les réserves de blé. »
+Au loin, une corne sonne, puis une autre lui répond. Personne ne lève la tête. Mais les cuillères, dans les casques, vont un peu plus vite.
+« Alors ? » dit Corvin. Il te tend le charbon. « Tu veux une ligne ? »
+* compatissant | « Pour vous protéger. Rien d'autre. » -> g6_02 ; aff compassion+2 ; flag corvin_ligne ; rel Corvin+10 inconnu "Le chef de la Citadelle des Sans-Clan. Il ne croit pas encore en toi."
+* rusé | « Pour parler à votre place. Les Clans ne vous entendent pas. Moi, si. » -> g6_02 ; aff ruse+1 compassion+1 ; flag negociateur ; rel Corvin+10 inconnu "Le chef de la Citadelle des Sans-Clan. Il te laisse parler. Il écoute surtout ce que tu ne dis pas."
+* audacieux | « Pour que plus personne n'ose toucher à cette porte. » -> g6_02 ; aff ambition+2 courage+1 ; flag corvin_porte ; rel Corvin+5 inconnu "Il se méfie de ton ambition."
+* prudent | « Je ne sais pas encore. » Et reprendre de la soupe. -> g6_02 ; aff survie+1 curiosite+1 ; flag corvin_soupe ; rel Corvin+15 inconnu "Il a apprécié ta franchise."
 
 === g6_02
 @lieu citadelle_libre
-@journal Le siège | Les deux Clans veulent la Citadelle.
-Une semaine plus tard, les deux Clans exigent la Citadelle en même temps. Valor veut en faire un avant-poste. Song veut ses habitants comme main-d'œuvre. Les deux donnent trois jours.
-Corvin réunit les habitants. Ils regardent tous vers toi. Tu es le seul Maître de la tour.
-* audacieux | Défendre la Citadelle contre les deux Clans à la fois. -> g6_03 ; aff courage+3 loyaute+1 ; flag defend_citadelle
-* rusé | Monter les deux Clans l'un contre l'autre pour qu'ils se battent devant les murs. -> g6_03 ; aff ruse+3 ; flag clans_monte
-* compatissant | Évacuer tout le monde de nuit vers les ruines du nord. -> g6_03 ; aff compassion+2 survie+1 ; flag citadelle_evacuee
-* prudent | Négocier : la Citadelle neutre, en échange de soins pour les blessés des deux camps. -> g6_03 ; aff compassion+1 curiosite+1 loyaute+1 ; flag citadelle_hopital ; flag cherche_paix
+@journal Trois jours | Les deux Clans exigent la Citadelle en même temps.
+?flag:corvin_ligne :: Tu as pris le charbon, et tu as écrit ton nom, tout en bas. Corvin l'a regardé longtemps. « Belle écriture », a-t-il dit. « Le voleur de blé aussi. »
+?flag:negociateur :: « Ah, une langue », a dit Corvin. « On n'avait pas encore eu ça. » Il a remis le charbon dans sa poche. « On t'écrira quand tu auras dit quelque chose. »
+?flag:corvin_porte :: « Et toi, tu toucheras à la porte ? » a demandé Corvin. Tu as ri. Pas lui. Il a noté ton nom, mais en tout petit.
+?flag:corvin_soupe :: Il t'a resservi{|e}. « Voilà », a dit Corvin à la tablée. « En vingt ans, c'est {le premier|la première|la première personne} qui ne nous sauve pas avant le dessert. »
+Tu restes. Tu apprends les étages. Tu portes de l'eau. Pim te suit partout, et elle a décidé que tu étais un chat. Pendant deux semaines, tu oublies presque à quoi sert un{|e} Maître{|sse}.
+Puis les lettres arrivent, le même matin.
+---
+Celle de Valor est sur du papier épais. Le Clan « réquisitionne la structure en vue d'un avant-poste ». Les habitants ont trois jours pour « se relocaliser ». Celle de Song est en soie, parfumée. Le Clan « invite les résidents à rejoindre ses ateliers ». Trois jours aussi. Il y a un petit cadeau : une cage à oiseaux, vide.
+« Relocaliser où ? » demande une femme.
+Corvin a réuni tout le monde dans la moelle, la grande salle du bas. Huit cents personnes debout, et pas un bruit. Il a lu les deux lettres d'une voix égale. Puis il les a posées. Et ils se sont tous tournés vers toi. Pas avec espoir. C'est ça qui te fait mal. Avec politesse.
+« Moi, j'ai une jambe et huit cents bouches », dit Corvin. « Je peux dire comment on tient jusqu'à l'hiver. Je ne sais pas dire comment on tient trois jours. »
+Pim tire sur ta manche. « Est-ce que les chats, ça se bat ? » demande-t-elle.
+* audacieux | Tenir. Contre les deux. -> g6_02_siege ; aff courage+3 loyaute+1 ; compte affront+1 ; compte commande+1 ; flag defend_citadelle
+* rusé | Dire oui à Valor. Et dire oui à Song. Pour la même heure. -> g6_02_siege ; aff ruse+3 ; compte mensonge+1 ; flag clans_monte ; bloque dtag:mensonge :: {defaut} : tu écrirais la vérité dans la marge.
+* compatissant | Partir tous, cette nuit, vers les ruines du nord. -> g6_02_siege ; aff compassion+2 survie+1 ; compte recul+1 ; flag citadelle_evacuee
+* prudent | Proposer autre chose : un hôpital. Leurs blessés contre nos murs. -> g6_02_siege ; aff compassion+1 curiosite+1 loyaute+1 ; flag citadelle_hopital ; flag cherche_paix
+
+=== g6_02_siege
+@lieu citadelle_libre
+@combat
+@journal Les Lames Grises | Les Clans ont envoyé des gens qui n'existent pas.
+?flag:defend_citadelle :: Pendant deux jours, tu tiens la porte. Ils viennent par paquets, chacun son tour, avec leurs belles couleurs, et ils repartent. Huit cents personnes font la chaîne pour te passer des pierres, des chaises, de l'huile, une baignoire. Au deuxième soir, les cornes se taisent. On rit, dans les étages. On chante. Corvin ne chante pas.
+?flag:clans_monte :: Ils arrivent à la même heure, chacun pour prendre possession, chacun avec ton oui dans la poche. Ils se découvrent au pied du mur. Ça dure toute la nuit. Du haut de la tour, on n'entend que des bruits de casseroles. Au matin, il y a six cents corps devant la porte, et Pim demande s'il faudra les relocaliser.
+?flag:citadelle_evacuee :: Huit cents personnes marchent dans le noir en se tenant par la ceinture. Pas une ne parle. On a enveloppé les roues dans des couvertures, et la bouche des bébés dans une main. Au matin, vous voyez les ruines du nord. Et devant les ruines, une ligne d'hommes assis, qui attendent.
+?flag:citadelle_hopital :: Ils ont dit oui, tous les deux, de mauvaise grâce. On a poussé les lits. En trois jours, il y a quatre cents blessés dans le fémur, des deux couleurs, et ils se disputent la place près du poêle. C'est insupportable. C'est la plus belle chose que tu aies faite. Le quatrième soir, quelqu'un éteint les lampes de la porte.
+Ils sont cinquante. Ils n'ont pas d'armoiries. Des manteaux gris, des bottes graissées, des lames noircies à la suie. Ils ne sont à personne. C'est tout l'intérêt : ce qu'ils font n'aura été fait par personne.
+---
+Leur capitaine est une femme aux cheveux ras, avec une oreille en moins. Elle a l'air fatiguée. Elle lit une feuille, puis elle la met dans sa bouche, elle la mâche, et elle l'avale.
+[[Hanne Voss. Maîtresse. Humaine.]]
+« Tout le monde », dit-elle à ses hommes. « Jusqu'aux enfants. On prend notre temps, on fait ça bien. » Puis elle te voit. « Ah. On m'avait dit qu'il y avait un{|e} Maître{|sse}. » Elle soupire. « Vous pouvez partir. Ça m'arrangerait. Je ne suis pas payée pour vous. »
+« Payée par qui ? » demandes-tu.
+« Moitié-moitié », dit Hanne Voss.
+Derrière toi, Corvin a dévissé sa jambe de bois, et il la tient à deux mains. Derrière lui, il y a Pim. Derrière Pim, il y a tout le monde.
+?dtag:fuite :: « Vous pouvez partir. » {defaut} a entendu. Tes talons aussi.
+* audacieux | La prendre, elle, avant que la première lampe tombe. -> g6_03 ; aff courage+3 ; compte affront+1 ; flag voss_duel ; test aff:courage>=54 / aff:survie>=66 sinon g6_02_blesse
+* rusé | Lui offrir le double. Que tu n'as pas. -> g6_03 ; aff ruse+3 ; compte mensonge+1 ; flag voss_double ; test aff:ruse>=37 / flag:negociateur & aff:ruse>=31 sinon g6_02_blesse ; bloque dtag:bluff :: {defaut} : elle rirait avant la fin de ta phrase.
+* prudent | Fermer le passage avec {capa}, et ne plus bouger jusqu'à l'aube. -> g6_03 ; aff loyaute+2 survie+1 ; si famille:garde / famille:element / famille:force / famille:soin / famille:mort ; flag voss_rempart ; test aff:loyaute>=38 / aff:survie>=56 / aff:courage>=44 sinon g6_02_blesse
+* rusé | Éteindre toutes les lumières avec {capa}, et chasser dans le noir. -> g6_03 ; aff ruse+1 cruaute+1 ; si famille:ombre / famille:mouvement / famille:perception / famille:esprit ; compte meurtre+1 ; flag voss_noir
+* compatissant | Demander aux huit cents d'avancer. Tous. Ensemble. Avec des casseroles. -> g6_03 ; aff compassion+1 loyaute+2 ; compte commande+1 ; flag voss_foule ; test aff:loyaute>=44 / aff:compassion>=57 / famille:parole sinon g6_02_blesse ; bloque dtag:commander :: {defaut} : ta voix déraille, et personne ne bouge.
+
+=== g6_02_blesse
+@lieu citadelle_libre
+@effets blessure dos_voss Lame dans le dos :: Hanne Voss t'a planté un couteau entre l'omoplate et la colonne. On n'a pas osé retirer la pointe. Tu la sens quand tu te penches. ; flag voss_pertes
+@journal Quarante et un | Quarante et une personnes sont mortes avant l'aube.
+?flag:voss_duel :: Elle est meilleure que toi. C'est une chose simple, et tu ne l'avais pas envisagée.
+?flag:voss_double :: Elle réfléchit vraiment. « Montrez », dit-elle. Et tu n'as rien à montrer, et elle le voit, et elle a l'air déçue pour vous deux.
+?flag:voss_rempart :: Ton Aspect tient le passage. Il ne tient pas les fenêtres. Tu n'avais pas pensé aux fenêtres.
+?flag:voss_foule :: Ils avancent. Ils ont des casseroles, des tabourets, une rame. Ils avancent, et le premier rang tombe, et c'est toi qui leur as dit d'avancer.
+Le reste est en morceaux. Une lampe par terre. Un homme qui se bat avec un tabouret. Une lame grise assise contre le mur, dix-huit ans, qui tient son ventre et qui demande pardon à quelqu'un qui n'est pas là. Un froid soudain, entre tes épaules, et la voix de Hanne Voss, tout contre ton oreille : « Je vous avais proposé de partir. »
+Tu te retournes. Tu ne sais pas comment. Tu l'attrapes par sa seule oreille, et vous tombez ensemble dans l'escalier, sur trois étages.
+---
+En bas, elle est dessous. Elle te regarde. Elle a l'air presque soulagée.
+« Moitié-moitié », répète-t-elle. « Gardez le reçu. »
+Sans elle, les autres ne savent plus ce qu'ils font là. Ils s'en vont avant l'aube. Certains aident à relever une armoire, en partant.
+Quarante et un. On les aligne dans la moelle. Corvin les nomme. Il ne se trompe pas. Au trente-troisième, il s'arrête, il se mouche, il reprend. Pim n'y est pas. Elle est sous une table, elle a de la suie partout, elle a mordu quelqu'un. Elle te tend ses deux poings, pour montrer. « Les chats, ça se bat », dit-elle.
+* compatissant | Écrire les quarante et un noms sur le mur, sous le tien. -> g6_03 ; aff compassion+2 loyaute+1 ; flag voss_noms
+* cruel | Poursuivre les Lames Grises jusqu'au dernier. -> g6_03 ; aff cruaute+2 courage+1 ; compte meurtre+1 ; flag voss_chasse
 
 === g6_03
 @lieu citadelle_libre
-@journal Le prix de la neutralité | La Citadelle a survécu, à sa manière.
-?flag:defend_citadelle :: Tu tiens les murs pendant deux jours contre les avant-gardes des deux Clans. Le troisième jour, ils renoncent tous les deux : une tour qui coûte autant de Maîtres ne vaut pas la peine.
-?flag:clans_monte :: Les deux avant-gardes se rencontrent au pied des murs, chacune persuadée que l'autre est venue lui voler la tour. Ils se battent toute la nuit. Au matin, ils se retirent tous les deux, épuisés. Personne n'a touché la Citadelle.
-?flag:citadelle_evacuee :: Les huit cents habitants marchent toute la nuit vers le nord. Quand les Clans entrent dans la tour, ils la trouvent vide. Elle ne vaut plus rien pour personne.
-?flag:citadelle_hopital :: Les deux Clans acceptent, de mauvaise grâce. En une semaine, la Citadelle devient le seul endroit de la plaine où un chevalier de Valor et un Éveillé de Song peuvent dormir côte à côte, sur des brancards voisins.
-Corvin te serre la main longuement. « Tu n'es pas comme les autres Maîtres. » Ce n'est pas un compliment. Pas tout à fait. Une inquiétude, plutôt.
-* prudent | Te préparer au Troisième Cauchemar, qui approche. -> ~guerre*2>t6_01 ; rel Corvin+20 allié "Le chef de la Citadelle des Sans-Clan. Il te fait confiance."
+@journal Une ligne qui n'est pas barrée | La Citadelle est toujours debout. À peu près.
+?flag:voss_duel & !flag:voss_pertes :: Vous avez dansé dans l'entrée, elle et toi, pendant que les autres n'osaient pas passer. À la fin, elle était assise, la main sur le flanc, et elle cherchait son souffle avec curiosité. « Bon », a-t-elle dit. « Rentrez, les garçons. Il n'y a plus de contrat. »
+?flag:voss_double & !flag:voss_pertes :: « Le double », a dit Hanne Voss. « Payable quand ? » « À la fin de la guerre. » Elle t'a regardé{|e}, longtemps, et elle a ri, d'un rire rouillé. « C'est la première fois qu'on me donne une raison de vouloir qu'elle finisse. » Tu lui dois une somme absurde. Elle a fait signer Pim comme témoin.
+?flag:voss_rempart & !flag:voss_pertes :: Tu as tenu jusqu'à l'aube, les bras écartés, {capa} tendu en travers de la porte comme un drap. Ils ont essayé tout ce qu'ils avaient. Vers cinq heures, ils se sont assis, de l'autre côté. Vers six heures, ils sont partis. On a dû te plier les bras de force.
+?flag:voss_noir :: Il a fait noir. On a entendu, dans la tour, quelqu'un respirer, puis quelqu'un d'autre ne plus respirer. Quarante fois, à peu près. Quand on a rallumé, tu étais assis{|e} sur la dernière marche. Pim ne t'a plus jamais appelé{|e} « chat ».
+?flag:voss_foule & !flag:voss_pertes :: Huit cents personnes ont fait un pas en avant. Il y avait des louches, des balais, une baignoire. Il n'y a pas eu de bataille. Cinquante professionnels ont regardé huit cents amateurs, et ils ont fait le calcul. Hanne Voss a craché un morceau de papier. « C'était mal payé, de toute façon. »
+?flag:voss_noms :: Il a fallu descendre toute la liste des Clans pour avoir la place. Corvin l'a grattée lui-même. Il a laissé une seule ligne, la tienne, tout en haut, au-dessus des quarante et un. Tu lui as demandé de l'effacer. Il n'a pas voulu.
+?flag:voss_chasse :: Tu en as retrouvé trente-huit. Les derniers ne se défendaient plus. Tu es rentré{|e} au bout de cinq jours, et Corvin t'a donné un bol, et il n'a pas demandé, et il s'est assis un peu plus loin que d'habitude.
+?flag:citadelle_evacuee :: Au nord, dans les ruines, on creuse déjà un nouvel étage. Quelqu'un a repeint la chandelle. Les Clans, eux, ont trouvé le fémur vide, et ils se sont battus trois jours pour une tour où il ne restait qu'une cage à oiseaux.
+?flag:citadelle_hopital :: Les blessés sont restés. Un chevalier et une Éveillée de Song partagent la place près du poêle, à tour de rôle, avec un sablier. Il triche. Elle le sait.
+La nuit, tu montes sur le toit. La plaine clignote, à l'est, à l'ouest. Corvin te rejoint. Avec sa jambe, il met un quart d'heure.
+---
+« J'ai soixante et onze ans », dit-il. « J'ai vu passer quatre guerres, ici. Toujours les mêmes deux. Tu sais ce que j'ai remarqué ? Ils ne prennent jamais rien. Ils avancent de six lieues, ils reculent de six lieues. Et à la fin, quand on compte, il manque les meilleurs. » Il bourre sa pipe. « Pas les pires. Les meilleurs. Des deux côtés. Tu trouves pas ça bizarre ? »
+Il te regarde de côté.
+« Toi, t'es plutôt dans les meilleurs », dit-il. « C'est pas un compliment. »
+Depuis deux jours, tes mains sentent la fumée. Tu les laves, et ça revient. Corvin renifle. Il a vu ça chez d'autres. « T'as un Cauchemar qui monte », dit-il. « Le troisième. On te gardera ta place à table. »
+* prudent | Lui expliquer comment tenir sans toi. -> ~guerre*2>a6_machoire ; aff survie+1 loyaute+1 ; flag doute_souverains ; rel Corvin+20 allié "Le chef de la Citadelle des Sans-Clan. Il te fait confiance."
++ Il écoute, il hoche la tête. À la fin, il te récite ce que tu as oublié : l'eau, les fenêtres, le bébé du quatrième. « On tenait avant toi », dit-il gentiment. « On fera semblant de moins bien y arriver. »
+* rusé | Lui demander les noms des « meilleurs ». Tous ceux dont il se souvient. -> ~guerre*2>a6_machoire ; aff curiosite+2 ruse+1 ; flag doute_souverains ; flag cherche_preuves ; rel Corvin+20 allié "Le chef de la Citadelle des Sans-Clan. Sa mémoire vaut toutes les archives."
++ Il en a soixante-deux. Quatre guerres. Il ferme les yeux pour mieux voir, et il les dit, avec la couleur de leur manteau. Tu écris jusqu'au matin. C'est la première fois que quelqu'un pense à lui demander.
+* compatissant | Descendre border Pim, et lui dire que les chats reviennent toujours. -> ~guerre*2>a6_machoire ; aff compassion+2 ; flag doute_souverains ; flag pim_promesse ; rel Corvin+20 allié "Le chef de la Citadelle des Sans-Clan. Il t'a entendu{|e} promettre quelque chose à Pim."
++ « Même s'ils meurent ? » demande Pim, à moitié endormie. « Ils ont neuf vies », dis-tu. Elle ouvre un œil. « Tu en es à combien ? » Tu comptes. Tu t'aperçois que c'est une vraie question.
 
-# ---------- Voie de la bannière propre ----------
+# ---------------------------------------------------------------------
+# 1e. SA PROPRE BANNIÈRE
+# ---------------------------------------------------------------------
 
 === o6_01
 @lieu plaine_dieux
-@journal Ta propre bannière | Tu as levé ta propre bannière.
-Tu plantes ta propre bannière au sommet d'un os de dieu, entre les deux armées. Un tissu sans armoiries. Pour l'instant.
-?flag:commande_legion :: Les souvenirs de la Neuvième Légion te reviennent. Tu sais ce que c'est, de faire marcher des hommes derrière un bout de tissu.
-?flag:celebre :: Ton nom est connu dans le monde éveillé. Des Éveillés sans Clan viennent à toi parce qu'ils l'ont vu sur les écrans.
-En une semaine, deux cents Éveillés se rallient à toi : des déserteurs, des mercenaires, des orphelins de Clan, des Maîtres déçus. Pas une armée. Une bande. Mais une bande qui t'appartient.
-* audacieux | Les mener piller les arrières des deux Clans. -> o6_02 ; aff ambition+2 courage+1 ; flag bande_pillarde
-* rusé | Proposer leurs services au plus offrant. -> o6_02 ; aff ruse+2 ambition+1 ; flag bande_mercenaire
-* compatissant | En faire les protecteurs des Dormeurs pris entre les feux. -> o6_02 ; aff compassion+2 loyaute+1 ; flag bande_protectrice
-* cruel | Les tenir par la peur. Une bande obéit mieux quand elle tremble. -> o6_02 ; aff cruaute+2 ambition+2 ; flag bande_peur
+@journal Ta propre bannière | Tu as planté un bout de tissu dans l'os d'un dieu.
+C'est un drap. Tu n'avais que ça. Tu l'as noué à une hampe de lance, et tu l'as planté au sommet d'une clavicule, bien au milieu, là où les deux armées le verront en se levant. Il n'y a rien dessus. Tu as cherché un symbole, toute la soirée, et tous ceux qui te venaient appartenaient déjà à quelqu'un.
+Le premier jour, il ne vient personne. Le deuxième, il vient une chèvre.
+?flag:commande_legion :: Tu connais ça. Tu as déjà fait marcher des hommes derrière un bout de tissu, dans une autre vie, sous la neige. Tu sais que ça commence toujours par un seul.
+?flag:celebre :: Le troisième jour, une fille s'arrête au pied de l'os, la main en visière. « C'est vous, {celui|celle|la personne} des écrans ? » crie-t-elle. Elle a apporté son épée, et trois cousins.
+Au bout d'une semaine, ils sont deux cents.
+---
+Tu passes entre les feux, le soir. Il y a des déserteurs qui ont encore la trace de l'insigne décousu. Des mercenaires, qui te regardent les mains pour savoir si tu paies. Des orphelins de Clans dont personne ne se rappelle le nom. Un Maître déçu, Gerold, une grande barbe et une grande gueule, qui a déjà servi quatre seigneurs et qui les a tous enterrés. Un cuisinier. Une chèvre.
+Ce n'est pas une armée. C'est ce qui reste quand on a secoué toutes les autres.
+« Alors ? » dit Gerold en te tendant une gourde. Il parle fort, pour que tout le monde entende. « On est là. C'est bien joli, un drap. Mais on fait quoi, demain ? On est quoi ? »
+Deux cents têtes se tournent. Tu sens la chose se faire, comme une colle qui prend. Ce que tu vas dire maintenant, ils vont le devenir.
+* audacieux | « Des pillards. Ils sont riches, nous non. » -> o6_02 ; aff ambition+2 courage+1 ; compte commande+1 ; flag bande_pillarde
+* rusé | « Un prix. Et il va monter. » -> o6_02 ; aff ruse+2 ambition+1 ; compte commande+1 ; flag bande_mercenaire
+* compatissant | « Un mur. Entre eux et ceux qui n'ont rien demandé. » -> o6_02 ; aff compassion+2 loyaute+1 ; compte commande+1 ; flag bande_protectrice
+* cruel | Casser le bras de Gerold, sans lâcher la gourde. « À moi. » -> o6_02 ; aff cruaute+2 ambition+2 ; compte cruaute+1 ; compte commande+1 ; flag bande_peur ; bloque dtag:humains :: {defaut} : il a souri en te tendant la gourde. Tu bois, voilà tout.
 
 === o6_02
 @lieu citadelle_libre
+@combat
 @effets decouvre citadelle_libre
-@journal La citadelle conquise | Tu t'es emparé{|e} d'une citadelle.
-Une citadelle abandonnée se dresse au nord de la plaine, creusée dans la cage thoracique d'un dieu. Ses défenseurs sont morts ou partis. Tu la prends en une nuit.
-?flag:bande_protectrice :: Les Dormeurs de la plaine viennent s'y réfugier par centaines. Tu ne les refuses pas.
-?flag:bande_peur :: Tes hommes la tiennent bien. Ils dorment mal.
-?flag:bande_mercenaire :: Les envoyés des deux Clans arrivent dès le lendemain, avec des coffres d'éclats d'âme.
-?flag:bande_pillarde :: Tes hommes y entassent le butin de leurs raids. La citadelle sent l'or et la fumée.
-Pour la première fois de ta vie, tu possèdes un territoire dans le Royaume des Rêves. C'est petit. C'est fragile. C'est à toi.
-* audacieux | Lui donner un nom. -> o6_03 ; aff ambition+2 ; flag citadelle_nommee
-* prudent | Fortifier ses murs avant tout. -> o6_03 ; aff survie+2
-* compatissant | Y installer un hôpital pour les blessés des deux camps. -> o6_03 ; aff compassion+2 ; flag cherche_paix
+@journal La cage | Une citadelle vide attendait quelqu'un.
+?flag:bande_pillarde :: Vous avez pillé neuf convois en douze jours. On ne vous attrape pas, on vous maudit. Le cuisinier fait des miracles. Mais il faut un toit, pour tout ce butin, et l'hiver arrive.
+?flag:bande_mercenaire :: Valor a payé le lundi. Song, le mercredi. Le jeudi, chacun a su pour l'autre, et chacun a doublé. Vous êtes riches, et vous dormez dans des trous. Il vous faut une adresse, dit Gerold. Un prix, ça se négocie mieux derrière un mur.
+?flag:bande_protectrice :: Vous avez escorté des villages entiers. On vous donne des œufs. On vous donne des enfants à porter. Vous avez perdu quarante hommes, et il en est venu soixante. Il vous faut un endroit où mettre tous ces gens.
+?flag:bande_peur :: Gerold porte son bras en écharpe. Il ne parle plus fort. Personne ne parle fort. Ça marche très droit, une troupe qui a peur. La nuit, on compte les couvertures, et chaque nuit il y en a une ou deux de vides. Il faut des murs, pour les garder dedans.
+Elle est là, au nord. C'est une cage thoracique, vaste comme une ville, et entre les côtes on a maçonné des remparts. La Cage. Song l'a tenue, puis Valor, puis Song. Depuis deux mois, plus personne n'en sort. Plus personne n'y entre. La porte est ouverte.
+« J'aime pas », dit Gerold.
+---
+À l'intérieur, la table est mise. Trois cents couverts, les chaises repoussées, les verres à moitié pleins. Les armures sont là. Debout, en rang, le long des murs. Elles sont vides. Au fond, là où devait battre le cœur du dieu, quelque chose bat.
+Ça n'est pas gros. C'est rouge, c'est humide, c'est accroché à la colonne par des centaines de fils. Et les fils passent sous les portes, sous la table, dans les manches des armures.
+[[Le Cœur Locataire. Démon Corrompu.]]
+Toutes les armures tournent la tête en même temps, avec un petit grincement poli. Derrière vous, la porte se referme.
+Le cuisinier regarde ses pieds. Il a un fil rouge autour de la cheville. « Oh, c'est chaud », dit-il, étonné. Il fait un pas, puis un autre, vers une armure vide, et il commence à y entrer.
+?dtag:seul :: Deux cents personnes crient ton nom en même temps, et {defaut} te souffle qu'il n'y a personne.
+* audacieux | Courir au cœur, sans regarder ni à droite ni à gauche. -> o6_02_prise ; aff courage+3 ; compte affront+1 ; compte meurtre+1 ; flag cage_coeur ; test aff:courage>=54 / aff:survie>=66 sinon o6_02_blesse
+* rusé | Couper les fils, pas les hommes. Et trouver celui qui commande tous les autres. -> o6_02_prise ; aff ruse+3 ; flag cage_fils ; test aff:ruse>=36 / aff:curiosite>=42 sinon o6_02_blesse
+* cruel | Mettre le feu à la salle, avec ceux qui sont déjà pris dedans. -> o6_02_prise ; aff cruaute+3 survie+1 ; compte cruaute+1 ; flag cage_feu ; div Tu as brûlé trente des tiens dans la salle de la Cage. ; bloque dtag:humains :: {defaut} : le cuisinier te regarde. Il a encore son tablier.
+* prudent | Déchaîner {capa} sur ce qui bat. -> o6_02_prise ; aff survie+1 courage+1 ; si famille:force / famille:element / famille:mort / famille:mouvement / famille:ombre ; compte meurtre+1 ; flag cage_capa ; test aff:courage>=42 / aff:survie>=56 / aff:ruse>=32 sinon o6_02_blesse
+* compatissant | Tenir les tiens avec {capa}, tous les deux cents, et battre plus fort que lui. -> o6_02_prise ; aff loyaute+2 compassion+1 ; si famille:parole / famille:garde / famille:soin / famille:esprit / famille:perception ; compte commande+1 ; flag cage_tenir
+
+=== o6_02_blesse
+@lieu citadelle_libre
+@effets blessure fil_rouge Fil sous la peau :: Un fil rouge du Cœur Locataire est resté dans ton bras. Il est mort. Parfois, tes doigts se ferment sans que tu l'aies décidé.
+@journal Locataire | Quelque chose a porté ton corps pendant une minute.
+?flag:cage_coeur :: Tu n'as regardé ni à droite, ni à gauche. Tu aurais dû regarder par terre.
+?flag:cage_fils :: Tu avais trouvé le bon fil. Il était enroulé autour de ton poignet depuis un moment.
+?flag:cage_capa :: Le cœur se serre, et ton Aspect passe à côté, dans une armure, qui s'ouvre comme une boîte de conserve. Dedans, il y a quelqu'un. Il est mort depuis deux mois, et il a l'air reconnaissant.
+C'est chaud. Le cuisinier avait raison. Ça monte dans la manche, ça se glisse sous la peau, et tes doigts se ferment. Tu ne leur avais rien demandé. Ton bras se lève. C'est ton bras, c'est ton épée, et devant l'épée, il y a une fille avec ses trois cousins.
+Tu regardes ton bras faire. Tu cries. Tu cries avec tout ce que tu as, et ta bouche, elle, sourit poliment.
+---
+Gerold se jette entre vous. Il prend le coup, dans la barbe, dans la poitrine. Il te serre contre lui, comme un ours, et il coupe le fil avec ses dents.
+« Cinq », te dit-il à l'oreille. « Ça m'en fait cinq. Je les enterre toujours, d'habitude. » Et ses genoux plient.
+Tu ne te souviens pas d'avoir marché jusqu'au cœur. Tu te souviens de tes mains dedans.
+Quand il s'arrête, toutes les armures tombent en même temps. C'est un bruit énorme, un bruit de cuisine qui s'écroule. Puis plus rien. Tes doigts se ferment, s'ouvrent. Tu les surveilles.
+* compatissant | Enterrer Gerold sous le drap. En trouver un autre. -> o6_02_prise ; aff compassion+2 loyaute+1 ; flag cage_gerold
+* cruel | Dire aux autres que c'est ce qui arrive quand on désobéit. -> o6_02_prise ; aff cruaute+2 ambition+1 ; compte mensonge+1 ; flag cage_mensonge
+
+=== o6_02_prise
+@lieu citadelle_libre
+@journal La citadelle conquise | Tu possèdes un endroit. C'est la première fois.
+?flag:cage_coeur & !flag:cage_gerold & !flag:cage_mensonge :: Il ne battait pas très fort, de près. Tu l'as pris à deux mains, tu as tiré, et tous les fils sont venus avec, sur des dizaines de mètres, en faisant un bruit de couture qu'on arrache.
+?flag:cage_fils & !flag:cage_gerold & !flag:cage_mensonge :: Il y en avait un plus vieux que les autres, presque noir. Tu l'as pincé entre deux doigts. Les armures se sont figées, toutes, une jambe en l'air. Tu l'as coupé. Le cuisinier est ressorti de son plastron en se frottant les bras. « Il me va grand », a-t-il dit.
+?flag:cage_feu :: Trente. Vous les avez comptés le lendemain, quand ça a cessé de fumer. Le cuisinier en était. On mange mal, depuis. On ne te l'a pas fait remarquer. On ne te fait plus rien remarquer.
+?flag:cage_capa & !flag:cage_gerold & !flag:cage_mensonge :: {capa}, et ça s'est arrêté au milieu d'un battement. Le silence d'après a duré longtemps. Tout le monde écoutait sa propre poitrine.
+?flag:cage_tenir :: Tu as pris tout le monde. Tu ne savais pas que tu pouvais. Deux cents cœurs, et le tien au milieu, qui donnait le rythme, et l'autre, là-bas, qui s'essoufflait. À la fin, il a essayé de battre comme vous. Il n'a pas tenu trois mesures.
+?flag:cage_gerold :: Il était trop grand pour le drap. Ses pieds dépassaient. Ils sont tous passés, un par un, et chacun a dit une bêtise qu'il avait dite, et ça a pris la nuit. Le lendemain, quelqu'un avait cousu une barbe, au milieu d'un drap neuf. C'est votre bannière.
+?flag:cage_mensonge :: Ils t'ont cru{|e}. Ou bien ils ont fait semblant. La fille aux trois cousins t'a regardé{|e} longtemps, et le lendemain, elle était partie, avec la chèvre.
+Il a fallu quatre jours pour tout sortir, tout laver, tout brûler. Puis, un matin, tu te retrouves sur le rempart, une tasse à la main. En bas, on tape sur des planches. Quelqu'un jure, quelqu'un siffle. Il y a de la fumée à une cheminée.
+---
+Tu as grandi dans des endroits où l'on te demandait ce que tu faisais là. Tu as dormi sous des porches, dans des dortoirs, dans la boue. Et ce matin, tu regardes un mur, un puits, un tas de fumier, et une pensée te traverse, si simple que tu en as le vertige.
+C'est à toi.
+Tout de suite derrière, comme une ombre derrière un pied, il y en a une autre. Il va falloir le garder.
+Un sergent monte les marches. Il s'arrête à trois pas. C'est la distance, maintenant. « Il y a du monde, à la porte », dit-il. « Des Dormeurs. Des deux camps. Il y en a trois cents, avec des charrettes. On a de quoi nourrir la moitié. On fait quoi ? »
+* compatissant | Ouvrir. Tout le monde mangera la moitié. -> o6_03 ; aff compassion+2 ; flag cherche_paix ; flag cage_ouverte
+* prudent | Prendre ceux qui savent bâtir, forger, soigner. Renvoyer les autres. -> o6_03 ; aff survie+2 ruse+1 ; flag cage_tri
+* audacieux | Les faire tous entrer, et leur dire que maintenant, ils ont un seigneur. -> o6_03 ; aff ambition+2 loyaute+1 ; compte commande+1 ; flag cage_seigneur ; flag citadelle_nommee
 
 === o6_03
 @lieu citadelle_libre
-@journal L'émissaire | Les Clans courtisent ta bannière.
-Un émissaire arrive à tes portes. Ni de Valor, ni de Song. Il porte une armure noire sans emblème et un masque d'argent. Il parle au nom de « ceux qui veulent que la guerre continue ».
-« Les Souverains ont besoin que la guerre dure », dit-il. « Elle élimine ceux qui pourraient les remplacer. Vous êtes de ceux-là. Mais vous pourriez être de notre côté. Nous avons de l'avenir pour les ambitieux. »
-* cruel | L'écouter jusqu'au bout. -> ~guerre*2>t6_01 ; aff ambition+2 ; flag emissaire_ecoute ; flag doute_souverains
-* audacieux | Le jeter dehors. -> ~guerre*2>t6_01 ; aff courage+2 ; flag doute_souverains
-* rusé | Le capturer et le faire parler. -> ~guerre*2>t6_01 ; aff ruse+2 curiosite+1 ; flag doute_souverains ; flag cherche_preuves ; souvenir Masque d’Argent de l’Émissaire :: Un masque d'argent sans visage, porté par un serviteur des Souverains.
+@journal Le masque d'argent | Quelqu'un est venu te proposer de l'avenir.
+?flag:cage_ouverte :: On a mangé la moitié. Puis la moitié de la moitié. Il y a un vieux qui n'a pas passé la semaine, et deux enfants qui sont nés. Un infirmier de Valor et une guérisseuse de Song ont ouvert un dispensaire dans une côte flottante, et ils s'engueulent dans une langue que tu ne connaissais pas.
+?flag:cage_tri :: Tu en as pris cent douze. Tu étais sur le rempart quand les autres sont repartis. Ils n'ont pas protesté. Une femme s'est retournée, et elle a compté les cheminées. Tu les as entendus jusqu'au soir, à cause des roues. Puis tu ne les as plus entendus, d'un coup.
+?flag:cage_seigneur :: Tu l'as dit du haut des marches, et il y a eu un silence. Puis un genou a touché terre. Puis tous. Tu t'attendais à ressentir quelque chose de précis, et tu as pensé à une chose idiote : que le sol était sale. On appelle l'endroit de ton nom, maintenant.
+Il arrive un soir de pluie, seul, à pied. Il n'est pas mouillé. Il porte une armure noire, sans emblème, et un masque d'argent parfaitement lisse. On ne lui a pas ouvert la porte. Il était simplement de ce côté-ci.
+« Quelle jolie maison », dit-il.
+---
+Il s'assoit sans y être invité. Le chien, sous la table, se lève et s'en va.
+« Je viens de la part de deux personnes qui ne se parlent pas », dit-il. « Vous voyez lesquelles. Elles ont remarqué votre drap. » Dans le masque, tu te vois, tout{|e} petit{|e}, à l'envers. « Elles ne sont pas fâchées. Elles trouvent que cela tombe bien. Une guerre a besoin de quelqu'un au milieu, pour qu'elle ne penche pas. »
+« Pour qu'elle dure », dis-tu.
+« Ah ! On m'avait dit que vous étiez vi{f|ve|f}. » Il a l'air content. « Elle doit durer encore un peu. Jusqu'à ce que certaines personnes soient mortes. Des personnes d'avenir. Vous êtes une personne d'avenir. Alors, soit on vous compte parmi elles... » Il ouvre une main gantée, puis l'autre. « ...soit on vous confie la liste. »
+Il pose un papier plié sur la table. Il y a neuf noms. Tu ne le déplies pas complètement, mais tu vois le premier. C'est quelqu'un que tu respectes.
+* cruel | Le déplier. L'écouter jusqu'au bout. -> ~guerre*2>a6_machoire ; aff ambition+2 cruaute+1 ; flag emissaire_ecoute ; flag doute_souverains
++ Il parle une heure, il parle bien. Il est question d'une marche, puis de la suivante. Quand il part, la chaise est froide. Le papier est resté. Tu l'as rangé dans un tiroir, tu as fermé le tiroir à clé, et tu as gardé la clé.
+* audacieux | Lui rendre le papier. Dans la bouche du masque, avec le poing. -> ~guerre*2>a6_machoire ; aff courage+2 ; compte affront+1 ; flag doute_souverains ; flag emissaire_chasse
++ Le masque se fend. Dessous, il n'y a pas de visage. Il y a un autre masque. « Je transmettrai », dit-il, avec la même amabilité. Au matin, le puits est empoisonné. Tu perds quatorze personnes, et tu sais exactement pourquoi.
+* rusé | Bloquer la porte, et lui poser tes questions à toi. -> ~guerre*2>a6_machoire ; aff ruse+2 curiosite+1 ; flag doute_souverains ; flag cherche_preuves ; souvenir Masque d’Argent de l’Émissaire :: Un masque d'argent sans visage, porté par un serviteur des Souverains.
++ Il tient jusqu'à l'aube. Il dit des dates, des noms, l'emplacement d'une salle où les deux Souverains se rencontrent une fois par an, et où ils jouent aux dames. Puis l'armure s'affaisse. Il n'y a jamais eu personne dedans. Mais tu as tout écrit, et tu as gardé le masque.
 
-# ---------- Retour du Troisième Cauchemar : la bataille ----------
+# ---------------------------------------------------------------------
+# 2. LA MÂCHOIRE
+# ---------------------------------------------------------------------
+
+=== a6_machoire
+@lieu machoire
+@combat
+@effets decouvre machoire
+@journal La Mâchoire | Enfermé{|e} pour une nuit avec l'ennemi, quel qu'il soit.
+C'est une escarmouche. On n'a pas pris la peine de lui donner un nom. Cinquante contre cinquante, dans le brouillard, pour un puits. Tu y étais pour voir. Et puis la craie s'est ouverte, sous tout le monde à la fois.
+Vous avez glissé longtemps. Quand ça s'arrête, il fait noir et il fait tiède. Quelqu'un allume une lampe. Vous êtes quarante, à peu près, moitié clair, moitié soie, emmêlés comme du linge. Autour de vous, deux rangées de colonnes blanches, larges comme des maisons, l'une plantée dans le sol, l'autre pendue au plafond.
+Ce ne sont pas des colonnes.
+« C'est une bouche », dit une voix jeune, sur un ton d'excuse.
+Au-dessus, avec une lenteur infinie, avec un bruit de meule, les dents d'en haut commencent à descendre.
+---
+On tire les épées. Évidemment. Pendant une minute, on est prêt à s'entretuer dans la gueule d'un dieu mort. C'est un chevalier de Valor qui s'interpose, les paumes ouvertes. Un grand, très droit, la moustache impeccable malgré tout.
+« Aldric », dit-il. « Je propose que nous nous détestions demain. »
+?flag:faction_valor / flag:valor_observe / flag:valor_obstine :: Tu le connais. Il t'a mis{|e} à l'épreuve, un jour, devant tout un Clan. Il incline la tête, comme si vous vous retrouviez au théâtre.
+« Nour », dit la voix jeune. C'est une Éveillée de Song, seize ans peut-être, le voile de travers. « Moi, ça me va. »
+Alors on coince la mâchoire. Avec des lances, des boucliers, des poutres. Ça craque, ça tient. Ça tiendra une nuit, dit un sapeur. On se met en rond. On compte les gourdes.
+C'est là que la langue bouge.
+Elle est sèche, noire, longue comme une rue, et elle est couverte de gens. De vieux soldats, d'autres guerres, avec d'autres armures, soudés les uns aux autres par le dos. Ils ouvrent les yeux. Ils ont faim depuis très longtemps.
+[[Ceux qui ont été Mâchés. Légion de Monstres Corrompus.]]
+« En ligne ! » crie Aldric. Et tout le monde se met en ligne, le clair et la soie, épaule contre épaule, parce qu'il n'y a pas la place de faire autrement.
+?dtag:confiance / dtag:humains :: À ta gauche, il y a quelqu'un qui voulait te tuer il y a une heure. {defaut} ne regarde que lui.
+* audacieux | Tenir le milieu de la ligne. Là où ça casse. -> a6_machoire_matin ; aff courage+3 loyaute+1 ; compte affront+1 ; flag machoire_ligne ; test aff:courage>=56 / aff:survie>=68 / aff:loyaute>=52 sinon a6_machoire_blesse ; bloque blessure:nombre>=3 :: Avec tout ce que tu as déjà de cassé, tu ne tiendrais pas une porte.
+* compatissant | Ramener ceux qui tombent derrière la ligne. Quelle que soit leur couleur. -> a6_machoire_matin ; aff compassion+3 ; flag machoire_brancard ; blessure epaule_dent Épaule broyée :: Une dent de dieu a roulé sur ton épaule pendant que tu tirais un blessé. Elle s'est remise de travers.
+* rusé | Aller à la charnière, au fond, et chercher ce qui ouvre. -> a6_machoire_matin ; aff ruse+3 ; flag machoire_charniere ; test aff:ruse>=37 / aff:curiosite>=43 sinon a6_machoire_blesse
+* prudent | Donner {capa} à toute la ligne, pas seulement à toi. -> a6_machoire_matin ; aff loyaute+2 ; si famille:garde / famille:parole / famille:soin / famille:esprit / famille:perception ; compte commande+1 ; flag machoire_ensemble
+* audacieux | Descendre dans la gorge avec {capa}, et faire le vide. -> a6_machoire_matin ; aff courage+2 cruaute+1 ; si famille:force / famille:element / famille:ombre / famille:mouvement / famille:mort ; compte meurtre+1 ; flag machoire_gorge ; test aff:courage>=46 / aff:survie>=60 / aff:cruaute>=32 sinon a6_machoire_blesse
+* cruel | Faire tomber une poutre. Les dents se referment sur la moitié d'en face, et sur la langue. -> a6_machoire_matin ; aff cruaute+3 survie+2 ; compte trahison+1 ; compte meurtre+1 ; flag machoire_poutre ; div Dans la Mâchoire, tu as laissé les dents se refermer sur vingt personnes. ; bloque dtag:tuer / dtag:humains :: {defaut} : la petite au voile de travers a la main sur la même poutre que toi.
+* audacieux | Sortir seul{|e} : remonter la dent la plus haute, pendant que les autres occupent la langue. -> a6_machoire_matin ; aff survie+3 ; compte recul+1 ; flag machoire_seul ; test aff:survie>=69 / famille:mouvement sinon a6_mort_machoire ; bloque dtag:seul / dtag:loyaute :: {defaut} : tu mets un pied sur la dent, et tu ne peux pas.
+
+=== a6_mort_machoire
+@lieu machoire
+@special mort
+Tu grimpes bien. Tu as toujours bien grimpé.
+En bas, on se bat. Quelqu'un crie ton nom, une fois, puis on ne le crie plus. Il y a une fente, tout en haut, entre la gencive et l'os, et par cette fente, un peu de brouillard gris. De l'air. Tu y passes un bras. Tu y passes la tête.
+C'est là que la poutre du milieu a cédé. Il manquait quelqu'un pour la tenir.
+Ce n'est pas rapide, une bouche de dieu. C'est une meule. Tu as le temps de voir le ciel. Tu as le temps d'appeler, et de comprendre que ceux qui auraient pu tirer sur ta main sont tous en bas.
+---
+Le lendemain, une fille au voile déchiré ressort par la narine, avec onze autres. Il y a un bras, au bord de la craie, qui dépasse, la main ouverte. Elle le regarde un moment. Elle hésite.
+Elle a un petit bout de soie. Elle le noue au poignet, pour qu'on retrouve l'endroit. Puis elle rejoint les autres.
+[[Le Maître a péri.]]
+
+=== a6_machoire_blesse
+@lieu machoire
+@effets blessure jambe_machee Jambe mâchée :: Les Mâchés t'ont tenu{|e} par la jambe pendant une heure. Le mollet n'a plus la bonne forme. Tu marches avec une latte. ; flag machoire_portes
+@journal Tenu{|e} par la jambe | Un ennemi t'a tenu{|e} par la main toute la nuit.
+?flag:machoire_ligne :: La ligne tient. C'est toi qui casses. Tu sens le bouclier d'à côté cogner contre le tien, puis tu ne le sens plus, et tu pars en avant.
+?flag:machoire_charniere :: La charnière est là. Il y a quelque chose à tourner, à pousser. Tu te penches. Tu n'avais pas vu que la langue, elle aussi, prenait racine au fond.
+?flag:machoire_gorge :: Tu en fais tomber dix, vingt. Mais ils sont cousus ensemble. On ne tue pas dix hommes, on coupe un morceau d'une chose qui en a dix mille.
+Ils t'ont par la jambe. Ils tirent, tous ensemble, sans méchanceté, comme on tire une corde. Tu glisses. Tes ongles laissent des traces dans la pierre, et tu penses, très calmement, que ce sera la dernière chose que tu auras écrite.
+Une main attrape la tienne. Elle est petite. C'est la fille au voile de travers.
+« J'en ai pas la force », dit Nour, les dents serrées. « Je vous préviens. J'en ai pas la force. » Et elle ne lâche pas.
+---
+Derrière elle, quelqu'un la prend par la taille. Une armure claire. Derrière lui, quelqu'un d'autre. Ils font une chaîne, clair, soie, clair, soie, et ils tirent, dans l'autre sens, en comptant. Aldric donne la cadence d'une voix de professeur de danse.
+Ça dure une heure. Une vraie. Il y a des moments où l'on gagne un doigt, et des moments où l'on en perd deux.
+Tu ne sauras jamais qui, au bout, a eu l'idée de te chanter quelque chose. C'était une berceuse. Ils la connaissaient tous. Des deux côtés, c'est la même.
+Quand ta jambe est venue, vous êtes tous tombés les uns sur les autres, et on a ri, et on a pleuré, et on s'est remis en ligne.
+* compatissant | Garder la main de Nour jusqu'au matin. -> a6_machoire_matin ; aff compassion+2 loyaute+1 ; flag machoire_main
+* prudent | Prendre un bouclier, et te caler contre une dent. Assis{|e}, on peut encore servir. -> a6_machoire_matin ; aff survie+2 courage+1 ; flag machoire_assis
+
+=== a6_machoire_matin
+@lieu machoire
+@journal Fraternisation | Dehors, on vous attendait avec des cordes.
+?flag:machoire_ligne & !flag:machoire_portes :: Tu as tenu le milieu. Toute la nuit. Tu ne sais plus combien de fois l'épaule de gauche a changé. Vers la fin, c'était Nour, avec un bouclier de Valor deux fois trop grand, et elle insultait la langue dans un vocabulaire remarquable.
+?flag:machoire_brancard :: Tu en as tiré dix-sept. Tu ne regardais plus les couleurs, au bout du compte, tu regardais ce qui saignait. Une dent a roulé, et tu l'as à peine sentie. Un chevalier moribond a passé la nuit à tenir la lampe à un Éveillé de Song qui lui recousait le ventre.
+?flag:machoire_charniere & !flag:machoire_portes :: C'était un tendon. Un seul, sec comme une corde de puits. Tu as mis quatre heures à le scier, avec un couteau à pain, pendant qu'on se battait dans ton dos. À l'aube, la mâchoire est retombée, molle, et la langue est restée dessous.
+?flag:machoire_ensemble :: Quarante personnes ont eu {capa} en même temps. Pendant une nuit, plus personne n'a su où finissait son bras, où commençait celui d'à côté. Ce matin, ils se regardent avec embarras, comme des gens qui ont trop parlé.
+?flag:machoire_gorge & !flag:machoire_portes :: Tu es descendu{|e} avec {capa}, et tu es remonté{|e} à l'aube, noir{|e} des pieds à la tête, sans un mot. La gorge était vide. Ils t'ont fait de la place. Beaucoup de place.
+?flag:machoire_poutre :: Tu as poussé. Ça a fait un bruit mou. La langue, coupée net, est retombée. Et de l'autre côté des dents, il y a eu vingt voix, puis plus de voix. Vous êtes ressortis à dix-neuf. Aldric n'a rien dit. Il a ôté sa moustache de la poussière, il a regardé ses mains, et il s'est assis le dos tourné.
+?flag:machoire_seul :: Tu as attendu dehors, dans le brouillard. Tu t'étais dit qu'il n'en sortirait personne. Il en est sorti douze, au matin. Nour en tête. Elle s'est arrêtée devant toi. « On a tenu ta place », a-t-elle dit. « À tour de rôle. »
+?flag:machoire_main :: Elle s'est endormie comme ça, assise, ta main dans la sienne. Elle ronfle. Au matin, elle l'a lâchée très vite, elle est devenue rouge, et elle a remis son voile à l'envers.
+?flag:machoire_assis :: Assis{|e} contre la dent, tu as fait un mur à toi tout{|e} seul{|e}. Les autres s'appuyaient dessus pour souffler. Quelqu'un a gravé un trait au-dessus de ta tête pour chaque heure. Il y en a neuf.
+Vous sortez dans le jour gris, en clignant des yeux. Quelqu'un porte quelqu'un. Un chevalier a un voile autour du cou, contre le froid. Ils sourient. Ils ne se sont pas encore rendu compte.
+---
+Il y a deux troupes, devant, à cent pas l'une de l'autre. Chacune a apporté des cordes.
+« Fraternisation avec l'ennemi », lit un officier de Valor. « La peine est connue. » À l'ouest, un homme en soie lit la même phrase, avec un léger décalage, et il attend poliment que l'autre ait fini.
+Ils ne veulent pas de toi. Tu es Maître{|sse}, tu coûtes trop cher. Ils veulent les autres. Ils veulent, chacun, faire un exemple.
+Aldric boutonne son col. « C'est le règlement », dit-il. « J'ai moi-même pendu un homme pour cela, au printemps. » Il a l'air d'y penser vraiment pour la première fois.
+Nour s'est rapprochée de toi. Elle ne demande rien. Elle regarde la corde, comme on regarde une phrase dans une langue étrangère.
+Ils sont deux cents de chaque côté. Il y a quelqu'un, dans chaque camp, qui a déjà choisi un os assez haut.
+* audacieux | Te mettre devant. « Alors commencez par moi. » -> ~guerre*2>t6_01 ; aff courage+3 loyaute+1 ; compte affront+1 ; flag fraternise_devant ; bloque dtag:fuite :: {defaut} : tes jambes ont déjà reculé de trois pas.
++ Personne ne veut être celui qui commence. On discute, on envoie des courriers, le soir tombe. La nuit, les douze premiers s'enfuient vers le sud, la soie et le clair ensemble. On pend quand même Aldric. Il a insisté. « Il faut bien que le règlement serve à quelqu'un », t'a-t-il dit. Il t'a laissé ses gants.
+* rusé | Jurer que vous les avez faits prisonniers. Chacun ceux de l'autre. -> ~guerre*2>t6_01 ; aff ruse+3 ; compte mensonge+1 ; flag fraternise_echange ; bloque dtag:mensonge :: {defaut} : « On s'est bien entendus », réponds-tu à l'officier.
++ On procède à un échange, dans les règles. Chacun rentre chez soi avec un reçu. Les deux camps annoncent une victoire. Un mois plus tard, on t'apprend que tous ceux de la Mâchoire, des deux côtés, ont été versés dans des unités de première ligne. Il en reste quatre. Nour écrit des lettres, sans signer.
+* cruel | T'écarter. Tu ne peux pas les sauver tous les jours. -> ~guerre*2>t6_01 ; aff survie+2 cruaute+1 ; compte recul+1 ; flag fraternise_laisse
++ Ça prend une petite heure. On fait ça bien, avec des roulements de tambour. Aldric remonte sa moustache avant de monter. Nour a gardé son voile à l'envers. Tu aurais voulu qu'elle te regarde avec haine. Elle a cherché ta main, un instant, dans le vide, par habitude.
+* compatissant | Crier aux quatre cents : « Demandez-leur ce qu'on chantait, là-dessous. » -> ~guerre*2>t6_01 ; aff compassion+3 ; flag fraternise_chant ; flag cherche_paix ; bloque dtag:voix :: {defaut} : tu ouvres la bouche, et il n'en sort qu'un souffle.
++ Il y a un silence. Puis Nour chante. Elle chante faux. C'est la berceuse. Au deuxième couplet, quelqu'un, dans les rangs de Valor, reprend. On n'a pendu personne ce matin-là. On a pendu les deux officiers qui avaient laissé chanter, le lendemain, chacun dans son camp. Aldric a dit : « C'est cher, une chanson. » Puis : « Je paierais encore. »
+
+# ---------------------------------------------------------------------
+# 4. LA BATAILLE DES OS
+# ---------------------------------------------------------------------
 
 === a6_bataille
 @lieu plaine_dieux
-@journal La bataille des Os | La bataille décisive de la guerre des Domaines.
-La bataille décisive a commencé pendant ton Cauchemar. Les deux armées se sont jetées l'une sur l'autre au centre de la plaine, et des milliers d'Éveillés meurent entre les côtes des dieux morts.
-?flag:camp_valor :: Les chevaliers de Valor te voient revenir et poussent un cri. Dame Isolde lève son épée vers toi.
-?flag:camp_song :: Les Éveillés de Song s'écartent devant toi, avec respect et méfiance. Le Sénéchal te fait signe depuis une litière.
-?flag:camp_nephis :: Nephis combat seule au centre de la plaine, entre les deux armées, une flamme blanche dans chaque main. Elle t'attendait.
-?flag:camp_libres :: La Citadelle des Sans-Clan brûle. Les deux Clans ont fini par s'en prendre à elle. Corvin tient la porte avec trois hommes.
-?flag:camp_propre :: Ta bannière flotte encore au nord. Tes hommes tiennent. Ils regardent vers toi.
-Au-dessus de la plaine, deux présences immenses s'affrontent à distance, sans jamais se toucher : les Souverains de Valor et de Song, qui regardent leurs armées s'entretuer comme on regarde une partie d'échecs.
-* audacieux | Te jeter dans la bataille pour ton camp. -> a6_combat ; aff courage+2 loyaute+1
-* compatissant | Courir vers ceux qui ont le plus besoin de toi. -> a6_sauver ; aff compassion+3
-* rusé | Comprendre pourquoi les Souverains ne combattent pas eux-mêmes. -> a6_souverains ; aff curiosite+3
-* cruel | Profiter du chaos pour éliminer tes rivaux. -> a6_rivaux ; aff cruaute+2 ambition+2
+@journal La bataille des Os | La bataille décisive a commencé sans toi.
+?flag:saint_debout :: Tu ouvres les yeux sur le bruit. Il est là avant la lumière. Un grondement, comme une mer, avec des cris dedans.
+?flag:saint_nom :: Tu as un nom dans la bouche. Tu le répètes, et il tient. Puis le bruit arrive par-dessus, et tu le ranges, vite, dans un endroit sûr.
+?flag:saint_mot :: Pendant une seconde encore, tu tends l'oreille vers la voix. Il n'y a plus qu'un bourdonnement. Puis tu comprends que ce bourdonnement, ce sont des hommes.
+Tu as dormi neuf jours. Pendant ces neuf jours, ils ont cessé d'attendre. Tout ce qui restait de Valor, tout ce qui restait de Song, s'est jeté l'un sur l'autre au centre de la plaine, dans la grande nef des côtes. Il y a soixante mille personnes là-dessous. Vue d'ici, la mêlée ne ressemble pas à une bataille. Elle ressemble à une chose qui se mange.
+Tu te lèves. Et tu t'aperçois que tu n'as pas mal. Que le vent s'écarte. Qu'un soldat, à dix pas, s'est arrêté de courir pour te regarder, et qu'il a joint les mains.
+---
+?flag:camp_valor :: « {Un Saint|Une Sainte|Un·e Saint·e} ! » crie-t-on à l'est, et le cri court le long des lignes. Dame Isolde, là-bas, au milieu d'un cercle de morts, lève son épée vers toi. Elle ne sourit pas. Mais elle garde l'épée levée très longtemps.
+?flag:camp_song :: Les voiles s'écartent sur ton passage, comme de l'herbe. Le Sénéchal est là, dans la boue, sans gants. « Vous êtes en retard », dit Orel. Il a du sang jusqu'aux coudes. « On m'a demandé d'aller voir par moi-même. C'est très salissant, les petites croix. »
+?flag:camp_nephis & flag:promesse_bataille :: Nephis est au centre, entre les deux armées, une flamme blanche dans chaque main. Ils sont neuf autour d'elle. Tu lui tends le bonbon. Elle le regarde, elle te regarde. « Tu as promis », dit-elle, avec une espèce d'étonnement.
+?flag:camp_nephis & !flag:promesse_bataille :: Nephis est au centre, entre les deux armées, une flamme blanche dans chaque main. Ils sont neuf autour d'elle. Elle te voit arriver, et ses épaules descendent d'un cran. C'est la seule façon qu'elle ait de courir vers quelqu'un.
+?flag:camp_libres & !flag:citadelle_evacuee :: Le fémur brûle. On le voit de partout, comme une bougie. Les deux Clans ont fini par se mettre d'accord là-dessus. Sur le seuil, il y a un vieil homme avec une seule jambe, et trois autres, et ils ne bougent pas.
+?flag:camp_libres & flag:citadelle_evacuee :: Au nord, les ruines fument. La bataille a débordé. Tu distingues, sur un pan de mur, une chandelle peinte, et devant, un vieil homme avec une seule jambe, et trois autres, et ils ne bougent pas.
+?flag:camp_propre :: Ta bannière est encore là, au nord, sur la Cage. Elle est trouée. Tes gens ont fait le carré autour. En te voyant, ils ne crient pas. Ils se redressent, simplement, l'un après l'autre.
+Et au-dessus de tout ça, très haut, il y a deux présences. À l'est, une montagne. À l'ouest, une forêt. Elles ne se battent pas. Elles ne se regardent même pas. Elles regardent en bas, comme deux joueurs au-dessus d'une table.
+L'une des deux, tu ne sais pas laquelle, vient de t'apercevoir.
+* audacieux | Entrer dans la mêlée, là où elle est la plus noire. -> a6_combat ; aff courage+2 loyaute+1
+* compatissant | Courir vers ceux que personne ne compte. -> a6_sauver ; aff compassion+3
+* rusé | Monter. Voir ce qu'ils voient, d'où ils le voient. -> a6_souverains ; aff curiosite+3
+* cruel | Il y a des gens qui te gênent, et beaucoup de poussière. -> a6_rivaux ; aff cruaute+2 ambition+2 ; bloque dtag:tuer / dtag:loyaute :: {defaut} : tu y penses une seconde de trop, et tu ne peux plus.
 
 === a6_combat
 @lieu plaine_dieux
-@journal Au cœur de la bataille | Tu as combattu comme un{|e} Saint{|e}.
-Tu entres dans la bataille comme une pierre dans une mare. Les rangs ennemis se plient autour de toi. {capa} fait ce que tu n'aurais jamais cru possible : il change le cours de la mêlée sur cent mètres.
-?flag:camp_valor :: Valor avance. Les chevaliers crient ton nom.
-?flag:camp_song :: Song avance. Des créatures apprivoisées se ruent dans la brèche que tu as ouverte.
-?flag:camp_nephis / flag:camp_libres / flag:camp_propre :: Tu ne combats pour aucun Clan. Tu frappes ceux qui frappent les faibles, d'un côté comme de l'autre. Les deux armées finissent par t'éviter.
-Un Saint ennemi se dresse devant toi, puis un autre. Tu les affrontes. Tu survis. Eux pas tous.
-* audacieux | Continuer. -> a6_fin ; flag exploit_guerre ; eclat Éclats d’un Saint :: Des fragments d'âme d'une puissance presque insoutenable.
+@combat
+@journal Haldane | On a envoyé le plus vieux Saint de la plaine contre toi.
+Tu entres dans la bataille comme une pierre dans une mare.
+Tu ne savais pas. On t'avait dit « Saint », tu avais compris « plus fort ». Ce n'est pas ça. C'est que le monde te cède. Tu fais un pas, et cinquante hommes reculent sans l'avoir décidé. Tu lèves la main, et {capa} ne sort plus de toi, il sort de l'air, de la craie, de l'ombre des os. Sur cent mètres, il n'y a plus de bataille. Il y a toi, et un cercle de gens à genoux.
+C'est immense. C'est aussi très facile. Tu t'aperçois que tu as marché sur quelqu'un.
+Alors on t'envoie Haldane.
+---
+Il arrive à pied, en s'aidant de son épée comme d'une canne. Il a l'air d'avoir cent ans. Il porte deux manteaux l'un sur l'autre, un clair et un de soie, usés jusqu'à la trame.
+[[Oberon Haldane. Saint. Humain.]]
+« J'ai servi Valor quarante ans », dit-il. « Puis Song, trente. On me prête. » Il te regarde avec bienveillance. « Ce matin, ils m'ont fait appeler ensemble. La première fois. Ils m'ont dit qu'il y avait {un nouveau Saint|une nouvelle Sainte|quelqu'un de nouveau chez les Saints}, et qu'il ne fallait pas que ça dure. »
+« Ils vous ont dit pourquoi ? »
+« Oh », dit Haldane. « Moi, je n'ai jamais monté la dernière marche. J'ai fait bien attention. C'est pour ça que je suis vieux. »
+Il lève sa canne. Et tout ce qui restait de bruit, sur la plaine, s'éteint. Ses cent ans tombent de lui comme un manteau de plus. C'est l'homme le plus rapide que tu aies jamais vu.
+* audacieux | Lui rendre coup pour coup, jusqu'à ce que l'un de vous deux n'ait plus de coups. -> a6_champ ; aff courage+3 ; compte affront+1 ; test aff:courage>=62 / aff:survie>=74 sinon a6_combat_blesse ; flag haldane_vaincu ; flag exploit_guerre ; eclat Éclats d’un Saint :: Des fragments d'âme d'une puissance presque insoutenable.
+* rusé | Le laisser gagner. Un peu. Et lui demander, tout près, ce qu'il voudrait. -> a6_champ ; aff ruse+3 compassion+1 ; test aff:ruse>=42 / aff:curiosite>=50 sinon a6_combat_blesse ; flag haldane_question ; flag exploit_guerre
+* prudent | Tout donner. {capa}, en entier, pour la première fois. -> a6_champ ; aff courage+1 survie+1 ; test aff:courage>=50 / aff:survie>=66 / aff:cruaute>=38 / aff:ambition>=28 sinon a6_combat_blesse ; flag haldane_capa ; flag exploit_guerre ; eclat Éclats d’un Saint :: Des fragments d'âme d'une puissance presque insoutenable.
+* rusé | Ne plus être là. Laisser {capa} se battre à ta place, partout à la fois. -> a6_champ ; aff ruse+2 curiosite+1 ; si famille:ombre / famille:mouvement / famille:perception / famille:garde / famille:element / famille:soin ; test aff:ruse>=38 / aff:survie>=64 / aff:loyaute>=52 sinon a6_combat_blesse ; flag haldane_partout ; flag exploit_guerre
+* compatissant | Planter ton arme. « Rentrez chez vous, Haldane. » -> a6_champ ; aff compassion+3 ; compte epargne+1 ; test aff:compassion>=70 / famille:parole & aff:compassion>=58 / famille:esprit & aff:compassion>=58 sinon a6_combat_blesse ; flag haldane_rentre ; flag exploit_guerre ; bloque dtag:epargner :: {defaut} : ta main se resserre sur la garde. Elle ne plantera rien.
+* cruel | Attraper un des soldats à genoux, et t'en faire un bouclier. -> a6_champ ; aff cruaute+3 survie+2 ; compte cruaute+1 ; compte meurtre+1 ; test aff:cruaute>=38 / aff:ambition>=28 sinon a6_mort_os ; flag haldane_bouclier ; flag exploit_guerre ; div Tu as vaincu le Saint Haldane en te cachant derrière un soldat à genoux. ; bloque dtag:humains :: {defaut} : le garçon a joint les mains en te voyant. Tu ne peux pas le prendre par le col.
+
+=== a6_mort_os
+@lieu plaine_dieux
+@special mort
+Le garçon ne pèse rien. Il ne se débat même pas. Il croit que tu le protèges.
+Haldane s'arrête, l'épée levée. Tu vois quelque chose passer sur son vieux visage, quelque chose que tu prends pour de l'hésitation, et tu frappes, par-dessus l'épaule du petit.
+Ce n'était pas de l'hésitation. C'était une décision.
+Il y a une manière de couper qui passe à travers un homme sans le blesser, et qui ne s'arrête que dans celui de derrière. Il a mis soixante-dix ans à l'apprendre. Il ne s'en était jamais servi. Il n'avait jamais trouvé personne qui le mérite.
+---
+« Voilà », dit-il au soldat, en l'aidant à se relever. « C'est fini. Tu n'as rien. »
+Le garçon regarde à ses pieds. Il avait joint les mains, tout à l'heure, en voyant arriver {un Saint|une Sainte|cette lumière}. Il les frotte sur son pantalon.
+Tu auras été Saint{|e} pendant onze minutes.
+[[Le Saint a péri.]]
+
+=== a6_combat_blesse
+@lieu plaine_dieux
+@effets blessure coupe_haldane Coupure de Haldane :: Une ligne fine, de l'épaule à la hanche. Elle ne saigne pas. Elle ne se referme pas. Quand tu respires fort, elle s'ouvre un peu, comme une page. ; flag haldane_epargne ; flag exploit_guerre
+@journal La canne de Haldane | Le vieux Saint t'a laissé{|e} vivre.
+Tu ne vois pas le coup. Tu vois l'herbe, derrière toi, qui se couche en une ligne parfaite, jusqu'à l'horizon.
+Puis tu tombes.
+Il y a une ligne sur toi, de l'épaule à la hanche. Elle est très droite. Tu la regardes avec intérêt. À travers, il fait froid.
+Haldane s'agenouille à côté de toi. Ça lui prend du temps, il est redevenu vieux. Il pose deux doigts au bord de la coupure, et il hoche la tête, comme un tailleur.
+« Vous avez raté de peu », dit-il. « Avec dix ans de plus, vous m'auriez eu. » Il regarde le ciel, à l'est, puis à l'ouest. « Moi aussi, j'ai raté de peu. C'est ce que je leur dirai. À mon âge, on rate. »
+---
+« Pourquoi ? » demandes-tu. Ça fait des bulles.
+« J'ai tué onze personnes comme vous », dit Haldane. « Onze d'avenir. On me demandait, je rendais service. Et le soir, je rentrais donner à manger à mes poules. » Il enlève le manteau de soie, il enlève le manteau clair, il te les met dessus, bien bordés. « Pour le onzième, on a raconté qu'il était parti dans un Cauchemar. Il avait une petite fille. Je lui ai apporté un bonbon, pour me faire pardonner. Elle m'a dit merci. »
+Il se relève en s'appuyant sur ton épaule, du bon côté.
+« Restez couché{|e} un moment », dit-il. « Ayez l'air mort{|e}. Ça repose. »
+Il s'en va, à travers la bataille, en chemise. On s'écarte. On ne l'a jamais revu.
+* rusé | Avoir l'air mort{|e}. -> a6_champ ; aff ruse+2 survie+1 ; flag haldane_mort_feint
+* audacieux | Te lever quand même. -> a6_champ ; aff courage+3 ; flag haldane_leve
 
 === a6_sauver
 @lieu citadelle_libre
-@journal Ceux qui avaient besoin de toi | Tu as sauvé ceux que la guerre allait écraser.
-Tu laisses la bataille aux armées et tu cours vers ceux qui n'ont pas d'armée : les blessés abandonnés, les Dormeurs piégés, les porteurs, les cuisiniers, les enfants des citadelles.
-?flag:camp_libres :: Tu arrives à la Citadelle au moment où la porte cède. Corvin est à terre. Tu te places dans l'embrasure, et la porte ne cède plus.
-?!flag:camp_libres :: Tu ouvres un passage à travers les lignes et tu fais sortir de la plaine des centaines de personnes que personne n'aurait comptées parmi les pertes.
-Personne ne chantera cette partie de la bataille. Elle compte quand même.
-* compatissant | Continuer. -> a6_fin ; flag sauve_plaine
+@journal Ceux que personne ne compte | Tu ne peux pas être partout, même Saint{|e}.
+Il y a la bataille, et il y a ce qu'elle a poussé sur les bords.
+Tu cours. Tu cours comme tu n'as jamais couru, le sol ne te retient plus, et tu les vois tous à la fois. Les porteurs coincés sous les chariots. Les cuisiniers. Les infirmières des deux camps qui tirent le même brancard dans deux directions. Des enfants, oui, il y a des enfants, ils portaient l'eau. Personne n'a donné d'ordre pour eux. Personne ne leur a dit qu'ils pouvaient partir.
+?flag:camp_libres :: Tu arrives devant Corvin au moment où il tombe. Tu te mets dans l'embrasure, et la porte, qui cédait depuis une heure, ne cède plus. « T'as mis le temps », grogne-t-il, par terre. « J'ai gardé ta place. » Il a perdu sa deuxième jambe. Il vivra.
+?flag:camp_libres & flag:pim_promesse :: « Combien ? » demande une petite voix, derrière lui. « Il t'en reste combien ? » Tu montres tes doigts. Pim recompte.
+?!flag:camp_libres :: Un vieil homme avec une jambe de bois tient une porte, à lui tout seul, avec un pied de table. Derrière lui, il y a huit cents personnes, dans un os. Il te regarde arriver sans lâcher son pied de table. « Corvin », dit-il. « Si c'est pour piller, on est à table. »
+---
+Et c'est là que tu entends l'autre bruit.
+Au sud, à une lieue, il y a les tentes. L'hôpital de campagne, quinze cents blessés, sur une pente. La pente bouge. La bataille a brisé quelque chose, dessous, une vieille côte, et tout glisse, doucement, vers une fissure. On voit les draps qui claquent.
+Ici, à la porte, ils sont deux cents à charger, les yeux rouges. Si tu pars, le vieil homme tiendra trois minutes.
+Tu es Saint{|e}. Tu peux presque tout. Tu ne peux pas être à deux endroits.
+Quelqu'un te tire par la manche. Une gamine, qui porte un seau. Elle regarde où tu regardes. « Il faut choisir ? » demande-t-elle. Elle n'a pas l'air choquée. Elle a l'habitude.
+* compatissant | L'hôpital. Il y a plus de monde. -> a6_champ ; aff compassion+3 ; flag sauve_plaine ; flag sauve_hopital
+* prudent | La porte. Ceux-là ont une chance de vivre jusqu'à demain. -> a6_champ ; aff loyaute+2 survie+1 ; flag sauve_plaine ; flag sauve_porte
+* audacieux | Les deux. Tant pis pour ce que ça te coûtera. -> a6_champ ; aff courage+3 compassion+1 ; flag sauve_plaine ; flag sauve_deux ; blessure ame_dechiree Âme déchirée :: Tu as voulu être à deux endroits, et ton âme a essayé de t'obéir. Il y a une couture, au milieu de toi, et le vent passe.
+* rusé | Aller chercher les soldats qui chargent, et leur montrer la pente. « Vos blessés sont là-bas. » -> a6_champ ; aff ruse+2 compassion+1 ; compte commande+1 ; test aff:ruse>=41 / aff:compassion>=68 / famille:parole sinon a6_sauver_tard ; flag sauve_plaine ; flag sauve_retourne ; bloque dtag:voix / dtag:commander :: {defaut} : ils te chargent dessus avant la fin de la phrase.
+
+=== a6_sauver_tard
+@lieu citadelle_libre
+@effets flag sauve_plaine ; flag sauve_tard
+@journal Trop tard | Pendant que tu parlais, la pente a glissé.
+Ils s'arrêtent. C'est déjà beaucoup. Deux cents hommes, les yeux rouges, qui baissent leurs armes parce qu'{un Saint|une Sainte|un·e Saint·e} leur parle. Tu montres la pente. Tu dis : vos frères, vos amis, quinze cents. Tu trouves les mots, un par un, et tu vois les visages changer.
+L'un d'eux tourne la tête.
+Il y a un bruit de drap qu'on déchire. Un très grand drap. Puis un silence, puis un nuage blanc, qui monte lentement, au sud, et qui s'étale.
+« C'était là ? » demande un soldat.
+---
+Vous y courez quand même. Tous. Les deux cents, et le vieil homme sur sa jambe de bois, et la gamine avec son seau. Vous creusez jusqu'au soir, à mains nues, avec des casques, avec des cuillères. Personne ne parle de Valor ni de Song. On dit : ici, silence, j'entends quelqu'un.
+Vous en sortez trois cent quatre. Tu soulèves des rochers gros comme des maisons, et à chaque fois tu espères, et à chaque fois, dessous, il n'y a que de la craie.
+Au dernier, un officier s'assoit à côté de toi. Il te tend de l'eau. « Si vous aviez couru au lieu de nous parler », commence-t-il. Il s'arrête. « Vous nous auriez tués, nous, sans doute. » Il réfléchit. « Je ne sais pas ce que j'aurais préféré. »
+* compatissant | Boire, et recommencer à creuser. -> a6_champ ; aff compassion+2 ; flag tard_creuse
+* prudent | Lui répondre que toi non plus. -> a6_champ ; aff loyaute+1 survie+1 ; flag tard_repond
 
 === a6_souverains
 @lieu plaine_dieux
-@journal Le regard des Souverains | Tu as compris le jeu des Souverains.
-Tu prends de la hauteur, au sommet d'un crâne de dieu, et tu regardes la bataille comme les Souverains la regardent : d'en haut.
-Et tu vois. Les deux armées ne sont pas envoyées n'importe où. Les Saints et les Maîtres les plus forts des deux camps, ceux qui auraient pu un jour devenir Suprêmes, sont systématiquement placés là où ils mourront. Les faibles, eux, sont gardés en réserve.
-La guerre n'est pas une guerre entre Valor et Song. C'est une purge, menée ensemble par deux Souverains qui se haïssent mais qui ont la même peur : être remplacés.
-?flag:doute_souverains / flag:cherche_preuves :: Tout ce que tu avais entendu se met en place, morceau par morceau.
-* rusé | Graver tout ce que tu as vu dans ta mémoire. Ce sont des preuves. -> a6_fin ; flag preuves_purge ; flag exploit_guerre
+@journal Le regard des Souverains | Tu as vu la partie d'en haut.
+Le plus haut crâne de la plaine a une fissure, au sommet, où l'on a dû planter un drapeau, autrefois. Tu y es en quatre bonds. L'air est rare. On n'entend plus rien.
+Tu t'assois, et tu regardes la bataille comme ils la regardent.
+D'abord, tu ne vois que des taches, claires, sombres, qui se mélangent. Puis tes yeux de Saint{|e} s'habituent. Et tu commences à voir les gens. Tu vois une lumière, plus vive que les autres. C'est un Maître de Valor, il a vingt-cinq ans, il est magnifique, il va loin. Un ordre lui arrive. Un cavalier, un papier. Il salue. Il emmène sa compagnie vers la gauche, là où il n'y a rien.
+Puis tu vois un autre papier, à l'ouest. Une autre lumière. Elle va vers la droite, au même endroit.
+---
+Ils se rencontrent dans un creux. Il n'y a personne pour les relever. Ils brûlent très fort, tous les deux, pendant un quart d'heure.
+Tu cherches une autre lumière. Un papier. Une autre. Un papier. Ça n'est pas une bataille. C'est un jardinier. Dès que quelque chose dépasse, on lui trouve quelqu'un de la même taille, en face, et l'on taille les deux d'un coup. Les médiocres, eux, sont derrière, bien au chaud, avec la soupe.
+?flag:doute_souverains / flag:cherche_preuves :: Tout ce que tu as entendu depuis des mois se met en place, morceau par morceau, sans forcer. Tu espérais, au fond, t'être trompé{|e}.
+Tu lèves les yeux. Ils sont là, tout près, à cette hauteur. La montagne. La forêt. Ils se détestent, ça se sent, c'est ancien et c'est sincère. Et ils jouent ensemble, coup après coup, avec une entente parfaite.
+En bas, un cavalier de Valor galope avec un papier. Un messager de Song aussi. Ils se dirigent vers un endroit que tu connais. Deux jeunes gens y rient, chacun de son côté de la ligne, adossés au même os. Une rousse, un barbu. Dix minutes, à peu près.
+Si tu descends, tu les sauves peut-être, et les deux, là-haut, sauront ce que tu as vu. Si tu restes, tu verras tout. Tu auras tout.
+* rusé | Rester. Graver chaque papier, chaque nom, jusqu'au dernier. -> a6_champ ; aff curiosite+3 ruse+1 ; flag preuves_purge ; flag exploit_guerre ; flag purge_reste ; bloque dtag:memoire :: {defaut} : tu graves un nom, et le précédent s'efface.
+* compatissant | Descendre. Deux, ce n'est pas rien. -> a6_champ ; aff compassion+3 ; compte affront+1 ; flag preuves_purge ; flag purge_descend
+* audacieux | Attraper les deux cavaliers, et prendre les papiers. -> a6_champ ; aff courage+3 ; compte affront+1 ; test aff:courage>=58 / aff:survie>=72 / famille:mouvement / famille:ombre sinon a6_souverains_vu ; flag preuves_purge ; flag cherche_preuves ; flag exploit_guerre ; flag purge_papiers
+* cruel | Regarder comment ils font. Un jour, ça pourrait servir. -> a6_champ ; aff ambition+3 cruaute+1 ; flag preuves_purge ; flag purge_apprend
+
+=== a6_souverains_vu
+@lieu plaine_dieux
+@effets blessure regard_souverain Regard des Souverains :: Ils t'ont regardé{|e} tous les deux en même temps, une demi-seconde. Il y a une tache noire au milieu de ta vue, et elle ne part pas. ; flag preuves_purge ; flag purge_vu
+@journal Vu{|e} | Les deux Souverains ont baissé les yeux sur toi.
+Tu as le premier papier. Il est encore tiède, le cavalier l'avait contre lui. Tu tends la main vers le second.
+Et le ciel baisse la tête.
+Ce n'est rien. C'est un regard. Il dure une demi-seconde, et il y en a deux, un de chaque côté, et tu es exactement entre les deux.
+Tu es dans la craie, sur le ventre. Tu as fait un trou. Tu ne sais pas de quelle hauteur tu es tombé{|e}. Ton nez saigne, tes oreilles saignent, le papier, dans ta main, est devenu blanc. Il n'y a plus un mot dessus.
+Ils ne t'ont pas frappé{|e}. Ils t'ont seulement fait savoir qu'ils t'avaient vu{|e}.
+---
+Un peu plus loin, il y a une rousse et un barbu. Ils ont reçu leurs ordres. Ils se sont levés, ils se sont époussetés, ils ont l'air gênés. Elle dit quelque chose. Il hausse les épaules. Ils se mettent en garde.
+Tu essaies de crier. Tu craches de la craie.
+C'est très beau, ce qu'ils font. Ils sont à égalité. Ils le sont jusqu'au bout.
+Le papier est blanc, mais tu l'as lu avant. Tu l'avais lu. C'était une phrase courte. « Celui-ci, s'il vous plaît. » Le reste, c'était un prénom.
+* audacieux | Lever la tête, et soutenir le ciel. -> a6_champ ; aff courage+3 ; compte affront+1 ; flag purge_soutient
+* prudent | Rester à plat ventre jusqu'à la nuit. -> a6_champ ; aff survie+3 ; compte recul+1 ; flag purge_couche
 
 === a6_rivaux
 @lieu plaine_dieux
-@journal Le chaos | Tu as éliminé tes rivaux dans la mêlée.
-Dans le chaos d'une bataille de cette taille, personne ne sait qui frappe qui. Tu en profites.
-?flag:camp_valor :: Un Maître de Valor qui te jalousait tombe au cours de la bataille. Personne ne remarque que la blessure est dans son dos.
-?flag:camp_song :: Un conseiller du Sénéchal, qui avait des projets pour ta place, ne revient pas de la bataille.
-?!flag:camp_valor & !flag:camp_song :: Deux Saints qui auraient pu te barrer la route dans les années à venir disparaissent dans la mêlée.
-[[Le Sort a pris note de ton choix.]]
-* cruel | Continuer. -> a6_fin ; flag rivaux_elimines ; div Tu as assassiné des alliés pendant la bataille des Os.
+@journal La poussière | Dans une bataille de cette taille, personne ne sait qui frappe qui.
+Il y a une poussière, dans les grandes batailles, si épaisse qu'on n'y voit pas sa propre main. On y entre à dix, on en sort à six, et on ne demande pas de détails.
+Tu y penses depuis longtemps, sans te le dire. Tu avais même une petite liste. Pas écrite. Tu n'es pas idiot{|e}.
+?flag:camp_valor :: Rainier. Très poli. Il a tué Fort-Sureau, ou bien il t'a vu{|e} ne pas le faire, et dans les deux cas, il tient un carnet. Il est à vingt pas. Il se bat bien, de dos.
+?flag:camp_song :: La conseillère Ysolte. C'est elle qui lit ton courrier. Elle voulait ta place avant même que tu l'aies. Elle est à vingt pas, dans sa litière renversée, et elle appelle quelqu'un, n'importe qui.
+?flag:camp_nephis :: Karsten. Un des neuf. Il ne t'aime pas, il le dit à Nephis tous les soirs, et depuis quelque temps, elle ne répond plus tout de suite. Il est à vingt pas, un genou à terre. Il tend la main vers toi pour que tu le relèves.
+?flag:camp_libres :: Un Maître de Valor, un de Song. Ce sont eux qui ont signé pour la Citadelle. Moitié-moitié. Ils sont à vingt pas, blessés tous les deux, et ils ont l'air de négocier.
+?flag:camp_propre :: Ton sergent. Celui qui s'arrête à trois pas. Il compte tes réserves un peu trop bien, et les hommes rient à ses blagues. Il est à vingt pas. Il te fait signe : par ici, c'est dégagé.
+---
+Tu es Saint{|e}, maintenant. Ça ne ferait même pas de bruit.
+Le plus étrange, c'est le calme. Tu avais imaginé un combat, avec toi-même au moins. Il n'y a que le vent, et la poussière, et une petite voix raisonnable qui te rappelle que personne ne saura. Et une autre, derrière, moins raisonnable, qui te fait remarquer que toi, tu sauras, et que tu t'y feras.
+C'est ça qui te fait hésiter. Pas de le faire. De t'y faire.
+?dtag:tuer :: Tes doigts tremblent. {defaut} a déjà répondu à ta place, et tu lui en veux.
+* cruel | Le faire. Vite, dans le dos. -> a6_champ ; aff cruaute+2 ambition+2 ; compte meurtre+1 ; compte trahison+1 ; flag rivaux_elimines ; flag poussiere_fait ; div Tu as assassiné un allié dans la poussière de la bataille des Os. ; bloque dtag:tuer :: {defaut} : ta main s'arrête à un doigt du dos offert.
+* rusé | Ne rien faire du tout. Il y a une lance qui arrive, et tu pourrais prévenir. -> a6_champ ; aff ruse+2 cruaute+1 survie+1 ; flag rivaux_elimines ; flag poussiere_silence ; div Tu as vu venir la lance, et tu n'as rien dit.
+* audacieux | Le faire de face, en disant pourquoi. -> a6_champ ; aff courage+2 cruaute+1 ambition+1 ; compte meurtre+1 ; compte affront+1 ; flag rivaux_elimines ; flag poussiere_face
+* compatissant | Tendre la main, et l'aider à sortir de là. -> a6_champ ; aff compassion+3 loyaute+1 ; compte epargne+1 ; flag poussiere_main
+
+# ---------------------------------------------------------------------
+# 5. LE CHAMP
+# ---------------------------------------------------------------------
+
+=== a6_champ
+@lieu plaine_dieux
+@journal Le champ | Le quatrième matin, plus personne ne crie.
+?flag:haldane_vaincu :: Vous vous êtes battus tout un jour. À la fin, il s'est assis. « Ah », a dit Haldane. « Enfin. » Il t'a demandé de donner à manger à ses poules. Il t'a donné l'adresse. Il en a onze, et elles ont toutes un prénom.
+?flag:haldane_question :: « Ce que je voudrais ? » a répété Haldane, sa canne contre ta gorge. Personne ne le lui avait demandé en soixante-dix ans de service. Il a réfléchi. « Des poules », a-t-il dit. « J'en ai déjà. Mais je voudrais les voir. » Il est rentré à pied, à travers la bataille. On s'est écarté.
+?flag:haldane_capa :: Tu as tout donné. Tu ne savais pas où était le fond, et tu ne l'as pas trouvé. Quand la lumière est retombée, il y avait un cratère, et au bord du cratère, une canne. Autour, sur deux cents mètres, il y avait eu des gens. Des deux camps. Tu ne les avais pas vus.
+?flag:haldane_partout :: Il a coupé la craie, le vent, trois côtes de dieu. Tu n'y étais jamais. {capa} répondait à ta place, de tous les côtés, et ça a duré jusqu'au soir. « Je suis fatigué de vous », a fini par dire Haldane, très poliment. Il s'est assis, il a demandé s'il pouvait dormir un peu, et on ne l'a pas réveillé.
+?flag:haldane_rentre :: Il est resté longtemps l'épée levée. « On ne m'a jamais dit ça », a dit Haldane. Il a retiré ses deux manteaux, le clair et la soie, il les a pliés l'un dans l'autre, et il les a posés par terre, bien au milieu du champ. Il est parti en chemise. Il sifflait.
+?flag:haldane_bouclier :: Haldane avait retenu son coup, à cause du garçon. Pas toi. Tu as frappé à travers. Le vieux Saint est mort en regardant le petit, pas toi, et le petit est mort en te regardant. Il avait encore les mains jointes.
+?flag:haldane_mort_feint :: Tu es resté{|e} sous les manteaux deux jours et deux nuits. On a marché sur toi. On a prié sur toi. Quelqu'un t'a volé tes bottes en s'excusant. De là-dessous, tu as entendu la bataille s'user, puis finir.
+?flag:haldane_leve :: Tu t'es levé{|e}. On t'a vu{|e} marcher, avec cette ligne en travers du corps, et le jour qui passait au travers. Des deux côtés, les gens ont reculé. On raconte que tu n'as plus frappé personne. Tu ne t'en souviens pas. Tu avais surtout peur de tousser.
+?flag:sauve_hopital :: Quatorze cent quatre-vingt-dix. Tu as retenu une colline avec ton dos pendant qu'on les descendait. Quand tu es revenu{|e} à la porte, il n'y avait plus de porte. Corvin était assis devant, vivant, sur un tas de gens qui ne l'étaient plus. Il y en avait trois cents. Il ne t'a pas fait de reproche. Il t'a dit les noms.
+?flag:sauve_porte :: Tu as tenu la porte. Huit cents personnes sont sorties au matin, en se tenant par la ceinture. Au sud, il n'y avait plus de pente, plus de tentes, seulement une longue coulée blanche, très lisse, et un drap. La gamine au seau est restée un moment à regarder. « C'était plus, là-bas », a-t-elle dit. Elle ne t'accusait pas. Elle comptait.
+?flag:sauve_deux :: Il y a eu une seconde où tu étais aux deux endroits. On t'a vu{|e}. Les gens de la porte le jurent, ceux des tentes aussi. Ensuite, tu es tombé{|e}, d'un seul côté. Il paraît que tu parlais tout{|e} seul{|e}, et que tu te répondais.
+?flag:sauve_retourne :: Ils ont lâché leurs armes et ils ont couru avec toi. Deux cents hommes, dans la mauvaise direction, les bras vides. En passant devant la mêlée, ils criaient : « Les blessés ! » Et d'autres se sont mis à courir. À la fin, vous étiez trois mille à tenir la pente. On les a tous sortis. C'est la seule chose de cette guerre dont personne n'a honte.
+?flag:tard_creuse / flag:tard_repond :: Tu as creusé trois jours. Trois cent quatre, puis trois cent neuf. Le dernier a chanté tout le temps, sous la craie, pour qu'on le trouve. Tu n'arrives plus à ouvrir les mains.
+?flag:purge_reste :: Tu es resté{|e} trois jours là-haut. Tu as tout. Cent quarante-six papiers, cent quarante-six noms. La rousse s'appelait Maud. Le barbu s'appelait Ivar. Ils sont aux lignes soixante et une et soixante-deux.
+?flag:purge_descend :: Tu es tombé{|e} entre eux comme une pierre. « Courez », as-tu dit. Ils t'ont regardé{|e}, puis ils ont vu ton visage, et ils ont couru, tous les deux, dans le même sens. Au-dessus de toi, il y a eu un silence, comme quand quelqu'un pose ses cartes. Ils savent.
+?flag:purge_papiers :: Tu as les deux papiers. Le même grain, la même encre. « Celui-ci, s'il vous plaît », dit l'un. « Volontiers », répond l'autre. Les cavaliers, eux, ne savaient pas lire. On les choisit pour ça.
+?flag:purge_apprend :: Tu as tout regardé, avec attention. C'est élégant. Ça demande de la patience, et une bonne écriture. À un moment, tu as deviné quel serait le prochain nom, et c'était bien celui-là, et tu as été content{|e}. Tu y repenses, maintenant.
+?flag:purge_soutient :: Tu as soutenu le ciel. Ça n'a servi à rien. Mais il y a eu, à l'est ou à l'ouest, quelque chose qui ressemblait à un mouvement de recul. Très léger. Comme lorsqu'on trouve une braise dans un tas de cendres.
+?flag:purge_couche :: Tu es resté{|e} dans ton trou. Les fourmis de la plaine sont blanches. Tu les as regardées pendant trois jours transporter, grain par grain, des choses que tu préfères ne pas nommer.
+?flag:poussiere_fait :: Ça n'a pas fait de bruit. Tu avais raison. On t'a présenté des condoléances. Tu as trouvé tout de suite la bonne phrase, et c'est la facilité qui t'a réveillé{|e} cette nuit, pas le reste.
+?flag:poussiere_silence :: La lance est arrivée. Tu as eu tout le temps. Tu t'étais préparé une excuse, et personne ne te l'a demandée. Elle est encore là, toute prête, elle ne sert à rien.
+?flag:poussiere_face :: Tu as dit pourquoi. Tu as eu une réponse, la seule chose que tu n'avais pas prévue : « Oui. J'aurais fait pareil. » Puis tu l'as fait, et tu n'as pas trouvé que ça rendait les choses plus propres.
+?flag:poussiere_main :: Une main dans la tienne, poisseuse, étonnée. « J'étais sûr que tu allais me laisser là », as-tu entendu dans la poussière. « Moi aussi », as-tu répondu.
+La bataille dure trois jours, et le quatrième matin, il n'y a plus de bataille. Il n'y a pas de victoire non plus. Il y a eu un moment où quelqu'un s'est arrêté, et son voisin aussi.
+---
+Tu marches. Il fait beau. C'est presque ça, le pire. La craie est rose. Sous les grandes côtes, ils sont couchés, le clair et la soie, dans un désordre tranquille, et l'on voit, au milieu, ici et là, ceux qui brillaient. Des Maîtres. Des Saints. Il y a plus de Saints morts sur ces deux lieues qu'il n'en reste, sans doute, de vivants.
+Des gens sortent des trous. Ils ont des pelles. Personne ne les a envoyés.
+On entend une corne, à l'est. Puis une, à l'ouest. Le même air. Une trêve. Des hérauts passent au trot, et ils crient que les Souverains, dans leur sagesse, ont décidé d'épargner le sang de leurs peuples.
+Quelqu'un se met à rire, dans un trou, et n'arrive plus à s'arrêter.
+Et puis un cavalier vient vers toi. Il est tout propre. Il met pied à terre, il s'incline. Il a un message, de la bouche même. On t'attend. On te demande si tu as réfléchi. On te demande de t'agenouiller, voilà, simplement, et de dire une phrase.
+* prudent | T'agenouiller. Tu l'avais promis. -> a6_fin_serment ; aff loyaute+2 ; si flag:valor_loyal / flag:song_loyal
+* audacieux | « Dites-lui que je suis debout. » -> a6_fin ; aff courage+2 ; compte affront+1 ; flag champ_debout
+* rusé | « Dites-lui que je réfléchis encore. » -> a6_fin ; aff ruse+2 ; flag champ_reflechit
+* compatissant | Prendre une pelle, et lui en tendre une. -> a6_fin ; aff compassion+2 loyaute+1 ; flag champ_pelle
+* cruel | Le renvoyer attaché à son cheval, à l'envers, avec un bout d'os dans la bouche. -> a6_fin ; aff cruaute+2 ; compte affront+1 ; compte cruaute+1 ; flag champ_cheval ; bloque dtag:humains :: {defaut} : il est si jeune, et si propre. Tu le laisses remonter tout seul.
+
+=== a6_fin_serment
+@lieu plaine_dieux
+@special fin Le Serment Éternel
+@journal Le Serment Éternel | Tu as donné ton âme à un Souverain.
+Tu mets un genou dans la craie. Puis l'autre.
+?flag:valor_loyal :: Il est là. Il n'a pas eu à marcher. L'air sent le fer, et une main se pose sur ta tête, un gantelet, lourd, juste. Isolde se tient un pas derrière lui. Elle te regarde. Il y a, dans le coin de son œil, une petite chose qui brille, et elle l'essuie, et elle regarde son doigt sans comprendre ce que c'est.
+?!flag:valor_loyal :: Elle est là. Elle n'a pas eu à marcher. L'air sent la terre après l'orage, et une main se pose sur ta tête, légère, avec des racines au bout. Orel se tient un pas derrière elle. Il a remis ses gants. Il détourne les yeux, et chez lui, c'est un hurlement.
+« Dis », demande la voix.
+Tu dis la phrase. Elle est courte. Elle a dû être écrite par quelqu'un qui savait que l'on n'a pas beaucoup de souffle, dans ces moments-là.
+---
+Ça ne fait pas mal. On te l'avait dit.
+C'est comme quand on range une maison. Quelqu'un passe, de pièce en pièce, très soigneusement. Il ouvre les volets. Il prend les choses qui traînent, il les regarde, il les met dans une boîte. Un prénom. Le goût d'une soupe. Une peur que tu avais, enfant, et que tu avais fini par aimer. Il ne casse rien. Il étiquette la boîte, et il l'emporte.
+Et il fait propre, chez toi. Il fait très clair.
+[[Serment accepté.]]
+Tu te relèves. On te donne un manteau, et il te va. Tu as gagné soixante batailles, dans les années qui ont suivi. On t'a élevé une statue. On t'a envoyé{|e} tuer beaucoup de gens d'avenir, et tu y es allé{|e}, avec ponctualité.
+Une fois, sur un marché, un enfant t'a tendu un bol de soupe. Tu l'as pris. Tu l'as goûté. Tu es resté{|e} là, longtemps, le bol dans les mains, au milieu des gens, comme quelqu'un qui est entré dans une pièce et qui ne sait plus ce qu'il venait y chercher.
+Elle était très correcte.
+[[Le Saint ne s'appartient plus.]]
 
 === a6_fin
 @lieu plaine_dieux
 @special fin_acte 6
 @suite a7_debut
 @journal Fin de l'Acte VI | La guerre s'achève. Une autre commence.
-La bataille dure trois jours. Au soir du troisième, les deux armées se retirent, épuisées, sans vainqueur. Les Souverains déclarent une trêve. Ils ont obtenu ce qu'ils voulaient : la plaine est couverte de Saints et de Maîtres morts, et aucun d'entre eux ne les menacera plus.
-Sauf toi.
-Tu es Saint{|e}. Tu as survécu. Et tu sens, au fond de ton âme, que tu n'es plus très loin du sommet. Les Souverains le sentent aussi. Leurs regards, désormais, se tournent vers toi.
+?flag:champ_debout :: Le cavalier a répété la phrase, pour être sûr. « Debout », a-t-il dit, avec application. Il est parti. Au soir, tu as senti le vent changer, à l'est et à l'ouest, en même temps.
+?flag:champ_reflechit :: Le cavalier a noté. « On m'a dit que vous diriez ça », a-t-il avoué. « On m'a dit de répondre : pas trop longtemps. »
+?flag:champ_pelle :: Il a regardé la pelle comme si elle allait le mordre. Puis il a retiré ses gants blancs. Il a creusé jusqu'au soir, très mal, en pleurant un peu. Il n'est pas retourné porter ta réponse. C'en était une.
+?flag:champ_cheval :: On l'a vu traverser toute la plaine, à l'envers, au petit trot. Quelques-uns ont ri. Des deux côtés. Tu sais qu'on te le fera payer, et tu as trouvé que ça en valait la peine, jusqu'à ce que tu apprennes son âge.
+Il a fallu onze jours pour enterrer tout le monde. On n'a pas séparé les couleurs. On n'avait plus la patience.
+Les armées sont rentrées. Elles ont reculé de six lieues, exactement. Dans le monde éveillé, on a fait sonner des cloches, et dans les rues, on s'est embrassé. Sur les écrans, on a montré les Souverains, deux silhouettes très loin l'une de l'autre, et quelqu'un a parlé de courage.
+---
+La plaine est vide, maintenant. Elle ne garde pas les empreintes. Il reste, sous les côtes, des petites pierres blanches, bien alignées, sans nom, à perte de vue. Un vieux dieu mort, couché sur le flanc, a l'air de les compter.
+Ils ont eu ce qu'ils voulaient. Ceux qui montaient sont sous la craie.
+Tous, sauf quelques-uns. Sauf Nephis. Sauf un garçon qui vit dans les ombres. Sauf toi.
+Tu es Saint{|e}. Tu ne vieilliras plus, dit-on. La nuit, quand tu fermes les yeux, tu sens au-dessus de ta tête une dernière marche, toute proche. Et, de chaque côté de la marche, quelqu'un qui te regarde.

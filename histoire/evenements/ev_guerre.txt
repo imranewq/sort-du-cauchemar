@@ -45,7 +45,7 @@ Puis la colline du sud se déroule. Un serpent. Il est en os. Il s'est fait avec
 [[Serpent des Ossuaires. Grand Démon.]]
 Les deux armées reculent, ensemble, avec une coordination qu'elles n'ont jamais eue. Entre elles, il reste un poste de secours. Une vingtaine de brancards, des deux camps. Un infirmier agite un drap blanc en direction du serpent.
 Le serpent n'a jamais entendu parler du drap blanc.
-* audacieux | Te planter devant, et le faire tourner. -> @retour ; aff courage+3 ; compte affront+1 ; flag exploit_serpent ; test aff:courage>=58 / aff:survie>=70 sinon ev_guerre_serpent_blesse
+* audacieux | Te planter devant, et le faire tourner. -> @retour ; aff courage+3 ; compte affront+1 ; test aff:courage>=58 / aff:survie>=70 sinon ev_guerre_serpent_blesse ; flag exploit_serpent
 + Tu frappes la première vertèbre. Rien. La deuxième. Tu entends ton propre bras. À la quatrième, l'énorme tête s'incline, te considère, et change de trottoir. Derrière toi, les deux armées crient ton nom. Elles s'en veulent aussitôt.
 * compatissant | Porter les brancards. Deux par deux, le plus vite possible. -> @retour ; aff compassion+2 ; flag serpent_brancards ; blessure dos_serpent Dos rompu :: Tu as porté douze blessés pendant que la terre se soulevait. Quelque chose a lâché dans ton dos, et tu dors assis{|e}.
 + Seize sur vingt. L'infirmier est resté avec les quatre derniers, avec son drap. Le serpent est passé, et il n'y avait plus qu'une longue trace lisse, comme un doigt sur une table. On a trouvé un bout de tissu blanc, bien plus loin.

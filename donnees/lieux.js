@@ -85,6 +85,7 @@ export const LIEUX = {
   chateau:        { nom: 'Le Château Lumineux', monde: 'reves', amb: 'interieur', x: 260, y: 160 },
   fleche_ecarlate:{ nom: 'La Flèche Écarlate', monde: 'reves', amb: 'cendres', x: 245, y: 60 },
   plaine_dieux:   { nom: 'La Plaine des Dieux Morts', monde: 'reves', amb: 'ruines', x: 300, y: 250 },
+  machoire:       { nom: 'La Mâchoire du Dieu', monde: 'reves', amb: 'ruines', x: 285, y: 215 },
   domaine_valor:  { nom: 'Le Domaine de Valor', monde: 'reves', amb: 'neige', x: 370, y: 210 },
   domaine_song:   { nom: 'Le Domaine de Song', monde: 'reves', amb: 'temple', x: 370, y: 280 },
   citadelle_libre:{ nom: 'La Citadelle des Sans-Clan', monde: 'reves', amb: 'brume', x: 330, y: 220 },
