@@ -1,152 +1,581 @@
 # =====================================================================
-# QUATRIÈME CAUCHEMAR A : LA TOUR DES MILLE ROIS
-# Une tour de royaumes morts empilés, le Premier Roi.
+# QUATRIÈME CAUCHEMAR A : LA TOUR DES MILLE ROIS (version longue)
+#  1. Le pied (q7_01), l'escalier (q7_02, combat, mort possible), le premier
+#     palier (q7_03).
+#  2. Le Roi de Fer (q7_04, combat), la halte (q7_05), un étage au choix
+#     (q7_06_enfants, chantier, conseil, nephis).
+#  3. La Reine des Miroirs (q7_07), le Roi Mendiant (q7_08), la dernière
+#     marche (q7_09, sans bonne issue).
+#  4. Le Premier Roi (q7_10, combat) : quatre victoires, une mort (q7_mort)
+#     et la fin définitive « Le Millième Roi » (q7_fin_roi).
+# La vérité (secret) : le gardien n'a jamais été roi. C'est le maçon. Il a
+# bâti la Tour, il a vu ce que le trône faisait à celui qui s'assoit (il en
+# fait un étage), et il jette les prétendants dans le vide pour les sauver.
+# 999 rois se sont assis. Il en manque un pour que la Tour soit finie.
+# Lien avec l'Acte VIII : derrière le trône, un maillon de chaîne scellé.
+# Réserve « tour » (evenements/ev_tour.txt).
+# Flags lus plus loin : trone_cede, trone_brise, trone_pris,
+# exploit_cauchemar4, secret_cauchemar4.
 # =====================================================================
 
 === q7_01
 @lieu tour_base
 @effets decouvre tour_base ; flag cauchemar4
 @journal La Tour des Mille Rois | Ton Quatrième Cauchemar commence.
+Il n'y a pas de chute, cette fois. Tu fais un pas, et l'autre pied se pose ailleurs.
 [[Saint{|e}. Ton Quatrième Cauchemar commence.]]
+[[Le premier voulait savoir si tu pouvais survivre. Le deuxième, à quoi tu servais. Le troisième, ce que tu étais prêt{|e} à finir. Le quatrième veut savoir qui monte.]]
 [[Rôle : Héritier{|e} sans Nom.]]
 [[Épreuve : atteins le trône au sommet de la Tour.]]
-Tu te tiens au pied d'une tour si haute que son sommet disparaît au-dessus des nuages. Une tour de pierre noire, faite d'étages empilés, chacun d'un style différent, comme si mille royaumes morts avaient été posés les uns sur les autres.
-Autour de la tour, des milliers d'autres prétendants. Des princes, des généraux, des usurpateurs, en armures de toutes les époques. Tous héritiers. Tous sans nom. Tous veulent le trône. Une seule personne l'atteindra.
-?flag:alliance_finale :: Parmi eux, une silhouette aux cheveux argentés, en armure de prince. Nephis. Le Sort l'a placée dans le même Cauchemar que toi. Votre rendez-vous est déjà commencé.
-La porte de la tour s'ouvre. Les prétendants se ruent à l'intérieur.
-* audacieux | Te jeter dans la mêlée et entrer parmi les premiers. -> q7_02 ; aff courage+2 ambition+1 ; flag entree_force
-* rusé | Attendre que les autres se massacrent dans l'escalier, puis monter. -> q7_02 ; aff ruse+2 survie+1 ; flag entree_ruse
-* compatissant | Aider un prétendant blessé à se relever, et entrer avec lui. -> q7_02 ; aff compassion+2 ; flag entree_allie ; rel Pretendant+15 allié "Un prétendant sans nom que tu as aidé au pied de la Tour."
-* prudent | Chercher une autre entrée : une tour aussi vieille a forcément des failles. -> q7_02 ; aff curiosite+2 ; flag entree_secrete
+D'abord, tu crois que c'est une montagne. Puis tu vois les fenêtres.
+Elle monte. C'est tout ce qu'on peut en dire, au début. Elle monte jusqu'aux nuages, elle les traverse, et on la voit encore au-dessus, fine comme un fil. Elle n'est pas d'une seule pierre. Il y a un château de granit, posé sur un temple de marbre, posé sur une ville de brique avec ses rues et ses cheminées, posée sur autre chose encore. Des royaumes. Quelqu'un a pris des royaumes entiers, et il les a empilés, comme un enfant empile des cubes.
+Dans certains, il y a de la lumière.
+---
+Vous êtes des milliers, au pied. Des princes en armure dorée, des généraux couturés, des petites reines de dix ans avec leur nourrice. Un homme a apporté son propre fauteuil. Des marchands vendent des cordes, des bénédictions, des plans qui sont tous différents.
+Un greffier passe avec un encrier. Il te prend la main, sans demander, et il écrit un chiffre dans ta paume.
+1000.
+Il regarde le chiffre. Il regarde ta figure. Il a l'air de quelqu'un qui voit arriver la fin d'une très longue journée. « Le Millième », dit-il. « Bien. Bonne montée. » Et il jette son encrier, et il s'en va, et il ne note plus personne.
+?flag:alliance_finale :: À cent pas, au milieu d'un cercle que personne n'ose franchir, il y a une armure blanche et des cheveux d'argent. Nephis tourne la tête. Elle te trouve tout de suite. Elle lève la main pour te montrer sa paume : 999. Elle hausse un sourcil. C'est ce qui lui sert de rire.
+À côté de toi, un garçon énorme, avec un collier d'oignons autour du cou, essaie de lire sa propre main à l'envers. « C'est un 6 ou un 9 ? » te demande-t-il. « Moi, c'est Ostrel. J'ai trois villages. Enfin, ma grand-mère a trois villages. Elle m'a dit : monte, tu verras bien. »
+Une cloche sonne. Les portes s'ouvrent, hautes comme des falaises. Derrière, il y a un escalier, large de trente pas. Il n'y a rien d'autre.
+Trois mille personnes regardent la même marche.
+?dtag:peur :: Quelque chose, tout en haut, se penche pour voir. {defaut} l'a senti avant toi, et tes genoux aussi.
+* audacieux | Partir devant. La première marche est à toi. -> q7_02 ; aff courage+2 ambition+1 ; flag entree_force
+* rusé | Laisser passer la foule, et compter les cris. -> q7_02 ; aff ruse+2 survie+1 ; flag entree_ruse
+* compatissant | Dire au garçon aux oignons de rester derrière toi. -> q7_02 ; aff compassion+2 ; flag entree_allie ; rel Ostrel+20 allié "Héritier de trois villages. Il porte ses oignons autour du cou. Il monte pour faire plaisir à sa grand-mère."
+* prudent | Faire le tour de la Tour. Un mur aussi vieux a forcément des trous. -> q7_02 ; aff curiosite+2 ; flag entree_secrete
 
 === q7_02
+@lieu tour_base
+@combat
+@journal L'escalier | Trois mille personnes, une seule marche à la fois.
+?flag:entree_force :: Tu es le premier pied sur la première marche. La pierre est tiède. Elle s'enfonce un peu, comme une touche de piano, et loin au-dessus de toi, quelque chose compte. Derrière, ça hurle, ça pousse.
+?flag:entree_ruse :: Tu t'assois sur une caisse. Tu comptes. À quatre cents, tu cesses. Quand tu poses enfin le pied sur l'escalier, il est glissant, et ceux qui montent encore sont ceux qui savent tuer.
+?flag:entree_allie :: Ostrel monte dans ton dos, si près qu'il te marche sur les talons. « Pardon », dit-il. « Pardon, madame. Pardon, monsieur. » Il s'excuse auprès des morts. Une hache arrive sur ta nuque. Il l'arrête avec un bouclier de bois, et il lui dit pardon aussi.
+?flag:entree_secrete :: Le trou est là, au nord, derrière les ronces. Un conduit de cheminée. Tu y montes dans la suie, le dos contre la brique, pendant une heure. Et tu débouches exactement là où il ne fallait pas : au milieu de l'escalier, au milieu de la mêlée.
+C'est un abattoir en pente. Les gens d'en haut tombent sur les gens d'en bas. On se bat pour une marche, on la gagne, et le poids de tous ceux qui poussent vous écrase dessus. Une petite reine crie à sa nourrice de fermer les yeux.
+---
+Et puis tu comprends la règle. Tu la comprends en voyant un général, un grand, avec une moustache grise, lever le pied, et ne pas pouvoir le reposer. Il est tout seul, il est devant, et la marche ne veut pas de lui. Alors quelqu'un meurt, juste derrière. Et le pied du général descend, d'un coup, et il monte.
+Une marche. Un mort.
+Tout le monde l'a vu en même temps que toi. Il y a un silence, très bref, le silence de trois mille personnes qui font la même opération.
+« Oh non », dit une voix, quelque part.
+L'escalier a cent quarante marches jusqu'au palier. Tu es à la quatre-vingt-sixième. Le général à la moustache se retourne, son épée au clair, et c'est toi qu'il regarde. Il a l'air navré. Il a l'air de quelqu'un qui a des enfants.
+[[Le Général des Marches. Saint. Humain.]]
+« Il m'en faut encore cinquante-trois », dit-il. « Je vais tâcher d'être propre. »
+?dtag:tuer :: Une marche, un mort. {defaut} te serre déjà la poitrine, par avance.
+* audacieux | Te battre contre lui, et contre lui seul. Le prendre à la gorge, et le porter jusqu'en haut. -> q7_03 ; aff courage+3 ; compte affront+1 ; compte meurtre+1 ; test aff:courage>=66 / aff:survie>=77 sinon q7_02_blesse ; flag marche_general
+* cruel | Faire l'opération. Cinquante-quatre marches. Commencer par les plus lents. -> q7_03 ; aff cruaute+3 survie+2 ; compte meurtre+1 ; compte cruaute+1 ; flag marche_compte ; div Dans l'escalier de la Tour, tu as payé cinquante-quatre marches avec cinquante-quatre personnes. ; bloque dtag:tuer / dtag:humains :: {defaut} : le plus lent a dix ans, et une nourrice. Tu ne peux pas.
+* rusé | Il y a une rampe. Personne n'a dit qu'une rampe était une marche. -> q7_03 ; aff ruse+3 ; test aff:ruse>=48 / aff:curiosite>=52 / flag:entree_secrete & aff:curiosite>=44 sinon q7_02_blesse ; flag marche_rampe
+* prudent | Couvrir ceux qui t'entourent avec {capa}, et refuser de monter tant qu'on se tue. -> q7_03 ; aff loyaute+2 compassion+1 ; si famille:garde / famille:soin / famille:parole / famille:esprit ; compte commande+1 ; flag marche_greve
+* audacieux | Franchir cinquante-quatre marches d'un seul coup, avec {capa}. -> q7_03 ; aff courage+2 ; si famille:mouvement / famille:force / famille:ombre / famille:element ; test aff:courage>=56 / aff:survie>=70 / aff:ruse>=46 sinon q7_02_blesse ; flag marche_bond
+* rusé | Écouter la Tour avec {capa} : quand a-t-elle son compte ? -> q7_03 ; aff curiosite+2 ; si famille:perception / famille:mort ; flag marche_ecoute
+* compatissant | T'allonger sur la marche, et leur dire de passer. -> q7_mort_escalier ; aff compassion+3 ; flag marche_offerte ; si !flag:entree_allie & aff:compassion>=74
+
+=== q7_mort_escalier
+@lieu tour_base
+@special mort
+Tu t'allonges. La pierre est tiède. Tu leur dis de passer.
+Tu t'étais dit : un{|e} Saint{|e}, ça doit bien valoir cinquante-quatre marches. Le général te regarde, l'épée basse. « Vous n'êtes pas sérieu{x|se|x} », dit-il. Puis il voit que si. Il retire son gant. Il pose la main sur ton front, comme on bénit, comme on vérifie une fièvre.
+C'est propre. Il avait promis.
+---
+La Tour compte. Une marche. Une seule.
+Le pied du général monte, et se pose, et s'arrête. Il reste là, un genou plié, à te regarder. Il ne lui en faut plus que cinquante-deux. La petite reine se met à pleurer.
+En bas, dans la poussière, un greffier ramasse un encrier. Il soupire. Il le rebouche. « Le Millième », appelle-t-il d'une voix fatiguée. « On attend toujours le Millième. »
+[[Le Saint a péri.]]
+
+=== q7_02_blesse
+@lieu tour_base
+@effets blessure genou_marche Genou écrasé :: Cent personnes t'ont piétiné{|e} dans l'escalier de la Tour. Le genou droit plie dans les deux sens. ; flag marche_pietine
+@journal Piétiné{|e} | Tu as monté cinquante marches sur le dos des autres, et eux sur le tien.
+Ce n'est pas le général qui t'a. C'est la foule. Tu étais prêt{|e} à tout, sauf à ce qu'on te bouscule.
+Tu tombes. On te marche sur la main, sur la cheville, sur la figure. Ce n'est pas méchant. Tu sens ton genou tourner dans un sens qui n'existe pas, et tu as la seule pensée raisonnable de la journée : un{|e} Saint{|e}, mourir comme ça, dans un escalier, comme un jour de soldes.
+Quelqu'un s'abat en travers de toi. C'est le général. Il a une petite lance dans le dos, une lance d'enfant, avec un ruban. Il te regarde de tout près. Il a les yeux bleus.
+« Allez-y », souffle-t-il. « Profitez-en. Ne gâchez pas ça. »
+---
+Et la marche s'ouvre sous toi. Un mort, une marche. Tu rampes. Il en tombe un autre, et tu rampes encore. Tu ne tues personne. Tu montes quand même. Tu montes sur ce que font les autres, le visage dans la pierre, et la Tour, imperturbable, inscrit chaque marche à ton nom.
+Une main énorme t'attrape par le col. Elle sent l'oignon.
+« Il en reste onze », dit Ostrel, tout pâle. « Je vous porte ou vous me portez ? »
+* prudent | Te laisser porter. -> q7_03 ; aff survie+2 ; rel Ostrel+20 allié "Héritier de trois villages. Il t'a porté{|e} sur les onze dernières marches."
+* audacieux | Te lever. Sur l'autre jambe. -> q7_03 ; aff courage+2 ; rel Ostrel+10 allié "Héritier de trois villages. Il t'a tendu l'épaule. Tu as fait semblant de ne pas en avoir besoin."
+
+=== q7_03
+@lieu tour_base
+@journal Le premier palier | Il reste cent sept prétendants.
+?flag:marche_general :: Tu l'as porté. Il était à moitié mort, tu avais une main sur sa gorge et l'autre sous son bras, et vous avez monté comme deux ivrognes. À la dernière marche, il est mort pour de bon, et ton pied s'est posé sur le palier. « C'est ce que j'aurais fait », a-t-il dit. Tu ne lui avais rien demandé.
+?flag:marche_compte :: Cinquante-quatre. À la vingtième, tu ne regardais plus. À la quarantième, c'était devenu un travail, avec un rythme, et une crampe à l'épaule. On s'écarte de toi, sur le palier. Une nourrice est assise contre le mur, les bras vides, et elle continue de bercer.
+?flag:marche_rampe :: La rampe est large, en marbre, un peu grasse. Tu l'as remontée à quatre pattes, avec un sérieux absolu, au-dessus de trois mille personnes en train de s'entretuer. Certains ont levé la tête. Une trentaine t'ont suivi{|e}. La petite reine glissait. Sa nourrice la poussait par les fesses.
+?flag:marche_greve :: Tu as tendu {capa} sur quatre mètres, puis sur dix. « On ne monte plus », as-tu dit. On t'a traité{|e} de tous les noms. Puis quelqu'un s'est assis. Puis cent. La Tour a attendu. Elle n'avait jamais eu de grève. Au bout de six heures, avec un craquement vexé, l'escalier s'est couché, tout plat, comme un chemin.
+?flag:marche_bond :: Tu n'as pas touché une seule marche. Tu es resté{|e} en l'air, au-dessus d'eux, une seconde entière. Tu as vu tous les visages levés. Tu as atterri sur le palier, et derrière toi, la Tour a fait payer aux autres les cinquante-quatre marches que tu lui devais.
+?flag:marche_ecoute :: La Tour respire. Elle a faim, mais comme on a faim par habitude. Tu as entendu, tout au fond, le chiffre qu'elle attendait, et il ne parlait pas de morts. Il parlait de places. Tu as crié : « Laissez-la, elle a fini ! » On t'a cru{|e} parce que l'escalier s'est tu, au même instant.
+?flag:marche_pietine :: On t'a posé{|e} contre un mur. Un médecin d'un royaume que tu ne connais pas a remis ton genou à peu près dans l'axe. Il s'est excusé. D'habitude, il soigne des chevaux.
+C'est une grande salle ronde, avec des fauteuils. Des cruches d'eau. Du pain frais. Sur le mur, une main très ancienne a gravé une liste. Des noms de rois. Il y en a neuf cent quatre-vingt-dix-neuf.
+?dtag:runes :: Les lettres se brouillent. {defaut}. C'est Ostrel qui te lit la liste, à voix basse, en se trompant sur la moitié des noms.
+---
+« Vous étiez trois mille », dit une voix fraîche. « Cent sept. C'est une bonne année. »
+L'homme est accoudé à la cheminée. Il est beau, d'une beauté soigneuse. Il porte du velours blanc, et il n'y a pas une tache dessus. Dans sa paume, un chiffre : 12.
+« Adhémar », dit-il. « Je suis déjà monté onze fois. On finit par connaître la maison. » Il verse à boire à tout le monde, comme s'il recevait. « Je vous explique. Chaque étage est un royaume. Chaque royaume a eu un roi, et chaque roi est monté s'asseoir là-haut. Et il a gagné, notez bien. Ils ont tous gagné. » Il sourit. « Alors, on pourrait se demander pourquoi la place est toujours libre. Mais curieusement, personne ne se le demande. »
+« Pourquoi ? » dit Ostrel, qui se le demande.
+Adhémar le regarde, comme on regarde un chien qui aurait parlé.
+« Il faut laisser quelque chose à chaque étage », reprend-il. « Une arme, un ami, une idée. On monte léger, ou on ne monte pas. Et tout en haut, un seul passe la porte. » Il lève son verre, vers toi en particulier. « Reposez-vous. Le Fer nous attend. »
+Le feu craque. Les cent sept se regardent, et chacun compte.
+* compatissant | T'asseoir à côté de la petite reine, et partager ton pain. -> ~tour*2>q7_04 ; aff compassion+2 ; flag palier_reine
++ Elle s'appelle Aude. Elle a neuf ans et demi. Son royaume a brûlé pendant qu'elle montait l'escalier : elle l'a vu par la fenêtre. « Je monte quand même », dit-elle, la bouche pleine. « Sinon, ça n'aura servi à rien. » Dans la nuit, elle vient dormir contre ton dos. Au matin, elle est repartie devant. Il y a une croûte de pain dans ta poche.
+* rusé | Demander à Adhémar ce qu'il laisse, lui, aux étages. -> ~tour*2>q7_04 ; aff ruse+2 curiosite+1 ; flag palier_adhemar
++ « Les autres », dit-il avec simplicité. Il fait tourner son vin. « On ne vous oblige pas à laisser quelque chose à vous. » Le lendemain matin, on est cent quatre. Il n'y a pas une tache sur son velours.
+* prudent | Lire la liste jusqu'au bout. -> ~tour*2>q7_04 ; aff curiosite+3 ; flag palier_liste ; bloque dtag:runes :: {defaut} : la liste danse, et tu dois fermer les yeux.
++ Neuf cent quatre-vingt-dix-neuf noms, et l'écriture ne change jamais. Une seule main, du premier au dernier. Celle d'un ouvrier, pas celle d'un scribe : appuyée, régulière, avec un petit coup de burin en trop au bout de chaque ligne, comme un soupir. En bas, il a déjà poli la place du suivant.
+* audacieux | Te lever, et annoncer que personne ne laissera personne. -> ~tour*2>q7_04 ; aff courage+2 loyaute+1 ; compte commande+1 ; flag palier_serment
++ On te regarde. Quelqu'un ricane. Puis Ostrel se lève, avec ses oignons, puis un vieux capitaine, puis deux sœurs qui se partagent une couronne. Vous êtes neuf. « Neuf, c'est bien », dit Ostrel. Au troisième étage, vous serez six. Mais il n'y en aura aucun que tu auras laissé.
+
+# ---------------------------------------------------------------------
+# 2. LE ROI DE FER
+# ---------------------------------------------------------------------
+
+=== q7_04
 @lieu tour_fer
+@combat
 @effets decouvre tour_fer
-@journal Le Roi de Fer | Le premier étage gardé.
-?flag:entree_force :: L'escalier est un abattoir. Tu y laisses une partie de ton souffle et beaucoup de sang qui n'est pas le tien.
-?flag:entree_ruse :: Quand tu montes enfin, l'escalier est jonché de prétendants. Ceux qui restent sont les plus forts. Mais ils sont fatigués.
-?flag:entree_allie :: Le prétendant que tu as aidé monte à tes côtés. Il ne parle pas. Il pare un coup qui t'était destiné.
-?flag:entree_secrete :: Tu trouves une fissure dans le mur nord, un ancien conduit de cheminée. Tu montes seul{|e}, dans le noir, sans croiser personne.
-Le premier étage est une salle d'armes immense, sous un plafond de chaînes. Au centre, sur un trône de fer, un roi en armure qui n'a jamais retiré son casque.
+@journal Le Roi de Fer | « Nul ne monte sans m'avoir vaincu. »
+Il y a eu des étages. Tu ne les comptes plus. Un royaume de neige où l'on marche sur le toit des maisons. Un royaume de vignes, sans une grappe. Une ville où tout le monde s'est caché, il y a mille ans, pour faire une surprise au roi, et attend encore, derrière les meubles, en retenant son souffle.
+Et puis l'escalier débouche dans le bruit.
+C'est une forge, haute comme une cathédrale. Des chaînes pendent du plafond, des milliers, et au bout de chaque chaîne, il y a une épée. Elles se balancent un peu. Elles tintent. Au centre, sur un trône d'enclumes, un homme est assis dans une armure noire. Il n'y a pas de jointures. Pas de fente pour les yeux. On l'a forgée sur lui.
 [[Le Roi de Fer. Tyran Maudit.]]
-« Nul ne monte sans m'avoir vaincu », dit-il. « Nul ne m'a jamais vaincu. »
-* audacieux | L'affronter en duel. -> q7_03 ; aff courage+3 ; test aff:courage>=28 / flag:exploit_sommet / flag:exploit_guerre & aff:courage>=22 sinon q7_fer_blesse ; flag fer_vaincu
-* rusé | Remarquer qu'il ne quitte jamais son trône, et passer derrière lui. -> q7_03 ; aff ruse+2 curiosite+1 ; flag fer_contourne
-* compatissant | Lui demander depuis combien de temps il attend que quelqu'un le batte. -> q7_03 ; aff compassion+2 curiosite+1 ; flag fer_libere
-* cruel | Laisser les autres prétendants l'user, puis frapper. -> q7_03 ; aff cruaute+2 survie+1 ; flag fer_vaincu
+« Nul ne monte sans m'avoir vaincu », dit-il. Ça résonne comme dans un puits. « Nul ne m'a vaincu. »
+---
+Vous êtes quarante, à présent. Un prince s'avance, tout de suite, un grand blond qui a répété. Il salue. Le Roi de Fer ne se lève pas. Il tend le bras. Une épée se décroche du plafond et vient dans sa main, et le prince est en deux morceaux, et une chaîne se balance, vide, et une autre épée, celle du prince, s'y accroche en grinçant.
+« Qui a forgé tout ça ? » murmure Ostrel, le nez en l'air.
+Toutes ces lames. Il y en a des simples, des riches, des ébréchées. Tu les regardes, et tu comprends que personne ne les a forgées ici. Elles ont été apportées.
+Le casque se tourne vers toi. Il y a très longtemps que rien n'a bougé dans ce trône, sauf le bras. La rouille a soudé les bottes au sol. Des araignées ont fait leur toile entre son épaule et le dossier.
+« Le Millième », dit le Roi de Fer. Une épée se met à trembler au-dessus de ta tête. « Approche. »
+Derrière toi, Adhémar a croisé les bras. Il a pris une chaise.
+?dtag:defi :: « Nul ne m'a vaincu. » {defaut} a entendu ça comme une insulte personnelle.
+* audacieux | Approcher. Prendre la première épée qui tombe, et la lui rendre. -> q7_05 ; aff courage+3 ; compte affront+1 ; test aff:courage>=67 / aff:survie>=78 / flag:exploit_guerre & aff:courage>=58 sinon q7_fer_blesse ; flag fer_vaincu ; flag exploit_sommet ; bloque blessure:genou_marche :: Avec ce genou, tu ne ferais pas trois pas dans la forge.
+* rusé | Regarder ses bottes. Passer derrière le trône, tout simplement. -> q7_05 ; aff ruse+2 curiosite+1 ; test aff:ruse>=47 / aff:curiosite>=50 sinon q7_fer_blesse ; flag fer_contourne
+* compatissant | Lui demander depuis quand il attend que quelqu'un le batte. -> q7_05 ; aff compassion+2 curiosite+1 ; test aff:compassion>=77 / aff:curiosite>=52 / famille:parole / famille:esprit sinon q7_fer_blesse ; flag fer_libere ; bloque dtag:voix :: {defaut} : la question reste coincée, et l'épée n'attend pas.
+* cruel | Pousser les autres devant, un par un, et regarder comment il frappe. -> q7_05 ; aff cruaute+2 survie+2 ; compte cruaute+1 ; compte meurtre+1 ; flag fer_use ; div Tu as usé le Roi de Fer avec onze prétendants avant de le tuer. ; bloque dtag:humains :: {defaut} : la main que tu poses dans le dos d'Ostrel ne pousse pas. Elle tapote.
+* audacieux | Décrocher toutes les épées d'un coup avec {capa}. -> q7_05 ; aff courage+2 ; si famille:force / famille:element / famille:mouvement / famille:ombre ; compte affront+1 ; test aff:courage>=58 / aff:ruse>=46 / aff:survie>=71 sinon q7_fer_blesse ; flag fer_pluie
+* prudent | Encaisser avec {capa}, coup après coup, jusqu'à ce que la rouille le trahisse. -> q7_05 ; aff survie+2 loyaute+1 ; si famille:garde / famille:soin / famille:mort / famille:perception ; flag fer_encaisse ; blessure sternum_fer Sternum fendu :: Tu as encaissé quarante et un coups du Roi de Fer. Le sternum s'est fendu au trente-huitième. Rire est une très mauvaise idée.
 
 === q7_fer_blesse
 @lieu tour_fer
-@journal Le prix du fer | Le Roi de Fer t'a marqué{|e}.
-Le Roi de Fer te frappe une seule fois, et le coup te traverse comme une vérité. Tu tombes. Tu te relèves. Tu tombes encore.
-Au troisième relèvement, il incline la tête. « Têtu{|e} », dit-il. « Ça suffira. » Et il s'écarte, et te laisse monter, comme on laisse passer quelqu'un qu'on respecte trop pour l'achever.
-Tu montes avec une épaule brisée et la certitude que tu n'as pas gagné cet étage. On te l'a donné.
-* prudent | Continuer. -> q7_03 ; flag fer_donne
+@effets blessure epaule_fer Épaule de fer :: Une des épées du plafond t'est entrée dans l'épaule, et la pointe est restée. Elle tinte quand il va se passer quelque chose. ; flag fer_donne
+@journal Le prix du fer | Le Roi de Fer t'a laissé{|e} passer.
+Il frappe une seule fois. Tu ne vois pas le bras. Tu vois ton propre manteau, à dix pas, cloué au mur, et tu te demandes qui l'a mis là. Puis tu t'aperçois que tu es dedans.
+L'épée est entrée au-dessus de la clavicule. Elle est petite. C'est une épée de fille, avec une fleur gravée sur la garde.
+Tu te décloues. Ça prend un moment. Tu retournes au milieu de la forge.
+« Encore ? » dit le Roi de Fer.
+Tu tombes. Tu te relèves. Il t'abat du plat, du pommeau, du poing. Tu reviens. Ce n'est plus du courage. C'est une espèce d'entêtement stupide, le même qui te ramenait tous les matins, autrefois, dans une file d'attente où il n'y aurait rien pour toi.
+---
+La neuvième fois, le bras de fer s'arrête en l'air.
+« Il y en avait une comme vous », dit la voix, dans le puits. « Petite. Avec une fleur. Elle s'est relevée vingt fois. Je n'ai pas su m'arrêter. » Le casque penche un peu. « On ne m'a jamais dit que j'avais le droit. »
+Il baisse le bras. Toutes les chaînes tintent ensemble.
+« Passe », dit-il. « Gardez l'épée. Dites que vous m'avez vaincu. Ça ferait plaisir à tout le monde. »
+Et l'escalier est là, derrière lui, comme s'il y avait toujours été.
+* audacieux | « Je dirai que vous vous êtes arrêté. » -> q7_05 ; aff courage+1 loyaute+2 ; flag fer_dit
+* prudent | Hocher la tête, et passer avant qu'il change d'avis. -> q7_05 ; aff survie+2 ; flag fer_passe
 
-=== q7_03
+=== q7_05
+@lieu tour_mendiant
+@journal La halte | Entre deux royaumes, un palier sans maître.
+?flag:fer_vaincu :: Tu as pris l'épée du prince blond, encore chaude. Trois passes. À la quatrième, tu as frappé là où la rouille avait commencé, sous l'aisselle. L'armure s'est ouverte d'un coup, comme une huître. Dedans, il n'y avait presque rien. Un vieil homme tout blanc, tout nu, qui clignait des yeux. « Ah », a-t-il dit. « Il fait frais. »
+?flag:fer_contourne :: Tu as marché en rond, sur la pointe des pieds. Les épées tombaient là où tu étais une seconde plus tôt. Et puis tu as été derrière le trône, et il n'a pas pu se retourner. « C'est de la triche », a dit le Roi de Fer, au bout d'un moment. Il avait l'air ravi. « Personne n'avait jamais pensé à tricher. »
+?flag:fer_libere :: « Depuis quand ? » a répété le Roi de Fer. Il a réfléchi. On entendait les chaînes. « Je ne voulais pas gagner », a-t-il dit. « Je voulais que ça s'arrête. Et vous étiez tous si faibles. » Tu as trouvé la première soudure, sous l'oreille, et tu as passé la nuit à le découper avec une lime. Il est parti par l'escalier, vers le bas, en chemise.
+?flag:fer_use :: Onze. Tu les as poussés sans avoir l'air. Il frappait toujours de droite à gauche, et le onzième lui a coincé le bras en tombant. Ça t'a suffi. Ostrel n'a rien vu. Il t'a félicité{|e}. Adhémar, lui, a applaudi, sans bruit, du bout des doigts.
+?flag:fer_pluie :: Neuf mille épées. {capa}, et toutes les chaînes ont cédé en même temps. Il a levé la tête, et tu jurerais avoir entendu, sous le casque, un « enfin ». Quand ça s'est arrêté de tomber, il n'y avait plus de trône. Il y avait un hérisson de fer, et le silence.
+?flag:fer_encaisse :: Quarante et un coups. Le bras s'est mis à grincer au trentième. Au quarante et unième, le coude a cédé, et le bras tout entier est tombé par terre, avec l'épée. Vous l'avez regardé tous les deux. « Eh bien, voilà », a dit le Roi de Fer. Il t'a laissé{|e} passer avec beaucoup de courtoisie.
+?flag:fer_dit :: Tu l'as entendu se rasseoir, derrière toi. Puis tu as entendu autre chose, une fois que tu avais tourné dans l'escalier. Des chaînes. Il décrochait les épées, une par une. Il les posait par terre.
+?flag:fer_passe :: Tu ne t'es pas retourné{|e}. L'épaule tinte à chaque marche. Ostrel, derrière, disait merci au Roi de Fer, longuement, comme on remercie après un dîner.
+Vous êtes dix-neuf. Le palier est nu, ouvert sur le vide. Les nuages sont en dessous. L'air a un goût de métal, et le ciel, à cette hauteur, n'est plus tout à fait bleu.
+---
+Ostrel fait cuire des oignons sur un bouclier. Il a donné sa couverture à quelqu'un, puis sa deuxième couverture. Il mange en regardant le bord.
+« On a laissé quoi, nous, au Fer ? » demande-t-il. « Adhémar a dit qu'on laisse quelque chose à chaque étage. Moi, je ne vois pas ce que j'ai laissé. »
+Tu cherches. Tu as froid, d'un froid nouveau. Au bout d'un moment, tu trouves. Tu te rappelles le nom de la rue où tu as grandi, mais pas sa couleur. Tu ne sais plus si elle montait ou si elle descendait.
+« Moi non plus », dis-tu.
+Il y a quatre portes, sur ce palier. C'est la première fois qu'on a le choix. Sous l'une passe un rire d'enfant. De la deuxième, qui donne sur l'extérieur, vient un bruit de marteau, régulier, lointain. Derrière la troisième, Adhémar parle à voix basse, et on l'écoute. La quatrième est en flammes. En flammes blanches.
+Ostrel te tend un oignon. « Je vous suis », dit-il. « Moi, je n'ai pas d'avis. »
+* compatissant | La porte des rires. -> q7_06_enfants ; aff compassion+1
+* rusé | La porte du dehors, et le bruit de marteau. -> q7_06_chantier ; aff curiosite+2
+* cruel | La porte d'Adhémar. Autant savoir ce qui se prépare. -> q7_06_conseil ; aff ruse+1 ambition+1
+* audacieux | La porte en flammes. Tu sais très bien qui est derrière. -> q7_06_nephis ; aff loyaute+2 ; si flag:alliance_finale
+
+=== q7_06_enfants
+@lieu tour_miroirs
+@journal Le Royaume des Enfants | Ici, on n'a jamais laissé personne grandir.
+C'est une chambre, grande comme une plaine. Le sol est un tapis. Des tours de cubes montent jusqu'aux nuages peints. Ils sont trois cents. Le plus vieux doit avoir dix ans.
+« Un grand ! » crie quelqu'un, et vous êtes encerclés d'épées en bois.
+Ils t'expliquent. Ils parlent tous en même temps. Leur roi avait huit ans. Il était très bon à cache-cache. Un jour, il est monté voir là-haut, et il a promis de revenir pour le goûter. Le goûter est prêt. Il est toujours prêt. Il y a des tartines, sur une longue table, avec une place vide au bout, et un petit coussin.
+« Il s'est bien caché », dit une fille aux dents écartées, avec respect. « On cherche depuis longtemps. »
+Ostrel s'est assis par terre. Il a trois enfants sur chaque genou. Il ne dit rien, et il regarde les nuages peints en se mordant l'intérieur des joues.
+---
+La fille te prend à part. Elle s'appelle Berthe. C'est elle qui commande, en attendant.
+« Toi, tu montes », dit-elle. « Tu vas le voir. » Elle te met quelque chose dans la main. Une couronne. Elle est en carton doré, elle est minuscule, elle a été recollée. « Il l'a oubliée. Il doit avoir l'air bête, sans. »
+Tu regardes la couronne. Tu penses aux neuf cent quatre-vingt-dix-neuf noms, sur le mur. Tu te demandes à quelle ligne il est.
+« Tu lui dis qu'il a gagné », dit Berthe. « Tu lui dis qu'il peut sortir. »
+Elle attend. Elle a l'air de savoir très bien ce que valent les réponses des grands.
+* compatissant | Promettre. -> q7_07 ; aff compassion+3 ; flag etage_promesse ; flag couronne_carton
+* audacieux | Lui dire que tu crois qu'il ne reviendra pas. -> q7_07 ; aff courage+1 loyaute+2 ; flag etage_verite ; flag couronne_carton
+* rusé | Lui demander à quoi il ressemblait, et ce qui lui faisait peur. -> q7_07 ; aff curiosite+3 ; flag etage_question ; flag couronne_carton
+* cruel | Prendre une tartine, et la porte du fond. -> q7_07 ; aff survie+2 cruaute+1 ; flag etage_tartine
+
+=== q7_06_chantier
+@lieu tour_sommet
+@journal Le chantier | Quelqu'un entretient la Tour, de l'extérieur.
+C'est un échafaudage. Des planches, des cordes, un seau. Et le vide, dessous, si profond qu'il en devient abstrait. Ostrel prend une grande inspiration, il ferme les yeux, et il te suit en te tenant par la ceinture.
+Le marteau s'est arrêté. Mais il est là, posé sur une pierre, le manche encore tiède. À côté, une truelle, un fil à plomb, et un repas : un quignon de pain, un oignon.
+« Il a bon goût », murmure Ostrel, les yeux toujours fermés. Il a senti l'oignon.
+Tu regardes le mur. Sur les royaumes, à l'extérieur, là où personne ne passe, chaque pierre est signée. Une petite marque de maçon : un trait, un cercle. La même en bas, la même en haut. Un seul homme a posé tout ça.
+---
+Et sous la dernière marque, il a écrit. Ce n'est pas gravé pour qu'on le lise. C'est gravé comme on se parle.
+« Le Roi veut une tour. Je lui fais une tour. »
+Puis, plus haut : « Le Roi s'est assis. La tour a pris un étage. Je n'ai pas posé cet étage. »
+Plus haut encore, l'écriture tremble. « Un autre est monté. Je lui ai dit non. Il a ri. Un étage. »
+« Un autre. »
+« Un autre. »
+« J'ai pris les couronnes de ceux qui restaient. Je les ai mises. Peut-être que si j'ai l'air d'un roi, ils auront peur. »
+Le vent siffle dans les planches. La dernière ligne est récente. Il y a de la poussière fraîche dans les lettres.
+« J'en ai jeté douze ce mois-ci. Douze sauvés. »
+[[Tu as découvert un secret.]]
+« Ça veut dire quoi ? » demande Ostrel. Tu le lui dis. Il ouvre les yeux, cette fois.
+* rusé | Prendre le fil à plomb. Il lui dira que tu as lu. -> q7_07 ; aff curiosite+3 ; flag secret_macon ; flag chantier_plomb ; souvenir Fil à Plomb du Maçon :: Un plomb au bout d'une ficelle. Il indique toujours le bas. Tout en haut de la Tour, c'est une information précieuse.
+* compatissant | Laisser un deuxième oignon à côté du sien. -> q7_07 ; aff compassion+3 ; flag secret_macon ; flag chantier_oignon
+* audacieux | Écrire une ligne, sous la sienne. « Je monte. Je ne m'assiérai pas. » -> q7_07 ; aff courage+2 loyaute+1 ; flag secret_macon ; flag chantier_ligne
+
+=== q7_06_conseil
+@lieu tour_fer
+@journal Les gens raisonnables | Adhémar a un plan, et il y a une place pour toi.
+Ils sont six autour d'une table. Des têtes froides, des mains propres. Il y a une carafe. Adhémar te désigne la septième chaise, sans interrompre sa phrase.
+« ...puisqu'un seul passe la porte, il est absurde d'arriver à douze. On se gênerait. » Il te sert. « Nous parlions justement du garçon aux oignons. »
+Ostrel est resté sur le palier. On l'entend chanter, un peu faux, de l'autre côté du mur.
+« La Porte des Miroirs veut quelque chose de cher », explique Adhémar. « Un bijou, elle le recrache. Un bras, à la rigueur. Un ami, elle est aux anges. Il se trouve qu'on ne fait pas plus ami que ce garçon. Il est l'ami de tout le monde. On pourrait passer à sept, avec lui. » Il réfléchit. « En le partageant. »
+---
+Personne ne sourit. Ce ne sont pas des monstres. L'une d'eux, une reine aux cheveux gris, fixe le fond de son verre.
+« J'ai quarante mille personnes, en bas », dit-elle. « Si je monte, elles vivent. C'est ce qu'on m'a dit. Je ne connais pas ce garçon. » Elle s'arrête. « Il m'a donné sa couverture. »
+« Voilà », dit doucement Adhémar. « C'est exactement ce qui lui donne de la valeur. »
+Il pose devant toi un petit rouleau de corde. C'est bien fait, avec un nœud coulant.
+« Vous, il vous suivrait n'importe où », dit-il. « Vous n'aurez qu'à lui dire de venir voir la vue. »
+De l'autre côté du mur, Ostrel a oublié les paroles. Il recommence au début.
+* cruel | Prendre la corde. -> q7_07 ; aff cruaute+3 ambition+2 ; compte trahison+1 ; flag conseil_corde ; rel Ostrel+0 mort "Il t'a suivi{|e} pour voir la vue." ; div Tu as vendu Ostrel à la Porte des Miroirs. ; bloque dtag:loyaute / dtag:humains :: {defaut} : il a chanté ton nom à la place des paroles qu'il a oubliées. Tu reposes la corde.
+* rusé | Prendre la corde, et la passer au cou d'Adhémar. -> q7_07 ; aff ruse+2 courage+2 ; compte meurtre+1 ; flag conseil_adhemar ; bloque dtag:tuer :: {defaut} : la corde te tombe des mains au premier tour.
+* audacieux | Renverser la table. « Le premier qui le touche passe par la fenêtre. » -> q7_07 ; aff courage+2 loyaute+2 ; compte affront+1 ; flag conseil_table
+* compatissant | Te tourner vers la reine aux cheveux gris. « Elle est chaude, sa couverture ? » -> q7_07 ; aff compassion+3 ; flag conseil_couverture
+
+=== q7_06_nephis
+@lieu tour_miroirs
+@journal 999 | Nephis a brûlé un royaume entier pour s'asseoir cinq minutes.
+Derrière la porte, il n'y a plus rien. Des murs noirs, un plafond ouvert. Nephis est assise au milieu des cendres, le dos droit, les mains ouvertes sur les genoux. La peau de ses paumes est à vif, et elle se reforme sous tes yeux, et on voit sur son visage ce que ça lui coûte.
+« Il y avait des gens ? » demandes-tu.
+« Non », dit-elle. « Je leur avais dit de sortir. » Elle attend un peu. « Presque tous. »
+Tu t'assois à côté d'elle. Ostrel, gêné, reste sur le seuil, puis il vient poser un oignon cuit entre vous deux, sur une ardoise, et il s'éloigne sur la pointe des pieds.
+« Qui est-ce ? »
+« Ostrel. »
+« Je l'aime bien », décide Nephis.
+---
+Elle mange la moitié de l'oignon. Exactement la moitié.
+« Il n'y a qu'un trône », dit-elle ensuite.
+Vous le savez depuis le pied de la Tour. Vous n'en avez parlé ni l'un ni l'autre, et ça faisait du bruit.
+« Je suis 999. Tu es 1000. J'ai lu la liste. » Elle regarde ses mains. « J'ai compté, moi aussi. Il manque un nom, un seul. Je pensais que je saurais quoi faire en arrivant ici. J'ai pensé que je serais plus rapide que toi. Et puis j'ai pensé que je n'aimais pas y penser. »
+Le vent soulève un peu de cendre. Elle dit la suite d'une voix parfaitement égale :
+« Si je monte, je peux les tuer tous les deux. Valor et Song. Il me faut ce rang. Toi aussi. L'un de nous va demander à l'autre de s'écarter. Je préférerais qu'on le dise ici. »
+* compatissant | « Il est à toi. Je t'ouvrirai le chemin. » -> q7_07 ; aff loyaute+3 compassion+1 ; flag nephis_cede ; rel Nephis+15 allié "Tu lui as promis le trône de la Tour, assis{|e} dans la cendre."
+* audacieux | « Le premier en haut. Sans tricher. » -> q7_07 ; aff courage+2 ambition+1 ; flag nephis_course ; rel Nephis+10
+* rusé | « Et si personne ne s'asseyait ? » -> q7_07 ; aff curiosite+3 ; flag nephis_personne_assis ; rel Nephis+10
+* cruel | Lui promettre de t'écarter. Et ne pas le penser. -> q7_07 ; aff ambition+3 ruse+1 ; compte mensonge+1 ; flag nephis_ment ; bloque dtag:mensonge :: {defaut} : « Je le veux », dit ta bouche, et Nephis hoche la tête.
+
+# ---------------------------------------------------------------------
+# 3. LES MIROIRS, LE MENDIANT, LA DERNIÈRE MARCHE
+# ---------------------------------------------------------------------
+
+=== q7_07
 @lieu tour_miroirs
 @effets decouvre tour_miroirs
 @journal La Reine des Miroirs | L'étage où l'on se rencontre soi-même.
-?flag:fer_libere :: Le Roi de Fer a retiré son casque, pour la première fois depuis des siècles. Dessous, un vieil homme fatigué qui t'a remercié{|e} d'avoir posé la question. Puis il s'est levé de son trône et il est parti, simplement, par l'escalier, vers le bas.
-L'étage suivant est une galerie de miroirs. Des milliers. Dans chacun, tu te vois, à un âge différent, dans un lieu différent : les Périphéries, le Col, la Cité Sombre, le Quadrant Sud, la Plaine.
-Au fond de la galerie, une reine de verre. Elle a ton visage.
+?flag:etage_promesse :: « Promis juré ? » a demandé Berthe. Elle a craché dans sa main. Tu as craché dans la tienne. La couronne de carton est contre ta poitrine, et elle ne pèse rien, et tu ne sens qu'elle.
+?flag:etage_verite :: « Je sais », a dit Berthe. Elle a regardé par-dessus son épaule, pour voir si les autres écoutaient. « Mais il faut bien que quelqu'un mette la table. Tu lui donnes quand même. » Elle a refermé tes doigts sur la couronne de carton.
+?flag:etage_question :: « Il avait les genoux sales », a dit Berthe. « Et il avait peur du noir. Il ne le disait pas. Il disait : je préfère quand on laisse la porte ouverte. » Tu as rangé la couronne de carton contre ta poitrine.
+?flag:etage_tartine :: La tartine était rassise. Mille ans, à peu près. En sortant, tu as entendu Berthe dire : « C'est pas grave. Le prochain sera plus gentil. »
+?flag:chantier_plomb :: Le fil à plomb pend à ta ceinture. À mesure que vous montez, il ne pend plus tout à fait droit. Il penche vers la Tour, comme s'il en avait peur, ou envie.
+?flag:chantier_oignon :: Ostrel a insisté pour choisir l'oignon lui-même. « Pas un germé », a-t-il dit. Une heure plus tard, à travers le mur, vous avez entendu un bruit étrange. Quelqu'un qui n'avait pas ri depuis longtemps, et qui vérifiait s'il savait encore.
+?flag:chantier_ligne :: Tu as gravé ta phrase. Une heure plus tard, à travers le mur, le marteau a repris. Trois coups, une pause. Trois coups. « Il repasse sur tes lettres », a dit Ostrel.
+?flag:conseil_corde :: « Oh oui, la vue », a dit Ostrel. Il t'a tenu{|e} par la manche à cause du vertige. La Porte des Miroirs l'a pris très délicatement. Il a eu le temps de se retourner. Il ne t'en voulait pas, il cherchait seulement ce qu'il avait fait de mal. Vous êtes passés à sept. Tu portes un collier d'oignons. Tu ne sais pas quand tu l'as ramassé.
+?flag:conseil_adhemar :: Le velours blanc a pris une tache. Une seule. Il l'a regardée avec horreur, et c'est la dernière chose qu'il a faite. La Porte des Miroirs l'a accepté sans difficulté : tout le monde l'admirait. « Il est où, le monsieur ? » a demandé Ostrel. « Parti devant », as-tu dit.
+?flag:conseil_table :: La carafe a volé, la chaise d'Adhémar aussi. Il a eu un petit rire essoufflé. « Vous êtes sentimental{|e}. J'en ai connu onze, des comme vous. » Ostrel a passé la tête par la porte. « Vous m'avez appelé ? » Personne n'a répondu. Il a ramassé les verres.
+?flag:conseil_couverture :: La reine aux cheveux gris a reposé son verre. « Oui », a-t-elle dit. « Elle est très chaude. » Elle est sortie, elle est allée s'asseoir à côté d'Ostrel, et elle lui a appris les paroles qu'il avait oubliées. La table a perdu une chaise, puis deux. Adhémar est resté avec sa carafe.
+?flag:nephis_cede :: Elle n'a pas dit merci. Elle a mis longtemps à répondre. « Personne ne m'a jamais rien laissé », a-t-elle dit. « Je ne sais pas comment on fait. » Vous vous êtes séparés à la porte suivante : la Tour n'a voulu ouvrir qu'un escalier chacun.
+?flag:nephis_course :: « Sans tricher », a répété Nephis, et elle a tendu la main, et tu l'as serrée, à vif comme elle était. À la porte suivante, la Tour a ouvert deux escaliers. Tu l'as entendue partir en courant. Elle courait vraiment.
+?flag:nephis_personne_assis :: Elle t'a regardé{|e} longuement. « Une tour sans roi », a-t-elle dit. « Ça tombe. » Elle a réfléchi. « Bien. » Et elle a eu un vrai sourire, terrible, bref comme une allumette. À la porte suivante, la Tour a ouvert deux escaliers.
+?flag:nephis_ment :: Elle t'a cru{|e}. Elle a hoché la tête, elle a fini l'oignon, elle a dit : « Merci. » Tu aurais préféré qu'elle doute. À la porte suivante, la Tour a ouvert deux escaliers, et tu as été content{|e} de ne pas l'avoir en face de toi.
+L'étage est une galerie. Elle est longue d'une lieue, et il n'y a que des miroirs. Dans chacun, il y a toi. Toi sous un auvent, un bol dans les mains. Toi sur le Rivage Oublié, les lèvres noires. Toi dans la neige, dans la craie, dans le rouge d'une ville. Chacun fait le geste qu'il faisait. Chacun lève les yeux quand tu passes.
+---
+Au bout, il y a une femme de verre. Elle a ta taille. Elle a ton visage, et elle le porte mieux que toi.
 [[La Reine des Miroirs. Terreur Maudite.]]
-« Je suis tout ce que tu as fait », dit-elle avec ta voix. « Pour monter, il faut m'accepter. »
-?flag:sacrifie :: Dans les miroirs, tu vois ceux que tu as sacrifiés. Ils te regardent. Ils ne t'accusent pas. Ils attendent.
-?compte:mensonge>=4 :: Dans les miroirs, tu entends tous tes mensonges, en même temps, comme un chœur.
-* compatissant | Accepter tout ce que tu as fait, le bon et le pire. -> q7_04 ; aff compassion+1 loyaute+1 curiosite+1 ; test !flag:sacrifie / aff:compassion>=24 / aff:loyaute>=24 sinon q7_miroir_lutte ; flag miroir_accepte
-* audacieux | Briser les miroirs, tous. -> q7_04 ; aff courage+2 ; flag miroir_brise
-* rusé | Regarder seulement les miroirs où tu ne te reconnais pas. -> q7_04 ; aff curiosite+3 ; flag miroir_inconnu
-* cruel | Dire à la Reine que tu ne regrettes rien. -> q7_04 ; aff cruaute+2 ambition+1 ; flag miroir_refus
+« Je suis tout ce que tu as fait », dit-elle. C'est ta voix, celle que tu as quand tu es seul{|e}. « Il n'y a pas de combat, ici. Tu regardes, et tu me dis si c'est toi. Beaucoup préfèrent rester. »
+Elle montre le bord de la galerie. Il y a des gens assis devant les cadres. Certains y sont depuis si longtemps que leur manteau a fait des racines.
+?flag:sacrifie :: Dans les miroirs les plus proches, il y a ceux que tu as donnés pour passer. Ils ne t'accusent pas. Ils sont debout, les bras le long du corps, comme sur un quai de gare. Ils attendent que tu les reconnaisses.
+?compte:mensonge>=4 :: Il y a aussi des miroirs qui parlent. Tous tes mensonges, à voix basse, en même temps. De loin, on dirait une prière.
+?flag:conseil_corde :: Dans le tout dernier, il y a un gros garçon qui te tient par la manche, et qui admire la vue.
+?blessure:nombre>=2 :: Elle regarde tes blessures une par une, avec attention. Les siennes sont aux mêmes endroits. Les siennes sont propres.
+« Alors ? » demande la Reine des Miroirs. « C'est toi ? »
+* compatissant | « Oui. Tout. Même celui-là. » -> ~tour*3>q7_08 ; aff compassion+1 loyaute+2 ; test !flag:sacrifie & aff:compassion>=68 / aff:compassion>=80 / aff:loyaute>=58 sinon q7_miroir_lutte ; flag miroir_accepte ; guerit tout
++ Tu les prends un par un. C'est long, une lieue. Tu dis « oui » à chacun, et chacun s'éteint, soulagé, comme une fenêtre le soir. À la fin, il n'y a plus que la Reine, qui te ressemble moins. « C'est rare », dit-elle. Elle pose sa main froide sur tes blessures, et elles s'en vont dans le verre. C'est elle qui les garde.
+* audacieux | Briser les miroirs. Tous. -> ~tour*3>q7_08 ; aff courage+2 ; compte affront+1 ; flag miroir_brise ; blessure eclats_miroir Éclats de miroir :: Tu as brisé une lieue de miroirs à mains nues. Il en reste des éclats sous la peau, et dans chacun, quelqu'un de minuscule te regarde.
++ Tu casses. Tu casses jusqu'à ne plus sentir tes poings. Elle ne te retient pas. « Ça ne les efface pas », dit la Reine, au milieu du fracas. « Ça les multiplie. » Quand tu montes, le sol crisse, et dans chaque éclat, il y a encore toi, tout petit, tout entier.
+* rusé | Chercher le miroir où tu ne te reconnais pas. -> ~tour*3>q7_08 ; aff curiosite+3 ; flag miroir_inconnu
++ Il est derrière la Reine. Elle a essayé de le cacher avec sa robe. Tu y es assis{|e} sur un trône de pierre, très droit{|e}, et tu souris, et ton corps descend, descend, il devient des murs, des fenêtres, un étage. « Celui-là n'est pas encore arrivé », dit la Reine, gênée. Tu le regardes longtemps. Elle s'écarte.
+* cruel | « C'est moi. Et je n'en regrette pas un. » -> ~tour*3>q7_08 ; aff cruaute+2 ambition+2 ; flag miroir_refus ; test aff:cruaute>=42 / aff:ambition>=29 sinon q7_miroir_lutte
++ Elle attend un tremblement de ta voix. Il ne vient pas. La Reine des Miroirs recule d'un pas, et tous les autres toi, dans tous les cadres, reculent aussi. « J'ai peur de toi », dit-elle avec étonnement. « Je suis toi, et j'ai peur de toi. » Elle te tient la porte.
+* prudent | Traverser les yeux fermés, en suivant le mur avec {capa}. -> ~tour*3>q7_08 ; aff survie+3 ; compte recul+1 ; si famille:perception / famille:ombre / famille:garde / famille:mouvement / famille:esprit ; flag miroir_ferme
++ Une lieue, les paupières serrées. Ils t'appellent. Ils connaissent tous les noms qu'on t'a donnés, y compris les gentils. À un moment, une petite main prend la tienne, dans le noir, et t'accompagne un bout de chemin. Tu sais très bien de quel âge il s'agit. Tu n'ouvres pas les yeux. À la porte, elle te lâche.
 
 === q7_miroir_lutte
 @lieu tour_miroirs
-@journal La lutte | Tu as dû te battre contre toi-même.
-Tu essaies d'accepter. Tu n'y arrives pas. Les visages de ceux que tu as sacrifiés sont trop nets, trop proches.
-La Reine des Miroirs sort de son cadre, et c'est toi qui sors avec elle. Vous vous battez, toi contre toi, pendant un temps qui n'a pas de durée. Quand tu te relèves, tu ne sais plus très bien lequel des deux a gagné.
-Tu montes quand même. Une part de toi est restée dans un miroir.
-* prudent | Continuer. -> q7_04 ; flag part_perdue
+@effets blessure reflet_perdu Reflet perdu :: Une part de toi est restée dans la galerie. Aucun miroir ne te répond plus. Par moments, tu oublies ce que tu allais ressentir. ; flag part_perdue
+@journal La lutte | Tu t'es battu{|e} contre toi, et quelqu'un a gagné.
+« Non », dit la Reine des Miroirs, très doucement. « Tu mens. Je le sais, c'est ma bouche. »
+Elle sort de son cadre. Le verre fait un petit bruit de glace en mars. Et tu es là, en face de toi, avec tes propres mains, ta propre façon de porter le poids sur la jambe droite.
+Il n'y a pas de combat plus idiot. Tu frappes, et tu connais la parade. Tu feintes, et ça te fait sourire. Tu essaies de te tuer avec beaucoup d'application, et tu t'aperçois que tu y mets, au fond, une énergie ancienne, une énergie qui attendait.
+« Ah », dit l'autre, sa main autour de ta gorge. « Tu vois. »
+---
+Ça se termine contre un cadre. Il se brise. L'un de vous deux passe au travers.
+Celui qui reste se relève. Il s'époussette. Il regarde ses paumes : dans la droite, un chiffre, mille. À l'endroit. C'est donc toi. Probablement.
+Dans le miroir voisin, quelqu'un tape contre la vitre, du plat de la main, sans un bruit. Tu regardes ailleurs.
+Ostrel aurait remarqué la différence, penses-tu. Tu te demandes laquelle.
+* prudent | Monter sans te retourner. -> ~tour*3>q7_08 ; aff survie+2 ; flag lutte_monte
++ Derrière toi, les coups contre la vitre ralentissent, puis s'arrêtent. Au bout de cent marches, tu essaies de siffler quelque chose, un air que tu connais. Tu as la mélodie. Tu ne sais plus pourquoi tu l'aimais.
+* compatissant | Poser ta paume sur la vitre, contre la sienne. -> ~tour*3>q7_08 ; aff compassion+3 ; flag lutte_paume
++ De l'autre côté, on s'arrête de taper. La main s'ajuste, doigt contre doigt. C'est froid, puis ça ne l'est plus. Vous restez comme ça un moment, sans savoir lequel des deux est resté dehors. Puis l'un de vous monte l'escalier. Il boite un peu, et l'autre aussi, dans le verre.
 
-=== q7_04
+=== q7_08
 @lieu tour_mendiant
 @effets decouvre tour_mendiant
-@journal Le Roi Mendiant | L'avant-dernier étage.
-?flag:miroir_inconnu :: Dans un miroir, tu as vu une version de toi que tu ne connais pas : un{|e} Souverain{|e} assis{|e} sur un trône de ruines, au milieu d'un monde vide. Tu as détourné les yeux.
-?flag:miroir_brise :: Les éclats des miroirs t'ont suivi{|e} dans l'escalier. Ils murmurent encore.
-L'avant-dernier étage est vide, sauf pour un vieil homme en haillons, assis contre le mur, une écuelle à la main. Il porte une couronne de paille.
-« Le Roi Mendiant », dit-il en souriant. « Le seul qui n'a jamais rien gardé. » Il tend son écuelle. « Donne-moi quelque chose. N'importe quoi. Ce que tu donnes, tu ne l'emporteras pas plus haut. »
-* compatissant | Lui donner ton Souvenir le plus précieux. -> q7_05 ; aff compassion+3 ; flag don_souvenir
-* prudent | Lui donner un éclat d'âme, sans valeur. -> q7_05 ; aff survie+1 ; flag don_eclat
-* audacieux | Lui donner ton nom. -> q7_05 ; aff courage+2 curiosite+2 ; flag don_nom
-* cruel | Ne rien lui donner, et passer. -> q7_05 ; aff cruaute+1 ambition+2 ; flag don_refus
+@journal Le Roi Mendiant | Celui qui est monté, qui a vu, et qui est redescendu d'un étage.
+Plus personne ne te précède. Les autres sont tombés, ou se sont assis, ou ont trouvé un royaume qui leur plaisait. L'escalier est étroit, maintenant. Il est usé au milieu. Sur chaque marche, il y a la même marque de maçon, un trait, un cercle. Tu la vois depuis le premier étage. Tu ne t'étais jamais demandé pourquoi c'était toujours la même.
+?!statut:Ostrel=mort :: Derrière toi, il y a un souffle de bœuf et une odeur d'oignon. Ostrel a perdu trente livres et une botte. « Ma grand-mère m'avait dit : tu verras bien », répète-t-il à chaque palier. « Eh bien, je vois. »
+L'étage est vide. Pas de royaume. Quatre murs, une fenêtre, un vieil homme assis par terre avec une écuelle. Il porte une couronne de paille. Il est en train de nourrir un pigeon, et il ne sait pas que le pigeon est mort depuis longtemps, ou bien il le sait.
+« Encore un », dit-il au pigeon. « Et l'air têtu. » Puis, à toi : « Assieds-toi. C'est le dernier endroit de la Tour où ça ne coûte rien. »
+---
+« J'étais le deux cent douzième », raconte le Roi Mendiant. « J'avais un pays tout en longueur, avec des pommiers. Je suis monté. J'ai battu tout le monde. J'ai vu le trône. » Il émiette du pain qui n'existe pas. « Et j'avais mal au dos. Alors je me suis dit : je vais m'étirer d'abord. Et pendant que je m'étirais, j'ai regardé derrière. »
+« Derrière quoi ? »
+« Derrière le trône. Tu devrais. Les gens ne regardent jamais derrière un trône. » Il secoue la tête. « Je suis redescendu d'un étage. Je n'ai pas osé plus. En bas, ils m'attendaient avec des drapeaux. »
+Il tend son écuelle. Elle est vide, et si profonde que tu n'en vois pas le fond.
+« Donne-moi quelque chose », dit-il. « C'est la règle. Ce que tu me donnes, tu ne l'auras pas là-haut. Réfléchis bien. Ce n'est pas forcément une perte. »
+?dtag:souvenirs :: Donner un Souvenir ? {defaut} ricane : tu n'es déjà pas très sûr{|e} de ceux que tu portes.
+* compatissant | Lui donner le Souvenir auquel tu tiens le plus. -> q7_09 ; aff compassion+3 ; flag don_souvenir ; bloque dtag:souvenirs :: {defaut} : aucun Souvenir n'accepte de quitter tes mains, ou d'y venir.
+* audacieux | Lui donner ton nom. -> q7_09 ; aff courage+2 curiosite+2 ; flag don_nom
+* rusé | Lui donner ce chiffre, dans ta paume. -> q7_09 ; aff ruse+3 ; test aff:ruse>=54 / flag:secret_macon / aff:curiosite>=58 sinon q7_08_refus ; flag don_chiffre
+* cruel | Ne rien lui donner. Tu as déjà payé. -> q7_09 ; aff ambition+3 cruaute+1 ; flag don_refus
+* prudent | Lui donner un éclat d'âme, et surveiller son visage. -> q7_09 ; aff survie+2 ; flag don_eclat
 
-=== q7_05
+=== q7_08_refus
+@lieu tour_mendiant
+@journal Un chiffre qui tient | Le chiffre n'a pas voulu partir.
+Tu frottes. Le vieux crache dans l'écuelle, il y trempe un coin de sa manche, il frotte avec toi. L'encre ne bouge pas. Elle est descendue. En regardant bien, on la voit sous la peau, sur l'os.
+« Il y tient », dit le Roi Mendiant. « Ou c'est toi qui y tiens. » Il relève la tête, et il te regarde avec une curiosité sans malice. « Tu y tiens ? »
+Tu ouvres la bouche pour dire non.
+Mille. Le dernier. Celui pour qui l'on a jeté l'encrier. Tu te rappelles les files d'attente. Tu te rappelles les listes où tu n'étais pas, les portes, les « on vous écrira ». Et toute la Tour, les royaumes, les morts, l'escalier, qui t'attendaient, toi. C'est absurde. C'est une chose très petite et très chaude, au creux de ta main.
+« Voilà », dit le vieux. « Moi aussi, j'avais un joli chiffre. »
+---
+Il n'insiste pas. Il retourne à son pigeon.
+« Donne autre chose, alors. N'importe quoi. Un bouton. » Il sourit avec les trois dents qui lui restent. « Mais méfie-toi, là-haut. Il va te parler. Il parle très bien, ce chiffre. Il a une voix comme la tienne, en mieux. »
+* prudent | Lui donner un bouton. -> q7_09 ; aff survie+2 ; flag don_bouton
+* cruel | Fermer le poing dessus, et monter. -> q7_09 ; aff ambition+3 ; flag don_refus
+
+=== q7_09
+@lieu tour_mendiant
+@journal La dernière marche | Une seule personne passe la porte.
+?flag:don_souvenir :: Il l'a pris à deux mains. Il l'a regardé comme un tableau. « C'était un beau jour », a-t-il dit. Tu ne sais plus de quel jour il parle. Il te reste une forme, dans la poche, à l'endroit où ça faisait un poids.
+?flag:don_nom :: Tu l'as dit, une dernière fois, et l'écuelle l'a gardé. Ça n'a pas fait mal. Ça a fait comme lorsqu'on ôte un sac après une longue marche : tu as failli tomber en avant. Tu montes plus vite. Tu ne sais plus qui monte.
+?flag:don_chiffre :: Tu as frotté, et l'encre est venue. Un petit serpent noir, qui s'est tortillé au fond de l'écuelle. Le vieux a reculé avec son pigeon. « Oh là », a-t-il dit. « Elle ne va pas aimer ça. » Tout en bas, sous neuf cent quatre-vingt-dix-neuf étages, quelque chose a grincé.
+?flag:don_refus :: « Comme tu voudras », a dit le Roi Mendiant. Il t'a suivi{|e} des yeux avec tristesse. « Tu verras », a-t-il dit au pigeon. « Celui-là va s'asseoir. »
+?flag:don_eclat :: Il a pris l'éclat, il l'a mordu, il a fait la grimace. « Du toc », a-t-il dit. « Mais tu m'as regardé pendant que tu me le donnais. C'est déjà ça. »
+?flag:don_bouton :: Il a cousu le bouton à sa manche, tout de suite. Il n'y avait aucune boutonnière en face. Il en a été très content.
+L'escalier se termine sur une porte. Elle n'est pas grande. Il y a une dalle de chaque côté : une devant, une à gauche, usée, en creux.
+Quand tu montes sur la première, la porte s'ouvre. Quand tu en descends, elle se referme. Tu essaies avec une pierre, avec ton sac, avec ton arme. La porte ne bronche pas. La dalle de gauche veut quelqu'un. Elle ne le rend pas : tout autour, dans la pierre, il y a des chevilles. Des dizaines. Coupées net, grises, polies par les passages.
+« Un seul passe la porte », avait dit Adhémar.
+---
+?!statut:Ostrel=mort :: Ostrel a compris en même temps que toi. Il est plus vif qu'on ne croit. Il pose son sac. Il enlève son collier, il te le met autour du cou, il arrange un oignon.
+?!statut:Ostrel=mort :: « J'ai bien réfléchi », dit-il. « Trois villages, ma grand-mère s'en occupe très bien. Moi, là-haut, je ne saurais pas quoi dire. » Il est vert de peur. « Il faut juste rester debout, c'est ça ? Je sais faire, ça. »
+?!statut:Ostrel=mort :: Il a déjà un pied en l'air.
+?statut:Ostrel=mort :: La reine aux cheveux gris est arrivée derrière toi. Elle est la dernière des sept. Elle regarde la dalle, les chevilles, puis le collier d'oignons à ton cou. « Il en aurait eu les pieds, lui », dit-elle. « Il serait monté là-dessus sans qu'on le lui demande. » Elle s'assoit sur une marche. « Quarante mille personnes », dit-elle encore, à personne.
+?flag:alliance_finale :: Loin sur ta droite, par une fente du mur, tu vois un autre escalier, et une lueur blanche qui monte. Nephis est seule devant sa porte. Elle a posé sa propre main sur la dalle, et elle tire son épée.
+Une corne sonne au-dessus de vous. Elle est très grave, elle fait trembler les dents. On t'attend.
+* compatissant | Le tirer en arrière, et bloquer la dalle avec ton propre bras, jusqu'à ce qu'elle cède. -> q7_10 ; aff compassion+2 courage+2 ; flag dalle_bras ; blessure main_grise Main grise :: Tu as tenu la dalle de la dernière porte. Ta main gauche est en pierre jusqu'au poignet. On y voit encore les lignes. ; si !statut:Ostrel=mort
+* rusé | Le laisser faire. Et lui dire merci. -> q7_10 ; aff survie+2 loyaute+1 ; flag dalle_ostrel ; flag sacrifie ; rel Ostrel+0 mort "Il est resté debout sur la dalle pour que tu passes. Il sait faire, ça." ; si !statut:Ostrel=mort
+* prudent | L'envoyer en bas, chez sa grand-mère. Et te débrouiller. -> q7_10 ; aff compassion+1 survie+1 ; flag dalle_renvoi ; si !statut:Ostrel=mort ; test aff:survie>=74 / aff:ruse>=52 / famille:force / famille:ombre / famille:mouvement sinon q7_09_pied
+* cruel | Pousser la reine sur la dalle. -> q7_10 ; aff cruaute+3 ; compte meurtre+1 ; compte cruaute+1 ; flag dalle_reine ; si statut:Ostrel=mort ; bloque dtag:humains / dtag:tuer :: {defaut} : elle te regarde venir, et tu t'arrêtes.
+* audacieux | Démolir la porte, le mur, et ce qu'il y aura derrière. -> q7_10 ; aff courage+3 ; compte affront+1 ; test aff:courage>=69 / famille:force / famille:element / famille:mort sinon q7_09_pied ; flag dalle_mur
+
+=== q7_09_pied
+@lieu tour_mendiant
+@effets blessure talon_pierre Talon de pierre :: La dernière dalle a gardé ton talon. Tu marches sur un bout de pierre qui sonne à chaque pas. ; flag dalle_pied
+@journal La dalle | La porte a voulu quelque chose de toi.
+Ça ne marche pas. Tu essaies encore, et ça ne marche toujours pas. Tu as le corps en travers de l'ouverture, un pied sur la dalle, une épaule dans la porte, et tu pousses, et le froid te prend par le talon.
+Il monte. C'est une sensation d'une grande douceur. Ton pied ne te fait plus mal. Il ne te fait plus rien. Il commence à penser à autre chose, à des choses lentes, à des hivers.
+« C'est agréable, hein », dit la voix du Roi Mendiant, en bas, à travers la pierre. « C'est comme ça que ça commence. »
+Tu tires. Rien. Tu regardes toutes ces chevilles, autour, bien rangées. Des gens patients. Des gens qui ont attendu qu'on revienne les chercher.
+---
+Il faut faire vite, et ne pas réfléchir. Tu as une lame. La pierre n'est pas encore montée plus haut que le talon.
+Tu ne cries pas. Il y a, dans l'escalier, quelqu'un qui te croit reparti{|e} d'un bon pas.
+Quand la porte se referme derrière toi, elle garde un petit morceau, bien poli, à côté des autres. Tu poses le pied. Ça sonne. Tu fais trois pas, pour t'habituer au bruit.
+* audacieux | Continuer. En sonnant. -> q7_10 ; aff courage+2
+* prudent | Prendre une minute. Une seule. -> q7_10 ; aff survie+2
+
+# ---------------------------------------------------------------------
+# 4. LE PREMIER ROI
+# ---------------------------------------------------------------------
+
+=== q7_10
 @lieu tour_sommet
 @combat
 @effets decouvre tour_sommet
-@journal Le sommet | Le trône des Mille Rois.
-?flag:don_nom :: Le Roi Mendiant a pris ton nom. Tu ne t'en souviens plus. Ce n'est pas douloureux. C'est léger. Tu montes plus vite, sans lui.
-?flag:don_refus :: Le Roi Mendiant t'a regardé{|e} passer sans rien dire. Son sourire était triste.
-Au sommet de la tour, au-dessus des nuages, sous un ciel noir piqué d'étoiles mortes, un trône. Simple. En pierre. Vide.
-Et devant le trône, son gardien : le premier de tous les rois, celui qui a construit la tour avec les royaumes qu'il avait dévorés. Il n'a plus de forme humaine. Il est fait de couronnes fondues ensemble.
+@journal Le sommet | Le trône des Mille Rois est vide.
+?flag:dalle_bras :: Tu as tiré Ostrel par le col, et tu as plaqué ta main à la place de son pied. Ça a mis une heure. Il te tenait par la taille et il pleurait. La dalle a fini par céder, dans un craquement de noix. Ta main gauche est restée grise. « Je vous attends là », a-t-il dit. « Je ne bouge pas. Enfin, je bouge. Mais je vous attends. »
+?flag:dalle_ostrel :: « Merci », as-tu dit. « De rien », a répondu Ostrel. C'est monté vite, chez lui, il était grand et ça ne semblait pas suffire. Il a gardé les yeux ouverts pour te voir passer. Il a levé un pouce. Le pouce est encore levé.
+?flag:dalle_reine :: Elle n'a pas crié. Elle a dit un chiffre, quarante mille, et la pierre l'a prise au milieu du dernier zéro. La porte s'est ouverte sans un bruit.
+?flag:dalle_mur :: Le mur était épais comme un règne. Tu l'as traversé. De l'autre côté, en te retournant, tu as vu par le trou un gros garçon, ou son absence, et une dalle fendue en deux qui ne prendrait plus personne.
+?flag:dalle_renvoi & !flag:dalle_pied :: « Vous êtes sûr{|e} ? » a demandé Ostrel. Il a descendu trois marches, il est remonté, il t'a serré{|e} contre lui, il est redescendu. Tu as attendu de ne plus entendre ses pas. Puis tu as trouvé comment passer. On trouve toujours, quand personne ne regarde.
+?flag:dalle_pied :: Ton pied sonne sur le marbre. Un pas clair, un pas sourd. C'est comme si vous étiez deux à entrer.
+Il n'y a plus de toit. Il n'y a plus de ciel, non plus : un noir profond, avec des étoiles mortes, grises, comme des cailloux. Il fait un froid qui a l'air ancien. Tu vois la courbure du monde, de chaque côté.
+Au milieu de la terrasse, il y a un trône. Il est en pierre, tout simple. On dirait un banc. Et tu as envie de t'asseoir. C'est aussi bête que ça. Tu as monté mille étages, tu es fatigué{|e}, et il y a une place.
+?!flag:don_chiffre :: Dans ta paume, le chiffre se réchauffe. « On y est », dit une voix, qui est la tienne, en mieux.
+---
+Quelque chose s'interpose.
+Il se lève du sol. Il est immense, et il cliquette. Il est fait de couronnes. Des centaines, fondues les unes dans les autres, en or, en os, en fer, en paille tressée. Il n'a pas de visage. À l'endroit du visage, il y a encore des couronnes. À son épaule gauche, il en manque une. Il y a la place, toute petite.
 [[Le Premier Roi. Titan Maudit.]]
-?flag:alliance_finale :: Nephis arrive en même temps que toi par l'autre escalier, couverte de sang, les yeux brûlants. Il n'y a qu'un trône. Vous êtes deux.
-* audacieux | L'affronter avec tout ce que tu es. -> q7_06_combat ; aff courage+3 ; compte affront+1 ; flag roi_tout ; test aff:courage>=30 / flag:exploit_sommet & aff:courage>=24 / flag:alliance_finale & aff:courage>=24 sinon q7_mort
-* compatissant | Céder le trône à Nephis, et l'aider à vaincre le Premier Roi. -> q7_06_ceder ; aff loyaute+3 compassion+2 ; compte recul+1 ; si flag:alliance_finale
-* rusé | Briser le trône lui-même. Sans trône, il n'y a plus de roi à garder. -> q7_06_briser ; aff curiosite+3 ruse+1 ; si flag:miroir_inconnu / flag:don_nom / flag:fer_libere
-* cruel | T'asseoir sur le trône avant de l'affronter. -> q7_06_trone ; aff ambition+4 cruaute+1 ; test aff:ambition>=24 / flag:don_refus sinon q7_mort
-* prudent | Lire dans ses couronnes, avec {capa}, l'histoire de chaque roi dévoré, et frapper la plus jeune, la plus fragile. -> q7_06_combat ; aff curiosite+3 ; si famille:perception / famille:mort ; flag roi_lu ; test aff:curiosite>=20 / aff:survie>=24 sinon q7_mort
-* audacieux | Frapper avec {capa} poussé au-delà de son rang, quoi qu'il en coûte. -> q7_06_combat ; aff courage+2 ambition+2 ; si famille:force / famille:element / famille:garde ; compte affront+1 ; flag roi_force ; test aff:courage>=22 / aff:ambition>=24 sinon q7_mort ; blessure ame_fendue Âme fendue :: Ton Aspect a dépassé ses limites. Quelque chose en toi s'est fissuré, et ne se refermera peut-être jamais.
-* rusé | Réveiller, avec {capa}, les rois prisonniers de ses couronnes, pour qu'ils se retournent contre lui. -> q7_06_combat ; aff ruse+2 compassion+1 ; si famille:esprit / famille:parole / famille:ombre ; flag roi_reveilles ; test aff:ruse>=20 / aff:compassion>=22 sinon q7_mort
-* prudent | Attendre qu'il frappe le premier, et apprendre de chacun de ses gestes. -> q7_06_combat ; aff survie+2 curiosite+1 ; flag roi_attente ; test aff:survie>=28 / aff:curiosite>=28 sinon q7_mort
+« Non », dit le Premier Roi.
+Ce n'est pas une menace. Il le dit comme on le dit à un enfant près d'un puits. Il ouvre les bras, et la Tour entière se penche derrière lui.
+« Descends », dit-il. « Descends, ou je te jette. »
+?flag:couronne_carton :: Contre ta poitrine, un bout de carton doré se met à trembler. L'épaule du géant tremble aussi.
+?flag:alliance_finale :: L'autre porte vole en éclats. Nephis entre, en feu, une main grise jusqu'au coude. Elle voit le trône. Elle te voit. Personne ne dit rien. Il n'y a qu'un banc.
+?dtag:voix :: Il faudrait lui répondre. {defaut} choisit ta gorge, encore.
+* audacieux | L'affronter avec tout ce que tu es. -> q7_11_combat ; aff courage+3 ; compte affront+1 ; test aff:courage>=76 / aff:survie>=86 / (flag:exploit_sommet / flag:alliance_finale) & aff:courage>=68 sinon q7_mort ; flag roi_tout ; bloque blessure:nombre>=3 :: Il te reste trop peu de morceaux entiers. Il faut trouver autre chose.
+* audacieux | Pousser {capa} au-delà de son rang, quoi qu'il en coûte. -> q7_11_combat ; aff courage+2 ambition+2 ; si famille:force / famille:element / famille:garde / famille:mouvement ; compte affront+1 ; blessure ame_fendue Âme fendue :: Ton Aspect a dépassé ses limites. Quelque chose en toi s'est fissuré, et ne se refermera peut-être jamais. ; test aff:courage>=68 / aff:ambition>=30 / aff:survie>=79 sinon q7_mort ; flag roi_force
+* rusé | Réveiller avec {capa} les rois pris dans ses couronnes. -> q7_11_combat ; aff ruse+2 compassion+1 ; si famille:esprit / famille:parole / famille:ombre / famille:soin ; test aff:ruse>=52 / aff:compassion>=83 sinon q7_mort ; flag roi_reveilles
+* prudent | Lire avec {capa} l'histoire de chaque couronne, et trouver la plus jeune. -> q7_11_combat ; aff curiosite+3 ; si famille:perception / famille:mort ; test aff:curiosite>=54 / aff:survie>=80 / flag:couronne_carton sinon q7_mort ; flag roi_lu
+* rusé | « Tu n'es pas roi. Tu es le maçon. » -> q7_11_briser ; aff curiosite+3 compassion+1 ; si flag:secret_macon / flag:miroir_inconnu & flag:don_nom / flag:nephis_personne_assis & flag:miroir_inconnu ; flag exploit_cauchemar4 ; flag secret_cauchemar4 ; flag trone_brise
+* compatissant | Te mettre entre lui et Nephis. « Monte. » -> q7_11_ceder ; aff loyaute+3 compassion+2 ; si flag:alliance_finale ; flag trone_cede
+* cruel | Le contourner, et t'asseoir. -> q7_11_trone ; aff ambition+4 cruaute+1 ; test aff:ambition>=31 / flag:don_refus & aff:ambition>=26 sinon q7_fin_roi ; flag trone_pris
 
 === q7_mort
 @lieu tour_sommet
 @special mort
-Le Premier Roi lève une main faite de couronnes, et la tour entière se penche vers toi.
-Tu as été Saint{|e}. Tu as survécu à des Tyrans, des Terreurs, des guerres. Au sommet de la Tour des Mille Rois, tu deviens une couronne de plus, fondue dans les autres, qui attendra le prochain prétendant.
+Il te prend dans sa main. Tu croyais qu'il t'écraserait. Il ne serre pas. Il fait très attention.
+« Je suis désolé », dit le Premier Roi. « C'est mieux. Je te promets que c'est mieux. »
+Et il te jette.
+---
+Tu tombes le long de la Tour. C'est long. Tu as le temps de tout revoir, dans l'autre sens. La galerie, qui jette un éclair. Une forge où quelqu'un décroche des épées. Une chambre d'enfant, avec une longue table, et un visage à la fenêtre, aux dents écartées, qui te suit des yeux.
+Tu as survécu à des Tyrans, à des guerres. Tu avais presque oublié qu'on pouvait mourir d'une chose aussi simple qu'une hauteur.
+Tout en haut, un géant de couronnes se rassoit devant un banc vide. Il ramasse un marteau. Sur une pierre, il grave un petit trait, à côté des autres.
+« Un de sauvé », dit-il.
 [[Le Saint a péri.]]
 
-=== q7_06_combat
+=== q7_fin_roi
 @lieu tour_sommet
+@special fin Le Millième Roi
+@journal Le Millième Roi | Tu t'es assis{|e}, et le trône a eu son compte.
+Tu cours. Tu passes sous son bras. Il se retourne, il crie, et c'est un cri d'homme, un cri de quelqu'un qui voit un enfant courir vers la route. Tu t'assois.
+C'est confortable.
+C'est la première chose. C'est exactement à ta taille. Tu poses les mains sur les accoudoirs, et tu as l'impression que l'on t'attendait depuis toujours, et c'est vrai. Tu regardes le monde. Il est petit, et rond, et il t'appartient. Tu voulais faire quelque chose, une fois ici. Tu avais une idée. Ça va te revenir.
+« Ah, non », dit le Premier Roi, tout bas. Il tombe à genoux. Les couronnes roulent. Dessous, il y a un petit homme en tablier, avec de la poussière dans les sourcils. « Non, non, non. C'était le dernier. »
+---
+Tu ne peux plus lever la main. Ce n'est pas grave. Tes pieds se sont élargis. Ils sont devenus des dalles, puis des murs. Des rues poussent, avec leurs lampadaires. Une odeur de bouillon. Une rue qui monte, ou qui descend. Des gens sortent sur le pas des portes, étonnés d'exister. Ils ressemblent à des gens que tu as connus.
+C'est un beau royaume. C'est le plus haut.
+[[Mille.]]
+La Tour a son compte. Elle frémit, de la base au sommet. Et le banc, tout doucement, se referme sur toi comme une main, et derrière le banc, quelque chose de très grand, d'argent noir, se met à tirer.
+En bas, dans la plaine, un homme retrouve un encrier. Il souffle dessus. Il attend.
+[[Le Saint règne. Le Saint ne s'est jamais réveillé.]]
+
+=== q7_11_combat
+@lieu tour_sommet
+@effets flag exploit_cauchemar4 ; flag tour_combat
 @journal La chute du Premier Roi | Tu as vaincu le Premier Roi.
-Le combat n'a pas de témoins. Il n'a pas de durée. Il a seulement une fin.
-?flag:roi_lu :: Ton Aspect lit les couronnes une à une : des rois anciens, des rois cruels, des rois enfants. La plus petite couronne, au creux de son épaule, appartenait à un garçon de huit ans. C'est là qu'il est faible. C'est là que tu frappes.
-?flag:roi_force :: Tu pousses ton Aspect au-delà de tout. Quelque chose craque en toi, un bruit que personne d'autre n'entend. Tu frappes quand même.
-?flag:roi_reveilles :: Ton Aspect appelle les rois dévorés par leur nom. Un, puis dix, puis cent. Les couronnes se mettent à trembler sur son corps, à tirer chacune de son côté. Le Premier Roi se déchire de l'intérieur.
-Ton Aspect brûle au-delà de son rang. Tu le sens se fendre, comme une coquille, et quelque chose de plus grand pousse à l'intérieur. {capa}, au rang de Saint{|e}, n'est plus qu'un souvenir de ce que tu es en train de devenir.
-Le Premier Roi tombe. Ses couronnes roulent sur la pierre et s'éteignent une à une.
+?flag:roi_tout :: Il frappe avec des royaumes. Il arrache un étage à la Tour et il te l'abat dessus. Tu passes au travers, par une fenêtre, par une cuisine, tu ressors par le toit. Il recommence. Vous vous battez pendant des heures, ou pendant un règne. À la fin, tu es dans ses bras, tout contre lui, et tu frappes, et tu frappes, et à chaque coup il dit : « S'il te plaît. »
+?flag:roi_force :: Ton Aspect crie. Tu ne savais pas que ça pouvait crier. Tu pousses quand même. Il y a un bruit, à l'intérieur, comme une assiette. La lumière qui sort de toi n'a pas de nom, et le géant lève un bras devant son visage, et le bras n'est plus là. Les étoiles mortes se rallument, une seconde, pour voir.
+?flag:roi_reveilles :: Tu les appelles. Un, puis dix. Un roi barbare, une impératrice, un vieux duc sourd. Ils se réveillent dans leurs couronnes, serrés les uns contre les autres, et chacun veut partir de son côté. Le géant se met à trembler. « Restez », leur dit-il. « Restez, je vous garde, vous ne comprenez pas... » Il se déchire comme un vêtement.
+?flag:roi_lu :: Tu lis. C'est rapide, une vie de roi. La guerre, la guerre, la montée. Tu cherches la plus petite, et tu la trouves au creux de l'épaule, là où il manque une place. Un roi de huit ans. Il avait peur du noir. Le géant la protège, sans y penser, avec son coude. Alors tu frappes là. Tu sais très bien ce que tu fais.
+?flag:couronne_carton :: La couronne de carton s'est déchirée dans la bataille. Tu en gardes un morceau. Il y a un « B » au crayon, à l'intérieur.
+Le Premier Roi tombe. Les couronnes se décollent, elles roulent dans tous les sens, elles tintent, elles tombent dans le vide en chantant. Il y en a tellement que cela dure longtemps.
+Au milieu, il reste un petit homme en tablier de cuir. Il a les mains blanches de plâtre. Il cherche ses lunettes.
+---
+« Ce n'est rien », te dit-il. C'est toi qu'il essaie de rassurer. « Vous ne pouviez pas savoir. J'aurais dû mettre un écriteau. » Il tousse un peu de poussière. « Écoutez-moi. Vous m'écoutez ? Ne vous asseyez pas. »
+Tu regardes le trône. Tu regardes le petit homme. Tu regardes toutes ces couronnes. Il en avait mis neuf cents sur son dos pour faire peur aux gens.
+« J'en ai sauvé onze mille », dit le maçon. « Je les jetais. En bas, il y a du foin, des fois. » Il sourit, il a l'air très fatigué. Il pose sa tête sur sa truelle, comme sur un oreiller.
+Tu restes debout. Longtemps. Le vent passe entre toi et le banc vide.
+Puis tu t'aperçois que ton Aspect s'est tu, qu'il s'est ouvert, et que tu n'avais jamais eu besoin de t'asseoir. L'épreuve disait : atteins le trône. Il suffisait de le toucher.
 [[Tu as vaincu un Titan Maudit : le Premier Roi.]]
 [[Le Quatrième Cauchemar est accompli.]]
-* audacieux | T'approcher du trône. -> a7_supreme ; flag exploit_cauchemar4
+* compatissant | Lui fermer les yeux, et poser la truelle dans sa main. -> a7_supreme ; aff compassion+2 ; echo Le Maçon :: Un petit homme en tablier, qui répare tout ce qu'il trouve. Il pose toujours une pierre de plus que nécessaire.
+* rusé | Regarder derrière le trône. -> a7_supreme ; aff curiosite+3 ; flag derriere_trone ; flag vision_audela
+* cruel | Prendre la plus belle couronne. -> a7_supreme ; aff ambition+3 ; souvenir Couronne du Premier Roi :: Une couronne lourde, prise à quelqu'un qui n'en voulait pas. On t'écoute, quand tu la portes. Tu entends aussi les autres.
 
-=== q7_06_ceder
+=== q7_11_ceder
 @lieu tour_sommet
+@effets rel Nephis+25 allié "Tu lui as cédé le trône au sommet de la Tour des Mille Rois."
 @journal Le trône cédé | Tu as laissé le trône à Nephis.
-Tu te places entre le Premier Roi et Nephis. « Monte », dis-tu. Elle te regarde, une seconde. Puis elle monte.
-Vous vous battez ensemble, elle avec sa flamme blanche, toi avec tout ce que tu es, et le Premier Roi tombe sous vos deux lames. Nephis s'assoit sur le trône. Elle ferme les yeux.
-Le Sort parle. Mais il ne parle pas seulement à elle.
+?flag:nephis_cede :: Tu l'avais promis dans la cendre. C'est plus difficile debout.
+?flag:nephis_course :: Vous êtes arrivés en même temps. À une marche près. Elle le sait, tu le sais, et personne ne le dira jamais.
+?flag:nephis_ment :: Tu avais menti. Tu l'avais très bien fait. Et maintenant que tu es là, avec le banc à trois pas, tu t'entends dire la vérité, et c'est toi le plus surpris.
+« Monte », dis-tu.
+Elle te regarde. Elle n'est pas habituée. Quelque chose bouge sur son visage, quelque chose de très jeune.
+« Pourquoi ? »
+Le Premier Roi abat son poing. Tu l'arrêtes, à deux bras. Tes pieds s'enfoncent dans le marbre jusqu'aux chevilles.
+« Pose-moi la question plus tard ! »
+Elle court. Tu tiens. Tu tiens un géant fait de rois, et tout ce que tu as, c'est ton dos. Il pousse. Il ne te regarde même pas, il regarde par-dessus ta tête, et il crie : « Pas elle ! Pas la petite ! Tu ne sais pas ce que c'est ! »
+---
+Nephis s'assoit.
+Tu vois le trône la prendre. Tu vois ses pieds devenir gris, tu vois des fenêtres pousser sur ses bras. Tu comprends, trop tard, ce que le géant voulait dire. Tu cries son nom.
+Elle ouvre les yeux. Ils sont blancs.
+« Non », dit-elle poliment.
+Et elle brûle. Elle brûle assise, de l'intérieur, avec un calme épouvantable. La pierre essaie de la digérer, et elle, elle digère la pierre. Ça hurle. C'est le trône qui hurle. Neuf cent quatre-vingt-dix-neuf rois lèvent la tête, dans toute la Tour, et ils sentent la chaleur. Quand elle se relève, il reste une flaque de lave, et un maillon de chaîne, noir, tordu, scellé dans le vide.
+Le Premier Roi s'est arrêté. Les couronnes tombent de lui, une à une. Dessous, il y a un petit homme en tablier, la bouche ouverte.
+« Ah ben », dit-il. « On pouvait faire ça. »
 [[Tu as cédé le trône. Le Sort a pris note de la manière.]]
 [[Le Quatrième Cauchemar est accompli, pour vous deux.]]
-* compatissant | Écouter le Sort. -> a7_supreme ; flag trone_cede ; rel Nephis+25 allié "Tu lui as cédé le trône au sommet de la Tour des Mille Rois."
+« Alors ? » demande Nephis. Ses cheveux fument. « Pourquoi ? »
+* compatissant | « Parce que tu m'aurais demandé pourquoi. » -> a7_supreme ; aff loyaute+2 ; flag ceder_pourquoi
+* audacieux | « Parce que j'avais mal aux pieds. » -> a7_supreme ; aff courage+1 compassion+1 ; flag ceder_pieds
 
-=== q7_06_briser
+=== q7_11_briser
 @lieu tour_sommet
-@journal Le trône brisé | Tu as brisé le trône des Mille Rois.
-Tu ne regardes pas le Premier Roi. Tu regardes le trône. Simple. En pierre. Vide. C'est lui qui fait les rois. C'est lui qui les garde ici, prisonniers, pour l'éternité.
-Tu le frappes. Une fois. La pierre se fend. Le Premier Roi hurle, et sa forme se défait en mille couronnes qui s'envolent comme des oiseaux libérés.
-La tour se met à trembler. Étage par étage, les royaumes morts s'effondrent dans le vide, et avec eux, tous les rois qui attendaient.
+@effets div Tu as brisé la Tour des Mille Rois sans tuer son gardien.
+@journal Le trône brisé | Tu as nommé le maçon, et vous avez démoli la Tour ensemble.
+Le poing s'arrête à un cheveu de ta figure.
+« Quoi ? » dit le Premier Roi.
+« Le trait et le cercle », dis-tu. « Sur chaque pierre. Une seule main. Vous n'avez jamais été roi. Vous jetez les gens en bas pour qu'ils ne s'assoient pas. »
+Il ne bouge plus. Il cliquette. Quelque part à l'intérieur, sous toutes ces couronnes, quelqu'un se met à respirer très vite.
+?flag:chantier_oignon :: « C'est vous, l'oignon », dit-il.
+?flag:chantier_plomb :: Tu lui tends le fil à plomb. Il le prend entre deux doigts énormes, avec une délicatesse infinie. « Je le cherchais », dit-il.
+?flag:chantier_ligne :: « C'est vous », dit-il. « La ligne. » Il hésite. « Vous gravez mal. Mais c'est bien dit. »
+Les couronnes tombent. Elles tombent comme la neige d'un toit. Il en sort un petit homme en tablier de cuir, chauve, avec des sourcils pleins de plâtre. Il s'essuie les mains avant de te tendre la droite.
+?flag:couronne_carton :: Tu lui donnes d'abord la couronne en carton. Il la reconnaît. « Lui, je n'ai pas été assez rapide », dit-il. « Il courait. Ils courent, à cet âge. » Il la met dans sa poche de poitrine, et il la boutonne.
+---
+« J'ai essayé de le casser », dit-il en montrant le trône. « Mille fois. Je ne peux pas. C'est moi qui l'ai fait. On ne casse pas bien ce qu'on a fait. »
+« Moi, je ne l'ai pas fait », réponds-tu.
+Il te regarde. Il va chercher son marteau. Il en a un deuxième, plus petit, pour l'apprenti qu'il n'a jamais eu.
+Vous vous y mettez à deux. Il te montre où. Il y a un point, sur chaque pierre, où elle a envie de s'ouvrir. Il dit : « Là. » Tu frappes. À la quatrième fois, le banc se fend en deux, avec un petit bruit sec, presque gai. Derrière, il y a un maillon de chaîne, grand comme une maison, en argent noir, et il se met à trembler. Le maçon te tire en arrière. « Ça », dit-il, « ce n'est pas de moi. On m'a dit de bâtir autour, et de ne pas poser de questions. »
+Et la Tour descend. Elle ne tombe pas. Elle se défait, étage par étage, chaque royaume retrouve le sol, sa place, son matin. Tu vois passer des vignes, une forge. Tu vois une chambre d'enfants, des enfants à toutes les fenêtres, et un petit garçon aux genoux sales qui court, qui court, et une longue table.
+« Regardez-moi ça », dit le maçon. Il pleure dans ses sourcils. « C'était d'aplomb. »
 [[Tu as brisé la Tour des Mille Rois.]]
 [[Le Quatrième Cauchemar est accompli. Le Sort ne s'y attendait pas.]]
-* rusé | Écouter le Sort. -> a7_supreme ; flag trone_brise ; flag exploit_cauchemar4 ; flag secret_cauchemar4
+* compatissant | Lui demander comment il s'appelle. -> a7_supreme ; aff compassion+2 ; flag macon_nom ; echo Le Maçon :: Un petit homme en tablier, qui répare tout ce qu'il trouve. Il pose toujours une pierre de plus que nécessaire.
+* rusé | Toucher le maillon, avant qu'il disparaisse. -> a7_supreme ; aff curiosite+3 ; flag macon_maillon ; flag vision_audela
 
-=== q7_06_trone
+=== q7_11_trone
 @lieu tour_sommet
-@journal Le trône pris | Tu t'es assis{|e} sur le trône des Mille Rois.
-Tu t'assois. La pierre est froide. Elle te reconnaît.
-Le Premier Roi s'arrête. Il ne peut pas attaquer celui qui est assis sur le trône. Il n'a jamais pu. Il s'incline, lentement, toutes ses couronnes cliquetant ensemble. Puis il se fond dans le trône, et le trône se fond en toi.
-Tu sens mille royaumes morts entrer dans ton âme. Mille rois, mille ambitions, mille peurs. Tu les portes. Tu les porteras toujours.
+@effets div Tu as pris le trône des Mille Rois, et avec lui tous les étages.
+@journal Le trône pris | Tu t'es assis{|e}, et c'est toi qui as mangé.
+Tu passes sous son bras. Il se retourne, il crie, et c'est un cri d'homme, un cri de quelqu'un qui voit un enfant courir vers la route.
+Tu t'assois.
+C'est confortable. C'est un piège, bien sûr. Tu le sens tout de suite. Quelque chose te prend par les chevilles et commence à te goûter, avec soin, comme on a goûté tous les autres. Ça cherche par où t'ouvrir. Ça cherche ce que tu voulais, là-haut, pour te le donner, et t'endormir avec.
+Et ça ne trouve pas le fond.
+Tu as faim. Tu as eu faim toute ta vie. Tu as eu faim avant de savoir parler. Tu regardes la chose qui mange les rois, droit dans ce qui lui sert d'yeux, et tu ouvres la bouche.
+---
+Neuf cent quatre-vingt-dix-neuf. Ils passent un par un. La guerre, le vin, les fils. Une forge. Des vignes. Une chambre d'enfant : tu sens le goût des tartines, et quelqu'un qui a peur du noir s'agrippe à toi, à l'intérieur, et tu ne sais pas quoi lui dire, alors tu le laisses s'agripper.
+Le Premier Roi est à genoux. Ses couronnes roulent vers toi, comme de la limaille vers un aimant. Dessous, il y a un petit homme en tablier, qui a mis sa main devant sa bouche.
+« Ce n'était pas prévu », dit-il. « Ce n'était pas du tout prévu. »
+Il reste un maillon noir, derrière le dossier. La Tour n'a plus d'étages. La Tour, c'est toi. Tu te lèves. Tu es un peu lourd{|e}. Mille voix demandent ce qu'on fait, maintenant.
+« Vous allez vous taire », dis-tu. Elles se taisent. Presque toutes.
 [[Tu as pris le trône des Mille Rois.]]
 [[Le Quatrième Cauchemar est accompli.]]
 [[Le Sort a pris note de ton appétit.]]
-* cruel | Écouter le Sort. -> a7_supreme ; flag trone_pris
+* cruel | Regarder le petit homme, et lui dire qu'il travaille pour toi, désormais. -> a7_supreme ; aff ambition+2 cruaute+1 ; flag trone_macon
+* compatissant | Chercher, à l'intérieur, celui qui a peur du noir. Laisser une porte ouverte. -> a7_supreme ; aff compassion+3 ; flag trone_porte

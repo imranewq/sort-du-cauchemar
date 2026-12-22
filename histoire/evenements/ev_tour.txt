@@ -1,0 +1,169 @@
+# Réserve « tour » : la Tour des Mille Rois (Quatrième Cauchemar)
+# Tirée deux fois : après le premier palier (2 événements) et après les
+# Miroirs (3 événements). Ostrel et Adhémar peuvent être morts : ne pas les
+# faire agir ici.
+
+=== ev_tour_couronne
+@pool tour
+@lieu tour_mendiant
+@journal Le roi du jour | Un royaume qui change de roi tous les matins.
+Tu traverses une place de marché, et on te met une couronne sur la tête.
+« Vive le roi ! » crie la foule. « Vive {le roi|la reine|la Couronne} ! » corrige quelqu'un. On te porte sur des épaules. On te donne un cochon. Une délégation de bouchers te demande de trancher un litige qui dure depuis neuf ans.
+« C'est votre jour », t'explique le chambellan, un homme aimable, qui sent la violette. « Ici, la première personne qui entre le matin règne jusqu'au soir. C'est très juste. Tout le monde en a une chance. » Il te montre la galerie des portraits. Il y en a des milliers. Tous sourient.
+« Et le soir ? » demandes-tu.
+Il a l'air surpris que tu ne le saches pas. Il te montre, par la fenêtre, un petit jardin bien entretenu, avec un billot.
+« On ne va quand même pas en avoir deux », dit-il.
+* rusé | Régner jusqu'à midi, et abdiquer en faveur du chambellan. -> @retour ; aff ruse+2 ; flag roi_abdique
++ Tu le fais dans les formes, avec sceau et trompettes. Il devient tout blanc. Il ouvre la bouche, et la foule crie : « Vive le roi ! » La loi qu'on vote cet après-midi-là, à l'unanimité, est la première depuis neuf siècles à changer quelque chose au jardin. Tu gardes le cochon jusqu'à l'étage suivant.
+* compatissant | Trancher le litige des bouchers. Puis tous les autres. Jusqu'au soir. -> @retour ; aff compassion+2 loyaute+1 ; compte commande+1 ; flag roi_juge
++ Tu en règles quarante et un. Au crépuscule, on t'accompagne au jardin, et il y a un malaise, on regarde ses pieds. « On pourrait le garder un jour de plus », dit un boucher. C'est tout ce qu'il fallait. Personne n'y avait pensé. Tu pars pendant qu'ils en discutent.
+* audacieux | Aller au jardin tout de suite, et casser le billot. -> @retour ; aff courage+2 ; compte affront+1 ; flag roi_billot
++ Il est en chêne, il est très vieux. Tu le fends sur ton genou. Un silence énorme. Puis un enfant demande, tout haut, dans la foule : « Alors papa n'était pas obligé ? » Et tu vois une femme s'asseoir par terre, très lentement. Tu n'avais pas pensé à ça.
+
+=== ev_tour_descendant
+@pool tour
+@lieu tour_mendiant
+@journal Celui qui descend | Dans l'escalier, tu as croisé quelqu'un dans l'autre sens.
+Il descend. C'est si étrange que tu t'arrêtes. Depuis le premier jour, tu n'as vu que des dos.
+C'est un homme de cinquante ans, bien bâti, une armure de prix ficelée sur l'épaule comme un fagot. Il sifflote. Il a dans la paume un beau chiffre, un 40, à moitié effacé.
+« Vous vous êtes trompé de sens », dis-tu, ou quelque chose d'approchant.
+« Je sais ! » dit-il. Il rit. Il a l'air de quelqu'un qui a posé un piano. « J'étais à deux étages du sommet. J'ai regardé par une fenêtre. Il y avait un chien, tout en bas, un tout petit point. Et je me suis dit : tiens, il pleut, il va être mouillé. Et je me suis rendu compte que je m'inquiétais plus pour ce chien que pour mon royaume. »
+Il rajuste son fagot.
+« Descendre, c'est plus long », ajoute-t-il. « Personne ne vous pousse. »
+* compatissant | Lui donner ta gourde, pour le chien. -> @retour ; aff compassion+2 ; flag descend_gourde
++ Il est très touché. Il te serre la main avec la sienne, et quand tu regardes ta paume, il y a un peu de son encre sur la tienne, un 4 à l'envers. Tu y repenses souvent, plus haut, quand il fait froid. Tu te demandes s'il pleut.
+* rusé | Lui demander ce qu'il a vu, à deux étages du sommet. -> @retour ; aff curiosite+2 ; flag descend_vu
++ « Un type qui pleurait », dit-il après réflexion. « Très grand. Il croyait qu'il était seul. Il posait des couronnes par terre, et il leur parlait, comme à des poules. » Il hausse les épaules. « J'ai trouvé que ce n'était pas la conversation d'un ennemi. »
+* cruel | Lui prendre son armure. Il n'en a plus besoin. -> @retour ; aff cruaute+1 survie+2 ; flag descend_armure ; souvenir Armure du Quarantième :: Une belle armure de prince, encore ficelée. Elle a été portée par quelqu'un qui a changé d'avis.
++ « Prenez, prenez », dit-il, avant même que tu aies fini ta phrase. Il te la met dans les bras. Elle est lourde. Il s'éloigne en faisant des moulinets avec les épaules. Tu montes avec ton fardeau, et tu as la sensation très nette de t'être fait avoir.
+
+=== ev_tour_gardiens
+@pool tour
+@lieu tour_fer
+@combat
+@journal Les Courtisans | Un royaume où l'on a gardé la cour, et mangé le reste.
+La salle de bal est éclairée. Il y a de la musique, un clavecin auquel il manque des cordes. Des couples tournent. Les robes sont magnifiques, et elles traînent, et ce qui dépasse, dessous, n'est pas un pied.
+Tu es déjà au milieu de la piste quand la musique s'arrête.
+Ils se retournent, tous. Des visages poudrés, un peu fendus. Ils ont tout mangé, ici, il y a longtemps. Les chevaux, les gardes, la reine. Ils ont gardé les bonnes manières. L'un d'eux s'avance, il s'incline, et sa mâchoire se décroche avec un petit bruit de tiroir.
+[[Les Courtisans Affamés. Terreurs Déchues.]]
+« Quelle joie », dit-il. « Du monde. »
+On se met en ligne pour t'inviter à danser. On sort les fourchettes.
+?dtag:faim :: Ils ont faim. {defaut} reconnaît quelque chose, et tu as honte de comprendre si bien.
+* audacieux | Accepter la première danse, et conduire. -> @retour ; aff courage+2 ; compte affront+1 ; compte meurtre+1 ; test aff:courage>=66 / aff:survie>=77 sinon ev_tour_gardiens_blesse
++ Tu les fais danser. Un, deux, trois. Tu en prends un par la taille et tu le lances dans le lustre. Tu en prends deux. Le clavecin s'est remis à jouer tout seul, de plus en plus vite. Quand il s'arrête, il y a de la poudre partout, et des perruques, et tu salues, par réflexe.
+* rusé | Demander qui a préséance. Il y a forcément un protocole. -> @retour ; aff ruse+2 ; test aff:ruse>=48 / aff:curiosite>=52 sinon ev_tour_gardiens_blesse
++ « Le duc, naturellement », dit une marquise. « Le duc ? » répète un prince. Tu recules d'un pas. « Et depuis quand ? » Au bout de cinq minutes, les fourchettes sont sorties, mais plus dans ta direction. Tu refermes la porte sur des bruits de querelle de famille.
+* prudent | Leur servir {capa} en entrée. -> @retour ; aff survie+2 ; si famille:force / famille:element / famille:garde / famille:ombre / famille:mouvement / famille:mort ; compte meurtre+1 ; flag cour_capa
++ On n'avait pas prévu ce plat. Il y a des cris, des éventails en feu, une révérence qui ne se relève pas. Tu traverses la salle sans te presser. Au buffet, il reste une seule chose qu'ils n'ont pas mangée : une petite pancarte, en argent, avec le nom d'un cheval.
+* compatissant | Avec {capa}, leur rappeler le goût du pain. -> @retour ; aff compassion+2 ; si famille:parole / famille:esprit / famille:soin / famille:perception ; flag cour_pain
++ Les mâchoires se referment. Une vieille dame porte la main à sa joue. « Avec du beurre », dit-elle. Et tous, ils se mettent à pleurer, dignement, en cherchant leur mouchoir. Ils te laissent passer. En partant, tu entends quelqu'un demander où est la reine, et le silence qui suit.
+
+=== ev_tour_gardiens_blesse
+@lieu tour_fer
+@effets blessure flanc_fourchette Flanc entamé :: Des courtisans affamés t'ont mangé un morceau du flanc, avec des couverts. La plaie a des bords très nets.
+@journal Le buffet | On t'a servi{|e}.
+Ils sont trop. Ils sont polis. Ils font la queue.
+On te tient les bras, avec des gants. On te tient les jambes. Quelqu'un te noue une serviette autour du cou, puis s'aperçoit de l'erreur, et la noue autour du sien. Tu sens le froid des dents d'une fourchette, dans le gras du flanc, puis un petit coup sec, puis un murmure.
+« Exquis », dit le duc. « On sent la rue. »
+C'est ce mot-là qui te réveille. Tu ne sais pas bien pourquoi. Il y a une colère, tout au fond de toi, qui vient de très loin, d'avant le Sort, d'une vitrine avec des gâteaux.
+Tu en sors. Il y a un lustre par terre, des perruques, du verre. Tu te tiens le côté.
+« Revenez pour le dessert », dit une voix faible, sous une table.
+* prudent | Prendre la nappe, et t'en faire un bandage. -> @retour ; aff survie+2
++ Elle est brodée. Il y a des initiales, une devise. Tu as « Noblesse et Tempérance » serré autour du ventre, avec une tache qui s'élargit, et tu trouves ça assez juste.
+* cruel | Mettre le feu aux rideaux. -> @retour ; aff cruaute+2 ; compte cruaute+1
++ Ça prend vite. Ils ne crient pas. Ils se remettent à danser. Tu les vois encore, de l'escalier, tourner derrière les vitres rouges, avec beaucoup d'élégance, en mesure.
+
+=== ev_tour_silence
+@pool tour
+@lieu tour_miroirs
+@journal L'anniversaire | Une ville entière se cache pour faire une surprise à son roi.
+Il fait noir, et il y a un gâteau.
+Tu te cognes dans une chaise. « Chut ! » dit une voix. Puis cinquante voix : « Chut ! » Tes yeux s'habituent. Ils sont partout. Derrière les rideaux, sous la table, dans l'armoire. Des gens avec des chapeaux pointus, accroupis, les joues gonflées de rire.
+« Il arrive », souffle une dame à côté de toi. Elle est sèche comme une feuille. Elle a de la poussière sur les cils. « Il est monté chercher sa cape. Il en a pour deux minutes. »
+Le glaçage a mille ans. Il y a une bougie, avec sa petite flamme, qu'on protège de la main, et la main qui la protège est un os.
+Ils retiennent leur souffle. Ils le retiennent depuis si longtemps qu'ils ont oublié à quoi il servait.
+* compatissant | Ouvrir la porte en grand, comme si tu étais lui. -> @retour ; aff compassion+3 ; compte mensonge+1 ; flag surprise_roi
++ « SURPRISE ! » C'est un cri énorme, un cri de toute une ville. Des confettis. On t'embrasse, on rit, on pleure. Personne ne regarde ton visage de trop près. Tu souffles la bougie. Et dans le noir, l'un après l'autre, tu les entends expirer. Quand la lumière revient, il n'y a plus que des chapeaux.
+* prudent | Traverser sur la pointe des pieds, et refermer doucement. -> @retour ; aff survie+2 ; flag surprise_silence
++ « Merci », souffle la dame, quand tu passes. Dans l'escalier, tu te surprends à marcher sans bruit, pendant tout l'étage suivant. Tu n'as pas voulu leur gâcher ça.
+* cruel | « Il ne reviendra pas. » -> @retour ; aff cruaute+1 courage+1 ; flag surprise_dit
++ Un temps. « Chut ! » dit quelqu'un, avec colère. « Chut, il va vous entendre ! » On te pousse dehors, à cinquante, avec des mains de papier. Derrière la porte, tu entends un sanglot, aussitôt étouffé, et la dame qui murmure : « Deux minutes. Encore deux minutes. »
+
+=== ev_tour_plafond
+@pool tour
+@lieu tour_mendiant
+@journal Le royaume du dessous | Une trappe au plafond, et quelqu'un qui frappe.
+Trois coups. Une pause. Trois coups.
+Ça vient du plancher. Tu te couches, tu colles l'oreille. En dessous, il y a un royaume, tu l'as traversé tout à l'heure. Un pays de brume, sans personne. Tu croyais, du moins.
+« Il y a quelqu'un ? » dit une voix étouffée. « On vous entend marcher. Ça fait des années qu'on entend des gens marcher. On n'ose pas déranger. »
+Ils sont deux cent quarante, là-dessous. Quand le royaume du dessus s'est posé, il s'est posé sur eux. Ils ont été un peu serrés, au début. Maintenant, ils vivent couchés. Les enfants ne savent pas s'asseoir. « On ne se plaint pas », dit la voix. « C'est seulement pour savoir. Il fait jour, chez vous ? »
+* audacieux | Arracher le plancher. -> @retour ; aff courage+2 compassion+1 ; flag plancher_arrache ; blessure ongles_plancher Mains en sang :: Tu as arraché le plancher d'un royaume, à la main, pour laisser entrer la lumière. Il ne te reste plus beaucoup d'ongles.
++ Il fait jour, un peu. Ils clignent des yeux. Ils sont plats, très blancs, comme les choses qu'on trouve sous une pierre. Un petit garçon s'assoit. Il en est si surpris qu'il se remet couché, puis recommence, puis se met à rire. Tu restes jusqu'à ce qu'ils soient tous assis.
+* rusé | Leur décrire ce que tu vois, tout, pendant une heure. -> @retour ; aff curiosite+1 compassion+1 ; flag plancher_decrit
++ Le ciel, les fissures, la couleur de tes bottes. On te fait répéter les bottes. À la fin, il y a un long silence satisfait. « Merci », dit la voix. « On en a pour des années. » Une petite voix demande ce que c'est, « marron ». Tu fais de ton mieux.
+* prudent | Marcher plus doucement. -> @retour ; aff survie+1 ; flag plancher_doux
++ C'est tout ce que tu peux faire, te dis-tu. Tu poses un pied, puis l'autre. « Oh, ne vous gênez pas », dit la voix, à travers le bois. « On aime bien. Ça tient compagnie. » Tu les entends encore à l'étage d'après. Trois coups, une pause.
+
+=== ev_tour_portrait
+@pool tour
+@lieu tour_miroirs
+@journal La galerie | On a déjà peint ton portrait.
+Un vieux peintre travaille, dans un couloir, devant un chevalet. Il ne se retourne pas. « Le menton plus haut », dit-il.
+Tu regardes la toile. C'est toi. Tu es assis{|e} sur un banc de pierre, et tu portes tout ce que tu portes en ce moment, jusqu'à la déchirure de ta manche. Tu souris. C'est un très beau sourire. Tu ne crois pas l'avoir jamais eu.
+« Je les peins avant », dit-il. « Après, il n'y a plus de modèle. » D'un coup de menton, il désigne le couloir, et tu vois les autres, des centaines, des rois et des reines, tous assis, tous avec ce sourire. « C'est le même pour tout le monde. Au début, j'essayais de les varier. »
+Il trempe son pinceau. Il ne lui reste que les yeux à faire.
+« Vous les voulez comment ? » demande-t-il. « Je peux les faire ouverts. On ne me l'a jamais demandé. »
+* audacieux | Lui prendre le pinceau, et barrer la toile. -> @retour ; aff courage+2 ; compte affront+1 ; flag portrait_barre
++ Un grand trait noir, en travers du sourire. Il regarde ça, la tête penchée. « Ah », dit-il. « C'est la première fois que c'est ressemblant. » Il la signe quand même.
+* rusé | « Ouverts. Et tournés vers ce qu'il y a derrière. » -> @retour ; aff curiosite+2 ; flag portrait_derriere
++ Il s'arrête. Il recule. « Derrière », répète-t-il. Il réfléchit, il gratte, il mélange un noir d'argent qu'il n'avait jamais sorti. Dans le dos du trône, il peint une boucle énorme, un maillon. « Je ne sais pas pourquoi j'ai fait ça », dit-il. Sa main tremble. « Je l'ai toujours vu. Je croyais que c'était un défaut de la toile. »
+* compatissant | Lui demander qui a fait son portrait, à lui. -> @retour ; aff compassion+2 ; flag portrait_peintre
++ Personne. Il n'y avait pas pensé. Tu ne sais pas dessiner. Tu fais un rond, deux points, un trait. Il le regarde longtemps, il renifle, il l'accroche au-dessus de sa paillasse, à la meilleure place. « Le nez est très bien », dit-il.
+
+=== ev_tour_aigle
+@pool tour
+@lieu tour_sommet
+@combat
+@journal Le Collecteur | Quelque chose ramasse ceux qui traînent, sur les corniches.
+L'escalier est effondré. Il faut passer par dehors, sur une corniche large comme une main, le ventre contre la pierre. Le vent te tire par les vêtements.
+Tu es au milieu quand l'ombre passe.
+C'est un oiseau, de loin. De près, il a des ailes en parchemin et un bec de coupe-papier. À ses pattes pendent des grappes de couronnes, et certaines ont encore quelque chose dedans. Il se pose au-dessus de toi, la tête en bas, comme une chauve-souris. Il te regarde d'un œil, puis de l'autre. Il cherche ta couronne.
+[[Le Collecteur. Tyran Déchu.]]
+Il a l'air contrarié de ne pas la trouver. Il décide de vérifier à l'intérieur.
+?dtag:danger :: {defaut} ne t'a pas prévenu{|e}. Ou bien trop tôt, ou bien trop tard, comme d'habitude.
+* audacieux | Lâcher la corniche, et sauter sur son dos. -> @retour ; aff courage+3 ; compte affront+1 ; test aff:courage>=67 / aff:survie>=78 sinon ev_tour_aigle_blesse
++ Il n'avait jamais porté personne de vivant. Il en est scandalisé. Vous tombez de cent étages, vous en remontez trois cents, vous traversez un vitrail. Quand il s'écrase enfin sur un palier, tu descends, tu vomis, tu t'essuies la bouche. Tu as gagné six étages, et une plume.
+* rusé | Lui jeter quelque chose qui brille, très loin. -> @retour ; aff ruse+2 ; test aff:ruse>=48 / aff:curiosite>=53 sinon ev_tour_aigle_blesse
++ Une boucle de ceinture. Il la suit des yeux, il te regarde, il la suit des yeux. On lit en lui comme dans un livre. Il plonge. Tu finis la corniche au galop, en tenant ton pantalon.
+* prudent | T'accrocher, et laisser {capa} s'occuper de lui. -> @retour ; aff survie+2 ; si famille:force / famille:element / famille:ombre / famille:mouvement / famille:garde / famille:mort ; compte meurtre+1 ; flag aigle_capa
++ Il y a un choc, un cri de papier qu'on déchire. Il neige des plumes couvertes d'écritures. Tu en attrapes une au vol. C'est un titre de propriété, sur un pays qui n'existe plus. Les couronnes tombent longtemps, et tu ne les entends jamais arriver.
+* compatissant | Avec {capa}, lui faire comprendre que tu n'en as pas. Que tu n'en veux pas. -> @retour ; aff compassion+1 loyaute+1 ; si famille:parole / famille:esprit / famille:perception / famille:soin ; flag aigle_dit
++ Il penche la tête. Il réfléchit tellement fort que ses plumes se hérissent. Puis, avec une grande délicatesse, il en décroche une de sa patte, une toute petite, en fer-blanc, et il la pose sur ta tête. Il a cru que tu étais triste. Il s'envole. Tu la poses sur la corniche, bien en vue.
+
+=== ev_tour_aigle_blesse
+@lieu tour_sommet
+@effets blessure dos_laboure Dos labouré :: Le Collecteur t'a ouvert le dos, en long, pour voir s'il y avait une couronne à l'intérieur. Il a refermé un côté.
+@journal La vérification | Il a cherché ta couronne à l'intérieur.
+Il est précis. C'est un professionnel. Le bec entre sous la nuque et descend, comme on ouvre une enveloppe.
+Tu es collé{|e} à la pierre, les doigts dans une fente, au-dessus de tout ce vide, et tu ne peux rien faire d'autre que tenir. Tu sens qu'il écarte, qu'il regarde. Tu sens son souffle froid entre tes côtes. Il soulève quelque chose, il le repose à sa place.
+Il pousse un petit soupir.
+Puis il recoud. Mal, avec un fil d'or, sur la moitié de la longueur. Il doit en avoir assez, ou bien il est appelé ailleurs. Il s'en va dans un grand froissement, et tu restes là, la joue contre la Tour, et tu te rends compte que tu ris, ou quelque chose de très proche.
+Il n'y avait rien dedans. C'est officiel.
+* prudent | Finir la corniche. Un doigt après l'autre. -> @retour ; aff survie+2
++ Trois heures pour onze mètres. De l'autre côté, il y a un banc et une fontaine. Tu ne peux ni t'asseoir ni te pencher. Tu bois debout, dans ta main, et tu laisses une longue trace sur le mur derrière toi.
+* audacieux | Lui crier de revenir finir son travail. -> @retour ; aff courage+2 ; compte affront+1
++ Il revient. Il a l'air vexé. Il recoud l'autre moitié, beaucoup plus serré, en marmonnant. Tu cries, cette fois. Quand il a fini, vous vous saluez d'un signe de tête, comme deux personnes qui ne sont pas devenues amies.
+
+=== ev_tour_vigne
+@pool tour
+@lieu tour_mendiant
+@journal Le testament | Un roi a laissé un mot pour le suivant.
+C'est un royaume de vignes mortes. Au bout de l'allée, une maison, simple. Sur la table, une bouteille, un verre, une lettre. Elle est adressée « À la personne qui passera ».
+« Je monte demain », dit la lettre. « On m'a dit que c'était pour eux. Je crois que c'est vrai, à moitié. L'autre moitié, c'est que je n'ai jamais aimé tailler la vigne, et que mon frère la taille mieux que moi, et qu'on me le dit depuis l'enfance. Je voulais que quelqu'un le sache. Si je ne redescends pas, buvez la bouteille. Si je redescends, je vous en prie, ne la buvez pas. »
+Il y a de la poussière sur le verre. Dehors, à perte de vue, les ceps sont taillés. Ils sont tous taillés, au cordeau. Au bout du dernier rang, un sécateur est posé sur une pierre, et à côté du sécateur, il y a un vieux chapeau.
+* compatissant | Boire un verre à la santé du frère. -> @retour ; aff compassion+2 ; flag vigne_frere
++ C'est du vinaigre. Tu le finis quand même, au bout du rang, à côté du chapeau. Avant de partir, tu coupes un sarment mort qui dépassait. Il aurait aimé, sans doute. Il aurait dit que c'était mal fait.
+* audacieux | Écrire ta propre moitié, au dos de la lettre. -> @retour ; aff courage+1 curiosite+2 ; flag vigne_moitie ; bloque dtag:secret :: {defaut} : la plume reste en l'air. Tu ne peux pas écrire ça.
++ Tu écris pourquoi tu montes. La vraie moitié. Ça tient en une ligne et demie. Tu la relis, tu te sens rougir, tu ne la barres pas. Tu poses la bouteille dessus, pour que la personne suivante la trouve.
+* prudent | Emporter la bouteille. On ne sait jamais. -> @retour ; aff survie+2 ; flag vigne_bouteille ; souvenir Vin du Second Frère :: Une bouteille scellée, vieille de mille ans. Celui qui en boit dit la vérité, et le regrette.
++ Tu refermes la porte derrière toi. Il ne redescendra pas, tu le sais, tu as vu la liste. Dix étages plus haut, dans le froid, tu t'aperçois que tu marches plus lentement, pour ne pas secouer le vin.
