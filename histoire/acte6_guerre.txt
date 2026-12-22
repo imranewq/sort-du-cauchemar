@@ -4,7 +4,8 @@
 #     (n6), la Citadelle des Sans-Clan (g6), sa propre bannière (o6).
 #     Chacune a un combat, avec blessure.
 #  2. La Mâchoire (a6_machoire, combat commun) et le matin d'après.
-#  3. Le Troisième Cauchemar (cauchemars/3_brasier.txt), qui revient par
+#  3. L'appel (a6_chute), puis le Troisième Cauchemar
+#     (cauchemars/3_brasier.txt ou 3_iles.txt), qui revient par
 #     t6_saint vers a6_bataille.
 #  4. La bataille des Os : combattre, sauver, comprendre, assassiner.
 #  5. Le champ (a6_champ), une fin définitive (a6_fin_serment), a6_fin.
@@ -673,14 +674,34 @@ Ils ne veulent pas de toi. Tu es Maître{|sse}, tu coûtes trop cher. Ils veulen
 Aldric boutonne son col. « C'est le règlement », dit-il. « J'ai moi-même pendu un homme pour cela, au printemps. » Il a l'air d'y penser vraiment pour la première fois.
 Nour s'est rapprochée de toi. Elle ne demande rien. Elle regarde la corde, comme on regarde une phrase dans une langue étrangère.
 Ils sont deux cents de chaque côté. Il y a quelqu'un, dans chaque camp, qui a déjà choisi un os assez haut.
-* audacieux | Te mettre devant. « Alors commencez par moi. » -> ~guerre*2>t6_01 ; aff courage+3 loyaute+1 ; compte affront+1 ; flag fraternise_devant ; bloque dtag:fuite :: {defaut} : tes jambes ont déjà reculé de trois pas.
+* audacieux | Te mettre devant. « Alors commencez par moi. » -> ~guerre*2>a6_chute ; aff courage+3 loyaute+1 ; compte affront+1 ; flag fraternise_devant ; bloque dtag:fuite :: {defaut} : tes jambes ont déjà reculé de trois pas.
 + Personne ne veut être celui qui commence. On discute, on envoie des courriers, le soir tombe. La nuit, les douze premiers s'enfuient vers le sud, la soie et le clair ensemble. On pend quand même Aldric. Il a insisté. « Il faut bien que le règlement serve à quelqu'un », t'a-t-il dit. Il t'a laissé ses gants.
-* rusé | Jurer que vous les avez faits prisonniers. Chacun ceux de l'autre. -> ~guerre*2>t6_01 ; aff ruse+3 ; compte mensonge+1 ; flag fraternise_echange ; bloque dtag:mensonge :: {defaut} : « On s'est bien entendus », réponds-tu à l'officier.
+* rusé | Jurer que vous les avez faits prisonniers. Chacun ceux de l'autre. -> ~guerre*2>a6_chute ; aff ruse+3 ; compte mensonge+1 ; flag fraternise_echange ; bloque dtag:mensonge :: {defaut} : « On s'est bien entendus », réponds-tu à l'officier.
 + On procède à un échange, dans les règles. Chacun rentre chez soi avec un reçu. Les deux camps annoncent une victoire. Un mois plus tard, on t'apprend que tous ceux de la Mâchoire, des deux côtés, ont été versés dans des unités de première ligne. Il en reste quatre. Nour écrit des lettres, sans signer.
-* cruel | T'écarter. Tu ne peux pas les sauver tous les jours. -> ~guerre*2>t6_01 ; aff survie+2 cruaute+1 ; compte recul+1 ; flag fraternise_laisse
+* cruel | T'écarter. Tu ne peux pas les sauver tous les jours. -> ~guerre*2>a6_chute ; aff survie+2 cruaute+1 ; compte recul+1 ; flag fraternise_laisse
 + Ça prend une petite heure. On fait ça bien, avec des roulements de tambour. Aldric remonte sa moustache avant de monter. Nour a gardé son voile à l'envers. Tu aurais voulu qu'elle te regarde avec haine. Elle a cherché ta main, un instant, dans le vide, par habitude.
-* compatissant | Crier aux quatre cents : « Demandez-leur ce qu'on chantait, là-dessous. » -> ~guerre*2>t6_01 ; aff compassion+3 ; flag fraternise_chant ; flag cherche_paix ; bloque dtag:voix :: {defaut} : tu ouvres la bouche, et il n'en sort qu'un souffle.
+* compatissant | Crier aux quatre cents : « Demandez-leur ce qu'on chantait, là-dessous. » -> ~guerre*2>a6_chute ; aff compassion+3 ; flag fraternise_chant ; flag cherche_paix ; bloque dtag:voix :: {defaut} : tu ouvres la bouche, et il n'en sort qu'un souffle.
 + Il y a un silence. Puis Nour chante. Elle chante faux. C'est la berceuse. Au deuxième couplet, quelqu'un, dans les rangs de Valor, reprend. On n'a pendu personne ce matin-là. On a pendu les deux officiers qui avaient laissé chanter, le lendemain, chacun dans son camp. Aldric a dit : « C'est cher, une chanson. » Puis : « Je paierais encore. »
+
+=== a6_chute
+@lieu ?
+@journal Le Troisième Cauchemar | Le Sort t'a repris{|e} debout.
+@suite t6_01
+@tirage t6_01 | top:courage / top:cruaute / top:ambition / top:survie
+@tirage i6_01 | top:compassion / top:loyaute / top:curiosite / top:ruse / top:survie
+Le Sort ne t'emporte pas pendant ton sommeil, cette fois. Il t'emporte debout, au milieu d'une phrase, comme une main qui t'attrape par le col. Tu tombes à travers la fin de ton propre mot.
+La plaine rapetisse. Tu vois les deux camps, leurs feux, la grande cage d'os entre les deux. De si haut, on ne distingue plus les couleurs. On dirait un seul campement, mal rangé.
+[[Maître{|sse}. Ton Troisième Cauchemar commence.]]
+[[Le premier voulait savoir si tu pouvais survivre. Le deuxième, à quoi tu servais. Le troisième veut savoir ce que tu es prêt{|e} à finir.]]
+Tu connais la suite. Le noir, les morceaux de mondes qui dérivent. Tu as cessé d'avoir peur de tomber, et tu te demandes si c'est bon signe.
+---
+Deux de ces morceaux s'approchent. Ils ont l'air de t'avoir attendu{|e}.
+Le premier rougeoie. C'est une ville, au soir. Des fenêtres s'allument, une cloche sonne le souper, et quelqu'un rate une gamme à la flûte. Tout est neuf. Tout sent la fumée froide. En haut, sur une terrasse, il y a une femme avec une torche.
+Le second est plein de vent. Du ciel dessus, du ciel dessous. Des îles y pendent au bout de longues chaînes, comme des lampes, et l'on y jette des meubles dans le vide. Tu suis les chaînes du regard, vers le haut. Tu ne vois pas ce qui les tient.
+Les deux tournent lentement. La voix ne dit rien. Elle a l'air de retenir son souffle.
+* audacieux | Tomber vers la ville, et vers la torche. -> t6_01 ; aff courage+1
+* compatissant | Tomber vers les îles, et vers ce qui les tient. -> i6_01 ; aff loyaute+1
+* prudent | Ne pas choisir. Laisser le vent décider. -> @tirage ; aff survie+1
 
 # ---------------------------------------------------------------------
 # 4. LA BATAILLE DES OS
@@ -690,6 +711,7 @@ Ils sont deux cents de chaque côté. Il y a quelqu'un, dans chaque camp, qui a 
 @lieu plaine_dieux
 @journal La bataille des Os | La bataille décisive a commencé sans toi.
 ?flag:saint_debout :: Tu ouvres les yeux sur le bruit. Il est là avant la lumière. Un grondement, comme une mer, avec des cris dedans.
+?flag:cauchemar3_iles :: Pendant une seconde, tu cherches la chaîne à tâtons. Il n'y en a pas. Tu es sur quelque chose qui ne tombe pas, et tu avais oublié la sensation.
 ?flag:saint_nom :: Tu as un nom dans la bouche. Tu le répètes, et il tient. Puis le bruit arrive par-dessus, et tu le ranges, vite, dans un endroit sûr.
 ?flag:saint_mot :: Pendant une seconde encore, tu tends l'oreille vers la voix. Il n'y a plus qu'un bourdonnement. Puis tu comprends que ce bourdonnement, ce sont des hommes.
 Tu as dormi neuf jours. Pendant ces neuf jours, ils ont cessé d'attendre. Tout ce qui restait de Valor, tout ce qui restait de Song, s'est jeté l'un sur l'autre au centre de la plaine, dans la grande nef des côtes. Il y a soixante mille personnes là-dessous. Vue d'ici, la mêlée ne ressemble pas à une bataille. Elle ressemble à une chose qui se mange.

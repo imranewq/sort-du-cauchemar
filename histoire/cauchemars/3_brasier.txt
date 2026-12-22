@@ -18,11 +18,9 @@
 
 === t6_01
 @lieu brasier_cachot
-@effets decouvre brasier_cachot ; flag cauchemar3
-@journal Le Troisième Cauchemar | La Ville qui Brûle Chaque Nuit.
-Le Sort ne t'emporte pas pendant ton sommeil, cette fois. Il t'emporte debout, au milieu d'une phrase, comme une main qui t'attrape par le col. Tu tombes à travers la fin de ton propre mot.
-[[Maître{|sse}. Ton Troisième Cauchemar commence.]]
-[[Le premier voulait savoir si tu pouvais survivre. Le deuxième, à quoi tu servais. Le troisième veut savoir ce que tu es prêt{|e} à finir.]]
+@effets decouvre brasier_cachot ; flag cauchemar3 ; flag cauchemar3_brasier
+@journal La Ville qui Brûle Chaque Nuit | Le Sort t'a jeté{|e} dans un cachot.
+Tu tombes dans le rouge, les pieds devant. Il fait de plus en plus chaud, puis, d'un coup, il fait froid.
 [[Rôle : Prisonni{er|ère} condamné{|e} de la Cité Impériale.]]
 [[Épreuve : brise la boucle.]]
 Du fer autour des poignets. Une pierre humide contre la joue. Tu ouvres les yeux dans un cachot à peine plus long que toi, et la première chose que tu remarques, c'est l'odeur : la fumée froide. Elle est dans la paille, dans tes cheveux, dans le mortier. Pourtant, rien n'a brûlé ici. Les murs sont blancs, comme passés à la chaux ce matin.
@@ -548,6 +546,10 @@ Il n'a pas le temps d'arriver jusqu'à toi.
 ?flag:bra_fin_matin / flag:bra_fin_paix / flag:bra_fin_eau :: Les vieilles pierres pâlissent. L'herbe aussi. Il reste une odeur de basilic, puis l'idée d'une odeur.
 ?flag:bra_fin_combat / flag:bra_fin_dos :: La terrasse pâlit sous tes genoux. Tu as encore de la cendre dans les bras, et puis tes bras sont vides.
 ?flag:bra_fin_flamme :: Le rond noir reste le dernier. Il tient bon, au milieu du blanc, comme une pupille.
+?flag:isl_fin_pose :: L'herbe pâlit sous toi. Tout autour de l'horizon, les collines respirent, lentement, comme quelqu'un qui dort enfin.
+?flag:isl_fin_une / flag:isl_fin_corde :: L'herbe pâlit. Les gens titubent encore dessus, bras écartés, ils s'effacent en riant. Très haut, deux mains vides restent les dernières.
+?flag:isl_fin_tue :: Tout était déjà immobile. Il n'y a presque rien à effacer. Tu tends l'oreille, une dernière fois. Un, deux, trois.
+?flag:isl_fin_rivet :: Les chaînes blanchissent, maillon par maillon. Tu as encore la forme du manche dans les paumes.
 Le Cauchemar se retire. D'habitude, quelque chose en toi se retire avec lui. Cette fois, non. Ça reste. Ça s'ouvre.
 La première fois, on t'avait donné une arme. La deuxième, on avait refait ta maison. Cette fois, il n'y a plus de murs. Tu sens la forme de ton corps, et tu sens tout autour quelque chose d'autre, beaucoup plus grand, qui est toi aussi, et qui attendait poliment que tu le remarques.
 [[Maître{|sse}. Ton Troisième Cauchemar est accompli.]]

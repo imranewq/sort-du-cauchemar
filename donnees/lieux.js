@@ -14,7 +14,7 @@ export const CAUCHEMARS = {
   col: 'Le Col des Mille Lames', nav: 'Le Lamentation', vaudrenne: 'La Quarantaine de Vaudrenne',
   cloches: 'Le Monastère des Cloches Muettes', mine: 'La Mine des Chanteurs',
   cour: 'La Cour du Roi Sans Visage', armee: 'La Neuvième Légion', lanternes: 'Le Bois des Lanternes Mortes',
-  brasier: 'La Ville qui Brûle Chaque Nuit', tour: 'La Tour des Mille Rois', voix: 'La Voix du Sort'
+  brasier: 'La Ville qui Brûle Chaque Nuit', iles: 'Les Îles Suspendues', tour: 'La Tour des Mille Rois', voix: 'La Voix du Sort'
 };
 
 export const LIEUX = {
@@ -109,6 +109,11 @@ export const LIEUX = {
   brasier_cachot: { nom: 'Les Cachots Impériaux', monde: 'cauchemar3', groupe: 'brasier', amb: 'interieur', x: 100, y: 230 },
   brasier_place:  { nom: 'La Place des Bûchers', monde: 'cauchemar3', groupe: 'brasier', amb: 'cendres', x: 200, y: 160 },
   brasier_palais: { nom: 'Le Palais de Braise', monde: 'cauchemar3', groupe: 'brasier', amb: 'cendres', x: 300, y: 70 },
+  ile_basse:      { nom: 'Basse-Corde', monde: 'cauchemar3', groupe: 'iles', amb: 'ciel', x: 200, y: 170 },
+  ile_chaine:     { nom: 'La Chaîne', monde: 'cauchemar3', groupe: 'iles', amb: 'ciel', x: 210, y: 110 },
+  ile_prieure:    { nom: 'Le Prieuré des Rivets', monde: 'cauchemar3', groupe: 'iles', amb: 'temple', x: 320, y: 140 },
+  ile_dessous:    { nom: 'Le Dessous', monde: 'cauchemar3', groupe: 'iles', amb: 'ciel', x: 130, y: 240 },
+  ile_main:       { nom: 'La Main', monde: 'cauchemar3', groupe: 'iles', amb: 'ciel', x: 190, y: 45 },
   brasier_canaux: { nom: 'Les Canaux de Suie', monde: 'cauchemar3', groupe: 'brasier', amb: 'brume', x: 90, y: 110 },
   // Quatrième Cauchemar
   tour_base:      { nom: 'Le Pied de la Tour', monde: 'cauchemar4', groupe: 'tour', amb: 'cendres', x: 200, y: 260 },

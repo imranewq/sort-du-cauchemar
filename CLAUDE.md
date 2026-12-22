@@ -2,7 +2,7 @@
 
 À lire en premier à chaque nouvelle session. Voir ensuite `docs/AVANCEMENT.md` (où on en est), `docs/PLAN.md` (plan validé) et `docs/DSL.md` (langage des scènes).
 
-**Où on en est (22 décembre)** : l'histoire principale est entièrement en version longue (Prologue, Actes I à VIII, Épilogue et ses 22 fins), avec 11 Cauchemars sur 15. Lire d'abord `docs/AVANCEMENT.md`, section « Étape 4 », et surtout « La vérité de l'histoire » (Acte VIII). Prochaine étape : les 4 Cauchemars manquants, en commençant par Les Îles Suspendues (3e).
+**Où on en est (22 décembre)** : l'histoire principale est entièrement en version longue (Prologue, Actes I à VIII, Épilogue et ses 22 fins), avec 12 Cauchemars sur 15. Lire d'abord `docs/AVANCEMENT.md`, section « Étape 4 », et surtout « La vérité de l'histoire » (Acte VIII). Prochaine étape : les 3 Cauchemars manquants, en commençant par La Bibliothèque des Morts (3e).
 
 ## Le projet
 

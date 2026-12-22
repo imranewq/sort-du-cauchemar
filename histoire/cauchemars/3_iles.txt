@@ -1,0 +1,627 @@
+# =====================================================================
+# TROISIÈME CAUCHEMAR B : LES ÎLES SUSPENDUES (version longue)
+# Plein ciel, vent, chaînes, vertige. Un pays où l'on jette du poids pour
+# ne pas tomber.
+#  1. L'arrivée (i6_01), la chaîne (i6_02, combat), le soir (i6_03)
+#  2. Une piste (i6_04_*) : Odon, Maelis, la Prieure, le dessous
+#  3. Le berceau (i6_05) : un choix sans bonne issue (i6_05_*)
+#  4. La montée (i6_06, combat), la Main (i6_07), la nuit (i6_07_nuit)
+#  5. Celle-Qui-Tient (i6_08, combat), six issues (i6_09_*), une mort et la
+#     fin définitive « Les Mains Pleines » (i6_fin_mains).
+# Retour commun aux Troisièmes Cauchemars : t6_saint (3_brasier.txt).
+# La vérité (secret) : une géante a soulevé le pays pour le sauver de ce qui
+# mangeait le sol. Le danger est passé depuis neuf cents ans. Elle a voulu
+# reposer les îles. Les Fondateurs, terrifiés, lui ont rivé les doigts aux
+# chaînes. Les secousses, c'est elle qui demande à poser. Ce sont les
+# rivets qui cassent les chaînes. En bas, sur tout ce que l'on a jeté,
+# l'herbe a poussé.
+# Réserve « iles » (evenements/ev_iles.txt, 8 événements), tirée avant la
+# piste (2) et après le berceau (3).
+# Odon peut mourir en i6_05 : ne plus le faire parler sans condition.
+# Flags lus plus loin : isl_fin_*, exploit_cauchemar3, secret_cauchemar3.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# 1. BASSE-CORDE
+# ---------------------------------------------------------------------
+
+=== i6_01
+@lieu ile_basse
+@effets decouvre ile_basse ; flag cauchemar3 ; flag cauchemar3_iles
+@journal Les Îles Suspendues | Le Sort t'a jeté{|e} dans un pays pendu au ciel.
+Le vent, d'abord. Il te prend par les cheveux, il te tire vers la gauche, et tu te raccroches à la première chose venue. C'est froid, c'est rouillé, c'est gros comme un tronc de chêne. C'est un maillon.
+Tu ouvres les yeux, et tu fais l'erreur de regarder en bas.
+Il n'y a pas de bas. Il y a tes bottes, une margelle de pierre, et ensuite du ciel. Du ciel en dessous, bleu, puis blanc, puis une épaisseur de nuages, si loin qu'un aigle y passe comme une poussière dans l'œil.
+[[Rôle : Veilleu{r|se|r} de la Chaîne.]]
+[[Épreuve : que les îles ne tombent pas.]]
+---
+Tu es debout au milieu d'une île. Elle est grande comme un village, puisque c'est un village. Des maisons basses, en osier et en toile, sans une pierre de trop. Un potager. Des moutons tondus à ras. Et au centre, plantée dans la roche par un anneau énorme, une chaîne monte. Elle monte tout droit. Elle entre dans les nuages d'en haut, et l'on ne voit pas ce qui la tient.
+Il y a six autres îles autour de vous, à des hauteurs différentes, chacune au bout de sa chaîne. Elles se balancent très doucement, comme des lampes dans une maison où quelqu'un vient de marcher à l'étage.
+« Alors ? » demande une voix. « Qu'est-ce qu'elle dit ? »
+C'est un vieil homme, assis sur un seau. Il a une oreille plus grande que l'autre, aplatie, rouge, usée comme une semelle. Il te montre la chaîne du menton. Tu comprends qu'on attend de toi que tu y colles la tête.
+Tu écoutes. Le fer est glacé. Au fond, il y a un grondement, très bas. Et dans ce grondement, trois coups. Longs. Puis un silence. Puis trois coups.
+« Elle tremble », dis-tu.
+« Elle est fatiguée », corrige le vieux. « Celle-Qui-Tient est fatiguée. On le serait à moins. Neuf cents ans, à bout de bras. » Il lève la main vers les nuages, sans regarder, comme on salue un voisin. « Je suis Odon. J'ai veillé la chaîne avant toi. Sois lég{er|ère}, petit{|e}. »
+Ce n'est pas une politesse en l'air. C'est ce qu'on dit, ici, à la place de bonjour.
+---
+Il y a un cri, quelque part. Tout le monde se tourne vers l'est.
+La plus haute des six îles s'est arrêtée de se balancer. Tu vois un clocher, des champs en terrasses, du linge qui sèche. Et tu vois sa chaîne, au-dessus, qui s'allonge. Le bruit arrive en retard : une note unique, claire, presque jolie.
+Elle tombe.
+Elle tombe sans se presser. Des oies s'envolent du toit d'une ferme. Des gens courent vers le milieu, comme s'il y avait un milieu. Une petite silhouette en tablier est restée devant sa corde à linge. Elle vous fait signe de la main. L'île entre dans le blanc, et le blanc se referme.
+On n'entend rien. On attend, et on n'entend jamais rien.
+« Haute-Rive », dit Odon. Il a retiré son bonnet. « Quatre cents. » Et, au bout d'un moment : « Ils avaient trop semé. »
+Sur Basse-Corde, chacun est déjà au travail. On sort les meubles. On les porte au bord. On les jette.
+?dtag:peur :: Tes doigts sont restés sur le maillon. {defaut} leur a dit de ne plus jamais en bouger, et ils trouvent que c'est une excellente idée.
+* compatissant | Regarder l'endroit où ils sont tombés. Quelqu'un doit bien le faire. -> i6_02 ; aff compassion+2 ; flag isl_regarde
+* rusé | Recoller ton oreille à la chaîne. Compter les coups. -> i6_02 ; aff curiosite+2 ; flag isl_compte
+* prudent | Aider à jeter les meubles, puisque ça sauve. -> i6_02 ; aff survie+1 loyaute+1 ; flag isl_meubles
+* audacieux | Demander qui est monté voir, là-haut, ce qui se passe. -> i6_02 ; aff courage+2 ; flag isl_demande_haut
+
+=== i6_02
+@lieu ile_chaine
+@effets decouvre ile_chaine
+@combat
+@journal Les Mange-Rouille | On est venu manger votre chaîne.
+?flag:isl_regarde :: Tu es resté{|e} au bord jusqu'à ce que tes yeux pleurent, à cause du vent. Il y avait encore une oie. Elle tournait en rond à la hauteur où il y avait eu un toit.
+?flag:isl_compte :: Trois longs, un silence. Trois longs, un silence. Tu as compté soixante fois. Quelqu'un de fatigué ne tremble pas en mesure. Tu l'as dit à Odon, et il a regardé ses chaussures.
+?flag:isl_meubles :: Tu as porté une armoire, un pétrin, un berceau vide. La femme à qui était le berceau le tenait de l'autre côté. Elle a compté : « Un, deux », et à trois elle a lâché une demi-seconde après toi.
+?flag:isl_demande_haut :: « Les Riveurs », t'a dit Odon. « Ceux du Prieuré. Il n'y a qu'eux qui montent. Et ils redescendent sans rien dire. » Il s'est gratté l'oreille. « Moi, je n'ai jamais demandé. C'est toi qui es bizarre. »
+Une cloche de bois se met à claquer. Odon s'est levé de son seau.
+« Quand il en tombe une, ils viennent aux autres », dit-il. « Ça leur ouvre l'appétit. »
+Tu lèves la tête. À cinquante mètres au-dessus du village, la chaîne a l'air de pousser. Quelque chose grouille dessus. Ils ont des corps de grands singes écorchés, des ailes de toile trop petites, des langues longues comme le bras, râpeuses comme des limes. Ils lèchent. À chaque coup de langue, une poudre rouge s'envole, et elle vous retombe sur la figure.
+[[Les Mange-Rouille. Monstres Déchus. Une bande.]]
+---
+« Combien elle tient, si on les laisse ? » demandes-tu.
+« Jusqu'au dîner. »
+Il y a des échelons sur la chaîne, des cordes, des pitons. Une jeune femme monte déjà. Elle est pieds nus. Il lui manque deux doigts à la main gauche, et ça ne la gêne pas du tout. Elle a une hachette entre les dents. Elle la retire pour te crier : « Tu viens, ou tu écoutes ? »
+Tu y vas. Un maillon est haut comme un homme. On passe de l'un à l'autre par l'intérieur, à califourchon, avec le vide des deux côtés. Tu as une corde autour de la taille, un crochet au bout. Il faut le décrocher et le raccrocher à chaque maillon. Entre les deux, il y a une seconde où rien ne te tient.
+Ils t'ont senti{|e}. Vingt têtes sans yeux se tournent. Celui du dessus se laisse tomber.
+?dtag:discretion :: Tu avais pourtant essayé de respirer doucement. {defaut} : ils te trouveraient dans un sac.
+* prudent | Rester accroché{|e}, le dos au fer, et les recevoir un par un. -> i6_03 ; aff survie+2 ; compte meurtre+1 ; test aff:survie>=65 / aff:courage>=55 sinon i6_02_blesse ; flag chaine_dos
+* audacieux | Te détacher. Courir sur les maillons, plus vite qu'eux. -> i6_03 ; aff courage+3 ; test aff:courage>=60 / famille:mouvement sinon i6_mort_vide ; flag chaine_course ; bloque dtag:fuite & blessure:nombre>=1 :: {defaut} : blessé{|e}, tu courrais, oui, mais vers le bas.
+* rusé | Desceller un vieux piton rouillé, et le lancer dans le vide. Voir s'ils le suivent. -> i6_03 ; aff ruse+2 curiosite+1 ; test aff:ruse>=39 / aff:curiosite>=40 sinon i6_02_blesse ; flag chaine_piton
+* prudent | Couvrir la jeune femme avec {capa}, pendant qu'elle les décroche. -> i6_03 ; aff loyaute+2 ; si famille:garde / famille:force / famille:element / famille:ombre / famille:mort ; compte meurtre+1 ; flag chaine_couvre
+* compatissant | Leur parler, avec {capa}. Comprendre pourquoi ils ont si faim. -> i6_03 ; aff compassion+2 curiosite+1 ; si famille:esprit / famille:perception / famille:parole / famille:soin ; compte epargne+1 ; flag chaine_calme
+
+=== i6_mort_vide
+@lieu ile_chaine
+@special mort
+Tu te détaches. Pendant huit maillons, c'est magnifique. Tu sautes de l'un à l'autre, les bras ouverts, tu entends leurs langues claquer derrière toi, trop tard, encore trop tard. Tu ris, même.
+Le neuvième est mouillé.
+Ce n'est rien. C'est un pied qui part. Tu as le temps de penser : ah, bon. Une main à trois doigts attrape ta manche. La manche se découd.
+---
+On tombe longtemps, ici. C'est ce que personne ne raconte. Il y a d'abord la peur, elle dure une minute, et puis elle s'use. Le village devient une assiette, un bouton. Tu passes dans un nuage. C'est frais. Tu traverses un vol d'oies, très surprises.
+Tu te demandes ce qu'il y a en bas. Tu es sur le point de le savoir. C'est même une consolation.
+Et juste avant, à travers la dernière brume, tu vois du vert.
+[[{Le Maître|La Maîtresse|Maître·sse} a échoué.]] La voix ajoute, trop bas : [[Tu l'as vu, au moins.]]
+
+=== i6_02_blesse
+@lieu ile_chaine
+@effets blessure langue_lime Dos râpé :: Une langue de Mange-Rouille t'a ouvert le dos, de l'épaule aux reins. La plaie a la couleur du fer. Tu ne peux plus rien porter sans grimacer. ; flag isl_blesse
+@journal La lime | Une langue t'a pris{|e} pour du fer.
+Tu en as eu trois. Le quatrième t'a eu{|e}.
+Il ne t'a pas mordu{|e}. Il t'a léché{|e}. Un seul coup, de l'épaule aux reins, à travers la veste, la chemise, la peau. Pendant une seconde, tu ne sens rien. Puis tout ton dos se met à crier. L'autre a l'air ravi : il y a du fer, dans le sang.
+Tu glisses. La corde se tend. Tu te retrouves la tête en bas, au bout de ton crochet, à tourner lentement sur toi-même. Le village passe. Le ciel. Le village. Le ciel.
+---
+« Arrête de gigoter ! » crie quelqu'un.
+La femme aux trois doigts descend le long de ta corde comme si c'était une rampe. Elle plante sa hachette dans une tête, elle l'arrache, elle en plante une autre. Elle travaille vite, sans haine, comme on épluche. Quand le dernier est tombé, elle s'assoit sur le maillon, et elle te remonte à la force des bras.
+« Maelis », se présente-t-elle. « Tu pèses ton poids, dis donc. »
+Ici, c'est une insulte assez grave. Elle rit quand même.
+* prudent | Serrer les dents, et finir d'inspecter les maillons avec elle. -> i6_03 ; aff survie+2 ; flag isl_inspecte
+* compatissant | Lui demander ce qui est arrivé à ses doigts. -> i6_03 ; aff compassion+1 loyaute+1 ; flag isl_doigts
+
+=== i6_03
+@lieu ile_basse
+@journal Le trait rouge | Tu as compris comment on vit, à Basse-Corde.
+?flag:chaine_dos :: Tu as passé une heure le dos contre le fer. Ils arrivaient un par un, comme à un guichet. Tu ne sais plus combien. Tes bras ont compté, eux, et ils te le disent.
+?flag:chaine_course :: Tu as couru jusqu'au dernier. Ils se sont jetés, ils t'ont manqué{|e}, ils sont tombés les uns après les autres avec un air d'incompréhension. En bas, tout Basse-Corde te regardait, la bouche ouverte. Une petite fille a essayé de courir comme toi le long de la margelle. Sa mère l'a giflée.
+?flag:chaine_piton :: Le piton a brillé dans le vide. Vingt têtes ont suivi. Vingt corps. Ils se sont battus pour l'avoir jusque dans les nuages d'en bas. Il ne devait pas y en avoir pour une bouchée.
+?flag:chaine_couvre :: {capa} a tenu l'air autour d'elle, et elle a travaillé dedans, sans se retourner, comme quelqu'un qui a confiance dans son plancher. « Pratique », a-t-elle dit à la fin. Elle s'appelle Maelis. C'était un très grand compliment.
+?flag:chaine_calme :: Ils n'ont pas toujours mangé du fer. Tu as vu ça, dedans, une vieille image : de l'écorce, des fruits, des troncs. Ils léchaient la sève. Tu as posé la main sur une tête sans yeux, elle s'est appuyée. Ils sont partis d'eux-mêmes, en cherchant des arbres dans le ciel.
+?flag:isl_inspecte :: Vous avez regardé chaque maillon, jusqu'au nuage. Au dernier, le plus haut, il y avait une fissure toute neuve. Elle ne venait pas des langues. Elle venait d'en haut.
+?flag:isl_doigts :: « Mon frère », a dit Maelis en regardant sa main. « Je le tenais. C'est lui qui les a ouverts. Il a dû les casser, pour que je lâche. On était deux de trop, sur la corde. »
+La nuit tombe, et la lumière vient d'en dessous, longtemps après, comme l'eau d'un bain. On te donne un bol. On mange peu, à Basse-Corde. On se pèse avant, on se pèse après.
+---
+Sur l'anneau, à la base de la chaîne, quelqu'un a peint un trait rouge. C'est toi qui en as la garde. Quand le fer s'étire, il descend. Quand le bord du maillon touche le trait, on appelle cela « l'heure », et il faut que quelque chose parte.
+Des meubles, tant qu'il y en a. Puis des bêtes. Puis on se regarde.
+« Deux cent six », récite Odon. « C'est ce qu'elle porte, notre chaîne. Pas deux cent sept. Un berceau, un départ. C'est comme ça depuis les Fondateurs. »
+« Et les gens acceptent ? »
+« Ma femme a sauté quand notre deuxième est né », dit-il. « Elle était contente, elle avait peur que ce soit moi. » Il mange une cuillerée. « Je n'ai pas su quoi faire de ses chaussures. J'aurais dû les jeter. Six cents grammes. »
+De l'autre côté du feu, une femme enceinte jusqu'aux yeux fait semblant de ne pas écouter. Elle s'appelle Hermine. Un garçon de neuf ans dort contre elle. Il a les poignets qui dépassent des manches. Il grandit. Elle tire sur le tissu, sans arrêt, pour que ça ne se voie pas.
+Il te reste quelques jours avant que le bord touche le trait.
+* rusé | Surveiller Odon, qui va se coucher trop vite, tous les soirs. -> ~iles*2>i6_04_odon ; aff curiosite+2
++ Tu prends ton temps. Le jour, tu fais ton métier, l'oreille au fer, et tu apprends l'île par cœur. Le soir, Odon dit bonsoir avant tout le monde, et sa lampe reste allumée.
+* audacieux | Remonter avec Maelis, plus haut que la permission. -> ~iles*2>i6_04_chaine ; aff courage+2
++ « Quand il y aura du nuage », dit-elle. « Sans nuage, on nous verra. » En attendant, elle t'apprend à marcher pieds nus sur le fer, et il ne se passe pas une journée tranquille.
+* prudent | Demander audience au Prieuré des Rivets. -> ~iles*2>i6_04_prieure ; aff loyaute+1 survie+1
++ On envoie un mot par la passerelle. La réponse met du temps. Elle dit que la Prieure te recevra, que l'on est prié de ne rien apporter, et surtout pas de cadeau. En attendant, l'île continue de vivre.
+* compatissant | Descendre sous l'île. On dit qu'il y a des gens. -> ~iles*2>i6_04_dessous ; aff compassion+2
++ Tu poses la question à voix basse, et l'on change de sujet. Une seule personne te répond : il faut une longue corde, et une nuit sans vent. Tu trouves la corde. Le vent, lui, prend son temps.
+
+# ---------------------------------------------------------------------
+# 2. LES QUATRE PISTES
+# ---------------------------------------------------------------------
+
+=== i6_04_odon
+@lieu ile_basse
+@journal L'oreille d'Odon | Le vieux Veilleur a écouté quarante ans, et il a eu peur de comprendre.
+Il ne dort pas. Il est derrière sa maison, accroupi, avec une lampe. Il a sorti un paquet de sous le plancher. Quand il te voit, il ne le cache pas. Il a l'air soulagé, comme quelqu'un que l'on surprend enfin.
+Ce sont des bouts de ficelle, avec des nœuds. Des centaines. Il t'en met un dans la main.
+« Un nœud, un coup », dit Odon. « Tu l'as entendue, toi aussi. Trois longs, un silence. J'ai tout noté, pendant quarante ans. Je me suis dit que c'était son cœur. »
+« Ça change ? »
+« Ça ne change jamais. Un cœur, ça s'emballe, ça se repose. Et puis, il y a les fois où quelqu'un tape sur la chaîne. » Il baisse la voix. « Un gamin, avec un caillou. Pour jouer. Trois coups. »
+« Et alors ? »
+« Alors elle s'est arrêtée », dit le vieux. « Net. Une minute entière. Comme quand tu parles tout seul et que l'on te répond. »
+---
+Il enroule la ficelle autour de ses doigts. Il l'enroule très serré.
+« Après, ça a recommencé, mais vite, tellement vite. Toute l'île a dansé. On a eu une fissure, il a fallu jeter onze moutons et le père Gontran. Moi, j'ai pris le caillou au petit. Je lui ai donné une claque. Et je n'ai rien dit à personne. »
+Il te regarde enfin. Il a des yeux de chien qui a mangé le rôti.
+« Quarante ans que je sais qu'elle parle », dit Odon. « Et si elle nous disait qu'elle va lâcher ? J'aurais dû l'annoncer aux gens. Tu te rends compte ? Tant que je ne comprenais pas, c'était son cœur. »
+Il pousse tout le paquet vers toi. C'est léger. Ça ne pèse presque rien, quarante ans.
+* rusé | Emporter les ficelles, et chercher ce que veulent dire trois coups. -> i6_05 ; aff curiosite+3 ; flag isl_pouls ; flag isl_ficelles ; rel Odon+10 allié "Il a écouté la chaîne quarante ans. Il a eu peur de comprendre."
+* compatissant | « Vous aviez peur. C'est fini, je suis là. » -> i6_05 ; aff compassion+2 loyaute+1 ; flag isl_pouls ; flag isl_odon_pardon ; rel Odon+25 allié "Il a écouté la chaîne quarante ans. Tu ne lui en as pas voulu."
+* cruel | « Combien en avez-vous laissé sauter, en quarante ans ? » -> i6_05 ; aff cruaute+2 courage+1 ; flag isl_pouls ; flag isl_odon_dur ; rel Odon-15 "Il t'a répondu. Il avait le chiffre."
+
+=== i6_04_chaine
+@lieu ile_chaine
+@journal Au-dessus de la permission | Maelis t'a montré ce que les Riveurs appellent « entretenir ».
+La permission s'arrête au premier nuage. Il y a un ruban rouge noué à l'échelon. Maelis passe par-dessus sans ralentir.
+« Je monte toutes les semaines », dit-elle. « J'ai fait une promesse à quelqu'un. De voir ce qu'il y a en haut, puisque lui, il a vu ce qu'il y a en bas. »
+On grimpe dans du blanc. L'eau coule dans les manches. On n'entend plus le village. On entend la chaîne, seulement, trois coups, un silence, et ça passe dans les genoux, dans les dents. Plus vous montez, plus c'est fort. Plus c'est lent, aussi. On dirait que quelqu'un articule.
+Puis elle te plaque la main sur la bouche.
+Au-dessus, il y a des lanternes. Des hommes en cuir, avec des masques de fer. Ils ont un brasero, une enclume pendue à des sangles. Deux d'entre eux tiennent une pointe rougie, longue comme un cercueil. Un troisième lève une masse.
+Il frappe.
+---
+Ça ne fait pas le bruit du fer sur le fer. C'est plus sourd. Et aussitôt, toute la chaîne se tord, comme un bras que l'on pince. Maelis perd l'échelon. Tu la rattrapes par la ceinture. Loin en dessous, une cloche de bois se met à claquer.
+« C'est eux », souffle-t-elle. « Les secousses, c'est quand ils tapent. »
+Tu regardes mieux, entre deux nuages. Ils n'enfoncent pas le rivet dans un maillon. Il y a une surface, là-haut, au-delà. Elle est grise, plissée, immense. De la roche, crois-tu. Un des Riveurs essuie quelque chose qui lui coule sur le masque.
+Il l'essuie avec un geste d'habitude. C'est rouge, et ce n'est pas de la rouille.
+« Alors c'est ça que mon frère a payé », dit Maelis au bout d'un long moment. Elle n'est pas en colère. Pas encore. Elle essaie l'idée, comme un vêtement.
+* audacieux | Leur voler la masse, et la jeter. -> i6_05 ; aff courage+3 ; compte affront+1 ; flag isl_masse ; rel Maelis+20 allié "La grimpeuse aux trois doigts. Vous avez volé un marteau ensemble."
+* rusé | Rester dans le nuage, et regarder jusqu'au bout. -> i6_05 ; aff curiosite+3 ; flag isl_rivets_vus ; rel Maelis+10 allié "La grimpeuse aux trois doigts. Elle a promis de voir ce qu'il y a en haut."
+* prudent | La ramener en bas avant qu'elle fasse quelque chose d'irréparable. -> i6_05 ; aff survie+1 loyaute+2 ; compte recul+1 ; flag isl_rivets_vus ; flag isl_maelis_retenue ; rel Maelis+5 "La grimpeuse aux trois doigts. Elle est redescendue. Elle ne dort plus."
+
+=== i6_04_prieure
+@lieu ile_prieure
+@effets decouvre ile_prieure
+@journal Le Prieuré des Rivets | La Prieure Aldegonde tient le pays par un registre.
+La passerelle fait trois cents mètres. Il manque une planche sur quatre, exprès. « Pour le poids », t'a-t-on dit.
+Le Prieuré est la seule île bâtie en pierre. On y a droit à la pierre. Dans la nef, pas de bancs. Au mur, il y a des clous, neuf cents clous en ordre, un par année, du plus petit au plus gros. Une femme les époussette. Elle est grande, sèche. Elle a l'air d'une règle que l'on aurait habillée.
+« La Veille de Basse-Corde », dit la Prieure Aldegonde. « Vous venez pour l'absolution, ou pour les chiffres ? »
+« Pour comprendre. »
+« Les chiffres, donc. »
+Elle ouvre un registre haut comme un enfant. Il y avait neuf cent quatre îles, au commencement. Celle-Qui-Tient a pris le pays dans ses mains, quand le monde d'en bas a été perdu. Et puis elle a voulu lâcher.
+---
+« Lâcher ? »
+« Le trentième jour. Les Fondateurs l'ont vu de leurs yeux. Ses mains ont commencé à descendre. » La Prieure ne lève pas la voix. « Ils sont montés. Ils ont fait ce qu'il fallait. On lui a rivé le premier doigt. Elle a hurlé, dit-on, pendant une saison. Et depuis, chaque fois qu'une île tombe, nous ajoutons un rivet. Pour qu'elle tienne mieux. »
+Tu regardes le mur. Tu regardes les dates. Tu as toujours été bon{|ne} pour voir les choses que l'on range l'une à côté de l'autre. À gauche, les rivets. À droite, les chutes. Une île tombe, on rive. On rive, une île tombe. Il n'y a jamais plus d'un an entre les deux.
+« Vous n'avez jamais essayé d'arrêter ? » demandes-tu. « Pour voir ? »
+« Avec quelles gens ? » demande Aldegonde.
+C'est une vraie question. Elle attend la réponse. Sous les yeux, elle a deux marques sombres, comme des pouces.
+« Ma mère était Prieure », reprend-elle. « Elle m'a appris à lire dans ce livre. J'ai vu ce que vous voyez à onze ans. Si c'est vrai, alors nous en avons tué huit cent quatre-vingt-dix-huit. » Elle referme le registre avec beaucoup de douceur. « Donc ce n'est pas vrai. »
+* compatissant | « Vous pouvez être la première à vous arrêter. » -> i6_05 ; aff compassion+3 ; flag isl_registre ; flag isl_prieure_doute ; rel Aldegonde+20 inconnu "La Prieure des Rivets. Elle sait depuis ses onze ans."
+* rusé | Lui voler la page du trentième jour. -> i6_05 ; aff ruse+2 curiosite+1 ; flag isl_registre ; flag isl_page ; bloque dtag:secret :: {defaut} : la page brûlerait dans ta poche, et tu l'avouerais avant la passerelle.
+* cruel | Lui lire les noms des îles, à voix haute, dans l'ordre. -> i6_05 ; aff cruaute+2 courage+1 ; compte cruaute+1 ; compte affront+1 ; flag isl_registre ; flag isl_noms_iles ; rel Aldegonde-20 rival "Tu es arrivé{|e} à la quarantième avant qu'elle te fasse sortir."
+
+=== i6_04_dessous
+@lieu ile_dessous
+@effets decouvre ile_dessous
+@journal Le dessous | Il y a des gens qui n'ont pas tout à fait sauté.
+On t'a dit de ne pas y aller. On te l'a dit trop vite, en regardant ailleurs. Alors tu attaches une corde à la margelle, et tu descends.
+Le ventre de l'île est noir, plein de racines qui pendent dans le vide comme des cheveux. C'est là qu'ils vivent. Il y a des hamacs, des nasses à oiseaux, des bouts de toile tendus contre le vent. Une trentaine de personnes. Ils te regardent descendre comme on regarde tomber une assiette, sans bouger, en attendant le bruit.
+« Tu es de l'heure ? » demande une femme.
+« Non. »
+« Alors remonte. Tu nous alourdis. »
+Ils ont sauté, tous. C'est la loi : un berceau, un départ. Ils ont dit adieu, ils ont embrassé leurs enfants, et ils se sont laissés tomber. Seulement, au dernier moment, une main a trouvé une racine. Et ensuite, c'est difficile de l'ouvrir.
+---
+« Ils savent ? » demandes-tu en montrant le plafond.
+« Ils laissent tomber du pain », répond un vieux. « Ils disent que c'est pour les oiseaux. » Il sourit. Il n'a plus de dents. « On fait partie du poids. On le sait bien. C'est à cause de nous, peut-être, que le trait descend. »
+Personne ne le contredit. Une adolescente se balance, les pieds dans le ciel. Elle tresse une corde. Elle est très longue. Il y en a des rouleaux entiers accrochés aux racines.
+« Lison », se présente-t-elle, comme on tend un outil.
+« Elle descend à combien, ta corde ? » demandes-tu.
+« Deux mille brasses. L'an dernier, j'ai attaché un seau. » Elle te regarde pour voir si tu vas te moquer. « Il est remonté avec ça. »
+Elle ouvre la main. Il y a une fleur. Elle est petite, jaune, idiote, un pissenlit. Elle est fanée depuis longtemps, et l'on voit qu'elle est passée entre trente paires de mains, tant elle est usée.
+« On ne leur a pas dit », murmure la femme. « Ils nous prendraient pour des fous. Ou bien ils sauteraient tous. »
+* compatissant | Leur promettre qu'ils remonteront par l'escalier, pas par la honte. -> i6_05 ; aff compassion+3 loyaute+1 ; flag isl_vert ; flag isl_promesse_dessous ; rel Lison+15 allié "Elle tresse une corde de deux mille brasses sous Basse-Corde."
+* rusé | Emprunter la corde, et le pissenlit. -> i6_05 ; aff curiosite+2 ruse+1 ; flag isl_vert ; flag isl_pissenlit ; rel Lison+10 allié "Elle tresse une corde. Elle t'a prêté une fleur."
+* cruel | Trente personnes de trop. Le dire à Odon, pour le trait rouge. -> i6_05 ; aff cruaute+3 survie+1 ; compte trahison+1 ; flag isl_vert ; flag isl_denonce ; bloque dtag:humains / dtag:secret :: {defaut} : la fille a refermé tes doigts sur la fleur, et la phrase ne veut plus sortir.
+
+# ---------------------------------------------------------------------
+# 3. LE BERCEAU
+# ---------------------------------------------------------------------
+
+=== i6_05
+@lieu ile_basse
+@journal Un berceau, un départ | Hermine a accouché, et le fer a touché le trait.
+?flag:isl_ficelles :: Tu as passé la nuit avec les ficelles. Trois longs, un silence. Tu as essayé des mots dessus, comme des clés. « Aidez-moi. » « J'ai mal. » Aucun ne tournait tout à fait.
+?flag:isl_odon_pardon :: Odon a dormi, pour la première fois depuis longtemps. Tu l'as entendu ronfler à travers l'osier. On aurait dit une scie heureuse.
+?flag:isl_odon_dur :: « Cent douze », a répondu Odon. Il est assis sur son seau. Il n'a pas remis son bonnet.
+?flag:isl_masse :: La masse est tombée du ciel au matin, en sifflant, devant tout Basse-Corde. Depuis, il n'y a plus eu une secousse. Pas une. On trouve cela de mauvais augure.
+?flag:isl_rivets_vus & !flag:isl_maelis_retenue :: Tu as compté. Quatre rivets en une nuit. À chaque fois, en bas, on a cru que Celle-Qui-Tient était fatiguée.
+?flag:isl_maelis_retenue :: Maelis aiguise sa hachette. Elle l'a déjà aiguisée. Il n'en reste plus beaucoup.
+?flag:isl_prieure_doute :: On n'a pas entendu taper, au Prieuré, ce matin. À la fenêtre de la nef, une forme droite comme une règle regardait vers ici.
+?flag:isl_page :: « Le trentième jour, ses mains descendirent lentement, et nous vîmes le sol. » C'est écrit comme ça. « Lentement. » Tu l'as relu vingt fois.
+?flag:isl_noms_iles :: Haute-Rive. Clair-Vent. Les Trois Sœurs. Tu en as encore plein la bouche.
+?flag:isl_promesse_dessous / flag:isl_pissenlit :: Tu marches en faisant attention. Il y a des gens sous le plancher.
+?flag:isl_denonce :: Odon a hoché la tête. Il n'a rien fait. Mais quelqu'un avait entendu. Cette nuit, on a coupé des racines à la serpe, par le bord, en chantant fort. Il en est tombé six. Le trait n'a pas bougé d'un cheveu.
+Hermine a crié jusqu'à midi. C'est une fille. Elle est rouge, froissée, furieuse. Quelqu'un la pose sur le plateau de cuivre. « Trois kilos deux », annonce-t-on.
+Personne ne sourit. Au pied de la chaîne, il y a eu un claquement. Le bord du maillon vient de toucher le trait.
+---
+Ils sont tous venus. Ils se sont mis en cercle, à bonne distance les uns des autres, comme s'ils avaient peur de se toucher. Il n'y a plus de meubles. Il reste le grain, neuf sacs, de quoi passer l'hiver. Il reste les gens.
+La fissure s'agrandit. On l'entend. Ça fait un bruit de glace au printemps.
+C'est la Veille de la Chaîne qui décide. C'est toi. On te l'avait dit, sans doute, et tu n'avais pas voulu l'entendre.
+Odon s'est levé de son seau. « Bon », dit-il en boutonnant sa veste. « J'ai fait mon temps. »
+Près du puits, il y a Firmin. Il est ivre, il l'est toujours. Il a battu sa femme jusqu'à ce qu'elle saute. Quand tous les regards se sont tournés vers lui, il a compris, et il s'est mis à pleurer. « Non », dit-il. « Pas moi. Je vais m'arrêter. Je vous jure. »
+Hermine tient sa fille contre elle. De l'autre main, elle appuie sur la tête de son garçon, elle appuie, comme si elle pouvait le faire rentrer dans le sol. « Toine n'a pas grandi », répète-t-elle. « Il n'a pas grandi. »
+Et tu as, dans ta poche, le pinceau et le pot de rouge.
+* prudent | Laisser partir Odon. Il a mis sa belle veste. -> i6_05_odon ; aff loyaute+1 survie+2 ; bloque dtag:tuer :: {defaut} : il te sourit pour t'aider, et c'est toi qui sauterais.
+* cruel | Firmin. Personne ne le pleurera. -> i6_05_firmin ; aff cruaute+2 survie+1 ; compte meurtre+1 ; compte cruaute+1
+* audacieux | Le grain. Tout le grain. On aura faim, mais on sera là. -> i6_05_grain ; aff courage+2 compassion+1 ; compte commande+1 ; compte affront+1 ; bloque dtag:faim :: {defaut} : tu serres un sac contre toi, et tu grognes.
+* rusé | Repeindre le trait, dix centimètres plus bas. -> i6_05_trait ; aff ruse+3 ; compte mensonge+1 ; bloque dtag:mensonge / dtag:bluff :: {defaut} : on n'aurait pas besoin de regarder le trait. On n'aurait qu'à te regarder, toi.
+
+=== i6_05_odon
+@lieu ile_basse
+@effets flag isl_odon_parti ; rel Odon+0 mort "Il a écouté la chaîne quarante ans. Il a sauté pour une petite fille de trois kilos deux."
+@journal La belle veste | Tu as laissé sauter le vieil Odon.
+Il fait le tour. Il serre des mains. Il dit : « Sois léger », et on lui répond : « Sois léger. » Ça prend un temps fou, il connaît tout le monde. Il s'arrête devant la petite. Il la regarde avec sérieux. Il lui touche l'oreille.
+« Elle est bien décollée », dit-il. « Ça fera une bonne Veilleuse. »
+Au bord, il retire ses chaussures. Il te les tend.
+« Je n'ai jamais su quoi faire de celles de ma femme », explique Odon. « Toi, tu auras peut-être une idée. »
+Il te fait signe de te pencher. Il met sa bouche contre ton oreille. Il sent le savon.
+« J'ai une de ces trouilles », te dit-il tout bas.
+Puis il se redresse. Il est très droit. Il fait un pas, comme on descend d'un trottoir.
+---
+On ne regarde pas. C'est la coutume. On compte jusqu'à cent, en se tenant par la manche. À cent, on respire.
+Le maillon est remonté. D'un doigt.
+Et la chaîne a frappé. Trois coups. Plus fort que d'habitude. Tu avais la main dessus, et tu en as eu mal au coude.
+* compatissant | Clouer les chaussures au pied de la chaîne, bien en vue. -> ~iles*3>i6_06 ; aff compassion+2 ; flag isl_chaussures
++ Six cents grammes. On t'a fait remarquer que c'était défendu. Tu as dit que c'était toi, la Veille. Le lendemain, il y avait une deuxième paire à côté, des souliers de femme, tout usés. Puis des bottes d'enfant. Au bout de trois jours, on ne voyait plus l'anneau. Personne n'a parlé du poids.
+* rusé | Prendre sa place sur le seau, et écouter comme il écoutait. -> ~iles*3>i6_06 ; aff curiosite+2 loyaute+1 ; flag isl_seau
++ Tu as mis l'oreille là où le fer était poli par la sienne. On y est bien. Trois longs, un silence. Tu n'as pas quitté le seau pendant deux jours. À la fin, tu ne comptais plus. Tu entendais le ton. Ce n'était pas une plainte. C'était une question.
+
+=== i6_05_firmin
+@lieu ile_basse
+@effets flag isl_firmin ; rel Firmin+0 mort "Un ivrogne. Il avait juré d'arrêter."
+@journal Firmin | Tu as choisi celui que personne n'aimait.
+« Firmin », dis-tu.
+Il y a un soupir. Ce n'est pas de la pitié, c'est du soulagement, il passe de bouche en bouche comme une cruche. Tu l'as entendu, Firmin aussi.
+Il court. Il n'y a nulle part où courir, sur une île. Il fait le tour du potager. Il se prend les pieds dans les choux. Trois hommes l'attrapent, ils ne sont pas brutaux, ils ont même l'air gênés. Il se débat. Il sent le vin et la peur.
+« Je l'aimais ! » crie-t-il. « Je l'aimais, vous n'en savez rien ! Je lui parle, la nuit ! » Il t'aperçoit. « Vous, vous n'êtes même pas d'ici. Vous ne m'avez jamais parlé. Demandez-moi quelque chose ! Demandez-moi n'importe quoi ! »
+---
+Tu ne trouves rien à lui demander.
+Ça ne se fait pas en un pas, avec lui. Ça se fait en plusieurs fois. Il s'accroche à la margelle. Il faut lui ouvrir les doigts. C'est à toi de le faire, on te laisse la place. Le petit doigt, d'abord. Il a un anneau de laiton, trop petit pour lui, enfoncé dans la graisse.
+On compte jusqu'à cent. On compte plus vite que d'habitude.
+Le maillon est remonté d'un doigt. La petite s'est endormie. Et tout le monde, dans le cercle, s'est mis à calculer qui, maintenant, était le moins aimé.
+* compatissant | Demander aux gens ce qu'ils savaient de lui. -> ~iles*3>i6_06 ; aff compassion+2 ; flag isl_firmin_histoire
++ Il savait greffer les pommiers. Il faisait pleurer les enfants, et il leur sculptait des sifflets. Il avait essayé d'arrêter onze fois. Quelqu'un a apporté un sifflet. Il marchait encore. On l'a posé sur la margelle, et le vent, en passant dedans, a tenu une note jusqu'au soir.
+* cruel | Dresser la liste. Du moins aimé au plus aimé. On gagnera du temps. -> ~iles*3>i6_06 ; aff cruaute+2 ambition+1 ; compte cruaute+1 ; flag isl_liste
++ Tu l'as faite en une soirée. Elle s'est sue, bien sûr. Le lendemain, on t'a apporté des œufs, un châle, un compliment. Les gens se sont mis à s'aider, à se sourire. Tu n'as jamais vu un village aussi aimable. Personne ne dormait plus.
+
+=== i6_05_grain
+@lieu ile_basse
+@effets flag isl_grain
+@journal Le grain | Tu as choisi la faim.
+« Les sacs », dis-tu. « Tous. »
+On ne bouge pas. On croit avoir mal entendu. Alors tu en prends un sur l'épaule, le plus gros, tu traverses le cercle, et tu le jettes par-dessus bord. Il s'ouvre en tombant. Ça fait un long voile blond, qui flotte.
+« Tu nous tues ! » hurle quelqu'un.
+« Pas aujourd'hui. »
+Tu en prends un deuxième. Un homme te barre le passage, avec une fourche. Il tremble. Il a quatre enfants. Il te regarde, il regarde la fissure, il regarde Hermine. Puis il pose sa fourche, il pleure, et il prend l'autre bout du sac.
+Neuf sacs. Le maillon remonte. De trois doigts. On n'avait jamais vu ça. Odon se met à rire tout seul, sa belle veste boutonnée de travers.
+---
+C'est la première fois depuis neuf cents ans qu'un enfant naît à Basse-Corde et que tout le monde est là pour dîner.
+Il n'y a pas de dîner.
+Les premiers jours, on est fier. Ensuite, on a faim. On mange les choux, puis les trognons. On fait bouillir une ceinture. Au bout d'une semaine, le lait d'Hermine diminue. Les vieux donnent leur part, sans le dire, et l'on en trouve un, un matin, assis bien droit dans son fauteuil d'osier, qui n'a dérangé personne. Puis un autre.
+« C'est quand même pas pareil », te dit Odon. Il a les joues creuses. « Ceux-là, on les a eus jusqu'au bout. »
+Tu voudrais que ce soit vrai. Tu fais le compte. Il est de deux, au lieu d'un.
+* audacieux | Chasser. Des oies, des mouettes, n'importe quoi qui vole. -> ~iles*3>i6_06 ; aff courage+2 survie+1 ; flag isl_chasse
++ Tu t'es suspendu{|e} à une corde, avec un filet, au-dessus de rien. Tu as ramené onze mouettes, une cigogne, et une chose avec trop d'ailes que l'on a mangée sans poser de questions. Toine t'accompagnait. Il avait bon œil. Il a repris un kilo. Sa mère l'a remarqué, et pour la première fois, elle a ri.
+* compatissant | Aller mendier sur les autres îles. -> ~iles*3>i6_06 ; aff compassion+2 loyaute+1 ; flag isl_mendie
++ On t'a fermé des portes au nez, sur quatre îles. « Vous avez jeté le vôtre. » Sur la cinquième, une vieille t'a donné une demi-miche. « C'est vrai, ce qu'on raconte ? » a-t-elle demandé. « Vous n'avez envoyé personne ? » Elle a couru rechercher l'autre moitié.
+
+=== i6_05_trait
+@lieu ile_basse
+@effets flag isl_trait
+@journal Dix centimètres | Tu as menti à deux cent sept personnes.
+« Reculez », dis-tu. « Il faut que je regarde. »
+Tu t'accroupis derrière l'anneau. Personne ne peut voir ta main. Tu grattes l'ancien trait avec l'ongle. Tu en peins un autre. C'est vite fait. Le rouge est très beau, un peu trop frais, et tu frottes de la poussière dessus.
+« Fausse alerte », annonces-tu en te relevant. « Il s'en faut de dix centimètres. »
+Il y a un silence. Puis Hermine se met à sangloter. Les gens s'embrassent. Quelqu'un ramasse Firmin, on lui tape dans le dos, on lui donne à boire. Odon déboutonne lentement sa veste. Il a vu. Il a veillé ce trait quarante ans. Il te regarde, et il ne dit rien. Lui aussi sait se taire.
+Pendant quatre jours, tu es la personne la plus aimée de Basse-Corde.
+---
+La quatrième nuit, l'île penche.
+C'est tout. Elle penche, d'un coup, sur le côté est, comme une table dont un pied a cédé. Le fer a glissé d'un cran. Ça dure le temps de crier. Les moutons, le puits, le potager, tout s'en va vers le bord. Puis la chaîne se rattrape, et l'île revient, et se balance.
+Il y avait trois maisons, à l'est. Il y a l'endroit où elles étaient. Onze personnes. Elles dormaient. Elles croyaient qu'il s'en fallait de dix centimètres.
+Au matin, chacun passe devant le trait. Il a séché. Il est un peu trop droit. On ne t'accuse pas. On te dit : « Sois lég{er|ère} », et l'on ne te regarde pas.
+* prudent | Effacer ton trait, et repeindre l'ancien. Devant eux. -> ~iles*3>i6_06 ; aff loyaute+2 courage+1 ; flag isl_trait_avoue
++ Ta main tremblait. Personne n'est venu t'aider, personne n'est parti. Quand tu as eu fini, un homme s'est avancé. Il avait perdu sa mère, à l'est. Il a pris le pinceau. Tu as cru qu'il allait te frapper. Il a refait le trait. Le tien était de travers.
+* rusé | Ne rien avouer. Dire que Celle-Qui-Tient a bougé. -> ~iles*3>i6_06 ; aff ruse+2 cruaute+1 ; compte mensonge+1 ; flag isl_trait_cache
++ On t'a cru{|e}. C'est ce qu'on disait toujours. On a prié Celle-Qui-Tient, on lui a demandé pardon d'être lourds. La chaîne a frappé trois coups. Tu étais tout près. Tu aurais juré que cette fois, ça avait l'air indigné.
+
+# ---------------------------------------------------------------------
+# 4. LA MONTÉE
+# ---------------------------------------------------------------------
+
+=== i6_06
+@lieu ile_chaine
+@combat
+@journal La montée | Tu as décidé d'aller voir qui tient.
+?flag:isl_masse :: Ça n'a pas duré. Ils ont forgé une autre masse. Elle est plus lourde.
+Elles sont tombées dans la même nuit. Clair-Pré, La Hutte, Vieux-Puits. Trois notes claires, à une heure d'intervalle. Au matin, il n'y a plus que trois îles sous le ciel : le Prieuré, Basse-Corde, et une petite, sans nom, où vivent un berger et ses chèvres.
+On ne jette plus rien. Il n'y a plus rien. Les gens se sont assis autour de la chaîne et ils se tiennent la main. Leurs doigts sont blancs. Hermine a mis ses deux enfants dans son châle, attachés contre elle, pour qu'ils ne partent pas chacun de leur côté.
+« J'y vais », dis-tu.
+Maelis est déjà pieds nus. « Je t'attendais », dit-elle. « Depuis environ six ans. »
+?!statut:Odon=mort :: Odon te noue la corde à la taille. Il vérifie le nœud trois fois. « Quand tu la verras », dit-il, « dis-lui... » Il cherche. « Dis-lui que j'écoutais. »
+?statut:Odon=mort :: Tu poses la main sur le seau vide, en passant. C'est idiot. Tu le fais quand même.
+---
+Il faut un jour entier. Après le premier nuage, il y en a un autre. Le froid est tel que la peau reste collée au fer. Vous ne parlez pas. Trois coups, un silence. Ça te soulève le ventre à chaque fois.
+Au soir, sur un maillon grand comme une grange, un homme vous attend.
+Il a dû être un homme. Il est en cuir, en fer. Ses bras descendent jusqu'aux genoux, et au bout, il n'y a plus de mains, il y a deux marteaux. Ils ont poussé là. Son masque est soudé. Il est assis à côté d'un rivet, le plus gros que tu aies vu, encore rouge.
+[[Frère Marteau. Diable Déchu.]]
+« C'est le dernier », dit-il, avec une voix étouffée, patiente. « Le grand. Après celui-là, elle ne bougera plus. On me l'a promis. » Il lève la tête. « Il y a trois cents ans que je tape. Je voudrais bien m'arrêter. Vous comprenez qu'il ne faut pas me déranger. »
+Derrière lui, la chaîne entre dans un mur gris, plissé. Il se lève. Le maillon tout entier sonne sous son pas.
+?blessure:langue_lime :: Ton dos s'est rouvert. Tu laisses une trace sur les échelons, et elle gèle.
+* audacieux | Te jeter sous les marteaux, et frapper aux genoux. -> i6_06_tient ; aff courage+3 ; compte meurtre+1 ; compte affront+1 ; test aff:courage>=60 / aff:survie>=71 sinon i6_06_blesse ; flag marteau_genoux ; bloque blessure:langue_lime :: Avec ce dos, tu ne te relèverais pas.
+* rusé | Te mettre devant le rivet brûlant, et t'écarter au dernier moment. -> i6_06_tient ; aff ruse+3 ; test aff:ruse>=43 / aff:curiosite>=45 sinon i6_06_blesse ; flag marteau_rivet
+* prudent | Lui barrer le passage avec {capa}, et laisser le froid et la fatigue travailler. -> i6_06_tient ; aff survie+2 ; si famille:garde / famille:force / famille:element / famille:ombre / famille:mouvement ; flag marteau_use
+* compatissant | Lui dire qu'il a le droit de s'arrêter. Le lui faire croire, avec {capa}. -> i6_06_tient ; aff compassion+3 ; si famille:esprit / famille:parole / famille:soin / famille:perception / famille:mort ; compte epargne+1 ; flag marteau_repos
+* cruel | Pousser Maelis vers lui, et passer pendant qu'il la frappe. -> i6_07 ; aff cruaute+3 survie+2 ; compte trahison+1 ; compte cruaute+1 ; flag isl_maelis_morte ; rel Maelis+0 mort "Elle t'attendait depuis six ans. Tu l'as poussée." ; bloque dtag:humains / dtag:loyaute :: {defaut} : elle s'est mise à ta gauche, pour te couvrir, et tu ne peux pas.
+
+=== i6_06_blesse
+@lieu ile_chaine
+@effets blessure cotes_marteau Côtes enfoncées :: Frère Marteau t'a touché{|e} une fois. Tu respires d'un seul côté, à petites gorgées. ; flag isl_marteau_mal
+@journal Un coup | Il n'a eu besoin que d'un coup.
+Tu ne le vois pas partir. Tu entends seulement le maillon sonner, et tu te demandes ce qui a fait ce bruit. C'est toi.
+Tu es à l'autre bout de la grange de fer, plié{|e} en deux. Rien ne rentre. Tu ouvres la bouche, tu l'ouvres encore. L'air est là, tout autour, il y en a plein, et il ne rentre pas.
+« Pardon », dit Frère Marteau. Il arrive. « Je tape droit, d'habitude. »
+Il lève l'autre bras. Maelis lui saute sur le dos. Elle passe sa corde autour de son cou, elle enroule, elle se laisse tomber dans le vide de tout son poids. Elle ne pèse pas lourd. Mais il recule d'un pas. Il recule d'un autre, et il pose le talon sur le rivet.
+Il est encore rouge.
+---
+Ça ne lui fait pas mal, on dirait. Ça l'étonne. Il regarde son pied fumer. Il regarde le bord. « Ah », dit-il. « Est-ce que je peux... ? »
+Il ne finit pas. Il s'en va en arrière, les deux marteaux levés, comme un enfant qui tend les bras. Tu as vu son masque se fendre. Dessous, il souriait.
+Maelis remonte le long de la corde. Elle s'est brûlé les mains, elle en rit, elle pleure aussi un peu. « Tu respires ? » demande-t-elle.
+« D'un côté. »
+« Ça suffit pour monter », décide-t-elle.
+* audacieux | Monter. -> i6_07 ; aff courage+2 ; flag isl_monte_debout
+* prudent | T'attacher à elle. Une seule corde pour deux. -> i6_07 ; aff loyaute+2 survie+1 ; flag isl_corde_deux
+
+=== i6_06_tient
+@lieu ile_chaine
+@effets flag exploit_cauchemar3
+@journal Le repos de Frère Marteau | Il s'est arrêté de taper.
+?flag:marteau_genoux :: Le premier marteau passe au-dessus de ta tête et arrache un morceau du maillon. Tu es déjà dessous. Tu frappes à l'articulation, là où le cuir est cousu. Une fois. Deux fois. Il ploie. Il tombe à genoux, comme pour prier, et tu te rends compte qu'il a sans doute oublié depuis longtemps comment on fait autrement.
+?flag:marteau_rivet :: Tu l'attends, le dos au rivet. Tu sens la chaleur à travers ta veste. Il lève les deux bras, il abat tout, et tu n'es plus là. Les marteaux s'enfoncent dans le fer rouge jusqu'aux coudes. Ça siffle. Il tire. Ça ne vient pas. Il tire encore, puis il cesse, et il s'appuie dessus, comme on s'accoude au comptoir.
+?flag:marteau_use :: Il tape contre {capa}. Il tape pendant une heure. Il a une très belle technique, régulière, sans colère. Et peu à peu, les coups s'espacent. Il s'arrête pour souffler. Il s'arrête plus longtemps. Personne ne l'avait jamais laissé s'arrêter.
+?flag:marteau_repos :: « C'est fini », lui dis-tu. « On a compté. Vous avez fait vos heures. » Et {capa} porte la phrase, elle la pose là où il fallait. Il baisse les bras. « Déjà ? » dit-il. Il a l'air de quelqu'un que l'on réveille au terminus.
+« Est-ce que quelqu'un va taper, après moi ? » demande-t-il.
+« Non », dis-tu.
+Il réfléchit. Derrière le masque, tu entends son souffle, très lent.
+---
+« Alors je peux bien vous le dire », reprend Frère Marteau. « Au début, elle nous parlait. Avec les doigts. Elle tapait tout doucement, pour ne pas nous faire tomber. On a cru qu'elle nous chassait. » Il pose un marteau contre la paroi grise, avec délicatesse. « Et puis on s'est mis des bouchons dans les oreilles. Le Prieuré les fournit. »
+Il s'est assis contre le mur. Sa tête penche. Maelis lui a défait la courroie du casque. Dessous, il n'y a presque rien, une figure de papier. Il cherche à voir le ciel.
+« C'est grand », dit-il.
+Il ne dit rien d'autre. Au bout d'un moment, vous comprenez que ce n'est plus la peine d'attendre. Le vent lui retire son écharpe, poliment.
+* compatissant | Lui laisser ta couverture. -> i6_07 ; aff compassion+2 ; flag isl_couverture
+* rusé | Lui prendre son plus petit marteau, celui qui sert à démonter. -> i6_07 ; aff curiosite+1 ruse+1 ; flag isl_chasse_rivet ; souvenir Chasse-Rivet :: Un petit marteau à bec. Il ne sait qu'une chose : défaire ce que l'on a cloué.
+* audacieux | Pousser le grand rivet dans le vide. -> i6_07 ; aff courage+2 ; flag isl_rivet_jete
+
+=== i6_07
+@lieu ile_main
+@effets decouvre ile_main
+@journal La Main | Tu as vu ce qui tient les îles.
+?flag:isl_maelis_morte :: Elle n'a pas crié. Elle s'est retournée, elle t'a vu{|e}, elle a eu l'air de chercher une explication. Il y a eu le bruit. Tu es passé{|e} derrière, courbé{|e}, et tu grimpes seul{|e}, et personne ne vérifie plus ton nœud.
+?flag:isl_monte_debout :: Tu montes. Une gorgée d'air par échelon. Tu as décidé de ne pas compter les échelons.
+?flag:isl_corde_deux :: Vous montez attachés. Quand elle glisse, tu la tiens. Quand tu t'arrêtes, elle tire. À un moment, tu ne sais plus laquelle de ces deux respirations est la tienne.
+?flag:isl_couverture :: Tu as froid sans ta couverture. C'est un froid propre.
+?flag:isl_chasse_rivet :: Le petit marteau te bat la hanche. Il est usé au manche. C'est bizarre : il n'a pas l'air d'avoir jamais servi du côté du bec.
+?flag:isl_rivet_jete :: Il est parti en tournant, rouge, puis rose, puis plus rien. Neuf cents ans qu'ils l'attendaient, celui-là.
+Le mur gris, tu mets une heure à le longer. Il a des plis. Il a des sillons, larges comme des chemins, qui tournent sur eux-mêmes. Il est tiède. Et tu passes un rebord de corne, haut comme une falaise, et tu t'aperçois que c'est un ongle.
+C'est un doigt.
+Il y en a dix. Ils sont repliés. Entre eux passent les chaînes, et neuf cents d'entre elles pendent, cassées, vides. La peau est ouverte à l'endroit où elles ont glissé. Et dans chaque phalange, il y a des rivets. Tu ne vois plus la peau, par endroits, tellement il y en a. Certains sont noirs, enfoncés depuis si longtemps que la chair a poussé autour. D'autres brillent.
+Sous chacun d'eux, le fer de la chaîne est fendu. C'est là que ça casse. C'est toujours là.
+---
+Au-dessus, dans le dernier nuage, il y a un visage. Tu ne vois pas tout. Tu vois un menton, une joue, grande comme un versant. Elle est à genoux. Elle est penchée sur ses mains, comme quelqu'un qui aurait recueilli des oiseaux et qui n'oserait plus bouger.
+Elle a les yeux fermés. Elle pleure, sans bruit, depuis si longtemps que ça a creusé des vallées.
+Le pouce remue. Il est le seul à pouvoir encore. Il tape sur la première chaîne. Trois coups. Un silence.
+?flag:isl_pouls / flag:isl_seau :: Tu l'as entendu cent fois, à travers le fer. Ici, sans rien entre vous, tu comprends enfin le ton. Ça monte, sur le dernier. Ce n'est pas « j'ai mal ». Ce n'est pas « je lâche ». C'est : « Je pose ? »
+?flag:isl_page / flag:isl_registre :: Lentement, disait le livre. Ses mains descendirent lentement. Tu regardes ces doigts. On ne lâche pas lentement. Lentement, c'est comme ça que l'on repose quelque chose.
+?flag:isl_vert :: Tu penses à un pissenlit. Il y a de la terre, en bas. Il y en a depuis longtemps. Et elle est la seule à le voir, d'ici, par-dessus les nuages.
+?flag:isl_rivets_vus / flag:isl_masse :: Ils tapent, elle sursaute, une île tombe. Alors ils tapent. Tu as envie de t'asseoir.
+?!flag:isl_pouls & !flag:isl_seau & !flag:isl_registre & !flag:isl_vert & !flag:isl_rivets_vus & !flag:isl_masse :: Tu regardes le pouce, les rivets, les fentes. Ça met du temps à venir. Quelqu'un avait pris un pays dans ses mains. Et l'on avait cloué les mains.
+?!statut:Maelis=mort :: « Ils lui ont fait ça », dit Maelis. Elle ne crie pas. Elle a posé sa main à trois doigts sur l'ongle immense. « Elle nous portait, et ils lui ont fait ça. »
+Loin en dessous, une corne sonne. Le Prieuré monte, avec des masses. Il te reste une nuit.
+* compatissant | Poser ta joue contre le doigt, et rester là, un moment. -> i6_07_nuit ; aff compassion+3 ; flag main_joue
+* rusé | Répondre. Taper sur la chaîne, trois coups, et attendre. -> i6_07_nuit ; aff curiosite+3 ; flag main_reponse
+* prudent | Étudier les rivets. Dans quel ordre les ôter, pour que rien ne cède d'un coup. -> i6_07_nuit ; aff survie+2 ruse+1 ; flag main_ordre
+* cruel | Regarder où passe l'artère. -> i6_07_nuit ; aff cruaute+2 survie+1 ; flag main_artere
+
+=== i6_07_nuit
+@lieu ile_main
+@journal La nuit dans la paume | La Prieure est montée avant ses hommes.
+?flag:main_joue :: C'était tiède. On entendait la mer, là-dedans. Le doigt n'a pas bougé d'un millimètre, de toute la nuit, avec une application terrible, et tu as compris que c'était pour ne pas te faire tomber.
+?flag:main_reponse :: Trois coups. Le pouce s'est arrêté. Tout s'est arrêté, le vent aussi. Tu n'as jamais entendu quelqu'un écouter aussi fort. Puis il a répondu, un seul coup, tout petit. On aurait dit : « Il y a quelqu'un ? »
+?flag:main_ordre :: Les vieux d'abord, du bord vers la paume. Tu as marqué chaque tête à la craie. Il y en a deux mille et quelque. Il n'y en a que quarante qui comptent.
+?flag:main_artere :: Elle passe au poignet, comme chez tout le monde. Une peau fine, bleue. On la voit battre. Tu pourrais y entrer debout.
+La nuit vient d'en bas. Le ciel d'en dessous s'éteint le premier, puis les nuages, puis les ongles, un par un, comme des collines. Trois petites lumières se balancent dans le noir. L'une d'elles est à toi, d'une certaine façon.
+Il ne fait pas froid. C'est la première nuit, depuis que tu es dans ce pays, où tu ne t'accroches à rien pour dormir.
+?!statut:Maelis=mort :: Maelis a retiré sa corde. Elle la regarde, enroulée à côté d'elle. « Il disait qu'il y aurait une grande salle, en haut », raconte-t-elle. « Mon frère. Avec un feu, et quelqu'un de très vieux qui nous gronderait d'avoir été si longs. » Elle s'allonge sur le dos, au creux d'un pli. « Il n'était pas si loin. »
+?statut:Maelis=mort :: Il y a une corde, à ta ceinture, dont l'autre bout est libre. Tu l'as enroulée. Tu l'as déroulée. Tu finis par la poser derrière toi.
+Vers le milieu de la nuit, quelqu'un arrive, sans lanterne. Une seule personne. Tu entends des semelles de ville racler le fer.
+---
+Aldegonde ne t'attaque pas. Elle est trop essoufflée. Elle a soixante ans, elle a grimpé un jour et demi en robe de laine, et elle a pris une avance de quelques heures sur ses Riveurs. Elle voulait voir avant eux.
+?flag:isl_registre :: Elle te reconnaît. « Ah », dit-elle. « Vous et vos chiffres. »
+?!flag:isl_registre :: « Vous êtes la Veille de Basse-Corde », dit-elle. « Je suis la Prieure des Rivets. J'aurais dû vous recevoir depuis longtemps. »
+Elle avance jusqu'à la première phalange. Elle lève la main vers une tête de clou, elle lit la date gravée dessus. Elle passe à la suivante. Elle les connaît toutes. Elle les a époussetées, sur un mur, pendant quarante ans. Ici, il y a de la chair autour.
+« Celui-ci, c'est moi », dit-elle. « J'avais vingt-deux ans. C'était pour Clair-Vent. J'avais choisi le plus beau. »
+Elle s'assoit, d'un coup, comme si l'on avait coupé quelque chose. Elle ne pleure pas. Elle a l'air de quelqu'un qui cherche, dans une maison en feu, ce qu'il faudrait sortir en premier.
+« Ils arrivent au matin », dit la Prieure. « Ils sont douze. Ils font ce qu'on leur a appris. Je ne sais pas les arrêter. Je n'ai jamais eu à le faire. »
+* compatissant | T'asseoir à côté d'elle. Lui demander de venir taper avec toi, trois coups. -> i6_08 ; aff compassion+2 loyaute+1 ; flag nuit_aldegonde ; rel Aldegonde+20 allié "La Prieure des Rivets. Elle a tapé trois coups, une nuit, avec son alliance."
+* rusé | Descendre au-devant des Riveurs, et limer les manches de leurs masses. -> i6_08 ; aff ruse+3 ; flag nuit_masses ; bloque dtag:discretion :: {defaut} : ils t'entendraient limer depuis le Prieuré.
+* prudent | Dormir. Tu auras besoin de tes bras demain. -> i6_08 ; aff survie+3 ; flag nuit_dort ; bloque dtag:sommeil :: {defaut} : tu fermes les yeux, et rien ne se repose.
+* cruel | « Vous en avez tué huit cent quatre-vingt-dix-huit. Restez assise. » -> i6_08 ; aff cruaute+2 courage+1 ; compte cruaute+1 ; flag nuit_dur ; rel Aldegonde-15 rival "La Prieure des Rivets. Elle est restée assise."
+
+# ---------------------------------------------------------------------
+# 5. CELLE-QUI-TIENT
+# ---------------------------------------------------------------------
+
+=== i6_08
+@lieu ile_main
+@combat
+@journal Celle-Qui-Tient | Elle a ouvert les yeux.
+?flag:nuit_aldegonde :: Vous avez tapé jusqu'à l'aube, à tour de rôle. Elle avec son alliance, toi avec un caillou. Le pouce répondait. Il répondait n'importe comment, trop vite, comme quelqu'un qui n'a plus l'habitude d'avoir de la visite.
+?flag:nuit_masses :: Douze manches. Ils dormaient sur un maillon, serrés comme des petits, leurs masques posés à côté d'eux. Tu as laissé un doigt de bois, à chaque fois. De quoi donner un seul coup.
+?flag:nuit_dort :: Tu as dormi comme tu n'avais pas dormi depuis la guerre. La main s'était un peu creusée, sous toi, dans la nuit. Elle avait fait le nid.
+?flag:nuit_dur :: Elle est restée assise. Toute la nuit, tu l'as entendue dire des noms d'îles, tout bas, dans l'ordre du registre. Elle s'est arrêtée au matin. Elle avait fini.
+Le jour se lève. Les Riveurs arrivent par la dernière chaîne, douze hommes en masques de fer, la masse sur l'épaule. Aldegonde s'est mise debout. Le vent l'a décoiffée. Elle regarde ses hommes venir, et l'on voit qu'elle ne les avait jamais vus d'ici.
+« Il reste trois îles », lui rappelle le premier, à travers son masque. « Il faut river, Mère. »
+Elle ouvre la bouche. Neuf cents ans lui passent devant les yeux. Rien ne sort.
+L'homme lève son marteau. Par habitude. Et il tape.
+---
+Tout tremble. Les paupières se soulèvent.
+Il y a une lumière, d'abord, puis une couleur, puis tu tombes à genoux. Personne n'a été regardé comme ça. Elle voit les masques, les marteaux. Elle vous voit, tout petits, sur sa main. Et tu vois passer, dans cet œil grand comme un lac, une chose que tu connais bien. C'est la fin de la patience.
+[[Celle-Qui-Tient. Titan Déchu.]] Le Sort hésite. [[Elle a tenu longtemps.]]
+Les doigts commencent à s'ouvrir. Tous en même temps. Les rivets sautent, un par un, avec un bruit de fusillade, et chacun emporte un morceau d'elle. Elle ne pose plus. Elle n'en peut plus. Elle lâche.
+« Que les îles ne tombent pas », a dit la voix.
+En bas, un nourrisson de trois kilos deux dort dans un châle.
+?blessure:cotes_marteau :: Tu te relèves en t'appuyant sur une phalange. Une gorgée d'air. Une autre.
+?dtag:danger :: Dans ce regard, il y a de la place pour tout le monde, et c'est sur toi qu'il s'arrête. {defaut}, évidemment.
+* compatissant | Taper trois coups. Et crier : « Oui ! Posez ! » -> i6_09_pose ; aff compassion+3 curiosite+2 ; compte epargne+1 ; si flag:isl_pouls / flag:isl_seau / flag:isl_registre / flag:isl_vert / flag:main_reponse ; test flag:main_reponse / flag:main_joue / flag:nuit_aldegonde / flag:isl_page / aff:compassion>=68 / aff:curiosite>=50 sinon i6_mort_main ; flag exploit_cauchemar3 ; flag secret_cauchemar3
+* prudent | Lui retirer les rivets, dans l'ordre, sous les marteaux des autres. -> i6_09_pose ; aff survie+1 loyaute+3 ; si flag:main_ordre / flag:isl_chasse_rivet ; test flag:main_ordre & flag:isl_chasse_rivet / flag:nuit_masses / aff:survie>=74 / aff:loyaute>=55 sinon i6_mort_main ; flag main_derivee ; flag exploit_cauchemar3
+* audacieux | Attraper la chaîne de Basse-Corde au passage. À mains nues, avec {capa}. -> i6_09_une ; aff courage+3 ; si famille:force / famille:garde / famille:mouvement / famille:element ; flag main_attrape ; test flag:nuit_dort / aff:courage>=60 / aff:survie>=74 / aff:loyaute>=54 sinon i6_mort_main
+* compatissant | Prendre une part de sa douleur avec {capa}, le temps qu'elle finisse son geste. -> i6_09_une ; aff compassion+3 ; si famille:soin / famille:esprit / famille:parole / famille:perception / famille:mort / famille:ombre ; compte epargne+1 ; flag main_douleur ; test aff:compassion>=68 / aff:curiosite>=49 sinon i6_mort_main
+* rusé | Descendre avant elle. Dérouler la corde, faire partir les gens. -> i6_09_corde ; aff ruse+2 loyaute+2 ; si flag:isl_vert ; compte commande+1 ; test flag:isl_promesse_dessous / flag:isl_pissenlit / aff:ruse>=45 sinon i6_mort_main
+* cruel | Prendre une masse. River la Main, plus fort que tous les autres. -> i6_09_rivet ; aff cruaute+3 survie+1 ; compte cruaute+1 ; flag sacrifie ; bloque dtag:frapper :: {defaut} : au premier coup de masse, c'est ta main à toi qui s'ouvrirait.
+* audacieux | La tuer, avant que la main s'ouvre tout à fait. -> i6_09_tue ; aff courage+2 cruaute+2 ; compte meurtre+1 ; compte affront+1 ; test flag:main_artere / aff:courage>=68 / aff:cruaute>=40 sinon i6_mort_main
+* compatissant | « Donnez. Je vais tenir un peu. » -> i6_fin_mains ; aff loyaute+4 ; si flag:main_joue / flag:isl_odon_pardon / flag:isl_chaussures / aff:loyaute>=52
+
+=== i6_mort_main
+@lieu ile_main
+@special mort
+Elle ne t'a pas entendu{|e}. Ou bien trop tard. Il y avait tellement de bruit : les rivets, les cris des Riveurs, neuf cents ans de marteaux.
+La main s'ouvre.
+Tu es dessus. Tu cours vers le pouce, tu te tiens à un pli, et le pli s'efface. C'est une main qui s'étire, simplement, après avoir été fermée trop longtemps. Tu glisses sur la paume, au milieu des clous. Il y a des lignes, comme dans toutes les mains. Tu suis la plus longue.
+---
+Elle s'aperçoit de ta chute. C'est ce que tu vois, en partant à la renverse : ce visage immense qui se penche, les yeux agrandis, et l'autre main qui arrive, pour te rattraper, pour vous rattraper tous, trop grande, trop raide, elle ne sait plus se fermer.
+Trois îles passent devant toi, avec leurs lumières.
+Elle dit quelque chose. C'est un mot énorme, il remplit tout le ciel. Tu le connais. C'est celui que l'on dit quand on a cassé quelque chose qui était à quelqu'un d'autre.
+[[{Le Maître|La Maîtresse|Maître·sse} a échoué. Les îles sont tombées.]]
+
+=== i6_fin_mains
+@lieu ile_main
+@special fin Les Mains Pleines
+@journal Les Mains Pleines | Tu as pris sa place, pour un peu.
+« Donnez », dis-tu. « Je vais tenir un peu. »
+Tu ne sais pas pourquoi tu as dit cela. C'est ce que l'on dit à quelqu'un, dans un escalier, qui porte trop de sacs. Elle baisse les yeux. Elle voit une fourmi, sur son pouce, qui tend les bras.
+La main cesse de s'ouvrir.
+Et elle te donne. Elle n'a pas mieux à faire que de te croire. Une chaîne, d'abord, qu'elle pose en travers de tes paumes avec un soin infini. Tu te dis que tu vas mourir. Tu ne meurs pas. {capa} se dresse, grandit, elle prend les épaules, le dos, le ciel. Tu grandis avec. Une deuxième chaîne. Une troisième. Tu sens au bout de chacune un petit poids chaud, qui respire.
+« Ça va ? » demande son regard.
+« Ça va », dis-tu. « Allez-y. Je suis là. »
+---
+Elle ouvre les doigts. Elle les regarde. Elle les plie, elle les déplie. Puis elle se lève, et il faut une matinée, et ses genoux craquent comme des montagnes. Elle s'en va, à travers les nuages, en se frottant les poignets. Elle se retourne. Elle fait un signe. Elle a l'air de promettre quelque chose.
+Une heure. Elle a dû dire : une heure.
+Tu tiens. Les saisons passent sous toi. À Basse-Corde, une petite aux oreilles décollées est devenue vieille. Il ne tombe plus d'îles, tu y veilles. Tu as fait passer le mot, avec le pouce : trois coups, tout va bien. En bas, on dit que Celle-Qui-Tient est fatiguée, ces temps-ci. On n'a pas su que cela avait changé de mains.
+Tu ne lui en veux pas. Elle a dû s'endormir. Elle avait tellement sommeil.
+Un matin, tu sens une piqûre, au bout de l'index. Ils sont une dizaine, tout petits, avec un masque et un marteau. Ils ont peur que tu lâches.
+Tu ne bouges pas. Tu pourrais les faire tomber.
+[[{Le Maître|La Maîtresse|Maître·sse} n'est jamais revenu{|e}.]] La voix reste là, un moment, après la phrase. On dirait qu'elle s'est assise à côté de toi.
+
+=== i6_09_pose
+@lieu ile_dessous
+@effets flag isl_fin_pose
+@journal Posé | Elle a enfin reposé ce qu'elle portait.
+?!flag:main_derivee :: Tu tapes. Tu n'as que tes poings. Tu tapes contre le fer jusqu'à t'ouvrir les mains, et tu hurles, ta voix se perd, elle est grotesque, une voix de mouche. « Oui ! C'est bon ! On est prêts ! Vous pouvez poser ! »
+?flag:main_derivee :: Tu te jettes sur le premier rivet. Tu le chasses. Le deuxième. Une masse te manque la tête, une autre non, tout à fait. Tu continues, en suivant tes marques. Au dixième, tu t'aperçois que l'on ne te frappe plus. Aldegonde est à genoux à côté de toi. Elle arrache un clou avec ses ongles. « Lequel ? » demande-t-elle. « Lequel, après ? »
+La main s'arrête.
+Elle vous regarde. Elle attend. C'est insupportable, cette attente, il y a neuf cents ans dedans. On dirait une enfant qui a posé la même question toute sa vie, dans une pièce pleine de gens, et qui vient de voir une tête se tourner.
+« Oui », répètes-tu plus doucement.
+[[Tu as découvert un secret.]]
+Alors elle inspire. Et elle commence à descendre.
+---
+Cela prend trois jours. Elle les fait descendre comme on pose un enfant endormi. Les îles passent les nuages d'en bas. À Basse-Corde, on s'est couché par terre, les bras sur la tête. On attend le choc. Hermine est la première à rouvrir les yeux, parce que la petite a éternué.
+Ça sent quelque chose.
+Il y a de l'herbe. Il y en a jusqu'à l'horizon, haute, épaisse, pleine de fleurs jaunes. Elle est plus verte par endroits, en longues taches, sous l'aplomb de chaque île. C'est là que l'on a jeté. Neuf cents ans de meubles, de moutons, de grands-pères. Un pommier pousse à travers une armoire. Il y a des chaussures.
+?statut:Odon=mort :: Tu ne cherches pas la belle veste. Tu sais qu'elle est là. Il y a un carré, tout près, où la terre est encore nue.
+?!statut:Odon=mort :: Odon marche en levant haut les genoux, comme un échassier. Il s'arrête devant un buisson de roses sauvages. Il a retiré son bonnet. « Elle avait de petits pieds », dit-il.
+L'île touche. On ne sent rien. Un bruit d'herbe couchée. La chaîne se détend, pour la première fois, elle fait un tas de fer, et Toine court dessus, puis dehors, puis droit devant lui, sans s'arrêter, jusqu'à n'être plus qu'un point. Personne ne le rappelle. Il peut grandir.
+Loin au-dessus, elle retire ses mains. Elle les regarde. Elle ne sait pas quoi en faire. Puis elle s'allonge, tout autour de l'horizon, comme une chaîne de collines. Elle met une paume sous sa joue.
+[[Les îles ne sont pas tombées.]] La voix a quelque chose dans la gorge. [[Il suffisait donc qu'on lui réponde.]]
+* compatissant | Rester assis{|e} contre son épaule jusqu'à ce qu'elle dorme. -> t6_saint ; aff compassion+2 loyaute+1 ; flag isl_veille_sommeil ; echo Le Pouce :: Un Écho de pierre tiède, gros comme un chien. Il tape trois coups quand quelque chose est trop lourd pour toi.
+* rusé | Te demander qui d'autre pose une question, depuis le début, sans que personne réponde. -> t6_saint ; aff curiosite+3 ; flag vision_audela ; echo Le Pouce :: Un Écho de pierre tiède, gros comme un chien. Il tape trois coups quand quelque chose est trop lourd pour toi.
+
+=== i6_09_une
+@lieu ile_main
+@effets flag isl_fin_une ; flag exploit_cauchemar3
+@journal Une seule | Tu en as sauvé une sur trois.
+?flag:main_attrape :: La chaîne passe devant toi comme un train. Tu fermes les mains dessus. Il n'y a plus de peau, tout de suite. Il n'y a plus que {capa}, et une île au bout, et ton épaule qui sort de son logement avec un bruit mat. Tu as les pieds calés contre une phalange. Tu hurles. Tu tiens. Tu tiens deux cents personnes, un puits, et une petite de trois kilos deux.
+?flag:main_douleur :: Tu mets les deux mains à plat sur la chair ouverte, et {capa} descend. Ça te remplit d'un coup. Deux mille clous. Tu n'as pas assez de corps pour ça, ils se mettent les uns sur les autres. Mais elle, elle respire. Une fois. Et dans ce répit, un seul de ses doigts se souvient de ce qu'il voulait faire, et il se referme, doucement, sur une seule chaîne.
+Les deux autres tombent.
+Le Prieuré part le premier, avec ses pierres, ses neuf cents clous. Un registre s'ouvre en l'air et perd ses pages. Puis la petite île du berger. Il est debout au milieu de ses chèvres. Il ne crie pas. Il a pris la plus jeune dans ses bras.
+Aldegonde les regarde passer. « Ma mère est là-bas », dit-elle. Et après un temps : « Enterrée. » Elle ne bouge plus.
+---
+Ensuite, il faut descendre. Tu le fais avec ce qui reste d'elle, un doigt, toi, la nuit, un jour, une nuit encore. Vous laissez filer le fer, brasse par brasse. Tu ne sais plus où finissent tes mains. Quand tu fatigues, elle prend. Quand elle tremble, tu prends.
+Basse-Corde touche l'herbe au matin du troisième jour, de travers, avec un grand craquement. Des murs tombent. Personne ne meurt.
+Ils sortent un par un. Ils tâtent le sol du bout du pied, comme une eau froide. Ils ne savent pas marcher sur quelque chose qui ne bouge pas, ils titubent, ils vomissent, ils rient.
+Très haut, la grande main vide s'ouvre et se ferme sur rien. Elle cherche les deux autres. Elle ne les trouve pas. Elle va chercher encore longtemps.
+[[Une île n'est pas tombée.]]
+[[Tu as épuisé un Titan Déchu : Celle-Qui-Tient.]]
+* compatissant | Marcher vers l'est, là où les deux autres sont tombées. Au cas où. -> t6_saint ; aff compassion+2 ; flag isl_cherche_est ; souvenir Maillon de Basse-Corde :: Un maillon grand comme la main. Tant que tu le tiens, ce que tu portes ne pèse que la moitié.
+* prudent | T'asseoir dans l'herbe, et regarder tes mains. -> t6_saint ; aff survie+2 ; souvenir Maillon de Basse-Corde :: Un maillon grand comme la main. Tant que tu le tiens, ce que tu portes ne pèse que la moitié.
+
+=== i6_09_corde
+@lieu ile_dessous
+@effets flag isl_fin_corde ; flag exploit_cauchemar3
+@journal Deux mille brasses | Ils sont descendus d'eux-mêmes.
+Tu ne discutes pas avec elle. Tu cours. Tu te laisses glisser le long de la chaîne, un jour de montée en une demi-heure, les gants fument, puis il n'y a plus de gants. Au-dessus de toi, les doigts s'ouvrent, un par un. Tu les entends.
+« La corde ! » cries-tu en touchant le sol. « Lison ! La corde ! »
+Une tête sort de sous la margelle. Une fille maigre, avec un rouleau sur l'épaule. Derrière elle, il y en a d'autres, qui montent des racines, les yeux plissés. Sur la place, quelqu'un pousse un cri. Une femme a reconnu son mari. Elle l'avait embrassé au bord, il y a sept ans.
+Il y a une seconde où tout peut arriver. Puis Lison lance le rouleau par-dessus bord, et il se déroule, il se déroule, il n'en finit pas.
+« Il y a un sol ! » crie-t-elle. « On a remonté une fleur ! »
+---
+Ce ne sont pas les vivants qui passent les premiers. Ce sont les morts, ceux d'en dessous. Ils savent se tenir à une corde. Ils se mettent tous les dix mètres, et ils font passer les autres, les vieux, les moutons, une vache, on n'a jamais compris comment. « Ne regarde pas en bas. Mais si, regarde ! C'est vert ! »
+La petite d'Hermine descend de main en main, dans un seau, à travers deux mille brasses de ciel. Elle passe entre les bras de tous ceux qui avaient sauté pour des enfants comme elle. Chacune la garde une seconde de trop.
+Tu envoies une flèche au Prieuré, une autre au berger, avec un fil. Il y en a qui ne croient pas. Ils sont restés, à genoux, autour de leur anneau.
+La dernière chaîne casse au soir. Les îles tombent, presque vides. Elles tombent loin, dans l'herbe, et la terre saute sous vos pieds. Tu fais le compte dans le noir. Il en manque quarante et un. Il aurait pu en manquer six cents.
+Là-haut, elle a les mains vides. Elle les tient encore devant elle, en coupe. Elle n'ose pas regarder dedans. Vous agitez les bras, vous criez, vous allumez des feux. Elle est trop haute.
+[[Les îles sont tombées.]] Un silence. [[Les gens, non. On va dire que c'est bon.]]
+* rusé | Allumer trois grands feux, un silence, trois grands feux. -> t6_saint ; aff curiosite+1 compassion+2 ; flag isl_trois_feux ; souvenir Corde de Lison :: Une corde de racines. Elle est toujours un peu plus longue que la hauteur de la chute.
+* prudent | Écrire les quarante et un noms. -> t6_saint ; aff loyaute+3 ; flag isl_quarante_un ; souvenir Corde de Lison :: Une corde de racines. Elle est toujours un peu plus longue que la hauteur de la chute.
+
+=== i6_09_tue
+@lieu ile_main
+@effets flag isl_fin_tue ; flag exploit_cauchemar3
+@journal La main morte | Une main morte ne s'ouvre plus.
+Tu cours le long de la paume, tu sautes par-dessus les clous, tu arrives au poignet.
+?flag:main_artere :: Tu savais où. Tu l'avais marqué, dans ta tête, pendant qu'elle dormait.
+?!flag:main_artere :: Tu cherches un endroit où frapper. Il est partout. Elle n'a jamais eu de peau dure. Personne ne lui avait jamais voulu de mal, avant.
+Tu frappes des deux mains, avec tout ce que tu as, avec {capa} jusqu'à la garde. C'est chaud. Cela t'emporte presque. Tu t'accroches, tu frappes encore, dans un bruit de rivière.
+Elle ne retire pas sa main. Elle pourrait. Il lui suffirait de la secouer. Elle a les yeux fixés sur les trois petites îles qui se balancent, et tu comprends ce qu'elle fait. Elle referme les doigts. Tant qu'elle peut encore. Elle les referme bien, et elle les bloque l'un contre l'autre, pour après.
+Puis elle pose le menton sur ses genoux. C'est fini.
+---
+Une main morte ne tremble pas. C'est ce qu'a dit la Prieure, au bout d'un moment, d'une voix blanche. Elle a fait reposer les masses. On n'en aura plus besoin.
+La chaîne est immobile, sous ta paume. Tu as attendu longtemps. Un, deux, trois. Rien.
+Il ne tombera plus d'îles, jamais. Elles ne bougent plus du tout. Il n'y a plus de balancement, il n'y a même plus de vent. Les gens sortent, ils font quelques pas, ils se tiennent au milieu de la place, gênés par ce silence, comme quand quelqu'un vient de quitter la pièce.
+On t'a porté{|e} en triomphe. Hermine t'a embrassé les mains, elles étaient encore rouges.
+« Qu'est-ce qu'il y avait, là-haut ? » a demandé Toine.
+[[Les îles ne sont pas tombées.]]
+[[Tu as vaincu un Titan Déchu : Celle-Qui-Tient.]]
+* prudent | « Rien. Un rocher. » -> t6_saint ; aff survie+1 ruse+1 ; compte mensonge+1 ; flag isl_rocher ; souvenir Clou du Fondateur :: Le premier rivet. Il fixe tout ce qu'il touche, y compris ce qui aurait voulu partir.
+* compatissant | « Quelqu'un. » -> t6_saint ; aff compassion+2 ; flag isl_quelquun ; souvenir Clou du Fondateur :: Le premier rivet. Il fixe tout ce qu'il touche, y compris ce qui aurait voulu partir.
+
+=== i6_09_rivet
+@lieu ile_main
+@effets flag isl_fin_rivet ; div Tu as cloué les mains de celle qui portait le pays.
+@journal Le grand rivet | Tu as rivé la Main pour de bon.
+Tu prends la masse à l'homme le plus proche. Il te la donne. Il a l'habitude que l'on sache mieux que lui.
+« Les pointes ! » cries-tu. « Toutes ! »
+Il y a un moment, le premier, où tu pourrais encore t'arrêter. L'œil est sur toi. Il est immense, il est doux, il est à bout. Tu poses la pointe entre deux phalanges, et tu tapes.
+Tu es Maître{|sse}. Tu n'avais jamais frappé de toutes tes forces. Ça s'enfonce jusqu'à la tête. Elle ouvre la bouche. Le son n'arrive pas tout de suite. Quand il arrive, les masques des Riveurs se fendent. Tu en poses un autre.
+Tu fais les dix doigts. Tu fais les poignets, tu cloues les mains ensemble, tu cloues les mains aux genoux. Tu travailles vite, et bien, et sans la regarder. À un moment, tu t'aperçois que tu tapes en mesure. Trois coups, un silence.
+---
+Le pouce, à la fin. Le seul qui bougeait.
+Il essaie de te dire quelque chose. Il tape, tout petit, contre la semelle de ta botte. Tu poses la pointe sur l'ongle.
+Après, il n'y a plus un bruit.
+Aldegonde n'a rien fait. Elle est restée assise, le dos contre une chaîne cassée. Elle te regarde comme on regarde un miroir dans une maison inconnue. « Neuf cents ans », dit-elle, « et personne n'avait osé en faire autant d'un seul coup. » Elle se lève. Elle défait la clé qu'elle porte au cou. Elle la pose devant toi, bien droite. « C'est vous, la Prieure. »
+Et elle fait un pas de côté, dans le vide, comme on descend d'un trottoir.
+En bas, trois îles se balancent. On danse à Basse-Corde. Elles ne tomberont pas. Pas avant très longtemps.
+[[Les îles ne sont pas tombées.]] La voix est complètement plate. [[L'épreuve est accomplie. Le Sort aurait préféré ne pas regarder.]]
+* cruel | Garder la clé. -> t6_saint ; aff cruaute+2 ambition+2 ; compte cruaute+1 ; flag isl_cle ; souvenir Clé du Prieuré :: Une clé froide. Elle ferme n'importe quoi. Elle n'a jamais rien ouvert.
+* compatissant | Arracher le clou du pouce. Seulement celui-là. -> t6_saint ; aff compassion+1 loyaute+1 ; flag isl_pouce_libre ; souvenir Clé du Prieuré :: Une clé froide. Elle ferme n'importe quoi. Elle n'a jamais rien ouvert.

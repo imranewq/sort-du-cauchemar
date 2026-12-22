@@ -1,0 +1,184 @@
+# Réserve « iles » : les Îles Suspendues (Troisième Cauchemar B)
+# Tirée deux fois : après le trait rouge (2 événements, i6_03) et après le
+# berceau (3 événements, i6_05_*). Ne pas compter les îles ni les
+# habitants, ne pas parler du grain (il a pu être jeté), ne pas faire
+# parler Odon (il peut être mort) ni Firmin. La vérité sur la Main n'est
+# pas encore connue ici.
+
+=== ev_iles_peseuse
+@pool iles
+@lieu ile_basse
+@journal La pesée | Tous les soirs, chacun passe sur le plateau.
+On fait la queue devant le plateau de cuivre. C'est après le repas, à la lumière d'en bas. Chacun retire ses sabots, sa ceinture, ses épingles. Une grosse femme gaie, Ursule, lit les chiffres à voix haute, et tout le monde les répète, comme un chapelet.
+« Cinquante-deux, Josse ! Tu as repris des haricots ! »
+On rit. Josse rit aussi. Il a les mains crispées sur sa chemise.
+Vient le tour d'une vieille. Elle monte sans se faire prier. Le plateau bouge à peine. « Trente et un », annonce Ursule, et elle cesse de sourire. Il y a un murmure d'admiration. Trente et un. On la félicite. Une mère la montre à sa fille.
+La vieille descend. Elle vacille. En passant devant toi, elle te glisse, ravie, avec une haleine de fièvre : « Je n'ai rien mangé depuis mardi. Il ne faut pas le dire. »
+Puis Ursule monte à son tour. Elle ferme les yeux. Personne ne plaisante. On entend grincer la chaîne du plateau, et chacun fait le calcul, très poliment, en regardant le ciel.
+* compatissant | Monter sur le plateau avec elle, en même temps. -> @retour ; aff compassion+2 ; flag isl_plateau
++ « Ah, ça fausse tout ! » a crié Josse. « Oui », as-tu dit. Ursule a rouvert un œil. Un gamin a sauté dessus à son tour, puis un autre, puis la vieille. Le plateau a touché le sol. On n'a rien pu lire du tout, ce soir-là. Tu n'as jamais vu Ursule rire aussi bas.
+* prudent | Porter un bol à la vieille, en cachette. -> @retour ; aff loyaute+1 survie+1 ; bloque dtag:faim :: {defaut} : le bol est arrivé vide. Tu ne te souviens pas de l'avoir bu.
++ Elle a pleuré en mangeant. Elle avait honte. Elle s'est essuyé la bouche avec beaucoup de soin. « Trente et un et demi », a-t-elle dit. Le lendemain, elle a cousu un ourlet de plomb à la jupe de sa rivale.
+* cruel | Dire tout haut ce que chacun calcule. -> @retour ; aff cruaute+2 ; compte cruaute+1 ; flag isl_calcul
++ « Elle en vaut deux », as-tu dit. Il y a eu un grand silence. Ursule est descendue. Elle a remis ses sabots, l'un après l'autre. Elle a continué d'appeler les chiffres. Mais elle ne disait plus les prénoms, et l'on entendait sa voix faire un détour chaque fois qu'elle passait près de toi.
+
+=== ev_iles_cailloux
+@pool iles
+@lieu ile_dessous
+@journal Le lanceur de cailloux | Un enfant attend un bruit.
+Au bord, assis, les jambes dans le vide, il y a un petit garçon avec un tas de cailloux. Il en prend un. Il le lâche. Il penche la tête.
+Il attend. Longtemps. Il soupire, il en prend un autre.
+« Qu'est-ce que tu fais ? »
+« J'écoute s'il y a un fond. »
+Il a une ardoise. Dessus, il a tracé des bâtons, par paquets de cinq. Il y en a tellement que c'est gris. Il t'explique le métier. Il faut lâcher, pas lancer. Il faut des cailloux ronds. Il ne faut pas respirer. Son père lui a dit qu'on n'entendait jamais rien, qu'il n'y avait rien, que cela ne s'arrêtait nulle part.
+« Alors où il est, mon père ? » demande le petit.
+Il te tend un caillou. C'est le plus beau du tas. Il est blanc, avec une veine rose. Il le gardait.
+* compatissant | Le lâcher, et retenir ton souffle avec lui. -> @retour ; aff compassion+2 ; flag isl_caillou
++ Vous avez écouté. Tu écoutes mieux que lui, depuis que tu es Maître{|sse}. Au bout de très, très longtemps, il y a eu quelque chose. Pas un choc. Un « pouf ». « J'ai entendu », as-tu dit. Il t'a regardé{|e} avec méfiance. « Ça faisait quoi ? » Tu as cherché. « Comme quand on se jette sur un lit. »
+* rusé | Compter les secondes, avec lui, et lui apprendre à calculer la hauteur. -> @retour ; aff curiosite+3 ; flag isl_hauteur
++ Il a compris avant toi. Il a posé sa craie. « Alors il y a un chiffre », a-t-il dit. « Si on peut calculer, c'est qu'il y a un fond. » Il a effacé tous ses bâtons, d'un coup de manche, et il a écrit le chiffre au milieu, tout seul, en très gros.
+* cruel | « Il n'y a rien. Il n'est nulle part. » -> @retour ; aff cruaute+2 ; compte cruaute+1
++ Il a hoché la tête. C'était ce que disait son père. Il a rangé ses cailloux dans sa poche, un par un. Tu es parti{|e}. Quand tu t'es retourné{|e}, il était debout, tout au bord, les poches pleines, et il se penchait. Tu as couru. Il voulait seulement en ramasser un.
+
+=== ev_iles_tempete
+@pool iles
+@lieu ile_basse
+@combat
+@journal La Voilière | Une bête de vent a pris l'île pour un nid.
+L'après-midi devient noir. Tu crois à un orage. Puis l'orage cligne des yeux.
+C'est une raie. Elle est large comme une place de marché, transparente, avec des éclairs dans les nageoires. Elle vole au-dessus des toits en décrivant des cercles. Dans son sillage, l'air se tord. Une ruche s'envole. Un mouton. On s'est couché par terre, on s'est attaché aux pitons, aux portes, les uns aux autres.
+[[La Voilière. Démon Déchu.]]
+Elle cherche un endroit où pondre. Elle trouve Basse-Corde à son goût. Elle se pose, délicatement, sur le côté sud, et toute l'île s'incline sous elle avec un gémissement.
+Il y a une étable, au sud. Elle est pleine d'enfants. On les y met quand il fait mauvais, parce que c'est l'endroit le plus solide.
+Ils glissent. Tu entends les sabots racler le plancher.
+* audacieux | Lui monter dessus, et lui donner une bonne raison de partir. -> @retour ; aff courage+2 ; compte meurtre+1 ; compte affront+1 ; test aff:courage>=57 / aff:survie>=68 sinon ev_iles_tempete_blesse
++ C'était comme marcher sur un lit plein d'anguilles. Tu as planté ta lame dans le premier éclair venu. Elle est partie droit vers le haut, avec toi dessus. Tu as sauté quand le village a eu la taille d'une table. Tu as atterri dans le lavoir. On t'a fait la morale, pour l'eau.
+* rusé | Lui montrer un meilleur nid. Agiter une voile, du côté du nuage. -> @retour ; aff ruse+2 ; test aff:ruse>=41 / aff:curiosite>=42 sinon ev_iles_tempete_blesse
++ Tu as pris tous les draps du village, tu les as noués, tu les as laissés gonfler au bout d'une corde. Elle a penché la tête. Elle est allée voir. C'était très grand, très doux, ça bougeait bien. Elle est partie avec. On a dormi sans draps. De temps en temps, au loin, on voyait passer un nid blanc.
+* prudent | Redresser l'île avec {capa}, le temps d'évacuer l'étable. -> @retour ; aff survie+1 loyaute+2 ; si famille:force / famille:garde / famille:element / famille:mouvement / famille:ombre / famille:mort ; flag isl_etable
++ Neuf enfants, trois chèvres, un chat. Ils sont sortis en rampant, à la queue leu leu, comme on le leur avait appris. Le dernier est revenu chercher le chat. Tu as cru que ton dos allait se fendre. Quand tu as tout relâché, la Voilière s'est envolée, vexée, en laissant sur le toit un œuf de la taille d'un tonneau. On l'a jeté. Il a éclos en tombant.
+* compatissant | L'apaiser avec {capa}. Elle a surtout l'air d'être fatiguée. -> @retour ; aff compassion+2 curiosite+1 ; si famille:esprit / famille:perception / famille:parole / famille:soin ; compte epargne+1 ; flag isl_voiliere
++ Elle volait depuis sa naissance. Il n'y a pas d'endroit où se poser, dans ce monde. Elle t'a laissé{|e} lui gratter le bord d'une nageoire. Elle s'est faite toute plate, toute légère, elle a dormi une heure en retenant son poids. Puis elle a glissé dans le vide sans un remous, et elle a fait un détour pour ne pas décoiffer les toits.
+
+=== ev_iles_tempete_blesse
+@lieu ile_basse
+@effets blessure foudre_main Main foudroyée :: La Voilière t'a traversé{|e} d'un éclair. Tes doigts s'ouvrent et se ferment quand ils veulent.
+@journal L'éclair | La Voilière t'a rendu ce que tu lui avais donné.
+Tu l'as touchée. Le ciel entier est passé par ta main.
+Tu ne te rappelles pas le bruit. Tu te rappelles une odeur de cheveux brûlés, le goût du cuivre, et un très joli dessin blanc, comme une fougère, qui poussait le long de ton bras.
+Tu as repris connaissance contre un muret. L'île était droite. L'étable aussi. La bête était partie, sans doute aussi surprise que toi. Neuf enfants t'entouraient. L'un d'eux te touchait la joue avec un bâton, pour voir.
+« C'est mort », disait-il.
+« Non, regarde », disait une autre. « Ça bouge les doigts. »
+C'était vrai. Tu ne le faisais pas exprès.
+* prudent | Bander la main, serré, et dire que ça va. -> @retour ; aff survie+2
++ Ça allait à peu près. Elle s'ouvrait la nuit, toute seule. Tu te réveillais avec ce que tu avais lâché : une couverture, une cuillère, une fois la barrière. Tu as pris l'habitude de t'attacher.
+* compatissant | Laisser les enfants compter les branches de la fougère. -> @retour ; aff compassion+2 ; flag isl_fougere
++ Vingt-sept. Ils se sont disputés pour la vingt-huitième. Ils n'avaient jamais vu de fougère. Tu leur as expliqué. Une chose verte, qui pousse par terre, à l'ombre, que l'on n'a pas besoin de peser. Ils t'ont demandé de raconter encore.
+
+=== ev_iles_passerelle
+@pool iles
+@lieu ile_chaine
+@combat
+@journal Le péage | Quelqu'un vit sur la passerelle.
+La passerelle entre les îles grince. On ne la prend pas après le coucher du soleil, et tu n'as pas fait attention à l'heure.
+Au milieu, il y a une araignée. C'est du moins ce que tu te dis, à cause des pattes. Elle est faite de cordes. De vieilles cordes, effilochées, avec encore, dans les nœuds, des boucles de ceinture, une manche, un crochet de grimpeur. Toutes celles qui ont cassé. Elle a refait quelque chose avec.
+[[La Filandière. Démon Déchu.]]
+Elle tient la passerelle entre ses pattes. Elle joue avec les câbles, du bout, comme on accorde une harpe. Elle ne te barre pas le chemin. Elle en détricote une planche, derrière toi. Puis une autre.
+Il y a une voix, faite de grincements. « Combien tu pèses ? » demande-t-elle.
+Le vent se lève.
+?dtag:defi :: C'est presque un défi. {defaut} a déjà fait un pas en avant.
+* audacieux | Courir tout droit, à travers elle. -> @retour ; aff courage+2 ; test aff:courage>=57 / aff:survie>=68 sinon ev_iles_passerelle_blesse ; compte affront+1
++ Tu l'as traversée. C'était comme passer dans une corderie en flammes, sans les flammes. Tu es sorti{|e} de l'autre côté avec des bouts de chanvre plein les cheveux et, dans la main, un crochet au nom de quelqu'un. Elle s'est refaite derrière toi, en grommelant.
+* rusé | Mentir. Dire un poids ridicule, et la regarder ajuster les cordes. -> @retour ; aff ruse+2 ; compte mensonge+1 ; test aff:ruse>=41 / aff:curiosite>=42 sinon ev_iles_passerelle_blesse ; bloque dtag:mensonge / dtag:bluff :: {defaut} : tu as dit ton poids exact, au gramme près.
++ « Douze kilos », as-tu dit. Elle a hoché la tête, elle a détendu un câble, très professionnelle. Tu as marché dessus. Il a claqué, il est parti comme un fouet, et il l'a coupée en deux. Les moitiés se sont regardées. Elles ont commencé à se renouer dans le mauvais ordre, et tu n'as pas attendu la fin.
+* prudent | Franchir le vide avec {capa}, sans toucher une seule corde. -> @retour ; aff survie+2 ; si famille:mouvement / famille:ombre / famille:garde / famille:element / famille:force ; flag isl_sans_corde
++ Elle a senti qu'il n'y avait plus personne sur ses fils. Elle a tourné sur elle-même, elle a tâté l'air. Tu étais déjà de l'autre côté. Tu as eu un peu de peine, en l'entendant répéter, toute seule, au milieu de son ouvrage : « Combien ? Combien ? »
+* compatissant | Lui dire, avec {capa}, à qui étaient ces cordes. -> @retour ; aff compassion+2 ; si famille:esprit / famille:parole / famille:perception / famille:soin / famille:mort ; compte epargne+1 ; flag isl_filandiere
++ Tu as touché une boucle. « Celle-là, elle a tenu onze ans. » Une manche. « Celle-là, elle a sauvé deux personnes, avant. » Elle s'est immobilisée. Elle croyait n'être faite que de cordes qui avaient cassé. Elle a remis les planches, une par une. Depuis, la passerelle ne grince plus, et personne ne sait qui la répare.
+
+=== ev_iles_passerelle_blesse
+@lieu ile_chaine
+@effets blessure cheville_corde Cheville sciée :: Une corde s'est refermée sur ta cheville, au-dessus du vide. Elle a coupé jusqu'au tendon avant de céder.
+@journal Le nœud | Tu as pesé trop lourd.
+Le plancher n'y est plus. C'est aussi simple que cela.
+Tu tombes d'un mètre. Une corde se referme sur ta cheville, et te voilà pendu{|e} à l'envers, à faire le balancier au-dessus de tout ce bleu. Ça serre. Ça serre à la mesure de ton poids, très exactement. Tu entends la peau, puis autre chose, en dessous.
+La Filandière s'est penchée. Elle te regarde te débattre avec intérêt. Elle attend de savoir si tu vas casser, toi, ou la corde.
+C'est la corde. Tu l'as rongée, tu crois. Tu avais du chanvre entre les dents. Tu es retombé{|e} sur une planche, tu t'y es cramponné{|e} des bras et des genoux, et tu as rampé jusqu'au bout sans jamais regarder derrière.
+« Soixante et onze », a dit la voix, satisfaite. « Et des poussières. »
+* audacieux | Te retourner, et lui faire un geste grossier. -> @retour ; aff courage+2 ; compte affront+1
++ Elle n'a pas compris. Elle l'a refait, avec huit pattes, très appliquée. Le lendemain, des grimpeurs ont raconté qu'une chose, sur la passerelle, les avait salués. Ils en étaient assez touchés.
+* prudent | Garder le bout de corde. On ne sait jamais. -> @retour ; aff survie+2 ; flag isl_bout_corde
++ Elle était solide. Vieille, noire, solide. Il y avait un nom brodé dans le chanvre, presque effacé. Tu as recousu ta botte avec. Depuis, tu boites un peu, et ça te donne l'air d'écouter quelque chose.
+
+=== ev_iles_lettres
+@pool iles
+@lieu ile_basse
+@journal Le courrier | On envoie des lettres à ceux qui sont partis.
+Chaque semaine, une femme passe de maison en maison avec un sac. Elle s'appelle Berthille, elle est factrice. On lui donne des lettres. Elle va au bord, elle retourne le sac, et les lettres descendent en tournoyant.
+« C'est du papier très fin », te dit-elle, un peu sur la défensive. « Ça ne pèse rien. »
+« Et ils répondent ? »
+« Il y a beaucoup de vent », dit Berthille.
+Elle connaît toutes les adresses. « Pour maman, en bas. » « Pour Louis, sous les nuages. » Il y en a une, dans le tas, qui est cachetée à la cire. Il n'y a pas de nom dessus. Il y a écrit : « À qui la trouvera. Combien êtes-vous ? »
+« Celle-là, c'est la mienne », avoue la factrice. Elle a rougi. « J'en mets une chaque fois. C'est professionnel. »
+Elle te tend une feuille, une plume. « Vous n'avez personne ? » demande-t-elle.
+* compatissant | Écrire à quelqu'un que tu as perdu. -> @retour ; aff compassion+2 ; flag isl_lettre
++ Tu as mis du temps à trouver le premier mot. Ensuite, c'est venu trop vite. Berthille n'a pas lu. Elle l'a pesée dans sa main, avec un air de spécialiste. « Celle-là ira loin », a-t-elle dit. Elle l'a lâchée toute seule, après les autres, et vous l'avez regardée longtemps faire l'intéressante dans un courant d'air.
+* rusé | Répondre à la sienne. En changeant ton écriture. -> @retour ; aff ruse+2 compassion+1 ; compte mensonge+1 ; flag isl_reponse ; bloque dtag:mensonge :: {defaut} : la plume se met à écrire ton vrai nom, et ton adresse.
++ « Nous sommes très nombreux. Il fait bon. Merci pour le courrier. » Tu l'as glissée dans son sac à elle, au milieu de ses gants. Le lendemain, elle faisait sa tournée sans un mot. Elle marchait un peu au-dessus du sol. Elle n'en a parlé à personne. Elle a seulement acheté du papier plus épais.
+* prudent | L'accompagner, et tenir le sac. -> @retour ; aff loyaute+2 ; flag isl_facteur
++ Quarante lettres. Tu as remarqué une chose. Il y en a deux, dans la semaine, qui sont remontées. Le vent, sans doute. Elles se sont posées sur la margelle, pliées autrement. Berthille les a mises de côté sans rien dire. Elle en a un tiroir plein. Elle a trop peur de les ouvrir.
+
+=== ev_iles_couple
+@pool iles
+@lieu ile_basse
+@journal Le vieux couple | Ils veulent partir ensemble, et ce n'est pas permis.
+Ils ont quatre-vingts ans, l'un et l'autre. Ils sont venus te voir en se tenant par le coude. Il s'appelle Clovis, elle s'appelle Ysoline. Ils ont mis des vêtements propres.
+« On voudrait s'inscrire », dit-il.
+« Pour la prochaine fois », précise-t-elle. « Tous les deux. »
+Il y a une règle. Un berceau, un départ. Un, pas deux. On ne gaspille pas les gens. Alors il faudra que l'un des deux parte, et que l'autre reste, et mange, et dorme, et passe devant la margelle.
+« On a essayé de tirer à la courte paille », explique Clovis. « Elle triche. »
+« C'est lui qui triche », dit Ysoline. « Il a coupé les deux. »
+Ils te regardent. C'est toi, la Veille. Ils se tiennent les doigts si fort que l'on ne voit plus à qui est quelle main.
+* compatissant | Écrire sur le registre : « une personne ». Et mettre leurs deux noms. -> @retour ; aff compassion+2 loyaute+1 ; flag isl_deux_noms
++ Ils ont lu, ils ont relu. « C'est exact », a dit Clovis, au bout d'un moment. Ysoline t'a tapoté la joue. Ils sont rentrés chez eux très gais, comme des gens qui ont des billets pour quelque part. On les entendait se disputer pour savoir qui porterait le panier.
+* rusé | Les rayer de toutes les listes. Leur dire que le registre est plein. -> @retour ; aff ruse+2 ; compte mensonge+1 ; flag isl_registre_plein ; bloque dtag:mensonge :: {defaut} : tu dis « plein », et ta gorge dit autre chose.
++ « Plein ? » a répété Clovis, scandalisé. « Jusqu'à quand ? » « Des années », as-tu dit. Ils ont échangé un regard consterné. Ils avaient donné leur vaisselle. Ils sont allés la redemander, de porte en porte, un peu honteux. Le soir, tu les as vus manger tous les deux dans la même assiette, la seule qu'on leur avait rendue.
+* cruel | Choisir pour eux. Elle, parce qu'elle est plus lourde. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1 ; flag isl_choisi_elle
++ « Ah », a fait Ysoline. Elle avait l'air contente. Elle avait gagné. C'est lui que tu n'as pas pu regarder. Il a commencé, le soir même, à apprendre à faire la soupe. Elle lui montrait. « Pas trop de sel », disait-elle. Il écrivait tout.
+
+=== ev_iles_marchand
+@pool iles
+@lieu ile_basse
+@journal Le marchand de vide | Un homme vend de quoi être plus léger.
+Il arrive par la passerelle, avec une malle qui a l'air pleine et qui ne pèse rien. Il a une voix de sirop. Il installe une petite table.
+« Os évidés ! » crie-t-il. « Cheveux coupés, dents arrachées ! Tisane qui fait fondre ! Ne donnez pas votre grand-mère, donnez un orteil ! »
+On rit, puis on s'approche. Il a un barème. Une main, quatre cents grammes. Un pied, un kilo. Il a de bonnes lames, très propres. Il coud bien. Une couturière du village regarde sa jambe gauche, elle l'allonge, elle la tourne, comme une étoffe qu'elle hésiterait à acheter.
+« Si dix personnes donnent chacune un pied », dit-elle lentement, « ça fait un petit. Un petit entier. »
+« Madame a tout compris », dit le marchand.
+Il te voit. Il te jauge. « Et pour vous ? » demande-t-il. « Vous portez quelque chose de lourd, vous. Ça se voit à la nuque. »
+* audacieux | Renverser la table, et la malle avec. -> @retour ; aff courage+2 ; compte affront+1 ; flag isl_malle
++ La malle s'est ouverte. Elle n'était pas vide. Il y avait des mains, en ordre, dans du coton, avec des étiquettes. On n'a plus ri. Le marchand a refermé le couvercle, il a salué, il est reparti par la passerelle, très digne. La couturière t'en a voulu pendant des jours. « Ça faisait un petit », répétait-elle.
+* compatissant | T'asseoir avec la couturière. Lui demander quel petit. -> @retour ; aff compassion+3 ; flag isl_couturiere
++ Le sien. Elle ne l'avait dit à personne, il ne se voyait pas encore. Elle avait compté sur ses doigts, il naîtrait à la mauvaise saison. Vous êtes restés là jusqu'au soir. Elle a remis son bas. « Je vais en parler », a-t-elle décidé. « Aux autres. Il y a peut-être une autre façon de faire l'addition. »
+* rusé | Lui demander ce qu'il prend pour les souvenirs. -> @retour ; aff curiosite+2 ; flag isl_marchand
++ Il a cessé de sourire. Il s'est penché. « Ça ne pèse rien, les souvenirs », a-t-il dit d'une autre voix. « J'ai essayé. J'ai fait enlever les miens, tous, un par un. Je me suis pesé, avant et après. » Il a regardé sa malle. « C'est même pour ça que je continue. Je me dis que je me suis trompé quelque part. »
+* cruel | Tenir la lampe. Il faut bien que quelqu'un éclaire. -> @retour ; aff cruaute+2 survie+1 ; compte cruaute+1 ; flag isl_lampe
++ Il y en a eu six. Tu tenais la lampe bien droite. Ils remerciaient. Quand ç'a été fini, le trait avait remonté de l'épaisseur d'un cheveu, et l'on a applaudi. Le marchand t'a offert un pourcentage. Il était dans un petit sac. Tu l'as laissé sur la table, et ta main sentait le savon.
+
+=== ev_iles_musique
+@pool iles
+@lieu ile_chaine
+@journal L'accordeur | Un vieil aveugle joue de la chaîne.
+On t'a prévenu{|e} : ce n'est pas tout à fait permis. Une fois par mois, à la nuit, un vieil aveugle s'installe au pied de l'anneau. Il s'appelle Josselin. Il a un archet grand comme une rame, avec des crins de cheval. Il le pose sur le premier maillon, et il tire.
+Tu ne t'attendais pas à cela. Ça ne passe pas par les oreilles. Ça monte par les talons. C'est une note si basse que les verres se mettent à marcher sur les tables, et que les moutons s'assoient.
+On est venu de partout, par les passerelles. Personne ne danse. On ne fait pas de bruit avec ses pieds, ici. On se balance, tous ensemble, très peu, du même côté. L'île suit.
+Josselin s'arrête. Il tend l'oreille.
+« Elle reprend l'air », dit-il tout bas. « Écoutez. Elle le reprend toujours. »
+Et du fond du fer, en effet, très loin, il revient quelque chose. C'est faux. C'est en retard. C'est l'air.
+Il te tend l'archet. « À vous. Elle aime bien les nouvelles chansons. »
+* compatissant | Jouer une berceuse de chez toi. -> @retour ; aff compassion+2 ; flag isl_berceuse
++ Tu l'as massacrée. Elle est revenue quand même, plus lente, avec une note de trop à la fin. Josselin a souri de toutes ses gencives. « Elle a mis quelque chose à elle », a-t-il dit. « Elle ne fait ça qu'avec les gens qui lui plaisent. » Cette nuit-là, l'île ne s'est pas balancée du tout.
+* rusé | Jouer une seule note, longue, et chercher d'où vient la réponse. -> @retour ; aff curiosite+3 ; flag isl_note
++ Tu as compté les battements, de l'aller au retour. Ça ne revenait pas du nuage. C'était plus haut, plus grand, et il y avait un petit temps de trop, au milieu. Un écho ne prend pas ce temps-là. Ce temps-là, c'est celui qu'il faut à quelqu'un pour relever la tête.
+* prudent | Le prier de ranger son archet. Le fer n'a pas besoin de ça. -> @retour ; aff survie+2 ; compte affront+1 ; flag isl_archet
++ Il n'a pas discuté. Il a l'habitude. Il a essuyé les crins, un à un. Les gens sont rentrés chez eux sans te regarder. Plus tard, dans le noir, tu étais de garde, l'oreille au fer, et tu as entendu l'air repasser, tout seul, deux ou trois fois, comme quelqu'un qui appelle dans un escalier.

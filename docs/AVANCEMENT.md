@@ -6,14 +6,14 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 943 (Prologue, Actes I à VIII, Épilogue et les 11 Cauchemars écrits, tous en version longue) | environ 1 200 à 1 300, en version longue |
-| Cauchemars | 11 (5 premiers, 3 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
-| Fins (définitives) | 37 (dont 22 d'Épilogue, 5 de Premier Cauchemar, 3 de Deuxième, 1 de Troisième, 1 de Quatrième et 1 de Cinquième) | environ 50 |
+| Scènes écrites | 981 (Prologue, Actes I à VIII, Épilogue et les 12 Cauchemars écrits, tous en version longue) | environ 1 200 à 1 300, en version longue |
+| Cauchemars | 12 (5 premiers, 3 deuxièmes, 2 troisièmes, 1 quatrième, 1 cinquième) | 15 |
+| Fins (définitives) | 38 (dont 22 d'Épilogue, 5 de Premier Cauchemar, 3 de Deuxième, 2 de Troisième, 1 de Quatrième et 1 de Cinquième) | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
 | Défauts | 31 (tous obtenables) | environ 30 |
-| Événements tirés au hasard | 176 (21 réserves) | au moins 150 |
-| Longueur d'une partie terminée | moyenne 96 scènes, max 262 (70 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24, Acte V 33, Acte VI 32, Acte VII 31, Acte VIII 29 avant l'Épilogue (événements compris) | 150 à 250 |
+| Événements tirés au hasard | 184 (22 réserves) | au moins 150 |
+| Longueur d'une partie terminée | moyenne 96 scènes, max 264 (70 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24, Acte V 33, Acte VI 32, Acte VII 31, Acte VIII 29 avant l'Épilogue (événements compris) | 150 à 250 |
 
 ## Étape 1 : terminée
 
@@ -229,11 +229,22 @@ Ordre de travail conseillé. Pousser après chaque point.
 - Nouvelle ambiance `bois`, 4 lieux.
 - Vérifié : validateur sur 3 graines (0 erreur, 0 avertissement), 6 tests navigateur.
 
-**Prochaine étape** : l'histoire principale est maintenant entièrement en version longue. Il manque 4 Cauchemars pour atteindre les 15 prévus : Les Îles Suspendues et La Bibliothèque des Morts (3e), Le Cœur du Dieu Mort (4e), Le Dernier Jour des Dieux (5e). Commencer par Les Îles Suspendues. Chaque nouveau Cauchemar apporte sa fin définitive et sa réserve ; il faudra encore une dizaine de fins pour approcher de 50.
+### Deuxième Troisième Cauchemar : Les Îles Suspendues (22 décembre)
+- [x] **Les Îles Suspendues** (`3_iles.txt`, préfixe `i6_`, réserve `iles` de 8 événements) : 17 scènes par partie (12 et 5), environ 5 900 mots. 3 combats, 2 morts, 6 issues, et la fin définitive « Les Mains Pleines ».
+- L'histoire : des îles pendues à des chaînes. Quand le fer touche le trait rouge, il faut jeter du poids, et quand il n'y a plus de meubles, quelqu'un. « Un berceau, un départ. »
+- La vérité (`i6_07`) : une géante, Celle-Qui-Tient, a soulevé le pays pour le sauver. Le danger est passé depuis neuf cents ans, elle voulait reposer les îles. Les Fondateurs, terrifiés, lui ont rivé les doigts. Les secousses sont sa question (« Je pose ? »), et ce sont les rivets qui font casser les chaînes.
+- Le choix sans bonne issue (`i6_05`) : Odon, Firmin, le grain ou le trait repeint.
+- Entrée : nouvelle scène `a6_chute` (Acte VI) avec deux images, et un tirage selon les affinités dominantes. La Bibliothèque des Morts devra y ajouter la sienne.
+- Retour commun par `t6_saint` : flags `isl_fin_*` (pose, une, corde, tue, rivet), puis `cauchemar3_iles` dans `a6_bataille`.
+- Nouvelle ambiance `ciel`, 5 lieux.
+- Vérifié : validateur complet sur 3 graines (0 erreur), 6 tests navigateur. La validation rapide (3 000 parties) signale à tort `porte_malheur` impossible, comme déjà constaté.
+
+**Prochaine étape** : l'histoire principale est maintenant entièrement en version longue. Il manque 3 Cauchemars pour atteindre les 15 prévus : La Bibliothèque des Morts (3e), Le Cœur du Dieu Mort (4e), Le Dernier Jour des Dieux (5e). Commencer par La Bibliothèque des Morts. Chaque nouveau Cauchemar apporte sa fin définitive et sa réserve ; il faudra encore une dizaine de fins pour approcher de 50.
 
 - [x] Acte VI et Troisième Cauchemar du Brasier
 - [x] Le troisième Deuxième Cauchemar (Le Bois des Lanternes Mortes)
-- [ ] Les deux autres Troisièmes Cauchemars (Les Îles Suspendues, La Bibliothèque des Morts)
+- [x] Le deuxième Troisième Cauchemar (Les Îles Suspendues)
+- [ ] Le troisième Troisième Cauchemar (La Bibliothèque des Morts)
 - [x] Acte VII et Quatrième Cauchemar de la Tour
 - [ ] Le deuxième Quatrième Cauchemar (Le Cœur du Dieu Mort)
 - [x] Acte VIII, Cinquième Cauchemar de la Voix, Épilogue (22 fins)
