@@ -13,7 +13,7 @@ export const MONDES = {
 export const CAUCHEMARS = {
   col: 'Le Col des Mille Lames', nav: 'Le Lamentation', vaudrenne: 'La Quarantaine de Vaudrenne',
   cloches: 'Le Monastère des Cloches Muettes', mine: 'La Mine des Chanteurs',
-  cour: 'La Cour du Roi Sans Visage', armee: 'La Neuvième Légion',
+  cour: 'La Cour du Roi Sans Visage', armee: 'La Neuvième Légion', lanternes: 'Le Bois des Lanternes Mortes',
   brasier: 'La Ville qui Brûle Chaque Nuit', tour: 'La Tour des Mille Rois', voix: 'La Voix du Sort'
 };
 
@@ -101,6 +101,10 @@ export const LIEUX = {
   arm_desert:     { nom: 'Le Désert de Verre Rouge', monde: 'cauchemar2', groupe: 'armee', amb: 'desert', x: 170, y: 160 },
   arm_oasis:      { nom: "L'Oasis Impossible", monde: 'cauchemar2', groupe: 'armee', amb: 'desert', x: 250, y: 220 },
   arm_cite:       { nom: 'La Cité Promise', monde: 'cauchemar2', groupe: 'armee', amb: 'desert', x: 320, y: 80 },
+  lan_village:    { nom: 'Dernier-Feu', monde: 'cauchemar2', groupe: 'lanternes', amb: 'bois', x: 200, y: 190 },
+  lan_bois:       { nom: 'Le Bois des Lanternes Mortes', monde: 'cauchemar2', groupe: 'lanternes', amb: 'bois', x: 310, y: 110 },
+  lan_cave:       { nom: 'La Cave aux Ardoises', monde: 'cauchemar2', groupe: 'lanternes', amb: 'interieur', x: 110, y: 230 },
+  lan_mat:        { nom: 'Le Mât de la Dernière Lanterne', monde: 'cauchemar2', groupe: 'lanternes', amb: 'bois', x: 190, y: 90 },
   // Troisième Cauchemar
   brasier_cachot: { nom: 'Les Cachots Impériaux', monde: 'cauchemar3', groupe: 'brasier', amb: 'interieur', x: 100, y: 230 },
   brasier_place:  { nom: 'La Place des Bûchers', monde: 'cauchemar3', groupe: 'brasier', amb: 'cendres', x: 200, y: 160 },

@@ -1,0 +1,677 @@
+# =====================================================================
+# DEUXIÈME CAUCHEMAR C : LE BOIS DES LANTERNES MORTES (version longue)
+# Forêt brumeuse, nuit sans fin, un village qui brûle ses morts pour
+# s'éclairer. On compte le temps en mèches.
+#  1. L'arrivée (s5_01), la lanterne qui baisse (s5_02, s5_03_*)
+#  2. La tournée des douze (s5_04, combat), blessure ou mort
+#  3. Un chemin au choix (s5_05, s5_05_*) : la cave, la route, le bois,
+#     le conseil
+#  4. La liste (s5_06) : un choix sans bonne issue (s5_06_*)
+#  5. L'ardoise (s5_07), la veille (s5_07_veille)
+#  6. Le Cerf Éteint (s5_08, combat) : cinq issues, une mort, et la fin
+#     définitive « La Dernière Lanterne ».
+# La vérité : la dernière lanterne n'a jamais eu besoin d'huile. Le premier
+# Allumeur, en deuil de sa fille, y a enfermé l'aube, qu'il a prise au Cerf.
+# Le village brûle ses souvenirs pour rien. Le Cerf ne chasse pas : il
+# cherche sa lumière.
+# Réserve d'événements : « lanternes » (evenements/ev_lanternes.txt).
+# Bastienne peut mourir en s5_06 : ne plus la faire parler ensuite sans
+# condition.
+# Flags lus plus loin : exploit_cauchemar2, secret_cauchemar2, sacrifie,
+# lan_* (retour de l'Acte V).
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# 1. DERNIER-FEU
+# ---------------------------------------------------------------------
+
+=== s5_01
+@lieu lan_village
+@effets decouvre lan_village ; flag cauchemar2_lanternes
+@journal Le Bois des Lanternes Mortes | Le Sort t'a jeté{|e} dans une nuit qui ne finit pas.
+Tu es en haut d'une échelle. C'est la première chose que tu comprends, parce que tu as failli en lâcher les barreaux.
+Il fait nuit. Tu as une burette dans une main, un chiffon dans l'autre. Devant ton nez, il y a une lanterne de cuivre, grosse comme une ruche, pendue à un crochet. Elle est allumée. Elle ne sent pas l'huile. Elle sent le pain, la lavande, le cou de quelqu'un.
+En bas, il y a une place, un puits, des toits de chaume serrés les uns contre les autres. Et tout autour, à trente pas, il y a un mur. Il est blanc, il est haut, il bouge. Il te faut un moment pour voir que c'est de la brume, et que derrière la brume, il y a des arbres, et que derrière les arbres, il n'y a que des arbres.
+[[Rôle : Apprenti{|e} de l'Allumeuse.]]
+[[Épreuve : garde la dernière lanterne allumée jusqu'à l'aube.]]
+---
+« Descends », dit une voix. « Elle est très bien, celle-là. »
+Au pied de l'échelle, une vieille femme te regarde, le poing sur la hanche. Elle est petite, large, avec des sourcils brûlés. Elle porte une ardoise pendue au cou par une ficelle. Tu lis, à l'envers, une écriture appliquée : « Tu t'appelles Bastienne. Tu allumes les lanternes. Ton apprenti{|e} a les cheveux en bataille. »
+Elle baisse les yeux vers l'ardoise. Elle les relève vers tes cheveux.
+« Ah », dit-elle. « C'est toi. »
+« C'est quand, l'aube ? » demandes-tu.
+Elle a l'air de chercher si c'est une plaisanterie. Sur la place, un homme qui portait du bois s'est arrêté.
+« L'aube », répète Bastienne. « Ma grand-mère disait ce mot-là. »
+---
+Le village s'appelle Dernier-Feu. Il y a cinquante-trois habitants. Il y a eu trois cents lanternes, autrefois, une sur chaque tronc, jusqu'au bout du bois. Il en reste douze. On ne compte pas en jours, ici. On compte en mèches. Une mèche, c'est le temps de travailler, de manger et de dormir. La brume avance d'un pas, à chaque mèche.
+?(rel:Nephis>=30 / flag:faction_nephis) & !flag:fin_traitre :: Sur la margelle du puits, une voyageuse aux cheveux d'argent aiguise une épée. Nephis. On lui a donné un rôle de colporteuse. Elle a étalé trois peignes sur un linge, et personne n'a osé lui en acheter un. Elle te voit. Elle déplace un peigne. C'est sa façon de te dire bonjour.
+?dtag:peur :: Trente pas, d'un côté comme de l'autre. {defaut} a déjà fait le calcul, et le refait.
+?dtag:portes :: Il n'y a pas de porte aux maisons. On les a retirées, pour que la lumière entre. {defaut} n'en revient pas.
+« On a une mèche avant la tournée », dit Bastienne. « Fais ce que tu veux. Ne passe pas la lisière. »
+* rusé | Examiner la lanterne, le cuivre, la flamme. Comprendre ce qui brûle là-dedans. -> s5_02 ; aff curiosite+2 ; flag lan_examine
+* compatissant | Aller de maison en maison, et te présenter. -> s5_02 ; aff compassion+1 loyaute+1 ; flag lan_visite
+* audacieux | Marcher jusqu'à la lisière, et mettre la main dans la brume. -> s5_02 ; aff courage+2 ; flag lan_lisiere
+* prudent | Demander à Bastienne de te montrer le métier. -> s5_02 ; aff loyaute+2 ; flag lan_metier ; rel Bastienne+10 "La vieille Allumeuse. Elle s'appelle comme c'est écrit sur son ardoise."
+
+=== s5_02
+@lieu lan_village
+@journal L'huile | Tu as appris ce que brûlent les lanternes.
+?flag:lan_examine :: Il n'y a pas d'huile. Pas de mèche non plus. Au fond du cuivre, la flamme tient toute seule, comme quelque chose qui se souvient. En approchant l'oreille, tu as entendu un homme rire. Un rire gras, content. Il s'est arrêté net quand tu as reculé.
+?flag:lan_visite :: On t'a offert de la soupe dans quatre maisons. Partout, il y avait une chaise de trop, un manteau au clou, un bol retourné. « C'est à qui ? » as-tu demandé. Quatre fois, on a regardé le manteau avec étonnement. « On ne sait plus », t'a-t-on répondu.
+?flag:lan_lisiere :: C'est froid, et c'est doux. Tu as enfoncé le poignet. Quelqu'un t'a pris la main. Pas fort. Des doigts d'enfant ont cherché, entre les tiens, quelque chose qui n'y était pas, et ils t'ont lâché{|e}, déçus.
+?flag:lan_metier :: « Tu montes. Tu essuies la buée. Tu écoutes si elle tousse. » Elle t'a montré les douze, l'une après l'autre. À chacune, elle disait bonjour. Elle ne savait plus pourquoi, a-t-elle avoué. C'était marqué au dos de l'ardoise.
+Un cri, sur la place. Tout le monde est déjà dehors. On regarde en l'air.
+La lanterne du lavoir baisse. La flamme se tasse, elle bleuit. Et la brume, de ce côté, vient de faire trois pas d'un coup, comme un chat.
+« Il y a une petite, là-dessous », dit quelqu'un.
+C'est vrai. Au bord du lavoir, il y a une gamine de douze ans, les manches retroussées, avec une chèvre. Elle ne bouge plus. Le blanc lui arrive aux talons.
+« Perrine », dit Bastienne d'une voix très calme. « Ne cours pas. » Elle te met l'échelle dans les bras. « Monte. Donne-lui quelque chose. »
+« De l'huile ? »
+---
+« Un mort », dit la vieille.
+Elle te l'explique pendant que tu grimpes, à toute vitesse, comme on explique à un enfant qui se noie. La brume n'aime pas être seule. Elle prend les gens. Mais elle ne passe pas là où brûle quelqu'un que l'on a aimé. Alors on monte. On met la bouche contre le cuivre. On dit un souvenir de lui, un vrai. La flamme le mange, et ça tient une mèche, ou dix, si on l'aimait beaucoup.
+« Et après ? »
+« Après, on ne l'a plus », dit Bastienne.
+Tu es en haut. La flamme est grosse comme un ongle. En bas, il y a cinquante personnes, la tête levée, et tu vois sur chaque visage la même expression polie, un peu vide. Tu comprends les manteaux.
+La chèvre bêle. Une main blanche s'est posée sur son dos.
+* compatissant | Donner un mort à toi. -> s5_03_sien ; aff compassion+3 ; bloque dtag:memoire / dtag:souvenirs :: {defaut} : tu cherches un visage, et il n'y a déjà plus rien à donner.
+* prudent | « Qui en a un ? Vite ! » Demander à ceux d'en bas. -> s5_03_autre ; aff loyaute+1 survie+1 ; compte commande+1
+* rusé | Inventer quelqu'un. Une femme, un prénom, un chapeau. Y mettre tout ton talent. -> s5_03_invente ; aff ruse+3 ; compte mensonge+1 ; bloque dtag:mensonge :: {defaut} : la bouche contre le cuivre, tu ne trouves que du vrai.
+* audacieux | Laisser mourir la lanterne. Sauter, et prendre la petite. -> s5_03_saute ; aff courage+3 ; compte affront+1
+
+=== s5_03_sien
+@lieu lan_village
+@effets flag lan_oubli
+@journal Un mort à toi | Tu as nourri la lanterne avec quelqu'un que tu ne connais plus.
+Tu mets la bouche contre le cuivre. Il est chaud comme une joue.
+Tu en as, des morts. Ils se bousculent. Tu prends le premier qui lève la main.
+?cauchemar:col :: Il y avait un vieil esclave, sur un rempart, dans la neige. Il cassait son pain gelé contre la pierre, et il te donnait le côté qui avait le moins de glace.
+?cauchemar:nav :: Il y avait une femme, sur un navire, dans la brume. Elle criait des ordres toute la journée, et la nuit, elle recousait en cachette les gants des mousses.
+?cauchemar:vaudrenne :: Il y avait un vieux fossoyeur, sous la pluie. Il parlait aux morts en les couchant. Il leur disait : « Voilà, voilà », comme on dit aux enfants.
+?cauchemar:cloches :: Il y avait un vieux moine qui n'avait pas le droit de faire de bruit. Il riait en silence, tout son ventre bougeait, et il posait un doigt sur ses lèvres pour se gronder lui-même.
+?cauchemar:mine :: Il y avait quelqu'un, dans le noir, qui chantait deux notes au lieu d'une. La sienne, et la tienne, quand tu n'avais plus de souffle.
+Tu le dis tout bas. Le cuivre boit. La flamme se redresse, elle devient jaune, elle devient blanche. La brume recule avec un bruit de soie. En bas, Perrine s'est mise à courir, la chèvre dans les bras.
+---
+Tu redescends. On te tape sur l'épaule. Quelqu'un pleure de soulagement.
+« C'était qui ? » demande Bastienne.
+Tu ouvres la bouche.
+Tu sais qu'il y avait quelque chose. Il y a encore la place. Elle est chaude, comme un lit d'où l'on vient de se lever. Tu tournes autour. Tu as sur la langue le goût d'une phrase, et rien dedans.
+« Ça va », dit Bastienne. Elle a pris ta main. « C'est la première fois qui fait drôle. Ensuite, on ne sait plus que ça manque. »
+Elle est très gentille. C'est la chose la plus effrayante que l'on t'ait jamais dite.
+* prudent | T'écrire quelque chose sur le bras. Pour savoir, au moins, que tu as perdu quelqu'un. -> ~lanternes*2>s5_04 ; aff survie+1 loyaute+1 ; flag lan_bras_ecrit
++ Tu as pris un bout de charbon. Tu as écrit : « Il y avait quelqu'un. » Dans les mèches qui ont suivi, tu l'as relu souvent. Tu passais la main dessus sans y penser, comme on touche une cicatrice. À force, ça s'est effacé, et tu l'as réécrit.
+* compatissant | Monter écouter la flamme, le soir, quand personne ne regarde. -> ~lanternes*2>s5_04 ; aff compassion+2 ; flag lan_ecoute_flamme
++ Il y a une voix, dedans. Elle ne dit pas ton nom. Tu ne la connais pas. Tu y es retourné{|e} pourtant, à chaque mèche, en haut de l'échelle, l'oreille contre le cuivre. C'était agréable. On aurait dit quelqu'un qui aurait bien aimé te rencontrer.
+
+=== s5_03_autre
+@lieu lan_village
+@journal Celui des autres | Quelqu'un a donné son mort à ta place.
+« Qui en a un ? » cries-tu. « Vite ! »
+Personne ne répond. Tu vois les têtes se baisser, une à une. Tu crois d'abord qu'ils sont lâches. Puis tu vois une femme se frapper le front du poing, les yeux fermés, elle cherche, elle cherche de toutes ses forces. Ils n'en ont plus. Ils ont tout donné, depuis des années, mèche après mèche. Il y a des gens, en bas, qui sont propres comme des assiettes.
+« Moi », dit une voix.
+C'est un grand bûcheron, avec une barbe rousse et une hache dans le dos. Il écarte les autres. Il monte de l'autre côté de l'échelle, face à toi. Le bois plie. Vous êtes nez à nez, la lanterne entre vous.
+« Garin », se présente-t-il. « J'en ai un. J'avais dit que je le garderais. »
+---
+Il ferme les yeux. Tu entends tout. Tu ne peux pas faire autrement.
+Il s'appelait Lucien. Il avait trois ans. Il avait peur du bruit de la hache, alors Garin s'arrêtait de couper quand il venait. Il s'asseyait sur la souche, et le petit lui mettait des copeaux dans la barbe. Il disait que c'étaient des oiseaux.
+La flamme monte. Elle est magnifique. Elle éclaire jusqu'aux premiers arbres. En bas, Perrine est déjà loin.
+Garin rouvre les yeux. Il te voit. Il voit l'échelle, la hauteur, la foule.
+« Qu'est-ce que je fais là ? » demande-t-il.
+Personne ne lui répond. Il redescend avec précaution. Au pied de l'échelle, il passe la main dans sa barbe, il en retire un petit copeau de bois, tout sec, tout vieux, coincé là depuis longtemps. Il le regarde. Il le jette.
+* compatissant | Ramasser le copeau. -> ~lanternes*2>s5_04 ; aff compassion+3 ; flag lan_copeau ; souvenir Copeau de Garin :: Un copeau de bois, en forme d'oiseau si l'on veut bien. Quelqu'un l'avait mis là.
++ Tu l'as mis dans ta poche. Tu connais son nom, à ce petit. Tu es la seule personne au monde à le connaître. C'est étrange, ce que ça pèse. Chaque fois que tu croises Garin, il te salue d'un signe de tête, et tu as l'impression de lui avoir volé quelque chose.
+* cruel | Noter qu'il en reste donc, et qu'il suffit de crier assez fort. -> ~lanternes*2>s5_04 ; aff cruaute+2 ruse+1 ; compte cruaute+1 ; flag lan_reserve
++ Tu as fait le tour, l'air de rien. Tu as posé des questions sur les chaises vides, les manteaux. Tu as dressé une petite liste, dans ta tête, de ceux qui hésitaient avant de répondre qu'ils ne savaient plus. Il y en avait neuf. C'est bon à savoir, neuf.
+
+=== s5_03_invente
+@lieu lan_village
+@effets flag lan_menteur
+@journal Un mort qui n'existe pas | Tu as menti à une lanterne.
+Tu mets la bouche contre le cuivre, et tu mens.
+Elle s'appelait Colombe. Tu la vois tout de suite. Elle avait un chapeau vert, trop grand, qu'elle tenait d'une main par grand vent. Elle jurait comme un charretier. Elle trichait aux cartes, très mal, et on la laissait gagner, et elle le savait. Elle est morte un dimanche. Il y avait des cerises.
+Tu ne sais pas d'où ça te vient. Tu y mets des détails, un accent, une dent en or. À la fin, tu as la gorge serrée.
+La flamme hésite. Elle goûte. Elle devient verte.
+Verte, comme un chapeau. Elle monte, elle crépite, elle fait un bruit de cartes que l'on bat. La brume s'arrête, décontenancée. Elle n'a jamais vu ça. Perrine en profite pour filer, la chèvre sous le bras.
+---
+« C'est qui, ça ? » demande Bastienne quand tu redescends. Elle regarde la lumière verte sur ses mains.
+« Une tante », dis-tu.
+La vieille a une façon de te regarder, par en dessous. Elle ne te dénonce pas. Elle prend sa craie et elle écrit quelque chose sur l'ardoise, en petit, dans un coin. Puis elle le cache avec son pouce.
+Ça ne tient pas longtemps, un mensonge. Une demi-mèche. Vers la fin, la flamme se met à trembler. Et tu l'entends, distinctement, une grosse voix de femme, vexée, qui demande où est passé tout le monde.
+Puis elle s'éteint, et tu as du chagrin. C'est absurde. Tu as vraiment du chagrin.
+* rusé | En inventer d'autres. Un mort par lanterne. -> ~lanternes*2>s5_04 ; aff ruse+2 ; compte mensonge+1 ; flag lan_conteur
++ Un marin. Une jumelle. Un notaire amoureux d'une oie. Chacun tenait une demi-mèche, et les gens venaient au pied de l'échelle pour voir les couleurs. Ils se sont mis à demander des nouvelles du notaire. Tu dormais mal. Ils mouraient tous, à la fin, c'était le principe.
+* compatissant | Rallumer Colombe. Encore une fois. Elle avait l'air si seule. -> ~lanternes*2>s5_04 ; aff compassion+2 ; flag lan_colombe
++ Tu lui as donné un mari, un chien, une maison avec des volets. La flamme verte a brûlé une mèche entière. Quand elle a baissé, elle ne demandait plus où était passé tout le monde. Elle chantonnait. Tu es resté{|e} là-haut jusqu'au bout, le chapeau à la main. Tu n'avais pas de chapeau.
+
+=== s5_03_saute
+@lieu lan_village
+@effets blessure main_blanche Main blanche :: La brume t'a tenu{|e} par le poignet. Ta main est toujours là. Elle a oublié à qui elle est.
+@journal La lanterne du lavoir | Tu as laissé mourir une lanterne pour sauver quelqu'un.
+Tu sautes.
+Derrière toi, la flamme s'éteint avec un petit bruit de baiser, et la brume tombe sur le lavoir comme un drap.
+Il n'y a plus de haut, plus de bas. Il y a des gens. Tu ne les vois pas, tu les sens passer, tout près, polis, le bras tendu, comme dans une maison dont on aurait soufflé les bougies. L'un d'eux te touche le visage. Il cherche. Ce n'est pas toi. Il s'excuse.
+« Perrine ! »
+Une chèvre bêle. Tu plonges de ce côté. Tu attrapes une corne, puis un bras. Et quelqu'un t'attrape, toi, par le poignet. Il ne serre pas. Ses doigts sont si froids qu'ils brûlent. « C'est vous ? » demande-t-il avec tellement d'espoir.
+« Non », dis-tu.
+Tu tires. Quelque chose reste.
+---
+Vous roulez sur les pavés, à la lumière. On vous traîne plus loin. La petite tousse du blanc. Elle a la chèvre serrée contre elle, elle ne pleure pas, elle regarde ta main.
+Elle est blanche jusqu'au poignet. Tu plies les doigts. Ils obéissent, avec un temps de retard, comme s'ils demandaient d'abord de la part de qui.
+Il y a un grand silence, sur la place. Tu crois qu'on va te remercier. On regarde le lavoir. Il n'y a plus de lavoir. Il n'y a plus la maison d'à côté. La brume a gagné vingt pas, elle s'est arrêtée au ras du puits.
+« Onze », dit un homme maigre, en long manteau. Il a sorti un carnet. « Vous venez de nous coûter une lanterne, jeune {homme|fille|personne}. J'espère qu'elle en valait la peine. »
+Perrine lève les yeux vers toi. Elle attend la réponse, elle aussi.
+* audacieux | « Oui. » -> ~lanternes*2>s5_04 ; aff courage+2 ; compte affront+1 ; flag lan_perrine_sauvee ; rel Perrine+25 allié "Douze ans, une chèvre. Tu as dit qu'elle valait une lanterne."
++ L'homme maigre a refermé son carnet. Il s'appelle Hurel, il est bailli, il tient les comptes. Le soir, il y avait devant ta porte un fromage de chèvre, minuscule, posé sur une feuille. Il était immangeable. Tu l'as mangé, avec quelqu'un qui t'observait, cachée derrière le puits.
+* prudent | Ne rien dire. Aider la maison d'à côté à trouver un toit. -> ~lanternes*2>s5_04 ; aff loyaute+2 ; flag lan_perrine_sauvee ; rel Perrine+15 allié "Douze ans, une chèvre. Tu as sauté pour elle dans la brume."
++ Ils étaient cinq, dans cette maison. On les a mis chez Bastienne, qui ne se rappelait pas les connaître. Tu as porté le berceau. La mère ne t'a pas remercié{|e}, elle ne t'a rien reproché. Elle comptait les pas, tout bas, entre sa nouvelle porte et le blanc.
+
+# ---------------------------------------------------------------------
+# 2. LA TOURNÉE
+# ---------------------------------------------------------------------
+
+=== s5_04
+@lieu lan_bois
+@effets decouvre lan_bois
+@combat
+@journal La tournée | Tu as fait la tournée des lanternes, et quelqu'un t'attendait à la dernière.
+C'est l'heure de la tournée. Une lanterne à main, une burette vide, l'échelle sur l'épaule. Bastienne marche devant, elle connaît le chemin par les pieds.
+Il y a un sentier qui fait le tour du village, à l'intérieur de la lumière. À droite, les maisons. À gauche, le bois. Les troncs sont énormes, luisants, et sur chacun, à hauteur d'échelle, il y a un crochet. Et sur chaque crochet, une lanterne morte. Des centaines. Elles se balancent un peu. Le verre est noir.
+« Ne les regarde pas trop », dit la vieille. « Elles ont honte. »
+Vous montez, vous essuyez, vous écoutez. Tout va bien. À l'avant-dernière, Bastienne s'arrête au milieu d'un barreau. Elle lit son ardoise. Elle a l'air perdue.
+« J'avais quelqu'un, ici », dit-elle. « Je crois. »
+Et de l'autre côté du sentier, dans le blanc, quelqu'un répond : « Maman ? »
+---
+Ils sortent. On les appelle les Éteints. Ils ont la forme de gens, et rien dedans. Un manteau, des mains, un creux à la place de la figure. Chacun a, à la ceinture ou à la main, un crochet vide. Chacun a brûlé dans une lanterne. Quelqu'un l'aimait, quelqu'un l'a dit à voix haute contre le cuivre, et quand la flamme est morte, il ne restait plus personne pour savoir qui c'était. Pas même lui.
+[[Les Éteints. Dormeurs Corrompus. Une multitude.]]
+Ils ne sont pas en colère. Ils viennent voir s'il n'y a pas, chez vous, quelque chose à leur nom.
+Celui de devant est un jeune homme, d'après les épaules. Il tend les bras vers Bastienne. Elle est sur son échelle. Elle ne descend pas. Elle ouvre les bras aussi, en souriant, sans savoir pourquoi.
+Il va l'emporter. Il n'y verra aucun mal.
+?dtag:froid :: Ils sont un hiver à eux tout seuls. {defaut} te monte aux genoux.
+?blessure:main_blanche :: Ta main blanche s'est levée toute seule. Elle leur fait signe.
+?(rel:Nephis>=30 / flag:faction_nephis) & !flag:fin_traitre :: Une flamme blanche s'allume, de l'autre côté du sentier. Nephis en a trente devant elle. Ils reculent. Son feu ne sent le souvenir de personne. « Occupe-toi de la vieille », dit-elle.
+* audacieux | Te jeter entre eux, la perche en travers, et taper dans le tas. -> s5_05 ; aff courage+2 ; compte meurtre+1 ; test aff:courage>=45 / aff:survie>=54 sinon s5_04_blesse ; flag ronde_perche
+* rusé | Décrocher la lanterne vivante, et marcher sur eux avec. -> s5_05 ; aff ruse+2 courage+1 ; test aff:ruse>=30 / aff:curiosite>=34 sinon s5_04_blesse ; flag ronde_decroche
+* prudent | Mettre {capa} entre la vieille et la brume, et reculer pas à pas. -> s5_05 ; aff survie+2 loyaute+1 ; si famille:garde / famille:element / famille:force / famille:mouvement / famille:ombre ; compte recul+1 ; flag ronde_capa
+* compatissant | Chercher, avec {capa}, ce qui reste de lui là-dedans. Le lui dire. -> s5_05 ; aff compassion+3 ; si famille:esprit / famille:perception / famille:parole / famille:soin / famille:mort ; compte epargne+1 ; flag ronde_nom
+* compatissant | Entrer dans la brume avec lui, pour le raccompagner. -> s5_mort_brume ; aff compassion+3
+* cruel | Le laisser l'emporter. Et profiter de ce qu'ils sont occupés. -> s5_05 ; aff cruaute+3 survie+2 ; compte cruaute+1 ; compte trahison+1 ; flag ronde_livree ; bloque dtag:humains / dtag:epargner / dtag:loyaute :: {defaut} : la vieille sourit, les bras ouverts, et tu ne peux pas faire un pas de côté.
+
+=== s5_mort_brume
+@lieu lan_bois
+@special mort
+« Viens », lui dis-tu. « On va chercher ensemble. »
+Il prend ta main. Vous quittez le sentier. Il fait blanc, il fait doux, le bruit de tes pas s'est arrêté. Tu lui demandes où il habitait. Il ne sait plus. Tu lui demandes son nom. Il te demande le tien.
+Tu le lui dis. C'est la moindre des choses.
+Il le trouve très beau. Il le répète. Il le dit à quelqu'un d'autre, qui le trouve très beau aussi. Ton nom s'éloigne entre les troncs, de bouche en bouche, comme un pain que l'on partage, et chacun en prend un petit morceau.
+---
+« Et toi ? » demande bientôt quelqu'un à côté de toi. « Tu cherches qui ? »
+Tu réfléchis.
+« Je ne sais plus », dis-tu. « J'avais une échelle. »
+Sur un tronc, il y a un crochet. Tu y passes la main. Il est vide.
+[[L'Éveillé{|e} a échoué.]] La voix hésite. [[Quel était son nom, déjà ?]]
+
+=== s5_04_blesse
+@lieu lan_bois
+@effets blessure souffle_blanc Souffle blanc :: Tu as respiré la brume. Il y a des gens dans tes poumons. Quand tu te tais, ils parlent un peu. ; flag ronde_blessee
+@journal Le blanc dedans | Tu en as respiré.
+Ils ne se défendent pas. C'est ce qui te perd. Tu les traverses, et ils se referment. Tu en écartes un, il s'excuse, et il en vient trois. Tu cries, et pour crier, il faut reprendre de l'air.
+Ça entre.
+C'est comme avaler une foule. Tu tombes à genoux sur le sentier. Une femme, dans ta gorge, cherche ses clés. Un vieux compte des sous. Une petite fille demande si c'est encore loin. Tu tousses. Il sort de ta bouche un filet blanc, avec une main au bout, qui te fait au revoir.
+---
+C'est Bastienne qui te sort de là. Elle est descendue de son échelle. Elle a regardé son ardoise, elle a lu à voix haute, très fort, comme une insulte : « TU ALLUMES LES LANTERNES ! » Et elle a balancé la sienne à bout de bras, au milieu d'eux, comme une cloche.
+Ils ont reculé. Le jeune homme est parti le dernier. Il s'est retourné deux fois.
+« Respire par le nez », dit la vieille. Elle te frotte le dos. « J'en ai aussi. Depuis des années. On finit par s'y attacher. »
+* prudent | Respirer par le nez. Terminer la tournée. -> s5_05 ; aff survie+2
+* compatissant | Lui demander qui était le jeune homme. -> s5_05 ; aff compassion+2 ; flag lan_fils_demande
+
+# ---------------------------------------------------------------------
+# 3. UN CHEMIN AU CHOIX
+# ---------------------------------------------------------------------
+
+=== s5_05
+@lieu lan_village
+@journal Sept lanternes | Il en est mort plusieurs pendant la même mèche.
+?flag:ronde_perche :: Tu as tapé. Ils se défaisaient comme de la laine. Chacun lâchait un petit « oh », pas de douleur, de surprise. Le jeune homme est tombé le dernier. Bastienne a regardé la brume se refermer. « Il me rappelait quelqu'un », a-t-elle dit. Et elle a essuyé la buée sur le verre.
+?flag:ronde_decroche :: Tu as décroché la lanterne et tu as marché. Ils se sont écartés, les bras devant la figure, comme on s'écarte devant quelqu'un qui porte un enfant. Le jeune homme n'a pas reculé. Il regardait la flamme. « Elle est jolie », a-t-il dit. Puis il est retourné dans le blanc, tout seul.
+?flag:ronde_capa :: Tu as reculé, {capa} dressé comme un volet. Ils tapotaient contre, du bout des doigts. Bastienne marchait derrière toi, une main dans ton dos. « Il avait faim », répétait-elle. « On aurait pu lui donner quelque chose. »
+?flag:ronde_nom :: Tu as trouvé, tout au fond du creux, trois fois rien : une chanson à moitié, des taches de rousseur. « Aubry », as-tu dit. Il s'est touché la figure. Elle y était, un instant, une figure de vingt ans, avec un grand nez. « Ah ben oui », a dit Aubry. Il a fait un signe à sa mère, et il s'est défait, tout content. Bastienne a écrit le nom sur l'ardoise. Elle n'a pas su dire pourquoi elle pleurait.
+?flag:ronde_livree :: Ils l'ont emportée. Elle n'a pas crié. Elle bavardait. Tu as fini la tournée seul{|e}, et bien faite. Et puis, à la dernière lanterne, tu l'as trouvée assise par terre, l'ardoise sur les genoux. Ils l'avaient ramenée. « Ils sont très gentils », a dit Bastienne. Elle a levé vers toi un regard clair. « On s'est déjà rencontrés ? »
+?flag:lan_fils_demande :: « Un jeune homme ? » a répété Bastienne. Elle a regardé l'ardoise, devant, derrière. Elle l'a secouée. « Non », a-t-elle dit. « Je n'ai pas ça. »
+?flag:ronde_blessee & !flag:lan_fils_demande :: Tu as terminé la tournée en respirant par le nez. Les gens, dans tes poumons, ont trouvé le paysage très joli.
+Au retour, il y a du monde sur la place. Pendant que vous tourniez, quatre lanternes se sont éteintes. Ensemble. Il n'y a plus que sept lumières autour de Dernier-Feu, et tout le monde s'est rapproché du puits sans s'en apercevoir.
+Au milieu de la place, sur un mât, il y a la plus grosse. Celle où tu t'es réveillé{|e}. Elle brûle bien. Elle brûle toujours bien.
+---
+On se dispute. À voix basse, parce que la brume écoute.
+Le grand bûcheron roux veut partir. « Il y a une route », dit Garin. « Au bout de la route, il y a forcément quelque chose. »
+« Au bout de la route, il y a des arbres », répond l'homme au carnet, le bailli. Il s'appelle Hurel. Il a des chiffres. Il a toujours des chiffres. « Il faut une réserve. J'ai une proposition. Je la ferai au conseil. »
+Perrine ne dit rien. Elle a mis un manteau d'homme par-dessus sa robe. Elle a une corde, un couteau, la chèvre. Elle regarde le bois. Elle a un grand frère, parti il y a neuf mèches couper du petit bois. Elle s'en souvient encore. Elle se le répète, en marchant, pour ne pas le perdre.
+Et Bastienne s'est éloignée. Elle est devant sa maison, elle essaie une clé. Elle a l'air de se demander ce que cette clé ouvre.
+Tu n'auras le temps de suivre qu'une personne.
+* rusé | Bastienne et sa clé. -> s5_05_cave ; aff curiosite+2
+* audacieux | Garin, et la route. -> s5_05_route ; aff courage+2
+* compatissant | Perrine, avant qu'elle fasse une bêtise. -> s5_05_bois ; aff compassion+2
+* prudent | Hurel, et ses chiffres. -> s5_05_conseil ; aff loyaute+1 survie+1
+
+=== s5_05_cave
+@lieu lan_cave
+@effets decouvre lan_cave
+@journal La cave aux ardoises | Bastienne avait tout noté, et tout oublié.
+C'est la porte de la cave. La seule porte du village. Bastienne tourne la clé, étonnée que ça marche.
+En bas, il y a des ardoises. Du sol au plafond, sur des étagères, par terre, en piles. Elle en a rempli une par mèche. Elle passe la main sur les tranches, comme quelqu'un qui visite.
+« Quelle belle écriture », dit-elle.
+C'est la sienne. Tu en prends une. « Aujourd'hui, j'ai brûlé papa. Il sentait la résine. » Une autre. « Aujourd'hui, j'ai brûlé le jour de mes noces. C'est dommage, j'avais gardé la robe pour la fin. » Il y en a des centaines. Tu lis une vie, à l'envers, pièce par pièce, donnée à des lampes.
+?flag:ronde_nom :: « Aujourd'hui, j'ai brûlé Aubry. » C'est tout ce qu'il y a dessus. La craie a cassé au milieu du y.
+?!flag:ronde_nom :: « Aujourd'hui, j'ai brûlé mon fils. J'ai gardé son nom, je l'ai mis derrière. » Tu retournes l'ardoise. Quelqu'un l'a essuyée avec la manche, pour écrire une liste de courses.
+---
+Tout au fond, sous l'escalier, il y a une niche. Dans la niche, une ardoise plus ancienne que les autres, enveloppée dans un tablier. Ce n'est pas son écriture. C'est gravé au clou.
+« Celle du mât n'a pas faim. »
+Tu relis. Tu la montres à Bastienne. Elle fronce ses sourcils brûlés.
+« Qui a écrit ça ? » demandes-tu.
+« Un d'avant. Un Allumeur. » Elle touche les lettres. « Je l'ai déjà lue. Je l'ai emballée, tu vois, c'est mon tablier. Alors c'est que c'était important. » Elle ferme les yeux. Tu la vois descendre dans sa tête, chercher de pièce en pièce, toutes les pièces sont vides, elle ouvre quand même toutes les portes. « J'avais compris quelque chose », dit-elle. « J'avais eu très peur. Et la mèche d'après, il a fallu une grosse flamme, et je n'avais plus que ça. »
+Elle a brûlé ce qu'elle avait compris.
+Elle te regarde. « C'était quoi ? » demande-t-elle.
+* rusé | Emporter l'ardoise. Et ne plus quitter des yeux la lanterne du mât. -> s5_06 ; aff curiosite+3 ; flag lan_ardoise_mat
+* compatissant | Remonter avec une brassée d'ardoises, et les lui lire, une par une. -> s5_06 ; aff compassion+3 ; flag lan_lecture ; flag lan_ardoise_mat ; rel Bastienne+20 allié "Tu lui as lu sa vie. Elle a trouvé que c'était une belle histoire."
+* cruel | Ne pas lui dire que c'était son fils. -> s5_06 ; aff survie+1 cruaute+1 ; compte mensonge+1 ; flag lan_fils_tu ; flag lan_ardoise_mat
+
+=== s5_05_route
+@lieu lan_bois
+@journal La route | Il y a une route. Elle revient.
+Garin marche comme on fend du bois, droit, sans penser à autre chose. Il a une lanterne à la main, une petite, il l'a prise au mur de l'étable sans rien demander.
+La route existe. Elle a des ornières, des bornes. On y passait avec des charrettes. De chaque côté, les lanternes mortes pendent aux troncs, et la lumière de la vôtre fait bouger leur verre noir. On croirait des yeux qui se tournent.
+« J'ai compté », dit Garin. « Mille quatre cents pas, et il y a un pont. Je m'arrête toujours au pont. »
+« Pourquoi ? »
+« Je ne sais pas », dit-il. « Je me retourne. »
+Au pont, il s'arrête. Il se retourne. Tu regardes ses pieds. Ils sont déjà dans l'autre sens.
+---
+Tu le prends par le bras, et tu passes le pont avec lui.
+De l'autre côté, il fait moins froid. Tu fais dix pas. Tu fais cent pas. L'air sent quelque chose, tu cherches quoi. L'herbe. Et au bout de la route, très loin, entre les troncs, il y a une couleur. Une barre, au ras du sol, pas plus épaisse qu'un fil. Elle est rose.
+Garin s'est arrêté net. Il a la bouche ouverte. Il a quarante ans, et il n'a jamais vu de rose.
+« C'est un feu ? » demande-t-il.
+Tu connais ce feu-là. Tu n'as pas le temps de répondre. Quelque chose marche, à votre droite, dans le bois. C'est grand. Ça fait un bruit de verre, un bruit de vaisselle que l'on transporterait avec précaution. Entre deux arbres passe une patte, fine, noire, plus haute qu'une maison.
+Votre lanterne baisse d'un coup.
+« On rentre », souffle Garin.
+Vous rentrez en courant. Au pont, il a déjà oublié la couleur. Il se rappelle seulement qu'il est content, et il ne sait pas de quoi.
+* prudent | Marquer les arbres au couteau, tout le long. Quelqu'un en aura besoin. -> s5_06 ; aff survie+2 loyaute+1 ; flag lan_route_marquee ; flag lan_route_vue
+* audacieux | T'arrêter, et attendre de voir ce que c'est. -> s5_06 ; aff courage+3 ; flag lan_cerf_vu ; flag lan_route_vue
+* rusé | Dessiner la couleur sur la main de Garin. -> s5_06 ; aff compassion+1 curiosite+2 ; flag lan_rose ; flag lan_route_vue ; rel Garin+20 allié "Le bûcheron. Il a un trait rose au creux de la main, et il ne le lave pas."
+
+=== s5_05_bois
+@lieu lan_bois
+@journal Le frère de Perrine | Vous avez trouvé le frère, et ce qui le gardait.
+« Je n'ai pas besoin de toi », dit Perrine. Elle te laisse quand même porter la lanterne.
+Elle a un plan. La chèvre retrouve toujours son maître, et son maître, c'était Colas. Vous suivez la chèvre. Vous avez attaché la corde à ta ceinture, puis à la sienne. Elle parle tout le temps. « Il a une cicatrice au menton. Il siffle quand il a peur. Il me doit deux sous. » Elle recommence. « Une cicatrice au menton. Il siffle. Deux sous. »
+Les arbres sont de plus en plus gros. Il n'y a pas un oiseau. Les lanternes mortes se touchent, tellement elles sont nombreuses, et quand la corde les frôle, elles tintent.
+La chèvre s'arrête.
+---
+C'est une clairière. Au milieu, il y a une bête couchée.
+Tu la prends pour une colline. Puis elle respire. C'est un cerf. Il est noir, il est immense, il est maigre à faire peur. Ses bois montent si haut que l'on n'en voit pas la fin, et à chaque pointe, il y a une lanterne morte. Il en a des centaines. Il les a ramassées. À l'endroit du cœur, dans la poitrine, il y a un trou, bien rond, et l'on voit les arbres à travers.
+[[Le Cerf Éteint. Tyran Corrompu.]]
+Entre ses pattes, serrés contre son flanc, dorment des Éteints. Des dizaines. Il a posé la tête autour d'eux. Il leur tient chaud, avec ce qu'il n'a plus.
+« Colas », dit Perrine.
+Il y en a un qui siffle, dans son sommeil.
+Le Cerf ouvre un œil. Il ne regarde pas la petite. Il regarde ta lanterne. Il se penche, il approche ses naseaux du verre, très près, et il respire. Tu ne bouges plus. Il a l'air de quelqu'un qui reconnaît une odeur. Puis il s'écarte. Ce n'est pas la bonne.
+* compatissant | Laisser Perrine aller chercher son frère. -> s5_06 ; aff compassion+3 ; flag lan_colas ; flag lan_cerf_vu ; rel Perrine+20 allié "Vous avez ramené Colas au bout d'une corde. Il siffle."
+* prudent | La prendre sous le bras, et partir sans un bruit. -> s5_06 ; aff survie+3 ; compte recul+1 ; flag lan_colas_laisse ; flag lan_cerf_vu ; rel Perrine-20 rival "Tu l'as portée loin de son frère. Elle mordait."
+* rusé | Lui tendre la lanterne. Voir ce qu'il cherche. -> s5_06 ; aff curiosite+3 ; flag lan_cerf_flaire ; flag lan_cerf_vu ; rel Perrine+5 "Douze ans, une chèvre, un frère dans le bois."
+
+=== s5_05_conseil
+@lieu lan_village
+@journal Le carnet de Hurel | Le bailli a trouvé comment tenir trois cents mèches.
+Hurel habite la seule maison à étage. Il t'offre une chaise, du vin aigre. Il a des mains de comptable, des yeux rouges. Il ne dort pas. Il est le seul, ici, à ne pas avoir cet air propre.
+« Je n'en ai brûlé aucun », dit-il. « On me le reproche. Il faut bien que quelqu'un se rappelle. » Il ouvre le carnet. « Trois cent douze lanternes. Mille neuf cent six morts. Leur nom, ce qu'ils ont donné, combien ça a tenu. »
+Tu lis. Les colonnes sont parfaites. Une grand-mère : quatre mèches. Un chien : deux. Une fiancée : onze.
+« Vous voyez la ligne du bas ? » dit Hurel. « Il y a quelque chose qui m'a échappé longtemps. Ce qui brûle le mieux, ce n'est pas un souvenir. C'est quelqu'un en entier. »
+---
+Il t'explique. Il parle bien. Un mort, chaque personne n'en a qu'un petit bout. On le donne, il en reste chez la voisine, chez le cousin. Mais si tout le village donnait le même, à la même heure. Chaque souvenir, jusqu'au dernier. S'il ne restait rien de lui, nulle part, pas un prénom.
+« Trois cents mèches », dit-il. « Une génération. Pour un seul. »
+« Il faudrait que tout le monde l'ait connu », dis-tu.
+« Oui. Et que tout le monde l'ait aimé. » Il referme le carnet. Il aligne la plume avec le bord de la table. « Alors, forcément, on n'a pas tellement le choix. J'ai fait une liste. »
+Il pousse vers toi une feuille pliée. Il n'a pas l'air fier. Il a l'air d'un homme qui a refait le calcul mille fois, en espérant une erreur.
+« Si vous en trouvez une », dit Hurel, « je vous en serai très reconnaissant. »
+* rusé | Refaire tout le calcul avec lui. -> s5_06 ; aff ruse+1 curiosite+2 ; flag lan_calcul
+* prudent | Apprendre par cœur les mille neuf cent six noms. -> s5_06 ; aff loyaute+3 ; flag lan_noms ; bloque dtag:memoire :: {defaut} : au douzième nom, tu as perdu le premier.
+* cruel | Demander si l'on peut se servir de quelqu'un qui est encore vivant. -> s5_06 ; aff cruaute+2 ambition+1 ; compte cruaute+1 ; flag lan_vivant
+
+# ---------------------------------------------------------------------
+# 4. LA LISTE
+# ---------------------------------------------------------------------
+
+=== s5_06
+@lieu lan_village
+@journal La liste | Le village doit oublier quelqu'un, tout entier.
+?flag:lan_ardoise_mat & !flag:lan_lecture & !flag:lan_fils_tu :: Tu as l'ardoise sous ta chemise. Tu as regardé la lanterne du mât pendant une heure. Elle ne baisse pas. Elle ne monte pas. On vient de lui donner une grand-mère, et elle n'a pas cillé.
+?flag:lan_lecture :: Tu as lu jusqu'à ne plus avoir de voix. Bastienne écoutait, les mains jointes, captivée. « Et après ? » demandait-elle. « Il est revenu, son mari ? » À la fin, elle t'a dit que cette femme avait eu bien du courage.
+?flag:lan_fils_tu :: Tu n'as rien dit. Bastienne chantonne une berceuse en rangeant ses clés. Elle se demande tout haut où elle a appris ça.
+?flag:lan_route_marquee :: Il y a une entaille sur chaque arbre, du village au pont. Garin a demandé qui avait bien pu abîmer le bois comme ça.
+?flag:lan_route_vue & flag:lan_cerf_vu :: Tu as attendu. Tu l'as vu passer entre deux arbres. Un cerf noir, maigre, haut comme un clocher, avec des centaines de lanternes mortes pendues aux bois. Il marchait avec précaution, pour ne pas les casser. Il avait un trou rond à la place du cœur.
+?flag:lan_rose :: Garin a un trait de baies écrasées dans la paume. Il l'a montré à tout le monde. Il ne sait plus d'où il vient. Il dit seulement qu'il faut y aller.
+?flag:lan_colas :: Colas est assis chez Perrine. Il n'a pas de visage. Il siffle. Elle lui donne de la soupe, la soupe traverse, elle éponge. « Une cicatrice au menton », lui répète-t-elle. Hier, il y a eu une ligne, un instant, à l'endroit du menton.
+?flag:lan_colas_laisse :: Perrine ne t'adresse plus la parole. Elle s'assoit au bord de la lumière, avec la chèvre, et elle siffle vers le bois. On lui répond, parfois.
+?flag:lan_cerf_flaire :: Il a reniflé la flamme, longuement, avec un respect infini. Puis il a tourné la tête vers le village. Vers le mât. Tu n'as pas aimé ce que tu as lu dans cet œil. C'était de la patience.
+?flag:lan_calcul :: Vous avez refait le calcul. Il n'y a pas d'erreur. Il y a une chose bizarre : la lanterne du mât n'est dans aucune colonne. « On ne l'a jamais vue baisser », a dit Hurel. « On la nourrit par prudence. »
+?flag:lan_noms :: Mille neuf cent six. Tu les as tous. Tu ne savais pas que l'on avait autant de place. La nuit, ils font un peu de bruit.
+?flag:lan_vivant :: « Oui », a répondu Hurel après un long silence. « En théorie, c'est encore mieux. » Il n'a plus osé te regarder.
+Le conseil se tient autour du puits. Il ne reste que trois lanternes. Les gens se touchent par les épaules. On entend la brume, maintenant, on entend qu'elle marche.
+Hurel monte sur la margelle. Il lit sa feuille. Sa voix est nette.
+« Il nous faut quelqu'un que tout le monde ait connu », dit-il. « Et que tout le monde ait aimé. Il faut le donner en entier. J'ai trois noms. »
+---
+Le premier, c'est Colas, le frère de Perrine. Tout le monde l'aimait, il réparait les toits, il faisait rire. Perrine pousse un cri de bête.
+Le deuxième n'est pas mort. C'est Bastienne. Elle a allumé la nuit de chacun pendant cinquante ans. Il y a un murmure horrifié, et puis, c'est le pire, un silence où l'on réfléchit. « Elle ne sentirait rien », dit quelqu'un. « Elle ne se souvient déjà plus d'elle-même. » Bastienne a levé un doigt, comme à l'école. « Si ça peut rendre service », dit-elle.
+Le troisième, Hurel ne le lit pas. Il replie la feuille.
+« C'est vous », dit-il en te regardant. « Vous êtes là depuis peu. Mais il n'y a pas un enfant, ici, à qui vous n'ayez pas dit bonsoir en haut de votre échelle. »
+Une lanterne s'éteint, derrière la forge. Un des trois noms doit brûler, avant la suivante.
+Tout le monde te regarde. C'est toi qui tiens l'échelle.
+* cruel | Colas. Il est déjà parti. -> s5_06_colas ; aff survie+2 cruaute+1 ; compte cruaute+1
+* prudent | Bastienne. Elle a dit oui. -> s5_06_bastienne ; aff survie+2 loyaute-1 ; compte trahison+1 ; bloque dtag:tuer / dtag:humains :: {defaut} : elle a déjà retiré son ardoise, pour ne pas l'abîmer.
+* compatissant | Toi. -> s5_06_soi ; aff compassion+3 courage+1
+* audacieux | Personne. On a assez donné. -> s5_06_refus ; aff courage+3 ; compte affront+1 ; compte commande+1
+
+=== s5_06_colas
+@lieu lan_village
+@effets flag lan_colas_brule ; rel Perrine-10 inconnu "Une gamine avec une chèvre. Elle ne sait plus pourquoi elle porte un manteau d'homme."
+@journal Colas | Tu as fait oublier un frère à sa sœur.
+Ils montent, un par un. Tu tiens l'échelle.
+C'est très long. Chacun met la bouche contre le cuivre. Tu entends des bribes. Le toit de la grange. La fois où il était tombé dans la mare. Ses oreilles. Une fille du village met longtemps, elle descend toute rouge, puis elle s'arrête au milieu d'un barreau, et elle n'est plus rouge du tout.
+?flag:lan_colas :: Colas est venu voir. Il se tient au bord de la foule, avec son creux, il siffle. À chaque personne qui descend, il siffle un peu moins fort.
+Il ne reste que Perrine.
+Elle est assise sur la chèvre. Elle a les deux mains plaquées sur la bouche. « Une cicatrice au menton », dit-elle à travers. « Il siffle. Il me doit deux sous. »
+« Il faut que ce soit tout le monde », dit Hurel. Il est blanc. « Sinon, ça ne tient pas. »
+Garin la porte jusqu'à l'échelle. Elle se débat. Puis elle regarde les visages, la brume, le bébé de la voisine. Elle a douze ans. Elle arrête de se débattre. Elle monte toute seule.
+---
+Tu tiens l'échelle. Tu l'entends. Elle ne dit pas la cicatrice, ni les deux sous. Elle dit : « Je t'ai cherché. Je t'ai vraiment cherché. »
+La flamme devient blanche. Elle éclaire le bois comme en plein midi, à cent pas, à deux cents pas. Les gens crient de joie. On s'embrasse.
+Perrine descend. Elle a le visage lisse. Elle touche le manteau qu'elle porte, il lui arrive aux pieds.
+« C'est à qui ? » demande-t-elle.
+« À toi », dis-tu.
+« Il est trop grand », remarque-t-elle. Et elle le donne à la chèvre.
+* compatissant | Lui donner deux sous. -> ~lanternes*3>s5_07 ; aff compassion+2 ; flag lan_deux_sous
++ Elle les a regardés dans sa paume. « Pourquoi ? » Tu as dit que tu les lui devais. Elle les a mis dans sa chaussure. Elle marche dessus toute la journée, ça doit faire mal, elle ne les enlève pas. Elle dit que c'est pour ne pas les oublier.
+* cruel | Le noter dans le carnet de Hurel, dans la bonne colonne. -> ~lanternes*3>s5_07 ; aff cruaute+1 survie+1 ; flag lan_colonne
++ « Colas », as-tu demandé, « avec un C ? » Hurel t'a regardé{|e} sans comprendre. « Qui ça ? » Tu es la seule personne à ne pas être montée. Tu as écrit le nom. Tu as laissé la case des mèches en blanc. On verrait bien.
+
+=== s5_06_bastienne
+@lieu lan_village
+@effets flag lan_bastienne_brulee ; rel Bastienne+0 mort "Elle a allumé les lanternes pendant cinquante ans. Tu es la seule personne à t'en souvenir."
+@journal Bastienne | Tu as fait brûler celle qui t'apprenait à éclairer.
+« Tiens-moi bien l'échelle », dit Bastienne. « Je n'ai plus vingt ans. » Elle regarde son ardoise. « Enfin, je crois. »
+Elle veut monter la première, pour vérifier que le verre est propre. Elle l'essuie avec sa manche. Elle écoute si ça tousse. « Elle est très bien, celle-là », dit-elle. Elle redescend. Elle s'assoit au pied du mât, les mains sur les genoux, et elle regarde passer les gens.
+Ils montent. Chacun la dit. Elle a posé un emplâtre. Elle a chanté toute une nuit de fièvre. Elle a donné son manteau. Elle criait après les oies. Elle écoute, le nez en l'air, avec un sourire poli et ravi.
+« C'est de moi que vous parlez ? » demande-t-elle à un moment. « Eh bien. »
+---
+À mesure, elle s'efface. Ce n'est pas affreux. C'est comme la buée sur un verre. Au vingtième, tu ne vois plus ses pieds. Au quarantième, on lui voit le mât à travers la poitrine.
+« Tu mangeras quelque chose », te dit-elle encore. « Tu es tout{|e} pâle. »
+Le dernier descend de l'échelle. La lanterne est devenue un petit soleil. La brume se replie dans le bois avec un long soupir.
+Il y a une ardoise, par terre, au pied du mât. Quelqu'un la ramasse.
+« Tu t'appelles Bastienne », lit-il. « C'est qui, Bastienne ? »
+On se consulte. On hausse les épaules. On rit, on s'embrasse. Et tu restes au pied de cette échelle avec cinquante ans de quelqu'un dans la gorge. Tu n'es pas monté{|e}. Il fallait bien que quelqu'un tienne.
+* prudent | Passer l'ardoise à ton cou. -> ~lanternes*3>s5_07 ; aff loyaute+3 ; flag lan_ardoise_cou ; souvenir Ardoise de l'Allumeuse :: « Tu t'appelles Bastienne. Tu allumes les lanternes. » Tu es la seule personne à savoir que c'était vrai.
++ On t'a appelé{|e} Bastienne, les mèches suivantes. C'était marqué. Tu n'as pas corrigé. Tu montais, tu essuyais la buée, tu écoutais si ça toussait. Tu disais bonjour à chaque lanterne. Tu savais pourquoi, toi.
+* cruel | Ne pas oublier que ça a marché. -> ~lanternes*3>s5_07 ; aff cruaute+2 survie+1 ; compte cruaute+1 ; flag lan_marche
++ Tu as compté la distance, du mât à la brume : deux cent dix pas. Pour une vieille femme. Tu as regardé les autres, sur la place, qui dansaient. Il y en avait de plus aimés. Tu t'es surpris{|e} à les ranger dans l'ordre.
+
+=== s5_06_soi
+@lieu lan_village
+@effets blessure visage_efface Visage effacé :: Tout un village t'a donné{|e} à une lanterne. On te regarde, et on ne sait pas ce qu'on regarde. ; flag lan_soi
+@journal Toi | Tu t'es donné{|e} au village, et le village ne le sait plus.
+« D'accord », dis-tu.
+Il y a une protestation. Elle est sincère, elle est courte. Tu tiens l'échelle pour eux, c'est ce qui est drôle. Ils passent tout près de toi, l'un après l'autre. Ils ont les larmes aux yeux.
+Garin te serre l'épaule à te la casser. Il monte, il colle sa bouche au cuivre. Il redescend. Il te regarde. Il s'excuse de t'avoir bousculé{|e}, il ne t'avait pas vu{|e}.
+Tu avais cru que ce serait comme mourir. C'est plus simple. Tu es là, et chaque fois que quelqu'un descend, tu y es un peu moins. Tu regardes tes mains. On voit les barreaux au travers.
+« Tu veux que j'écrive quelque chose ? » demande Bastienne. Elle a pris sa craie. « Pour après ? »
+« Écrivez que j'avais les cheveux en bataille. »
+---
+La petite Perrine passe la dernière. Elle descend, elle s'arrête devant toi. Elle fronce les sourcils. Elle voit une échelle qui tient toute seule. Elle tend la main, et elle touche ta manche, elle la sent, elle la garde un instant entre ses doigts.
+« Il y a quelqu'un », dit-elle.
+« Mais non », dit une femme. « Viens danser. »
+La lanterne est blanche, énorme. Tu y es. Tu te vois, dedans, en train de dire bonsoir. Tu as l'air gentil{|le}. Tu ne te connaissais pas comme ça.
+Tu n'es pas mort{|e}. Un{|e} Éveillé{|e}, ça ne s'efface pas aussi facilement qu'un villageois. Il reste ceux d'ailleurs, ceux qui pensent à toi dans un autre monde. Ils ne sauront jamais que cette nuit-là, à eux seuls, ils t'ont tenu{|e} par le col.
+* prudent | Faire la tournée quand même. -> ~lanternes*3>s5_07 ; aff loyaute+3 ; flag lan_tournee_fantome
++ On s'est habitué aux lanternes qui s'essuyaient toutes seules. On t'a mis un bol de soupe au pied de l'échelle, « pour la chose ». Bastienne lisait son ardoise, elle regardait autour d'elle, elle cherchait des cheveux en bataille. Elle disait bonsoir au hasard, dans toutes les directions.
+* audacieux | Crier. Casser des assiettes. Qu'on te voie. -> ~lanternes*3>s5_07 ; aff courage+2 ; flag lan_assiettes
++ Tu as cassé onze assiettes. On a cru que c'était la chèvre. À la douzième, Garin s'est planté au milieu de la pièce, les poings serrés. « Si tu es quelqu'un, assieds-toi », a-t-il dit. Tu t'es assis{|e}. La chaise a grincé. Il a poussé son verre vers toi. Peu à peu, on a recommencé à te saluer, sans savoir qui.
+
+=== s5_06_refus
+@lieu lan_village
+@effets flag lan_refus
+@journal Personne | Tu as dit non à tout un village.
+« Non », dis-tu.
+Tu enlèves l'échelle. Tu la couches par terre, et tu t'assois dessus.
+On ne comprend pas tout de suite. Puis on comprend, et quelqu'un crie, et quelqu'un te lance une pierre. Elle te manque de peu. « Il y a des enfants ! » hurle une femme. C'est vrai. Elle en a un dans les bras.
+« Vous en avez brûlé mille neuf cents », dis-tu. « Est-ce qu'il fait jour ? »
+Il y a un silence. Une lanterne s'éteint, la forge disparaît. Il n'en reste que deux. Hurel a ouvert la bouche pour citer un chiffre. Il n'en trouve pas.
+« Vous vous rappelez quoi ? » continues-tu. Tu n'as pas préparé ça, ça sort tout seul. « Vous, là. Votre mère. Vous vous rappelez votre mère ? Vous avez tellement peur que la brume vous prenne. Regardez-vous. Il n'y a presque plus rien à prendre. »
+---
+C'était cruel. C'était vrai. La femme à l'enfant s'est assise par terre.
+La brume est entrée sur la place. Il y a eu des cris, une bousculade. Elle a pris six personnes, avant que tout le monde soit serré autour du mât. Six. Tu les connaissais. Un petit vieux qui t'offrait des noix. Il t'a regardé{|e} pendant que le blanc le tirait en arrière, il n'avait pas l'air fâché, il avait l'air de vérifier que tu regardais aussi.
+Maintenant, il y a quarante-sept personnes au pied d'une seule lumière. On ne danse pas. On ne te parle pas.
+Et puis, au bout d'un temps très long, quelqu'un, dans le tas, dit à mi-voix : « La mienne avait un tablier bleu. »
+« La mienne aussi », dit quelqu'un d'autre. « Avec une poche. »
+* compatissant | Demander ce qu'il y avait dans la poche. -> ~lanternes*3>s5_07 ; aff compassion+2 loyaute+1 ; flag lan_poche
++ Des noyaux d'abricot. Ça a duré plusieurs mèches. Ils se sont prêté des mères, des chiens, des dimanches. L'un avait gardé une voix, l'autre une odeur, on les mettait ensemble, et quelqu'un se levait d'un bond en criant : « C'est elle ! » La brume restait au bord. Elle avait l'air d'écouter.
+* prudent | Prononcer les six noms. Tous les soirs. -> ~lanternes*3>s5_07 ; aff loyaute+3 ; flag lan_six
++ Personne ne les a répétés avec toi, la première fois. La deuxième, il y a eu Bastienne, qui les lisait sur son ardoise. À la quatrième, la femme à l'enfant s'est levée. Elle a dit le nom du petit vieux, elle a dit qu'il offrait des noix. Elle l'a dit en te regardant dans les yeux.
+
+# ---------------------------------------------------------------------
+# 5. L'ARDOISE ET LA VEILLE
+# ---------------------------------------------------------------------
+
+=== s5_07
+@lieu lan_mat
+@effets decouvre lan_mat
+@journal Celle qui n'a pas faim | Tu as ouvert la dernière lanterne.
+Il n'en reste qu'une.
+?!flag:lan_refus :: Les autres sont mortes, à la fin, les belles comme les laides. Ça n'a pas tenu trois cents mèches. Hurel a refait ses comptes, il a posé sa plume, il est sorti s'asseoir dehors. « J'avais oublié une chose », a-t-il dit. « Il en faut toujours plus, parce qu'il y a toujours moins de gens pour aimer. »
+?flag:lan_refus :: L'avant-dernière s'est éteinte sans bruit. Personne n'a proposé de nom. Hurel a refermé son carnet, il l'a glissé sous le pied d'un lit bancal. « Au moins, il servira », a-t-il dit.
+Il y a la lanterne du mât. Autour, il y a un cercle de lumière, trente pas de large, et tout Dernier-Feu dedans, avec des matelas, une chèvre, des casseroles. Et puis il y a le blanc.
+Tu montes. Tu essuies la buée. Tu écoutes.
+Elle ne tousse pas. Elle n'a jamais toussé.
+?flag:lan_ardoise_mat :: « Celle du mât n'a pas faim. » Tu as les mots gravés contre la peau. Tu approches ton visage. Il y a une vis, en bas, sous le vert-de-gris. On ne l'a pas touchée depuis très longtemps.
+?!flag:lan_ardoise_mat :: Tu remarques alors une vis, en bas, sous le vert-de-gris. Aucune des autres n'en avait. Quelqu'un a gravé quelque chose, autour, avec la pointe d'un clou. Tu grattes du pouce. « Elle n'a pas faim. »
+Tu dévisses.
+---
+Le fond tombe dans ta main. Il y a une cavité. Tous les souvenirs sont là. Intacts. Mille prénoms, des odeurs de résine et de lavande, un rire gras, tassés les uns sur les autres comme du linge. La flamme ne les a pas mangés. Elle n'en a pas voulu. Depuis des générations, on lui donne ses morts par la bouche, et elle les laisse tomber derrière elle, sans y toucher.
+Ils les ont donnés pour rien.
+Au-dessus, la flamme brûle, égale, tranquille. Vue d'aussi près, elle n'est pas jaune. Elle a du rose sur les bords. Elle sent l'herbe mouillée. Il y a un oiseau, dedans, qui essaie trois notes, et qui recommence.
+Tu connais ça. Tu as vu ça des milliers de fois, par des vitres sales, en rentrant te coucher.
+C'est l'aube.
+Sous la flamme, il y a encore quelques mots gravés, tout petits. « Ma fille est morte un matin. J'ai pris le matin à la bête qui le porte. Il n'y en aura plus d'autre. » Et en dessous, d'une main plus vieille : « Pardon. Je ne sais plus comment on le rend. »
+?flag:lan_cerf_vu :: Tu penses à un trou bien rond, dans une poitrine noire, et à une bête qui flaire toutes les lampes, une par une, depuis si longtemps. Ce n'est pas la bonne. Ce n'est pas la bonne non plus.
+Dans le bois, un bruit de verre. Il vient. Il n'y a plus d'autre lumière pour le tromper.
+En bas, cinquante visages se lèvent vers toi. « Elle va bien ? » demande-t-on.
+* compatissant | Leur dire la vérité. Et leur rendre ce qui est à eux. -> s5_07_veille ; aff compassion+2 courage+1 ; flag veille_rendu
+* prudent | « Elle va très bien. » Revisser. -> s5_07_veille ; aff survie+1 loyaute+1 ; compte mensonge+1 ; flag veille_menti ; bloque dtag:mensonge / dtag:secret :: {defaut} : ta bouche s'est ouverte, et c'est la vérité qui est au bord.
+* rusé | Prendre dans la cavité ce que l'on t'avait donné à garder, sans rien leur dire de plus. -> s5_07_veille ; aff curiosite+2 ruse+1 ; flag veille_garde
+
+=== s5_07_veille
+@lieu lan_mat
+@si flag:veille_rendu :: guerit visage_efface
+@journal La dernière mèche | Le village a attendu la bête avec toi.
+?flag:veille_rendu :: Tu as tout versé sur la place. Il y a eu un moment où personne n'a respiré. Puis une femme a porté la main à sa gorge. Puis un homme est tombé à genoux. Pendant une heure, Dernier-Feu a hurlé de chagrin et de rire. Mille neuf cents morts sont rentrés à la maison en même temps. Quand ça s'est calmé, ils t'ont regardé{|e}, et ils avaient des visages, tous, des visages usés, abîmés, magnifiques.
+?flag:veille_rendu & flag:lan_copeau :: Garin est venu te voir. Il ne pouvait pas parler. Tu as sorti le copeau de ta poche. Il l'a pris entre deux doigts, il l'a mis dans sa barbe, à sa place.
+?flag:veille_rendu & flag:lan_colas_brule :: Perrine a remis le manteau d'homme. Elle te doit quelque chose, une haine ou un merci, elle ne sait pas encore. Elle siffle vers le bois, les joues trempées.
+?flag:veille_rendu & flag:lan_bastienne_brulee :: Quelqu'un a crié : « Bastienne ! » Puis tous. Ils se sont tournés vers le pied du mât. Il n'y avait personne. Ils se sont rappelé qui l'avait dite, et qui tenait l'échelle.
+?flag:veille_rendu & flag:lan_soi :: Ils se sont retournés tous ensemble, et ils t'ont vu{|e}. « Les cheveux ! » a crié quelqu'un. Ils t'ont palpé{|e}, ils t'ont secoué{|e}, ils t'ont demandé pardon. Tu avais oublié ce que ça fait, d'être regardé{|e} par quelqu'un qui sait qui il regarde.
+?flag:veille_rendu & flag:lan_oubli :: Au fond, il restait quelque chose à toi. C'était tiède. Tu l'as reconnu tout de suite.
+?flag:veille_menti :: On a soupiré d'aise. On s'est rendormi. Tu as revissé le fond, tu as essuyé tes mains. Tu es la seule personne à savoir. Tu te demandes combien d'Allumeurs l'ont su avant toi, et ont dit : elle va très bien.
+?flag:veille_garde & flag:lan_oubli :: Tu as cherché, et tu as trouvé le tien. Il y avait un nom. Tu l'as avalé comme on boit quand on a soif. Le reste, tu l'as laissé dans le cuivre. Il faudra bien le leur dire.
+?flag:veille_garde & !flag:lan_oubli :: Tu as pris une poignée de prénoms, et tu les as mis dans ta besace. C'est plus lourd que du plomb. Tu as revissé. « Ça va », as-tu dit. Bizarrement, c'était vrai.
+C'est la dernière mèche. Tout le monde l'a compris. La brume est à dix pas. On voit bouger les Éteints, au bord, au coude à coude, comme une foule derrière une barrière. Ils n'avancent pas. Ils attendent quelqu'un.
+?(rel:Nephis>=30 / flag:faction_nephis) & !flag:fin_traitre :: Nephis s'est assise au pied du mât, l'épée en travers des genoux. Elle regarde la flamme. « Elle est comme la mienne », dit-elle. « Elle ne se nourrit de rien. » Elle réfléchit. « Non. La mienne, elle me mange, moi. »
+?!statut:Bastienne=mort :: Bastienne a recousu ta veste. Elle a écrit quelque chose sur son ardoise. Elle te la montre : « Ce soir, il fait froid, et je ne suis pas seule. » « Pour quand je relirai », explique-t-elle.
+---
+Il reste quelques heures. Tu connais ces heures-là. On en a peu, dans une vie, et elles se ressemblent toutes. Quelqu'un ronfle. Quelqu'un prie. On fait passer une casserole.
+* prudent | Demander à chacun de quoi il aurait envie, s'il faisait jour. -> s5_08 ; aff loyaute+2 ; flag veille_envies
+* rusé | Étudier la vis, le crochet, le poids de la lanterne. Voir si elle se porte. -> s5_08 ; aff curiosite+2 ; flag veille_vis
+* audacieux | Sortir du cercle, seul{|e}, et parler aux Éteints. -> s5_08 ; aff courage+2 compassion+1 ; flag veille_eteints
+* cruel | Compter combien de vivants il faudrait donner pour tenir encore. -> s5_08 ; aff cruaute+2 survie+1 ; flag veille_compte
+
+# ---------------------------------------------------------------------
+# 6. LE CERF ÉTEINT
+# ---------------------------------------------------------------------
+
+=== s5_08
+@lieu lan_mat
+@combat
+@journal Le Cerf Éteint | Il est venu reprendre quelque chose.
+?flag:veille_envies :: Étendre du linge. Voir la couleur de ses yeux. Avoir chaud d'un seul côté. Garin voulait seulement regarder l'ombre de sa hache tourner. On s'est endormi là-dessus, en souriant.
+?flag:veille_vis :: Elle se porte. Elle est légère, même, pour ce que c'est. Deux doigts suffisent. On l'a accrochée si haut pour que personne ne s'en aperçoive.
+?flag:veille_eteints :: Tu t'es avancé{|e} dans le blanc. « Vous attendez qui ? » as-tu demandé. Ils se sont poussés pour te montrer. « Lui », a dit quelqu'un. « Il nous tient chaud. Il a froid. » C'est tout ce que tu as pu en tirer.
+?flag:veille_compte :: Onze. Tu as refait le compte, il en faudrait onze par mèche, si on les donnait vivants. Tu les as regardés dormir. Il y en avait un qui avait la bouche ouverte, avec un fil de bave, comme un bébé.
+On entend d'abord le verre. Un tintement, très haut, comme une averse sur des verres à pied. Puis la brume s'ouvre.
+Il marche entre les maisons. Il prend soin de ne pas toucher les toits. Il est noir, il est si maigre que l'on voit passer la nuit entre ses côtes. Sur ses bois, trois cents lanternes mortes se balancent. Il les a toutes ramassées, il les a toutes essayées. Et au milieu de la poitrine, il y a ce trou, bien rond, de la taille exacte de ce que tu as au-dessus de la tête.
+[[Le Cerf Éteint. Tyran Corrompu.]]
+---
+Il ne regarde pas les gens. Cinquante personnes se serrent contre le mât, un enfant crie, et il ne les voit pas. Il voit la flamme. Il s'arrête. Un frisson le parcourt, du mufle à la queue, et trois cents lampes chantent en même temps.
+Il l'a trouvée.
+Il baisse la tête. Il ne va pas la prendre doucement. Il ne sait plus être doux, il attend depuis trop longtemps. Il gratte le sol, et la fontaine se fend. Il va charger, tout droit, à travers les matelas et les casseroles, à travers tout Dernier-Feu.
+« Garde la dernière lanterne allumée jusqu'à l'aube », a dit le Sort.
+Tu regardes la lanterne. Tu regardes le trou.
+?blessure:nombre>=2 :: Tu te lèves en deux fois. Il y a plus de blanc que de rouge, dans ce qui coule de toi.
+?dtag:peur / dtag:fuite :: {defaut} t'a déjà montré le chemin du pont. Il attend, une main sur la barrière.
+* audacieux | Sauter du mât sur son encolure, et l'abattre. -> s5_09_force ; aff courage+3 ; compte meurtre+1 ; compte affront+1 ; test aff:courage>=52 / aff:survie>=61 / flag:exploit_guerre & aff:courage>=42 sinon s5_mort_cerf ; flag cerf_encolure
+* prudent | L'arrêter avec {capa}, front contre front, le temps qu'il tombe. -> s5_09_force ; aff survie+2 loyaute+1 ; si famille:garde / famille:force / famille:element / famille:mort ; test aff:survie>=52 / aff:loyaute>=38 / aff:courage>=45 sinon s5_mort_cerf ; flag cerf_front
+* compatissant | Décrocher la lanterne. Descendre. La lui rendre. -> s5_09_aube ; aff compassion+3 courage+2 ; test flag:veille_vis / flag:veille_eteints / flag:lan_cerf_flaire / aff:compassion>=50 / aff:curiosite>=39 sinon s5_mort_cerf ; flag cerf_rendu
+* rusé | Le prendre de vitesse avec {capa}, la lanterne au poing, et l'emmener loin des gens. -> s5_09_route ; aff ruse+2 courage+1 ; si famille:mouvement / famille:ombre / famille:perception / famille:esprit ; compte commande+1 ; flag cerf_course
+* prudent | Faire partir tout le monde par la route marquée, et marcher devant avec la lumière. -> s5_09_route ; aff loyaute+3 ; si flag:lan_route_vue ; compte commande+1 ; test flag:lan_route_marquee / flag:lan_rose / aff:loyaute>=40 sinon s5_mort_cerf ; flag cerf_colonne
+* compatissant | Dire les noms. Tous ceux que tu sais. Assez fort pour que le bois les entende. -> s5_09_noms ; aff loyaute+2 compassion+2 ; si flag:lan_noms / flag:veille_rendu / flag:lan_poche / flag:veille_garde ; test flag:lan_noms / flag:lan_poche / famille:parole / famille:esprit / aff:compassion>=48 sinon s5_mort_cerf ; flag cerf_noms
+* cruel | Jeter les vivants dans la lanterne. Tous. Que ça brûle assez fort pour ressembler au jour. -> s5_09_brasier ; aff cruaute+4 survie+2 ; compte cruaute+1 ; compte trahison+1 ; flag sacrifie ; bloque dtag:humains / dtag:tuer / dtag:epargner :: {defaut} : il y en a un qui dort encore, la bouche ouverte.
+* compatissant | Leur laisser la nuit. Rester en haut du mât, et veiller, aussi longtemps qu'il le faudra. -> s5_fin_lanterne ; aff loyaute+4 ; si !flag:veille_rendu & (flag:veille_menti / flag:lan_ardoise_cou / flag:lan_tournee_fantome / flag:lan_metier)
+
+=== s5_mort_cerf
+@lieu lan_mat
+@special mort
+Tu n'as pas été assez rapide, ou pas assez convaincant{|e}, ou pas assez grand{|e}. Tu ne sauras pas. Il est passé.
+Il ne t'a pas vu{|e}. C'est la pire façon d'être tué{|e}. Tu étais entre lui et la seule chose qu'il ait jamais voulue, et tu n'as pas pesé plus lourd qu'une toile d'araignée.
+Tu es couché{|e} sur le dos. Au-dessus de toi, le mât plie, craque, tombe. La lanterne se décroche. Elle tourne dans l'air, très lentement. Elle est belle. Il y a du rose dedans.
+---
+Le Cerf tend le cou pour la rattraper. Il la manque.
+Elle se casse sur les pavés, avec un petit bruit de rien. Quelque chose s'envole. Un oiseau chante trois notes. Il n'y a plus d'endroit où les entendre.
+Il fait tout à fait noir. Dans le noir, tu entends une bête immense se coucher, et poser la tête sur les débris, et souffler dessus, doucement, au cas où.
+[[L'Éveillé{|e} a échoué.]]
+
+=== s5_fin_lanterne
+@lieu lan_mat
+@special fin La Dernière Lanterne
+@journal La Dernière Lanterne | Tu es resté{|e} en haut du mât.
+Tu pourrais la lui rendre. Tu y as pensé. Il ferait jour.
+Il ferait jour, et ils verraient. Les chaises de trop, les manteaux au clou, les maisons vides. Ils verraient leurs visages, dans le puits, et tout ce qui n'y est plus. Tu les regardes d'en haut. Ils se serrent les uns contre les autres. Ils n'ont que cette nuit-là, elle est petite, elle est chaude, ils y ont leurs habitudes.
+Tu ne sais pas si c'est de la bonté. Tu crois que celui d'avant ne le savait pas non plus.
+Tu souffles sur tes mains, tu les poses à plat sur le cuivre. Et tu commences à parler. Tu lui donnes tout. Pas aux morts, pas à la flamme : à la lumière qu'il y a autour. Ton Premier Cauchemar. Le sable gris. La pluie. Chaque souvenir fait un pas de brume en moins.
+Le Cerf s'arrête, au bord du cercle, comme devant une vitre.
+[[Éveillé{|e}. Ce n'est pas l'aube.]]
+« Je sais », dis-tu.
+---
+Il s'est couché à la lisière. Il n'est jamais reparti. Vous vous regardez.
+Les mèches passent. Des enfants naissent, on te les montre, tu dis bonsoir. Ils grandissent, ils ont des barbes, ils te disent bonsoir. Tu ne manges plus, tu n'en as plus besoin. Tes pieds ont pris la couleur du mât. Un jour, une petite demande qui est la personne, là-haut. « C'est l'Allumeu{r|se|r} », lui répond-on. « C'est depuis toujours. »
+Tu ne sais plus ton nom. C'était écrit quelque part, au charbon, sur un bras.
+Une mèche, une gamine grimpe. Elle est maigre, elle a les cheveux en bataille. Elle s'installe à califourchon sur la traverse, elle essuie la buée avec sa manche.
+« Dis », demande-t-elle, « c'est quoi, l'aube ? »
+Tu réfléchis longtemps.
+« Je ne sais pas », dis-tu. « Ma grand-mère disait ce mot-là. »
+[[L'Éveillé{|e} ne s'est jamais réveillé{|e}.]]
+
+=== s5_09_aube
+@lieu lan_mat
+@effets flag lan_fin_aube ; flag secret_cauchemar2 ; flag exploit_cauchemar2
+@journal L'aube | Tu as rendu le matin à celui qui le portait.
+Tu dévisses le crochet. La lanterne vient dans tes bras, tiède, légère comme un chat. Un gémissement monte de la place. Tu descends du mât d'une main, un barreau après l'autre, et le cercle de lumière descend avec toi.
+« Non ! » hurle Hurel. « Vous allez la... »
+Le Cerf charge.
+Tu te mets devant. Tu ne lèves pas la main. Tu tends la lanterne à bout de bras, comme on tend un manteau à quelqu'un qui sort. Tu vois ses bois, tu vois trois cents lampes noires, tu vois son œil, grand comme une porte.
+« C'est à toi », dis-tu.
+Il s'arrête. Ses sabots labourent les pavés. Il s'arrête si près que son souffle te soulève les cheveux. Il est glacé. Il sent la terre et la neige. Il ne bouge plus du tout. Il a l'air d'un enfant à qui l'on tendrait un jouet perdu, et qui aurait peur que ce soit une farce.
+Tu ouvres le verre. Tu avances la main, dans le trou, jusqu'à l'épaule. Et tu la poses là.
+[[Tu as découvert un secret.]]
+---
+Il ne se passe rien. Puis un oiseau essaie trois notes.
+Ça commence par ses pattes. Le noir s'en va, comme de la suie sous la pluie. Il est roux. Il est blanc au poitrail. Il est jeune. Il se redresse, il secoue la tête, et sur ses bois, une lanterne s'allume, puis dix, puis trois cents, et chacune éclaire un visage dans la brume. Des gens lèvent les mains. Ils se regardent. « Ah », disent-ils. « C'était moi. »
+Et derrière les arbres, il y a un trait. Il est rose.
+?flag:lan_colas & (!flag:lan_colas_brule / flag:veille_rendu) :: « Deux sous ! » crie quelqu'un. Un garçon avec une cicatrice au menton court vers une petite qui court vers lui.
+?flag:lan_bastienne_brulee :: Au pied du mât, à l'endroit où il n'y avait personne, une vieille femme est assise, les mains sur les genoux. Elle lève la tête. « Il y a de la buée », dit-elle. Et le premier rayon passe à travers elle, et elle s'en va avec, en plissant les yeux.
+Cinquante personnes regardent le ciel, la bouche ouverte. Une femme tend le bras, elle regarde son ombre. Elle bouge les doigts. L'ombre aussi. Elle éclate de rire.
+Le Cerf se tourne vers toi. Il incline la tête, très bas. Puis il part, d'un pas tranquille, vers l'ouest, et le matin le suit.
+[[L'aube est venue. La lanterne ne s'est pas éteinte.]] La voix se tait un instant. [[On l'a rendue. Tiens. Je n'avais jamais essayé.]]
+[[Le Deuxième Cauchemar est accompli.]]
+* compatissant | Regarder le soleil se lever, avec eux, jusqu'à en avoir mal aux yeux. -> a5_ascension ; aff compassion+2 ; echo Faon d'Aube :: Un Écho aux pattes trop longues. Là où il se couche, il fait un peu jour.
+* rusé | Te demander à qui d'autre on a pris quelque chose, pour s'en faire une lampe. -> a5_ascension ; aff curiosite+3 ; flag vision_audela ; echo Faon d'Aube :: Un Écho aux pattes trop longues. Là où il se couche, il fait un peu jour.
+
+=== s5_09_force
+@lieu lan_mat
+@effets flag lan_fin_force ; flag exploit_cauchemar2
+@journal La mort du Cerf | Tu as tué la bête, et le jour s'est levé de travers.
+?flag:cerf_encolure :: Tu sautes. Tu tombes sur l'encolure, tu t'accroches au poil, il est gelé, il te coupe les mains. Il se cabre. Trois cents lanternes explosent autour de toi. Tu remontes le long de l'échine, à plat ventre, dans une grêle de verre, tu trouves le creux derrière l'oreille, et tu frappes.
+?flag:cerf_front :: {capa} se dresse au milieu de la place, et il entre dedans comme une église dans une colline. Tes pieds reculent de six mètres. Ils s'arrêtent contre le mât. Vous êtes front contre front. Tu entends son souffle. Il ne comprend pas ce que tu fais là. Il pousse. Tu ne cèdes pas. Il n'a presque plus rien dans le ventre, et tu le sens faiblir, et tu attends.
+Il ne se défend pas vraiment. C'est ce que tu te rappelleras. Il n'essaie pas de te tuer. Il tend le cou, par-dessus toi, vers la flamme. Jusqu'au bout. Il lui manquait la longueur d'une main.
+Il s'agenouille. Les lanternes mortes tombent de ses bois une par une. Puis il se couche en travers de la place, avec beaucoup de précautions, pour n'écraser personne.
+---
+« C'est fini ? » demande un enfant.
+La brume s'en va par plaques. Les Éteints restent un moment debout, entre les maisons. Ils regardent la bête. L'un d'eux s'assoit contre son flanc, puis un autre, puis tous. Ils se défont là, sans bruit, serrés contre lui.
+En haut du mât, la lanterne se fend. Elle n'avait plus de raison d'être fermée. La lumière sort, elle tourne au-dessus des toits, elle cherche. Elle ne trouve pas. Alors elle monte toute seule. Ça fait un jour gris, sans matin, qui a l'air de s'être levé du mauvais pied. Il n'y aura pas d'autre couleur.
+Les gens sortent. Ils plissent les yeux. Ils te portent en triomphe. Tu regardes, par-dessus leurs têtes, un trou rond, dans une poitrine noire, et le ciel gris que l'on voit au travers.
+[[Tu as vaincu un Tyran Corrompu : le Cerf Éteint.]]
+[[Le Deuxième Cauchemar est accompli.]]
+* audacieux | Prendre une pointe de ses bois. Tu l'as gagnée. -> a5_ascension ; aff courage+1 ambition+1 ; souvenir Andouiller Noir :: Une pointe de bois de cerf, noire, froide, qui attire doucement tout ce qui a perdu sa lumière.
+* compatissant | Lui fermer l'œil. Il est grand comme une porte. -> a5_ascension ; aff compassion+2 ; flag lan_oeil_ferme ; souvenir Andouiller Noir :: Une pointe de bois de cerf, noire, froide, qui attire doucement tout ce qui a perdu sa lumière.
+
+=== s5_09_route
+@lieu lan_bois
+@effets flag lan_fin_route
+@journal La route rose | Tu as sorti un village de la nuit, en marchant devant.
+?flag:cerf_course :: Tu arraches la lanterne du crochet, et tu cours. {capa} t'ouvre le chemin. Le Cerf pivote, il renverse un toit, il te suit. « Derrière moi ! » cries-tu à ceux de la place. « Derrière la lumière ! » C'est absurde : il y a un monstre entre eux et toi. Ils courent quand même, dans ses traces, sous son ventre.
+?flag:cerf_colonne :: « On y va », dis-tu. Tu as la lanterne à la main. Ils te suivent, cinquante personnes en file, une corde de l'un à l'autre, les matelas sur le dos. Les entailles brillent sur les troncs. Derrière, le Cerf s'est mis en marche. Il pourrait vous rattraper en trois pas. Il suit la lumière, à la même allure que vous, la tête basse.
+Mille quatre cents pas. Il y a des gens qui tombent, on les relève. Il y a des Éteints des deux côtés, ils marchent aussi, en lisière. Au pont, toute la colonne s'arrête, comme un seul homme, et tous les pieds se tournent.
+« Non », dis-tu. « Par là. »
+Garin a passé le premier. Il a dit qu'il ne savait pas pourquoi, que c'était un drôle de souvenir, comme une couleur.
+---
+Et la forêt s'éclaircit. Il y a de l'herbe. Il y a une barre rose au bout de la route, elle devient orange, elle devient large.
+Vous sortez.
+Il fait jour. Il a toujours fait jour, ici. Il y a un champ de blé, un chemin creux, une charrette arrêtée. Un paysan, la fourche à la main, regarde sortir du bois cinquante personnes livides, avec une chèvre, qui se couvrent les yeux en hurlant de douleur et de joie.
+« Vous venez d'où ? » demande-t-il.
+« C'était à côté », dit Hurel. Il est assis dans le fossé. « C'était à côté. Trois cents ans. C'était à une heure de marche. »
+Dans ta main, la lanterne ne se voit presque plus. Une petite flamme, en plein soleil, ça n'a l'air de rien. Tu te retournes. À la lisière, sous le dernier arbre, le Cerf s'est arrêté. Il n'ose pas. Il regarde ta main.
+Tu la poses dans l'herbe, à mi-chemin. Tu recules. L'épreuve disait : jusqu'à l'aube. Après, elle ne disait rien.
+[[Le Deuxième Cauchemar est accompli.]]
+* compatissant | Compter ceux qui sont sortis. -> a5_ascension ; aff loyaute+2 compassion+1 ; flag lan_compte_sortis ; souvenir Lanterne Vide :: Une lanterne de cuivre sans flamme. Elle montre toujours la sortie, même quand on ne veut pas la connaître.
+* prudent | T'allonger dans le blé, et sentir un seul côté de ton visage chauffer. -> a5_ascension ; aff survie+2 ; souvenir Lanterne Vide :: Une lanterne de cuivre sans flamme. Elle montre toujours la sortie, même quand on ne veut pas la connaître.
+
+=== s5_09_noms
+@lieu lan_mat
+@effets flag lan_fin_noms ; flag secret_cauchemar2
+@journal L'appel | Tu as fait l'appel, et ils ont répondu.
+Tu montes tout en haut du mât. Tu te tiens à la traverse. Le Cerf baisse la tête. Tu prends ta respiration.
+« Lucien ! » cries-tu. « Trois ans ! Il mettait des copeaux dans la barbe de son père ! »
+Le Cerf s'arrête, un sabot en l'air.
+« Marthe Ouvrard ! Quatre mèches ! Elle sentait la lavande ! Pierre le Sourd, qui trichait aux dés ! La fiancée de la forge ! Aubry ! Aubry, le fils de l'Allumeuse, avec un grand nez ! »
+Dans la brume, une lumière s'allume. Elle est minuscule. Elle est à hauteur de ceinture, au bout d'un crochet vide. « Présent », dit quelqu'un, tout étonné.
+---
+En bas, on a compris. Une femme se lève, elle crie le sien. Un homme. Ils crient tous, les uns par-dessus les autres. Des prénoms, des surnoms. « Celui qui avait une verrue ! » « La grosse Annick ! » « Papa ! » Et dans le bois, partout, jusqu'à l'horizon, les gens répondent. Des centaines de petites flammes, des milliers, entre les troncs, sur les branches. Ce ne sont pas des lanternes. Ils n'en ont plus besoin. Ils brûlent tout seuls, puisqu'on sait qui ils sont.
+Il fait clair comme en plein jour.
+[[Tu as découvert un secret.]]
+Le Cerf tourne sur lui-même, au milieu de toutes ces lumières. Il en a une à chaque pointe des bois. Il est ébloui. Il a les yeux qui coulent. Un garçon s'approche, il lui flatte le flanc. « Merci pour l'hiver », lui dit-il. « Ça va aller, maintenant. »
+Alors, la lanterne du mât s'ouvre toute seule. La flamme sort, sans se presser. Elle descend jusqu'à la bête, elle entre dans le trou, et c'est à peine si on le remarque.
+?flag:lan_colas & !flag:lan_colas_brule :: Perrine a crié la première, avant tout le monde. « Colas ! Une cicatrice au menton ! Il me doit deux sous ! » Il est debout devant elle. Il fouille ses poches.
+Derrière les arbres, le ciel rosit. Personne n'y fait attention. On est trop occupé à se reconnaître.
+[[L'aube est venue. Le Deuxième Cauchemar est accompli.]] Et puis, plus bas, comme pour elle-même : [[Je les sais tous, moi aussi.]]
+* compatissant | Crier aussi le nom de tes morts à toi. -> a5_ascension ; aff compassion+2 loyaute+1 ; flag lan_mes_morts ; souvenir Crochet d'Allumeur :: Un simple crochet de fer. Quand tu prononces le nom d'un mort, il y pend une petite lumière.
+* rusé | Écouter la voix du Sort, après la dernière phrase. -> a5_ascension ; aff curiosite+3 ; flag vision_audela ; souvenir Crochet d'Allumeur :: Un simple crochet de fer. Quand tu prononces le nom d'un mort, il y pend une petite lumière.
+
+=== s5_09_brasier
+@lieu lan_mat
+@effets flag lan_fin_brasier ; div Tu as donné cinquante personnes à une lanterne pour fabriquer une fausse aube.
+@journal La fausse aube | Tu as fait le jour avec les vivants.
+Tu as la burette, l'échelle, les gestes. Tu dévisses le fond, tu l'élargis. Un souvenir, ça fait une lueur. Quelqu'un en entier, ça fait une mèche. Tu sais ce que font cinquante personnes.
+« Venez », leur dis-tu. « Mettez tous la main sur le mât. Je vais vous mettre à l'abri. »
+Ils viennent. C'est la chose que tu n'arriveras pas à raconter. Ils se bousculent pour venir. Ils ont confiance, tu leur dis bonsoir tous les soirs.
+Le cuivre s'ouvre comme une bouche.
+Ça ne fait pas mal. Tu crois. Garin a dit : « Il fait chaud d'un seul côté. » Perrine t'a regardé{|e}. Elle avait compris, elle, une seconde avant. Elle n'a pas crié. Elle a poussé la chèvre dehors, du pied.
+---
+Et le jour se lève.
+Il se lève au milieu du village, en haut d'un mât. Il est blanc, il est atroce. Il n'y a plus une ombre. La brume brûle, les arbres prennent feu, le Cerf hurle et recule, aveuglé, il tombe, il rampe. Il fait clair jusqu'au bout du monde. Tu es à genoux, les bras sur la figure, tu vois les os de tes mains au travers.
+[[L'épreuve...]] La voix s'interrompt. Elle recommence. [[La lanterne est allumée. Il fait jour.]]
+C'est vrai. On ne peut rien y redire. La lettre y est.
+Quand tu rouvres les yeux, il n'y a plus de village. Il y a une place vide. Des casseroles, des matelas, un carnet ouvert. Une chèvre broute entre les pavés, avec un manteau d'homme sur le dos. Elle lève la tête, elle te regarde.
+Au-dessus, ça commence déjà à baisser.
+[[Le Deuxième Cauchemar est accompli.]]
+[[Le Sort a pris note de la manière.]]
+* cruel | Ne pas ramasser le carnet. -> a5_ascension ; aff cruaute+2 survie+1 ; souvenir Cinquante Voix :: Un éclat de cuivre brûlant. Il éclaire très bien. On y entend dire bonsoir.
+* prudent | Ramasser le carnet, et écrire les cinquante noms. -> a5_ascension ; aff loyaute+2 ; flag lan_carnet ; souvenir Cinquante Voix :: Un éclat de cuivre brûlant. Il éclaire très bien. On y entend dire bonsoir.

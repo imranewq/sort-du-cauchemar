@@ -24,6 +24,7 @@ export const AMB = {
   ossuaire:   { h: '#020304', b: '#0b1012', part: 'brume', n: 34, drone: { f: 34, cut: 190, bruit: 0.025 } },
   falaise:    { h: '#06080c', b: '#232a33', part: 'brume', n: 44, montagnes: true, drone: { f: 62, cut: 520, bruit: 0.05 } },
   mine:       { h: '#030302', b: '#15130f', part: 'poussiere', n: 95, drone: { f: 37, cut: 170, bruit: 0.045 } },
+  bois:       { h: '#030504', b: '#141a14', part: 'brume', n: 46, drone: { f: 36, cut: 210, bruit: 0.03 } },
   lac_sel:    { h: '#020405', b: '#0c1418', part: 'brume', n: 24, vagues: true, drone: { f: 31, cut: 150, bruit: 0.05 } }
 };
 

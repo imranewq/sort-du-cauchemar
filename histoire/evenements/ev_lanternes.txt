@@ -1,0 +1,169 @@
+# Réserve « lanternes » : le Bois des Lanternes Mortes (Deuxième Cauchemar C)
+# Tirée deux fois : après la lanterne du lavoir (2 événements) et après la
+# liste (3 événements). Ne rien dater, ne pas compter les lanternes, ne pas
+# faire parler Bastienne (elle peut être morte), ni Perrine de son frère
+# (elle peut l'avoir oublié). La vérité sur la lanterne du mât n'est pas
+# encore connue ici.
+
+=== ev_lan_manteau
+@pool lanternes
+@lieu lan_village
+@journal Le manteau au clou | Une femme met le couvert pour quelqu'un, et ne sait plus qui.
+Elle s'appelle Mahaut. Elle t'a fait entrer pour réparer un volet, et elle a mis trois bols sur la table. Un pour elle, un pour toi. Elle regarde le troisième.
+« Je fais toujours ça », dit-elle. « C'est bête. Je vis seule. »
+Au clou, près de la cheminée, il y a un manteau d'homme. Les coudes sont rapiécés avec beaucoup de soin. Il y a une pipe dans la poche. Dans le lit, le matelas est creusé à deux endroits.
+« Il était là quand j'ai pris la maison », explique-t-elle. Elle passe la main sur la manche, sans y penser, de haut en bas, comme on brosse quelqu'un qui va sortir.
+Puis elle s'arrête. Elle a trouvé un cheveu, sur le col. Il est gris. Elle le tient dans la lumière. Son menton se met à trembler, et elle ne comprend visiblement pas ce qui arrive à son menton.
+* compatissant | Lui dire qu'il devait beaucoup l'aimer. -> @retour ; aff compassion+2 ; flag lan_mahaut
++ « Qui ça ? » dit Mahaut. Elle a remis le cheveu exactement où elle l'avait pris. « Vous croyez ? » a-t-elle demandé un peu plus tard. Quand tu es repassé{|e}, elle avait mis de la soupe dans le troisième bol, et elle mangeait en face, en lui racontant sa journée.
+* prudent | Réparer le volet, et ne rien dire. -> @retour ; aff loyaute+1 survie+1
++ Tu as mis du temps, exprès. Elle s'est essuyé la figure, elle a ri d'elle-même. « C'est la fumée », a-t-elle décidé. Avant de partir, tu as vu les coudes du manteau de plus près. Elle avait cousu, à l'intérieur, là où ça ne se voit pas, un petit cœur au fil rouge.
+* cruel | Lui proposer de brûler le manteau. Ça ferait de la place. -> @retour ; aff cruaute+2 ; compte cruaute+1
++ « C'est vrai », a-t-elle dit. Elle l'a décroché. Elle l'a tenu au-dessus du feu. Elle est restée comme ça, les bras tendus, jusqu'à ce que ses manches à elle commencent à roussir. Tu as dû la tirer en arrière. Le manteau est retourné au clou. Elle ne t'a plus demandé de réparer quoi que ce soit.
+
+=== ev_lan_noix
+@pool lanternes
+@lieu lan_village
+@journal L'école de la nuit | Les enfants de Dernier-Feu apprennent à dessiner ce qu'ils n'ont jamais vu.
+Il y a neuf enfants à Dernier-Feu. Ils font l'école sous une table, parce que c'est là qu'ils se sentent bien. L'institutrice est un vieux berger. Il ne sait pas lire. Il leur apprend ce que son grand-père lui avait appris.
+« Le soleil », dit-il. « C'est comme une lanterne, mais personne ne monte. »
+Les enfants dessinent. Un soleil avec une échelle. Un soleil avec un crochet. Une petite a dessiné un rond, et elle a écrit dessous : « Il a mal ? »
+« Et ça brûle qui ? » demande un garçon.
+Le vieux berger ouvre la bouche. Il n'avait jamais pensé à la question. Neuf paires d'yeux se tournent vers toi. On leur a dit que tu venais de loin.
+* compatissant | « Personne. Il brûle tout seul, pour tout le monde. » -> @retour ; aff compassion+2 ; flag lan_soleil
++ Ils ont ri. Ils ont cru à une blague. Personne ne brûle pour tout le monde. La petite, elle, n'a pas ri. Elle a repris son dessin. Elle a effacé l'échelle avec son doigt mouillé. « Alors il doit être fatigué », a-t-elle dit.
+* rusé | Leur montrer, avec une bougie et une pomme. -> @retour ; aff curiosite+2 ; flag lan_pomme
++ La pomme tourne. Là, c'est la nuit. Là, c'est le jour. Ils se sont battus pour tenir la pomme. « Et nous ? » a demandé le garçon. Tu as cherché Dernier-Feu sur la pomme. Il y avait une tache brune, un creux, là où elle avait pris un coup. Tu as mis ton pouce dessus.
+* cruel | « Ça n'existe pas. » -> @retour ; aff cruaute+1 survie+1 ; compte mensonge+1
++ Ils ont hoché la tête. Ils s'en doutaient. Ils ont rangé les dessins, et ils ont joué à la brume, un jeu où l'on perd toujours. Le vieux berger t'a raccompagné{|e}. « Vous avez raison », a-t-il dit. « Il ne faut pas leur donner envie. » Il avait l'air d'avoir cent ans.
+
+=== ev_lan_troque
+@pool lanternes
+@lieu lan_village
+@journal Le marché aux morts | On vend de tout, à Dernier-Feu.
+Derrière l'étable, à voix basse, il y a un marché. Un homme gras, avec des bagues, est assis sur un tonneau. Devant lui, une file.
+« J'achète », dit-il. « Vieux, jeunes, je prends tout. Les chiens, à moitié prix. »
+On monte à l'échelle pour lui. On brûle son mort à soi dans la lanterne de sa maison à lui, et il paie : un jambon, une paire de sabots. Sa maison est la mieux éclairée du village. Il a encore tous ses morts. Il s'en vante. Il connaît le prénom de son arrière-grand-père.
+Dans la file, il y a un garçon qui n'a plus que la peau sur les os. Il tient son bonnet à deux mains. « J'ai mon petit frère », dit-il. « Il avait six mois. Ça vaut combien ? »
+L'homme aux bagues fait la moue. « Six mois », dit-il. « On ne se rappelle pas grand-chose, à six mois. Un demi-pain. »
+* compatissant | Donner ton propre repas au garçon, et le sortir de la file. -> @retour ; aff compassion+3 ; flag lan_demi_pain ; bloque dtag:faim :: {defaut} : tes doigts serrent le pain, et ne le rendent pas.
++ Il a mangé devant toi, sans te quitter des yeux. Puis il a parlé. Six mois, ce n'est pas rien. Il attrapait les nez. Il avait une odeur de brioche. Il y en avait pour une heure. Quand il a eu fini, il s'est touché le front, inquiet. Tout était encore là.
+* audacieux | Renverser le tonneau. -> @retour ; aff courage+2 ; compte affront+1 ; flag lan_tonneau
++ Il a roulé dans la boue avec ses bagues. Personne ne l'a aidé. Personne ne t'a applaudi{|e} non plus. Il y avait un jambon par terre, et la file l'a regardé, et t'a regardé{|e}. Le lendemain, le marché avait repris, un peu plus loin. Le garçon n'y était pas. Tu n'as jamais su si c'était bon signe.
+* cruel | Lui demander s'il recrute. -> @retour ; aff ambition+2 cruaute+2 ; compte cruaute+1 ; flag lan_courtier
++ Tu as tenu l'échelle pour lui. C'était bien payé. À chaque client, tu entendais tout, et tu gardais tout. Une grand-mère. Une fiancée. Au bout du compte, tu étais plus riche que lui : tu avais les histoires. Elles ne te serviraient à rien. Elles n'étaient pas à toi, et elles le savaient.
+
+=== ev_lan_lueur
+@pool lanternes
+@lieu lan_bois
+@combat
+@journal Les Feux Follets | Il y avait trop de lumière, dans ce bois.
+Tu ramasses du petit bois, à la limite du cercle. Tu relèves la tête, et il y a des lanternes partout.
+Elles sont allumées. Elles pendent aux branches, jaunes, chaudes. Sous chacune, il y a quelqu'un que tu connais. Ils ne font rien d'extraordinaire. Ils épluchent une pomme, ils lacent une botte. Ils lèvent les yeux, l'un après l'autre, et leurs visages s'éclairent en te voyant.
+[[Les Feux Follets. Bêtes Corrompues.]]
+Tu sais ce que c'est. Des bêtes maigres, longues comme des belettes, avec une ampoule au bout d'un fil devant la gueule. Tu vois même les dents, si tu plisses les yeux. Mais il faut avoir envie de plisser les yeux.
+« Tu as une minute ? » demande l'un d'eux, avec une voix que tu n'avais pas entendue depuis des années.
+?flag:lan_oubli :: Il y en a un qui te regarde d'un air de reproche. Tu ne sais pas qui c'est. C'est même pour ça qu'il est là.
+* audacieux | Marcher sur le plus aimable, et lui écraser l'ampoule. -> @retour ; aff courage+2 ; compte meurtre+1 ; test aff:courage>=44 / aff:survie>=53 sinon ev_lan_lueur_blesse
++ Il a crié avec la voix qu'il avait prise. Il a dit ton nom. Tu as continué jusqu'à ce que ça ne ressemble plus à personne. Les autres se sont éteints d'un coup. Tu es rentré{|e} avec ton petit bois. Tu avais les mains luisantes, elles ont brillé jusqu'au soir.
+* rusé | Lui poser une question dont lui seul aurait la réponse. -> @retour ; aff ruse+2 ; test aff:ruse>=29 / aff:curiosite>=33 sinon ev_lan_lueur_blesse
++ « Qu'est-ce que tu m'avais dit, le dernier soir ? » Il a ouvert la bouche. Il a cherché. Tu as vu les dents, derrière, bien rangées, et la gêne monter dans ses yeux. « Je t'ai dit au revoir », a-t-il essayé. « Non », as-tu dit. « C'est bien ça, le problème. » Il a baissé sa lampe.
+* prudent | Souffler sur toutes ces lumières avec {capa}. -> @retour ; aff survie+2 ; si famille:ombre / famille:element / famille:force / famille:garde / famille:mouvement / famille:mort ; flag lan_souffle
++ Elles se sont couchées, comme des bougies sur un gâteau. Il est resté le bois, le noir, une vingtaine de bêtes maigres qui clignaient des yeux, très vexées. Tu as pris ton fagot. En repassant la limite, tu t'es aperçu{|e} que tu avais retenu ton souffle, pour en garder une.
+* compatissant | Regarder dessous, avec {capa}. Voir de quoi elles ont faim. -> @retour ; aff compassion+2 curiosite+1 ; si famille:esprit / famille:perception / famille:parole / famille:soin ; compte epargne+1 ; flag lan_follets
++ Elles n'ont pas faim de viande. Elles aiment qu'on soit content de les voir. On ne l'est jamais longtemps. Tu en as caressé une, entre les oreilles, sans qu'elle ait besoin de prendre la tête de personne. Elle a eu si peur, puis si chaud. Elle t'a raccompagné{|e} jusqu'à la lisière en gardant sa lampe éteinte.
+
+=== ev_lan_lueur_blesse
+@lieu lan_bois
+@effets blessure epaule_follet Épaule mordue :: Quelque chose t'a mordu{|e} avec un visage que tu aimais. La plaie luit un peu, la nuit.
+@journal La morsure | Tu as hésité, à cause du visage.
+C'est le visage. Tu avais levé la main, et il a souri, avec ce pli, au coin de la bouche. Tu avais oublié ce pli.
+Les dents sont entrées dans l'épaule jusqu'à l'os. Il avait encore le sourire, au-dessus. Il te regardait avec une tendresse infinie pendant que quelque chose, en dessous, secouait la tête pour arracher le morceau.
+Tu as frappé à l'aveugle. Ça a couiné. Les lumières se sont enfuies entre les troncs, en rebondissant, comme des enfants qui ont cassé un carreau.
+* prudent | Presser un chiffon, et rentrer sans te retourner. -> @retour ; aff survie+2
++ Tu ne t'es pas retourné{|e}. Tu as seulement marché plus lentement que nécessaire. Derrière, la voix disait : « Attends, tu oublies ton bois. » C'était vrai. Tu y es retourné{|e} avec quelqu'un.
+* compatissant | Garder le pli du sourire. C'est toujours ça. -> @retour ; aff compassion+2 ; flag lan_pli
++ Ça t'a coûté un morceau d'épaule. Tu te l'es répété toute la nuit, en regardant luire le pansement : au coin gauche. C'était au coin gauche. Tu avais dû payer des choses plus cher que ça, et qui valaient moins.
+
+=== ev_lan_hache
+@pool lanternes
+@lieu lan_bois
+@combat
+@journal L'arbre qui saigne | Il a fallu couper un arbre trop près du village.
+On manque de bois. Il en faut pour les toits, les lits, les cercueils vides. Le bûcheron t'a demandé de lui tenir la corde. L'arbre est au bord du cercle, vieux, énorme, avec son crochet et sa lanterne noire.
+Au troisième coup de hache, il saigne. Pas de la sève. Au quatrième, il y a une main sous l'écorce.
+« Ça arrive », dit Garin, tout pâle. « Il y en a qui s'appuient. »
+Des Éteints. Ils s'étaient adossés là pour se reposer, il y a longtemps, et le bois a poussé autour. L'arbre se tord. Les racines sortent de terre comme des câbles. Il a cent bras dedans, et ils se réveillent tous ensemble.
+[[Le Vieux Dormoir. Démon Déchu.]]
+La corde se tend, et elle est enroulée autour de ton poignet.
+* audacieux | Prendre la hache, et finir le travail. -> @retour ; aff courage+2 ; compte meurtre+1 ; compte affront+1 ; test aff:courage>=45 / aff:survie>=54 sinon ev_lan_hache_blesse
++ Vingt coups. Tu as cessé de regarder ce qu'il y avait dans la fente. Il est tombé du bon côté, avec un soupir de foule. On en a fait des lits. Les gens s'y sont trouvés très bien. Ils ont dit qu'on y dormait comme à côté de quelqu'un.
+* prudent | Le tenir debout avec {capa}, le temps que tout le monde s'écarte. -> @retour ; aff survie+1 loyaute+2 ; si famille:force / famille:garde / famille:element / famille:mouvement / famille:ombre ; flag lan_arbre_tenu
++ Tu as eu un arbre sur les épaules pendant le temps qu'il faut à une grand-mère pour traverser une cour. Les bras te tapotaient le crâne, étonnés. Puis il s'est calmé, il s'est rassis dans la terre. On est allé chercher du bois ailleurs. Le bûcheron lui a remis son écorce, en s'excusant.
+* compatissant | Ouvrir l'écorce avec {capa}, et les aider à sortir. -> @retour ; aff compassion+3 ; si famille:soin / famille:esprit / famille:parole / famille:perception / famille:mort ; compte epargne+1 ; flag lan_arbre_ouvert
++ Ils sont sortis un par un, engourdis, en se tenant les reins. Il y en avait trente et un. Ils ne savaient pas où aller. L'un d'eux a pris la corde des mains du bûcheron, il l'a regardée, il s'est mis à l'enrouler correctement, en huit, comme un marin. Puis il l'a rendue, et ils sont partis dans le blanc.
+* cruel | Couper la corde. Le bûcheron tient l'autre bout. -> @retour ; aff survie+2 cruaute+2 ; compte recul+1 ; compte cruaute+1 ; flag lan_corde_coupee ; bloque dtag:loyaute / dtag:humains :: {defaut} : il t'a crié de couper, et c'est justement pour ça que tu ne peux pas.
++ Il a été traîné sur dix mètres avant de lâcher. Il s'en est sorti avec deux côtes cassées. « Tu as bien fait », a-t-il dit en crachant de la terre. « Moi, j'aurais hésité. » Il le pensait vraiment. Tu aurais préféré autre chose.
+
+=== ev_lan_hache_blesse
+@lieu lan_bois
+@effets blessure poignet_corde Poignet tordu :: Un arbre plein de gens a tiré sur ta corde. Ton poignet tourne maintenant un peu trop loin.
+@journal La corde | L'arbre a tiré plus fort que toi.
+Il tire. Il ne s'en rend pas compte. Il s'étire, il bâille, cent bras à la fois, et tu es au bout d'une corde, comme un jouet.
+Ton poignet fait un tour complet.
+Tu as tapé le tronc du front, puis du dos. À chaque passage, une main sort de l'écorce et essaie de te rattraper, gentiment, elles te manquent toutes. C'est le bûcheron qui a coupé. Il a jeté sa hache à la volée, une vieille hache, la seule bonne du village. Elle a tranché le chanvre, et elle est partie dans la brume.
+Il a regardé l'endroit où elle avait disparu.
+« Bon », a-t-il dit. « Tu me tiendras compagnie. »
+* compatissant | Aller chercher la hache. -> @retour ; aff courage+1 loyaute+2 ; flag lan_hache_rendue
++ Tu es entré{|e} dans le blanc jusqu'à la taille, le bras valide tendu. Quelqu'un te l'a mise dans la main, par le manche, poliment. Le bûcheron n'a rien dit. Il a vérifié le fil avec son pouce. Il t'a taillé une attelle. Il y avait gravé quelque chose, un oiseau, il ne savait pas pourquoi.
+* prudent | Te faire remettre le poignet, en mordant dans un sabot. -> @retour ; aff survie+2
++ Il a fallu s'y reprendre à trois fois. Il y a tes dents dans le sabot. Son propriétaire le montre aux visiteurs. Il n'y a pas de visiteurs, alors il te le montre à toi.
+
+=== ev_lan_mariage
+@pool lanternes
+@lieu lan_village
+@journal La noce | On s'est marié quand même.
+On se marie, à Dernier-Feu. Ce n'est pas défendu. La fille a dix-neuf ans, le garçon aussi. Ils se sont rencontrés trois fois. Il a brûlé leur première rencontre pour sauver une étable. Elle a brûlé la deuxième.
+« On a encore la troisième », dit-elle. « C'était devant le puits. Il m'a demandé si l'eau était froide. »
+« Elle était froide », confirme-t-il.
+On a mis des rubans à la chèvre. On a dressé une table au milieu de la place. Quelqu'un a sorti un violon à qui il manque deux cordes. Tout le monde danse, très serré, parce que le cercle est petit, et l'on se marche sur les pieds en riant.
+La mariée vient te chercher. Elle a une demande. « Quand on n'aura plus la troisième », dit-elle, « est-ce que tu pourras nous présenter ? »
+* compatissant | Promettre. -> @retour ; aff compassion+1 loyaute+2 ; flag lan_noce_promis
++ Tu as tout noté. L'eau froide, le ruban, la façon dont il se grattait l'oreille. Tu as fait répéter la phrase au garçon, avec l'intonation. « Elle est froide ? » « Non. Plus bête. » « Elle est froide ? » « Voilà. » Elle a ri si fort qu'elle a dû s'asseoir. Ça aussi, tu l'as noté.
+* audacieux | L'inviter à danser. -> @retour ; aff courage+1 survie+1 ; flag lan_noce_danse
++ Tu danses très mal. On t'a prêté des sabots. À la troisième chanson, tu avais perdu un sabot, retrouvé un autre, et tu tournais avec la femme du forgeron, le berger, la chèvre. La brume était à dix pas. On voyait des pieds, au ras du sol, de l'autre côté, qui battaient la mesure.
+* cruel | Demander combien de mèches vaudrait un mariage. -> @retour ; aff cruaute+2 ruse+1 ; compte cruaute+1 ; flag lan_noce_prix
++ Le violon s'est arrêté. Personne n'y avait pensé. Maintenant, tout le monde y pensait. Le bailli a sorti son carnet, il l'a rentré. La mariée a pris la main du garçon. « Quatre », a dit quelqu'un, très bas. « Cinq, avec la danse. » On n'a pas remis la musique.
+
+=== ev_lan_reflet
+@pool lanternes
+@lieu lan_cave
+@journal Le verrier | Quelqu'un fabrique encore des lanternes.
+Il y a de la lumière dans une cave. Un vieux verrier souffle, penché sur un four pas plus gros qu'un chou. Il fait une lanterne. Elle est ravissante. Il l'accroche au plafond, à côté des autres. Il y en a soixante. Toutes neuves, toutes vides.
+« On ne m'en demande plus », dit-il. « Il n'y a plus personne à mettre dedans. »
+Il essuie ses mains. Il a des yeux très bleus, avec un cercle rouge autour.
+« J'en ai fait trois cents, dans ma vie », reprend-il. « Je les reconnais, dehors, sur les arbres. Je connais les défauts. Celle du lavoir avait une bulle, à gauche. » Il se tait. « Il y en a une seule que je n'ai pas faite. Celle du mât. Je ne sais pas qui. Je n'ai jamais compris le verre. Il n'y a pas de sable, dedans. On dirait de l'eau. »
+Il te tend sa canne à souffler. « Vous voulez essayer ? »
+* compatissant | En souffler une. Même vide. -> @retour ; aff compassion+1 loyaute+1 ; flag lan_souffleur
++ Elle est ratée. On dirait une poire. Il l'a tournée dans tous les sens avec beaucoup de respect. « Elle a une bulle », a-t-il dit. « À droite. » Il l'a accrochée au milieu des autres, un peu en avant. « Comme ça, si je vous oublie, je saurai qu'il y a eu quelqu'un. »
+* rusé | Lui demander ce qu'il a remarqué d'autre, sur celle du mât. -> @retour ; aff curiosite+3 ; flag lan_verrier_mat
++ « Les papillons », a-t-il répondu tout de suite. Il attendait qu'on lui pose la question depuis quarante ans. « Il n'y en a jamais eu sur les autres. Sur celle-là, si. Ils se posent, ils ouvrent les ailes, comme au printemps. » Il a rougi. « C'est idiot. Je ne sais même pas ce que c'est, le printemps. »
+* cruel | Lui dire qu'il fabrique des cercueils. -> @retour ; aff cruaute+2 ; compte cruaute+1 ; compte affront+1
++ « Oui », a-t-il dit. « Mais transparents. » Il s'est remis à souffler. Tu as eu l'impression que la réponse était prête depuis longtemps, et qu'il aurait aimé que quelqu'un, un jour, dise autre chose.
+
+=== ev_lan_echelle
+@pool lanternes
+@lieu lan_village
+@journal L'échelle | Tu tiens l'échelle pour quelqu'un.
+Un homme veut monter, et il n'ose pas. Il a un pied sur le premier barreau depuis un quart d'heure. Il tient son chapeau contre son ventre. Derrière, il y a sa femme, ses deux filles, et leur lanterne qui bleuit.
+« C'est ma mère », te dit-il. « C'est la dernière. Après, je n'ai plus que des cousins. »
+« Prends les cousins », dit sa femme.
+« Ils ne tiendront pas la nuit, les cousins. On ne s'aimait pas. »
+Il regarde le cuivre, là-haut. Il a cinquante ans, et une bonne grosse figure de travers. « Elle disait toujours : mets ton écharpe », murmure-t-il. « Tous les jours. Ça m'agaçait. Je ne la mets jamais. »
+La brume a mangé le bas du jardin.
+* prudent | Lui tenir l'échelle, sans parler. -> @retour ; aff loyaute+2 ; flag lan_echelle_tenue
++ Il est monté. Il a mis longtemps. Il est redescendu avec un air dégagé, il a tapé dans ses mains, il a dit : « Voilà une bonne chose de faite. » Il est rentré chez lui. Au bout d'une minute, il est ressorti. Il avait mis son écharpe. Il ne savait pas pourquoi, il avait l'air très content.
+* compatissant | Monter à sa place, avec quelqu'un à toi. -> @retour ; aff compassion+3 ; flag lan_echelle_place ; bloque dtag:memoire / dtag:souvenirs :: {defaut} : tu cherches quelqu'un à donner, et tu ne trouves que des silhouettes.
++ Tu en as choisi un petit. Un passant, presque, quelqu'un qui t'avait souri dans une file d'attente. Tu ne sais plus. Tu sais que la flamme était jolie, que l'homme pleurait sur tes bottes, et qu'il t'a dit plusieurs fois, en te tenant les mains : « Mettez une écharpe. »
+* audacieux | Les prendre tous les quatre, et les faire dormir chez toi. -> @retour ; aff courage+1 loyaute+1 compassion+1 ; compte commande+1 ; flag lan_echelle_quatre
++ On a laissé mourir la maison. Vous étiez six dans un lit. La petite donnait des coups de pied. L'homme n'a pas dormi. Il parlait dans le noir, à voix basse, d'une écharpe, d'un marché, d'une vieille femme pas commode. Au matin, si l'on peut dire, tout le monde la connaissait.

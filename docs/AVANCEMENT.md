@@ -6,13 +6,13 @@ Chiffres tirés de `npm run valider`.
 
 | | Actuel | Objectif |
 |---|---|---|
-| Scènes écrites | 904 (Prologue, Actes I à VIII, Épilogue et les 10 Cauchemars écrits, tous en version longue) | environ 1 200 à 1 300, en version longue |
-| Cauchemars | 10 (5 premiers, 2 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
-| Fins (définitives) | 36 (dont 22 d'Épilogue, 5 de Premier Cauchemar, 2 de Deuxième, 1 de Troisième, 1 de Quatrième et 1 de Cinquième) | environ 50 |
+| Scènes écrites | 943 (Prologue, Actes I à VIII, Épilogue et les 11 Cauchemars écrits, tous en version longue) | environ 1 200 à 1 300, en version longue |
+| Cauchemars | 11 (5 premiers, 3 deuxièmes, 1 troisième, 1 quatrième, 1 cinquième) | 15 |
+| Fins (définitives) | 37 (dont 22 d'Épilogue, 5 de Premier Cauchemar, 3 de Deuxième, 1 de Troisième, 1 de Quatrième et 1 de Cinquième) | environ 50 |
 | Jalons | 4 | — |
 | Aspects | 102 (tous obtenables) | environ 100 |
 | Défauts | 31 (tous obtenables) | environ 30 |
-| Événements tirés au hasard | 168 (20 réserves) | au moins 150 |
+| Événements tirés au hasard | 176 (21 réserves) | au moins 150 |
 | Longueur d'une partie terminée | moyenne 96 scènes, max 262 (70 % des parties au hasard finissent par une mort) ; Premier Cauchemar 27 à 33 scènes, Acte II 24, Acte III 31, Acte IV 24, Acte V 33, Acte VI 32, Acte VII 31, Acte VIII 29 avant l'Épilogue (événements compris) | 150 à 250 |
 
 ## Étape 1 : terminée
@@ -219,10 +219,21 @@ Ordre de travail conseillé. Pousser après chaque point.
 - « Celui qui a Brisé le Sort », « Après » et « Les Royaumes Rendus » ne sortent presque jamais au hasard. La recherche ciblée du validateur les trouve.
 - Vérifié : validateur sur 3 graines (0 erreur, 0 avertissement), 6 tests navigateur.
 
-**Prochaine étape** : l'histoire principale est maintenant entièrement en version longue. Il manque 5 Cauchemars pour atteindre les 15 prévus : Le Bois des Lanternes Mortes (2e), Les Îles Suspendues et La Bibliothèque des Morts (3e), Le Cœur du Dieu Mort (4e), Le Dernier Jour des Dieux (5e). Commencer par Le Bois des Lanternes Mortes. Chaque nouveau Cauchemar apporte sa fin définitive et sa réserve ; il faudra encore une dizaine de fins pour approcher de 50.
+### Troisième Deuxième Cauchemar : Le Bois des Lanternes Mortes (22 décembre)
+- [x] **Le Bois des Lanternes Mortes** (`2_lanternes.txt`, préfixe `s5_`, réserve `lanternes` de 8 événements) : 17 scènes par partie (12 et 5), environ 5 700 mots. 2 combats, 2 morts, 5 issues, et la fin définitive « La Dernière Lanterne ».
+- L'histoire : Dernier-Feu, un village dans une nuit sans fin, brûle les souvenirs de ses morts pour tenir la brume à distance. Celui qui donne un souvenir l'oublie.
+- La vérité (`s5_07`) : la lanterne du mât n'a jamais eu besoin de rien. Le premier Allumeur, en deuil de sa fille, y a enfermé l'aube, prise au Cerf. Le village a brûlé ses morts pour rien, et le Cerf Éteint cherche seulement sa lumière.
+- Le choix sans bonne issue (`s5_06`) : faire oublier un mort, une vivante, soi-même, ou refuser.
+- Entrée : une troisième image dans `a5_debut`. « Laisser le Sort choisir » est maintenant un tirage entre les trois Cauchemars, selon les affinités dominantes.
+- Retour : flags `lan_fin_*` (aube, force, route, noms, brasier) racontés dans `a5_ascension`, et `cauchemar2_lanternes` dans `a5_route`.
+- Nouvelle ambiance `bois`, 4 lieux.
+- Vérifié : validateur sur 3 graines (0 erreur, 0 avertissement), 6 tests navigateur.
+
+**Prochaine étape** : l'histoire principale est maintenant entièrement en version longue. Il manque 4 Cauchemars pour atteindre les 15 prévus : Les Îles Suspendues et La Bibliothèque des Morts (3e), Le Cœur du Dieu Mort (4e), Le Dernier Jour des Dieux (5e). Commencer par Les Îles Suspendues. Chaque nouveau Cauchemar apporte sa fin définitive et sa réserve ; il faudra encore une dizaine de fins pour approcher de 50.
 
 - [x] Acte VI et Troisième Cauchemar du Brasier
-- [ ] Les deux autres Troisièmes Cauchemars, et le troisième Deuxième Cauchemar
+- [x] Le troisième Deuxième Cauchemar (Le Bois des Lanternes Mortes)
+- [ ] Les deux autres Troisièmes Cauchemars (Les Îles Suspendues, La Bibliothèque des Morts)
 - [x] Acte VII et Quatrième Cauchemar de la Tour
 - [ ] Le deuxième Quatrième Cauchemar (Le Cœur du Dieu Mort)
 - [x] Acte VIII, Cinquième Cauchemar de la Voix, Épilogue (22 fins)

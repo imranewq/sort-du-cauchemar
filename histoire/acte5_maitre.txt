@@ -1,7 +1,7 @@
 # =====================================================================
 # ACTE V : LE DEUXIÈME CAUCHEMAR (le héros devient Maître) (version longue)
-#  1. La chute (a5_debut) : le palais ou l'armée. Les Cauchemars sont
-#     dans cauchemars/2_cour.txt et cauchemars/2_legion.txt.
+#  1. La chute (a5_debut) : le palais, l'armée ou le bois. Les Cauchemars
+#     sont dans cauchemars/2_cour.txt, 2_legion.txt et 2_lanternes.txt.
 #  2. L'Ascension (a5_ascension) et le réveil (a5_retour)
 #  3. La mission (a5_mission), réserve « maitre », la route (a5_route)
 #  4. La Couture : a5_couture, a5_couture_nuit (combat), issues a5_nuit_*
@@ -15,6 +15,10 @@
 @lieu ville
 @acte acte5
 @journal Le Deuxième Cauchemar | Le Sort t'emporte une deuxième fois.
+@suite c5_01
+@tirage c5_01 | top:ruse / top:ambition / top:loyaute
+@tirage r5_01 | top:courage / top:survie / top:cruaute
+@tirage s5_01 | top:compassion / top:curiosite / top:survie
 Tu tombes.
 La première fois, il y avait eu la fièvre, la peur, une chaise de commissariat ou un lit d'hôpital. Cette fois, il n'y a rien. Tu as fermé les yeux dans le noir, et le noir s'est ouvert, et il est très profond.
 La chute dure. Tu as le temps de réfléchir, ce qui est une cruauté nouvelle. Autour de toi, des morceaux de mondes morts dérivent comme des glaçons : une ville engloutie dont les réverbères brûlent encore, une forêt de pierre, un escalier. Un ciel plié en quatre. Sur chacun, il y a eu des gens, et sur chacun, quelqu'un comme toi est tombé un jour et n'a pas suffi.
@@ -27,12 +31,14 @@ La voix a changé. Ou bien c'est toi qui l'entends mieux. Dessous, très loin, i
 ?flag:fin_traitre :: [[Le Sort se souvient de la Flèche.]]
 ?flag:embarquement_total / flag:ligne_tenue :: [[Le Sort se souvient de la Falaise.]]
 ?flag:fuite_sud :: [[Le Sort se souvient du hublot.]]
-Deux images montent vers toi du fond du gouffre. Elles tournent lentement, comme des pièces lancées en l'air. Tu sens que tu peux peser, un peu, d'un côté ou de l'autre. On ne te laisse pas un choix. On te laisse un penchant.
+Trois images montent vers toi du fond du gouffre. Elles tournent lentement, comme des pièces lancées en l'air. Tu sens que tu peux peser, un peu, d'un côté ou d'un autre. On ne te laisse pas un choix. On te laisse un penchant.
 La première est dorée. Un palais, une salle à manger immense, trois cents convives en habits de fête. Ils sourient. Aucun ne mange. Au bout de la table, un trône, et sur le trône, quelqu'un tourne vers toi un visage blanc et lisse.
-La seconde est rouge. Un désert de verre, sous un soleil qui ne se couche pas. Une armée y marche en silence, et elle marche derrière un bout de chiffon, et tu ne vois pas encore qui le porte.
+La deuxième est rouge. Un désert de verre, sous un soleil qui ne se couche pas. Une armée y marche en silence, et elle marche derrière un bout de chiffon, et tu ne vois pas encore qui le porte.
+La troisième est presque noire. Un bois dans la brume, la nuit. Une seule lanterne, en haut d'un mât. Des gens serrés dessous, qui lèvent la tête, comme si l'on était en retard.
 * rusé | Pencher vers l'or, les sourires, et ce qu'ils cachent. -> c5_01 ; aff ruse+1
 * audacieux | Pencher vers le rouge, l'armée, et la soif. -> r5_01 ; aff courage+1
-* prudent | Fermer les yeux, et laisser le Sort choisir. -> c5_01 ; test top:ruse / top:loyaute / top:curiosite / top:compassion sinon r5_01
+* compatissant | Pencher vers le noir, et la petite lumière. -> s5_01 ; aff compassion+1
+* prudent | Fermer les yeux, et laisser le Sort choisir. -> @tirage ; aff survie+1
 
 # ---------------------------------------------------------------------
 # 2. L'ASCENSION
@@ -51,6 +57,11 @@ La seconde est rouge. Un désert de verre, sous un soleil qui ne se couche pas. 
 ?flag:leg_fin_assaut / flag:leg_fin_coeur / flag:leg_fin_kassa / flag:leg_fin_diversion :: La nuit du désert est fraîche. Les hommes sont assis, la tête levée. Tu vois leurs visages pâlir, un par un, comme des étoiles au matin. Le dernier te fait un signe de la main.
 ?flag:leg_fin_cher :: Quatre cents hommes te saluent encore quand le désert se met à blanchir. Tu gardes le poing sur la poitrine jusqu'au bout. C'est tout ce que tu peux leur donner.
 ?flag:leg_fin_sommet :: L'étendard claque, au sommet de sa tour, pour personne. C'est le dernier bruit du monde rouge.
+?flag:lan_fin_aube :: Le matin s'éloigne vers l'ouest, au pas d'un cerf roux. Tu as du soleil sur la figure. Il devient plus blanc, plus fort, et tu n'as pas envie de fermer les yeux.
+?flag:lan_fin_force :: Le jour gris s'épaissit, comme du lait dans l'eau. La dernière chose que tu vois, c'est un rond de ciel, à travers une poitrine noire.
+?flag:lan_fin_route :: Le blé, le paysan, la chèvre, tout pâlit. Hurel compte encore des pas dans le fossé. Quelqu'un rit, très loin, d'avoir une ombre.
+?flag:lan_fin_noms :: On crie encore des noms, entre les arbres. Les petites lumières se rejoignent, elles montent, elles n'en font plus qu'une. Il te semble que l'une d'elles a crié le tien.
+?flag:lan_fin_brasier :: Le jour que tu avais fait s'éteint. Dans le noir, juste avant la fin, cinquante voix te disent bonsoir.
 Puis tout brûle.
 Ce sont des flammes blanches. Elles ne font pas de fumée. Elles entrent par la plante des pieds et elles montent. Elles défont la peau, soigneusement, puis les muscles, puis les os, comme quelqu'un qui démonte une horloge et range chaque pièce sur un drap. Tu ne peux pas crier : elles en sont déjà à la gorge.
 ---
@@ -132,6 +143,7 @@ Mais la route n'est pas vide. Tu croises des charrettes. Des familles de Dormeur
 « Il y a quoi, là-bas ? »
 Il réfléchit. Il change la porte d'épaule. « Rien, encore. »
 Au soir du deuxième jour, tu vois deux lueurs à l'horizon. À gauche, des feux bien alignés, comme des boutons d'uniforme. À droite, des lanternes de toutes les couleurs, éparpillées sur les collines. Et entre les deux, minuscule, suspendue dans le noir, une petite tache jaune qui sent la soupe.
+?flag:cauchemar2_lanternes :: Tu t'aperçois que tu cherches l'échelle des yeux. Tu te demandes qui brûle, là-bas, pour que ces gens y voient. Il te faut un moment pour te rappeler que c'est seulement de l'huile.
 * prudent | Contourner les deux camps, et compter leurs feux. -> a5_couture ; aff survie+1 curiosite+1 ; flag route_feux
 * compatissant | Porter la porte du vieux jusqu'au prochain village, puis revenir sur tes pas. -> a5_couture ; aff compassion+2 ; flag route_porte
 * audacieux | Marcher droit vers la tache jaune, au milieu, bien en vue. -> a5_couture ; aff courage+2 ; flag route_droit
