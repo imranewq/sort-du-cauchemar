@@ -7,6 +7,7 @@ import { Stock, toast } from './dom.js';
 import { ctx } from './contexte.js';
 import { normaliserEtat } from './moteur/etat.js';
 import { ACTES, RANGS } from './moteur/constantes.js';
+import { remplacer } from './moteur/texte.js';
 
 export const CLE_AUTO = 'sdc_auto';
 export const cleSlot = n => 'sdc_slot_' + n;
@@ -15,7 +16,7 @@ const CLE_FINS = 'sdc_fins';
 export const Sauvegarde = {
   meta() {
     const G = ctx.G, l = ctx.donnees.lieux[G.lieu];
-    return { nom: G.identite.nom || 'Sans nom', rang: (RANGS.find(r => r.id === G.rang) || RANGS[0]).nom, acte: ACTES[G.acte] || '', lieu: l ? l.nom : '—', date: new Date().toLocaleString('fr-FR') };
+    return { nom: G.identite.nom || 'Sans nom', rang: remplacer((RANGS.find(r => r.id === G.rang) || RANGS[0]).nom, G, ctx.donnees), acte: ACTES[G.acte] || '', lieu: l ? l.nom : '—', date: new Date().toLocaleString('fr-FR') };
   },
   paquet() { return { jeu: 'sort-du-cauchemar', version: 3, meta: this.meta(), etat: ctx.G }; },
   lire(k) { const p = Stock.json(k); return p && p.etat ? p : null; },
@@ -29,7 +30,7 @@ export const Sauvegarde = {
   etatDe(p) { return p && p.etat && p.etat.identite ? normaliserEtat(p.etat) : null; },
   exporter() {
     const data = JSON.stringify(this.paquet(), null, 2);
-    const nomF = 'sort-cauchemar-' + (ctx.G.identite.nom || 'partie').replace(/[^\w-]/g, '') + '.json';
+    const nomF = 'sort-cauchemar-' + (ctx.G.identite.nom || 'partie').replace(/[^\p{L}\p{N}_-]/gu, '') + '.json';
     try {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
@@ -45,8 +46,7 @@ export const Sauvegarde = {
         const p = JSON.parse(r.result);
         const etat = this.etatDe(p);
         if (!etat) throw new Error('format');
-        quandPret(etat);
-        toast('Sauvegarde importée.');
+        if (quandPret(etat) !== false) toast('Sauvegarde importée.');
       } catch (e) { toast('Fichier invalide.'); }
     };
     r.readAsText(fichier);

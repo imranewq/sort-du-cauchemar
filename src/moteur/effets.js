@@ -71,7 +71,7 @@ export function appliquerEffet(s, e, texte) {
     }
     case 'flag': if (f.retirer) delete s.flags[f.nom]; else s.flags[f.nom] = true; break;
     case 'compte': s.compteurs[f.nom] = (s.compteurs[f.nom] || 0) + f.delta; break;
-    case 'objet': if (!s.souvenirs.some(x => x.nom === f.nom)) s.souvenirs.push({ type: f.genre, nom: f.nom, description: f.description }); break;
+    case 'objet': { const nom = t(f.nom); if (!s.souvenirs.some(x => x.nom === nom)) s.souvenirs.push({ type: f.genre, nom, description: t(f.description) }); break; }
     case 'div': { const d = t(f.texte); if (!s.divergences.includes(d)) s.divergences.push(d); break; }
     case 'decouvre': if (!s.lieuxDecouverts.includes(f.lieu)) s.lieuxDecouverts.push(f.lieu); break;
     case 'lieu': s.lieu = f.lieu; if (!s.lieuxDecouverts.includes(f.lieu)) s.lieuxDecouverts.push(f.lieu); break;

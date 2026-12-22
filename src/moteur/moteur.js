@@ -82,18 +82,18 @@ export function creerMoteur(histoire, donnees, options = {}) {
   function choisir(s, c, opts = {}) {
     const t = tx(s);
     c.effets.forEach(e => appliquerEffet(s, e, t));
-    // Coûts automatiques du Défaut (voir defauts.js)
-    const alertes = [];
-    for (const r of reglesPour(c, s.defaut && donnees.defauts[s.defaut])) {
-      if (r.type !== 'cout') continue;
-      if (r.blessure) appliquerEffet(s, { type: 'blessure', id: r.blessure[0], nom: r.blessure[1], description: r.blessure[2] }, t);
-      if (r.alerte) alertes.push(remplacer(r.alerte, s, donnees));
-    }
     let cible = c.cible, reussi = true;
     if (c.test) {
       reussi = evalCond(s, c.test, donnees);
       if (reussi) c.effetsOk.forEach(e => appliquerEffet(s, e, t));
       else cible = c.sinon;
+    }
+    // Coûts automatiques du Défaut (voir defauts.js), une fois le résultat connu
+    const alertes = [];
+    for (const r of reglesPour(c, s.defaut && donnees.defauts[s.defaut], reussi)) {
+      if (r.type !== 'cout') continue;
+      if (r.blessure) appliquerEffet(s, { type: 'blessure', id: r.blessure[0], nom: r.blessure[1], description: r.blessure[2] }, t);
+      if (r.alerte) alertes.push(remplacer(r.alerte, s, donnees));
     }
     // Récit immédiat du choix (lignes « + »), évalué après ses effets.
     const recit = reussi && c.recit && !opts.sansTexte ? c.recit.filter(x => evalCond(s, x.cond, donnees)).map(x => remplacer(x.texte, s, donnees)) : [];
@@ -125,5 +125,5 @@ export function creerMoteur(histoire, donnees, options = {}) {
   /* Cible utilisée quand aucun choix n'est visible (ne devrait pas arriver) */
   const suiteParDefaut = sc => sc.suite || (sc.choix[0] && sc.choix[0].cible) || null;
 
-  return { scenes, pools, donnees, entrer, choisir, choixVisibles, choixAffiches, pages, suiteParDefaut, resoudreCible, texte: t => t };
+  return { scenes, pools, donnees, entrer, choisir, choixVisibles, choixAffiches, pages, suiteParDefaut };
 }

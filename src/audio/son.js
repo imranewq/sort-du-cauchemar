@@ -48,6 +48,7 @@ function note(f1, f2, duree, type = 'sine', vol = 0.08, decalage = 0) {
 export const Son = {
   init,
   ambiance,
+  veille(cache) { if (ac) { if (cache) ac.suspend(); else ac.resume(); } },
   volumes(m, e) { volMusique = m; volEffets = e; if (ac) { busMusique.gain.setTargetAtTime(m, ac.currentTime, 0.2); busEffets.gain.setTargetAtTime(e, ac.currentTime, 0.2); } },
   clic() { note(720, 320, 0.1, 'sine', 0.06); },
   page() { note(420, 520, 0.12, 'triangle', 0.04); },

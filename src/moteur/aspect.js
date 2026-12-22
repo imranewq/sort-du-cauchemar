@@ -7,7 +7,7 @@
 
    Score d'un Aspect =
      Σ poids.aff[k] × affinité k      (1 par défaut pour les 2 affinités de la paire ;
-                                        affinités normalisées, la plus haute valant 10)
+                                        affinités normalisées, la plus haute valant 18 : ECHELLE)
    + Σ poids.flags[f]                  (si le flag f est posé)
    + Σ poids.compteurs[c] × min(c, 3)
    + Σ poids.traits[t] × trait t       (voir traitsDe, plafonné à 3)

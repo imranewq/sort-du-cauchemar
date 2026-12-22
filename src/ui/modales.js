@@ -115,7 +115,7 @@ export function initModales() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modale').classList.contains('cache')) Modales.fermer(); });
   $('fichierImport').onchange = e => {
     const f = e.target.files[0];
-    if (f) Sauvegarde.importer(f, etat => { Modales.fermer(); quandCharger(etat); });
+    if (f) Sauvegarde.importer(f, etat => { Modales.fermer(); return quandCharger(etat); });
     e.target.value = '';
   };
 }

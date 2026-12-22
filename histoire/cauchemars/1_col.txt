@@ -51,7 +51,7 @@ Elle a peut-être neuf ans. Elle ne pleure pas. Elle a les yeux fixés sur un po
 « Mira », murmure le vieil homme à côté de toi. « Laisse. On ne peut rien. Il l'a déjà fait. Il le refera. »
 Hask lève le bras. Les autres esclaves regardent leurs pieds. Les soldats, sur les remparts, regardent la tempête. Le monde entier a décidé de ne pas voir.
 * audacieux | T'interposer entre Hask et la gamine. -> col_02b ; aff courage+2 compassion+1 ; rel Mira+20 allié "Une enfant esclave que tu as protégée." ; flag mira_amie ; compte affront+1
-* rusé | Renverser ton seau sur les marches glacées pour le faire tomber, et lui voler son couteau dans la confusion. -> col_02c ; aff ruse+2 ; flag couteau ; flag mira_amie ; rel Mira+10 allié "Une enfant esclave. Elle a vu ce que tu as fait." ; test aff:ruse>=3 / aff:curiosite>=4 sinon col_02b
+* rusé | Renverser ton seau sur les marches glacées pour le faire tomber, et lui voler son couteau dans la confusion. -> col_02c ; aff ruse+2 ; flag col_tente_vol ; flag mira_amie ; rel Mira+10 allié "Une enfant esclave. Elle a vu ce que tu as fait." ; test aff:ruse>=3 / aff:curiosite>=4 sinon col_02b ; flag couteau
 * prudent | Écouter le vieil homme. Baisser les yeux. Survivre. -> col_02c ; aff survie+2 ; flag col_baisse_yeux ; rel Odo+5 "Vieil esclave de la forteresse. Il approuve ta prudence."
 * cruel | Signaler à Hask que la gamine vole aussi de la nourriture. Il t'en sera reconnaissant. -> col_02c ; aff cruaute+2 ambition+1 ; flag col_denonce_mira ; compte trahison+1 ; rel Hask+15 rival "Le sergent des esclaves. Il te trouve utile." ; rel Mira-20 ennemi "Une enfant esclave. Tu l'as dénoncée."
 
@@ -59,7 +59,7 @@ Hask lève le bras. Les autres esclaves regardent leurs pieds. Les soldats, sur 
 @lieu col_forteresse
 @journal Les coups | Tu as pris des coups à la place d'une enfant.
 @effets blessure arcade Arcade ouverte :: La bague de Hask t'a ouvert le sourcil. Le sang gèle dans ton œil, et la paupière gonflée te cache la moitié du monde à gauche.
-?flag:couteau :: Ton seau glisse, mais Hask ne tombe pas. Il se retourne vers toi, très lentement, ta main encore tendue vers son couteau. Il sourit.
+?flag:col_tente_vol :: Ton seau glisse, mais Hask ne tombe pas. Il se retourne vers toi, très lentement, ta main encore tendue vers son couteau. Il sourit.
 Hask ne s'attendait pas à toi. Ça lui prend une seconde. Ensuite, ça lui prend beaucoup plus longtemps, et c'est toi qui paies chaque seconde. Le fouet, d'abord. Puis le poing, avec une bague de fer au doigt. Puis les bottes, quand tu es par terre.
 Quand c'est fini, tu as la joue contre la glace, le goût du fer dans la bouche, et un œil qui ne s'ouvre plus. Hask crache à côté de ta tête. « Demain, tu porteras double. Et la petite aussi. Elle te remerciera. »
 ---

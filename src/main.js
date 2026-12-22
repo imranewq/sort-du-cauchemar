@@ -39,6 +39,7 @@ $('mCharger').onclick = () => { Son.clic(); Modales.sauvegardes(false); };
 $('mMenu').onclick = () => { Son.clic(); Titre.afficher(); };
 
 document.addEventListener('pointerdown', () => Son.init(), { once: true });
+document.addEventListener('visibilitychange', () => Son.veille(document.hidden));   // silence en arrière-plan
 if (Param.v.coteFerme || matchMedia('(max-width: 900px)').matches) $('corps').classList.add('sansCote');
 Param.appliquer();
 Titre.afficher();

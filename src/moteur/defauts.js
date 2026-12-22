@@ -37,15 +37,17 @@ export const REGLES_DEFAUT = [
     alerte: '{defaut} : en prenant la tête du groupe, tu sens tes Capacités faiblir.' }
 ];
 
-/* Compteurs incrémentés par un choix (effets toujours appliqués et de réussite) */
-function compteursDe(c) {
-  if (!c._compteurs) c._compteurs = new Set(c.effets.concat(c.effetsOk).map(compilerEffet).filter(f => f.type === 'compte' && f.delta > 0).map(f => f.nom));
-  return c._compteurs;
+/* Compteurs incrémentés par un choix : toujours, ou seulement si son test réussit */
+const nomsCompteurs = l => l.map(compilerEffet).filter(f => f.type === 'compte' && f.delta > 0).map(f => f.nom);
+function compteursDe(c, reussi) {
+  if (!c._compteurs) c._compteurs = { echec: new Set(nomsCompteurs(c.effets)), reussite: new Set(nomsCompteurs(c.effets.concat(c.effetsOk))) };
+  return reussi ? c._compteurs.reussite : c._compteurs.echec;
 }
 
-/* Règles qui s'appliquent à ce choix pour ce Défaut */
-export function reglesPour(c, defaut) {
+/* Règles qui s'appliquent à ce choix pour ce Défaut. Après un test raté
+   (reussi = false), un compteur écrit après le test ne coûte rien. */
+export function reglesPour(c, defaut, reussi = true) {
   if (!defaut || !defaut.entraves) return [];
-  const cp = compteursDe(c);
+  const cp = compteursDe(c, reussi);
   return REGLES_DEFAUT.filter(r => defaut.entraves.includes(r.entrave) && cp.has(r.compteur));
 }

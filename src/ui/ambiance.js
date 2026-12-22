@@ -39,7 +39,11 @@ const css = c => 'rgb(' + c.map(Math.round).join(',') + ')';
 
 function redimensionner() {
   const d = Math.min(2, window.devicePixelRatio || 1);
+  const largeurAvant = W;
   W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx2d.setTransform(d, 0, 0, d, 0, 0);
+  // Sur téléphone, la barre d'adresse change la hauteur à chaque défilement :
+  // le décor n'est refait que si la largeur change.
+  if (W === largeurAvant) return;
   batiments = []; let x = 0;
   while (x < W) { const w = 30 + Math.random() * 70, h = 60 + Math.random() * H * 0.35; batiments.push({ x, w, h, fen: Array.from({ length: 14 }, () => [Math.random(), Math.random(), Math.random() < 0.3]) }); x += w + 4; }
   monts = Array.from({ length: 9 }, (_, i) => ({ x: (i / 8) * W, h: H * (0.2 + Math.random() * 0.3) }));
@@ -63,7 +67,12 @@ export function changerAmbiance(n) {
   nom = n; def = AMB[n]; Son.ambiance(def.drone);
 }
 
-function dessiner() {
+let derniereImage = 0;
+function dessiner(maintenant) {
+  requestAnimationFrame(dessiner);
+  // 60 images par seconde au plus, pour garder la même vitesse sur les écrans rapides (90, 120 Hz…).
+  if (maintenant - derniereImage < 12.7) return;
+  derniereImage = maintenant;
   t += 1;
   cour.h = mix(cour.h, rgb(def.h), 0.02); cour.b = mix(cour.b, rgb(def.b), 0.02);
   for (const k in fondu) fondu[k] += ((def[k] ? 1 : 0) - fondu[k]) * 0.02;
@@ -117,6 +126,5 @@ function dessiner() {
   ctx2d.globalAlpha = 1;
   const v = ctx2d.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.65)'); ctx2d.fillStyle = v; ctx2d.fillRect(0, 0, W, H);
-  requestAnimationFrame(dessiner);
 }
 requestAnimationFrame(dessiner);

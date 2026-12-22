@@ -5,10 +5,11 @@ import { $, el } from '../dom.js';
 import { ctx } from '../contexte.js';
 import { RANGS, NATURES, ACTES, ORIGINES, GENRES } from '../moteur/constantes.js';
 import { remplacer, capacite } from '../moteur/texte.js';
+import { Param } from '../parametres.js';
 import { Son } from '../audio/son.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-let onglet = 'perso', mondeCarte = null;
+let onglet = 'perso', mondeCarte = null, dernierLieu = null;
 const tx = t => remplacer(t, ctx.G, ctx.donnees);
 const mobile = () => matchMedia('(max-width: 900px)').matches;
 
@@ -17,12 +18,13 @@ export function ouvrirPanneau(quel) {
   if (dejaOuvert && onglet === quel) { fermerPanneau(); return; }
   onglet = quel;
   if (mobile()) $('cote').classList.add('ouvert');
+  else { Param.v.coteFerme = false; Param.sauver(); }
   $('corps').classList.remove('sansCote');
   majPanneau();
 }
 export function fermerPanneau() {
   if (mobile()) $('cote').classList.remove('ouvert');
-  else $('corps').classList.add('sansCote');
+  else { $('corps').classList.add('sansCote'); Param.v.coteFerme = true; Param.sauver(); }
   majPanneau();
 }
 
@@ -47,7 +49,7 @@ function perso(z) {
   const G = ctx.G, id = G.identite;
   carteInfo(bloc(z, 'Identité'), id.nom || '—', [GENRES[id.genre], id.age ? id.age + ' ans' : '', ORIGINES[id.origine]].filter(Boolean).join(' · '));
   const rang = RANGS.find(r => r.id === G.rang) || RANGS[0];
-  carteInfo(bloc(z, 'Rang'), rang.nom, 'Cauchemars réussis : ' + G.cauchemars + ' · Vrai Nom : ' + (G.vraiNom || 'inconnu'));
+  carteInfo(bloc(z, 'Rang'), tx(rang.nom), 'Cauchemars réussis : ' + G.cauchemars + ' · Vrai Nom : ' + (G.vraiNom || 'inconnu'));
   const a = G.aspect && ctx.donnees.aspects[G.aspect.id];
   const b2 = bloc(z, 'Aspect');
   if (a) { const c = carteInfo(b2, a.nom, tx(a.desc)); const r = el('div', 'd', 'Rang : ' + rang.aspect + ' · ' + NATURES[G.aspect.nature]); r.style.cssText = 'color:var(--sort);margin-top:6px'; c.appendChild(r); }
@@ -66,7 +68,7 @@ function perso(z) {
       if (r.id === 'divin' && G.rang !== 'divin') return;
       const [nom, desc] = capacite(a, r.id) || ['???', ''];
       if (i <= iRang) carteInfo(b4, tx(nom) + ' (' + r.aspect + ')', tx(desc));
-      else carteInfo(b4, '🔒 ' + (i === iRang + 1 ? tx(nom) : '???') + ' (' + r.aspect + ')', 'Se débloque au rang ' + r.nom + '.', 'capa-verrou');
+      else carteInfo(b4, '🔒 ' + (i === iRang + 1 ? tx(nom) : '???') + ' (' + r.aspect + ')', 'Se débloque au rang ' + r.aspect + '.', 'capa-verrou');
     });
   } else b4.appendChild(el('div', 'vide', 'Aucune.'));
   const lib = { souvenir: 'Souvenirs', echo: 'Échos', eclat: "Éclats d'âme" };
@@ -91,6 +93,8 @@ const n = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (co
 function carte(z) {
   const G = ctx.G, lieux = ctx.donnees.lieux, li = lieux[G.lieu];
   const dispo = mondesConnus().map(m => m[0]);
+  // La carte suit le personnage : elle revient sur son monde quand il change de lieu.
+  if (G.lieu !== dernierLieu) { dernierLieu = G.lieu; mondeCarte = null; }
   if (!mondeCarte || !dispo.includes(mondeCarte)) mondeCarte = li && dispo.includes(li.monde) ? li.monde : dispo[0];
   const nav = el('div', 'mondes');
   mondesConnus().forEach(([id, nom]) => { const b = el('button', id === mondeCarte ? 'actif' : '', nom); b.onclick = () => { mondeCarte = id; majPanneau(); }; nav.appendChild(b); });

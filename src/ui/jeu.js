@@ -28,7 +28,7 @@ export function ecran(nom) {
 function majBarre() {
   const G = ctx.G, li = ctx.donnees.lieux[G.lieu], parts = [];
   if (G.identite.nom) parts.push('<b>' + G.identite.nom.replace(/[<>&"]/g, '') + '</b>');
-  parts.push(rangInfo(G.rang).nom);
+  parts.push(tx(rangInfo(G.rang).nom));
   if (ACTES[G.acte]) parts.push(ACTES[G.acte]);
   if (li) parts.push(li.nom);
   $('bInfo').innerHTML = parts.join(' · ');
@@ -153,7 +153,7 @@ export function aller(id) {
 }
 function traiter(s, r) {
   const avant = ctx.G;
-  if (r.type === 'introuvable') { toast('Scène introuvable : ' + r.id); return; }
+  if (r.type === 'introuvable') { toast('Scène introuvable : ' + r.id); afficherScene(false); return; }
   ctx.G = s;
   if (r.type === 'mort') { Son.mort(); afficherMort(); return; }   // pas de sauvegarde auto : on peut revenir avant ce choix
   if (r.type === 'fin') { Fins.enregistrer(r.id); Son.fin(); }
@@ -166,16 +166,18 @@ function traiter(s, r) {
 function afficherMort() {
   ecran('mort'); changerAmbiance('mort');
   const sc = ctx.histoire.scenes[ctx.G.scene], z = $('mortTexte'); z.innerHTML = '';
+  (ctx.G.alertes || []).forEach(a => z.appendChild(el('p', 'alerte', '⛓ ' + a)));
+  $('ecranMort').scrollTop = 0;
   ctx.moteur.pages(ctx.G, sc).flat().forEach(t => { const m = t.match(/^\[\[([\s\S]*)\]\]$/); z.appendChild(el('p', m ? 'sort' : null, m ? m[1] : t)); });
 }
 
 /* ---------- Bilans : fin d'acte, jalon, fin ---------- */
 export const Bilan = {
-  titre() { return TITRES[topAffinites(ctx.G)[0]]; },
+  titre() { return tx(TITRES[topAffinites(ctx.G)[0]]); },
   recap(z) {
     const G = ctx.G; z.innerHTML = '';
     const h = t => z.appendChild(el('h4', null, t)), p = t => z.appendChild(el('div', null, t));
-    h('Rang atteint'); p(rangInfo(G.rang).nom + ' · Cauchemars réussis : ' + G.cauchemars + (G.vraiNom ? ' · Vrai Nom : ' + G.vraiNom : ''));
+    h('Rang atteint'); p(tx(rangInfo(G.rang).nom) + ' · Cauchemars réussis : ' + G.cauchemars + (G.vraiNom ? ' · Vrai Nom : ' + G.vraiNom : ''));
     const a = G.aspect && ctx.donnees.aspects[G.aspect.id], d = G.defaut && ctx.donnees.defauts[G.defaut];
     if (a) {
       h('Aspect'); p(a.nom + ' (rang ' + rangInfo(G.rang).aspect + ', ' + NATURES[G.aspect.nature].toLowerCase() + ') — ' + tx(a.desc));
@@ -296,17 +298,24 @@ export const Titre = {
     $('tContinuer').disabled = !Sauvegarde.lire(CLE_AUTO);
     const l = Fins.liste().filter(id => ctx.fins.some(f => f[0] === id));
     $('tCompteur').textContent = 'Fins découvertes : ' + l.length + ' / ' + ctx.fins.length;
-    $('tCompteur').title = 'Version du ' + (typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'développement');
-    { const v = document.getElementById('tVersion') || Object.assign(document.createElement('p'), { id: 'tVersion', className: 'note' }); v.textContent = 'Version du ' + (typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'développement'); $('ecranTitre').appendChild(v); }
+    $('tVersion').textContent = 'Version du ' + (typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'développement');
     $('tFins').textContent = 'Fins découvertes (' + l.length + '/' + ctx.fins.length + ')';
   }
 };
 
 /* Charge un état (sauvegarde ou import) et reprend la partie */
 export function reprendre(etat) {
-  ctx.G = etat;
   const sc = ctx.histoire.scenes[etat.scene];
-  if (!sc) { toast('Cette sauvegarde pointe vers une scène qui n’existe plus.'); Titre.afficher(); return; }
-  if (sc.special === 'mort') { afficherMort(); return; }
-  afficherScene(false);
+  if (!sc) { toast('Cette sauvegarde pointe vers une scène qui n’existe plus.'); return false; }
+  ctx.G = etat;
+  if (sc.special === 'mort') afficherMort(); else afficherScene(false);
+  return true;
 }
+
+/* ---------- Clavier : 1 à 9 pour choisir, Espace pour afficher tout le texte ---------- */
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || $('jeu').classList.contains('cache') || !$('modale').classList.contains('cache')) return;
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (e.key === ' ' && ecritureEnCours) { e.preventDefault(); ecritureEnCours.total(); return; }
+  if (/^[1-9]$/.test(e.key)) { const b = $('choix').querySelectorAll('button.choix')[+e.key - 1]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+});

@@ -97,6 +97,7 @@ function verifEffets(liste, sc) {
     if ((f.type === 'decouvre' || f.type === 'lieu') && !donnees.lieux[f.lieu]) err('lieu inconnu « ' + f.lieu + ' »', ou(sc));
     if (f.type === 'rel' && f.note) verifTexte(f.note, sc);
     if (f.type === 'div') verifTexte(f.texte, sc);
+    if (f.type === 'objet' || f.type === 'blessure') { verifTexte(f.nom, sc); verifTexte(f.description, sc); }
   }
 }
 

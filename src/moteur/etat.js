@@ -23,7 +23,7 @@ export function nouvelEtat() {
     pool: null, poolReste: 0, retour: null, evenements: 0,
     lieuxDecouverts: [], lieu: null, acte: 'prologue',
     scene: null, page: 0, journal: [], historiqueLieux: {},
-    nbScenes: 0, choixPrecedent: null, alertes: []
+    nbScenes: 0, choixPrecedent: null, alertes: [], recit: []
   };
 }
 
@@ -33,9 +33,9 @@ export function normaliserEtat(e) {
   const r = Object.assign(base, e || {});
   r.identite = Object.assign(nouvelEtat().identite, r.identite || {});
   r.affinites = Object.assign(nouvelEtat().affinites, r.affinites || {});
-  for (const k of ['souvenirs', 'blessures', 'divergences', 'lieuxDecouverts', 'journal', 'vus']) if (!Array.isArray(r[k])) r[k] = [];
+  for (const k of ['souvenirs', 'blessures', 'divergences', 'lieuxDecouverts', 'journal', 'vus', 'alertes', 'recit']) if (!Array.isArray(r[k])) r[k] = [];
   for (const k of ['relations', 'flags', 'historiqueLieux', 'compteurs']) if (!r[k] || typeof r[k] !== 'object') r[k] = {};
-  // Prototype : les Cauchemars s'appelaient « cauchemar_col / cauchemar_nav »
+  r.identite.nom = String(r.identite.nom || '').slice(0, 30);
   r.version = VERSION_ETAT;
   if (typeof r.page !== 'number') r.page = 0;
   return r;

@@ -47,7 +47,7 @@ export default [
     poids: { traits: { morts: 1.5, sacrifice: 0.5 }, flags: { odo_mort: 1.5, capitaine_jete: 0.5 } } },
   { id: 'sceau', nom: 'Sceau du Silence',
     desc: "Tu ne peux pas raconter ce que tu as vu dans ton Premier Cauchemar. Les mots meurent dans ta bouche, et ce savoir reste prisonnier.",
-    poids: { exige: 'flag:secret_col / flag:secret_nav', traits: { secret: 2 }, haut: { curiosite: 0.3 } } },
+    poids: { exige: 'flag:secret_col / flag:secret_nav / flag:secret_vau / flag:secret_clo / flag:secret_mine', traits: { secret: 2 }, haut: { curiosite: 0.3 } } },
   { id: 'odeur_proie', nom: 'Odeur de Proie',
     desc: "Les créatures sentent ton sang de très loin, même quand tu ne saignes pas. Tu ne passes jamais inaperçu{|e} longtemps.",
     poids: { bas: { survie: 0.5 }, traits: { ennemis: 1.5 }, flags: { louveteau: 1 } } },

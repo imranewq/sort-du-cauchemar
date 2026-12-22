@@ -1,13 +1,14 @@
-/* Constantes partagées par le moteur, l'interface et les outils. */
+/* Constantes partagées par le moteur, l'interface et les outils.
+   Les noms de RANGS et de TITRES contiennent des accords {m|f} : les afficher avec remplacer(). */
 
 export const RANGS = [
-  { id: 'dormeur', nom: 'Dormeur', aspect: 'Dormant' },
-  { id: 'eveille', nom: 'Éveillé', aspect: 'Éveillé' },
-  { id: 'maitre', nom: 'Maître (Ascendant)', aspect: 'Ascendant' },
-  { id: 'saint', nom: 'Saint (Transcendant)', aspect: 'Transcendant' },
+  { id: 'dormeur', nom: 'Dormeu{r|se}', aspect: 'Dormant' },
+  { id: 'eveille', nom: 'Éveillé{|e}', aspect: 'Éveillé' },
+  { id: 'maitre', nom: 'Maître{|sse} (Ascendant{|e})', aspect: 'Ascendant' },
+  { id: 'saint', nom: 'Saint{|e} (Transcendant{|e})', aspect: 'Transcendant' },
   { id: 'supreme', nom: 'Suprême', aspect: 'Suprême' },
-  { id: 'sacre', nom: 'Sacré', aspect: 'Sacré' },
-  { id: 'divin', nom: 'Divin', aspect: 'Divin' }
+  { id: 'sacre', nom: 'Sacré{|e}', aspect: 'Sacré' },
+  { id: 'divin', nom: 'Divin{|e}', aspect: 'Divin' }
 ];
 export const ID_RANGS = RANGS.map(r => r.id);
 
@@ -36,7 +37,7 @@ export const TITRES_ACTES = { 1: 'LE PREMIER CAUCHEMAR', 2: "L'ACADÉMIE DE L'É
 /* Vrai Nom accordé par le Sort, selon l'affinité dominante */
 export const VRAIS_NOMS = { courage: 'Flamme sous la Neige', ruse: 'Sourire du Renard', compassion: 'Main dans la Nuit', cruaute: 'Lame sans Pitié', ambition: 'Couronne de Cendres', loyaute: 'Serment Tenu', curiosite: 'Œil des Abîmes', survie: 'Cœur qui Refuse' };
 /* Titre affiché sur les écrans de bilan */
-export const TITRES = { courage: 'Celui qui ne recule pas', ruse: 'Le Renard des Cauchemars', compassion: 'La Main Tendue', cruaute: 'Le Sans-Pitié', ambition: "L'Affamé de Couronnes", loyaute: 'Le Serment Vivant', curiosite: 'Celui qui Ouvre les Portes', survie: 'Le Survivant' };
+export const TITRES = { courage: '{Celui|Celle|La personne} qui ne recule pas', ruse: 'Le Renard des Cauchemars', compassion: 'La Main Tendue', cruaute: '{Le Sans-Pitié|La Sans-Pitié|Sans-Pitié}', ambition: "L'Affamé{|e} de Couronnes", loyaute: 'Le Serment Vivant', curiosite: '{Celui|Celle|La personne} qui Ouvre les Portes', survie: '{Le Survivant|La Survivante|Survivant·e}' };
 
 /* Capacité commune au rang Divin */
 export const CAPA_DIVINE = ['Au-delà du Nom', "Il n'y a plus de Sort pour nommer ce que tu es. Tu marches dans un monde libre, avec une puissance qui n'a plus de limite que ta propre volonté."];
